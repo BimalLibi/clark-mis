@@ -1,0 +1,58 @@
+﻿.error {
+    color: red;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.error-input {
+    border: 1px solid red;
+}
+
+/*for preview image*/
+.image_container {
+    text-align: center;
+    height: 350px;
+    width: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+
+    .image_container img {
+        border-radius: 5px;
+        box-shadow: 0 16px 15px -10px rgba(0, 0, 0, 0.3);
+        margin: 27px 0 0;
+        text-align: center;
+        height: auto;
+        max-width: 100%;
+        width: 100%;
+    }
+
+.formImageUploadPreview {
+    width: 100px;
+}
+
+    .formImageUploadPreview img {
+        width: 100%;
+    }
+
+.loadingDiv {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba( 255, 255, 255, .8 ) url('ajax-loader.gif') 50% 50% no-repeat;
+}
+
+body.loading {
+    overflow: hidden;
+}
+
+    /* Anytime the body has the loading class, our
+   modal element will be visible */
+    body.loading .loadingDiv {
+        display: block;
+    }

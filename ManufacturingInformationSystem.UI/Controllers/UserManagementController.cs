@@ -1,0 +1,230 @@
+﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.Models;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using Repository.Identity;
+using Repository.Pattern.Infrastructure.Core;
+using Service.Pattern.Service;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Helpers;
+using System.Web.Mvc;
+using System.Configuration;
+
+namespace ManufacturingInformationSystem.UI.Controllers
+{
+    [Authorize]
+    public class UserManagementController : Controller
+    {
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUserManagementService _userManagementService;
+        private readonly ISendEmailService _sendEmailService;
+        private readonly IRoleManagementService _roleManagementService;
+        public UserManagementController(IAuthenticationHelper authenticationHelper,
+            IUserManagementService userManagementService,
+            ISendEmailService sendEmailService,
+            IRoleManagementService roleManagementService)
+        {
+            _authenticationHelper = authenticationHelper;
+            _userManagementService = userManagementService;
+            _sendEmailService = sendEmailService;
+            _roleManagementService = roleManagementService;
+        }
+        //
+        // GET: /UserManagement/
+        [CustomAuthorize(Module = "UserManagement")]
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "UserManagement")]
+        public JsonResult GetAllUsers(jQueryDataTableParamModel param)
+        {
+            var users = this._userManagementService.GetAllUser().AsQueryable();
+            IQueryable<UserManagementDTO> filteredUserList;
+            if (!string.IsNullOrEmpty(param.sSearch))
+            {
+                filteredUserList = users.Where(c => c.UserName.ToLower().Contains(param.sSearch.ToLower()) ||
+                             c.Roles.ToLower().Contains(param.sSearch.ToLower()) ||
+                             c.UserType.ToLower().Contains(param.sSearch.ToLower())
+                         );
+            }
+            else
+            {
+                filteredUserList = users;
+            }
+
+            var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
+
+            Expression<Func<UserManagementDTO, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.UserName :
+                sortColumnIndex == 2 ? c.FullName : c.UserName.ToString()
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredUserList = filteredUserList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredUserList = filteredUserList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var displayedUserList = filteredUserList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+
+            var result = displayedUserList.Select(c => new
+            {
+                Id = c.Id,
+                UserName = c.UserName,
+                FullName = c.FullName,
+                Roles = c.Roles,
+                UserType = c.UserType
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = users.Count(),
+                iTotalDisplayRecords = filteredUserList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "UserManagement")]
+        public ActionResult CreateUser()
+        {
+            UserDTO objUserDTO = new UserDTO();
+            ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
+            ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
+            return View(objUserDTO);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "UserManagement")]
+        public ActionResult EditUser(Guid id)
+        {
+            var query = this._userManagementService.GetUserInfoById(id);
+            ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
+            ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
+            return View(query);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "UserManagement")]
+        public JsonResult SaveUser(UserDTO model)
+        {
+            var message = "";
+            bool query;
+            if (!ModelState.IsValid)
+            {
+                message = "Please enter all the required(*) fields.";
+                return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+            }
+            try
+            {
+                if(model.RoleIds.Count() == 0)
+                {
+                    return Json(new { success = false, message = "Select Atleast one role" }, JsonRequestBehavior.AllowGet);
+                }
+                if (model.Id == Guid.Empty)
+                {
+                    var email = this._userManagementService.checkEmailExist(model.Email);
+                    if (!email)
+                    {
+                        //Create Module
+                        var password = "CLARK#100";
+                        if(ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
+                        {
+                            password = this.RandomPassword();
+                        }
+                        //var password = this.RandomPassword();
+                        
+                        query = this._userManagementService.CreateUser(model, Crypto.HashPassword(password));
+
+                        if (!query)
+                        {
+                            message = "Error occurred while saving data.";
+                            return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                        }
+                        else
+                        {
+                            //send email
+                            var emailInfoDTO = new EmailTemplateDTO()
+                            {
+                                Password = password,
+                                UserName = model.Email,
+                                FirstName = model.FirstName
+                            };
+                            var body = UserManagementController.RenderRazorViewToString(this, "EmailTemplate", emailInfoDTO);
+                            _sendEmailService.SendEmailWhenUserCreated(model.Email, body);
+
+                            message = "User Successfully Saved.";
+                        }
+                    }
+                    else
+                    {
+                        message = "Entered email is already in use. Please select another email.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+                else
+                {
+                    //Edit Module
+                    query = this._userManagementService.EditUser(model);
+
+                    if (!query)
+                    {
+                        message = "Error occurred while updating data.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        message = "User Successfully Updated.";
+                    }
+                }
+
+                return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
+            }
+            catch(Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        #region Helper
+
+        public string RandomPassword()
+        {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            var random = new Random();
+            return new string(Enumerable.Repeat(chars, 8)
+              .Select(s => s[random.Next(s.Length)]).ToArray());
+        }
+
+        public static string RenderRazorViewToString(Controller controller, string viewName, object model)
+        {
+            controller.ViewData.Model = model;
+
+            using (var sw = new StringWriter())
+            {
+                var viewResult = ViewEngines.Engines.FindPartialView(controller.ControllerContext, viewName);
+                var viewContext = new ViewContext(controller.ControllerContext, viewResult.View, controller.ViewData, controller.TempData, sw);
+
+                viewResult.View.Render(viewContext, sw);
+                viewResult.ViewEngine.ReleaseView(controller.ControllerContext, viewResult.View);
+
+                return sw.ToString();
+            }
+        }
+
+        #endregion
+    }
+}

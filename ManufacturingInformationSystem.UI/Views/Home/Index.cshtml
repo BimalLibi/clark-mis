@@ -1,0 +1,60 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout-Dashboard.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+
+<!-- Page-Title -->
+
+<h1 class="h1-title">Dashboard</h1>
+
+<div class="row dashboard-item-wrapper">
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECR"))
+    {
+        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+            <a class="fixHeight" href="/ECR/Index">
+                <img class="dashboard-icon" src="../../Content/img/dashboard-icons/Engineering-change-request.svg" alt="">
+                <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/Engineering-change-request-hover.svg" alt="">
+                <h2 class="text-muted text-uppercase m-b-20">Engineering Change Request</h2>
+            </a>
+        </div>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRReview"))
+    {
+        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+            <a class="fixHeight" href="/ECRReview/Index">
+                <img class="dashboard-icon" src="../../Content/img/dashboard-icons/ECR-request-review.svg" alt="">
+                <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/ECR-request-review-hover.svg" alt="">
+                <h2 class="text-muted text-uppercase m-b-20">Engineering Change Review</h2>
+            </a>
+        </div>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECO"))
+{
+    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+        <a class="fixHeight" href="/ECO/Index">
+            <img class="dashboard-icon" src="../../Content/img/dashboard-icons/ECR-change-order.svg" alt="">
+            <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/ECR-change-order-hover.svg" alt="">
+            <h2 class="text-muted text-uppercase m-b-20">Engineering Change Order</h2>
+        </a>
+    </div>
+}
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("CloseECO"))
+    {
+        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+            <a class="fixHeight" href="/CloseECO/Index">
+                <img class="dashboard-icon" src="../../Content/img/dashboard-icons/close-ECR-change-order.svg" alt="">
+                <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/close-ECR-change-order-hover.svg" alt="">
+                <h2 class="text-muted text-uppercase m-b-20">Close Engineering Change Order</h2>
+            </a>
+        </div>
+    }
+
+    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+        <a class="fixHeight" href="/ECRReport/Index">
+            <img class="dashboard-icon" src="../../Content/img/dashboard-icons/ECR-change-request-report.svg" alt="">
+            <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/ECR-change-request-report-hover.svg" alt="">
+            <h2 class="text-muted text-uppercase m-b-20">Engineering Change Request Report</h2>
+        </a>
+    </div>
+    </div>
+<!-- end row -->

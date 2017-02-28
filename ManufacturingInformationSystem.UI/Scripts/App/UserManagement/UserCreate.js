@@ -1,0 +1,247 @@
+﻿/// <reference path="../../jquery-2.1.1.min.js" />
+
+
+if (!window.app) {
+    window.app = {};
+}
+
+window.app.userCreate = (function ($) {
+    var message = "";
+    var messageFunc = function () { return message; };
+    var onDocumentReady = function () {
+        initEvent();
+        initUI();
+    },
+    initEvent = function () {
+        $('#roles').select2({
+            placeholder: "Select a Role",
+            width: "100%"
+        });
+
+        var selectedRoles = $("#SelectedRoleIds").val();
+        if (selectedRoles != "" && selectedRoles != undefined) {
+            $("#roles").val(selectedRoles.split(',')).trigger('change');
+        }
+    },
+    initUI = function () {
+        $(document).on('click', '#btn_Save', fnCreateUser);
+        $(document).on('click', '#btn_Cancel', function () {
+            document.location.href = "/UserManagement";
+        });
+        $(document).on('click', '#btn_Update', fnEditUser);
+        $(document).on('blur', "#Email", fnEmailValidator);
+    },
+    initValidation = function (frmDialog) {
+        var form = frmDialog.find('div.modal-body').find("form");
+        form.removeData('validator');
+        form.removeData('unobtrusiveValidation');
+    },
+    fnEmailValidator = function () {
+        var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
+
+        if (!regex.test($("#Email").val())) {
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "Email") {
+                    $(this).html("<span for='Email'>Please enter a valid email.</span>");
+                }
+                return;
+            })
+        }
+    },
+    validateForm = function () {
+        $.validator.addMethod("regx", function (value, element, regexpr) {
+            //console.log(element);
+            if (element.id == "FirstName" || element.id == "LastName") {
+                message = "Invalid Datatype. Please enter alphabets only.";
+                return this.optional(element) || regexpr.test(value);
+            } else if (element.id == "Email") {
+                //console.log("Email");
+                message = "Please enter a valid email.";
+                return this.optional(element) || regexpr.test(value);
+            }
+        }, messageFunc);
+
+        var form = $("#UserCreateForm");
+        form.validate({
+            ignore: [],
+            rules: {
+                FirstName: {
+                    required: true,
+                    regx: /^[a-zA-Z0-9 ]+$/
+                },
+                LastName: {
+                    required: true,
+                    regx: /^[a-zA-Z0-9 ]+$/
+                },
+                Email: {
+                    required: true,
+                    regx: /^[+a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/i,
+                    minlength: 2
+                    //regx: /^[a-zA-Z ]*$/
+                },
+                roles: {
+                    required: true
+                }
+            },
+            errorPlacement: function (error, element) {
+                error.appendTo(element.parent());
+                //error.appendTo('.validation-error-message');
+            },
+            highlight: function (element) {
+                $(element).addClass('error-input')
+            },
+            unhighlight: function (element) {
+                $(element).removeClass('error-input')
+            }
+        });
+    },
+    fnCreateUser = function (e) {
+        e.preventDefault();
+        jQuery.ajaxSettings.traditional = false;
+
+        var form = $("#UserCreateForm");
+
+
+    
+        if (!form.valid()) {
+            return;
+        }
+
+        var isActive = $('#IsActive').prop('checked');
+        var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
+
+        var validEmail = true;
+        if (regex.test($("#Email").val())==false)
+        {
+            validEmail = false;
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if($(this).attr("data-valmsg-for") == "Email")
+                {
+                    $(this).html("<span for='Email'>Please enter a valid email.</span>");
+                }
+                return;
+            })
+        }
+        if (!validEmail) {
+            return;
+        }
+        var model = {
+            FirstName: $("#FirstName").val(),
+            LastName: $("#LastName").val(),
+            Email: $("#Email").val(),
+            TypeId: $("#userType").val(),
+            RoleIds: $("#roles").val(),
+            IsActive: isActive,
+        };
+        $.ajax({
+            type: 'POST',
+            url: '/UserManagement/SaveUser',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(model),
+            dataType: "json"
+        }).done(function (response) {
+            var title = response.success == true ? "Success" : "Error";
+            message = response.message;
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,                
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response
+            }).then(function (isConfirm) {
+                if (response.success) {
+                    window.location.href = "/UserManagement/Index";
+                }
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({                
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
+    },
+    fnEditUser = function (e) {
+        e.preventDefault();
+        jQuery.ajaxSettings.traditional = false;
+
+        var form = $("#UserCreateForm");
+
+        if (!form.valid()) {
+            return;
+        }
+        var isActive = $('#IsActive').prop('checked');
+        var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
+
+        if (!regex.test($("#Email").val())) {
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "Email") {
+                    $(this).html("<span for='Email'>Please enter a valid email.</span>");
+                }
+                return;
+            })
+        }
+        var model = {
+            Id: $('#applicationUser-id').attr('data-userid'),
+            FirstName: $("#FirstName").val(),
+            LastName: $("#LastName").val(),
+            Email: $("#Email").val(),
+            RoleIds: $("#roles").val(),
+            TypeId: $("#userType").val(),
+            IsActive: isActive
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '/UserManagement/SaveUser',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(model),
+            dataType: "json"
+        }).done(function (response) {
+            var title = response.success == true ? "Success" : "Error";
+            message = response.message;
+            
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response
+            }).then(function (isConfirm) {
+                if (response.success) {
+                    window.location.href = "/UserManagement/Index";
+                }
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light',
+                closeOnConfirm: true
+            });
+            return false;
+        });
+    },
+    notification = function (message, type) {
+        swal({
+            text: message,
+            type: type
+        });
+    };
+    return {
+        onDocumentReady: onDocumentReady,
+    };
+
+}(jQuery));
+
+jQuery(app.userCreate.onDocumentReady);

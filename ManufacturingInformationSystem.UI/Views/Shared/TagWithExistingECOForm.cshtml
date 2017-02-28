@@ -1,0 +1,41 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.ECR
+@{
+    Layout = null;
+    var ECRStatus = (IEnumerable<SelectListItem>)ViewBag.ECRStatus;
+}
+<div class="row">
+    <div class="col-xs-12">
+        <div class="row">
+            <div class="col-sm-12 col-xs-12 col-md-12">
+                <div class="p-20">
+                    <form id="TagECOForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ECONumber">Existing ECO Number<span class="text-danger">*</span></label>
+                                    @Html.Hidden("ECRId", Model.Id)
+                                    <input type="number" parsley-trigger="change" data-parsley-id="5"  min="0" class="form-control" id="ECONumber" required />
+                                </div>
+                            </div>
+                            @*<div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Status">Status<span class="text-danger">*</span></label>
+                                    @Html.DropDownList("Status", ECRStatus, "--Select-", htmlAttributes: new { @class = "form-control", @name = "status", @required = "required" })
+                                </div>
+                            </div>*@
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="Remarks">Remarks</label>
+                                    @Html.TextArea("Remarks", Model.Remarks, htmlAttributes: new { @placeholder = "Enter Remarks", @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- end row -->
+    </div><!-- end col-->
+</div>

@@ -1,0 +1,59 @@
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using Repository.Pattern.Ef6;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data.Entity;
+using Microsoft.AspNet.Identity.EntityFramework;
+using Repository.Identity;
+using System.Data.Entity.ModelConfiguration.Conventions;
+using ManufacturingInformationSystem.Entities.Model;
+
+namespace ManufacturingInformationSystem.Data
+{
+    public class ApplicationDBContext : DataContext
+    {
+        static ApplicationDBContext()
+        {
+            //Database.SetInitializer<ApplicationDBContext>(null);
+        }
+
+        public ApplicationDBContext()
+            : base("Name=ApplicationContext")
+        {
+            Configuration.LazyLoadingEnabled = true;
+            Configuration.ProxyCreationEnabled = true;
+        }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
+            modelBuilder.Entity<ApplicationUser>().ToTable("ApplicationUser");
+            modelBuilder.Entity<ApplicationRole>().ToTable("ApplicationRole");
+            modelBuilder.Entity<ApplicationUserRole>().ToTable("ApplicationUserRole");
+            modelBuilder.Entity<ApplicationUserLogin>().ToTable("ApplicationUserLogin");
+            modelBuilder.Entity<ApplicationUserClaim>().ToTable("ApplicationUserClaim");
+        }
+
+        public static ApplicationDBContext Create()
+        {
+            return new ApplicationDBContext();
+        }
+
+        public DbSet<ApplicationUserRole> ApplicationUserRole { get; set; }
+        public virtual DbSet<ApplicationModule> ApplicationModule { get; set; }
+        public virtual DbSet<ApplicationRoleModule> ApplicationRoleModule { get; set; }
+        public virtual DbSet<ApplicationUserModule> ApplicationUserModule { get; set; }
+        public virtual DbSet<UserType> UserType { get; set; }
+        public virtual DbSet<ApplicationUserType> ApplicationUserType { get; set; }
+        public virtual DbSet<TruckModel> TruckModel { get; set; }
+        public virtual DbSet<Station> ECRType { get; set; }
+        public virtual DbSet<ECRStatus> ECRStatus { get; set; }
+
+
+        //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
+    }
+}

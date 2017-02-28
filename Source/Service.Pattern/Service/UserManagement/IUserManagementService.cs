@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
+using Repository.Identity;
+
+namespace Service.Pattern.Service
+{
+    public interface IUserManagementService
+    {
+        List<UserManagementDTO> GetAllUser();
+        bool EditUser(UserDTO model);
+        bool CreateUser(UserDTO model, string password);
+        bool checkEmailExist(string email);
+        UserDTO GetUserInfoById(Guid id);
+        List<Guid> GetApplicationUserRole(Guid userId);
+        List<ApplicationRole> GetApplicationRoles();
+        bool ResetPassword(Guid userId, string password);
+
+        List<UserType> GetUserTypes();
+
+        void UpdateEmailConfirmed(Guid guid);
+    }
+}

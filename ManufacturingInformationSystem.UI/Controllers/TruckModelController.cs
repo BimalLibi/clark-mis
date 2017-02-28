@@ -1,0 +1,153 @@
+﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.Models;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using Repository.Identity;
+using Repository.Pattern.Infrastructure.Core;
+using Service.Pattern.Service;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Helpers;
+using System.Web.Mvc;
+using ManufacturingInformationSystem.Entities.Model;
+
+namespace ManufacturingInformationSystem.UI.Controllers
+{
+    [Authorize]
+    public class TruckModelController : Controller
+    {
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly ITruckModelService _truckModelService;
+        public TruckModelController(IAuthenticationHelper authenticationHelper,
+            ITruckModelService truckModelService)
+        {
+            _authenticationHelper = authenticationHelper;
+            _truckModelService = truckModelService;
+        }
+        //
+        // GET: /Truck Model/
+        [CustomAuthorize(Module = "TruckModel")]
+        public ActionResult Index()
+        {
+            ViewBag.Title = "Truck Model";
+            return View();
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "TruckModel")]
+        public JsonResult GetAllTruckModels(jQueryDataTableParamModel param)
+        {
+            var truckmodel = this._truckModelService.GetAllTruckModel();
+            IQueryable<TruckModel> filteredTruckModelList;
+            if (!string.IsNullOrEmpty(param.sSearch))
+            {
+                filteredTruckModelList = truckmodel.Where(c => c.Name.ToLower().Contains(param.sSearch.ToLower()) ||
+                             c.Caption.ToLower().Contains(param.sSearch.ToLower())
+                         );
+            }
+            else
+            {
+                filteredTruckModelList = truckmodel;
+            }
+
+            var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
+
+            Expression<Func<TruckModel, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.Name : c.Caption
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredTruckModelList = filteredTruckModelList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredTruckModelList = filteredTruckModelList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var displayedTruckModelList = filteredTruckModelList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+
+            var result = displayedTruckModelList.Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Name,
+                Caption = c.Caption,
+                IsActive = c.IsActive
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = truckmodel.Count(),
+                iTotalDisplayRecords = filteredTruckModelList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "TruckModel")]
+        public ActionResult Create()
+        {
+            TruckModel obj = new TruckModel();
+            ViewBag.Title = "Create Truck Model";
+            return View("Form", obj);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "TruckModel")]
+        public ActionResult Edit(Guid id)
+        {
+            var query = this._truckModelService.GetById(id);
+            ViewBag.Title = "Edit Truck Model";
+            return View("Form", query);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "TruckModel")]
+        public JsonResult Save(TruckModel model)
+        {
+            var result = new ValidationDTO();
+            if (!ModelState.IsValid)
+            {
+                result.Message = "Please enter all the required(*) fields.";
+                return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            try
+            {
+                if (model.Id == Guid.Empty)
+                {
+                    result = _truckModelService.Create(model);
+                }
+                else
+                {
+                    result = _truckModelService.Edit(model);
+                }
+
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch(Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [CustomAuthorize(Module = "TruckModel")]
+        public JsonResult Delete(Guid Id)
+        {
+            try
+            {
+                var result = _truckModelService.Delete(Id);
+                return Json(new { success = true, message = "Delete successful" }, JsonRequestBehavior.AllowGet);
+            }
+            catch(Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+    }
+}

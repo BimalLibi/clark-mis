@@ -1,0 +1,66 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.TruckModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var isActive = "";
+
+    if (Model.IsActive == true)
+    {
+        isActive = "checked";
+    }
+}
+<h1>Add/Edit Truck Model</h1>
+<form id="TruckModelForm" data-parsley-validate="" novalidate="" class="form-container filter-container">
+    <div class="row">
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.Hidden("Id", Model.Id)
+                <label for="Name">Name<span class="text-danger">*</span></label>
+                <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
+                @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                <label for="Caption">Caption<span class="text-danger">*</span></label>
+                <input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">
+                @Html.ValidationMessageFor(q => q.Caption, "", htmlAttributes: new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                <label for="OrderCode">Order Code<span class="text-danger">*</span></label>
+                <input type="text" name="OrderCode" parsley-trigger="change" required="" class="form-control" id="OrderCode" value="@Model.OrderCode" data-parsley-id="6">
+                @Html.ValidationMessageFor(q => q.OrderCode, "", htmlAttributes: new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-6">
+            <div class="form-group">
+                <label for="Remarks">Additional Information</label>
+                @Html.TextAreaFor(q => q.AdditionalInfo, htmlAttributes: new { @placeholder = "Enter Additional Information", @class = "form-control", @rows="7" })
+                @Html.ValidationMessageFor(q => q.AdditionalInfo, "", htmlAttributes: new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-6">
+            <div class="form-group">
+                <label for="isActive">Is Active</label>
+                <input type="checkbox" id="IsActive" class="form-check IsActive" @isActive />
+            </div>
+        </div>
+    </div>
+    <div class="form-group text-right">
+        <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
+            Submit
+        </button>
+        <button type="button" class="btn btn-secondary waves-effect m-l-5 btnCancel btn-uniform">
+            Cancel
+        </button>
+    </div>
+</form>
+
+
+@section scripts{
+    <script src="~/Scripts/App/TruckModel/Create.js"></script>
+}
+

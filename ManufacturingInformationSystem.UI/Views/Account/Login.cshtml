@@ -1,0 +1,41 @@
+﻿@model ManufacturingInformationSystem.UI.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div class="login-header">
+        <div class="login-logo-wrap">
+            <img src="~/Content/img/LoginSliderImage/login-logo.png" class="img-responsive" />
+        </div>
+        <div class="login-form">
+            <div class="login-wrap">
+                <h2>Welcome To Clark ECR System</h2>
+
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "", role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-group">
+                        <label><img src="~/Content/img/LoginSliderImage/icon-user.png"></label>
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeHolder = "User Name" })
+                        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        <label><img src="~/Content/img/LoginSliderImage/icon-password.png" /></label>
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeHolder = "Password" })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group inline-group">
+                        <a href="@Url.Action("ForgotPassword", "Account")" class="text-muted"><i class="fa fa-lock"></i> Forgot your password?</a>
+                    </div>
+    <div class="form-group inline-group text-right">
+        <input type="submit" class="btn btn-login" value="LOGIN">
+    </div>
+                }
+            </div>
+        </div>
+</div>

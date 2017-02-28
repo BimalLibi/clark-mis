@@ -1,0 +1,58 @@
+﻿@model bool
+@{
+    Layout = null;
+    var ECRStatus = (IEnumerable<SelectListItem>)ViewBag.ECRStatus;
+    var ECRType = (IEnumerable<SelectListItem>)ViewBag.ECRTypeList;
+    var displayClass = "col-lg-3";
+    if(Model)
+    {
+        displayClass = "col-lg-2";
+    }
+}
+<form id="ECRSearchForm" class="ecrreport-search-form form-container filter-container">
+    <div class="row">
+        <div class="col-xs-12 col-sm-6 @displayClass">
+            <div class="form-group">
+                <label class="control-label" for="fromDate">Entry From Date</label>
+                <input type="text" class="form-control datepicker" id="fromDate" name="fromDate" value="" placeholder="" />
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 @displayClass">
+            <div class="form-group">
+                <label class="control-label" for="toDate">Entry To Date</label>
+                <input type="text" class="form-control datepicker" id="toDate" name="toDate" value="" placeholder="" />
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-12 @displayClass">
+            <div class="form-group">
+                <label for="ECRType">ECR Type</label>
+                @Html.DropDownList("ECRType", ECRType, "--Select--", htmlAttributes: new { @class = "form-control", @id = "ECRType", @multiple = "" })
+                
+            </div>
+        </div>
+
+        @if(Model)
+        { 
+            <div class="col-xs-12 col-sm-12 @displayClass">
+                <div class="form-group">
+                    <label for="ECRStatus">ECR Status</label>
+                    @Html.DropDownList("ECRStatus", ECRStatus, "--Select--", htmlAttributes: new { @class = "form-control", @id = "ECRStatus", @multiple = "" })
+
+                </div>
+            </div>
+        }
+
+        <div class="col-xs-12 col-sm-12 col-lg-3">
+            <div class="form-group">
+                <label class="control-label" for="searchText">Search: </label>
+                <input type="text" class="form-control" id="txtSearch" placeholder="ECO, ECR or KEYWORDS" />
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-lg-12 text-right form-content-align-item">
+            <button class="btn btn-primary search btn-uniform" type="button">Search</button>
+            <button class="btn btn-default reset btn-uniform" type="button" id="reset">Reset</button>
+        </div>
+    </div>
+
+</form>

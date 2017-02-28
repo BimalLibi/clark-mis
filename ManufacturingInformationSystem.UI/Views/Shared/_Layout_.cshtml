@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Clark Website | @ViewBag.Title </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width; initial-scale=1; maximum-scale=1.0; user-scaleable=no;">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Fjalla+One" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lobster+Two:400,700" rel="stylesheet">
+
+    <!-- Fav-icon -->
+    @Styles.Render("~/clientCss")
+        @RenderSection("_css", required: false)
+    <link href="~/Content/css/fixes.css" rel="stylesheet" />
+    
+    @*<link href="~/assets/plugins/masterslider/style/masterslider.css" rel="stylesheet" />*@
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    @Scripts.Render("~/bundles/modernizr")
+    
+</head>
+<body class="no-fix">
+
+    @{Html.RenderPartial("header");}
+    @RenderBody()
+    @{Html.RenderPartial("footer");}
+    @{Html.RenderPartial("ModalCompareTruck");}
+    <a href="#0" class="cd-top">Top</a>
+    @Scripts.Render("~/clientJs")
+    <script src="//cdnjs.cloudflare.com/ajax/libs/bootbox.js/4.4.0/bootbox.min.js"></script>
+    @Scripts.Render("~/clientJsLayout")
+    @RenderSection("scripts", required: false)
+    <script type="text/javascript" src="~/Scripts/to-top/matchheight.js"></script>
+</body>
+</html>
+                                                                                   

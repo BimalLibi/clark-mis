@@ -1,0 +1,19 @@
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity.Core.Objects;
+using System.Data.Entity.Infrastructure;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ManufacturingInformationSystem.Entities.Model;
+
+namespace Repository.Pattern.Repositories
+{
+    public interface IStoredProcedureRepository
+    {
+        List<UserManagementDTO> UserManagement_ListOfUsers(Guid userId);
+    }
+}

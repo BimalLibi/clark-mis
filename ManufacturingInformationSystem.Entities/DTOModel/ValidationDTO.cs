@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ManufacturingInformationSystem.Entities.DTOModel
+{
+    public class ValidationDTO
+    {
+        public string Message { get; set; }
+        public string AdditionalMessage { get; set; }
+        public bool Output { get; set; }
+        public bool IsModelError { get; set; }
+        public Guid DataId { get; set; }
+    }
+}
