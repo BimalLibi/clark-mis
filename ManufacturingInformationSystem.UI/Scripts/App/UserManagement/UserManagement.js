@@ -123,7 +123,7 @@ window.app.userManagement = (function ($) {
         var id = $(this).attr('data-moduleid');
         $.ajax({
             type: "POST",
-            url: 'UserManagement/GeneratePassCode',
+            url: '/UserManagement/GeneratePassCode',
             data: { id: id },
             dataType: 'json'
         }).done(function (response) {

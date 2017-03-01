@@ -254,6 +254,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult RequestPassCode()
+        {
+            var message = "";
+            var model = this._userManagementService.GetUserInfoById(_authenticationHelper.LoggedInUserID);
+            //send email
+            var emailInfoDTO = new EmailTemplateDTO()
+            {
+                UserName = model.Email,
+                FirstName = model.FirstName + " " + model.LastName
+            };
+            var body = UserManagementController.RenderRazorViewToString(this, "EmailPasscodeRequestTemplate", emailInfoDTO);
+            _sendEmailService.SendEmailWhenUserCreated(ConfigurationManager.AppSettings["EmailRecipient"], body);
+
+            message = "Passcode generation request has been sent successfully.";
+
+            return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
+        }
+
         #region Helper
 
         public string RandomPassword()
