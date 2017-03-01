@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Ef6.Repositories
 {
-    public class StationRepository : Repository<ECRStatus>, IStationRepository 
+    public class StationRepository : Repository<Station>, IStationRepository 
     {
         public StationRepository(IDataContextAsync context, IUnitOfWorkAsync unitOfWork)
             :base(context, unitOfWork)

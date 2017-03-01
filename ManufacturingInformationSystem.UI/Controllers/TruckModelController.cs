@@ -22,11 +22,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly ITruckModelService _truckModelService;
+        private readonly ITruckModelCategoryService _truckMCService;
         public TruckModelController(IAuthenticationHelper authenticationHelper,
-            ITruckModelService truckModelService)
+            ITruckModelService truckModelService,
+            ITruckModelCategoryService truckMCService)
         {
             _authenticationHelper = authenticationHelper;
             _truckModelService = truckModelService;
+            _truckMCService = truckMCService;
         }
         //
         // GET: /Truck Model/
@@ -94,6 +97,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create()
         {
             TruckModel obj = new TruckModel();
+            ViewBag.TruckModelCategory =new SelectList( _truckMCService.GetAllCategory(),"Id","Caption");
             ViewBag.Title = "Create Truck Model";
             return View("Form", obj);
         }
@@ -127,7 +131,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     result = _truckModelService.Edit(model);
                 }
-
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch(Exception ex)

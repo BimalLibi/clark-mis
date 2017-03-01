@@ -132,6 +132,21 @@ namespace Service.Pattern.Service
                 return res;
             }
 
+
+            if (string.IsNullOrEmpty(entity.TruckFamilyName))
+            {
+                res.Output = false;
+                res.Message = "Truck family name field is required";
+                return res;
+            }
+
+            if (_truckModelRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.TruckFamilyName == entity.TruckFamilyName).Any())
+            {
+                res.Output = false;
+                res.Message = "Truck family name cannot be duplicate";
+                return res;
+            }
+
             res.Output = true;
             return res;
         }

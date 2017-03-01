@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Repositories
 {
-    public interface IStationRepository : IRepositoryAsync<ECRStatus>
+    public interface IStationRepository : IRepositoryAsync<Station>
     {
 
     }

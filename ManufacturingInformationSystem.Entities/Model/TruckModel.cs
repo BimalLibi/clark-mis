@@ -18,6 +18,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string Name { get; set; }
         [StringLength(20)]
         public string Caption { get; set; }
+
         [StringLength(50)]
         public string TruckFamilyName { get; set; }
         [ForeignKey("TruckModelCategory")]
