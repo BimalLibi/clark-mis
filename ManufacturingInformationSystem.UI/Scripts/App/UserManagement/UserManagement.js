@@ -122,11 +122,10 @@ window.app.userManagement = (function ($) {
         e.preventDefault();
         var id = $(this).attr('data-moduleid');
         $.ajax({
-            type: 'POST',
-            url: '/UserManagement/GeneratePassCode',
-            dataType: "json",
+            type: "POST",
+            url: 'UserManagement/GeneratePassCode',
             data: { id: id },
-            contentType: "application/json;charset=utf-8"
+            dataType: 'json'
         }).done(function (response) {
             var title = response.success == true ? "Success" : "Error";
             message = response.message;

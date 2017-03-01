@@ -208,7 +208,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var user = this._userManagementService.checkUserExist(id);
-                if (!user)
+                if (user)
                 {
                     var model = this._userManagementService.GetUserInfoById(id);
                     //Create Module
