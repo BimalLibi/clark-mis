@@ -16,6 +16,7 @@ window.app.userManagement = (function ($) {
     initEvent = function () {
         $(document).on('click', '.createUser', fnCreateUser);
         $(document).on('click', '.btnUserEdit', fnEditUser);
+        $(document).on('click', '.btnUserCreatePasscode', fnCreatePasscode);
     },
     initUI = function () {
         refreshGrid();
@@ -63,25 +64,21 @@ window.app.userManagement = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
-                 {
-                     "mData": 'UserType',
-                     "bSearchable": false,
-                     "bSortable": false,
-                     "aTargets": [3]
-                 },
-                  {
-                      "mData": 'Roles',
-                      "bSearchable": false,
-                      "bSortable": false,
-                      "aTargets": [4]
-                  },
+                {
+                    "mData": 'Roles',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [3]
+                },
                 {
                     "mData": 'Id',
-                    "aTargets": [5],
+                    "aTargets": [4],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        return '<button class="btn btn-primary no-border btnUserEdit" data-moduleId="' + data + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        var button = '<button class="btn btn-primary no-border btnUserEdit" data-moduleId="' + data + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
+                        return button;
                     }
                 }
             ],
@@ -120,6 +117,37 @@ window.app.userManagement = (function ($) {
         var id = $(this).attr('data-moduleid');
         var url = "/UserManagement/EditUser/" + id;
         window.location.href = url;
+    },
+    fnCreatePasscode = function (e) {
+        e.preventDefault();
+        var id = $(this).attr('data-moduleid');
+        $.ajax({
+            type: 'POST',
+            url: '/UserManagement/GeneratePassCode',
+            dataType: "json",
+            data: { id: id },
+            contentType: "application/json;charset=utf-8"
+        }).done(function (response) {
+            var title = response.success == true ? "Success" : "Error";
+            message = response.message;
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
     },
     fnDelete = function (url, id, model) {
         $.post(url, { id: id }, function (response) {

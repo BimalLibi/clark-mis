@@ -10,6 +10,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public Guid Id { get; set; }
         public string UserName { get; set; }
+        public string Passcode { get; set; }
         public string Roles { get; set; }
         public string FullName { get; set; }
         public string UserType { get; set; }
@@ -26,7 +27,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Email { get; set; }
         public Guid RoleId { get; set; }
         public List<Guid> RoleIds { get; set; } 
-        public Guid TypeId { get; set; }
+        //public Guid TypeId { get; set; }
         public bool IsActive { get; set; }
     }
 
