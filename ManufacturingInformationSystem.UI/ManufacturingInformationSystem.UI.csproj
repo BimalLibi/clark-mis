@@ -952,6 +952,7 @@
     <Content Include="Scripts\tinymce\langs\readme.md" />
     <Content Include="Scripts\tinymce\Web.config" />
     <Content Include="Views\Account\ChangePassword.cshtml" />
+    <Content Include="Views\UserManagement\EmailPasscodeTemplate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
