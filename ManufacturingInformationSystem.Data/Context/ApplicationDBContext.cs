@@ -23,7 +23,7 @@ namespace ManufacturingInformationSystem.Data
         public ApplicationDBContext()
             : base("Name=ApplicationContext")
         {
-            Configuration.LazyLoadingEnabled = true;
+            //Configuration.LazyLoadingEnabled = true;
             Configuration.ProxyCreationEnabled = true;
         }
 

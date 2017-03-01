@@ -25,6 +25,8 @@ namespace Repository.Identity
         [StringLength(50), Required]
         public string LastName { get; set; }
 
+        public string PassCode { get; set; }
+
         public bool IsActive { get; set; }
         
         [NotMapped]

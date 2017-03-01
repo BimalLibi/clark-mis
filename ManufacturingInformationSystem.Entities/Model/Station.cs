@@ -18,6 +18,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string Name { get; set; }
         [StringLength(20)]
         public string Caption { get; set; }
+        [StringLength(50)]
+        public string BarCode { get; set; }
         public bool IsActive { get; set; }
         [ForeignKey("ProcessingStage")]
         public Guid ProcessingStageId { get; set; }
