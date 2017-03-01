@@ -90,9 +90,6 @@ namespace Service.Pattern.Service
             objUserDTO.LastName = query.LastName;
             objUserDTO.Email = query.Email;
             objUserDTO.IsActive = query.IsActive;
-
-            var userType = this._applicationUserTypeRepository.GetAllQueryable().Where(q => q.ApplicationUserId == id).FirstOrDefault();
-            objUserDTO.TypeId = userType.UserTypeId;
             var userRoleIds = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == id).Select(q => q.RoleId).ToList();
 
             objUserDTO.RoleIds = userRoleIds;
@@ -105,14 +102,6 @@ namespace Service.Pattern.Service
             query.FirstName = model.FirstName;
             query.LastName = model.LastName;
             query.IsActive = model.IsActive;
-
-            var userTypeName = this._userTypeRepository.GetAllQueryable().Where(q => q.Id == model.TypeId).Select(e => e.Name).FirstOrDefault();
-            var userType = this._applicationUserTypeRepository.GetAllQueryable().Where(q => q.ApplicationUserId == model.Id).FirstOrDefault();
-            if (userType.UserTypeId != model.TypeId)
-            {
-                userType.UserTypeId = model.TypeId;
-                _applicationUserTypeRepository.Update(userType);
-            }
 
             //var userRoleQuery = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == model.Id).FirstOrDefault();
             ApplicationUserRole objApplicationUserRole = null;
@@ -174,9 +163,6 @@ namespace Service.Pattern.Service
             //objApplicationUserRole.RoleId = model.RoleId;
             //objApplicationUserRole.UserId = objApplicationUser.Id;
 
-            var userTypeName = this._userTypeRepository.GetAllQueryable().Where(q => q.Id == model.TypeId).Select(e => e.Name).FirstOrDefault();
-
-
             this._applicationUserRepository.Insert(objApplicationUser);
 
             foreach (var roleId in model.RoleIds)
@@ -188,15 +174,19 @@ namespace Service.Pattern.Service
                 this._applicationUserRoleRepository.Insert(objApplicationUserRole);
             }
 
-            ApplicationUserType objApplicationUserType = new ApplicationUserType();
-            objApplicationUserType.Id = Guid.NewGuid();
-            objApplicationUserType.UserTypeId = model.TypeId;
-            objApplicationUserType.ApplicationUserId = objApplicationUser.Id;
+            return this._unitOfWork.Commit();
+        }
 
-            this._applicationUserTypeRepository.Insert(objApplicationUserType);
+        public bool CreatePassCode(Guid id, string passCode)
+        {
+            var query = this._applicationUserRepository.GetAllQueryable().Where(q => q.Id == id).FirstOrDefault();
+            query.PassCode = passCode;
+
+            this._applicationUserRepository.Update(query);
 
             return this._unitOfWork.Commit();
         }
+
         public List<Guid> GetApplicationUserRole(Guid userId)
         {
             var list = new List<Guid>();
@@ -214,6 +204,22 @@ namespace Service.Pattern.Service
             {
                 var query = (from ar in _applicationUserRepository.GetAllQueryable()
                              where ar.Email == email
+                             select ar).FirstOrDefault();
+
+                if (query == null)
+                {
+                    isAvailable = false;
+                }
+            }
+            return isAvailable;
+        }
+        public bool checkUserExist(Guid id)
+        {
+            var isAvailable = true;
+            if (id != Guid.Empty)
+            {
+                var query = (from ar in _applicationUserRepository.GetAllQueryable()
+                             where ar.Id == id
                              select ar).FirstOrDefault();
 
                 if (query == null)

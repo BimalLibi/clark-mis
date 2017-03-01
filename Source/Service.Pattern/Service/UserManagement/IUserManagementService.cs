@@ -14,7 +14,9 @@ namespace Service.Pattern.Service
         List<UserManagementDTO> GetAllUser();
         bool EditUser(UserDTO model);
         bool CreateUser(UserDTO model, string password);
+        bool CreatePassCode(Guid id, string passCode);
         bool checkEmailExist(string email);
+        bool checkUserExist(Guid id);
         UserDTO GetUserInfoById(Guid id);
         List<Guid> GetApplicationUserRole(Guid userId);
         List<ApplicationRole> GetApplicationRoles();

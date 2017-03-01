@@ -131,16 +131,14 @@ window.app.userCreate = (function ($) {
             FirstName: $("#FirstName").val(),
             LastName: $("#LastName").val(),
             Email: $("#Email").val(),
-            TypeId: $("#userType").val(),
             RoleIds: $("#roles").val(),
-            IsActive: isActive,
+            IsActive: isActive
         };
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(model),
-            dataType: "json"
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json;charset=utf-8"
         }).done(function (response) {
             var title = response.success == true ? "Success" : "Error";
             message = response.message;
@@ -194,16 +192,14 @@ window.app.userCreate = (function ($) {
             LastName: $("#LastName").val(),
             Email: $("#Email").val(),
             RoleIds: $("#roles").val(),
-            TypeId: $("#userType").val(),
             IsActive: isActive
         };
 
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(model),
-            dataType: "json"
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json;charset=utf-8"
         }).done(function (response) {
             var title = response.success == true ? "Success" : "Error";
             message = response.message;

@@ -36,6 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
         //
         // GET: /UserManagement/
+
         [CustomAuthorize(Module = "UserManagement")]
         public ActionResult Index()
         {
@@ -85,8 +86,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Id = c.Id,
                 UserName = c.UserName,
                 FullName = c.FullName,
-                Roles = c.Roles,
-                UserType = c.UserType
+                Roles = c.Roles
             });
             return Json(new
             {
@@ -130,7 +130,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             try
             {
-                if(model.RoleIds.Count() == 0)
+                if (model.RoleIds.Count() == 0)
                 {
                     return Json(new { success = false, message = "Select Atleast one role" }, JsonRequestBehavior.AllowGet);
                 }
@@ -141,12 +141,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         //Create Module
                         var password = "CLARK#100";
-                        if(ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
+                        if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
                         {
                             password = this.RandomPassword();
                         }
                         //var password = this.RandomPassword();
-                        
+
                         query = this._userManagementService.CreateUser(model, Crypto.HashPassword(password));
 
                         if (!query)
@@ -193,10 +193,83 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                 return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "UserManagement")]
+        public JsonResult GeneratePassCode(Guid id)
+        {
+            var message = "";
+            bool query;
+            try
+            {
+                var user = this._userManagementService.checkUserExist(id);
+                if (user)
+                {
+                    var model = this._userManagementService.GetUserInfoById(id);
+                    //Create Module
+                    var passcode = "14245";
+                    if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
+                    {
+                        passcode = this.GeneratePassCode();
+                    }
+
+                    query = this._userManagementService.CreatePassCode(id, Crypto.HashPassword(passcode));
+
+                    if (!query)
+                    {
+                        message = "Error occurred while saving data.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        //send email
+                        var emailInfoDTO = new EmailTemplateDTO()
+                        {
+                            Password = passcode,
+                            UserName = model.Email,
+                            FirstName = model.FirstName
+                        };
+                        var body = UserManagementController.RenderRazorViewToString(this, "EmailPasscodeTemplate", emailInfoDTO);
+                        _sendEmailService.SendEmailWhenUserCreated(model.Email, body);
+
+                        message = "Passcode Successfully generated.";
+                    }
+                }
+                else
+                {
+                    message = "Entered email is already in use. Please select another email.";
+                    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                }
+
+                return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public JsonResult RequestPassCode()
+        {
+            var message = "";
+            var model = this._userManagementService.GetUserInfoById(_authenticationHelper.LoggedInUserID);
+            //send email
+            var emailInfoDTO = new EmailTemplateDTO()
+            {
+                UserName = model.Email,
+                FirstName = model.FirstName + " " + model.LastName
+            };
+            var body = UserManagementController.RenderRazorViewToString(this, "EmailPasscodeRequestTemplate", emailInfoDTO);
+            _sendEmailService.SendEmailWhenUserCreated(ConfigurationManager.AppSettings["EmailRecipient"], body);
+
+            message = "Passcode generation request has been sent successfully.";
+
+            return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
         }
 
         #region Helper
@@ -207,6 +280,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var random = new Random();
             return new string(Enumerable.Repeat(chars, 8)
               .Select(s => s[random.Next(s.Length)]).ToArray());
+        }
+
+        public string GeneratePassCode()
+        {
+            const string chars = "0123456789";
+            var random = new Random();
+
+            var passCode = new string(Enumerable.Repeat(chars, 5)
+              .Select(s => s[random.Next(s.Length)]).ToArray());
+
+            var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == Crypto.HashPassword(passCode)).ToList();
+
+            if (passcodeExist.Count > 0)
+            {
+                this.GeneratePassCode();
+            }
+
+            return passCode;
         }
 
         public static string RenderRazorViewToString(Controller controller, string viewName, object model)

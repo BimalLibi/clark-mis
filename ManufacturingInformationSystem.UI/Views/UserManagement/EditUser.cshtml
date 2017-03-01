@@ -44,13 +44,6 @@
                 @Html.ValidationMessageFor(q => q.Email, "", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
-        <div class="col-xs-12 col-sm-3 col-md-3">
-            <div class="form-group">
-                <label for="userType">User Type</label>
-                @Html.DropDownListFor(q => q.TypeId, alluserTypes, "--Select-", htmlAttributes: new { @class = "form-control", @name = "userType", @id = "userType", @required = "required" })
-                @Html.ValidationMessage("UserType", "", htmlAttributes: new { @class = "text-danger" })
-            </div>
-        </div>
     </div>
     <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-6">
