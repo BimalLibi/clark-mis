@@ -293,14 +293,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var passCode = new string(Enumerable.Repeat(chars, 5)
               .Select(s => s[random.Next(s.Length)]).ToArray());
 
-            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == Int32.Parse(passCode)).ToList();
+            var intPassCode = Int32.Parse(passCode);
+
+            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
 
             if (isBlackListed.Count > 0)
             {
                 this.GeneratePassCode(id);
             }
 
-            var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == Crypto.HashPassword(passCode) && q.Id != Guid.Parse(id)).ToList();
+            var passcodeExist = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode) && q.Id != Guid.Parse(id)).ToList();
 
             if (passcodeExist.Count > 0)
             {
