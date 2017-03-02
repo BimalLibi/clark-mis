@@ -147,6 +147,13 @@ namespace Service.Pattern.Service
                 return res;
             }
 
+            if (entity.TruckModelCategoryId == Guid.Empty)
+            {
+                res.Output = false;
+                res.Message = "Truck model category is required";
+                return res;
+            }
+
             res.Output = true;
             return res;
         }

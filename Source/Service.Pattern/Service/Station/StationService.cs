@@ -136,6 +136,13 @@ namespace Service.Pattern.Service
                 return res;
             }
 
+            if (entity.ProcessingStageId==Guid.Empty)
+            {
+                res.Output = false;
+                res.Message = "Processing stage is required";
+                return res;
+            }
+
             res.Output = true;
             return res;
         }

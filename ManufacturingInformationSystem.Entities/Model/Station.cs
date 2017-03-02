@@ -30,6 +30,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string BarCode { get; set; }
         public bool IsActive { get; set; }
         [ForeignKey("ProcessingStage")]
+        [Required]
         public Guid ProcessingStageId { get; set; }
         public virtual ProcessingStage ProcessingStage { get; set; }
 
