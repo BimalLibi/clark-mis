@@ -55,6 +55,9 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<BlacklistPasscode> BlacklistPasscode { get; set; }
 
         public System.Data.Entity.DbSet<ManufacturingInformationSystem.Entities.Model.ProcessingStage> ProcessingStages { get; set; }
+        public DbSet<ProjectSheet> ProjectSheet { get; set; }
+        public DbSet<ProductionOrdersStatus> ProductionOrdersStatus { get; set; }
+        public DbSet<JobCard> JobCard { get; set; }
 
 
         //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
