@@ -30,20 +30,25 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 <label for="Caption">Barcode<span class="text-danger">*</span></label>
-                <input type="text" name="BarCode" parsley-trigger="change" required="" class="form-control" id="BarCode" value="@Model.BarCode" data-parsley-id="6">
+                @*<input data-val="true" data-val-length="The field BarCode must be a string with a maximum length of 50."
+                       data-val-length-max="12" data-val-regex="Please enter only aplha numeric characters"
+                       data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" id="BarCode"
+                       parsley-trigger="change" value="@Model.BarCode" data-parsley-id="6"
+                       name="BarCode" type="text" class="form-control" />*@
+                @Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})
                 @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
-        <div class="col-xs-12 col-sm-3 col-md-4">
+
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-6">
             <div class="form-group">
                 <label for="ECRType">Processign Stage<span class="text-danger">*</span></label>
                 @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Processing Stage--", new { @class = "form-control type-dropdown", @id = "Processing Stage" })
                 @Html.ValidationMessageFor(q => q.ProcessingStageId, "The processing stage is required", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
-    </div>
-    <div class="row">
-
         <div class="col-xs-12 col-sm-12 col-md-6">
             <div class="form-group">
                 <label for="active">Is Active</label>

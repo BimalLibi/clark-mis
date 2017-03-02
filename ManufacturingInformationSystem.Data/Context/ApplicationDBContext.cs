@@ -53,6 +53,8 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<Station> ECRType { get; set; }
         public virtual DbSet<ECRStatus> ECRStatus { get; set; }
 
+        public System.Data.Entity.DbSet<ManufacturingInformationSystem.Entities.Model.ProcessingStage> ProcessingStages { get; set; }
+
 
         //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
     }

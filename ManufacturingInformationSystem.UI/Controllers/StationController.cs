@@ -136,6 +136,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+
+
         [CustomAuthorize(Module = "StationManagement")]
         public JsonResult Delete(Guid Id)
         {

@@ -13,12 +13,20 @@ namespace ManufacturingInformationSystem.Entities.Model
     [Table("Station")]
     public class Station : IObjectState
     {
+        [Required]
         public Guid Id { get; set; }
         [StringLength(20)]
+
+        [Required]
         public string Name { get; set; }
+
+        [Required]
         [StringLength(20)]
         public string Caption { get; set; }
-        [StringLength(50)]
+
+        [Required]
+        [StringLength(12)]
+        [RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
         public string BarCode { get; set; }
         public bool IsActive { get; set; }
         [ForeignKey("ProcessingStage")]
@@ -26,6 +34,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual ProcessingStage ProcessingStage { get; set; }
 
         [ForeignKey("CreatedByUser")]
+        [Required]
         public Guid? CreatedBy { get; set; }
         public virtual ApplicationUser CreatedByUser { get; set; }
 
@@ -33,6 +42,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid? ModifiedBy { get; set; }
         public virtual ApplicationUser ModifiedByUser { get; set; }
 
+        [Required]
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
 
