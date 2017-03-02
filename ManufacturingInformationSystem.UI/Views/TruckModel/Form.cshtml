@@ -15,6 +15,7 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 @Html.Hidden("Id", Model.Id)
+                @Html.Hidden("Id",Guid.Empty)
                 <label for="Name">Name<span class="text-danger">*</span></label>
                 <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
                 @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
@@ -28,36 +29,26 @@
             </div>
         </div>
         <div class="col-xs-12 col-sm-3 col-md-4">
-            @*<div class="form-group">
-                <label for="OrderCode">Order Code<span class="text-danger">*</span></label>
-                <input type="text" name="OrderCode" parsley-trigger="change" required="" class="form-control" id="OrderCode" value="@Model.OrderCode" data-parsley-id="6">
-                @Html.ValidationMessageFor(q => q.OrderCode, "", htmlAttributes: new { @class = "text-danger" })
-            </div>*@
-
             <div class="form-group">
-                <label for="ECRType">ECR Type<span class="text-danger">*</span></label>
+                <label for="ECRType">Truck Model Category<span class="text-danger">*</span></label>
                 @Html.DropDownListFor(q => q.TruckModelCategoryId, _truckModelCategory, "--Select Truck Model Category--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModelCategory" })
                 @Html.ValidationMessageFor(q => q.TruckModelCategoryId, "The truck model category is required", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-6">
-            @*<div class="form-group">
-                <label for="Remarks">Additional Information</label>
-                @Html.TextAreaFor(q => q.AdditionalInfo, htmlAttributes: new { @placeholder = "Enter Additional Information", @class = "form-control", @rows="7" })
-                @Html.ValidationMessageFor(q => q.AdditionalInfo, "", htmlAttributes: new { @class = "text-danger" })
-            </div>*@
+        <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
-                <label for="Remarks">Additional Information</label>
-                @Html.TextAreaFor(q => q.TruckFamilyName, htmlAttributes: new { @placeholder = "Enter Truck Family Name", @class = "form-control", @rows = "7" })
+                <label for="Remarks">Family Name</label>
+                @Html.TextBoxFor(q => q.TruckFamilyName, htmlAttributes: new { @placeholder = "Enter Truck Family Name", @class = "form-control", @rows = "7" })
                 @Html.ValidationMessageFor(q => q.TruckFamilyName, "", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
-        <div class="col-xs-12 col-sm-12 col-md-6">
+        <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 <label for="isActive">Is Active</label>
-                <input type="checkbox" id="IsActive" class="form-check IsActive" @isActive />
+                <input type="checkbox" id="active" class="form-check IsActive" @isActive />
+                @Html.HiddenFor(q => q.IsActive)
             </div>
         </div>
     </div>

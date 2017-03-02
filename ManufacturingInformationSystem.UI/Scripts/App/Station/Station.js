@@ -14,7 +14,7 @@ window.app.Station = (function ($) {
     },
     initEvent = function () {
         $(document).on('click', '.createStation', fnCreate);
-        $(document).on('click', '.btnTruckModelEdit', fnEdit);
+        $(document).on('click', '.btnStationEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnDelete);
     },
     initUI = function () {
@@ -42,7 +42,7 @@ window.app.Station = (function ($) {
             "destroy": true,
             "responsive": true,
             "bServerSide": true,
-            "sAjaxSource": "/TruckModel/GetAllTruckModels",
+            "sAjaxSource": "/Station/GetAllStation",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
@@ -63,12 +63,12 @@ window.app.Station = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
-                 {
-                     "mData": 'OrderCode',
-                     "bSearchable": false,
-                     "bSortable": false,
-                     "aTargets": [3]
-                 },
+                   {
+                       "mData": 'MainStation',
+                       "bSearchable": false,
+                       "bSortable": false,
+                       "aTargets": [3]
+                   },
                 {
                     "mData": 'IsActive',
                     "bSearchable": false,
@@ -81,10 +81,16 @@ window.app.Station = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        return '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
-                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
-                                    //'<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                    //        + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button>';
+                        var button = '';
+                        button += '<button class="btn btn-primary no-border btnStationEdit" data-Id="' + data
+                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                        button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+
+                        button += '<button class="btn btn-primary no-border btnBarcode" data-Id="' + full.Barcode
+                                    + '" title="Barcode"><i class="fa fa-barcode"></i>&nbsp Barcode</button> ';
+
+                        return button;
                     }
                 }
             ],
@@ -121,12 +127,12 @@ window.app.Station = (function ($) {
     fnEdit = function (e) {
         e.preventDefault();
         var id = $(this).attr('data-Id');
-        var url = "/TruckModel/Edit/" + id;
+        var url = "/Station/Edit/" + id;
         window.location.href = url;
     },
     fnDelete = function (e) {
         e.preventDefault();
-        var url = '/TruckModel/Delete';
+        var url = '/Station/Delete';
         var id = $(this).attr("data-Id");
         swal({
             text: "Are you sure you want to delete this item?",
@@ -139,12 +145,12 @@ window.app.Station = (function ($) {
         }).then(function (isConfirm) {
             $.ajax({
                 type: 'POST',
-                url: '/TruckModel/Delete/' + id,
+                url: '/Station/Delete/' + id,
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
                 message = response.message;
-                
+
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
                 swal({
                     text: message,
@@ -154,7 +160,8 @@ window.app.Station = (function ($) {
                     closeOnConfirm: response
                 }).then(function (isConfirm) {
                     if (response.success) {
-                        window.location.href = "/TruckModel/Index";
+                        //window.location.href = "/Station/Index";
+                        refreshGrid();
                     }
                 });
             }).fail(function (err) {

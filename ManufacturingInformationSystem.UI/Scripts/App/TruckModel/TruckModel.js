@@ -64,7 +64,7 @@ window.app.truckModel = (function ($) {
                     "aTargets": [2]
                 },
                  {
-                     "mData": 'OrderCode',
+                     "mData": 'Category',
                      "bSearchable": false,
                      "bSortable": false,
                      "aTargets": [3]
@@ -82,9 +82,9 @@ window.app.truckModel = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         return '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
-                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
-                                    //'<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                    //        + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button>';
+                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ' +
+                                    '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                            + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button>';
                     }
                 }
             ],
@@ -154,7 +154,8 @@ window.app.truckModel = (function ($) {
                     closeOnConfirm: response
                 }).then(function (isConfirm) {
                     if (response.success) {
-                        window.location.href = "/TruckModel/Index";
+                        //window.location.href = "/TruckModel/Index";
+                        refreshGrid();
                     }
                 });
             }).fail(function (err) {
