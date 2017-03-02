@@ -67,6 +67,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [StringLength(50)]
         public string MFGNotes { get; set; }
 
+        [StringLength(50)]
         public string BarcodeNumber { get; set; }
 
         [ForeignKey("CurrentStation")]
