@@ -84,14 +84,6 @@
     <Compile Include="Migrations\201703020656510_BlackListPasscode.Designer.cs">
       <DependentUpon>201703020656510_BlackListPasscode.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201703020442148_MakeFiledsOfStationRequired.cs" />
-    <Compile Include="Migrations\201703020442148_MakeFiledsOfStationRequired.Designer.cs">
-      <DependentUpon>201703020442148_MakeFiledsOfStationRequired.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201703020451221_MakeFieldOfTruckModelRequired.cs" />
-    <Compile Include="Migrations\201703020451221_MakeFieldOfTruckModelRequired.Designer.cs">
-      <DependentUpon>201703020451221_MakeFieldOfTruckModelRequired.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -132,12 +124,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703020656510_BlackListPasscode.resx">
       <DependentUpon>201703020656510_BlackListPasscode.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201703020442148_MakeFiledsOfStationRequired.resx">
-      <DependentUpon>201703020442148_MakeFiledsOfStationRequired.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201703020451221_MakeFieldOfTruckModelRequired.resx">
-      <DependentUpon>201703020451221_MakeFieldOfTruckModelRequired.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
