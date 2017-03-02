@@ -88,7 +88,9 @@
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IApplicationUserTypeRepository.cs" />
     <Compile Include="Repositories\IECRTypeRepository.cs" />
+    <Compile Include="Repositories\IProcessingStage.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />
+    <Compile Include="Repositories\ITruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\ITruckModelRepository.cs" />
     <Compile Include="Repositories\IUserTypeRepository.cs" />
     <Compile Include="Repositories\IApplicationUserRoleRepository.cs" />

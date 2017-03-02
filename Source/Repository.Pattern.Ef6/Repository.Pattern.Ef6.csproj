@@ -81,7 +81,9 @@
     <Compile Include="Repositories\ApplicationRoleModuleRepository.cs" />
     <Compile Include="Repositories\ApplicationUserTypeRepository.cs" />
     <Compile Include="Repositories\ECRTypeRepository.cs" />
+    <Compile Include="Repositories\ProcessingStageRepository.cs" />
     <Compile Include="Repositories\StationRepository.cs" />
+    <Compile Include="Repositories\TruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\TruckModelRepository.cs" />
     <Compile Include="Repositories\UserTypeRepository.cs" />
     <Compile Include="Repositories\ApplicationUserRoleRepository.cs" />
