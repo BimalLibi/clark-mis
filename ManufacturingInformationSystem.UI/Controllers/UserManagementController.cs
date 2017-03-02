@@ -24,15 +24,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IUserManagementService _userManagementService;
         private readonly ISendEmailService _sendEmailService;
         private readonly IRoleManagementService _roleManagementService;
+        private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         public UserManagementController(IAuthenticationHelper authenticationHelper,
             IUserManagementService userManagementService,
             ISendEmailService sendEmailService,
-            IRoleManagementService roleManagementService)
+            IRoleManagementService roleManagementService,
+            IBlacklistPasscodeService blacklistPasscodeService)
         {
             _authenticationHelper = authenticationHelper;
             _userManagementService = userManagementService;
             _sendEmailService = sendEmailService;
             _roleManagementService = roleManagementService;
+            _blacklistPasscodeService = blacklistPasscodeService;
         }
         //
         // GET: /UserManagement/
@@ -289,6 +292,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var passCode = new string(Enumerable.Repeat(chars, 5)
               .Select(s => s[random.Next(s.Length)]).ToArray());
+
+            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == Int32.Parse(passCode)).ToList();
+
+            if (isBlackListed.Count > 0)
+            {
+                this.GeneratePassCode(id);
+            }
 
             var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == Crypto.HashPassword(passCode) && q.Id != Guid.Parse(id)).ToList();
 
