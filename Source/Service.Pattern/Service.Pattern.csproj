@@ -80,10 +80,16 @@
     <Compile Include="Service\CommonService\ICommonService.cs" />
     <Compile Include="Service\LookUp\ILookUpService.cs" />
     <Compile Include="Service\LookUp\LookUpService.cs" />
+    <Compile Include="Service\ProcessiongStage\IProcessingStageService.cs" />
+    <Compile Include="Service\ProcessiongStage\ProcessingStageService.cs" />
     <Compile Include="Service\RoleManagement\IRoleManagementService.cs" />
     <Compile Include="Service\RoleManagement\RoleManagementService.cs" />
     <Compile Include="Service\ProcessiongStage\IProcessingStageService.cs" />
     <Compile Include="Service\ProcessiongStage\ProcessingStageService.cs" />
+    <Compile Include="Service\Station\IStationService.cs" />
+    <Compile Include="Service\Station\StationService.cs" />
+    <Compile Include="Service\TruckModelCategory\ITruckModelCategoryService.cs" />
+    <Compile Include="Service\TruckModelCategory\TruckModelCategoryService.cs" />
     <Compile Include="Service\Station\IStationService.cs" />
     <Compile Include="Service\Station\StationService.cs" />
     <Compile Include="Service\TruckModelCategory\ITruckModelCategoryService.cs" />

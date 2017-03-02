@@ -215,7 +215,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var passcode = "14245";
                     if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
                     {
-                        passcode = this.GeneratePassCode();
+                        passcode = this.GeneratePassCode(id.ToString());
                     }
 
                     query = this._userManagementService.CreatePassCode(id, Crypto.HashPassword(passcode));
@@ -282,7 +282,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
               .Select(s => s[random.Next(s.Length)]).ToArray());
         }
 
-        public string GeneratePassCode()
+        public string GeneratePassCode(string id)
         {
             const string chars = "0123456789";
             var random = new Random();
@@ -290,11 +290,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var passCode = new string(Enumerable.Repeat(chars, 5)
               .Select(s => s[random.Next(s.Length)]).ToArray());
 
-            var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == Crypto.HashPassword(passCode)).ToList();
+            var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == Crypto.HashPassword(passCode) && q.Id != Guid.Parse(id)).ToList();
 
             if (passcodeExist.Count > 0)
             {
-                this.GeneratePassCode();
+                this.GeneratePassCode(id);
             }
 
             return passCode;

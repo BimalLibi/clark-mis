@@ -25,7 +25,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string Caption { get; set; }
 
         [Required]
-        [StringLength(12)]
+        [StringLength(50)]
         [RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
         public string BarCode { get; set; }
         public bool IsActive { get; set; }

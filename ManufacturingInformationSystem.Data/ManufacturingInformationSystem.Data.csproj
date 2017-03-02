@@ -70,6 +70,10 @@
     <Compile Include="Migrations\201703010634525_Initial Migration.Designer.cs">
       <DependentUpon>201703010634525_Initial Migration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703020656510_BlackListPasscode.cs" />
+    <Compile Include="Migrations\201703020656510_BlackListPasscode.Designer.cs">
+      <DependentUpon>201703020656510_BlackListPasscode.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201703020442148_MakeFiledsOfStationRequired.cs" />
     <Compile Include="Migrations\201703020442148_MakeFiledsOfStationRequired.Designer.cs">
       <DependentUpon>201703020442148_MakeFiledsOfStationRequired.cs</DependentUpon>
@@ -109,6 +113,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201703010634525_Initial Migration.resx">
       <DependentUpon>201703010634525_Initial Migration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703020656510_BlackListPasscode.resx">
+      <DependentUpon>201703020656510_BlackListPasscode.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703020442148_MakeFiledsOfStationRequired.resx">
       <DependentUpon>201703020442148_MakeFiledsOfStationRequired.cs</DependentUpon>

@@ -47,11 +47,12 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<ApplicationModule> ApplicationModule { get; set; }
         public virtual DbSet<ApplicationRoleModule> ApplicationRoleModule { get; set; }
         public virtual DbSet<ApplicationUserModule> ApplicationUserModule { get; set; }
-        public virtual DbSet<UserType> UserType { get; set; }
-        public virtual DbSet<ApplicationUserType> ApplicationUserType { get; set; }
+        //public virtual DbSet<UserType> UserType { get; set; }
+        //public virtual DbSet<ApplicationUserType> ApplicationUserType { get; set; }
         public virtual DbSet<TruckModel> TruckModel { get; set; }
         public virtual DbSet<Station> ECRType { get; set; }
         public virtual DbSet<ECRStatus> ECRStatus { get; set; }
+        public virtual DbSet<BlacklistPasscode> BlacklistPasscode { get; set; }
 
         public System.Data.Entity.DbSet<ManufacturingInformationSystem.Entities.Model.ProcessingStage> ProcessingStages { get; set; }
 
