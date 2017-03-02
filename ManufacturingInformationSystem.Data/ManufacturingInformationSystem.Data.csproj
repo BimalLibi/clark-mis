@@ -88,6 +88,10 @@
     <Compile Include="Migrations\201703020955357_AddProjectSheetAndRelatedTable.Designer.cs">
       <DependentUpon>201703020955357_AddProjectSheetAndRelatedTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703021226451_AddNewFieldInProjectSheet.cs" />
+    <Compile Include="Migrations\201703021226451_AddNewFieldInProjectSheet.Designer.cs">
+      <DependentUpon>201703021226451_AddNewFieldInProjectSheet.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -131,6 +135,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703020955357_AddProjectSheetAndRelatedTable.resx">
       <DependentUpon>201703020955357_AddProjectSheetAndRelatedTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703021226451_AddNewFieldInProjectSheet.resx">
+      <DependentUpon>201703021226451_AddNewFieldInProjectSheet.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
