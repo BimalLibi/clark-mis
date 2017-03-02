@@ -10,7 +10,7 @@ window.app.StationCreate = (function ($) {
         initUI();
     },
     initEvent = function () {
-        
+
     },
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
@@ -28,25 +28,13 @@ window.app.StationCreate = (function ($) {
         }
         var isActive = $('#active').prop('checked');
         $('#IsActive').val(isActive);
-        //var model = {
-        //    Id: $("#Id").val(),
-        //    Name: $("#Name").val(),
-        //    Caption: $("#Caption").val(),
-        //    OrderCode: $("#OrderCode").val(),
-        //    IsActive: isActive,
-        //    AdditionalInfo: $("#AdditionalInfo").val()
-        //};
-
         $.ajax({
             type: 'POST',
             url: '/Station/Save',
-            //contentType: "application/json; charset=utf-8",
-            //data: JSON.stringify(model),
             data: form.serialize()
-           // dataType: "json"
         }).done(function (response) {
             message = response.message;
-            
+
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             swal({
                 text: message,
@@ -56,7 +44,7 @@ window.app.StationCreate = (function ($) {
                 closeOnConfirm: response
             }).then(function (isConfirm) {
                 if (response.success) {
-                    window.location.href = "/TruckModel/Index";
+                    window.location.href = "/Station/Index";
                 }
             });
         }).fail(function (err) {

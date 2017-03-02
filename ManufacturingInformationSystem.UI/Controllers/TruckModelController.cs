@@ -81,7 +81,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Id = c.Id,
                 Name = c.Name,
                 Caption = c.Caption,
-                IsActive = c.IsActive
+                IsActive = c.IsActive,
+                Category=c.TruckModelCategory.Caption
             });
             return Json(new
             {
@@ -107,6 +108,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Edit(Guid id)
         {
             var query = this._truckModelService.GetById(id);
+            ViewBag.TruckModelCategory = new SelectList(_truckMCService.GetAllCategory(), "Id", "Caption");
             ViewBag.Title = "Edit Truck Model";
             return View("Form", query);
         }

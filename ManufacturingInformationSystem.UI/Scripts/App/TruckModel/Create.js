@@ -27,27 +27,29 @@ window.app.truckModelCreate = (function ($) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
 
+        var isActive = $('#active').prop('checked');
+        $('#IsActive').val(isActive);
         var form = $("#TruckModelForm");
         if (!form.valid()) {
             return;
         }
 
-        var isActive = $('#IsActive').prop('checked');
-        var model = {
-            Id: $("#Id").val(),
-            Name: $("#Name").val(),
-            Caption: $("#Caption").val(),
-            OrderCode: $("#OrderCode").val(),
-            IsActive: isActive,
-            AdditionalInfo: $("#AdditionalInfo").val()
-        };
+        //var isActive = $('#IsActive').prop('checked');
+        //var model = {
+        //    Id: $("#Id").val(),
+        //    Name: $("#Name").val(),
+        //    Caption: $("#Caption").val(),
+        //    OrderCode: $("#OrderCode").val(),
+        //    IsActive: isActive,
+        //    AdditionalInfo: $("#AdditionalInfo").val()
+        //};
 
         $.ajax({
             type: 'POST',
             url: '/TruckModel/Save',
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(model),
-            dataType: "json"
+            //contentType: "application/json; charset=utf-8",
+            data: form.serialize(), //JSON.stringify(model),
+            //dataType: "json"
         }).done(function (response) {
             message = response.message;
             

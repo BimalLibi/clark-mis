@@ -9,12 +9,14 @@
     }
     var _processingStage = (IEnumerable<SelectListItem>)ViewBag.ProcessingStage;
 }
-<h1>Add/Edit Truck Model</h1>
+<h1>Add/Edit Station</h1>
 <form id="StationForm" data-parsley-validate="" novalidate="" class="form-container filter-container">
     <div class="row">
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 @Html.Hidden("Id", Model.Id)
+                @Html.Hidden("CreatedBy",Guid.Empty)
+
                 <label for="Name">Name<span class="text-danger">*</span></label>
                 <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
                 @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
@@ -30,26 +32,24 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 <label for="Caption">Barcode<span class="text-danger">*</span></label>
-                @*<input data-val="true" data-val-length="The field BarCode must be a string with a maximum length of 50."
-                       data-val-length-max="12" data-val-regex="Please enter only aplha numeric characters"
-                       data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" id="BarCode"
-                       parsley-trigger="change" value="@Model.BarCode" data-parsley-id="6"
-                       name="BarCode" type="text" class="form-control" />*@
-                @Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})
+                @*@Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})*@
+
+                <input class="form-control" data-val="true" data-val-length="Length of barcode must be 12"
+                       data-val-length-max="12" data-val-length-min="12" data-val-regex="Please enter only aplhanumeric characters" data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text" value="">
                 @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
 
     </div>
     <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-6">
+        <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
-                <label for="ECRType">Processign Stage<span class="text-danger">*</span></label>
-                @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Processing Stage--", new { @class = "form-control type-dropdown", @id = "Processing Stage" })
-                @Html.ValidationMessageFor(q => q.ProcessingStageId, "The processing stage is required", htmlAttributes: new { @class = "text-danger" })
+                <label>Main Station<span class="text-danger">*</span></label>
+                @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "form-control type-dropdown", @id = "ProcessingStage" })
+                @Html.ValidationMessageFor(q => q.ProcessingStageId, "Main station is required", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
-        <div class="col-xs-12 col-sm-12 col-md-6">
+        <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 <label for="active">Is Active</label>
                 <input type="checkbox" id="active" class="form-check IsActive" @isActive />

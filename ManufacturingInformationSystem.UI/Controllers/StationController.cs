@@ -30,7 +30,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
         //
         // GET: /Station/
-        //[CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "StationManagement")]
         public ActionResult Index()
         {
             ViewBag.Title = "Station";
@@ -38,8 +38,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        //[CustomAuthorize(Module = "StationManagement")]
-        public JsonResult GetAllTruckModels(jQueryDataTableParamModel param)
+        [CustomAuthorize(Module = "StationManagement")]
+        public JsonResult GetAllStation(jQueryDataTableParamModel param)
         {
             var station = this._stationService.GetAllStation();
             IQueryable<Station> filteredStation;
@@ -78,19 +78,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Id = c.Id,
                 Name = c.Name,
                 Caption = c.Caption,
-                IsActive = c.IsActive
+                IsActive = c.IsActive,
+                Barcode=c.BarCode,
+                MainStation=c.ProcessingStage.Caption
             });
             return Json(new
             {
                 param.sEcho,
                 iTotalRecords = station.Count(),
                 iTotalDisplayRecords = filteredStation.Count(),
-                aaData = result,
+                aaData = result.ToList(),
             }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpGet]
-       // [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "StationManagement")]
         public ActionResult Create()
         {
             Station obj = new Station();
@@ -100,21 +102,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        //[CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "StationManagement")]
         public ActionResult Edit(Guid id)
         {
             var query = this._stationService.GetById(id);
+            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage(), "Id", "Caption");
+            ViewBag.Title = "Station";
             ViewBag.Title = "Edit Station";
             return View("Form", query);
         }
 
         [HttpPost]
-        //[CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "StationManagement")]
         public JsonResult Save(Station model)
         {
             var result = new ValidationDTO();
             if (!ModelState.IsValid)
             {
+                foreach (ModelState modelState in ViewData.ModelState.Values)
+                {
+                    foreach (ModelError error in modelState.Errors)
+                    {
+                        var err = error.ErrorMessage;
+                    }
+                }
                 result.Message = "Please enter all the required(*) fields.";
                 return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
@@ -135,8 +146,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
-
-
 
         [CustomAuthorize(Module = "StationManagement")]
         public JsonResult Delete(Guid Id)

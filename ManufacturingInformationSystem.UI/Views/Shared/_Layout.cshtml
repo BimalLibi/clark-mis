@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- App title -->
-    <title>@ViewBag.Title - Clark ECR System</title>
+    <title>@ViewBag.Title - Clark Manufacturing Information System</title>
 
     <!-- App Favicon -->
     <link rel="shortcut icon" href="~/content/img/favicon.ico">
@@ -88,22 +88,15 @@
                             </a>
                         </li>
                     }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRStatus"))
-                    {
-                        <li class="has_sub" id="status">
-                            <a href="/ECRStatus/Index" class="w waves-effect parentMenu">
-                                <i class="fa fa-tasks" aria-hidden="true"></i><span> ECR Status </span>
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRType"))
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
                     {
                         <li class="has_sub" id="truck">
-                            <a href="/ECRType/Index" class="w waves-effect parentMenu">
+                            <a href="/Station/Index" class="w waves-effect parentMenu">
                                 <i class="truck-model">
-                                    <img class="sidebar-forklift-img" src="~/Content/img/icon-ECR-type.svg" />
-                                    <img class="sidebar-forklift-img-active" src="~/Content/img/icon-ECR-type-hover.svg" />
-                                </i><span> ECR Type </span>
+                                    @*<img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                                    <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />*@
+                                </i>
+                                <span> Station Management </span>
                             </a>
                         </li>
                     }
@@ -128,32 +121,9 @@
         </nav>
         <div class="main-content">
             <div class="member-navigation text-center row">
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECR"))
-                {
-                    <a href="/ECR/Index" id="ecr"><img src="../../Content/img/dashboard-icons/Engineering-change-request.svg" alt=""><span>ECR</span></a>}
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRReview"))
-                {<a href="/ECRReview/Index" id="ecrreview"><img src="../../Content/img/dashboard-icons/ECR-request-review.svg" alt=""><span>ECR Review</span></a>
-                }
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECO"))
-                {
-                    <a href="/ECO/Index" id="eco"><img src="../../Content/img/dashboard-icons/ECR-change-order.svg" alt=""><span>ECO</span></a>
-                }
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("CloseECO"))
-                {
-                    <a href="/CloseECO/Index" id="closeeco"><img src="../../Content/img/dashboard-icons/close-ECR-change-order.svg" alt=""><span>Close ECO</span></a>
-                }
+    
                 <div class="dropdown">
-                    <a href="/ECRReport/Index" class="dropbtn" id="report"><img src="../../Content/img/dashboard-icons/ECR-change-request-report.svg" alt=""><span>ECR Report</span></a>
-                    <div class="dropdown-content">
-                        <a href="/ECRReport/ECRByRequestor"><span>ECR Requestor</span></a>
-                        <a href="/ECRReport/ECRByKeyword"><span>ECR Keyword</span></a>
-                        <a href="/ECRReport/ECRProcessByEngineers"><span>ECR Process Engineer</span></a>
-                        <a href="/ECRReport/ECOEffectiveDateReport"><span>ECO Effectivity Date</span></a>
-                        <a href="/ECRReport/AssignedEngineerToECR"><span>Assigned Engineer To ECR Report</span></a>
-                        <a href="/ECRReport/AllOpenECR"><span>All Open ECR</span></a>
-                        <a href="/ECRReport/ECRWithOutReviewDate"><span>ECR With Out Review Date</span></a>
-                        <a href="/ECRReport/ReadyToCloseECO"><span>Ready To Close ECO</span></a>
-                    </div>
+
                 </div>
             </div>
             @RenderBody()
@@ -164,7 +134,7 @@
             <div class="container"> </div>
         </div>
         <div class="copyright">
-            <div class="copyright-text"> © @DateTime.Now.Year.ToString() Clark ECR System</div>
+            <div class="copyright-text"> © @DateTime.Now.Year.ToString() Clark Manufacturing Information System</div>
         </div>
     </footer>
 

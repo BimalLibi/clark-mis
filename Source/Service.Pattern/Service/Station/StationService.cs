@@ -135,7 +135,12 @@ namespace Service.Pattern.Service
                 res.Message = "Barcode field is required";
                 return res;
             }
-
+            if (_stationRepository.TableAsNoTracking.Where(q=>q.Id!=entity.Id && q.BarCode==entity.BarCode).Any())
+            {
+                res.Output = false;
+                res.Message = "Barcode cannot be duplicate";
+                return res;
+            }
             if (entity.ProcessingStageId==Guid.Empty)
             {
                 res.Output = false;
