@@ -88,6 +88,8 @@
     <Compile Include="Service\BlacklistPasscode\BlacklistPasscodeService.cs" />
     <Compile Include="Service\Station\IStationService.cs" />
     <Compile Include="Service\Station\StationService.cs" />
+    <Compile Include="Service\ProjectSheet\IProjectSheetService.cs" />
+    <Compile Include="Service\ProjectSheet\ProjectSheetService.cs" />
     <Compile Include="Service\TruckModelCategory\ITruckModelCategoryService.cs" />
     <Compile Include="Service\TruckModelCategory\TruckModelCategoryService.cs" />
     <Compile Include="Service\TruckModel\ITruckModelService.cs" />
