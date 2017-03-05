@@ -43,6 +43,23 @@
         </section>
     </section>
 
+    <table>
+        <thead>
+            <tr>
+                <th>Classline<span data-bind="text: totalHVLines"></span></th>
+                <th>Project Number</th>
+            </tr>
+        </thead>
+        <!-- Todo: Generate table body -->
+        <tbody data-bind="foreach: setGoals">
+            <tr>
+                <td data-bind="text: classLine"></td>
+                <td data-bind="text: projectNumber"></td>
+            </tr>
+        </tbody>
+    </table>
+
+
     <script src="~/Scripts/jquery-1.10.2.min.js"></script>
     <script src="~/Scripts/knockout-3.4.1.js"></script>
     <script src="~/Scripts/velocity.min.js"></script>
@@ -50,7 +67,9 @@
     @*<script src="~/Scripts/vmd.min.js"></script>*@
     <script src="~/Scripts/App/Common/array.js"></script>
     <script>
-        $(function () {          
+        $(function () {
+                       
+
             var setGoals = [];
             setGoals.push({
                 classLine: "HV Line",
@@ -113,6 +132,26 @@
                 classLine: "Class3 Line",
                 projectNumber: "123456D"
             });
+
+
+            function setGoalModel(setGoalObject) {
+                var self = this;
+                self.classLine = setGoalObject.classLine;
+                self.projectNumber = setGoalObject.projectNumber;
+            }
+
+            // Overall viewmodel for this screen, along with initial state
+            function PlannedSetGoalsViewModel() {
+                var self = this;
+
+                // Editable data
+                self.setGoals = setGoals = ko.observableArray(setGoals);
+                self.totalHVLines = ko.computed(function () {
+                    return self.setGoals().length;
+                });
+            }
+
+            ko.applyBindings(new PlannedSetGoalsViewModel());
              
             var pageSize = 3;
             var pageIndex = 1;
@@ -121,14 +160,15 @@
             function renderElement() {
                 var startIndex = pageSize * (pageIndex - 1);
                 var endIndex = startIndex + pageSize - 1;
-                totalPages = setGoals.filter(function (el) { return el["classLine"] === "HV Line" }).length;
+                var setGoalsLocal = ko.toJS(setGoals);
+                totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "HV Line" }).length;
 
-                if(setGoals.filter(function (el) { return el["classLine"] === "LV Line" }).length > totalPages) {
-                    totalPages = setGoals.filter(function (el) { return el["classLine"] === "LV Line" }).length;
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "LV Line" }).length > totalPages) {
+                    totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "LV Line" }).length;
                 }
 
-                if(setGoals.filter(function (el) { return el["classLine"] === "Class3 Line" }).length > totalPages) {
-                    totalPages = setGoals.filter(function (el) { return el["classLine"] === "Class3 Line" }).length;
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "Class3 Line" }).length > totalPages) {
+                    totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "Class3 Line" }).length;
                 }
 
                 if (totalPages % pageSize == 0) {
@@ -140,21 +180,21 @@
                 var setGoalsLineWise = [];
                 setGoalsLineWise.push({
                     lineName: "hvline",
-                    items: setGoals.filter(function (el) { return el["classLine"] === "HV Line" }).filter(function (e, i) {
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "HV Line" }).filter(function (e, i) {
                         return i >= startIndex && i <= endIndex;
                     })
                 });
 
                 setGoalsLineWise.push({
                     lineName: "lvline",
-                    items: setGoals.filter(function (el) { return el["classLine"] === "LV Line" }).filter(function (e, i) {
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "LV Line" }).filter(function (e, i) {
                         return i >= startIndex && i <= endIndex;
                     })
                 });
 
                 setGoalsLineWise.push({
                     lineName: "class3line",
-                    items: setGoals.filter(function (el) { return el["classLine"] === "Class3 Line" }).filter(function (e, i) {
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "Class3 Line" }).filter(function (e, i) {
                         return i >= startIndex && i <= endIndex;
                     })
                 });
