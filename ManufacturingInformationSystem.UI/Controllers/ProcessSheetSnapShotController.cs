@@ -14,5 +14,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             return View();
         }
+
+        public ActionResult Velocity()
+        {
+            return View("VelocityKO");
+        }
 	}
 }
