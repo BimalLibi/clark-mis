@@ -83,6 +83,9 @@
     <Compile Include="Repositories\ECRTypeRepository.cs" />
     <Compile Include="Repositories\ProcessingStageRepository.cs" />
     <Compile Include="Repositories\BlacklistPasscodeRepository.cs" />
+    <Compile Include="Repositories\JobCardRepository.cs" />
+    <Compile Include="Repositories\ProductionOrdersStatusRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetStationScanLogRepository.cs" />
     <Compile Include="Repositories\StationRepository.cs" />
     <Compile Include="Repositories\TruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\ProjectSheetRepository.cs" />

@@ -74,7 +74,7 @@ namespace Service.Pattern.Service
                 result.Output = false;
                 result.Message = ex.Message;
                 return result;
-            }            
+            }
         }
 
         public ValidationDTO Edit(ProjectSheet entity)
@@ -87,10 +87,36 @@ namespace Service.Pattern.Service
                 {
                     var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
 
+                    //update only manual Entry fields
+                   // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
+                    model.PlannedSetDate = entity.PlannedSetDate;
+                    model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    model.ProductionCompleteDate = entity.ProductionCompleteDate;
+                    model.ProjectCloseDate = entity.ProjectCloseDate;
+                    //model.TruckModelId = entity.TruckModelId;
+                    model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                    model.JobCardId = entity.JobCardId;
+                    model.BarcodeNumber = entity.BarcodeNumber;
+                    //model.CurrentStationId = entity.CurrentStationId;
+                    //model.CurrentStationDate = entity.CurrentStationDate;
+                    model.Notes = entity.Notes;
+                    model.MFGNotes = entity.MFGNotes;
+                    model.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    model.ModifiedDate = DateTime.Now;
+
                     _projectSheetRepository.Update(model);
 
-                    result.Output = _unitOfWork.Commit();
-                    result.Message = "Projectsheet successfully updated";
+                    var ok = _unitOfWork.Commit();
+                    if (ok)
+                    {
+                        result.Output = ok;
+                        result.Message = "Projectsheet successfully updated";
+                    }
+                    else
+                    {
+                        result.Output = ok;
+                        result.Message = "Projectsheet cannot be updated";
+                    }
                 }
 
                 return result;

@@ -88,8 +88,11 @@
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IApplicationUserTypeRepository.cs" />
     <Compile Include="Repositories\IECRTypeRepository.cs" />
-    <Compile Include="Repositories\IProcessingStage.cs" />
+    <Compile Include="Repositories\IProjectSheetStationScanLogRepository.cs" />
+    <Compile Include="Repositories\IProcessingStageRepository.cs" />
     <Compile Include="Repositories\IBlacklistPasscodeRepository.cs" />
+    <Compile Include="Repositories\IJobCardRepository.cs" />
+    <Compile Include="Repositories\IProductionOrdersStatusRepository.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />
     <Compile Include="Repositories\ITruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\IProjectSheetRepository.cs" />

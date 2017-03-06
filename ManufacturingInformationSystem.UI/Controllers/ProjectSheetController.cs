@@ -1,0 +1,266 @@
+﻿using ManufacturingInformationSystem.Entities.Model;
+using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.Models;
+using Repository.Pattern.Infrastructure.Core;
+using Service.Pattern.Service;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Web;
+using System.Web.Mvc;
+using ManufacturingInformationSystem.UI.Utility;
+using ManufacturingInformationSystem.Entities.DTOModel;
+
+namespace ManufacturingInformationSystem.UI.Controllers
+{
+    public class ProjectSheetController : Controller
+    {
+
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IProjectSheetService _projectSheetService;
+        private readonly ITruckModelService _truckModelService;
+        private readonly IStationService _stationService;
+        private readonly ICommonService _commonService;
+        private readonly IProjectSheetStationScanLogService _projectSheetStationScanLogService;
+
+        public ProjectSheetController(IAuthenticationHelper authenticationHelper,
+            IProjectSheetService projectSheetService,
+            ITruckModelService truckModelService,
+            IStationService stationService,
+            ICommonService commonService,
+            IProjectSheetStationScanLogService projectSheetStationScanLogService
+)
+        {
+            _authenticationHelper = authenticationHelper;
+            _projectSheetService = projectSheetService;
+            _truckModelService = truckModelService;
+            _stationService = stationService;
+            _commonService = commonService;
+            _projectSheetStationScanLogService = projectSheetStationScanLogService;
+
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public ActionResult Index()
+        {
+
+
+            ViewBag.DateTypeList = new SelectList(this.GetDateTypeList(), "Key", "Value");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            return View();
+        }
+
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType=null, DateTime? from=null, DateTime? to=null, string currentStationIds=null, string projectNo=null, string truckModelIds=null)
+        {
+
+            param.sEcho = Request.Params["draw"];
+            param.iDisplayStart = Convert.ToInt32(Request.Params["start"]);
+            param.sSearch = Request.Params["search[value]"];
+            param.iDisplayLength = Convert.ToInt32(Request.Params["length"]);
+            var sortDirection = Request.Params["order[0][dir]"];
+
+            var projectSheet = this._projectSheetService.GetAllProjectSheet();
+            IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
+
+            if (!string.IsNullOrEmpty(currentStationIds))
+            {
+                var stationIds = currentStationIds.Split(',').Select(s => Guid.Parse(s)).ToList();
+                filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId));
+            }
+            else if (!string.IsNullOrEmpty(projectNo))
+            {
+                filteredProjectSheetList = projectSheet.Where(x => x.ProjectNumber == projectNo.Trim());
+            }
+            else if (!string.IsNullOrEmpty(truckModelIds))
+            {
+                var truckModels = truckModelIds.Split(',').Select(s => Guid.Parse(s)).ToList();
+                filteredProjectSheetList = projectSheet.Where(x => truckModels.Contains(x.TruckModelId));
+            }
+
+            if (!string.IsNullOrEmpty(dateType))
+            {
+                if (dateType.ToLower() == "importeddate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) <= DbFunctions.TruncateTime(from.Value));
+                    }
+                }
+                else if (dateType.ToLower() == "plannedsetdate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(from.Value));
+                    }
+                }
+                else if (dateType.ToLower() == "plannedofflinedate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(from.Value));
+                    }
+                }
+                else if (dateType.ToLower() == "actualsetdate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) <= DbFunctions.TruncateTime(from.Value));
+                    }
+                }
+                else if (dateType.ToLower() == "actualofflinedate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(from.Value));
+                    }
+                }
+            }
+
+            var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
+
+            Expression<Func<ProjectSheet, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.SequenceNumber.ToString() : c.SequenceNumber.ToString()
+                );
+
+            //var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+
+            var result = displayedProjectSheetList.Select(c => new
+            {
+                c.Id,
+                c.SequenceNumber,
+                c.ProjectNumber,
+                c.SerialNumber,
+                PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
+                ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
+                PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                ActualOfflineDate = c.ActualOfflineDate.HasValue ? c.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
+                ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
+                PromiseDate = c.PromiseDate != null ? c.PromiseDate.ToApplicationDateString() : string.Empty,
+                TruckModel = c.TruckModel.Caption,
+                c.SOLDFS,
+                c.EstimatedCost,
+                ProductionOrdersStatus = c.ProductionOrdersStatus.Caption,
+                JobCard = c.JobCard.Caption,
+                c.Notes,
+                c.MFGNotes,
+                c.BarcodeNumber,
+                CurrentStation = c.CurrentStation.Caption,
+                CurrentStationDate = c.CurrentStation != null ? c.CurrentStationDate.ToApplicationDateString() : string.Empty
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = projectSheet.Count(),
+                iTotalDisplayRecords = filteredProjectSheetList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public ActionResult Edit(Guid Id)
+        {
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
+            ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
+
+            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
+            var _projectSheet = _projectSheetService.GetById(Id);
+            return View("Form", _projectSheet);
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        [HttpPost]
+        public JsonResult Save(ProjectSheet entity)
+        {
+            try
+            {
+                var result = new ValidationDTO();
+                if (!ModelState.IsValid)
+                {
+
+                    foreach (ModelState modelState in ViewData.ModelState.Values)
+                    {
+                        foreach (ModelError error in modelState.Errors)
+                        {
+                            var err = error.ErrorMessage;
+                        }
+                    }
+                    result.Message = "Please enter all the required(*) fields.";
+                    return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+
+                result = _projectSheetService.Edit(entity);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." });
+            }
+        }
+
+        private List<dynamic> GetDateTypeList()
+        {
+            List<dynamic> dateTypeList = new List<dynamic>();
+            dateTypeList.Add(new
+            {
+                Key = "ImportedDate",
+                Value = "Imported Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "PlannedSetDate",
+                Value = "Planned Set Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "PlannedOfflineDate",
+                Value = "Planned Offline Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "Actual Set Date",
+                Value = "Actual Offline Date"
+            });
+            return dateTypeList;
+        }
+    }
+}
