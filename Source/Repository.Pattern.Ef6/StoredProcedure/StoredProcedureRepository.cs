@@ -77,5 +77,54 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+
+        public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd)
+        {
+            totalCount=0;
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "Sp_GetProjectFromBAAN";
+
+            var parameters = new List<SqlParameter>();
+
+            DataTable _projectNumberList = new DataTable() { Columns = { "StringValue" } };
+
+            if (projectNumberList != null && projectNumberList.Count > 0)
+            {
+                projectNumberList.ForEach(value => _projectNumberList.Rows.Add(value));
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "projectNumberList",
+                    Value = _projectNumberList
+                });
+            }
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "rowStart",
+                Value = rowStart
+            });
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "rowEnd",
+                Value = rowEnd
+            });
+            var totalCountParameter = new SqlParameter()
+            {
+                ParameterName = "totalCount",
+                Value = totalCount,
+                Direction = ParameterDirection.Output
+            };
+            cmd.Parameters.AddRange(parameters.ToArray());
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProjectImported>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                totalCount = Convert.ToInt32(totalCountParameter.Value);
+                return result;
+            }
+        }
     }
 }

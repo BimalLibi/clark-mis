@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "ImportProject";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-sm-6">
+        <h1 class="page-title">Import Projects</h1>
+    </div>
+
+    @*<div class="col-sm-6 add-btn-container">
+        <a class="btn btn-success crea add-btn" href="#" title="Add New">
+            <i class="fa fa-plus"></i> @*Add Truck Model
+        </a>
+    </div>*@
+</div>
+
+<div class="row margin-zero">
+    <div class="col-sm-12 padding-zero datatable-group">
+        <div class="export-btn-group">
+            <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>
+        </div>
+        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+            <div class="col-md-12 table-responsive form-container">
+                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Project Number</th>
+                            <th>Serial Number</th>
+                            @*<th>Planned Set Date</th>
+                            <th>Actual Set Date</th>
+                            <th>Planned Offline Date</th>
+                            <th>Actual Offline Date</th>
+                            <th>Production Complete Date</th>
+                            <th>Project Close Date</th>
+                            <th>Promise Date</th>
+                            <th>Truck Model</th>
+                            <th>SOLD/FS</th>
+                            <th>Estimated Cost</th>
+                            <th>Production Orders Status</th>
+                            <th>Job Card</th>
+                            <th>Barcode</th>
+                            <th>Current Station</th>
+                            <th>Current Station Date</th>
+                            <th>Notes</th>
+                            <th>MFG Notes</th>*@
+                            <th>
+                                <input type="checkbox" class="select-all" />
+                                Select All
+                            
+                            
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/ProjectSheet/ImportProject.js"></script>
+}
+

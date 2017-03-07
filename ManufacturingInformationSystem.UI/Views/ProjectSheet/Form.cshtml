@@ -155,7 +155,8 @@
 
             <div class="form-group">
                 <label class="">Current Station</label>
-                @Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown", @required = "required", @id = "CurrentStation", @readonly = "readonly" })
+                @Html.TextBoxFor(model => model.CurrentStation.Caption, new { @class = "form-control", @readonly = "readonly" })
+                @*@Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown", @required = "required", @id = "CurrentStation", @readonly = "readonly" })*@
                 @Html.ValidationMessageFor(model => model.CurrentStationId, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -185,15 +186,11 @@
     <div class="row">
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
-                @*<input type="submit" value="Save" class="btn btn-primary" />*@
-                <div class="form-group text-right">
+
                     <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
                         Save
                     </button>
-                    <div>
-                        @Html.ActionLink("Cancel", "Index", "", new { @class = "btn btn-danger waves-effect btnCancel btn-uniform" })
-                    </div>
-                </div>
+                    @Html.ActionLink("Cancel", "Index", "", new { @class = "btn btn-danger waves-effect btnCancel btn-uniform" })
             </div>
         </div>
     </div>

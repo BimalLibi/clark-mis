@@ -7,7 +7,8 @@ if (!window.app) {
 
 window.app.projectSheet = (function ($) {
     var view = $('#table-list');
-    var viewStationScanLog = $('#scan-log');
+    var viewStationScanLog = $('#stationScanLog');
+    var viewStationLogTable = $('#table-scanlog-list');
 
     var onDocumentReady = function () {
         initEvent();
@@ -19,34 +20,13 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnDelete);
+        $(document).on('click', '.btnViewDetails', fnViewDetails);
     },
-    fnSearch = function (e) {
-        e.preventDefault();
 
-        var params = {};
-
-        params.dateType = $('#dateType').val();
-        params.from = $('#fromDate').val();
-        params.to = $('#toDate').val();
-        params.projectNo = $('#ProjectNo').val();
-        params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
-        params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
-        refreshGrid(params);
-        view.DataTable().draw();
-    },
-     fnReset = function (e) {
-         e.preventDefault();
-         $('#dateType').val('');
-         $('#fromDate').val('')
-         $('#toDate').val('')
-         $('#ProjectNo').val('');
-         $("#station").select2("val", "");
-         $("#truckModel").select2("val", "");
-
-     },
     initUI = function () {
         $(document).find(".datepicker").datepicker({
             format: applicationConfig.datePickerFormat,
+            //beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
 
@@ -61,6 +41,36 @@ window.app.projectSheet = (function ($) {
         var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null }
         refreshGrid(params);
     },
+    fnSearch = function (e) {
+            e.preventDefault();
+
+            var params = {};
+
+            params.dateType = $('#dateType').val();
+            params.from = $('#fromDate').val();
+            params.to = $('#toDate').val();
+            params.projectNo = $('#ProjectNo').val();
+            params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
+            params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+            refreshGrid(params);
+            view.DataTable().draw();
+        },
+    fnReset = function (e) {
+         e.preventDefault();
+         $('#dateType').val('');
+         $('#fromDate').val('')
+         $('#toDate').val('')
+         $('#ProjectNo').val('');
+         $("#station").select2("val", "");
+         $("#truckModel").select2("val", "");
+
+    },
+    fnViewDetails = function (e) {
+        e.preventDefault();
+        viewStationLogTable.find('tbody').empty();
+        fnStationScanLogData();
+        viewStationScanLog.modal();
+    }
     tableStyles = function () {
         $('.dataTables_filter input').addClass("input-small");
         $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
@@ -77,6 +87,7 @@ window.app.projectSheet = (function ($) {
             "bAutoWidth": false,
             "destroy": true,
             "responsive": true,
+            "bFilter": false,
             "bServerSide": true,
             'ajax': {
                 "url": "/ProjectSheet/GetAllProjectSheets",
@@ -212,9 +223,9 @@ window.app.projectSheet = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         return '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
-                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> '+
                         '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
-                                + '" title="View Details"><i class="fa fa-times"></i>&nbsp View Details</button>';
+                                + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button>';
                     }
                 }
             ],
@@ -225,11 +236,11 @@ window.app.projectSheet = (function ($) {
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            },
-            "createdRow": function (row, data, index) {
-                var pageInfo = table.page.info();
-                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-            }
+            }//,
+            //"createdRow": function (row, data, index) {
+            //    var pageInfo = table.page.info();
+            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            //}
         });
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
@@ -301,18 +312,18 @@ window.app.projectSheet = (function ($) {
         });
     },
     fnStationScanLogData = function () {
-        var table = viewStationScanLog.DataTable({
+        var table = viewStationLogTable.DataTable({
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
             "responsive": true,
             "bServerSide": true,
-            "sAjaxSource": "/ProjectSheet/GetStationScanLog",
+            "sAjaxSource": "/ProjectSheet/GetAllStationScanLog",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
-                    "mData": null,
+                    "mData": 'SequenceNumber',
                     "aTargets": [0],
                     "bSortable": false,
                     "bSearchable": false
