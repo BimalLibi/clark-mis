@@ -53,7 +53,7 @@ namespace Service.Pattern.Service
         public List<UserManagementDTO> GetAllUser()
         {
             List<UserManagementDTO> objUserManagements = new List<UserManagementDTO>();
-            var objUserMgmnt = this._storedProcedureRepository.UserManagement_ListOfUsers(this._authenticationHelper.LoggedInUserID);
+            var objUserMgmnt = this._storedProcedureRepository.UserManagement_ListOfUsers();
 
             //foreach (var item in objUserMgmnt)
             //{

@@ -19,5 +19,6 @@ namespace Service.Pattern.Service
         ValidationDTO Delete(Guid id);
         ValidationDTO CreateProjectSheet(List<ProjectImported> entity);
         List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take);
+        bool CheckProjectNumberExist(string projectNumber);
     }
 }

@@ -52,6 +52,20 @@ namespace Service.Pattern.Service
         {
             return _projectSheetRepository.Find(id);
         }
+
+        public bool CheckProjectNumberExist(string projectNumber)
+        {
+            bool exist = false;
+            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+
+            if (query.Count > 0)
+            {
+                exist = true;
+            }
+
+            return exist;
+        }
+
         public ValidationDTO Create(ProjectSheet entity)
         {
             var result = new ValidationDTO();
