@@ -155,7 +155,8 @@
 
             <div class="form-group">
                 <label class="">Current Station</label>
-                @Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown", @required = "required", @id = "CurrentStation", @readonly = "readonly" })
+                @Html.TextBoxFor(model => model.CurrentStation.Caption, new { @class = "form-control", @readonly = "readonly" })
+                @*@Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown", @required = "required", @id = "CurrentStation", @readonly = "readonly" })*@
                 @Html.ValidationMessageFor(model => model.CurrentStationId, "", new { @class = "text-danger" })
             </div>
         </div>
