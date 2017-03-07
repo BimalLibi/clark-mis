@@ -59,6 +59,8 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<ProductionOrdersStatus> ProductionOrdersStatus { get; set; }
         public DbSet<JobCard> JobCard { get; set; }
 
+        public DbSet<ProjectSheetStationScanLog> ProjectSheetStationScanLog { get; set; }
+
 
         //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
     }

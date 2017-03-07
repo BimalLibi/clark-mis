@@ -7,6 +7,7 @@ if (!window.app) {
 
 window.app.projectSheet = (function ($) {
     var view = $('#table-list');
+    var viewStationScanLog = $('#scan-log');
 
     var onDocumentReady = function () {
         initEvent();
@@ -31,16 +32,16 @@ window.app.projectSheet = (function ($) {
         params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
         params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
         refreshGrid(params);
-            view.DataTable().draw();
+        view.DataTable().draw();
     },
      fnReset = function (e) {
          e.preventDefault();
          $('#dateType').val('');
          $('#fromDate').val('')
-        $('#toDate').val('')
-        $('#ProjectNo').val('');
-        $("#station").select2("val", "");
-        $("#truckModel").select2("val", "");
+         $('#toDate').val('')
+         $('#ProjectNo').val('');
+         $("#station").select2("val", "");
+         $("#truckModel").select2("val", "");
 
      },
     initUI = function () {
@@ -212,8 +213,8 @@ window.app.projectSheet = (function ($) {
                     "mRender": function (data, type, full) {
                         return '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
                                     + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
-                                    //'<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
-                                    //        + '" title="View Details"><i class="fa fa-times"></i>&nbsp Delete</button>';
+                        '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
+                                + '" title="View Details"><i class="fa fa-times"></i>&nbsp View Details</button>';
                     }
                 }
             ],
@@ -298,6 +299,61 @@ window.app.projectSheet = (function ($) {
                 return false;
             });
         });
+    },
+    fnStationScanLogData = function () {
+        var table = viewStationScanLog.DataTable({
+            "bProcessing": false,
+            "sPagination": true,
+            "bAutoWidth": false,
+            "destroy": true,
+            "responsive": true,
+            "bServerSide": true,
+            "sAjaxSource": "/ProjectSheet/GetStationScanLog",
+            "pagingType": "simple_numbers",
+            "aoColumnDefs": [
+                {
+                    "mData": null,
+                    "aTargets": [0],
+                    "bSortable": false,
+                    "bSearchable": false
+                },
+                {
+                    "mData": 'StationName',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'ScannedDate',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [2]
+                }
+            ],
+            "fnDrawCallback": function (oSettings) {
+                $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+            },
+            "oLanguage": {
+                "sLengthMenu": "_MENU_ ",
+                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+            },
+            "createdRow": function (row, data, index) {
+                var pageInfo = table.page.info();
+                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            }
+        });
+        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+        table.on('search.dt', function () {
+            var regex = /\<(.*?)/;
+            var searchValue = table.search();
+            if (regex.test(searchValue)) {
+                $('.dataTables_filter input[type="search"]').val("");
+                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                table.search("");
+            }
+        });
+        tableStyles();
     };
     return {
         onDocumentReady: onDocumentReady,

@@ -96,6 +96,10 @@
     <Compile Include="Migrations\201703021229466_MakeStringlengthOfbarcode50.Designer.cs">
       <DependentUpon>201703021229466_MakeStringlengthOfbarcode50.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703070402372_AddNewTableProjectSheetStationScanLog.cs" />
+    <Compile Include="Migrations\201703070402372_AddNewTableProjectSheetStationScanLog.Designer.cs">
+      <DependentUpon>201703070402372_AddNewTableProjectSheetStationScanLog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -145,6 +149,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703021229466_MakeStringlengthOfbarcode50.resx">
       <DependentUpon>201703021229466_MakeStringlengthOfbarcode50.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703070402372_AddNewTableProjectSheetStationScanLog.resx">
+      <DependentUpon>201703070402372_AddNewTableProjectSheetStationScanLog.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

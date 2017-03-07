@@ -55,13 +55,13 @@ namespace Service.Pattern.Service
                 if (result.Output)
                 {
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
-                    entity.Id = Guid.NewGuid();
-                    entity.CreatedBy = loggedInUser;
-                    entity.CreatedDate = DateTime.Now;
-                    entity.ModifiedDate = DateTime.Now;
-                    entity.ModifiedBy = loggedInUser;
+                    //entity.Id = Guid.NewGuid();
+                    //entity.CreatedBy = loggedInUser;
+                    //entity.CreatedDate = DateTime.Now;
+                    //entity.ModifiedDate = DateTime.Now;
+                    //entity.ModifiedBy = loggedInUser;
 
-                    _projectSheetRepository.Insert(entity);
+                    _projectSheetStationScanLogRepository.Insert(entity);
 
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Projectsheet Successfully Created";
