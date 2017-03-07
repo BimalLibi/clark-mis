@@ -56,7 +56,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType=null, DateTime? from=null, DateTime? to=null, string currentStationIds=null, string projectNo=null, string truckModelIds=null)
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null)
         {
 
             param.sEcho = Request.Params["draw"];
@@ -216,7 +216,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = new ValidationDTO();
                 if (!ModelState.IsValid)
                 {
-
                     foreach (ModelState modelState in ViewData.ModelState.Values)
                     {
                         foreach (ModelError error in modelState.Errors)
@@ -243,9 +242,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetAllProjectSheetStationScanLog();
             IQueryable<ProjectSheetStationScanLog> filteredProjectSheetStationScanLogList = projectSheetStationScanLog;
 
-                //if(string.IsNullOrEmpty(param.sSearch){
+            //if(string.IsNullOrEmpty(param.sSearch){
 
-                //}
+            //}
 
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
 
@@ -269,8 +268,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = displayedProjectSheetStationScanList.Select(c => new
             {
                 c.Id,
-                StationName=c.Station.Caption,
-                ScannedDate=c.ScannedDate.ToApplicationDateString()
+                StationName = c.Station.Caption,
+                ScannedDate = c.ScannedDate.ToApplicationDateString()
             });
             return Json(new
             {
@@ -306,5 +305,63 @@ namespace ManufacturingInformationSystem.UI.Controllers
             });
             return dateTypeList;
         }
+
+        #region ImportUnimportedProject
+
+        public ActionResult ImportProject()
+        {
+            return View();
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param)
+        {
+            var totalCount = 0;
+            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength).AsQueryable();
+            IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
+            var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
+            Expression<Func<ProjectImported, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.SRNumber.ToString() : c.SRNumber.ToString()
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var result = projectSheet.ToList().Select(c => new
+            {
+                c.ProjectNumber,
+                SerialNumber = c.SRNumber,
+                PlannedStartDate = (c.PlannedStartDate != null || c.PlannedStartDate != DateTime.MinValue) ? c.PlannedStartDate.ToApplicationDateString() : string.Empty,
+                PlannedFinishedDate = (c.PlannedFinishedDate != null || c.PlannedFinishedDate != DateTime.MinValue) ? c.PlannedFinishedDate.ToApplicationDateString() : string.Empty,
+                PromiseDate = (c.PromiseDate != null || c.PromiseDate != DateTime.MinValue) ? c.PromiseDate.ToApplicationDateString() : string.Empty,
+                TruckModel = c.TruckModel,
+                c.SalesOrder,
+                c.CostPrice
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = totalCount,
+                iTotalDisplayRecords = filteredProjectSheetList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        [HttpPost]
+        public ActionResult SaveProject(List<ProjectImported> model)
+        {
+            return View();
+        }
+
+        #endregion
     }
 }

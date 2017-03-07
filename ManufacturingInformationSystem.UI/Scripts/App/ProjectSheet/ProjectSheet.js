@@ -236,11 +236,11 @@ window.app.projectSheet = (function ($) {
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            },
-            "createdRow": function (row, data, index) {
-                var pageInfo = table.page.info();
-                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-            }
+            }//,
+            //"createdRow": function (row, data, index) {
+            //    var pageInfo = table.page.info();
+            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            //}
         });
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
@@ -323,7 +323,7 @@ window.app.projectSheet = (function ($) {
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
-                    "mData": null,
+                    "mData": 'SequenceNumber',
                     "aTargets": [0],
                     "bSortable": false,
                     "bSearchable": false

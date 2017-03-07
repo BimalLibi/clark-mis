@@ -64,6 +64,7 @@
   <ItemGroup>
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
+    <Compile Include="DTOModel\ProjectImported.cs" />
     <Compile Include="DTOModel\UserManagementDTO.cs" />
     <Compile Include="DTOModel\ResetPasswordDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
