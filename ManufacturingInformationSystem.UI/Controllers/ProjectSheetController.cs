@@ -237,6 +237,50 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult GetAllStationScanLog(jQueryDataTableParamModel param)
+        {
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetAllProjectSheetStationScanLog();
+            IQueryable<ProjectSheetStationScanLog> filteredProjectSheetStationScanLogList = projectSheetStationScanLog;
+
+                //if(string.IsNullOrEmpty(param.sSearch){
+
+                //}
+
+            var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
+
+            Expression<Func<ProjectSheetStationScanLog, DateTime>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.ScannedDate : c.ScannedDate
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredProjectSheetStationScanLogList = filteredProjectSheetStationScanLogList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredProjectSheetStationScanLogList = filteredProjectSheetStationScanLogList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var displayedProjectSheetStationScanList = filteredProjectSheetStationScanLogList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+
+            var result = displayedProjectSheetStationScanList.Select(c => new
+            {
+                c.Id,
+                StationName=c.Station.Caption,
+                ScannedDate=c.ScannedDate.ToApplicationDateString()
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = projectSheetStationScanLog.Count(),
+                iTotalDisplayRecords = filteredProjectSheetStationScanLogList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
         private List<dynamic> GetDateTypeList()
         {
             List<dynamic> dateTypeList = new List<dynamic>();

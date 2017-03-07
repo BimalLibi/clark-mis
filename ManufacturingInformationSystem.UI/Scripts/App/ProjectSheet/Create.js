@@ -19,7 +19,6 @@ window.app.ProjectSheetCreate = (function ($) {
         });
         $(document).find(".datepicker").datepicker({
             format: applicationConfig.datePickerFormat,
-            beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
         $(document).on('change', '#PlannedSetDate', fnSetPlannedOfflineDate);
