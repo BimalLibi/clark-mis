@@ -91,7 +91,7 @@ window.app.ImportProject = (function ($) {
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
-                    "mData": 'SequenceNumber',
+                    "mData": 'SN',
                     "aTargets": [0],
                     "bSortable": false,
                     "bSearchable": false
@@ -108,36 +108,36 @@ window.app.ImportProject = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
-                // {
-                //     "mData": 'PlannedSetDate',
-                //     "bSearchable": false,
-                //     "bSortable": false,
-                //     "aTargets": [3]
-                // },
-                //{
-                //    "mData": 'ActualSetDate',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [4]
-                //},
-                // {
-                //     "mData": 'PlannedOfflineDate',
-                //     "aTargets": [5],
-                //     "bSortable": false,
-                //     "bSearchable": false
-                // },
-                //{
-                //    "mData": 'ActualOfflineDate',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [6]
-                //},
-                //{
-                //    "mData": 'ProductionCompleteDate',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [7]
-                //},
+                 {
+                     "mData": 'PlannedStartDate',
+                     "bSearchable": false,
+                     "bSortable": false,
+                     "aTargets": [3]
+                 },
+                {
+                    "mData": 'PlannedFinishedDate',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [4]
+                },
+                 {
+                     "mData": 'TruckModel',
+                     "aTargets": [5],
+                     "bSortable": false,
+                     "bSearchable": false
+                 },
+                {
+                    "mData": 'SalesOrder',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [6]
+                },
+                {
+                    "mData": 'CostPrice',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [7]
+                },
                 // {
                 //     "mData": 'ProjectCloseDate',
                 //     "bSearchable": false,
@@ -212,7 +212,7 @@ window.app.ImportProject = (function ($) {
                 //},
                 {
                     "mData": 'Id',
-                    "aTargets": [3],
+                    "aTargets": [8],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {

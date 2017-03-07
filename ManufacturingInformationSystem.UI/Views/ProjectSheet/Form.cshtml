@@ -8,6 +8,7 @@
     var _truckModelList = (IEnumerable<SelectListItem>)ViewBag.TruckModelList;
     var _productionOrderStatus = (IEnumerable<SelectListItem>)ViewBag.ProductionOrdersStation;
     var _jobCard = (IEnumerable<SelectListItem>)ViewBag.JobCard;
+    var _soldfs = (IEnumerable<SelectListItem>)ViewBag.SoldFs;
 
     var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateString() : string.Empty;
     var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty;
@@ -109,14 +110,36 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 @Html.LabelFor(model => model.TruckModelId, "Truck Model", new { @class = "" })
-                @Html.DropDownListFor(q => q.TruckModelId, _truckModelList, "--Select Truck Model--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModel", @readonly = "readonly" })
+                @*@Html.DropDownListFor(q => q.TruckModelId, _truckModelList, "--Select Truck Model--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModel", @readonly = "readonly" })*@
+                @Html.TextBoxFor(model => model.TruckModel.Caption, new { @class = "form-control ", @id = "TruckModel", @readonly = "readonly" })
+                @Html.HiddenFor(model => model.TruckModelId)
                 @Html.ValidationMessageFor(model => model.TruckModelId, "", new { @class = "text-danger" })
             </div>
         </div>
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 @Html.LabelFor(model => model.SOLDFS, "SOLD/FS", new { @class = "" })
-                @Html.TextBoxFor(model => model.SOLDFS, new { @class = "form-control", @readonly = "readonly" })
+
+                @*@Html.DropDownListFor(q => q.SOLDFS,_soldfs, "--Select --", new { @class = "form-control type-dropdown", @required = "required", @id = "SOLDFS"})*@
+
+                <select class="form-control type-dropdown valid" data-val="true" data-val-length="The field SOLDFS must be a string with a maximum length of 10." data-val-length-max="10" id="SOLDFS" name="SOLDFS" required="required">
+                    <option value="">--Select --</option>
+                    @if (Model.SOLDFS == "SOLD")
+                    {
+                        <option value="SOLD" selected="selected">SOLD</option>
+                        <option value="FS">FS</option>
+                    }
+                    else if (Model.SOLDFS == "FS")
+                    {
+                        <option value="SOLD">SOLD</option>
+                        <option value="FS" selected="selected">FS</option>
+                    }
+                    else
+                    {
+                        <option value="SOLD">SOLD</option>
+                        <option value="FS">FS</option>
+                    }
+                </select>
                 @Html.ValidationMessageFor(model => model.SOLDFS, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -162,7 +185,6 @@
         </div>
         <div class="col-xs-12 col-sm-3 col-md-4">
             @Html.LabelFor(model => model.CurrentStationDate, "Current Station Date", new { @class = "" })
-            @*@Html.TextBoxFor(model => model.CurrentStationDate, new { @class = "form-control", @readonly = "readonly" })*@
             <input type="text" value="@currentStationDate" class="form-control" id="CurrentStationDate" readonly="readonly" name="CurrentStationDate" />
 
             @Html.ValidationMessageFor(model => model.CurrentStationDate, "", new { @class = "text-danger" })
@@ -187,10 +209,10 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
 
-                    <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
-                        Save
-                    </button>
-                    @Html.ActionLink("Cancel", "Index", "", new { @class = "btn btn-danger waves-effect btnCancel btn-uniform" })
+                <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
+                    Save
+                </button>
+                @Html.ActionLink("Cancel", "Index", "", new { @class = "btn btn-danger waves-effect btnCancel btn-uniform" })
             </div>
         </div>
     </div>

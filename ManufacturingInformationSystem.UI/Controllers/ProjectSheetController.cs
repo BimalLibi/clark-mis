@@ -201,9 +201,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
             ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
+            List <dynamic> SoldFs = new List<dynamic>();
+            SoldFs.Add(new
+            {
+                Text = "SOLD",
+                Value = "SOLD"
+            });
+            SoldFs.Add(new
+            {
+                Text = "FS",
+                Value = "FS"
+            });
+
+            ViewBag.SoldFs = new SelectList(SoldFs, "Text", "Value");
+
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
             var _projectSheet = _projectSheetService.GetById(Id);
+            _projectSheet.SOLDFS=_projectSheet.SOLDFS.Trim();
             return View("Form", _projectSheet);
         }
 
@@ -308,7 +323,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region ImportUnimportedProject
 
-        public ActionResult ImportProject()
+        public ActionResult ImportProcessSheet()
         {
             return View();
         }
