@@ -17,5 +17,6 @@ namespace Service.Pattern.Service
         ValidationDTO Edit(ProjectSheet entity);
         ValidationDTO Create(ProjectSheet entity);
         ValidationDTO Delete(Guid id);
+        bool CheckProjectNumberExist(string projectNumber);
     }
 }

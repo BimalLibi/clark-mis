@@ -14,6 +14,6 @@ namespace Repository.Pattern.Repositories
 {
     public interface IStoredProcedureRepository
     {
-        List<UserManagementDTO> UserManagement_ListOfUsers(Guid userId);
+        List<UserManagementDTO> UserManagement_ListOfUsers();
     }
 }

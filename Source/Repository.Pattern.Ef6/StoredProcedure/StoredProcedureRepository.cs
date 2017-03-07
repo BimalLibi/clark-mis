@@ -49,7 +49,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
         }
 
-        public List<UserManagementDTO> UserManagement_ListOfUsers(Guid userId)
+        public List<UserManagementDTO> UserManagement_ListOfUsers()
         {
 
             var dbContext = this._context as DbContext;
