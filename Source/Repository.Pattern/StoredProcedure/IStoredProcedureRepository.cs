@@ -14,6 +14,7 @@ namespace Repository.Pattern.Repositories
 {
     public interface IStoredProcedureRepository
     {
-        List<UserManagementDTO> UserManagement_ListOfUsers(Guid userId);
+        List<UserManagementDTO> UserManagement_ListOfUsers();
+        List<ProjectImported> GetProjectFromBAAN(List<string> projectNumbers, out int totalCount, int rowStart, int rowEnd);
     }
 }

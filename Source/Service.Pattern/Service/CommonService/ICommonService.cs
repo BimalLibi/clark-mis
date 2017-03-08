@@ -12,6 +12,7 @@ namespace Service.Pattern.Service
 {
     public interface ICommonService
     {
-
+        IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus();
+        IQueryable<JobCard> GetAllJobCard();
     }
 }

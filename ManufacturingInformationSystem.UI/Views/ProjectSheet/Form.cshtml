@@ -1,0 +1,230 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.ProjectSheet
+@using System.Configuration;
+@using ManufacturingInformationSystem.UI.Utility;
+@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var _stationList = (IEnumerable<SelectListItem>)ViewBag.StationList;
+    var _truckModelList = (IEnumerable<SelectListItem>)ViewBag.TruckModelList;
+    var _productionOrderStatus = (IEnumerable<SelectListItem>)ViewBag.ProductionOrdersStation;
+    var _jobCard = (IEnumerable<SelectListItem>)ViewBag.JobCard;
+    var _soldfs = (IEnumerable<SelectListItem>)ViewBag.SoldFs;
+
+    var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateString() : string.Empty;
+    var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty;
+
+    var promiseDate = Model.PromiseDate != null ? Model.PromiseDate.ToApplicationDateString() : string.Empty;
+    var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.ToApplicationDateString() : string.Empty;
+    var isPlannedDateEditable = ViewBag.IsPlannedDateEditable;
+
+}
+
+<h2>Edit ProjectSheet</h2>
+@using (Html.BeginForm("Save", "ProjectSheet", FormMethod.Post, new { @id = "frmProjectSheet" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="row">
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Id)
+
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProjectNumber)
+                @Html.TextBoxFor(model => model.ProjectNumber, new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.ProjectNumber, "", new { @class = "text-danger", @readonly = "readonly" })
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.SerialNumber, "Serial Number")
+                @Html.TextBoxFor(model => model.SerialNumber, new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.SerialNumber, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PlannedSetDate, "Planned Set Date")
+                @if (isPlannedDateEditable)
+                {
+                    @Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control datepicker", @id = "PlannedSetDate" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control", @id = "PlannedSetDate", @readonly = "readonly" })
+                }
+                @Html.ValidationMessageFor(model => model.PlannedSetDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ActualSetDate, "Actual Set Date")
+                @*@Html.TextBoxFor(model => model.ActualSetDate, new { @class = "form-control", @id = "ActualSetDate", @readonly = "readonly" })*@
+                <input type="text" value="@actualSetDate" class="form-control" id="ActualSetDate" readonly="readonly" name="ActualSetDate" />
+
+                @Html.ValidationMessageFor(model => model.ActualSetDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PlannedOfflineDate, "Planned Offline Date")
+                @Html.TextBoxFor(model => model.PlannedOfflineDate, new { @class = "form-control", @id = "PlannedOfflineDate", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.PlannedOfflineDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ActualOfflineDate, "Actual Offline Date", new { @class = "" })
+                @*@Html.TextBoxFor(model => model.ActualOfflineDate, new { @class = "form-control", @id = "ActualOfflineDate", @readonly = "readonly" })*@
+                <input type="text" value="@actuualOfflineDate" class="form-control" id="ActualOfflineDate" readonly="readonly" name="ActualOfflineDate" />
+
+                @Html.ValidationMessageFor(model => model.ActualOfflineDate, "", new { @class = "text-danger" })
+
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProductionCompleteDate, "Production Complete Date")
+                @Html.TextBoxFor(model => model.ProductionCompleteDate, new { @class = "form-control datepicker", @id = "ProductionCompleteDate" })
+                @Html.ValidationMessageFor(model => model.ProductionCompleteDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProjectCloseDate, "Project Close Date")
+                @Html.TextBoxFor(model => model.ProjectCloseDate, new { @class = "form-control datepicker", @id = "ProjectCloseDate" })
+                @Html.ValidationMessageFor(model => model.ProjectCloseDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PromiseDate, "Promise Date")
+                @*@Html.TextBoxFor(model => model.PromiseDate, new { @class = "form-control", @id = "PromiseDate", @readonly = "readonly" })*@
+                <input type="text" value="@promiseDate" class="form-control" id="PromiseDate" readonly="readonly" name="PromiseDate" />
+                @Html.ValidationMessageFor(model => model.PromiseDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TruckModelId, "Truck Model", new { @class = "" })
+                @*@Html.DropDownListFor(q => q.TruckModelId, _truckModelList, "--Select Truck Model--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModel", @readonly = "readonly" })*@
+                @Html.TextBoxFor(model => model.TruckModel.Caption, new { @class = "form-control ", @id = "TruckModel", @readonly = "readonly" })
+                @Html.HiddenFor(model => model.TruckModelId)
+                @Html.ValidationMessageFor(model => model.TruckModelId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.SOLDFS, "SOLD/FS", new { @class = "" })
+
+                @*@Html.DropDownListFor(q => q.SOLDFS,_soldfs, "--Select --", new { @class = "form-control type-dropdown", @required = "required", @id = "SOLDFS"})*@
+
+                <select class="form-control type-dropdown valid" data-val="true" data-val-length="The field SOLDFS must be a string with a maximum length of 10." data-val-length-max="10" id="SOLDFS" name="SOLDFS" required="required">
+                    <option value="">--Select --</option>
+                    @if (Model.SOLDFS == "SOLD")
+                    {
+                        <option value="SOLD" selected="selected">SOLD</option>
+                        <option value="FS">FS</option>
+                    }
+                    else if (Model.SOLDFS == "FS")
+                    {
+                        <option value="SOLD">SOLD</option>
+                        <option value="FS" selected="selected">FS</option>
+                    }
+                    else
+                    {
+                        <option value="SOLD">SOLD</option>
+                        <option value="FS">FS</option>
+                    }
+                </select>
+                @Html.ValidationMessageFor(model => model.SOLDFS, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.EstimatedCost, "Estimated Cost", new { @class = "" })
+                @Html.TextBoxFor(model => model.EstimatedCost, new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.EstimatedCost, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ProductionOrdersStatusId, "ProductionOrdersStatus", new { @class = "" })
+                @Html.DropDownListFor(q => q.ProductionOrdersStatusId, _productionOrderStatus, "--Select Production Orders Status--", new { @class = "form-control type-dropdown", @required = "required", @id = "ProductionOrderStatus" })
+                @Html.ValidationMessageFor(model => model.ProductionOrdersStatusId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.JobCardId, "Job card", new { @class = "" })
+                @Html.DropDownListFor(q => q.JobCardId, _jobCard, "--Select Job card--", new { @class = "form-control type-dropdown", @required = "required", @id = "JobCard" })
+                @Html.ValidationMessageFor(model => model.JobCardId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.BarcodeNumber, "Barcode Number", new { @class = "" })
+                @*@Html.TextBoxFor(model => model.BarcodeNumber, new { @class = "form-control" })*@
+                <input class="form-control" data-val="true" data-val-length="Length of barcode must be 12"
+                       @*data-val-length-max="12" data-val-length-min="12"*@
+                       data-val-regex="Please enter only aplhanumeric characters" data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" data-val-required="The BarCode field is required." id="BarcodeNumber" name="BarcodeNumber" type="text" value="@Model.BarcodeNumber">
+                @Html.ValidationMessageFor(model => model.BarcodeNumber, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+
+            <div class="form-group">
+                <label class="">Current Station</label>
+                @Html.TextBoxFor(model => model.CurrentStation.Caption, new { @class = "form-control", @readonly = "readonly" })
+                @*@Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown", @required = "required", @id = "CurrentStation", @readonly = "readonly" })*@
+                @Html.ValidationMessageFor(model => model.CurrentStationId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            @Html.LabelFor(model => model.CurrentStationDate, "Current Station Date", new { @class = "" })
+            <input type="text" value="@currentStationDate" class="form-control" id="CurrentStationDate" readonly="readonly" name="CurrentStationDate" />
+
+            @Html.ValidationMessageFor(model => model.CurrentStationDate, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Notes, new { @class = "" })
+                @Html.TextAreaFor(model => model.Notes, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(model => model.MFGNotes, new { @class = "" })
+                @Html.TextAreaFor(model => model.MFGNotes, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MFGNotes, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+
+                <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
+                    Save
+                </button>
+                @Html.ActionLink("Cancel", "Index", "", new { @class = "btn btn-danger waves-effect btnCancel btn-uniform" })
+            </div>
+        </div>
+    </div>
+}
+
+
+
+@section scripts{
+    <script>
+        var numberOfDaysToAdd = '@ConfigurationManager.AppSettings["numberOfDaysToAdd"].ToString()';
+    </script>
+    <script src="~/Scripts/App/ProjectSheet/Create.js"></script>
+}
+
+

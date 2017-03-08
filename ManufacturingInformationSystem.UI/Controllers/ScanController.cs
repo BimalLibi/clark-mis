@@ -1,0 +1,92 @@
+﻿using Repository.Pattern.Infrastructure.Core;
+using Service.Pattern.Service;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Helpers;
+using System.Web.Mvc;
+
+namespace ManufacturingInformationSystem.UI.Controllers
+{
+    [AllowAnonymous]
+    public class ScanController : Controller
+    {
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUserManagementService _userManagementService;
+        private readonly ISendEmailService _sendEmailService;
+        private readonly IRoleManagementService _roleManagementService;
+        private readonly IBlacklistPasscodeService _blacklistPasscodeService;
+        private readonly IProjectSheetService _projectSheetService;
+        private readonly IStationService _stationService;
+        public ScanController(IAuthenticationHelper authenticationHelper,
+            IUserManagementService userManagementService,
+            ISendEmailService sendEmailService,
+            IRoleManagementService roleManagementService,
+            IBlacklistPasscodeService blacklistPasscodeService,
+            IProjectSheetService projectSheetService,
+            IStationService stationService)
+        {
+            _authenticationHelper = authenticationHelper;
+            _userManagementService = userManagementService;
+            _sendEmailService = sendEmailService;
+            _roleManagementService = roleManagementService;
+            _blacklistPasscodeService = blacklistPasscodeService;
+            _projectSheetService = projectSheetService;
+            _stationService = stationService;
+        }
+        //
+        // GET: /Scan/
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        public JsonResult CheckAppropriateProjectNumber(string projectNumber)
+        {
+            bool result = _projectSheetService.CheckProjectNumberExist(projectNumber);
+            if (!result)
+            {
+                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult CheckAppropriateBarCode(string barCode, string projectNumber)
+        {
+            bool result = _stationService.CheckBarCodeExist(barCode, projectNumber);
+            if (!result)
+            {
+                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult SubmitScan(string barCode, string projectNumber, string passCode)
+        {
+            var intPassCode = Int32.Parse(passCode);
+            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
+            if (isBlackListed.Count > 0)
+            {
+                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+            }
+
+
+            var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
+
+            if (user.Id != Guid.Empty || user != null)
+            {
+                bool result = _stationService.SubmitScan(barCode, projectNumber, user.Id);
+                if (!result)
+                {
+                    return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+                }
+            }
+
+            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+        }
+	}
+}

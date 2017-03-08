@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "ImportProject";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-sm-6">
+        <h1 class="page-title">Import Projects</h1>
+    </div>
+
+    @*<div class="col-sm-6 add-btn-container">
+        <a class="btn btn-success crea add-btn" href="#" title="Add New">
+            <i class="fa fa-plus"></i> @*Add Truck Model
+        </a>
+    </div>*@
+</div>
+
+<div class="row margin-zero">
+    <div class="col-sm-12 padding-zero datatable-group">
+        <div class="export-btn-group">
+            <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>
+        </div>
+        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+            <div class="col-md-12 table-responsive form-container">
+                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Project Number</th>
+                            <th>Serial Number</th>
+                            <th>Truck Model</th>
+                            <th>Planned Start Date</th>
+                            <th>Planned Finished Date</th>
+                            <th>Sales Order</th>
+                            <th>Promise Date</th>
+                            <th>Cost Price</th>
+                            <th>
+                                <input type="checkbox" class="select-all" />
+                                Select All
+                            
+                            
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/ProjectSheet/ImportProject.js"></script>
+}
+

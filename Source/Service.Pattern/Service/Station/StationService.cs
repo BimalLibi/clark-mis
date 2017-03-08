@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Data.Entity.Infrastructure;
 
 namespace Service.Pattern.Service
 {
@@ -22,16 +23,25 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IStationRepository _stationRepository;
+        private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IApplicationUserRepository _applicationUserRepository;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-            IStationRepository stationRepository
+            IStationRepository stationRepository,
+            IProjectSheetRepository projectSheetRepository,
+            IApplicationUserRepository applicationUserRepository,
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             _stationRepository = stationRepository;
+            _projectSheetRepository = projectSheetRepository;
+            _applicationUserRepository = applicationUserRepository;
+            _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
         }
 
         #endregion
@@ -41,6 +51,102 @@ namespace Service.Pattern.Service
         {
             return _stationRepository.TableAsNoTracking;
         }
+
+        public bool CheckBarCodeExist(string barCode, string projectNumber)
+        {
+            bool exist = false;
+            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
+            if (query.Count > 0)
+            {
+                exist = true;
+            }
+
+            return exist;
+        }
+
+        public bool SubmitScan(string barCode, string projectNumber, Guid userId)
+        {
+            bool exist = false;
+            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+            if (query != null)
+            {
+                if (query.ProcessingStage.Name == "Set Station")
+                {
+                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                    if (data.Output)
+                    {
+                        exist = true;
+                    }
+                }
+                else if (query.ProcessingStage.Name == "Offline Station")
+                {
+                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                    if (data.Output)
+                    {
+                        exist = true;
+                    }
+                }
+            }
+
+            return exist;
+        }
+
+        public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                //var day = DateTime.Now.DayOfWeek;
+                //var date = DateTime.Now;
+
+                //if (day.ToString() == "Saturday")
+                //{
+                //    date = DateTime.Now.AddDays(2);
+                //}
+                //else if (day.ToString() == "Sunday")
+                //{
+                //    date = DateTime.Now.AddDays(1);
+                //}
+
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectId).FirstOrDefault();
+                if (processingStage == "Set Station")
+                {
+                    model.ActualSetDate = DateTime.Now;
+                }
+                else if (processingStage == "Offline Station")
+                {
+                    model.ActualOfflineDate = DateTime.Now;
+                }
+                model.ModifiedDate = DateTime.Now;
+                model.ModifiedBy = userId;
+
+                _projectSheetRepository.Update(model);
+
+
+                var objProjectSheetStationScanLog = new ProjectSheetStationScanLog();
+                objProjectSheetStationScanLog.Id = Guid.NewGuid();
+                objProjectSheetStationScanLog.ProjectSheetId = projectId;
+                objProjectSheetStationScanLog.StationId = stationId;
+                objProjectSheetStationScanLog.ScannedById = userId;
+                objProjectSheetStationScanLog.ScannedDate = DateTime.Now;
+
+                _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
+
+
+                result.Output = _unitOfWork.Commit();
+                result.Message = "Station Successfully Updated";
+
+                return result;
+            }
+            catch (DbUpdateException ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
         public Station GetById(Guid id)
         {
             return _stationRepository.Find(id);
@@ -93,7 +199,7 @@ namespace Service.Pattern.Service
                     _stationRepository.Update(model);
 
                     result.Output = _unitOfWork.Commit();
-                    result.Message = "Station Successfully Created";
+                    result.Message = "Station Successfully Updated";
                 }
 
                 return result;
@@ -135,13 +241,13 @@ namespace Service.Pattern.Service
                 res.Message = "Barcode field is required";
                 return res;
             }
-            if (_stationRepository.TableAsNoTracking.Where(q=>q.Id!=entity.Id && q.BarCode==entity.BarCode).Any())
+            if (_stationRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.BarCode == entity.BarCode).Any())
             {
                 res.Output = false;
                 res.Message = "Barcode cannot be duplicate";
                 return res;
             }
-            if (entity.ProcessingStageId==Guid.Empty)
+            if (entity.ProcessingStageId == Guid.Empty)
             {
                 res.Output = false;
                 res.Message = "Processing stage is required";

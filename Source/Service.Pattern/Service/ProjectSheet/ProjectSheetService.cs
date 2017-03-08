@@ -22,16 +22,22 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IStoredProcedureRepository _storeProcedureRepository;
+        private readonly ITruckModelRepository _truckModelRepo;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-            IProjectSheetRepository projectSheetRepository
+            IProjectSheetRepository projectSheetRepository,
+            IStoredProcedureRepository storeProcedureRepository,
+            ITruckModelRepository truckModelRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             this._projectSheetRepository = projectSheetRepository;
+            this._storeProcedureRepository = storeProcedureRepository;
+            _truckModelRepo = truckModelRepo;
         }
 
         #endregion
@@ -46,6 +52,20 @@ namespace Service.Pattern.Service
         {
             return _projectSheetRepository.Find(id);
         }
+
+        public bool CheckProjectNumberExist(string projectNumber)
+        {
+            bool exist = false;
+            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+
+            if (query.Count > 0)
+            {
+                exist = true;
+            }
+
+            return exist;
+        }
+
         public ValidationDTO Create(ProjectSheet entity)
         {
             var result = new ValidationDTO();
@@ -74,7 +94,61 @@ namespace Service.Pattern.Service
                 result.Output = false;
                 result.Message = ex.Message;
                 return result;
-            }            
+            }
+        }
+
+        public ValidationDTO CreateProjectSheet(List<ProjectImported> entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                var sequencNumber=_projectSheetRepository.GetAllQueryable().Max(x=>x.SequenceNumber)+1;
+                foreach (var item in entity)
+                {
+                    var loggedInUser = _authenticationHelper.LoggedInUserID;
+                    var _project = new ProjectSheet();
+                    var _truckModelId=_truckModelRepo.GetAllQueryable().Where(x=>x.Name.ToLower().Trim()==item.TruckModel.Trim().ToLower());
+                    if(_truckModelId.Any()){
+                    _project.SequenceNumber = sequencNumber;
+                    _project.SerialNumber = item.SRNumber;
+                    _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
+                    _project.EstimatedCost = item.CostPrice;
+                    _project.PlannedSetDate = item.PlannedStartDate;
+                    _project.PlannedOfflineDate = item.PlannedFinishedDate;
+                    _project.Id = Guid.NewGuid();
+                    _project.CreatedBy = loggedInUser;
+                    _project.CreatedDate = DateTime.Now;
+                    _project.ModifiedDate = DateTime.Now;
+                    _project.ModifiedBy = loggedInUser;
+                    _projectSheetRepository.Insert(_project);
+
+                    sequencNumber++;
+                    }
+          
+                }
+                          result.Output = _unitOfWork.Commit();
+                    result.Message = "Projectsheet Successfully Created";
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                // _unitOfWork.Rollback();
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+        public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take)
+        {
+            var rowStart = displayStart;
+            var rowEnd = rowStart + take;
+
+            List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
+            var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd);
+
+            return Projects;
         }
 
         public ValidationDTO Edit(ProjectSheet entity)
@@ -87,10 +161,36 @@ namespace Service.Pattern.Service
                 {
                     var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
 
+                    //update only manual Entry fields
+                    // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
+                    model.PlannedSetDate = entity.PlannedSetDate;
+                    model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    model.ProductionCompleteDate = entity.ProductionCompleteDate;
+                    model.ProjectCloseDate = entity.ProjectCloseDate;
+                    //model.TruckModelId = entity.TruckModelId;
+                    model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                    model.JobCardId = entity.JobCardId;
+                    model.BarcodeNumber = entity.BarcodeNumber;
+                    //model.CurrentStationId = entity.CurrentStationId;
+                    //model.CurrentStationDate = entity.CurrentStationDate;
+                    model.Notes = entity.Notes;
+                    model.MFGNotes = entity.MFGNotes;
+                    model.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    model.ModifiedDate = DateTime.Now;
+
                     _projectSheetRepository.Update(model);
 
-                    result.Output = _unitOfWork.Commit();
-                    result.Message = "Projectsheet successfully updated";
+                    var ok = _unitOfWork.Commit();
+                    if (ok)
+                    {
+                        result.Output = ok;
+                        result.Message = "Projectsheet successfully updated";
+                    }
+                    else
+                    {
+                        result.Output = ok;
+                        result.Message = "Projectsheet cannot be updated";
+                    }
                 }
 
                 return result;
