@@ -147,7 +147,9 @@
                 // Editable data
                 self.setGoals = setGoals = ko.observableArray(setGoals);
                 self.totalHVLines = ko.computed(function () {
-                    return self.setGoals().length;
+                    return self.setGoals().filter(function (el) {
+                        return el["classLine"] == "HV Line";
+                    }).length;
                 });
             }
 
@@ -160,7 +162,7 @@
             function renderElement() {
                 var startIndex = pageSize * (pageIndex - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = ko.toJS(setGoals);
+                var setGoalsLocal = setGoals();
                 totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "HV Line" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "LV Line" }).length > totalPages) {
