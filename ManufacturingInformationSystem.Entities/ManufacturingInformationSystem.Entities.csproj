@@ -79,7 +79,11 @@
     <Compile Include="Model\ProductionOrdersStatus.cs" />
     <Compile Include="Model\ECRStatus.cs" />
     <Compile Include="Model\ProjectSheet.cs" />
+    <Compile Include="Model\ProjectSheetScanLogComment.cs" />
+    <Compile Include="Model\ProjectSheetScanLogCommentReason.cs" />
+    <Compile Include="Model\ProjectSheetSchedule.cs" />
     <Compile Include="Model\ProjectSheetStationScanLog.cs" />
+    <Compile Include="Model\Reason.cs" />
     <Compile Include="Model\TruckModelCategory.cs" />
     <Compile Include="Model\Station.cs" />
     <Compile Include="Model\TruckModel.cs" />
