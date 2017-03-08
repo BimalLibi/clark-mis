@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Repositories
 {
-    public interface IProjectSheetScheduleRepository : IRepositoryAsync<ProjectSheetScheduleRepository>
+    public interface IProjectSheetScheduleRepository : IRepositoryAsync<ProjectSheetSchedule>
     {
 
     }
