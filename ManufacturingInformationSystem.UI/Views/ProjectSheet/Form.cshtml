@@ -17,6 +17,9 @@
     var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.Value.ToApplicationDateString() : string.Empty;
     var isPlannedDateEditable = ViewBag.IsPlannedDateEditable;
 
+    var plannedSetDate = Model.PlannedSetDate != null ? Model.PlannedSetDate.Value.ToApplicationDateString() : string.Empty;
+    var plannedOfflineDate=Model.PlannedOfflineDate !=null?Model.PlannedOfflineDate.Value.ToApplicationDateString():string.Empty;
+
 }
 
 <h2>Edit ProjectSheet</h2>
@@ -48,11 +51,14 @@
                 @Html.LabelFor(model => model.PlannedSetDate, "Planned Set Date")
                 @if (isPlannedDateEditable)
                 {
-                    @Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control datepicker", @id = "PlannedSetDate" })
+                    @*@Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control datepicker", @id = "PlannedSetDate" })*@
+    <input class="form-control datepicker valid" data-val="true" data-val-date="The field PlannedSetDate must be a date." id="PlannedSetDate" name="PlannedSetDate" type="text" value="@plannedSetDate">
                 }
                 else
                 {
-                    @Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control", @id = "PlannedSetDate", @readonly = "readonly" })
+                    @*@Html.TextBoxFor(model => model.PlannedSetDate, new { @class = "form-control", @id = "PlannedSetDate", @readonly = "readonly" })*@
+                        <input class="form-control datepicker valid" data-val="true" data-val-date="The field PlannedSetDate must be a date." id="PlannedSetDate" name="PlannedSetDate" type="text" value="@plannedSetDate" readonly>
+
                 }
                 @Html.ValidationMessageFor(model => model.PlannedSetDate, "", new { @class = "text-danger" })
             </div>
@@ -70,7 +76,8 @@
         <div class="col-xs-12 col-sm-3 col-md-4">
             <div class="form-group">
                 @Html.LabelFor(model => model.PlannedOfflineDate, "Planned Offline Date")
-                @Html.TextBoxFor(model => model.PlannedOfflineDate, new { @class = "form-control", @id = "PlannedOfflineDate", @readonly = "readonly" })
+                @*@Html.TextBoxFor(model => model.PlannedOfflineDate, new { @class = "form-control", @id = "PlannedOfflineDate", @readonly = "readonly" })*@
+                <input class="form-control valid" data-val="true" data-val-date="The field PlannedOfflineDate must be a date." id="PlannedOfflineDate" name="PlannedOfflineDate" readonly="readonly" type="text" value="@plannedOfflineDate">
                 @Html.ValidationMessageFor(model => model.PlannedOfflineDate, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -111,7 +118,8 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.TruckModelId, "Truck Model", new { @class = "" })
                 @*@Html.DropDownListFor(q => q.TruckModelId, _truckModelList, "--Select Truck Model--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModel", @readonly = "readonly" })*@
-                @Html.TextBoxFor(model => model.TruckModel.Caption, new { @class = "form-control ", @id = "TruckModel", @readonly = "readonly" })
+                @*@Html.TextBoxFor(model => model.TruckModel.Caption, new { @class = "form-control ", @id = "TruckModel", @readonly = "readonly" })*@
+                <input class="form-control valid" data-val="true" data-val-length="The field Caption must be a string with a maximum length of 20." data-val-length-max="20" data-val-required="The Truck model field is required."  readonly="readonly" type="text" value="@Model.TruckModel.Name">
                 @Html.HiddenFor(model => model.TruckModelId)
                 @Html.ValidationMessageFor(model => model.TruckModelId, "", new { @class = "text-danger" })
             </div>

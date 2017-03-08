@@ -103,7 +103,7 @@ namespace Service.Pattern.Service
             try
             {
                 List<string> _notImportedProject = new List<string>();
-                var sequencNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;
+                //var sequencNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;
                 var loggedInUser = _authenticationHelper.LoggedInUserID;
                 foreach (var item in entity)
                 {
@@ -112,12 +112,12 @@ namespace Service.Pattern.Service
                     if (_truckModelId.Any())
                     {
                         _project.ProjectNumber = item.ProjectNumber;
-                        _project.SequenceNumber = sequencNumber;
+                        _project.SequenceNumber = 0;
                         _project.SerialNumber = item.SRNumber;
                         _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
                         _project.EstimatedCost = item.CostPrice.HasValue?decimal.Parse(item.CostPrice.Value.ToString()):0.00m;
-                        _project.PlannedSetDate = item.PlannedStartDate;
-                        _project.PlannedOfflineDate = item.PlannedFinishedDate;
+                        _project.PlannedSetDate = null;//item.PlannedStartDate;
+                        _project.PlannedOfflineDate = null; //item.PlannedFinishedDate;
                         _project.PromiseDate = item.PromiseDate;
                         _project.Id = Guid.NewGuid();
                         _project.CreatedBy = loggedInUser;
@@ -126,7 +126,6 @@ namespace Service.Pattern.Service
                         _project.ModifiedBy = loggedInUser;
                         _projectSheetRepository.Insert(_project);
 
-                        sequencNumber++;
                         result.Output = _unitOfWork.Commit();
                         if (!result.Output)
                         {
@@ -192,16 +191,35 @@ namespace Service.Pattern.Service
 
                     //update only manual Entry fields
                     // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
-                    model.PlannedSetDate = entity.PlannedSetDate;
-                    model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    if (entity.PlannedSetDate.HasValue)
+                    {
+                        model.PlannedSetDate = entity.PlannedSetDate;
+                    }
+                    if (entity.PlannedOfflineDate.HasValue)
+                    {
+                        model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    }
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
-                    //model.TruckModelId = entity.TruckModelId;
-                    model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
-                    model.JobCardId = entity.JobCardId;
+                    model.TruckModelId = entity.TruckModelId;
+                    if (entity.ProductionOrdersStatusId.HasValue)
+                    {
+                        model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                    }
+                    if (entity.JobCardId.HasValue)
+                    {
+                        model.JobCardId = entity.JobCardId;
+                    }
                     model.BarcodeNumber = entity.BarcodeNumber;
-                    //model.CurrentStationId = entity.CurrentStationId;
-                    //model.CurrentStationDate = entity.CurrentStationDate;
+                    if (entity.CurrentStationId.HasValue)
+                    {
+                        model.CurrentStationId =entity.CurrentStationId.Value ;
+                    }
+                    model.SOLDFS = entity.SOLDFS;
+                    if (entity.CurrentStationDate.HasValue)
+                    {
+                        model.CurrentStationDate = entity.CurrentStationDate.Value;
+                    }
                     model.Notes = entity.Notes;
                     model.MFGNotes = entity.MFGNotes;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
