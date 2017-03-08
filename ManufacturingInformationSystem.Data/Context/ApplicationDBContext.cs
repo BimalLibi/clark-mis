@@ -61,6 +61,11 @@ namespace ManufacturingInformationSystem.Data
 
         public DbSet<ProjectSheetStationScanLog> ProjectSheetStationScanLog { get; set; }
 
+        public DbSet<Reason> Reason { get; set; }
+        public DbSet<ProjectSheetScanLogComment> ProjectSheetScanLogComment { get; set; }
+        public DbSet<ProjectSheetScanLogCommentReason> ProjectSheetScanLogCommentReason { get; set; }
+        public DbSet<ProjectSheetSchedule> ProjectSheetSchedule { get; set; }
+
 
         //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
     }

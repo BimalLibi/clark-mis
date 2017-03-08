@@ -8,6 +8,9 @@ if (!window.app) {
 window.app.userManagement = (function ($) {
     var view = $('#table-list-role');
     var listData = $('#table-list tbody');
+    var frmDialogPasscode = $('#set-passCode');
+    var message = "Required";
+    var messageFunc = function () { return message; };
 
     var onDocumentReady = function () {
         initEvent();
@@ -17,6 +20,8 @@ window.app.userManagement = (function ($) {
         $(document).on('click', '.createUser', fnCreateUser);
         $(document).on('click', '.btnUserEdit', fnEditUser);
         $(document).on('click', '.btnUserCreatePasscode', fnCreatePasscode);
+        $(document).on('click', '.btnUserSetPasscode', fnSetPasscode);
+        $(document).on('click', '#btnModelSave', fnSavePasscode);
     },
     initUI = function () {
         refreshGrid();
@@ -25,6 +30,25 @@ window.app.userManagement = (function ($) {
         var form = frmDialog.find('div.modal-body').find("form");
         form.removeData('validator');
         form.removeData('unobtrusiveValidation');
+    },
+    validatePasscode = function () {
+        $("#passCode").rules("add", {
+            required: true,
+            minlength: parseInt($("#passcodeLength").val()),
+            regx: /^\d+$/,
+            messages: {
+                required: "Required field",
+                minlength: jQuery.validator.format("Passcode should be of {0} digits")
+            }
+        });
+
+        $.validator.addMethod("regx", function (value, element, regexpr) {
+            //console.log($('#' + element.id + '').parent());
+            if (element.id == "passCode") {
+                message = "Invalid Datatype. Please enter digits only.";
+                return this.optional(element) || regexpr.test(value);
+            }
+        }, messageFunc);
     },
     tableStyles = function () {
         $('.dataTables_filter input').addClass("input-small");
@@ -77,7 +101,8 @@ window.app.userManagement = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var button = '<button class="btn btn-primary no-border btnUserEdit" data-moduleId="' + data + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
-                        button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
+                        //button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
+                        button += '<button class="btn btn-success no-border btnUserSetPasscode" data-moduleId="' + data + '" title="Set Passcode"><i class="fa fa-pencil"></i>&nbsp Set Passcode</button> ';
                         return button;
                     }
                 }
@@ -106,6 +131,57 @@ window.app.userManagement = (function ($) {
             }
         });
         tableStyles();
+    },
+    fnSetPasscode = function (e) {
+        e.preventDefault();
+        var id = $(this).attr('data-moduleid');
+        $.get('/UserManagement/SetPassCode', { id: id }, function (response) {
+            frmDialogPasscode.find('div.modal-body').html(response);
+            frmDialogPasscode.modal({ backdrop: 'static' });
+            frmDialogPasscode.find('.modal-title').html('Set Passcode');
+        });
+        
+    },
+    fnSavePasscode = function (e) {
+        e.preventDefault();
+        var value = $("#passCode").val();
+        var userId = $("#user-id").val();
+        initValidation(frmDialogPasscode);
+        validatePasscode();
+        if ($('#userPasscodeForm').valid()) {
+            $.post('/UserManagement/SetUserPassCode', { id: userId, passcode: value }, function (response) {
+                if (response.success) {
+                    frmDialogPasscode.modal('hide');
+                }
+
+                var title = response.success == true ? "Success" : "Error";
+                message = response.message;
+                buttonClass = response.success == true ? "btn-success" : "btn-danger";
+                swal({
+                    text: message,
+                    showCancelButton: false,
+                    confirmButtonClass: buttonClass,
+                    confirmButtonText: 'Ok',
+                    closeOnConfirm: response
+                });
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                swal({
+                    text: message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
+                return false;
+            });
+        }
+
+    },
+    initValidation = function (frmDialog) {
+        var form = frmDialog.find('div.modal-body').find("form");
+        form.removeData('validator');
+        form.removeData('unobtrusiveValidation');
+        $.validator.unobtrusive.parse(form);
     },
     fnCreateUser = function (e) {
         e.preventDefault();

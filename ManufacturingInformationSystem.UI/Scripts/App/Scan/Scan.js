@@ -105,8 +105,6 @@ window.app.Scan = (function ($) {
         var projectNumber = $('#projectNumber').val();
         var passCode = $('.number').val();
 
-        console.log('asd');
-
         $.post('/Scan/SubmitScan', { barCode: stationBarcode, projectNumber: projectNumber, passCode: passCode }, function (response) {
             if (response.success) {
                 message = "Record has been successfully saved";

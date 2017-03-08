@@ -43,7 +43,7 @@ $j(function(){
         } else {
             var value = index + 1;
             var dataLength = number.val().length;
-            if (dataLength < 5) {
+            if (dataLength < parseInt($("#passcodeLength").val())) {
                 number.val(number.val() + value);
             }
         }
@@ -51,7 +51,7 @@ $j(function(){
 
     $j(document).keydown(function(e){
         var dataLength = number.val().length;
-        if (dataLength < 5) {
+        if (dataLength < parseInt($("#passcodeLength").val())) {
             switch (e.which) {
 
                 case 96:
