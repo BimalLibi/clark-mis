@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-sm-6">
+        <h1 class="page-title">Project Sheet Schedule</h1>
+    </div>
+</div>
+
+
+<form id="searchForm" class="ecrreport-search-form form-container filter-container">
+    <div class="view-less">
+        <div class="row">
+            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                <div class="form-group">
+                    <label class="control-label" for="ecrNumber">Station</label>
+                    <select class="form-control" id="mainStation" name="dateType">
+                        <option value="">--Select--</option>
+                        <option value="setstation" selected="selected">Set Station</option>
+                        <option value="Offlinestation">Offline Station</option>
+                    </select>
+                </div>
+            </div>
+        </div>       
+    </div>
+</form>
+
+
+<div class="row margin-zero">
+    <div class="col-sm-12 padding-zero datatable-group">
+        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+            <div class="col-md-12 table-responsive form-container">
+                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" class="select-all" /></th>
+                            <th>S.No.</th>
+                            <th>Project Number</th>
+                            <th>Serial Number</th>
+                            <th>Planned Set Date</th>
+                            <th>Planned Offline Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+@section scripts{
+    <script src="~/Scripts/App/ProjectSheetSchedule/ProjectSheetSchedule.js"></script>
+}
+
+
+
+

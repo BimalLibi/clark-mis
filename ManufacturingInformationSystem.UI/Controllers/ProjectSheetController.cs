@@ -148,19 +148,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
 
             Expression<Func<ProjectSheet, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.SequenceNumber.ToString() : c.SequenceNumber.ToString()
+                sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
                 );
 
             //var sortDirection = Request["sSortDir_0"];
 
-            //if (sortDirection == "asc")
-            //{
-            //    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
-            //}
-            //else
-            //{
+            if (sortDirection == "asc")
+            {
+                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
                 filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
-            //}
+            }
 
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
