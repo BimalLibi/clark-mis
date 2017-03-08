@@ -104,6 +104,20 @@
                             </a>
                         </li>
                     }
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+                    {
+                        <li class="has_sub" id="truck">
+                            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                                @*<i class="truck-model">
+               <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
+            </i>*@
+                                @*<span>*@
+                                Import Process Sheet From Baan
+                                @*</span>*@
+                            </a>
+                        </li>
+                    }
 
                     <li class="has_sub" id="changePassword">
                         <a href="/Account/ChangePassword" class="w waves-effect parentMenu">

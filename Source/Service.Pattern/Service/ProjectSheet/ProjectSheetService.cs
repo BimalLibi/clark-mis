@@ -97,7 +97,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        public ValidationDTO CreateProjectSheet(List<ProjectImported> entity)
+        public ValidationDTO CreateProjectSheet(List<ProjectImported> entity)//Project Create Imported from ban
         {
             var result = new ValidationDTO();
             try
@@ -188,6 +188,7 @@ namespace Service.Pattern.Service
                 if (result.Output)
                 {
                     var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                    //var model = _projectSheetRepository.GetAllQueryable().Where(q => q.SequenceNumber > 0 && (q.CurrentStationId == null || q.CurrentStation.ProcessingStage.Name != "Completion Station"));
 
                     //update only manual Entry fields
                     // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
