@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Data.Entity.Infrastructure;
 
 namespace Service.Pattern.Service
 {
@@ -46,6 +47,30 @@ namespace Service.Pattern.Service
         public IQueryable<ProjectSheet> GetAllProjectSheet()
         {
             return _projectSheetRepository.TableAsNoTracking;
+        }
+
+        public bool SetSequenceOrder(Guid id, int sequenceOrder)
+        {
+            bool exist = false;
+            try
+            {
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
+                var objProjectSheet = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == id).FirstOrDefault();
+                objProjectSheet.SequenceNumber = sequenceOrder;
+                objProjectSheet.ModifiedDate = DateTime.Now;
+                objProjectSheet.ModifiedBy = loggedInUser;
+
+                _projectSheetRepository.Update(objProjectSheet);
+
+                exist = _unitOfWork.Commit();
+
+                return exist;
+            }
+            catch (DbUpdateException ex)
+            {
+                exist = false;
+                return exist;
+            }
         }
 
         public ProjectSheet GetById(Guid id)
@@ -97,43 +122,71 @@ namespace Service.Pattern.Service
             }
         }
 
-        public ValidationDTO CreateProjectSheet(List<ProjectImported> entity)
+        public ValidationDTO CreateProjectSheet(List<ProjectImported> entity)//Project Create Imported from ban
         {
             var result = new ValidationDTO();
             try
             {
-                var sequencNumber=_projectSheetRepository.GetAllQueryable().Max(x=>x.SequenceNumber)+1;
+                List<string> _notImportedProject = new List<string>();
+                //var sequencNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
                 foreach (var item in entity)
                 {
-                    var loggedInUser = _authenticationHelper.LoggedInUserID;
                     var _project = new ProjectSheet();
-                    var _truckModelId=_truckModelRepo.GetAllQueryable().Where(x=>x.Name.ToLower().Trim()==item.TruckModel.Trim().ToLower());
-                    if(_truckModelId.Any()){
-                    _project.SequenceNumber = sequencNumber;
-                    _project.SerialNumber = item.SRNumber;
-                    _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
-                    _project.EstimatedCost = item.CostPrice;
-                    _project.PlannedSetDate = item.PlannedStartDate;
-                    _project.PlannedOfflineDate = item.PlannedFinishedDate;
-                    _project.Id = Guid.NewGuid();
-                    _project.CreatedBy = loggedInUser;
-                    _project.CreatedDate = DateTime.Now;
-                    _project.ModifiedDate = DateTime.Now;
-                    _project.ModifiedBy = loggedInUser;
-                    _projectSheetRepository.Insert(_project);
+                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower());
+                    if (_truckModelId.Any())
+                    {
+                        _project.ProjectNumber = item.ProjectNumber;
+                        _project.SequenceNumber = 0;
+                        _project.SerialNumber = item.SRNumber;
+                        _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
+                        _project.EstimatedCost = item.CostPrice.HasValue?decimal.Parse(item.CostPrice.Value.ToString()):0.00m;
+                        _project.PlannedSetDate = null;//item.PlannedStartDate;
+                        _project.PlannedOfflineDate = null; //item.PlannedFinishedDate;
+                        _project.PromiseDate = item.PromiseDate;
+                        _project.Id = Guid.NewGuid();
+                        _project.CreatedBy = loggedInUser;
+                        _project.CreatedDate = DateTime.Now;
+                        _project.ModifiedDate = DateTime.Now;
+                        _project.ModifiedBy = loggedInUser;
+                        _projectSheetRepository.Insert(_project);
 
-                    sequencNumber++;
+                        result.Output = _unitOfWork.Commit();
+                        if (!result.Output)
+                        {
+                            _notImportedProject.Add(item.ProjectNumber);
+                        }
                     }
-          
                 }
-                          result.Output = _unitOfWork.Commit();
-                    result.Message = "Projectsheet Successfully Created";
 
+                if (_notImportedProject.Count > 0)
+                {
+                    result.Message =string.Format("Unable to import the following projects: {0}",string.Join(",", _notImportedProject));
+                }
+                else
+                {
+                    result.Message = "Projectsheet Successfully Created";
+                }
+
+                return result;
+            }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                foreach (var eve in ex.EntityValidationErrors)
+                {
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        var a = ve.PropertyName;
+                        var b = ve.ErrorMessage;
+                    }
+                }
+                // _unitOfWork.Rollback();
+                result.Output = false;
+                result.Message = ex.Message;
                 return result;
             }
             catch (Exception ex)
             {
-                // _unitOfWork.Rollback();
                 result.Output = false;
                 result.Message = ex.Message;
                 return result;
@@ -160,19 +213,39 @@ namespace Service.Pattern.Service
                 if (result.Output)
                 {
                     var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                    //var model = _projectSheetRepository.GetAllQueryable().Where(q => q.SequenceNumber > 0 && (q.CurrentStationId == null || q.CurrentStation.ProcessingStage.Name != "Completion Station"));
 
                     //update only manual Entry fields
                     // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
-                    model.PlannedSetDate = entity.PlannedSetDate;
-                    model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    if (entity.PlannedSetDate.HasValue)
+                    {
+                        model.PlannedSetDate = entity.PlannedSetDate;
+                    }
+                    if (entity.PlannedOfflineDate.HasValue)
+                    {
+                        model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                    }
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
-                    //model.TruckModelId = entity.TruckModelId;
-                    model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
-                    model.JobCardId = entity.JobCardId;
+                    model.TruckModelId = entity.TruckModelId;
+                    if (entity.ProductionOrdersStatusId.HasValue)
+                    {
+                        model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                    }
+                    if (entity.JobCardId.HasValue)
+                    {
+                        model.JobCardId = entity.JobCardId;
+                    }
                     model.BarcodeNumber = entity.BarcodeNumber;
-                    //model.CurrentStationId = entity.CurrentStationId;
-                    //model.CurrentStationDate = entity.CurrentStationDate;
+                    if (entity.CurrentStationId.HasValue)
+                    {
+                        model.CurrentStationId =entity.CurrentStationId.Value ;
+                    }
+                    model.SOLDFS = entity.SOLDFS;
+                    if (entity.CurrentStationDate.HasValue)
+                    {
+                        model.CurrentStationDate = entity.CurrentStationDate.Value;
+                    }
                     model.Notes = entity.Notes;
                     model.MFGNotes = entity.MFGNotes;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;

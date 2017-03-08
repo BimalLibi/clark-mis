@@ -29,7 +29,7 @@
     <link href="~/Content/css/sidemenu-theme.css" rel="stylesheet" />
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
-    <link rel="stylesheet" href="../../Content/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
 
     @RenderSection("css", required: false)
     <link href="~/Content/css/main.css" rel="stylesheet" />
@@ -60,7 +60,7 @@
                         var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
                         var user = userIdentity == null ? string.Empty : userIdentity.Value;
                         <li class="text-muted menu-title userProfile"><b class="navbar-profile-label">Welcome @user</b></li>
-                        <li><a href="#" class="request-Passcode">Request Passcode</a></li>
+                        @*<li><a href="#" class="request-Passcode">Request Passcode</a></li>*@
 
                         <li class="has_sub">
                             <a href="/Home/Index" class="w waves-effect parentMenu active">
@@ -104,6 +104,20 @@
                             </a>
                         </li>
                     }
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+                    {
+                        <li class="has_sub" id="truck">
+                            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                                @*<i class="truck-model">
+               <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
+            </i>*@
+                                @*<span>*@
+                                Import Process Sheet From Baan
+                                @*</span>*@
+                            </a>
+                        </li>
+                    }
 
                     <li class="has_sub" id="changePassword">
                         <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
@@ -143,6 +157,7 @@
     </footer>
 
     <!-- Modal-->
+    @RenderSection("modal", required: false)
     <div id="View-Detail" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">

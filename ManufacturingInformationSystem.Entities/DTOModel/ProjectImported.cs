@@ -17,9 +17,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime PlannedStartDate { get; set; }
         public string SRNumber { get; set; }
         public DateTime PlannedFinishedDate { get; set; }
-        public string SalesOrder { get; set; }
+        public int? SalesOrder { get; set; }
         public  DateTime PromiseDate { get; set; }
-        public decimal CostPrice { get; set; }
+        public double? CostPrice { get; set; }
     }
 
 }

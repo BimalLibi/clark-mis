@@ -257,6 +257,68 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [HttpGet]
+        public ActionResult SetPassCode(Guid id)
+        {
+            var query = this._userManagementService.GetAllUser().Where(q => q.Id == id).FirstOrDefault();
+            ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
+            return View(query);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "UserManagement")]
+        public JsonResult SetUserPassCode(Guid id, string passcode)
+        {
+            var message = "";
+            bool query;
+            try
+            {
+                var user = this._userManagementService.checkUserExist(id);
+                if (user)
+                {
+                    var model = this._userManagementService.GetUserInfoById(id);
+                    //Create Module
+                    var intPassCode = Int32.Parse(passcode);
+
+                    //var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
+                    //if (isBlackListed.Count > 0)
+                    //{
+                    //    this.GeneratePassCode(id);
+                    //}
+                    
+                    var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == passcode && q.Id != id).ToList();
+                    if (passcodeExist.Count > 0)
+                    {
+                        message = "Error occurred while saving data. Please try again with a new passcode.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+
+                    query = this._userManagementService.CreatePassCode(id, passcode);
+
+                    if (!query)
+                    {
+                        message = "Error occurred while saving data.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        message = "Passcode Successfully saved.";
+                    }
+                }
+                else
+                {
+                    message = "Entered email is already in use. Please select another email.";
+                    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                }
+
+                return Json(new { success = true, message = message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         public JsonResult RequestPassCode()
         {
             var message = "";

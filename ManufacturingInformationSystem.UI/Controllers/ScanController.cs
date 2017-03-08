@@ -2,6 +2,7 @@
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 using System.Web.Helpers;
@@ -39,6 +40,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // GET: /Scan/
         public ActionResult Index()
         {
+            ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
 
@@ -75,7 +77,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
 
-            var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
+            //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
+            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
             if (user.Id != Guid.Empty || user != null)
             {
@@ -84,6 +87,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
                 }
+            }
+            else
+            {
+                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
 
             return Json(new { success = true }, JsonRequestBehavior.AllowGet);

@@ -7,13 +7,29 @@ if (!window.app) {
 
 window.app.ImportProject = (function ($) {
     var view = $('#table-list');
-
+    var selectedRowIndex = [];
 
     var onDocumentReady = function () {
         initEvent();
         initUI();
     },
     initEvent = function () {
+
+        $(document).on('click', '#table-list .select-all', function (e) {
+            var isChecked = $(this).prop('checked');
+            fnSelectDeselectAllRow(isChecked)
+        });
+        $(document).on('click', '.btn-refresh', function (e) { e.preventDefault(); refreshGrid(); })
+        $(document).on('click', '.btn-import', fnImportProject);
+        $(document).on('click', '#table-list .choose-project', function () {
+            var $this = $(this);
+            if ($this.prop('checked')) {
+                selectedRowIndex.push($this.closest('tr').index());
+            } else {
+                selectedRowIndex.pop($this.closest('tr').index());
+            }
+        });
+
 
     },
 
@@ -23,17 +39,18 @@ window.app.ImportProject = (function ($) {
             //beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
-        $(document).on('click', '#table-list .select-all', function (e) {
-            var isChecked = $(this).prop('checked');
-            fnSelectDeselectAllRow(isChecked)
-        });
-
-        $(document).on('click', '.btn-import',fnImportProject);
         refreshGrid();
     },
     fnSelectDeselectAllRow = function (isSelectAll) {
-        $('#table-list tbody tr td').each(function (index, elem) {
+        selectedRowIndex = [];
+        $('#table-list tbody .choose-project').each(function (index, elem) {
+            var $this = $(elem);
             $('#table-list .choose-project').prop('checked', isSelectAll);
+            if (isSelectAll) {
+                selectedRowIndex.push($this.closest('tr').index());
+            } else {
+                selectedRowIndex.pop($this.closest('tr').index());
+            }
         });
     },
     fnImportProject = function (e) {
@@ -52,14 +69,13 @@ window.app.ImportProject = (function ($) {
 
         $.ajax({
             url: '/ProjectSheet/SaveProject',
-            type:'POST',
+            type: 'POST',
             data: JSON.stringify(model),
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            if (response.success) {
-                refreshGrid();
-            }
+            selectedRowIndex = [];
+            refreshGrid();          
             swal({
                 text: response.message
             });
@@ -91,7 +107,7 @@ window.app.ImportProject = (function ($) {
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
-                    "mData": 'SN',
+                    "mData": null,
                     "aTargets": [0],
                     "bSortable": false,
                     "bSearchable": false
@@ -103,7 +119,7 @@ window.app.ImportProject = (function ($) {
                     "aTargets": [1]
                 },
                 {
-                    "mData": 'SerialNumber',
+                    "mData": 'SRNumber',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [2]
@@ -132,87 +148,31 @@ window.app.ImportProject = (function ($) {
                     "bSortable": false,
                     "aTargets": [6]
                 },
+                  {
+                      "mData": 'PromiseDate',
+                      "bSearchable": false,
+                      "bSortable": false,
+                      "aTargets": [7]
+                  },
                 {
                     "mData": 'CostPrice',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [7]
+                    "aTargets": [8],
+                    "mRender": function (data, type, full) {
+                        var dd = "";
+                        if (data != null || data != undefined) {
+                            dd = data.toFixed(2);
+                        } else {
+                            dd = "";
+                        }
+                        return dd;
+                       // return data.toFixed(2);
+                    }
                 },
-                // {
-                //     "mData": 'ProjectCloseDate',
-                //     "bSearchable": false,
-                //     "bSortable": false,
-                //     "aTargets": [8]
-                // },
-                //{
-                //    "mData": 'PromiseDate',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [9]
-                //},
-                // {
-                //     "mData": 'TruckModel',
-                //     "bSearchable": false,
-                //     "bSortable": false,
-                //     "aTargets": [10]
-                // },
-                //{
-                //    "mData": 'SOLDFS',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [11]
-                //},
-                // {
-                //     "mData": 'EstimatedCost',
-                //     "bSearchable": false,
-                //     "bSortable": false,
-                //     "aTargets": [12]
-                // },
-                //{
-                //    "mData": 'ProductionOrdersStatus',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [13]
-                //},
-                //{
-                //    "mData": 'JobCard',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [14]
-                //},
-                //{
-                //    "mData": 'BarcodeNumber',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [15]
-                //},
-                //{
-                //    "mData": 'CurrentStation',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [16]
-                //},
-                //{
-                //    "mData": 'CurrentStationDate',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [17]
-                //},
-                //{
-                //    "mData": 'Notes',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [18]
-                //},
-                //{
-                //    "mData": 'MFGNotes',
-                //    "bSearchable": false,
-                //    "bSortable": false,
-                //    "aTargets": [19]
-                //},
                 {
                     "mData": 'Id',
-                    "aTargets": [8],
+                    "aTargets": [9],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
@@ -228,14 +188,31 @@ window.app.ImportProject = (function ($) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
             },
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+
+                //maintain checked row when page 
+                if (selectedRowIndex.length == 0) {
+                    $('#table-list .select-all').prop('checked', false);
+                } else {
+                    for (var item in selectedRowIndex) {
+                        $('#table-list tbody .choose-project').each(function (index, elem) {
+                            var $this = $(elem);
+                            if ($this.closest('tr').index() == selectedRowIndex[item]) {
+                                $this.prop('checked', true)
+                            }
+                        });
+                    }
+                }
+                return iStart + " to " + iEnd;
+            },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
             },
-            //"createdRow": function (row, data, index) {
-            //    var pageInfo = table.page.info();
-            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-            //}
+            "createdRow": function (row, data, index) {
+                var pageInfo = table.page.info();
+                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            }
         });
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {

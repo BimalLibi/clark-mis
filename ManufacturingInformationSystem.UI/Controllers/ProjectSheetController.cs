@@ -42,6 +42,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
+        #region ProjectSheet
+
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
         {
@@ -71,7 +73,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (!string.IsNullOrEmpty(currentStationIds))
             {
                 var stationIds = currentStationIds.Split(',').Select(s => Guid.Parse(s)).ToList();
-                filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId));
+                filteredProjectSheetList = projectSheet.Where(x => x.CurrentStationId != null && stationIds.Contains(x.CurrentStationId.Value));
+                //filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId.Value));
             }
             else if (!string.IsNullOrEmpty(projectNo))
             {
@@ -145,7 +148,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
 
             Expression<Func<ProjectSheet, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.SequenceNumber.ToString() : c.SequenceNumber.ToString()
+                sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
                 );
 
             //var sortDirection = Request["sSortDir_0"];
@@ -177,13 +180,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 TruckModel = c.TruckModel.Caption,
                 c.SOLDFS,
                 c.EstimatedCost,
-                ProductionOrdersStatus = c.ProductionOrdersStatus.Caption,
-                JobCard = c.JobCard.Caption,
+                ProductionOrdersStatus =c.ProductionOrdersStatusId.HasValue? c.ProductionOrdersStatus.Caption:string.Empty,
+                JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
-                CurrentStation = c.CurrentStation.Caption,
-                CurrentStationDate = c.CurrentStation != null ? c.CurrentStationDate.ToApplicationDateString() : string.Empty
+                CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
             return Json(new
             {
@@ -218,7 +221,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
             var _projectSheet = _projectSheetService.GetById(Id);
-            _projectSheet.SOLDFS=_projectSheet.SOLDFS.Trim();
             return View("Form", _projectSheet);
         }
 
@@ -231,11 +233,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = new ValidationDTO();
                 if (!ModelState.IsValid)
                 {
-                    foreach (ModelState modelState in ViewData.ModelState.Values)
+                    foreach (var modelStateKey in ViewData.ModelState.Keys)
                     {
-                        foreach (ModelError error in modelState.Errors)
+                        var modelStateVal = ViewData.ModelState[modelStateKey];
+                        foreach (var error in modelStateVal.Errors)
                         {
-                            var err = error.ErrorMessage;
+                            var key = modelStateKey;
+                            var errorMessage = error.ErrorMessage;
+                            var exception = error.Exception;
+                            // You may log the errors if you want
                         }
                     }
                     result.Message = "Please enter all the required(*) fields.";
@@ -295,6 +301,48 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id)
+        {
+            int sequenceOrder;
+            var data = _projectSheetService.GetAllProjectSheet().ToList();
+            var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
+            foreach (var item in data)
+            {
+                if (item.CurrentStation.Caption == "CompletionStationA")
+                {
+                    var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+
+                    if (objSequenceList.Count == 0)
+                    {
+                        sequenceOrder = item.SequenceNumber;
+                        var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+                        if (obj)
+                        {
+                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                        }
+                        else
+                        {
+                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                }
+            }
+
+            sequenceOrder = largestSequenceNumber + 1;
+            var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+
+            if (objSequence)
+            {
+                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         private List<dynamic> GetDateTypeList()
         {
             List<dynamic> dateTypeList = new List<dynamic>();
@@ -321,6 +369,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return dateTypeList;
         }
 
+        #endregion
+
         #region ImportUnimportedProject
 
         public ActionResult ImportProcessSheet()
@@ -336,7 +386,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
             Expression<Func<ProjectImported, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.SRNumber.ToString() : c.SRNumber.ToString()
+                sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
                 );
 
             var sortDirection = Request["sSortDir_0"];
@@ -350,22 +400,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
             }
 
-            var result = projectSheet.ToList().Select(c => new
+            var result = projectSheet.ToList().Select(c => new 
             {
                 c.ProjectNumber,
-                SerialNumber = c.SRNumber,
+                SRNumber = c.SRNumber.ToString(),
                 PlannedStartDate = (c.PlannedStartDate != null || c.PlannedStartDate != DateTime.MinValue) ? c.PlannedStartDate.ToApplicationDateString() : string.Empty,
                 PlannedFinishedDate = (c.PlannedFinishedDate != null || c.PlannedFinishedDate != DateTime.MinValue) ? c.PlannedFinishedDate.ToApplicationDateString() : string.Empty,
                 PromiseDate = (c.PromiseDate != null || c.PromiseDate != DateTime.MinValue) ? c.PromiseDate.ToApplicationDateString() : string.Empty,
                 TruckModel = c.TruckModel,
                 c.SalesOrder,
-                c.CostPrice
+                CostPrice = c.CostPrice
             });
             return Json(new
             {
                 param.sEcho,
                 iTotalRecords = totalCount,
-                iTotalDisplayRecords = filteredProjectSheetList.Count(),
+                iTotalDisplayRecords = totalCount,
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
         }
@@ -374,9 +424,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         public ActionResult SaveProject(List<ProjectImported> model)
         {
+            try
+            {
+                var result = _projectSheetService.CreateProjectSheet(model);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The querry cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
             return View();
         }
 
         #endregion
+
+        
     }
 }

@@ -1,0 +1,17 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.UserManagementDTO
+@{
+    Layout = "";
+}
+
+<form id="userPasscodeForm">
+    <input type="hidden" id="user-id" value="@Model.Id" />
+    <input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label for="passCode">Passcode <span class="error">* (Passcode must contain atleast @ViewBag.PasscodeLength digits)</span></label>
+                <input type="text" class="form-control" id="passCode" name="passCode" value="@Model.Passcode" required />
+            </div>
+        </div>
+    </div>
+</form>

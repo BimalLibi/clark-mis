@@ -38,6 +38,26 @@
     </div>
 </div>
 
+@section modal{
+    <div id="set-passCode" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h2 class="modal-title" id="myModalLabel"></h2>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary btn-uniform" id="btnModelSave" type="button">Save</button>
+                    <button type="button" class="btn btn-danger waves-effect btn-uniform" data-dismiss="modal">Close</button>
+                    
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+}
+
 @section scripts{
     <script src="~/Scripts/App/UserManagement/UserManagement.js"></script>
 }

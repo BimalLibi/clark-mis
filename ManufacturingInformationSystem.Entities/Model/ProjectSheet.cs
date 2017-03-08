@@ -21,7 +21,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [StringLength(50)]
         public string ProjectNumber { get; set; }
 
-        [Required]
+        //[Required]
         [StringLength(50)]
         public string SerialNumber { get; set; }
 
@@ -49,15 +49,15 @@ namespace ManufacturingInformationSystem.Entities.Model
         [Required]
         public Decimal EstimatedCost { get; set; }
 
-        [Required]
+        //[Required]
         [ForeignKey("ProductionOrdersStatus")]
-        public Guid ProductionOrdersStatusId { get; set; }
+        public Guid? ProductionOrdersStatusId { get; set; }
 
         public virtual ProductionOrdersStatus ProductionOrdersStatus { get; set; }
 
-        [Required]
+        //[Required]
         [ForeignKey("JobCard")]
-        public Guid JobCardId { get; set; }
+        public Guid? JobCardId { get; set; }
 
         public virtual JobCard JobCard { get; set; }
 
@@ -72,11 +72,11 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string BarcodeNumber { get; set; }
 
         [ForeignKey("CurrentStation")]
-        public Guid CurrentStationId { get; set; }
+        public Guid? CurrentStationId { get; set; }
 
         public virtual Station CurrentStation { get; set; }
 
-        public DateTime CurrentStationDate { get; set; }
+        public DateTime? CurrentStationDate { get; set; }
 
         [ForeignKey("CreatedByUser")]
 
