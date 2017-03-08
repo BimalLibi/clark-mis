@@ -102,38 +102,67 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             try
             {
-                var sequencNumber=_projectSheetRepository.GetAllQueryable().Max(x=>x.SequenceNumber)+1;
+                List<string> _notImportedProject = new List<string>();
+                var sequencNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
                 foreach (var item in entity)
                 {
-                    var loggedInUser = _authenticationHelper.LoggedInUserID;
                     var _project = new ProjectSheet();
-                    var _truckModelId=_truckModelRepo.GetAllQueryable().Where(x=>x.Name.ToLower().Trim()==item.TruckModel.Trim().ToLower());
-                    if(_truckModelId.Any()){
-                    _project.SequenceNumber = sequencNumber;
-                    _project.SerialNumber = item.SRNumber;
-                    _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
-                    _project.EstimatedCost = item.CostPrice;
-                    _project.PlannedSetDate = item.PlannedStartDate;
-                    _project.PlannedOfflineDate = item.PlannedFinishedDate;
-                    _project.Id = Guid.NewGuid();
-                    _project.CreatedBy = loggedInUser;
-                    _project.CreatedDate = DateTime.Now;
-                    _project.ModifiedDate = DateTime.Now;
-                    _project.ModifiedBy = loggedInUser;
-                    _projectSheetRepository.Insert(_project);
+                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower());
+                    if (_truckModelId.Any())
+                    {
+                        _project.ProjectNumber = item.ProjectNumber;
+                        _project.SequenceNumber = sequencNumber;
+                        _project.SerialNumber = item.SRNumber;
+                        _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
+                        _project.EstimatedCost = item.CostPrice.HasValue?decimal.Parse(item.CostPrice.Value.ToString()):0.00m;
+                        _project.PlannedSetDate = item.PlannedStartDate;
+                        _project.PlannedOfflineDate = item.PlannedFinishedDate;
+                        _project.PromiseDate = item.PromiseDate;
+                        _project.Id = Guid.NewGuid();
+                        _project.CreatedBy = loggedInUser;
+                        _project.CreatedDate = DateTime.Now;
+                        _project.ModifiedDate = DateTime.Now;
+                        _project.ModifiedBy = loggedInUser;
+                        _projectSheetRepository.Insert(_project);
 
-                    sequencNumber++;
+                        sequencNumber++;
+                        result.Output = _unitOfWork.Commit();
+                        if (!result.Output)
+                        {
+                            _notImportedProject.Add(item.ProjectNumber);
+                        }
                     }
-          
                 }
-                          result.Output = _unitOfWork.Commit();
-                    result.Message = "Projectsheet Successfully Created";
 
+                if (_notImportedProject.Count > 0)
+                {
+                    result.Message =string.Format("Unable to import the following projects: {0}",string.Join(",", _notImportedProject));
+                }
+                else
+                {
+                    result.Message = "Projectsheet Successfully Created";
+                }
+
+                return result;
+            }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                foreach (var eve in ex.EntityValidationErrors)
+                {
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        var a = ve.PropertyName;
+                        var b = ve.ErrorMessage;
+                    }
+                }
+                // _unitOfWork.Rollback();
+                result.Output = false;
+                result.Message = ex.Message;
                 return result;
             }
             catch (Exception ex)
             {
-                // _unitOfWork.Rollback();
                 result.Output = false;
                 result.Message = ex.Message;
                 return result;

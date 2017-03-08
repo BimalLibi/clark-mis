@@ -80,7 +80,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
         public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd)
         {
-            totalCount=0;
+            totalCount = 0;
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
@@ -116,6 +116,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 Value = totalCount,
                 Direction = ParameterDirection.Output
             };
+            parameters.Add(totalCountParameter);
             cmd.Parameters.AddRange(parameters.ToArray());
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())

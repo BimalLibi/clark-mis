@@ -71,7 +71,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (!string.IsNullOrEmpty(currentStationIds))
             {
                 var stationIds = currentStationIds.Split(',').Select(s => Guid.Parse(s)).ToList();
-                filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId));
+                filteredProjectSheetList = projectSheet.Where(x => x.CurrentStationId != null && stationIds.Contains(x.CurrentStationId.Value));
+                //filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId.Value));
             }
             else if (!string.IsNullOrEmpty(projectNo))
             {
@@ -150,14 +151,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             //var sortDirection = Request["sSortDir_0"];
 
-            if (sortDirection == "asc")
-            {
-                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
-            }
-            else
-            {
+            //if (sortDirection == "asc")
+            //{
+            //    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+            //}
+            //else
+            //{
                 filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
-            }
+            //}
 
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
@@ -177,13 +178,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 TruckModel = c.TruckModel.Caption,
                 c.SOLDFS,
                 c.EstimatedCost,
-                ProductionOrdersStatus = c.ProductionOrdersStatus.Caption,
-                JobCard = c.JobCard.Caption,
+                ProductionOrdersStatus =c.ProductionOrdersStatusId.HasValue? c.ProductionOrdersStatus.Caption:string.Empty,
+                JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
-                CurrentStation = c.CurrentStation.Caption,
-                CurrentStationDate = c.CurrentStation != null ? c.CurrentStationDate.ToApplicationDateString() : string.Empty
+                CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
             return Json(new
             {
@@ -218,7 +219,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
             var _projectSheet = _projectSheetService.GetById(Id);
-            _projectSheet.SOLDFS=_projectSheet.SOLDFS.Trim();
             return View("Form", _projectSheet);
         }
 
@@ -336,7 +336,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
             Expression<Func<ProjectImported, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.SRNumber.ToString() : c.SRNumber.ToString()
+                sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
                 );
 
             var sortDirection = Request["sSortDir_0"];
@@ -350,22 +350,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
             }
 
-            var result = projectSheet.ToList().Select(c => new
+            var result = projectSheet.ToList().Select(c => new 
             {
                 c.ProjectNumber,
-                SerialNumber = c.SRNumber,
+                SRNumber = c.SRNumber.ToString(),
                 PlannedStartDate = (c.PlannedStartDate != null || c.PlannedStartDate != DateTime.MinValue) ? c.PlannedStartDate.ToApplicationDateString() : string.Empty,
                 PlannedFinishedDate = (c.PlannedFinishedDate != null || c.PlannedFinishedDate != DateTime.MinValue) ? c.PlannedFinishedDate.ToApplicationDateString() : string.Empty,
                 PromiseDate = (c.PromiseDate != null || c.PromiseDate != DateTime.MinValue) ? c.PromiseDate.ToApplicationDateString() : string.Empty,
                 TruckModel = c.TruckModel,
                 c.SalesOrder,
-                c.CostPrice
+                CostPrice = c.CostPrice
             });
             return Json(new
             {
                 param.sEcho,
                 iTotalRecords = totalCount,
-                iTotalDisplayRecords = filteredProjectSheetList.Count(),
+                iTotalDisplayRecords = totalCount,
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
         }
@@ -374,6 +374,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         public ActionResult SaveProject(List<ProjectImported> model)
         {
+            try
+            {
+                var result = _projectSheetService.CreateProjectSheet(model);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The querry cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
             return View();
         }
 
