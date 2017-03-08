@@ -231,11 +231,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = new ValidationDTO();
                 if (!ModelState.IsValid)
                 {
-                    foreach (ModelState modelState in ViewData.ModelState.Values)
+                    foreach (var modelStateKey in ViewData.ModelState.Keys)
                     {
-                        foreach (ModelError error in modelState.Errors)
+                        var modelStateVal = ViewData.ModelState[modelStateKey];
+                        foreach (var error in modelStateVal.Errors)
                         {
-                            var err = error.ErrorMessage;
+                            var key = modelStateKey;
+                            var errorMessage = error.ErrorMessage;
+                            var exception = error.Exception;
+                            // You may log the errors if you want
                         }
                     }
                     result.Message = "Please enter all the required(*) fields.";
