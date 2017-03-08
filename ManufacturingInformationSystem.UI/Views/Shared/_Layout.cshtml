@@ -60,7 +60,7 @@
                         var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
                         var user = userIdentity == null ? string.Empty : userIdentity.Value;
                         <li class="text-muted menu-title userProfile"><b class="navbar-profile-label">Welcome @user</b></li>
-                        <li><a href="#" class="request-Passcode">Request Passcode</a></li>
+                        @*<li><a href="#" class="request-Passcode">Request Passcode</a></li>*@
 
                         <li class="has_sub">
                             <a href="/Home/Index" class="w waves-effect parentMenu active">
