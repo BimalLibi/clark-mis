@@ -301,6 +301,48 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id)
+        {
+            int sequenceOrder;
+            var data = _projectSheetService.GetAllProjectSheet().ToList();
+            var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
+            foreach (var item in data)
+            {
+                if (item.CurrentStation.Caption == "CompletionStationA")
+                {
+                    var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+
+                    if (objSequenceList.Count == 0)
+                    {
+                        sequenceOrder = item.SequenceNumber;
+                        var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+                        if (obj)
+                        {
+                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                        }
+                        else
+                        {
+                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                }
+            }
+
+            sequenceOrder = largestSequenceNumber + 1;
+            var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+
+            if (objSequence)
+            {
+                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         private List<dynamic> GetDateTypeList()
         {
             List<dynamic> dateTypeList = new List<dynamic>();

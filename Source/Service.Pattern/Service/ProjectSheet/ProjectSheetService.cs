@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Data.Entity.Infrastructure;
 
 namespace Service.Pattern.Service
 {
@@ -46,6 +47,30 @@ namespace Service.Pattern.Service
         public IQueryable<ProjectSheet> GetAllProjectSheet()
         {
             return _projectSheetRepository.TableAsNoTracking;
+        }
+
+        public bool SetSequenceOrder(Guid id, int sequenceOrder)
+        {
+            bool exist = false;
+            try
+            {
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
+                var objProjectSheet = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == id).FirstOrDefault();
+                objProjectSheet.SequenceNumber = sequenceOrder;
+                objProjectSheet.ModifiedDate = DateTime.Now;
+                objProjectSheet.ModifiedBy = loggedInUser;
+
+                _projectSheetRepository.Update(objProjectSheet);
+
+                exist = _unitOfWork.Commit();
+
+                return exist;
+            }
+            catch (DbUpdateException ex)
+            {
+                exist = false;
+                return exist;
+            }
         }
 
         public ProjectSheet GetById(Guid id)
