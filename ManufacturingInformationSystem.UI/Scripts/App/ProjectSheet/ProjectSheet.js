@@ -21,6 +21,7 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnDelete);
         $(document).on('click', '.btnViewDetails', fnViewDetails);
+        $(document).on('click', '.btnSetSequence', fnSetSequence);
     },
 
     initUI = function () {
@@ -64,6 +65,33 @@ window.app.projectSheet = (function ($) {
          $("#station").select2("val", "");
          $("#truckModel").select2("val", "");
 
+    },
+    fnSetSequence = function (e) {
+        e.preventDefault();
+        var url = '/ProjectSheet/SetSequence';
+        var id = $(this).attr("data-Id");
+
+        $.post(url, { id: id }, function (response) {
+            message = response.message;
+
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
     },
     fnViewDetails = function (e) {
         e.preventDefault();
@@ -222,10 +250,17 @@ window.app.projectSheet = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        return '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
-                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> '+
+                        var button = '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
+                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ' +
                         '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
-                                + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button>';
+                                + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button> ';
+
+                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.CurrentStation != "CompletionStationA") {
+                            button += '<button class="btn btn-success no-border btnSetSequence" data-Id="' + data
+                                    + '" title="Set Sequence"><i class="fa fa-pencil"></i>&nbsp Set Sequence</button> ';
+                        }
+
+                        return button;
                     }
                 }
             ],
