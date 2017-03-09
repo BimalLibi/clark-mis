@@ -212,11 +212,11 @@ header h1 {
 }
 .totals::before {
     background-color: rgb(11, 11, 11);
-    right: -3.15%;
+    right: -1.2vh;
 }
 .totals::after {
     background-color: rgb(41, 41, 41);
-    right: -3.5%;
+    right: -1.4vh;
 }
 .listing-wrapper:last-child .totals:before,
 .listing-wrapper:last-child .totals:after {
