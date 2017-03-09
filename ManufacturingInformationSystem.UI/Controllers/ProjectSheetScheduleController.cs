@@ -8,6 +8,8 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Web;
 using System.Web.Mvc;
+using ManufacturingInformationSystem.UI.Utility;
+using System.Data.Entity;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -20,24 +22,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly IProcessingStageService _processStageService;
 
 
         public ProjectSheetScheduleController(IAuthenticationHelper authenticationHelper,
             IProjectSheetScheduleService projectSheetScheduleService,
-            IProjectSheetService projectSheetService)
+            IProjectSheetService projectSheetService,
+            IProcessingStageService processStageService)
         {
             this._authenticationHelper = authenticationHelper;
             this._projectSheetScheduleService = projectSheetScheduleService;
             this._projectSheetService = projectSheetService;
+            this._processStageService = processStageService;
         }
 
         #endregion
         public ActionResult Index()
         {
+            ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name != "QA Station" && x.Name != "Completion Station").ToList(), "Id", "Caption");
             return View();
         }
 
-        public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param)
+        public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param,Guid processingStageId)
         {
             var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.SequenceNumber > 0 && x.CurrentStation.ProcessingStage.Name != "Completion Station");
             IQueryable<ProjectSheet> filteredProjectSheet=projectSheet;
@@ -59,14 +65,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var displayedProjectSheetList = filteredProjectSheet.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
+            var _todaysScheculedProject = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProcessingStageId==processingStageId);
             var result = displayedProjectSheetList.Select(c => new
             {
                 Id = c.Id,
                 SequenceNumber = c.SequenceNumber,
                 c.ProjectNumber,
-                c.PlannedSetDate,
-                c.PlannedOfflineDate
+                PlannedSetDate=c.PlannedSetDate.HasValue?c.PlannedSetDate.Value.ToApplicationDateString():string.Empty,
+                PlannedOfflineDate=c.PlannedOfflineDate.HasValue?c.PlannedOfflineDate.Value.ToApplicationDateString():string.Empty,
+                IsScheduled=_todaysScheculedProject.Where(x=>x.ProjectSheetId==c.Id).Any()?true:false
             });
+
             return Json(new
             {
                 param.sEcho,
@@ -74,7 +83,34 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 iTotalDisplayRecords = filteredProjectSheet.Count(),
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
-            return View();
+         
+        }
+
+        [HttpPost]
+        public ActionResult SaveSchedule(List<ProjectSheetSchedule> entity)
+        {
+            try
+            {
+                var result = _projectSheetScheduleService.SaveProjectScheduleList(entity);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannnot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public ActionResult UndoSchedule(Guid projectId,Guid processStageId)
+        {
+            try
+            {
+                var result = _projectSheetScheduleService.UndoSchedule(projectId,processStageId);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannnot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }
