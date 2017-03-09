@@ -28,8 +28,14 @@ window.app.ProjectSheetSchedule = (function ($) {
                 selectedRowIndex.pop($this.closest('tr').index());
             }
         });
-
-
+        $(document).on('click', '.btn-save', fnSaveSchedule);
+        $(document).on('click', '#table-list .undo-project', fnUndoProject);
+        $(document).on('change', '#selected_station', function (e) {
+            e.preventDefault();
+            $('#table-list .select-all').prop('checked', false);
+            fnSelectDeselectAllRow(false);
+            refreshGrid();
+        });
     },
 
     initUI = function () {
@@ -37,12 +43,15 @@ window.app.ProjectSheetSchedule = (function ($) {
     },
     fnSelectDeselectAllRow = function (isSelectAll) {
         selectedRowIndex = [];
+        //$('#table-list .choose-project').prop('checked', isSelectAll);
         $('#table-list tbody .choose-project').each(function (index, elem) {
             var $this = $(elem);
-            $('#table-list .choose-project').prop('checked', isSelectAll);
-            if (isSelectAll) {
+            var doCheck = $this.is(':disabled') ? false : isSelectAll;//check if project is scheduled checkbox is disabled so that should not checked when using check all
+            if (doCheck) {
+                $this.prop('checked', doCheck)
                 selectedRowIndex.push($this.closest('tr').index());
             } else {
+                $this.prop('checked', doCheck)
                 selectedRowIndex.pop($this.closest('tr').index());
             }
         });
@@ -69,7 +78,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             dataType: "json"
         }).done(function (response) {
             selectedRowIndex = [];
-            refreshGrid();          
+            refreshGrid();
             swal({
                 text: response.message
             });
@@ -89,6 +98,7 @@ window.app.ProjectSheetSchedule = (function ($) {
         $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
     },
     refreshGrid = function () {
+        $('#table-list .select-all').prop('checked', false);
         var table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
@@ -97,83 +107,53 @@ window.app.ProjectSheetSchedule = (function ($) {
             "responsive": true,
             "bFilter": false,
             "bServerSide": true,
-            "sAjaxSource": "/ProjectSheetSchedule/GetAllProjectsForSchedule",
+            "sAjaxSource": "/ProjectSheetSchedule/GetAllProjectsForSchedule?processingStageId=" + $('#selected_station option:selected').val(),
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
                     "mData": null,
                     "aTargets": [0],
                     "bSortable": false,
-                    "bSearchable": false
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+                        var dd = "";
+                        var disabled = full.IsScheduled ? "disabled" : "";
+                        dd += "<input type='checkbox' data-project='" + JSON.stringify(full) + "' class='choose-project'" + disabled + "/>";
+                        return dd;
+                    }
                 },
                 {
-                    "mData": 'ProjectNumber',
+                    "mData": 'SequenceNumber',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [1]
                 },
                 {
-                    "mData": 'SRNumber',
+                    "mData": 'ProjectNumber',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [2]
                 },
                  {
-                     "mData": 'PlannedStartDate',
+                     "mData": 'PlannedSetDate',
                      "bSearchable": false,
                      "bSortable": false,
                      "aTargets": [3]
                  },
                 {
-                    "mData": 'PlannedFinishedDate',
+                    "mData": 'PlannedOfflineDate',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [4]
                 },
-                 {
-                     "mData": 'TruckModel',
-                     "aTargets": [5],
-                     "bSortable": false,
-                     "bSearchable": false
-                 },
-                {
-                    "mData": 'SalesOrder',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [6]
-                },
-                  {
-                      "mData": 'PromiseDate',
-                      "bSearchable": false,
-                      "bSortable": false,
-                      "aTargets": [7]
-                  },
-                {
-                    "mData": 'CostPrice',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [8],
-                    "mRender": function (data, type, full) {
-                        var dd = "";
-                        if (data != null || data != undefined) {
-                            dd = data.toFixed(2);
-                        } else {
-                            dd = "";
-                        }
-                        return dd;
-                       // return data.toFixed(2);
-                    }
-                },
                 {
                     "mData": 'Id',
-                    "aTargets": [9],
+                    "aTargets": [5],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var dd = "";
-                        //dd += "<div data-project='" + JSON.stringify(full) + "'>";
-                        dd += "<input type='checkbox' data-project='" + JSON.stringify(full) + "' class='choose-project'/>";
-                        //dd + "</div>";
+                        dd += "<button data-projectId='" + data + "' class='btn btn-primary no-border undo-project '><i class='fa fa-undo'></i>&nbsp Undo</button>";
                         return dd;
                     }
                 }
@@ -183,10 +163,9 @@ window.app.ProjectSheetSchedule = (function ($) {
 
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
-                    $('#table-list .select-all').prop('checked', false);
+                    fnSelectDeselectAllRow(false);
                 } else {
                     for (var item in selectedRowIndex) {
                         $('#table-list tbody .choose-project').each(function (index, elem) {
@@ -202,11 +181,12 @@ window.app.ProjectSheetSchedule = (function ($) {
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            },
-            "createdRow": function (row, data, index) {
-                var pageInfo = table.page.info();
-                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
             }
+            //,
+            //"createdRow": function (row, data, index) {
+            //    var pageInfo = table.page.info();
+            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            //}
         });
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
@@ -220,11 +200,91 @@ window.app.ProjectSheetSchedule = (function ($) {
         });
         tableStyles();
     },
-    fnCreate = function (e) {
+    fnSaveSchedule = function (e) {
+        var model = [];
         e.preventDefault();
-        var url = "/TruckModel/Create";
-        window.location.href = url;
+        var model = [];
+        if ($('#table-list tbody .choose-project:checked').length == 0) {
+            swal({
+                text: "Please select atleast one project to import"
+            });
+            return;
+        }
+        $('#table-list tbody .choose-project:checked').each(function (index, elem) {
+            var project = JSON.parse($(elem).attr('data-project'));
+            var obj = {
+                ProcessingStageId: $('#selected_station option:selected').val(),
+                ProjectSheetId: project.Id
+            }
+            model.push(obj);
+        });
+        $.ajax({
+            url: '/ProjectSheetSchedule/SaveSchedule',
+            type: 'POST',
+            data: JSON.stringify(model),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+
+            swal({
+                text: response.message,
+                confirmButtonText: 'Ok'
+            }).then(function (isConfirm) {
+                if (response.success) {
+                    selectedRowIndex = [];
+                    refreshGrid();
+                }
+            });
+            //selectedRowIndex = [];
+            //refreshGrid();          
+            //swal({
+            //    text: response.message
+            //});
+        }).fail(function (response) {
+            swal({
+                text: response.message
+            });
+        });
     };
+    fnUndoProject = function (e) {
+        e.preventDefault();
+        var projectId = $(this).attr('data-projectid');
+        var processStationId = $('#selected_station option:selected').val();
+        swal({
+            text: "Are you sure you want unschedule this project?",
+            confirmButtonText: 'Ok'
+        }).then(function (isConfirm) {
+
+            if (!isConfirm) {
+                return;
+            }
+
+            $.ajax({
+                url: '/ProjectSheetSchedule/UndoSchedule',
+                type: 'GET',
+                data: { projectId: projectId, processStageId: processStationId },
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (response) {
+
+                swal({
+                    text: response.message,
+                    confirmButtonText: 'Ok'
+                }).then(function (isConfirm) {
+                    if (response.success) {
+                        selectedRowIndex = [];
+                        refreshGrid();
+                    }
+                });
+
+            }).fail(function (response) {
+                swal({
+                    text: response.message
+                });
+            });
+        });
+    }
+
 
     return {
         onDocumentReady: onDocumentReady,

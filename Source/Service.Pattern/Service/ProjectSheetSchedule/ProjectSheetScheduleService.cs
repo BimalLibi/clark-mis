@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Data.Entity;
 
 namespace Service.Pattern.Service
 {
@@ -22,26 +23,75 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepository;
-        private readonly IProjectSheetRepository _projectSheetRepository;
 
         public ProjectSheetScheduleService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-            IProjectSheetScheduleRepository projectSheetScheduleRepository,
-            IProjectSheetRepository projectSheetRepository
+            IProjectSheetScheduleRepository projectSheetScheduleRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             this._projectSheetScheduleRepository = projectSheetScheduleRepository;
-            this._projectSheetRepository = projectSheetRepository;
         }
 
         #endregion
 
         #region ProjectSheetSchedule
 
-       
+        public ValidationDTO SaveProjectScheduleList(List<ProjectSheetSchedule> entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                foreach (var item in entity)
+                {
+                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId))
+                    {
+                        item.Id = Guid.NewGuid();
+                        item.CreatedBy = _authenticationHelper.LoggedInUserID;
+                        item.CreatedDate = DateTime.Now;
+                        item.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                        item.ModifiedDate = DateTime.Now;
+                        item.ScheduledDate = DateTime.Now;
+
+                        _projectSheetScheduleRepository.Insert(item);
+                    }
+                }
+                result.Output = _unitOfWork.Commit();
+                result.Message = result.Output ? "Projects scheduled successfully." : "The query cannnot be processed because of error.";
+                return result;
+            }
+            catch
+            {
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
+            }
+        }
+
+        private bool ISProjectAlreadyScheduledToday(Guid projectSheetId)
+        {
+            return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId).Any();
+        }
+
+        public IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule()
+        {
+            return _projectSheetScheduleRepository.TableAsNoTracking;
+        }
+
+        public ValidationDTO UndoSchedule(Guid projectSheetId, Guid processStageId)
+        {
+          var result=new ValidationDTO();
+          var projectSheetToUnSchedule=  _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId);
+          if (projectSheetToUnSchedule.Any())
+          {
+              _projectSheetScheduleRepository.Delete(projectSheetToUnSchedule.FirstOrDefault().Id);
+              result.Output = _unitOfWork.Commit();
+          }
+          result.Message = result.Output ? "Project unscheduled successfully" : "The query cannot be processed because of error";
+          return result;
+        }
 
         #endregion
 

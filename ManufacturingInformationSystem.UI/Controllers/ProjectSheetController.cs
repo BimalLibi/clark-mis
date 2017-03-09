@@ -310,7 +310,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
             foreach (var item in data)
             {
-                if (item.CurrentStation.Caption == "CompletionStationA")
+                if (item.CurrentStation.ProcessingStage.Caption == "Completion Station")
                 {
                     var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
 
