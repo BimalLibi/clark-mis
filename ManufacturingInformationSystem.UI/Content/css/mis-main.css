@@ -85,12 +85,23 @@ header h1 {
     width: 100%;
     display: none;
     background-color: rgb(25, 25, 25);
-    background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
+    background-image: url("../img/PlannedSetGoals/bg-planned-set-goals.jpg");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
 }
 /*===================== End Planned Offline Goals =====================*/
+
+/*===================== Start Planned Set Goals =====================*/
+#planned-set-goals {
+    width: 100%;
+    background-color: rgb(25, 25, 25);
+    background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+/*===================== End Planned Set Goals =====================*/
 
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
@@ -247,6 +258,7 @@ header h1 {
 
 /*===================== Start Rolling 30 Days =====================*/
 #monthly-goals {
+    display: none;
     padding: 0 0 3%;
     background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
 }
