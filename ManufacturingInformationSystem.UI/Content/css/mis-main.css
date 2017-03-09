@@ -182,7 +182,9 @@ header h1 {
     background-color: rgb(238, 110, 10);
 }
 .total-ongoing-status {
-    margin: 0 0 98px;
+    display: flex;
+    justify-content: center;
+    margin: 0 0 10%;
 }
 .total-ongoing-status .counts {
     height: 9.5vw;
@@ -231,13 +233,14 @@ header h1 {
     font-size: 4vw;
 }
 .total-count {
-    border: 15px solid rgb(27, 153, 246);
+    border: 0.4vw solid rgb(27, 153, 246);
 }
 .total-complete-count {
-    border: 15px solid rgb(238, 110, 10);
+    border: 0.4vw solid rgb(238, 110, 10);
 }
 .total-count-pending-count {
-    border: 15px solid rgb(208, 44, 39);
+    margin: 0 !important;
+    border: 0.4vw solid rgb(208, 44, 39);
 }
 .progress {
     width: 60%;
