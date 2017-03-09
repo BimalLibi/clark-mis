@@ -1,5 +1,6 @@
 ﻿body {
     font-family: 'Rajdhani', sans-serif;
+    background-color: #191919;
 }
 
 .clearfix:after {
@@ -35,11 +36,11 @@
 header {
     width: 100%;
     position: relative;
-    padding: 4.5% 4.6% 7%;
+    padding: 4vh 9vh 9vh;
     background-color: rgba(0, 0, 0, 0.1);
 }
 .logo {
-    width: 10.1vw;
+    width: 16.3vh;
     display: inline-block;
     margin: 0.5% 0 0;
     vertical-align: middle;
@@ -51,7 +52,7 @@ header h1 {
     left: 50%;
     padding: 0 2%;
     color: rgb(29, 233, 182);
-    font-size: 4.5vw;
+    font-size: 7vh;
     font-weight: 700;
     text-align: center;
     text-transform: uppercase;
@@ -70,7 +71,7 @@ header h1 {
 .time {
     display: block;
     font-family: 'Roboto', sans-serif;
-    font-size: 2vw;
+    font-size: 3vh;
     font-weight: bold;
     color: rgb(255, 255, 255);
 }
@@ -109,7 +110,7 @@ header h1 {
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
     width: 33.33%;
-    padding: 2.4% 1% 0;
+    padding: 3.5vh 1vh 0;
     background-image: url("../img/PlannedOfflineGoals/list-bg.svg");
     background-position: left top;
     background-repeat: no-repeat;
@@ -117,22 +118,22 @@ header h1 {
     float: left;
 }
 .list-title {
-    margin: -21% 0 10%;
-    font-size: 3.5vw;
+    margin: -9vh 0 3.2vh;
+    font-size: 4vh;
     font-weight: 700;
     color: rgb(255, 255, 255);
     text-align: center;
     text-transform: uppercase;
 }
 .listing-wrapper ul {
-    margin: 0 0 77px;
+    margin: 0 0 3.4vh;
     list-style: none;
 }
 .listing-wrapper ul li {
-    min-height: 4.6vw;
+    min-height:6.6vh;
     width: 100%;
     display: block;
-    padding: 2% 1.5% 2% 6.4%;
+    padding: 1vh 1.5vh 1vh 2.4vh;
     border-bottom: 4px solid rgb(140, 139, 139);
     border-top: 4px solid rgb(255, 255, 255);
     background: rgb(235,235,236);
@@ -141,7 +142,7 @@ header h1 {
     background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
     color: rgb(11, 11, 11);
-    font-size: 3vw;
+    font-size: 3.6vh;
     font-weight: 700;
 }
 .listing-wrapper ul li:first-child {
@@ -184,21 +185,21 @@ header h1 {
 .total-ongoing-status {
     display: flex;
     justify-content: center;
-    margin: 0 0 10%;
+    margin: 0 0 4vh;
 }
 .total-ongoing-status .counts {
-    height: 9.5vw;
-    width: 9.5vw;
+    height: 15vh;
+    width: 15vh;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 0.7vw 0 0;
+    margin: 0 1.5vh 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
 }
 .totals {
     position: relative;
-    margin: 0 0 98px;
+    margin: 0 0 3vh;
     padding: 2% 0 3%;
 }
 .totals:before,
@@ -222,15 +223,15 @@ header h1 {
     display: none;
 }
 .total-ongoing-status .counts span {
-    width: 7vw;
-    height: 7vw;
+    width: 11vh;
+    height: 11vh;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
     font-family: 'Fjalla One', sans-serif;
-    font-size: 4vw;
+    font-size: 7vh;
 }
 .total-count {
     border: 0.4vw solid rgb(27, 153, 246);
@@ -243,8 +244,8 @@ header h1 {
     border: 0.4vw solid rgb(208, 44, 39);
 }
 .progress {
-    width: 60%;
-    height: 2.2vw;
+    width: 32vh;
+    height: 3.7vh;
     margin: 0 auto;
     background-color: rgb(255, 255, 255);
     border-radius: 25px;
@@ -254,14 +255,14 @@ header h1 {
     width: 80%;
     height: 100%;
     display: block;
-    padding: 0.5vw 1.3vw 0 0;
+    padding: 0.8vh 2.3vh 0 0;
     background: rgb(195,214,0);
     background: -moz-linear-gradient(top, rgb(195,214,0) 0%, rgb(153,167,1) 100%);
     background: -webkit-linear-gradient(top, rgb(195,214,0) 0%,rgb(153,167,1) 100%);
     background: linear-gradient(to bottom, rgb(195,214,0) 0%,rgb(153,167,1) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c3d600', endColorstr='#99a701',GradientType=0 );
     font-family: "Fjalla One",sans-serif;
-    font-size: 1.4vw;
+    font-size: 2.4vh;
     text-align: right;
 }
 /*===================== End Planned Offline Goals & Planned Set Goals Default =====================*/
@@ -290,7 +291,7 @@ header h1 {
     bottom: 0;
     left: 0;
     color: rgb(255, 255, 255);
-    font-size: 4vw;
+    font-size: 6vh;
     font-weight: 700;
 }
 .section-title.top {
@@ -311,7 +312,7 @@ header h1 {
 .goals-reviews .CL3-goals {
     width: 33.33%;
     position: relative;
-    padding: 0 3.5% 0 0;
+    padding: 0 3vh 0 0;
     float: left;
 }
 .goals-reviews div img {
@@ -329,7 +330,7 @@ header h1 {
 .goals-counts span {
     display: inline-block;
     color: rgb(255, 255, 255);
-    font-size: 4vw;
+    font-size: 7vh;
     font-weight: 700;
     line-height: 73%;
     text-shadow: 0 12px 13px rgb(18, 25, 24);
@@ -372,7 +373,7 @@ header h1 {
     height: 15px;
     display: block;
     position: relative;
-    margin: 5% 0;
+    margin: 5vh 0;
     background-color: rgb(195, 214, 0);
 }
 .seprator:before,
@@ -419,11 +420,11 @@ header h1 {
 .hexagon {
     width: 50%;
     display: inline-block;
-    padding: 2.28% 0 0;
+    padding: 0.58vh 0 0;
     position: relative;
     background-color: rgb(255, 255, 255);
     color: rgb(0, 0, 0);
-    font-size: 3.2vw;
+    font-size: 5.2vh;
     font-weight: 700;
 }
 .hexagon::before, 
@@ -432,17 +433,17 @@ header h1 {
     content: "";
     position: absolute;
     top: 0;
-    border-bottom: 1.8vw solid rgba(0, 0, 0, 0);
-    border-top: 1.8vw solid rgba(0, 0, 0, 0);
+    border-bottom: 2.9vh solid rgba(0, 0, 0, 0);
+    border-top: 2.9vh solid rgba(0, 0, 0, 0);
 }
 .hexagon::before {
-    left: -23.5%;
-    border-right: 1.8vw solid rgb(255, 255, 255);
+    left: -2.8vh;
+    border-right: 2.9vh solid rgb(255, 255, 255);
 }
 .hexagon::after {
     width: 0;
-    right: -23.8%;
-    border-left: 1.8vw solid rgb(255, 255, 255);
+    right: -2.8vh;
+    border-left: 2.9vh solid rgb(255, 255, 255);
 }
 .connector {
     width: 25px;
