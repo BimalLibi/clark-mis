@@ -39,7 +39,9 @@ header {
     background-color: rgba(0, 0, 0, 0.1);
 }
 .logo {
+    width: 10.1vw;
     display: inline-block;
+    margin: 0.5% 0 0;
     vertical-align: middle;
 }
 header h1 {
