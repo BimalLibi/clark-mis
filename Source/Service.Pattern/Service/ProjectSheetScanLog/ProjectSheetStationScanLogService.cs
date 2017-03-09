@@ -22,16 +22,25 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProjectSheetScanLogCommentRepository _projectSheetScanLogCommentRepository;
+        private readonly IProjectSheetScanLogCommentReasonRepository _projectSheetScanLogCommentReasonRepository;
+        private readonly IApplicationUserRepository _applicationUserRepository;
 
         public ProjectSheetStationScanLogService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProjectSheetScanLogCommentReasonRepository projectSheetScanLogCommentReasonRepository,
+            IProjectSheetScanLogCommentRepository projectSheetScanLogCommentRepository,
+            IApplicationUserRepository applicationUserRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._projectSheetScanLogCommentReasonRepository = projectSheetScanLogCommentReasonRepository;
+            this._projectSheetScanLogCommentRepository = projectSheetScanLogCommentRepository;
+            this._applicationUserRepository = applicationUserRepository;
         }
 
         #endregion
@@ -40,6 +49,92 @@ namespace Service.Pattern.Service
         public IQueryable<ProjectSheetStationScanLog> GetAllProjectSheetStationScanLog()
         {
             return _projectSheetStationScanLogRepository.TableAsNoTracking;
+        }
+
+        public List<ProjectSheetStationScanLogDTO> GetByProjectId(Guid id)
+        {
+            var objList = new List<ProjectSheetStationScanLogDTO>();
+
+            var objProjectSheetStationScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(q => q.ProjectSheetId == id).ToList();
+            foreach (var item in objProjectSheetStationScanLog)
+            {
+                var objProjectSheet = new ProjectSheetStationScanLogDTO();
+                var objProjectCommentList = new List<CommentDTO>();
+
+                objProjectSheet.Id = item.Id;
+                objProjectSheet.StationId = item.StationId;
+                objProjectSheet.Station = item.Station.Name;
+                objProjectSheet.ScannedById = item.ScannedById;
+                objProjectSheet.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
+                objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy");
+
+                var objComment = _projectSheetScanLogCommentRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == item.Id).ToList();
+                foreach (var data in objComment)
+                {
+                    var objProjectComment = new CommentDTO();
+                    var objProjectReasonList = new List<Reason>();
+
+                    objProjectComment.Id = data.Id;
+                    objProjectComment.Comment = data.Comment;
+                    objProjectComment.CommentById = data.CommentBy;
+                    objProjectComment.CommentByUser = _applicationUserRepository.GetAllQueryable().Where(q => q.Id == data.CommentBy).Select(x => x.FirstName + " " + x.LastName).FirstOrDefault();
+                    objProjectComment.CommentDate = data.CommentDate.ToString("MM/dd/yyyy");
+
+                    var objReasons = _projectSheetScanLogCommentReasonRepository.GetAllQueryable().Where(q => q.ProjectSheetScanLogCommentId == data.Id).ToList();
+                    foreach (var reason in objReasons)
+                    {
+                        var objProjectReason = new Reason();
+                        objProjectReason.Id = reason.ReasonId;
+                        objProjectReason.Name = reason.Reason.Name;
+                        objProjectReason.Caption = reason.Reason.Caption;
+                        objProjectReason.DisplayOrder = reason.Reason.DisplayOrder;
+
+                        objProjectReasonList.Add(objProjectReason);
+                    }
+                    objProjectComment.Reason = objProjectReasonList;
+                    objProjectCommentList.Add(objProjectComment);
+                }
+                objProjectSheet.Comment = objProjectCommentList;
+                objList.Add(objProjectSheet);
+            }
+
+            return objList;
+        }
+
+        public bool AddComment(Guid projectScanLogId, string comment, List<Guid> reasondId)
+        {
+            bool result = false;
+
+            try
+            {
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
+                var objComment = new ProjectSheetScanLogComment();
+                objComment.Id = Guid.NewGuid();
+                objComment.ProjectSheetStationScanLogId = projectScanLogId;
+                objComment.Comment = comment;
+                objComment.CommentBy = loggedInUser;
+                objComment.CommentDate = DateTime.Now;
+
+                _projectSheetScanLogCommentRepository.Insert(objComment);
+
+                foreach (var item in reasondId)
+                {
+                    var objCommentReason = new ProjectSheetScanLogCommentReason();
+                    objCommentReason.Id = Guid.NewGuid();
+                    objCommentReason.ProjectSheetScanLogCommentId = objComment.Id;
+                    objCommentReason.ReasonId = item;
+
+                    _projectSheetScanLogCommentReasonRepository.Insert(objCommentReason);
+                }
+
+                result = _unitOfWork.Commit();
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
 
         public ProjectSheetStationScanLog GetById(Guid id)
