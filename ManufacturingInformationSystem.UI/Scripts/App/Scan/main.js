@@ -9,6 +9,7 @@ $j(function(){
     var index;
     var number = $j(".number");
     var total;
+    var passcodeLength = $j("#passcodeLength").val();
 
     dials.click(function(){
 
@@ -43,7 +44,7 @@ $j(function(){
         } else {
             var value = index + 1;
             var dataLength = number.val().length;
-            if (dataLength < parseInt($("#passcodeLength").val())) {
+            if (dataLength < parseInt(passcodeLength)) {
                 number.val(number.val() + value);
             }
         }
@@ -51,7 +52,7 @@ $j(function(){
 
     $j(document).keydown(function(e){
         var dataLength = number.val().length;
-        if (dataLength < parseInt($("#passcodeLength").val())) {
+        if (dataLength < parseInt(passcodeLength)) {
             switch (e.which) {
 
                 case 96:

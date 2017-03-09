@@ -1,0 +1,456 @@
+﻿body {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.clearfix:after {
+    height: 0;
+    content: " ";
+    display: block;
+    visibility: hidden;
+    font-size: 0;
+    clear: both;
+}
+.text-white {
+    color: rgb(255, 255, 255);
+}
+.bg-dark-blue {
+    background-color: rgb(30, 127, 218);
+}
+.bg-light-blue {
+    background-color: rgb(180, 220, 255);
+}
+.bg-dark-green {
+    background-color: rgb(34, 91, 37);
+}
+.bg-light-green {
+    background-color: rgb(153, 247, 158);
+}
+.bg-dark-grey {
+    background-color: rgb(114, 114, 114);
+}
+.bg-light-grey {
+    background-color: rgb(227, 227, 227);
+}
+/*===================== Start Default Header =====================*/
+header {
+    width: 100%;
+    position: relative;
+    padding: 4.5% 4.6% 7%;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+.logo {
+    width: 10.1vw;
+    display: inline-block;
+    margin: 0.5% 0 0;
+    vertical-align: middle;
+}
+header h1 {
+    display: inline-block;
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    padding: 0 2%;
+    color: rgb(29, 233, 182);
+    font-size: 4.5vw;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+.right-content {
+    margin: 0.2% 0 0;
+    float: right;
+}
+.date,
+.time {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 2vw;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+}
+.time {
+    color: rgb(195, 214, 0);
+}
+.date {
+  margin: 0 0 1%;
+}
+/*===================== End Default Header =====================*/
+
+/*===================== Start Planned Offline Goals =====================*/
+#planned-offline-goals {
+    width: 100%;
+    display: block;
+    background-color: rgb(25, 25, 25);
+    background-image: url("../img/PlannedSetGoals/bg-planned-set-goals.jpg");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+/*===================== End Planned Offline Goals =====================*/
+
+/*===================== Start Planned Set Goals =====================*/
+#planned-set-goals {
+    width: 100%;
+    display: none;
+    background-color: rgb(25, 25, 25);
+    background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+/*===================== End Planned Set Goals =====================*/
+
+/*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
+.listing-wrapper {
+    width: 33.33%;
+    padding: 2.4% 1% 0;
+    background-image: url("../img/PlannedOfflineGoals/list-bg.svg");
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: contain;
+    float: left;
+}
+.list-title {
+    margin: -21% 0 10%;
+    font-size: 3.5vw;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    text-transform: uppercase;
+}
+.listing-wrapper ul {
+    margin: 0 0 77px;
+    list-style: none;
+}
+.listing-wrapper ul li {
+    min-height: 4.6vw;
+    width: 100%;
+    display: block;
+    padding: 2% 1.5% 2% 6.4%;
+    border-bottom: 4px solid rgb(140, 139, 139);
+    border-top: 4px solid rgb(255, 255, 255);
+    background: rgb(235,235,236);
+    background: -moz-linear-gradient(top, rgb(235,235,236) 0%, rgb(176,176,177) 100%);
+    background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+    background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
+    color: rgb(11, 11, 11);
+    font-size: 3vw;
+    font-weight: 700;
+}
+.listing-wrapper ul li:first-child {
+    border-top: none
+}
+.listing-wrapper ul li:last-child {
+    border-bottom: none
+}
+.listing-wrapper ul li span {
+    display: inline-block;
+    vertical-align: middle;
+}
+.listing-wrapper ul li > span {
+    width: 70%;
+}
+.status-group {
+    width: 30% !important;
+    float: right;
+}
+.status-group span {
+    width: 20%;
+    margin: 0 5% 0 0; 
+    padding: 8% 0;
+    border: 4px solid rgb(178, 178, 178);
+    border-radius: 10px;
+    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.3) inset, 0 5px 4px 0 rgba(255, 255, 255, 0.3);
+    background-color: rgb(193, 193, 193);
+}
+.status-group .status-green {
+    border-color: rgb(100, 109, 11);
+    box-shadow: none;
+    background-color: rgb(195, 214, 0);
+}
+.status-group .status-red {
+    background-color: rgb(233, 37, 37);
+}
+.status-group .status-orange {
+    background-color: rgb(238, 110, 10);
+}
+.total-ongoing-status {
+    margin: 0 0 98px;
+}
+.total-ongoing-status .counts {
+    height: 9.5vw;
+    width: 9.5vw;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0.7vw 0 0;
+    border-radius: 50%;
+    background-color: rgb(255, 255, 255);
+}
+.totals {
+    position: relative;
+    margin: 0 0 98px;
+    padding: 2% 0 3%;
+}
+.totals:before,
+.totals:after {
+    width: 4px;
+    height: 100%;
+    content: "";
+    position: absolute;
+    top:0;
+}
+.totals::before {
+    background-color: rgb(11, 11, 11);
+    right: -3.15%;
+}
+.totals::after {
+    background-color: rgb(41, 41, 41);
+    right: -3.5%;
+}
+.listing-wrapper:last-child .totals:before,
+.listing-wrapper:last-child .totals:after {
+    display: none;
+}
+.total-ongoing-status .counts span {
+    width: 7vw;
+    height: 7vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 4vw;
+}
+.total-count {
+    border: 15px solid rgb(27, 153, 246);
+}
+.total-complete-count {
+    border: 15px solid rgb(238, 110, 10);
+}
+.total-count-pending-count {
+    border: 15px solid rgb(208, 44, 39);
+}
+.progress {
+    width: 60%;
+    height: 2.2vw;
+    margin: 0 auto;
+    background-color: rgb(255, 255, 255);
+    border-radius: 25px;
+    overflow: hidden;
+}
+.progress span {
+    width: 80%;
+    height: 100%;
+    display: block;
+    padding: 0.5vw 1.3vw 0 0;
+    background: rgb(195,214,0);
+    background: -moz-linear-gradient(top, rgb(195,214,0) 0%, rgb(153,167,1) 100%);
+    background: -webkit-linear-gradient(top, rgb(195,214,0) 0%,rgb(153,167,1) 100%);
+    background: linear-gradient(to bottom, rgb(195,214,0) 0%,rgb(153,167,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c3d600', endColorstr='#99a701',GradientType=0 );
+    font-family: "Fjalla One",sans-serif;
+    font-size: 1.4vw;
+    text-align: right;
+}
+/*===================== End Planned Offline Goals & Planned Set Goals Default =====================*/
+
+/*===================== Start Rolling 30 Days =====================*/
+#monthly-goals {
+    display: none;
+    padding: 0 0 3%;
+    background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
+}
+#monthly-goals header {
+    background-color: transparent;
+}
+#monthly-goals h1 {
+    color: rgb(195, 214, 0);
+}
+#monthly-goals .hero-section {
+    padding: 0 7%;
+}
+.set-goals {
+    position: relative;
+    z-index: 2;
+}
+.section-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    color: rgb(255, 255, 255);
+    font-size: 4vw;
+    font-weight: 700;
+}
+.section-title.top {
+    bottom: auto;
+    top: 0;
+}
+.section-title span {
+    display: block;
+    line-height: 80px;
+}
+.goals-reviews {
+    width: calc(100% - 42%);
+    display: block;
+    margin: 0 auto;
+}
+.goals-reviews .HV-goals,
+.goals-reviews .LV-goals,
+.goals-reviews .CL3-goals {
+    width: 33.33%;
+    position: relative;
+    padding: 0 3.5% 0 0;
+    float: left;
+}
+.goals-reviews div img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.goals-counts {
+    width: 90%;
+    position: absolute;
+    left: 0;
+    top: 26%;
+    padding: 0 12%;
+}
+.goals-counts span {
+    display: inline-block;
+    color: rgb(255, 255, 255);
+    font-size: 4vw;
+    font-weight: 700;
+    line-height: 73%;
+    text-shadow: 0 12px 13px rgb(18, 25, 24);
+}
+.goals-completed,
+.goals-pending {
+    width: 50%;
+    float: left;
+}
+.goals-completed {
+    padding: 0 0 10% 0;
+    border-right: 8px solid rgb(255, 255, 255);
+    text-align: left;
+}
+.goals-pending {
+    text-align: right;
+}
+.total-goals {
+    width: 100%;
+    position: relative;
+    padding: 10% 0 0;
+    text-align: center;
+}
+.total-goals::before {
+    width: 70%;
+    height: 8px;
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    background-color: rgb(255, 255, 255);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+.seprator {
+    width: 100%;
+    height: 15px;
+    display: block;
+    position: relative;
+    margin: 5% 0;
+    background-color: rgb(195, 214, 0);
+}
+.seprator:before,
+.seprator:after {
+    width: 125px;
+    height: 95px;
+    content: "";
+    position: absolute;
+    top: 50%;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+.seprator:before {
+    background-image: url("../img/Rolling30Days/green-ellipse-left.svg");
+    left: -110px;
+}
+.seprator:after {
+    background-image: url("../img/Rolling30Days/green-ellipse-right.svg");
+    right: -110px;
+}
+.seprator-title-wrap {
+    width: calc(100% - 42%);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    transform: translateX(-50%, -50%);
+}
+.seprator-titles {
+    width: 33.33%;
+    position: relative;
+    padding: 0 3.5% 0 0;
+    float: left;
+    text-align: center;
+}
+.hexagon {
+    width: 50%;
+    display: inline-block;
+    padding: 2.28% 0 0;
+    position: relative;
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    font-size: 3.2vw;
+    font-weight: 700;
+}
+.hexagon::before, 
+.hexagon::after {
+    width: 0;
+    content: "";
+    position: absolute;
+    top: 0;
+    border-bottom: 1.8vw solid rgba(0, 0, 0, 0);
+    border-top: 1.8vw solid rgba(0, 0, 0, 0);
+}
+.hexagon::before {
+    left: -23.5%;
+    border-right: 1.8vw solid rgb(255, 255, 255);
+}
+.hexagon::after {
+    width: 0;
+    right: -23.8%;
+    border-left: 1.8vw solid rgb(255, 255, 255);
+}
+.connector {
+    width: 25px;
+    height: 100%;
+    display: block;
+    position: absolute;
+    left: calc(50% - 7.6%);
+    bottom: 100%;
+}
+.connector.bottom {
+    top: 100%;
+    bottom: auto;
+}
+/*===================== End Rolling 30 Days =====================*/
