@@ -195,6 +195,11 @@
                                             <span><i class="fa fa-user"></i>@data.CommentByUser</span>
                                             <span class="date-time"><i class="fa fa-calendar"></i>@data.CommentDate</span>
                                             <p>@data.Comment</p>
+                                            @foreach (var val in data.Reason)
+                                            {
+                                                <p>@val.Caption</p>
+                                            }
+
                                         </div>
                                     </div>
                                     i++;

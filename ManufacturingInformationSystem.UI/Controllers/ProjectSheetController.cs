@@ -185,7 +185,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
-                //ProcessingStageName = !string.IsNullOrEmpty(c.CurrentStation.ProcessingStage.Name) ? c.CurrentStation.ProcessingStage.Name : string.Empty,
+                ProcessingStageName = c.CurrentStation != null? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
@@ -349,7 +349,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 var data = _projectSheetStationScanLogService.AddComment(projectScanLogId, comment, reasondIds);
-                return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
+                if (!data)
+                {
+                    return Json(new { success = false, message = "Error occurred." }, JsonRequestBehavior.AllowGet);
+                }
             }
             return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
         }
@@ -363,7 +366,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "CompletionStation").ToList();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "Completion Station").ToList();
             if (data.Count == 0)
             {
                 var obj = _projectSheetService.SetSequenceOrder(id, sequence);
