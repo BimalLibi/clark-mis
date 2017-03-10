@@ -76,7 +76,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
 
-
             //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 

@@ -26,6 +26,9 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
+        private readonly IScanStatusRepository _scanStatusRepo;
+        private readonly IProcessingStageRepository _processStageRepo;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -33,7 +36,10 @@ namespace Service.Pattern.Service
             IStationRepository stationRepository,
             IProjectSheetRepository projectSheetRepository,
             IApplicationUserRepository applicationUserRepository,
-            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
+            IScanStatusRepository scanStatusRepo,
+            IProcessingStageRepository processStageRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -42,6 +48,9 @@ namespace Service.Pattern.Service
             _projectSheetRepository = projectSheetRepository;
             _applicationUserRepository = applicationUserRepository;
             _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
+            this._scanStatusRepo = scanStatusRepo;
+            this._processStageRepo = processStageRepo;
         }
 
         #endregion
@@ -71,22 +80,43 @@ namespace Service.Pattern.Service
             var model = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
             if (query != null)
             {
-                if (query.ProcessingStage.Name == "Set Station")
+                var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                if (data.Output)
                 {
-                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                    if (data.Output)
-                    {
-                        exist = true;
-                    }
+                    exist = true;
                 }
-                else if (query.ProcessingStage.Name == "Offline Station")
-                {
-                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                    if (data.Output)
-                    {
-                        exist = true;
-                    }
-                }
+                //if (query.ProcessingStage.Name == "Set Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "Offline Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "QA Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "Completion Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
             }
 
             return exist;
@@ -95,19 +125,9 @@ namespace Service.Pattern.Service
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();
+            var _processSheetStationScanSnapShot = new List<ProjectSheetStationScanSnapShot>();
             try
             {
-                //var day = DateTime.Now.DayOfWeek;
-                //var date = DateTime.Now;
-
-                //if (day.ToString() == "Saturday")
-                //{
-                //    date = DateTime.Now.AddDays(2);
-                //}
-                //else if (day.ToString() == "Sunday")
-                //{
-                //    date = DateTime.Now.AddDays(1);
-                //}
 
                 var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectId).FirstOrDefault();
                 if (processingStage == "Set Station")
@@ -135,6 +155,34 @@ namespace Service.Pattern.Service
 
 
                 result.Output = _unitOfWork.Commit();
+
+                if (!result.Output)
+                {
+                    result.Message = "The process cannot be continued because of error.";
+                    return result;
+                }
+
+                //Insert in ProcessSheeetStaionScanSnapShot
+                var _scanStatus=_scanStatusRepo.TableAsNoTracking;
+                var _processStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <=_processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber).OrderByDescending(x=>x.SequenceNumber).ToList();
+                foreach (var item in _processStages)
+                {
+                    var entity = new ProjectSheetStationScanSnapShot();
+                    entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+                    entity.CreatedDate = DateTime.Now;
+                    entity.Id = Guid.NewGuid();
+                    entity.ProcessingStageId = item.Id;
+                    entity.ProjectSheetStationScanLogId = objProjectSheetStationScanLog.Id;
+                    entity.SequenceNumber = item.SequenceNumber;
+                    //entity.sca
+                    //var noOfScan = _projectSheetStationScanLogRepository.TableAsNoTracking.Count(x => x.ProjectSheetId == projectId  && x.Station.ProcessingStageId==item.Id);
+                    //if (noOfScan == 1)
+                    //{
+                        
+                    //}
+                    
+                }
+
                 result.Message = "Station Successfully Updated";
 
                 return result;

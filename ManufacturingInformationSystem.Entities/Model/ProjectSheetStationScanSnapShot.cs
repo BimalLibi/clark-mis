@@ -28,9 +28,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual ProcessingStage ProcessingStage { get; set; }
 
         [Required]
-        [ForeignKey("Station")]
-        public Guid ScanStationId { get; set; }
-        public virtual Station Station { get; set; }
+        [ForeignKey("ScanStatus")]
+        public Guid ScanStatusId { get; set; }
+        public virtual ScanStatus ScanStatus { get; set; }
 
         public int SequenceNumber { get; set; }
 
