@@ -66,6 +66,7 @@ namespace Service.Pattern.Service
         {
             bool exist = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
+
             if (query.Count > 0)
             {
                 exist = true;
@@ -166,12 +167,12 @@ namespace Service.Pattern.Service
                         this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber);
                     }
                 }
-                else if (_isThisJumpedStation)
+                else if (_isThisJumpedStation)//jumped to previous station
                 {
                     //If project reverts back to previous station then the destination station becomes orange and source station and station in between becomes red.
                     var allStages = _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completion Station").OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
                     var currentStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == processingStage);
-                    foreach (var item in _previousAndCurrentStages)
+                    foreach (var item in allStages)
                     {
                         var scanStatusId = Guid.Empty;
                         if (item.SequenceNumber > currentStage.SequenceNumber)//all station from source and in between station becomes RED(Problem)
@@ -194,13 +195,14 @@ namespace Service.Pattern.Service
                     bool isConsecutiveScan = false;
                     var count = 0;
                     //check if last scan is curent station
-                    foreach (var __ in _allScanLog)
+                    foreach (var __ in _allScanLog.ToList())
                     {
                         if (__.Station.ProcessingStage.Name == processingStage) //check if last scanned station is current sation
                         {
                             //if (DbFunctions.TruncateTime(__.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now))
                             //{
                             count++;
+                            isConsecutiveScan = true;
                             //}
                         }
                         else
@@ -224,6 +226,10 @@ namespace Service.Pattern.Service
                             {
                                 scanStatusId = (count % 2 != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
                             }
+                        }
+                        else
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
                         }
                         this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
                     }
