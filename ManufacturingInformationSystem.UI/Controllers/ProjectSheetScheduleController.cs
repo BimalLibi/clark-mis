@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.Mvc;
 using ManufacturingInformationSystem.UI.Utility;
 using System.Data.Entity;
+using ManufacturingInformationSystem.UI.CustomAttribute;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -37,12 +38,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #endregion
+
+        [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult Index()
         {
             ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name != "QA Station" && x.Name != "Completion Station").ToList(), "Id", "Caption");
             return View();
         }
 
+        [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param,Guid processingStageId)
         {
             var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.SequenceNumber > 0 && x.CurrentStation.ProcessingStage.Name != "Completion Station");
@@ -87,6 +91,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult SaveSchedule(List<ProjectSheetSchedule> entity)
         {
             try
@@ -100,6 +105,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult UndoSchedule(Guid projectId,Guid processStageId)
         {
             try
