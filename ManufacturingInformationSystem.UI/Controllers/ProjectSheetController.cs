@@ -185,7 +185,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
-                c.CurrentStation.ProcessingStage.Name,
+                //ProcessingStageName = !string.IsNullOrEmpty(c.CurrentStation.ProcessingStage.Name) ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
