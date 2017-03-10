@@ -116,6 +116,10 @@
     <Compile Include="Migrations\201703081016351_ProjectSheetScanLogCommentAlongWithReason.Designer.cs">
       <DependentUpon>201703081016351_ProjectSheetScanLogCommentAlongWithReason.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703100456366_Updating ProjectSheetScanLogComment.cs" />
+    <Compile Include="Migrations\201703100456366_Updating ProjectSheetScanLogComment.Designer.cs">
+      <DependentUpon>201703100456366_Updating ProjectSheetScanLogComment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -180,6 +184,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703081016351_ProjectSheetScanLogCommentAlongWithReason.resx">
       <DependentUpon>201703081016351_ProjectSheetScanLogCommentAlongWithReason.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703100456366_Updating ProjectSheetScanLogComment.resx">
+      <DependentUpon>201703100456366_Updating ProjectSheetScanLogComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

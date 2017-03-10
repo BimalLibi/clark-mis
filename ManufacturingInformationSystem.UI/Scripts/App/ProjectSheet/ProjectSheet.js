@@ -306,7 +306,7 @@ window.app.projectSheet = (function ($) {
                         '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
                                 + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button> ';
 
-                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.CurrentStation != "CompletionStation") {
+                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "CompletionStation") {
                             button += '<button class="btn btn-success no-border btnSetSequence" data-Id="' + data
                                     + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence"><i class="fa fa-pencil"></i>&nbsp Set Sequence</button> ';
                         }
