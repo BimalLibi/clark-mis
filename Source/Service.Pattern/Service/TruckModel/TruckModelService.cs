@@ -89,8 +89,10 @@ namespace Service.Pattern.Service
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
                     model.Name = entity.Name;
+                    model.TruckFamilyName = entity.TruckFamilyName;
                     model.Caption = entity.Caption;
                     model.IsActive = entity.IsActive;
+                    model.TruckModelCategoryId = entity.TruckModelCategoryId;
 
                     _truckModelRepository.Update(model);
 
@@ -140,12 +142,12 @@ namespace Service.Pattern.Service
                 return res;
             }
 
-            if (_truckModelRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.TruckFamilyName == entity.TruckFamilyName).Any())
-            {
-                res.Output = false;
-                res.Message = "Truck family name cannot be duplicate";
-                return res;
-            }
+            //if (_truckModelRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.TruckFamilyName == entity.TruckFamilyName).Any())
+            //{
+            //    res.Output = false;
+            //    res.Message = "Truck family name cannot be duplicate";
+            //    return res;
+            //}
 
             if (entity.TruckModelCategoryId == Guid.Empty)
             {

@@ -65,6 +65,7 @@
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\ProjectImported.cs" />
+    <Compile Include="DTOModel\ProjectSheetStationScanLogCommentDTO.cs" />
     <Compile Include="DTOModel\UserManagementDTO.cs" />
     <Compile Include="DTOModel\ResetPasswordDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
@@ -92,6 +93,8 @@
     <Compile Include="Model\Reason.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Model\ScanStatus.cs" />
+    <Compile Include="Model\ProjectSheetStationScanSnapShot.cs" />
     <Compile Include="Model\TruckModelCategory.cs" />
     <Compile Include="Model\Station.cs" />
     <Compile Include="Model\TruckModel.cs" />

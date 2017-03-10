@@ -13,10 +13,10 @@
     </div>
 
     @*<div class="col-sm-6 add-btn-container">
-        <a class="btn btn-success createProjectSheet add-btn" href="#" title="Add New">
-            <i class="fa fa-plus"></i> @*Add Truck Model
-        </a>
-    </div>*@
+            <a class="btn btn-success createProjectSheet add-btn" href="#" title="Add New">
+                <i class="fa fa-plus"></i> @*Add Truck Model
+            </a>
+        </div>*@
 </div>
 
 
@@ -115,7 +115,54 @@
     </div>
 </div>
 
+@section modal{
+    <!-- Modal -->
+<div id="SetSequenceModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
 
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Set Sequence</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="sequenceNumber">Sequence Number <span class="error">*</span></label>
+                            <input type="number" class="form-control" id="sequenceNumber" name="sequenceNumber" value="" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnModelSave" type="button">Save</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+    <div id="detailModal" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:60%;">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Station Scan Log</h4>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
 
 
 

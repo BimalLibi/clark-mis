@@ -48,7 +48,6 @@
             }
         </div>
         <button class="main-nav-toggle"><i class="fa fa-dedent"></i></button>
-
         <button class="nav-toggle" type="button"> <span class="nav-btn"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
     </header>
     <section class="content-area clearfix">
@@ -85,25 +84,32 @@
                             </a>
                         </li>
                     }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRStatus"))
-                    {
-                        <li class="has_sub" id="status">
-                            <a href="/ECRStatus/Index" class="w waves-effect parentMenu">
-                                <i class="fa fa-tasks" aria-hidden="true"></i><span> ECR Status </span>
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECRType"))
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
                     {
                         <li class="has_sub" id="truck">
-                            <a href="/ECRType/Index" class="w waves-effect parentMenu">
-                                <i class="truck-model">
-                                    <img class="sidebar-forklift-img" src="~/Content/img/icon-ECR-type.svg" />
-                                    <img class="sidebar-forklift-img-active" src="~/Content/img/icon-ECR-type-hover.svg" />
-                                </i><span> ECR Type </span>
+                            <a href="/Station/Index" class="w waves-effect parentMenu">
+
+                                Station Management
                             </a>
                         </li>
                     }
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+                    {
+                        <li class="has_sub" id="truck">
+                            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                                Import Process Sheet From Baan
+                            </a>
+                        </li>
+                    }
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
+                    {
+                        <li class="has_sub" id="truck">
+                            <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
+                                Process Schedule
+                            </a>
+                        </li>
+                    }
+
                     
                     <li class="has_sub" id="changePassword">
                         <a href="/Account/ChangePassword" class="w waves-effect parentMenu">

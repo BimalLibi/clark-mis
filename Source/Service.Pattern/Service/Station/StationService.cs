@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity.Infrastructure;
+using System.Data.Entity;
 
 namespace Service.Pattern.Service
 {
@@ -26,6 +27,9 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
+        private readonly IScanStatusRepository _scanStatusRepo;
+        private readonly IProcessingStageRepository _processStageRepo;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -33,7 +37,10 @@ namespace Service.Pattern.Service
             IStationRepository stationRepository,
             IProjectSheetRepository projectSheetRepository,
             IApplicationUserRepository applicationUserRepository,
-            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
+            IScanStatusRepository scanStatusRepo,
+            IProcessingStageRepository processStageRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -42,6 +49,9 @@ namespace Service.Pattern.Service
             _projectSheetRepository = projectSheetRepository;
             _applicationUserRepository = applicationUserRepository;
             _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
+            this._scanStatusRepo = scanStatusRepo;
+            this._processStageRepo = processStageRepo;
         }
 
         #endregion
@@ -56,6 +66,7 @@ namespace Service.Pattern.Service
         {
             bool exist = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
+
             if (query.Count > 0)
             {
                 exist = true;
@@ -71,22 +82,43 @@ namespace Service.Pattern.Service
             var model = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
             if (query != null)
             {
-                if (query.ProcessingStage.Name == "Set Station")
+                var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                if (data.Output)
                 {
-                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                    if (data.Output)
-                    {
-                        exist = true;
-                    }
+                    exist = true;
                 }
-                else if (query.ProcessingStage.Name == "Offline Station")
-                {
-                    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                    if (data.Output)
-                    {
-                        exist = true;
-                    }
-                }
+                //if (query.ProcessingStage.Name == "Set Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "Offline Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "QA Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
+                //else if (query.ProcessingStage.Name == "Completion Station")
+                //{
+                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                //    if (data.Output)
+                //    {
+                //        exist = true;
+                //    }
+                //}
             }
 
             return exist;
@@ -95,20 +127,9 @@ namespace Service.Pattern.Service
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();
+
             try
             {
-                //var day = DateTime.Now.DayOfWeek;
-                //var date = DateTime.Now;
-
-                //if (day.ToString() == "Saturday")
-                //{
-                //    date = DateTime.Now.AddDays(2);
-                //}
-                //else if (day.ToString() == "Sunday")
-                //{
-                //    date = DateTime.Now.AddDays(1);
-                //}
-
                 var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectId).FirstOrDefault();
                 if (processingStage == "Set Station")
                 {
@@ -122,8 +143,6 @@ namespace Service.Pattern.Service
                 model.ModifiedBy = userId;
 
                 _projectSheetRepository.Update(model);
-
-
                 var objProjectSheetStationScanLog = new ProjectSheetStationScanLog();
                 objProjectSheetStationScanLog.Id = Guid.NewGuid();
                 objProjectSheetStationScanLog.ProjectSheetId = projectId;
@@ -134,9 +153,97 @@ namespace Service.Pattern.Service
                 _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
 
 
-                result.Output = _unitOfWork.Commit();
-                result.Message = "Station Successfully Updated";
+                #region ProjectSheetStationScanlogSnapShot
 
+                var _allScanLog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectId).OrderByDescending(x => x.ScannedDate);
+                var _currentStageSequenceNumber = _processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
+                var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
+                var _scanStatus = _scanStatusRepo.TableAsNoTracking;
+                var _previousAndCurrentStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <= _currentStageSequenceNumber).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                if (processingStage == "Completion Station")//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
+                {
+                    foreach (var item in _previousAndCurrentStages)
+                    {
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber);
+                    }
+                }
+                else if (_isThisJumpedStation)//jumped to previous station
+                {
+                    //If project reverts back to previous station then the destination station becomes orange and source station and station in between becomes red.
+                    var allStages = _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completion Station").OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                    var currentStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == processingStage);
+                    foreach (var item in allStages)
+                    {
+                        var scanStatusId = Guid.Empty;
+                        if (item.SequenceNumber > currentStage.SequenceNumber)//all station from source and in between station becomes RED(Problem)
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                        }
+                        else if (item.SequenceNumber == currentStage.SequenceNumber)//Current Station(Destination) becomes ORANGE(InProcess)
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                        }
+                        else //all Previouse station are resolves GREEN
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
+                        }
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
+                    }
+                }
+                else
+                {
+                    bool isConsecutiveScan = false;
+                    var count = 0;
+                    //check if last scan is curent station
+                    foreach (var __ in _allScanLog.ToList())
+                    {
+                        if (__.Station.ProcessingStage.Name == processingStage) //check if last scanned station is current sation
+                        {
+                            //if (DbFunctions.TruncateTime(__.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now))
+                            //{
+                            count++;
+                            isConsecutiveScan = true;
+                            //}
+                        }
+                        else
+                        {
+                            isConsecutiveScan = false;
+                            break;
+                        }
+                    }
+
+                    foreach (var item in _previousAndCurrentStages)
+                    {
+                        var scanStatusId = Guid.Empty;
+                        if (item.Name == processingStage)//check if it is current station or not
+                        {
+                            //check if oddScan or even scan
+                            if (!isConsecutiveScan)//since no consecutive scan color is orange
+                            {
+                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                            }
+                            else
+                            {
+                                scanStatusId = (count % 2 != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                            }
+                        }
+                        else
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
+                        }
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
+                    }
+                }
+
+                #endregion
+
+                result.Output = _unitOfWork.Commit();
+                if (!result.Output)
+                {
+                    result.Message = "The process cannot be continued because of error.";
+                    return result;
+                }
+                result.Message = "Station Successfully Updated";
                 return result;
             }
             catch (DbUpdateException ex)
@@ -146,6 +253,22 @@ namespace Service.Pattern.Service
                 return result;
             }
         }
+
+
+        private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber)
+        {
+            var entity = new ProjectSheetStationScanSnapShot();
+            entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+            entity.CreatedDate = DateTime.Now;
+            entity.Id = Guid.NewGuid();
+            entity.ProcessingStageId = processingStageId;
+            entity.ProjectSheetStationScanLogId = projectSheetStationScanLogId;
+            entity.SequenceNumber = sequenceNumber;
+            entity.ScanStatusId = scanStatus;
+
+            _projectSheetStationScanSnapShotRepo.Insert(entity);
+        }
+
 
         public Station GetById(Guid id)
         {

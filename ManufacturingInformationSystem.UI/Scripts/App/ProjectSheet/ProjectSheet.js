@@ -9,6 +9,8 @@ window.app.projectSheet = (function ($) {
     var view = $('#table-list');
     var viewStationScanLog = $('#stationScanLog');
     var viewStationLogTable = $('#table-scanlog-list');
+    var modalSetSequence = $('#SetSequenceModal');
+    var detailModal = $('#detailModal');
 
     var onDocumentReady = function () {
         initEvent();
@@ -21,7 +23,17 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnDelete);
         $(document).on('click', '.btnViewDetails', fnViewDetails);
-        $(document).on('click', '.btnSetSequence', fnSetSequence);
+        $(document).on('click', '.btnSetSequence', function (e) {
+            e.preventDefault();
+            var id = $(this).attr("data-Id");
+            var sequenceNumber = $(this).attr("sequence-number");
+            $(document).find('#sequenceNumber').val(sequenceNumber);
+            $(document).find('#sequenceNumber').attr("data-Id", id);
+
+            modalSetSequence.modal({ backdrop: 'static' });
+        });
+        $(document).on('click', '#btnModelSave', fnSetSequence);
+        $(document).on('click', '#submitComment', fnSubmitComment);
     },
 
     initUI = function () {
@@ -69,9 +81,16 @@ window.app.projectSheet = (function ($) {
     fnSetSequence = function (e) {
         e.preventDefault();
         var url = '/ProjectSheet/SetSequence';
-        var id = $(this).attr("data-Id");
+        var sequenceNumber = $('#sequenceNumber').val();
+        var id = $('#sequenceNumber').attr("data-Id");
+        var isSuccess;
 
-        $.post(url, { id: id }, function (response) {
+        $.post(url, { id: id, sequence: sequenceNumber }, function (response) {
+            isSuccess = response.success;
+            if (response.success) {
+                modalSetSequence.modal('hide');
+            }
+
             message = response.message;
 
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
@@ -80,7 +99,13 @@ window.app.projectSheet = (function ($) {
                 showCancelButton: false,
                 confirmButtonClass: buttonClass,
                 confirmButtonText: 'Ok',
-                closeOnConfirm: response
+                closeOnConfirm: response.success
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    if (isSuccess) {
+                        refreshGrid();
+                    }
+                }
             });
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
@@ -95,9 +120,35 @@ window.app.projectSheet = (function ($) {
     },
     fnViewDetails = function (e) {
         e.preventDefault();
-        viewStationLogTable.find('tbody').empty();
-        fnStationScanLogData();
-        viewStationScanLog.modal();
+        var id = $(this).attr('data-Id');
+        $.get('/ProjectSheet/Detail', { id: id }, function (response) {
+            detailModal.find('div.modal-body').html(response);
+            detailModal.modal({ backdrop: 'static' });
+            detailModal.find('.modal-title').html('Project Sheet Detail');
+            setTimeout(function () {
+                var commentWrapHeight = $('.form-details').height() - 75;
+                $('.comment-lists-wrapper').slimScroll({
+                    height: commentWrapHeight + 'px',
+                    alwaysVisible: true
+                });
+            }, 500);
+
+
+            $('#commentReason').select2({
+                placeholder: "Select Reasons",
+                width: "100%"
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
     }
     tableStyles = function () {
         $('.dataTables_filter input').addClass("input-small");
@@ -255,9 +306,9 @@ window.app.projectSheet = (function ($) {
                         '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
                                 + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button> ';
 
-                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.CurrentStation != "CompletionStationA") {
+                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "Completion Station") {
                             button += '<button class="btn btn-success no-border btnSetSequence" data-Id="' + data
-                                    + '" title="Set Sequence"><i class="fa fa-pencil"></i>&nbsp Set Sequence</button> ';
+                                    + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence"><i class="fa fa-pencil"></i>&nbsp Set Sequence</button> ';
                         }
 
                         return button;
@@ -346,60 +397,48 @@ window.app.projectSheet = (function ($) {
             });
         });
     },
-    fnStationScanLogData = function () {
-        var table = viewStationLogTable.DataTable({
-            "bProcessing": false,
-            "sPagination": true,
-            "bAutoWidth": false,
-            "destroy": true,
-            "responsive": true,
-            "bServerSide": true,
-            "sAjaxSource": "/ProjectSheet/GetAllStationScanLog",
-            "pagingType": "simple_numbers",
-            "aoColumnDefs": [
-                {
-                    "mData": 'SequenceNumber',
-                    "aTargets": [0],
-                    "bSortable": false,
-                    "bSearchable": false
-                },
-                {
-                    "mData": 'StationName',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [1]
-                },
-                {
-                    "mData": 'ScannedDate',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [2]
-                }
-            ],
-            "fnDrawCallback": function (oSettings) {
-                $(oSettings.aoColumns[0].nTh).attr("class", "");
+    fnSubmitComment = function (e) {
+        e.preventDefault();
+        var projectSheetStationScanLogId = $(this).attr("data-logid");
+        var comments = $('#comment').val();
+        var commentReason = $("#commentReason").val() != null ? $("#commentReason").val().join(',') : null;
+        console.log(projectSheetStationScanLogId);
+        console.log(comments);
+        console.log(commentReason);
 
-            },
-            "oLanguage": {
-                "sLengthMenu": "_MENU_ ",
-                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            },
-            "createdRow": function (row, data, index) {
-                var pageInfo = table.page.info();
-                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+        $.post('/ProjectSheet/AddComment', { projectScanLogId: projectSheetStationScanLogId, comment: comments, reason: commentReason }, function (response) {
+            isSuccess = response.success;
+            if (response.success) {
+                detailModal.modal('hide');
             }
+
+            message = response.message;
+
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response.success
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    if (isSuccess) {
+                        refreshGrid();
+                    }
+                }
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
         });
-        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-        table.on('search.dt', function () {
-            var regex = /\<(.*?)/;
-            var searchValue = table.search();
-            if (regex.test(searchValue)) {
-                $('.dataTables_filter input[type="search"]').val("");
-                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                table.search("");
-            }
-        });
-        tableStyles();
+        
     };
     return {
         onDocumentReady: onDocumentReady,

@@ -13,6 +13,8 @@ namespace Service.Pattern.Service
     public interface IProjectSheetStationScanLogService
     {
         IQueryable<ProjectSheetStationScanLog> GetAllProjectSheetStationScanLog();
+        List<ProjectSheetStationScanLogDTO> GetByProjectId(Guid id);
+        bool AddComment(Guid projectScanLogId, string comment, List<Guid> reasondId);
         ProjectSheetStationScanLog GetById(Guid id);
         ValidationDTO Edit(ProjectSheetStationScanLog entity);
         ValidationDTO Create(ProjectSheetStationScanLog entity);

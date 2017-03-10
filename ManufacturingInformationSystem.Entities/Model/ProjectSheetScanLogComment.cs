@@ -14,9 +14,9 @@ namespace ManufacturingInformationSystem.Entities.Model
     public class ProjectSheetScanLogComment : IObjectState
     {
         public Guid Id { get; set; }
-        [ForeignKey("ProjectSheetScanLogCommentLog")]
+        [ForeignKey("ProjectSheetStationScanLog")]
         public Guid ProjectSheetStationScanLogId { get; set; }
-        public virtual ProjectSheetScanLogComment ProjectSheetScanLogCommentLog { get; set; }
+        public virtual ProjectSheetStationScanLog ProjectSheetStationScanLog { get; set; }
         [Required]
         public string Comment { get; set; }
         [ForeignKey("CommentByUser")]

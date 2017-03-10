@@ -12,6 +12,9 @@ using System.Web;
 using System.Web.Mvc;
 using ManufacturingInformationSystem.UI.Utility;
 using ManufacturingInformationSystem.Entities.DTOModel;
+using System.IO;
+using System.Text.RegularExpressions;
+using System.Configuration;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -43,6 +46,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #region ProjectSheet
+        public static List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
@@ -185,6 +189,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
+                ProcessingStageName = c.CurrentStation != null? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
@@ -301,46 +306,287 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpPost]
+        [HttpGet]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult SetSequence(Guid id)
+        public ActionResult Detail(Guid id)
         {
-            int sequenceOrder;
-            var data = _projectSheetService.GetAllProjectSheet().ToList();
-            var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
-            foreach (var item in data)
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(id);
+            List<dynamic> SoldFs = new List<dynamic>();
+            SoldFs.Add(new
             {
-                if (item.CurrentStation.ProcessingStage.Caption == "Completion Station")
-                {
-                    var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+                Text = "SOLD",
+                Value = "SOLD"
+            });
+            SoldFs.Add(new
+            {
+                Text = "FS",
+                Value = "FS"
+            });
 
-                    if (objSequenceList.Count == 0)
-                    {
-                        sequenceOrder = item.SequenceNumber;
-                        var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
-                        if (obj)
-                        {
-                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                        }
-                        else
-                        {
-                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                        }
-                    }
+            ViewBag.SoldFs = new SelectList(SoldFs, "Text", "Value");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
+            ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
+            ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+
+            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
+            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+            var _projectSheet = _projectSheetService.GetById(id);
+            return View(_projectSheet);
+        }
+
+        public ActionResult GetFilesAndFoldersForRelatedTrucks(Guid projectSheetId)
+        {
+            var filesAndFoldersList = new List<DirectoryBrowsingModel>();
+            var truckFamilyName = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == projectSheetId).Select(x => x.TruckModel.TruckFamilyName).FirstOrDefault().Trim();
+            var ecrdirectoryFilesList = GetDirectoryInfo(truckFamilyName, ConfigurationManager.AppSettings["ProjectSheetTruckFileLocation"]);
+            var ecrDirectoryFileLists = new List<DirectoryBrowsingModel>();
+            foreach (var item in ecrdirectoryFilesList.Select(q => q.FileName).Distinct().ToList())
+            {
+                if (item.ToLower().IndexOf("pdf") != -1)
+                {
+                    ecrDirectoryFileLists.Add(ecrdirectoryFilesList.Where(q => q.FileName == item).FirstOrDefault());
                 }
             }
 
-            sequenceOrder = largestSequenceNumber + 1;
-            var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+            //ViewBag.ecrDirectoryFileList = ecrDirectoryFileLists;
+            return View(ecrDirectoryFileLists);
+        }
 
-            if (objSequence)
+        private List<DirectoryBrowsingModel> GetDirectoryInfo(string truckFamilyName, string location)
+        {
+            filesAndFoldersList = new List<DirectoryBrowsingModel>();
+            var folderNameforDirectorySearch = location + '/' + truckFamilyName.ToString();
+
+            var path = System.Web.HttpContext.Current.Server.MapPath(folderNameforDirectorySearch);
+
+            bool isExists = System.IO.Directory.Exists(path);
+
+            System.IO.DirectoryInfo di = new DirectoryInfo(path);
+            if (isExists)
             {
-                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                if (di.GetDirectories().Count() > 0)
+                {
+                    //string[] folders = System.IO.Directory.GetDirectories(path);
+                    var directories = Directory.GetDirectories(path, "*", SearchOption.AllDirectories);
+                    foreach (var folderInfo in directories)
+                    {
+                        ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName);
+                    }
+
+                    if (di.GetFiles().Count() > 0)
+                    {
+                        //string[] folders = System.IO.Directory.GetDirectories(path);
+                        foreach (FileInfo file in di.GetFiles().Where(f => !f.Attributes.HasFlag(FileAttributes.Hidden)))
+                        {
+                            var fileName = file.Name;
+
+                            if (file.Name.Contains("&"))
+                            {
+                                //fileName = file.Name.Replace("&", "and");
+                                //File.Move(file.DirectoryName + "\\" + file.Name, file.DirectoryName + "\\" + fileName);
+                            }
+
+                            filesAndFoldersList.Add(new DirectoryBrowsingModel
+                            {
+                                FileUrl = folderNameforDirectorySearch + "/" + file.Name,
+                                FileName = file.Name
+                            });
+                        }
+                    }
+                }
+                else if (di.GetFiles().Count() > 0)
+                {
+
+                    if (di.GetDirectories().Count() > 0)
+                    {
+                        //string[] folders = System.IO.Directory.GetDirectories(path);
+                        var directories = Directory.GetDirectories(@"" + path + "");
+                        foreach (var folderInfo in directories)
+                        {
+                            ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName);
+                        }
+                    }
+
+                    foreach (FileInfo file in di.GetFiles().Where(f => !f.Attributes.HasFlag(FileAttributes.Hidden)))
+                    {
+                        var fileName = file.Name;
+
+                        filesAndFoldersList.Add(new DirectoryBrowsingModel
+                        {
+                            FileUrl = folderNameforDirectorySearch + "/" + file.Name,
+                            FileName = file.Name
+                        });
+                    }
+                }
+                else
+                {
+                    filesAndFoldersList.Add(new DirectoryBrowsingModel
+                    {
+                        FileUrl = folderNameforDirectorySearch,
+                        FileName = ""
+                    });
+                }
+            }
+
+            return filesAndFoldersList;
+        }
+
+        public static List<DirectoryBrowsingModel> ProcessDirectory(string targetDirectory, string folderNameforDirectorySearch, string truckFamilyName)
+        {
+            //List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
+
+            // Recurse into subdirectories of this directory.
+
+            System.IO.DirectoryInfo direc = new DirectoryInfo(@"" + targetDirectory + "");
+            var value = targetDirectory.Replace('\\', '/');
+            var folderNameList = Regex.Split(value, truckFamilyName.Trim().ToString());
+            var count = folderNameList.Count() - 1;
+            var folderName = "";
+
+            for (var i = 1; i <= count; i++)
+            {
+                folderName += folderNameList[i];
+            }
+
+
+            if (direc.GetFiles().Count() > 0)
+            {
+                //string[] folders = System.IO.Directory.GetDirectories(path);
+                foreach (FileInfo file in direc.GetFiles().Where(f => !f.Attributes.HasFlag(FileAttributes.Hidden)))
+                {
+                    var fileName = file.Name;
+
+                    if (file.Name.Contains("&"))
+                    {
+                        //fileName = file.Name.Replace("&", "and");
+                        //File.Move(file.DirectoryName + "\\" + file.Name, file.DirectoryName + "\\" + fileName);
+                    }
+
+                    filesAndFoldersList.Add(new DirectoryBrowsingModel
+                    {
+                        FileUrl = folderNameforDirectorySearch + folderName + "/" + file.Name,
+                        FileName = folderName.Substring(1, folderName.Count() - 1) + "/" + file.Name
+                    });
+
+                    //if (folderName.Length > 1)
+                    //{
+
+                        
+                    //}
+                    //else
+                    //{
+
+                    //    filesAndFoldersList.Add(new DirectoryBrowsingModel
+                    //    {
+                    //        FileUrl = folderNameforDirectorySearch + folderName + "/" + file.Name,
+                    //        FileName = file.Name
+                    //    });
+                    //}
+                }
+            }
+            var directories = Directory.GetDirectories(targetDirectory, "*", SearchOption.AllDirectories);
+            if (directories.Count() > 0)
+            {
+                foreach (var folderInfo in directories)
+                {
+                    ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName);
+                }
+            }
+            return filesAndFoldersList;
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult AddComment(Guid projectScanLogId, string comment, string reason)
+        {
+            if (projectScanLogId != Guid.Empty)
+            {
+                var reasondIds = new List<Guid>();
+                if (!string.IsNullOrEmpty(reason))
+                {
+                    var reasonList = reason.Split(',');
+                    foreach (var item in reasonList)
+                    {
+                        reasondIds.Add(Guid.Parse(item));
+                    }
+                }
+
+                var data = _projectSheetStationScanLogService.AddComment(projectScanLogId, comment, reasondIds);
+                if (!data)
+                {
+                    return Json(new { success = false, message = "Error occurred." }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id, int sequence)
+        {
+            if (sequence == 0)
+            {
+                return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+            }
+
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "Completion Station").ToList();
+            if (data.Count == 0)
+            {
+                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                if (obj)
+                {
+                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                }
             }
             else
             {
-                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Error occured. Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
             }
+
+            #region auto generated sequence number logic
+            //int sequenceOrder;
+            //var data = _projectSheetService.GetAllProjectSheet().ToList();
+            //var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
+            //foreach (var item in data)
+            //{
+            //    if (item.CurrentStation.Caption == "CompletionStationA")
+            //    {
+            //        var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+
+            //        if (objSequenceList.Count == 0)
+            //        {
+            //            sequenceOrder = item.SequenceNumber;
+            //            var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+            //            if (obj)
+            //            {
+            //                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //            else
+            //            {
+            //                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //        }
+            //    }
+            //}
+
+            //sequenceOrder = largestSequenceNumber + 1;
+            //var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+
+            //if (objSequence)
+            //{
+            //    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //}
+            //else
+            //{
+            //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //}
+            #endregion
         }
 
         private List<dynamic> GetDateTypeList()

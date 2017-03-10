@@ -57,7 +57,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult CheckAppropriateBarCode(string barCode, string projectNumber)
         {
-            bool result = _stationService.CheckBarCodeExist(barCode, projectNumber);
+            bool result = _stationService.CheckBarCodeExist(barCode.Trim(), projectNumber.Trim());
             if (!result)
             {
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
@@ -76,13 +76,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
 
-
             //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
             if (user.Id != Guid.Empty || user != null)
             {
-                bool result = _stationService.SubmitScan(barCode, projectNumber, user.Id);
+                bool result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
                 if (!result)
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);

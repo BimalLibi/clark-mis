@@ -1,0 +1,32 @@
+﻿@model List<ManufacturingInformationSystem.UI.Models.DirectoryBrowsingModel>
+@{
+    Layout = "";
+}
+@if (Model.Count() > 0)
+{
+    <div class="row-group last-group">
+        <div class="row">
+            <div class="col-sm-6">
+                <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+                    <div class="col-md-12 table-responsive form-container">
+                        <table id="table-list" class="table table-bordered table-striped nowrap " cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Resources</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var val in Model)
+                                {
+                                    <tr class="directoryFileList-data" data-url="@val.FileUrl">
+                                        <td><a href="@Url.Content(val.FileUrl)" target="_blank">@val.FileName</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
