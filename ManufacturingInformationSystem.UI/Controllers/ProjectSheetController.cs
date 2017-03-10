@@ -185,6 +185,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
+                c.CurrentStation.ProcessingStage.Name,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
@@ -362,7 +363,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "CompletionStation").ToList();
             if (data.Count == 0)
             {
                 var obj = _projectSheetService.SetSequenceOrder(id, sequence);
