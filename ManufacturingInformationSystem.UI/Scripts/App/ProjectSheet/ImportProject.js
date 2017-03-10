@@ -43,9 +43,9 @@ window.app.ImportProject = (function ($) {
     },
     fnSelectDeselectAllRow = function (isSelectAll) {
         selectedRowIndex = [];
-        $('#table-list tbody .choose-project').each(function (index, elem) {
+        $('#table-list .choose-project').prop('checked', isSelectAll);
+        $('#table-list .choose-project').each(function (index, elem) {
             var $this = $(elem);
-            $('#table-list .choose-project').prop('checked', isSelectAll);
             if (isSelectAll) {
                 selectedRowIndex.push($this.closest('tr').index());
             } else {
@@ -74,10 +74,15 @@ window.app.ImportProject = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            selectedRowIndex = [];
-            refreshGrid();          
+
             swal({
-                text: response.message
+                text: response.message,
+                confirmButtonText: 'Ok'
+            }).then(function (isConfirm) {
+                if (response.success) {
+                    selectedRowIndex = [];
+                    refreshGrid();
+                }
             });
         }).fail(function (response) {
             swal({
@@ -167,7 +172,7 @@ window.app.ImportProject = (function ($) {
                             dd = "";
                         }
                         return dd;
-                       // return data.toFixed(2);
+                        // return data.toFixed(2);
                     }
                 },
                 {
@@ -192,7 +197,7 @@ window.app.ImportProject = (function ($) {
 
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
-                    $('#table-list .select-all').prop('checked', false);
+                    fnSelectDeselectAllRow(false);
                 } else {
                     for (var item in selectedRowIndex) {
                         $('#table-list tbody .choose-project').each(function (index, elem) {
@@ -225,11 +230,6 @@ window.app.ImportProject = (function ($) {
             }
         });
         tableStyles();
-    },
-    fnCreate = function (e) {
-        e.preventDefault();
-        var url = "/TruckModel/Create";
-        window.location.href = url;
     };
 
     return {

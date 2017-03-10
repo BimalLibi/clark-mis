@@ -12,6 +12,8 @@ namespace Service.Pattern.Service
 {
     public interface IProjectSheetScheduleService
     {
-
+        ValidationDTO SaveProjectScheduleList(List<ProjectSheetSchedule> entity);
+        IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule();
+        ValidationDTO UndoSchedule(Guid projectSheetId, Guid processStageId);
     }
 }
