@@ -27,6 +27,7 @@ namespace Service.Pattern
         private readonly IUserManagementService _userManagementService;
         private readonly IProductionOrdersStatusRepository _prodOSRepo;
         private readonly IJobCardRepository _jobCardRepo;
+        private readonly IReasonRepository _reasonRepo;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -34,7 +35,8 @@ namespace Service.Pattern
             ITruckModelRepository truckModelRepository,
             IUserManagementService userManagementService,
             IProductionOrdersStatusRepository prodOSRepo,
-            IJobCardRepository jobCardRepo
+            IJobCardRepository jobCardRepo,
+            IReasonRepository reasonRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -45,6 +47,7 @@ namespace Service.Pattern
             this._userManagementService = userManagementService;
             this._prodOSRepo=prodOSRepo;
             this._jobCardRepo = jobCardRepo;
+            this._reasonRepo = reasonRepo;
         }
 
         public IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus()
@@ -55,6 +58,11 @@ namespace Service.Pattern
         public IQueryable<JobCard> GetAllJobCard()
         {
             return this._jobCardRepo.TableAsNoTracking;
+        }
+
+        public IQueryable<Reason> GetAllReason()
+        {
+            return this._reasonRepo.TableAsNoTracking;
         }
         
     }

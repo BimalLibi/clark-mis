@@ -185,6 +185,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.Notes,
                 c.MFGNotes,
                 c.BarcodeNumber,
+                c.CurrentStation.ProcessingStage.Name,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
             });
@@ -301,46 +302,123 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpGet]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public ActionResult Detail(Guid id)
+        {
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(id);
+            List<dynamic> SoldFs = new List<dynamic>();
+            SoldFs.Add(new
+            {
+                Text = "SOLD",
+                Value = "SOLD"
+            });
+            SoldFs.Add(new
+            {
+                Text = "FS",
+                Value = "FS"
+            });
+
+            ViewBag.SoldFs = new SelectList(SoldFs, "Text", "Value");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
+            ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
+            ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+
+            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
+            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+            var _projectSheet = _projectSheetService.GetById(id);
+            return View(_projectSheet);
+        }
+
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult SetSequence(Guid id)
+        public JsonResult AddComment(Guid projectScanLogId, string comment, string reason)
         {
-            int sequenceOrder;
-            var data = _projectSheetService.GetAllProjectSheet().ToList();
-            var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
-            foreach (var item in data)
+            if (projectScanLogId != Guid.Empty)
             {
-                if (item.CurrentStation.ProcessingStage.Caption == "Completion Station")
+                var reasondIds = new List<Guid>();
+                if (!string.IsNullOrEmpty(reason))
                 {
-                    var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
-
-                    if (objSequenceList.Count == 0)
+                    var reasonList = reason.Split(',');
+                    foreach (var item in reasonList)
                     {
-                        sequenceOrder = item.SequenceNumber;
-                        var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
-                        if (obj)
-                        {
-                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                        }
-                        else
-                        {
-                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                        }
+                        reasondIds.Add(Guid.Parse(item));
                     }
                 }
+
+                var data = _projectSheetStationScanLogService.AddComment(projectScanLogId, comment, reasondIds);
+                return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
+            }
+            return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id, int sequence)
+        {
+            if (sequence == 0)
+            {
+                return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
-            sequenceOrder = largestSequenceNumber + 1;
-            var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
-
-            if (objSequence)
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "CompletionStation").ToList();
+            if (data.Count == 0)
             {
-                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                if (obj)
+                {
+                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                }
             }
             else
             {
-                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Error occured. Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
             }
+
+            #region auto generated sequence number logic
+            //int sequenceOrder;
+            //var data = _projectSheetService.GetAllProjectSheet().ToList();
+            //var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
+            //foreach (var item in data)
+            //{
+            //    if (item.CurrentStation.Caption == "CompletionStationA")
+            //    {
+            //        var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+
+            //        if (objSequenceList.Count == 0)
+            //        {
+            //            sequenceOrder = item.SequenceNumber;
+            //            var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+            //            if (obj)
+            //            {
+            //                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //            else
+            //            {
+            //                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //        }
+            //    }
+            //}
+
+            //sequenceOrder = largestSequenceNumber + 1;
+            //var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+
+            //if (objSequence)
+            //{
+            //    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //}
+            //else
+            //{
+            //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //}
+            #endregion
         }
 
         private List<dynamic> GetDateTypeList()

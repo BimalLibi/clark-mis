@@ -1,0 +1,237 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.ProjectSheet
+@using System.Configuration;
+@using ManufacturingInformationSystem.UI.Utility;
+@using ManufacturingInformationSystem.Entities.DTOModel;
+@{
+    ViewBag.Title = "Form";
+    Layout = "";
+    var _stationList = (IEnumerable<SelectListItem>)ViewBag.StationList;
+    var _truckModelList = (IEnumerable<SelectListItem>)ViewBag.TruckModelList;
+    var _productionOrderStatus = (IEnumerable<SelectListItem>)ViewBag.ProductionOrdersStation;
+    var _scanLogsAndComment = (IEnumerable<ProjectSheetStationScanLogDTO>)ViewBag.ScanLogsAndComment;
+    var _jobCard = (IEnumerable<SelectListItem>)ViewBag.JobCard;
+    var _soldfs = (IEnumerable<SelectListItem>)ViewBag.SoldFs;
+    var _commentReason = (IEnumerable<SelectListItem>)ViewBag.CommentReasonList;
+
+    var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateString() : string.Empty;
+    var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty;
+
+    var promiseDate = Model.PromiseDate != null ? Model.PromiseDate.ToApplicationDateString() : string.Empty;
+    var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.Value.ToApplicationDateString() : string.Empty;
+    var isPlannedDateEditable = ViewBag.IsPlannedDateEditable;
+
+    var plannedSetDate = Model.PlannedSetDate != null ? Model.PlannedSetDate.Value.ToApplicationDateString() : string.Empty;
+    var plannedOfflineDate = Model.PlannedOfflineDate != null ? Model.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty;
+
+    var productionCompleteDate = Model.ProductionCompleteDate != null ? Model.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty;
+    var projectCloseDate = Model.ProjectCloseDate != null ? Model.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty;
+
+}
+<div class="row">
+    <div class="col-xs-12 p-default">
+        <div class="row table-group">
+            <div class="col-sm-12 col-xs-9 col-md-9">
+                <form id="ProjectSheetForm" class="form-details" data-parsley-validate="" novalidate="">
+                    @Html.HiddenFor(model => model.Id)
+                    <div class="row-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ProjectNumber">Project Number :</label>
+                                    <span for="ProjectNumber">@Model.ProjectNumber</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="SerialNumber">Serial Number :</label>
+                                    <span for="SerialNumber">@Model.SerialNumber</span>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="PlannedSetDate">Planned Set Date :</label>
+                                    <span for="PlannedSetDate">@plannedSetDate</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ActualSetDate">Actual Set Date :</label>
+                                    <span for="ActualSetDate">@actualSetDate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="PlannedOfflineDate">Planned Offline Date :</label>
+                                    <span for="PlannedOfflineDate">@plannedOfflineDate</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ActualOfflineDate">Actual Offline Date :</label>
+                                    <span for="ActualOfflineDate">@actuualOfflineDate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ProductionCompleteDate">Production Complete Date :</label>
+                                    <span for="ProductionCompleteDate">@productionCompleteDate</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ProjectCloseDate">Project Close Date :</label>
+                                    <span for="ProjectCloseDate">@projectCloseDate</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="PromiseDate">Promise Date :</label>
+                                    <span for="PromiseDate">@promiseDate</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="TruckModel">Truck Model :</label>
+                                    <span for="TruckModel">@Model.TruckModel.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="SOLDFS">SOLD/FS :</label>
+                                    <span for="SOLDFS">@Model.SOLDFS</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="EstimatedCost">Estimated Cost :</label>
+                                    <span for="EstimatedCost">@Model.EstimatedCost</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ProductionOrdersStatus">Production Orders Status :</label>
+                                    <span for="ProductionOrdersStatus">@Model.ProductionOrdersStatus.Name</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="JobCard">Job card :</label>
+                                    <span for="JobCard">@Model.JobCard.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="BarcodeNumber">Barcode Number :</label>
+                                    <span for="BarcodeNumber">@Model.BarcodeNumber</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="CurrentStation">Current Station :</label>
+                                    <span for="CurrentStation">@Model.CurrentStation.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="CurrentStationDate">Current Station Date :</label>
+                                    <span for="CurrentStationDate">@currentStationDate</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Notes">Current Station Date :</label>
+                                    <span for="Notes">@Model.Notes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="MFGNotes">MFG Notes :</label>
+                                    <span for="MFGNotes">@Model.MFGNotes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-sm-12 col-xs-3 col-md-3 comment-section">
+                <h5>Scan Logs and Comment</h5>
+                <div class="comment-lists-wrapper">
+                    @{
+                        var i = 0;
+                        foreach (var item in _scanLogsAndComment)
+                        {
+                            <div class="scanLog-header">
+                                <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser</h4>
+                                <div class="scanLog-Comments">
+                                    
+                                    @foreach (var data in item.Comment)
+                                    {
+                                    var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
+
+                                    <div class="col-md-12 comment-lists">
+                                        <div class="form-group clearfix @alignmentClass">
+                                            <span><i class="fa fa-user"></i>@data.CommentByUser</span>
+                                            <span class="date-time"><i class="fa fa-calendar"></i>@data.CommentDate</span>
+                                            <p>@data.Comment</p>
+                                        </div>
+                                    </div>
+                                    i++;
+                                    }
+                                    <div class="scanLog-AddComments">
+                                        @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
+                                        <textarea id="comment"></textarea>
+                                        <input type="button" id="submitComment" data-logid="@item.Id" class="btn-success" value="Submit" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+                        <div class="row">
+                            @*@{
+                                    var i = 0;
+                                    foreach (var item in Model.CommentList)
+                                    {
+                                        var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
+
+                                        <div class="col-md-12 comment-lists">
+                                            <div class="form-group clearfix @alignmentClass">
+                                                <span><i class="fa fa-user"></i>@item.CreatedByUser.FirstName  @item.CreatedByUser.LastName</span>
+                                                <span class="date-time"><i class="fa fa-calendar"></i>@item.CreatedDate.ToApplicationDateString()</span>
+                                                <p>@item.Comment</p>
+                                            </div>
+                                        </div>
+                                        i++;
+                                    }
+                                }*@
+                        </div>
+
+                    }
+                </div>
+
+            </div>
+        </div>
+        <!-- end row -->
+    </div><!-- end col-->
+</div>

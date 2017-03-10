@@ -14,5 +14,6 @@ namespace Service.Pattern.Service
     {
         IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus();
         IQueryable<JobCard> GetAllJobCard();
+        IQueryable<Reason> GetAllReason();
     }
 }

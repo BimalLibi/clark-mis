@@ -85,6 +85,9 @@
     <Compile Include="Repositories\BlacklistPasscodeRepository.cs" />
     <Compile Include="Repositories\JobCardRepository.cs" />
     <Compile Include="Repositories\ProductionOrdersStatusRepository.cs" />
+    <Compile Include="Repositories\ReasonRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetScanLogCommentRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetScanLogCommentReasonRepository.cs" />
     <Compile Include="Repositories\ProjectSheetScheduleRepository.cs" />
     <Compile Include="Repositories\ProjectSheetStationScanLogRepository.cs" />
     <Compile Include="Repositories\StationRepository.cs" />
