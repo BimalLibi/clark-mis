@@ -89,6 +89,7 @@ namespace Service.Pattern.Service
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
                     model.Name = entity.Name;
+                    model.TruckFamilyName = entity.TruckFamilyName;
                     model.Caption = entity.Caption;
                     model.IsActive = entity.IsActive;
                     model.TruckModelCategoryId = entity.TruckModelCategoryId;
