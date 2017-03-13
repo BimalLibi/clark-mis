@@ -19,6 +19,7 @@
 
     var plannedSetDate = Model.PlannedSetDate != null ? Model.PlannedSetDate.Value.ToApplicationDateString() : string.Empty;
     var plannedOfflineDate=Model.PlannedOfflineDate !=null?Model.PlannedOfflineDate.Value.ToApplicationDateString():string.Empty;
+    var currentStationName=Model.CurrentStation!=null?Model.CurrentStation.Caption:string.Empty;
 
 }
 
@@ -189,14 +190,13 @@
 
             <div class="form-group">
                 <label class="">Current Station</label>
-                @*@Html.TextBoxFor(model => model.CurrentStation.Caption, new { @class = "form-control" })*@
-                @Html.DropDownListFor(q => q.CurrentStationId, _stationList, "--Select Current Station--", new { @class = "form-control type-dropdown",@* @required = "required",*@ @id = "CurrentStation" })
-                @*@Html.ValidationMessageFor(model => model.CurrentStationId, "", new { @class = "text-danger" })*@
+                <input type="text" value="@currentStationName" readonly class="form-control" />
+                @Html.HiddenFor(q=>q.CurrentStationId)
             </div>
         </div>
         <div class="col-xs-12 col-sm-3 col-md-4">
             @Html.LabelFor(model => model.CurrentStationDate, "Current Station Date", new { @class = "" })
-            <input type="text" value="@currentStationDate" class="form-control datepicker" id="CurrentStationDate"  name="CurrentStationDate" />
+            <input type="text" value="@currentStationDate" class="form-control" id="CurrentStationDate"  name="CurrentStationDate" readonly />
 
             @Html.ValidationMessageFor(model => model.CurrentStationDate, "", new { @class = "text-danger" })
         </div>

@@ -51,9 +51,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         /// <returns></returns>
         public JsonResult CheckAppropriateProjectNumber(string projectNumber)
         {
-            if (!string.IsNullOrEmpty(projectNumber))
+            if (!string.IsNullOrEmpty(projectNumber.Trim()))
             {
-                bool result = _projectSheetService.CheckProjectNumberExist(projectNumber);
+                bool result = _projectSheetService.CheckProjectNumberExist(projectNumber.Trim());
                 if (!result)
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
@@ -69,7 +69,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult CheckAppropriateBarCode(string barCode, string projectNumber)
         {
-            if (!string.IsNullOrEmpty(barCode))
+            if (!string.IsNullOrEmpty(barCode.Trim()))
             {
                 bool result = _stationService.CheckBarCodeExist(barCode.Trim(), projectNumber.Trim());
                 if (!result)
@@ -87,6 +87,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         public JsonResult SubmitScan(string barCode, string projectNumber, string passCode)
         {
+            passCode = passCode.Trim();
             var intPassCode = Int32.Parse(passCode);
             var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
             if (isBlackListed.Count > 0)
@@ -95,6 +96,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
+            
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
             if (user.Id != Guid.Empty || user != null)

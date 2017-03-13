@@ -30,8 +30,8 @@ window.app.Scan = (function ($) {
     },
     doneTyping = function () {
         if (steps == "projectNumber") {
-            var projectNumber = $('#projectNumber').val();
-            $.get('/Scan/CheckAppropriateProjectNumber', { projectNumber: projectNumber }, function (response) {
+            var projectBarcode = $('#projectBarcode').val();
+            $.get('/Scan/CheckAppropriateProjectBarcode', { projectBarcode: projectBarcode }, function (response) {
                 if (response.success) {
                     $(document).find('span [trigger-id="step1"]').hide();
                     $(document).find('span [trigger-id="step2"]').show();

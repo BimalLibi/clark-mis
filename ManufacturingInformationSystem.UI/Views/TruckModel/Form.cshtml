@@ -18,7 +18,9 @@
                 @Html.Hidden("Id", Model.Id)
                 @Html.Hidden("Id",Guid.Empty)
                 <label for="Name">Name<span class="text-danger">*</span></label>
-                <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
+                <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name"
+                       data-val-length-max="20"
+                       value="@Model.Name" data-parsley-id="4">
                 @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
             </div>
         </div>
