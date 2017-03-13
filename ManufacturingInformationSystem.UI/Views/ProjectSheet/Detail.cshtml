@@ -25,6 +25,11 @@
 
     var productionCompleteDate = Model.ProductionCompleteDate != null ? Model.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty;
     var projectCloseDate = Model.ProjectCloseDate != null ? Model.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty;
+    
+    var productionOrdersStatus = Model.ProductionOrdersStatus != null ? Model.ProductionOrdersStatus.Name : string.Empty;
+    var jobCard = Model.JobCard != null ? Model.JobCard.Name : string.Empty;
+    var currentStation = Model.CurrentStation != null ? Model.CurrentStation.Name : string.Empty;
+    var truckModel = Model.TruckModel != null ? Model.TruckModel.Name : string.Empty;
 
 }
 <div class="row">
@@ -104,7 +109,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="TruckModel">Truck Model :</label>
-                                    <span for="TruckModel">@Model.TruckModel.Name</span>
+                                    <span for="TruckModel">@truckModel</span>
                                 </div>
                             </div>
                         </div>
@@ -126,13 +131,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="ProductionOrdersStatus">Production Orders Status :</label>
-                                    <span for="ProductionOrdersStatus">@Model.ProductionOrdersStatus.Name</span>
+                                    <span for="ProductionOrdersStatus">@productionOrdersStatus</span>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="JobCard">Job card :</label>
-                                    <span for="JobCard">@Model.JobCard.Name</span>
+                                    <span for="JobCard">@jobCard</span>
                                 </div>
                             </div>
                         </div>
@@ -146,7 +151,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="CurrentStation">Current Station :</label>
-                                    <span for="CurrentStation">@Model.CurrentStation.Name</span>
+                                    <span for="CurrentStation">@currentStation</span>
                                 </div>
                             </div>
                         </div>

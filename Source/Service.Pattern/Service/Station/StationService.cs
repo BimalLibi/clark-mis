@@ -62,7 +62,7 @@ namespace Service.Pattern.Service
             return _stationRepository.TableAsNoTracking;
         }
 
-        public bool CheckBarCodeExist(string barCode, string projectNumber)
+        public bool CheckBarCodeExist(string barCode, string barcodeNumber)
         {
             bool exist = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
@@ -75,11 +75,11 @@ namespace Service.Pattern.Service
             return exist;
         }
 
-        public bool SubmitScan(string barCode, string projectNumber, Guid userId)
+        public bool SubmitScan(string barCode, string barcodeNumber, Guid userId)
         {
             bool exist = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
-            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.ProjectNumber == projectNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
             if (query != null)
             {
                 var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);

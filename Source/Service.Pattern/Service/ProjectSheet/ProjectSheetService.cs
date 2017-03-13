@@ -78,10 +78,10 @@ namespace Service.Pattern.Service
             return _projectSheetRepository.Find(id);
         }
 
-        public bool CheckProjectExist(string barcode)
+        public bool CheckProjectNumberExist(string barcodeNumber)
         {
             bool exist = false;
-            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber != null && q.BarcodeNumber == barcode.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
 
             if (query.Count > 0)
             {

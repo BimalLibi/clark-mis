@@ -56,7 +56,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 filteredUserList = users.Where(c => c.UserName.ToLower().Contains(param.sSearch.ToLower()) ||
                              c.Roles.ToLower().Contains(param.sSearch.ToLower()) ||
-                             c.UserType.ToLower().Contains(param.sSearch.ToLower())
+                             c.FullName.ToLower().Contains(param.sSearch.ToLower())
                          );
             }
             else
@@ -105,7 +105,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult CreateUser()
         {
             UserDTO objUserDTO = new UserDTO();
-            ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
+            //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
             return View(objUserDTO);
         }
@@ -115,7 +115,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult EditUser(Guid id)
         {
             var query = this._userManagementService.GetUserInfoById(id);
-            ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
+            //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
             return View(query);
         }
