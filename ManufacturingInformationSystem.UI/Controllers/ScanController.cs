@@ -44,26 +44,44 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Check if Barcode is appropriate
+        /// </summary>
+        /// <param name="projectNumber">Barcode</param>
+        /// <returns></returns>
         public JsonResult CheckAppropriateProjectNumber(string projectNumber)
         {
-            bool result = _projectSheetService.CheckProjectNumberExist(projectNumber);
-            if (!result)
+            if (!string.IsNullOrEmpty(projectNumber))
+            {
+                bool result = _projectSheetService.CheckProjectNumberExist(projectNumber);
+                if (!result)
+                {
+                    return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+            }
+            else
             {
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
 
-            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult CheckAppropriateBarCode(string barCode, string projectNumber)
         {
-            bool result = _stationService.CheckBarCodeExist(barCode.Trim(), projectNumber.Trim());
-            if (!result)
+            if (!string.IsNullOrEmpty(barCode))
+            {
+                bool result = _stationService.CheckBarCodeExist(barCode.Trim(), projectNumber.Trim());
+                if (!result)
+                {
+                    return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+            }
+            else
             {
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
-
-            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]

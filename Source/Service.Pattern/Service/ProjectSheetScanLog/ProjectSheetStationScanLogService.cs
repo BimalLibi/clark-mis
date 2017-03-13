@@ -26,6 +26,7 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetScanLogCommentRepository _projectSheetScanLogCommentRepository;
         private readonly IProjectSheetScanLogCommentReasonRepository _projectSheetScanLogCommentReasonRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepository;
 
         public ProjectSheetStationScanLogService(
             IUnitOfWorkAsync unitOfWork,
@@ -33,7 +34,8 @@ namespace Service.Pattern.Service
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
             IProjectSheetScanLogCommentReasonRepository projectSheetScanLogCommentReasonRepository,
             IProjectSheetScanLogCommentRepository projectSheetScanLogCommentRepository,
-            IApplicationUserRepository applicationUserRepository
+            IApplicationUserRepository applicationUserRepository,
+            IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -42,6 +44,7 @@ namespace Service.Pattern.Service
             this._projectSheetScanLogCommentReasonRepository = projectSheetScanLogCommentReasonRepository;
             this._projectSheetScanLogCommentRepository = projectSheetScanLogCommentRepository;
             this._applicationUserRepository = applicationUserRepository;
+            this._projectSheetStationScanSnapShotRepository = projectSheetStationScanSnapShotRepository;
         }
 
         #endregion
@@ -68,6 +71,9 @@ namespace Service.Pattern.Service
                 objProjectSheet.ScannedById = item.ScannedById;
                 objProjectSheet.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
                 objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy");
+
+                var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheet.Id && q.ScanStatus.Name == "Problem").Select(q => q.Id != Guid.Empty ? true : false).FirstOrDefault();
+                objProjectSheet.IsReasonVisible = objReasonsAvailable;
 
                 var objComment = _projectSheetScanLogCommentRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == item.Id).ToList();
                 foreach (var data in objComment)
