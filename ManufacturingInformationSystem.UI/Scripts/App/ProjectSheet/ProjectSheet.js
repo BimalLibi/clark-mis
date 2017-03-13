@@ -134,10 +134,24 @@ window.app.projectSheet = (function ($) {
             }, 500);
 
 
-            $('#commentReason').select2({
-                placeholder: "Select Reasons",
-                width: "100%"
+            //$.each('div #commentReason', function (index, value) {
+            //    $(this).select2({
+            //        placeholder: "Select Reasons",
+            //        width: "100%"
+            //    });
+            //});
+
+            $(document).find('div #commentReason').each(function (index, value) {
+                $(this).select2({
+                    placeholder: "Select Reasons",
+                    width: "100%"
+                });
             });
+
+            //$('#commentReason').select2({
+            //    placeholder: "Select Reasons",
+            //    width: "100%"
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -400,11 +414,12 @@ window.app.projectSheet = (function ($) {
     fnSubmitComment = function (e) {
         e.preventDefault();
         var projectSheetStationScanLogId = $(this).attr("data-logid");
-        var comments = $('#comment').val();
-        var commentReason = $("#commentReason").val() != null ? $("#commentReason").val().join(',') : null;
-        console.log(projectSheetStationScanLogId);
-        console.log(comments);
-        console.log(commentReason);
+        var comments = $(this).parent().find('#comment').val();
+        var commentReason = $(this).parent().find("#commentReason").val() != null ? $(this).parent().find("#commentReason").val().join(',') : null;
+        //console.log(projectSheetStationScanLogId);
+        //console.log(comments);
+        //console.log(commentReason);
+        //return;
 
         $.post('/ProjectSheet/AddComment', { projectScanLogId: projectSheetStationScanLogId, comment: comments, reason: commentReason }, function (response) {
             isSuccess = response.success;
