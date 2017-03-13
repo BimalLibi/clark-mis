@@ -81,7 +81,7 @@ namespace Service.Pattern.Service
         public bool CheckProjectNumberExist(string barcodeNumber)
         {
             bool exist = false;
-            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+            var query = _projectSheetRepository.GetAllQueryable().Where(q =>q.BarcodeNumber !=null && q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
 
             if (query.Count > 0)
             {

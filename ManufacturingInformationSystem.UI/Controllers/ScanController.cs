@@ -46,7 +46,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult CheckAppropriateProjectBarcode(string projectBarcode)
         {
-            bool result = _projectSheetService.CheckProjectExist(projectBarcode.Trim());
+            bool result = _projectSheetService.CheckProjectNumberExist(projectBarcode.Trim());
             if (!result)
             {
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
