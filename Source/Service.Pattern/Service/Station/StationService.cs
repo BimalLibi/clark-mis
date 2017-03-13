@@ -139,6 +139,8 @@ namespace Service.Pattern.Service
                 {
                     model.ActualOfflineDate = DateTime.Now;
                 }
+                model.CurrentStationId = stationId;
+                model.CurrentStationDate = DateTime.Now;
                 model.ModifiedDate = DateTime.Now;
                 model.ModifiedBy = userId;
 
