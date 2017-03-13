@@ -86,9 +86,9 @@ header h1 {
 /*===================== Start Planned Offline Goals =====================*/
 #planned-offline-goals {
     width: 100%;
-    display: block;
+    display: none;
     background-color: rgb(25, 25, 25);
-    background-image: url("../img/PlannedSetGoals/bg-planned-set-goals.jpg");
+    background-image: url("../img/PlannedSetGoals/bg-planned-offline-goals.jpg");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
@@ -98,7 +98,7 @@ header h1 {
 /*===================== Start Planned Set Goals =====================*/
 #planned-set-goals {
     width: 100%;
-    display: none;
+    display: block;
     background-color: rgb(25, 25, 25);
     background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
     background-repeat: no-repeat;
