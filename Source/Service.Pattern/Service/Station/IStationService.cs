@@ -13,8 +13,8 @@ namespace Service.Pattern.Service
     public interface IStationService
     {
         IQueryable<Station> GetAllStation();
-        bool CheckBarCodeExist(string barCode, string projectNumber);
-        bool SubmitScan(string barCode, string projectNumber, Guid userId);
+        bool CheckBarCodeExist(string barCode, string barcodeNumber);
+        bool SubmitScan(string barCode, string barcodeNumber, Guid userId);
         Station GetById(Guid id);
         ValidationDTO Edit(Station entity);
         ValidationDTO Create(Station entity);
