@@ -32,7 +32,7 @@ window.app.ProjectSheetCreate = (function ($) {
             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
         };
         if (plannedOfflineDate.getDay() == 0) {
-            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 2);
+            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
         }
         var month = (plannedOfflineDate.getMonth() + 1) < 10 ? "0" + (plannedOfflineDate.getMonth() + 1) : plannedOfflineDate.getMonth() + 1;
         var day = plannedOfflineDate.getDate()<10?"0"+plannedOfflineDate.getDate():plannedOfflineDate.getDate();

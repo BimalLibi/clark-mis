@@ -32,6 +32,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid ScannedById { get; set; }
         public virtual ApplicationUser ScannedBy { get; set; }
 
+        public virtual ICollection<ProjectSheetStationScanSnapShot> ProjectSheetScanSnapShotList { get; set; }
+
         [Required]
         public DateTime ScannedDate { get; set; }
 

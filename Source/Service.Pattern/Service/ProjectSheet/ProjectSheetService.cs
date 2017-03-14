@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity.Infrastructure;
+using System.Data.Entity;
 
 namespace Service.Pattern.Service
 {
@@ -25,13 +26,20 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IStoredProcedureRepository _storeProcedureRepository;
         private readonly ITruckModelRepository _truckModelRepo;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProcessingStageRepository _processStageRepo;
+        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepository;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IProjectSheetRepository projectSheetRepository,
             IStoredProcedureRepository storeProcedureRepository,
-            ITruckModelRepository truckModelRepo
+            ITruckModelRepository truckModelRepo,
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProcessingStageRepository processStageRepo,
+            IProjectSheetScheduleRepository projectSheetScheduleRepository
+
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -39,6 +47,9 @@ namespace Service.Pattern.Service
             this._projectSheetRepository = projectSheetRepository;
             this._storeProcedureRepository = storeProcedureRepository;
             _truckModelRepo = truckModelRepo;
+            this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._processStageRepo = processStageRepo;
+            this._projectSheetScheduleRepository = projectSheetScheduleRepository;
         }
 
         #endregion
@@ -81,7 +92,7 @@ namespace Service.Pattern.Service
         public bool CheckProjectNumberExist(string barcodeNumber)
         {
             bool exist = false;
-            var query = _projectSheetRepository.GetAllQueryable().Where(q =>q.BarcodeNumber !=null && q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber != null && q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
 
             if (query.Count > 0)
             {
@@ -140,7 +151,7 @@ namespace Service.Pattern.Service
                         _project.SequenceNumber = 0;
                         _project.SerialNumber = item.SRNumber;
                         _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
-                        _project.EstimatedCost = item.CostPrice.HasValue?decimal.Parse(item.CostPrice.Value.ToString()):0.00m;
+                        _project.EstimatedCost = item.CostPrice.HasValue ? decimal.Parse(item.CostPrice.Value.ToString()) : 0.00m;
                         _project.PlannedSetDate = null;//item.PlannedStartDate;
                         _project.PlannedOfflineDate = null; //item.PlannedFinishedDate;
                         _project.PromiseDate = item.PromiseDate;
@@ -161,7 +172,7 @@ namespace Service.Pattern.Service
 
                 if (_notImportedProject.Count > 0)
                 {
-                    result.Message =string.Format("Unable to import the following projects: {0}",string.Join(",", _notImportedProject));
+                    result.Message = string.Format("Unable to import the following projects: {0}", string.Join(",", _notImportedProject));
                 }
                 else
                 {
@@ -239,7 +250,7 @@ namespace Service.Pattern.Service
                     model.BarcodeNumber = entity.BarcodeNumber;
                     if (entity.CurrentStationId.HasValue)
                     {
-                        model.CurrentStationId =entity.CurrentStationId.Value ;
+                        model.CurrentStationId = entity.CurrentStationId.Value;
                     }
                     model.SOLDFS = entity.SOLDFS;
                     if (entity.CurrentStationDate.HasValue)
@@ -299,6 +310,147 @@ namespace Service.Pattern.Service
                 return ok;
             }
         }
+
+        #endregion
+
+        #region SetGoals
+
+        public List<ProjectGoals> GetPlannedSetGoals()
+        {
+            var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Set Station").Id;
+            var c = (from x in _processStageRepo.TableAsNoTracking
+                     select new StationDTO()
+                     {
+                         name = x.Name,
+                         status = "NoAction",
+                         color = "",
+                         orderNumber = 4
+                     });
+
+            var query = (from x in
+                             (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                              group pssL by pssL.ProjectSheetId
+                                  into groups
+                                  select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
+                         join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
+                         where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId
+                         select new ProjectGoals()
+                         {
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
+                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                             model = pss.ProjectSheet.TruckModel.Caption,
+                             sequenceNumber = pss.ProjectSheet.SequenceNumber,
+                             plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
+                             //pss.ProjectSheetId,
+                             stations =
+                             x.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             {
+                                 name = st.ProcessingStage.Name,
+                                 status = st.ScanStatus.Name,
+                                 color = st.ScanStatus.ColorCode,
+                                 orderNumber = st.ProcessingStage.SequenceNumber
+                             }).Concat(
+                                 (from a in c
+                                  where !(x.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                   .Contains(a.name)
+                                  select a)
+                             )
+                         }).ToList();
+
+            return query;
+        }
+
+
+        public List<ProjectGoals> GetPlannedOfflineGoals()
+        {
+            var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Offline Station").Id;
+            var c = (from x in _processStageRepo.TableAsNoTracking
+                     select new StationDTO()
+                     {
+                         name = x.Name,
+                         status = "NoAction",
+                         color = "",
+                         orderNumber = 4
+                     });
+
+            var query = (from x in
+                             (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                              group pssL by pssL.ProjectSheetId
+                                  into groups
+                                  select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
+                         join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
+                         where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId
+                         select new ProjectGoals()
+                         {
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
+                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                             model = pss.ProjectSheet.TruckModel.Caption,
+                             sequenceNumber = pss.ProjectSheet.SequenceNumber,
+                             plannedDate = pss.ProjectSheet.PlannedOfflineDate.Value,
+                             //pss.ProjectSheetId,
+                             stations =
+                             x.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             {
+                                 name = st.ProcessingStage.Name,
+                                 status = st.ScanStatus.Name,
+                                 color = st.ScanStatus.ColorCode,
+                                 orderNumber = st.ProcessingStage.SequenceNumber
+                             }).Concat(
+                                 (from a in c
+                                  where !(x.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                   .Contains(a.name)
+                                  select a)
+                             )
+                         }).ToList();
+
+            return query;
+        }
+
+        public List<MonthlyProjectGoals> GetMonthlySetGoals()
+        {
+            var today = DateTime.Now;
+            var firstDateOfThisMonth = new DateTime(today.Year, today.Month, 1);
+            var lastDateOfThisMonth = firstDateOfThisMonth.AddMonths(1).AddDays(-1);
+
+            var lastProcessingStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+
+            var results = _projectSheetRepository.TableAsNoTracking.Where(x => x.PlannedSetDate != null &&
+                        DbFunctions.TruncateTime(x.PlannedSetDate) >= DbFunctions.TruncateTime(firstDateOfThisMonth)
+                        && DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(lastDateOfThisMonth)).GroupBy(x => x.TruckModel.TruckModelCategoryId)
+                        .Select(y => new MonthlyProjectGoals()
+                        {
+                            className = y.FirstOrDefault().TruckModel.TruckModelCategory.Caption,
+                            planned = y.Count(),
+                            completed = y.Where(x => x.CurrentStation.ProcessingStageId == lastProcessingStage.Id).Count(),
+                            left = y.Count() - y.Where(x => x.CurrentStation.ProcessingStageId == lastProcessingStage.Id).Count()
+                        }
+                        ).ToList();
+            return results;
+        }
+
+        public List<MonthlyProjectGoals> GetMonthlyOfflineGoals()
+        {
+            var today = DateTime.Now;
+            var firstDateOfThisMonth = new DateTime(today.Year, today.Month, 1);
+            var lastDateOfThisMonth = firstDateOfThisMonth.AddMonths(1).AddDays(-1);
+
+            var lastProcessingStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+
+            var results = _projectSheetRepository.TableAsNoTracking.Where(x => x.PlannedOfflineDate != null && 
+                        DbFunctions.TruncateTime(x.PlannedOfflineDate) >= DbFunctions.TruncateTime(firstDateOfThisMonth)
+                     && DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(lastDateOfThisMonth)).GroupBy(x => x.TruckModel.TruckModelCategoryId)
+                        .Select(y => new MonthlyProjectGoals()
+                        {
+                            className = y.FirstOrDefault().TruckModel.TruckModelCategory.Caption,
+                            planned = y.Count(),
+                            completed = y.Where(x => x.CurrentStation.ProcessingStageId == lastProcessingStage.Id).Count(),
+                            left = y.Count() - y.Where(x => x.CurrentStation.ProcessingStageId == lastProcessingStage.Id).Count()
+                        }
+                        ).ToList();
+            return results;
+        }
+
+
 
         #endregion
 

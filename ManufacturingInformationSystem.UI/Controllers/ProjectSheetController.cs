@@ -27,13 +27,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IStationService _stationService;
         private readonly ICommonService _commonService;
         private readonly IProjectSheetStationScanLogService _projectSheetStationScanLogService;
+        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+        private readonly IProjectSheetStationScanLogService _projectSheetScanLogService;
 
         public ProjectSheetController(IAuthenticationHelper authenticationHelper,
             IProjectSheetService projectSheetService,
             ITruckModelService truckModelService,
             IStationService stationService,
             ICommonService commonService,
-            IProjectSheetStationScanLogService projectSheetStationScanLogService
+            IProjectSheetStationScanLogService projectSheetStationScanLogService,
+            IProjectSheetScheduleService projectSheetScheduleService
 )
         {
             _authenticationHelper = authenticationHelper;
@@ -42,7 +45,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _stationService = stationService;
             _commonService = commonService;
             _projectSheetStationScanLogService = projectSheetStationScanLogService;
-
+            _projectSheetScheduleService = projectSheetScheduleService;
         }
 
         #region ProjectSheet
@@ -51,14 +54,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
         {
-
-
             ViewBag.DateTypeList = new SelectList(this.GetDateTypeList(), "Key", "Value");
             ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             return View();
         }
-
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -100,7 +100,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) <= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "plannedsetdate")
@@ -111,7 +111,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "plannedofflinedate")
@@ -122,7 +122,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "actualsetdate")
@@ -133,7 +133,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) <= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "actualofflinedate")
@@ -144,7 +144,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
             }
@@ -684,6 +684,67 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #endregion
 
-        
+        #region 
+
+        public JsonResult GetPlannedSetGoals()
+        {
+            try
+            {
+                var result = _projectSheetService.GetPlannedSetGoals();
+                return Json(new { success = true,data =result}, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public JsonResult GetPlannedOfflineGoals()
+        {
+            try
+            {
+                var result = _projectSheetService.GetPlannedOfflineGoals();
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        public JsonResult GetMonthlySetGoals()
+        {
+            try
+            {
+                var result = _projectSheetService.GetMonthlySetGoals();
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public JsonResult GetMonthlyOfflineGoals()
+        {
+            try
+            {
+                var result = _projectSheetService.GetMonthlyOfflineGoals();
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        #endregion
+
+
     }
 }

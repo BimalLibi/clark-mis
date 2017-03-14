@@ -21,5 +21,10 @@ namespace Service.Pattern.Service
         ValidationDTO CreateProjectSheet(List<ProjectImported> entity);
         List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take);
         bool CheckProjectNumberExist(string barcode);
+        List<ProjectGoals> GetPlannedSetGoals();
+        List<ProjectGoals> GetPlannedOfflineGoals();
+        List<MonthlyProjectGoals> GetMonthlySetGoals();
+        List<MonthlyProjectGoals> GetMonthlyOfflineGoals();
+        
     }
 }
