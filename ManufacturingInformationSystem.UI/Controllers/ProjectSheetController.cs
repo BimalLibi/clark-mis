@@ -688,11 +688,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         #endregion
 
         #region Goals
-
-        public ActionResult PlannedSetGoals()
-        {
-            return View();
-        }
         public JsonResult GetPlannedSetGoals()
         {
             try
