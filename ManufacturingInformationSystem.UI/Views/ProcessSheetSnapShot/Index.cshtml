@@ -609,6 +609,15 @@
 
             function loadSetGoals() {
                 var setGoals = [];
+                $.ajax({
+                    type: 'GET',
+                    url: '/ProjectSheet/GetPlannedSetGoals'
+                }).done(function (response) {
+                    setGoals = response.data;
+                });
+
+                return;
+               
                 for (var i = 0; i <= 20; i++) {
                     setGoals.push({
                         name: "HV Line",

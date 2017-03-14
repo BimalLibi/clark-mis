@@ -318,22 +318,24 @@ namespace Service.Pattern.Service
         public List<ProjectGoals> GetPlannedSetGoals()
         {
             var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Set Station").Id;
-            var c = (from x in _processStageRepo.TableAsNoTracking
+            var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var c = (from x in _processStageRepo.TableAsNoTracking.Where(x=>x.Name != "Completed Station")
                      select new StationDTO()
                      {
                          name = x.Name,
                          status = "NoAction",
                          color = "",
-                         orderNumber = 4
+                         orderNumber = 0
                      });
 
             var query = (from x in
                              (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                              where pssL.Station.ProcessingStageId != lastStationId.Id
                               group pssL by pssL.ProjectSheetId
                                   into groups
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
                          join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
-                         where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId
+                         //where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId
                          select new ProjectGoals()
                          {
                              name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
@@ -357,6 +359,7 @@ namespace Service.Pattern.Service
                              )
                          }).ToList();
 
+
             return query;
         }
 
@@ -364,6 +367,7 @@ namespace Service.Pattern.Service
         public List<ProjectGoals> GetPlannedOfflineGoals()
         {
             var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Offline Station").Id;
+            var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var c = (from x in _processStageRepo.TableAsNoTracking
                      select new StationDTO()
                      {
@@ -375,11 +379,12 @@ namespace Service.Pattern.Service
 
             var query = (from x in
                              (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                              where pssL.Station.ProcessingStageId != lastStationId.Id
                               group pssL by pssL.ProjectSheetId
                                   into groups
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
                          join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
-                         where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId
+                         where DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && pss.ProcessingStageId == setStationId 
                          select new ProjectGoals()
                          {
                              name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
@@ -402,6 +407,8 @@ namespace Service.Pattern.Service
                                   select a)
                              )
                          }).ToList();
+
+
 
             return query;
         }
