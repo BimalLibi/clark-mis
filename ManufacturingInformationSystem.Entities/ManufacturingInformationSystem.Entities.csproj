@@ -64,6 +64,7 @@
   <ItemGroup>
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
+    <Compile Include="DTOModel\EngineerProjectSheetDTO.cs" />
     <Compile Include="DTOModel\ProjectImported.cs" />
     <Compile Include="DTOModel\ProjectSheetStationScanLogCommentDTO.cs" />
     <Compile Include="DTOModel\UserManagementDTO.cs" />

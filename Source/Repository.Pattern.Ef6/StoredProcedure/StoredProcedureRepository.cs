@@ -78,6 +78,93 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
+        public List<VariantOptionDTO> GetVariantOptionByProjectSheet(string projectSheetNumber)
+        {
+
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "spGetVariantOptionByProjectSheet";
+
+            var parameters = new List<SqlParameter>();
+
+            DataTable _dtDealerCode = new DataTable() { Columns = { "StringValue" } };
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "projectSheetNumber",
+                Value = projectSheetNumber
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<VariantOptionDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public List<CBOMDTO> GetCBOMByProjectSheet(string projectSheetNumber)
+        {
+
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "spGetCBOMByProjectSheet";
+
+            var parameters = new List<SqlParameter>();
+
+            DataTable _dtDealerCode = new DataTable() { Columns = { "StringValue" } };
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "projectSheetNumber",
+                Value = projectSheetNumber
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<CBOMDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public List<PickListDTO> GetPickListByProjectSheet(string projectSheetNumber)
+        {
+
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "spGetPickListByProjectSheet";
+
+            var parameters = new List<SqlParameter>();
+
+            DataTable _dtDealerCode = new DataTable() { Columns = { "StringValue" } };
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "projectSheetNumber",
+                Value = projectSheetNumber
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<PickListDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
         public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd)
         {
             totalCount = 0;
