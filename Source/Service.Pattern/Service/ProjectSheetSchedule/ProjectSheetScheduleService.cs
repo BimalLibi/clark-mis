@@ -23,16 +23,22 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepository;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProcessingStageRepository _processStageRepo;
 
         public ProjectSheetScheduleService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-            IProjectSheetScheduleRepository projectSheetScheduleRepository
+            IProjectSheetScheduleRepository projectSheetScheduleRepository,
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProcessingStageRepository processStageRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             this._projectSheetScheduleRepository = projectSheetScheduleRepository;
+            this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._processStageRepo = processStageRepo;
         }
 
         #endregion
@@ -77,20 +83,21 @@ namespace Service.Pattern.Service
 
         public IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule()
         {
+           
             return _projectSheetScheduleRepository.TableAsNoTracking;
         }
 
         public ValidationDTO UndoSchedule(Guid projectSheetId, Guid processStageId)
         {
-          var result=new ValidationDTO();
-          var projectSheetToUnSchedule=  _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId);
-          if (projectSheetToUnSchedule.Any())
-          {
-              _projectSheetScheduleRepository.Delete(projectSheetToUnSchedule.FirstOrDefault().Id);
-              result.Output = _unitOfWork.Commit();
-          }
-          result.Message = result.Output ? "Project unscheduled successfully" : "The query cannot be processed because of error";
-          return result;
+            var result = new ValidationDTO();
+            var projectSheetToUnSchedule = _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId);
+            if (projectSheetToUnSchedule.Any())
+            {
+                _projectSheetScheduleRepository.Delete(projectSheetToUnSchedule.FirstOrDefault().Id);
+                result.Output = _unitOfWork.Commit();
+            }
+            result.Message = result.Output ? "Project unscheduled successfully" : "The query cannot be processed because of error";
+            return result;
         }
 
         #endregion

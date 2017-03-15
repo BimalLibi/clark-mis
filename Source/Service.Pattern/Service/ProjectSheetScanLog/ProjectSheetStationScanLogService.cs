@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity.Infrastructure;
+using System.Data.Entity;
 
 namespace Service.Pattern.Service
 {
@@ -27,6 +28,7 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetScanLogCommentReasonRepository _projectSheetScanLogCommentReasonRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepository;
+        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
 
         public ProjectSheetStationScanLogService(
             IUnitOfWorkAsync unitOfWork,
@@ -45,6 +47,7 @@ namespace Service.Pattern.Service
             this._projectSheetScanLogCommentRepository = projectSheetScanLogCommentRepository;
             this._applicationUserRepository = applicationUserRepository;
             this._projectSheetStationScanSnapShotRepository = projectSheetStationScanSnapShotRepository;
+
         }
 
         #endregion
@@ -60,7 +63,7 @@ namespace Service.Pattern.Service
             var objList = new List<ProjectSheetStationScanLogDTO>();
 
             var objProjectSheetStationScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(q => q.ProjectSheetId == id).ToList();
-            foreach (var item  in objProjectSheetStationScanLog)
+            foreach (var item in objProjectSheetStationScanLog)
             {
                 var objProjectSheet = new ProjectSheetStationScanLogDTO();
                 var objProjectCommentList = new List<CommentDTO>();

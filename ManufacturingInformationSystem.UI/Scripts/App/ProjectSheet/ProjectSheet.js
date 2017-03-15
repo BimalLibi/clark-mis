@@ -34,6 +34,8 @@ window.app.projectSheet = (function ($) {
         });
         $(document).on('click', '#btnModelSave', fnSetSequence);
         $(document).on('click', '#submitComment', fnSubmitComment);
+
+        $(document).on('click', '.export-to-xls', fnExportToXLS);
     },
 
     initUI = function () {
@@ -53,6 +55,29 @@ window.app.projectSheet = (function ($) {
         });
         var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null }
         refreshGrid(params);
+    },
+    fnExportToXLS = function (e) {
+        e.preventDefault();
+        var params = {};
+
+        params.dateType = $('#dateType').val();
+        params.from = $('#fromDate').val();
+        params.to = $('#toDate').val();
+        params.projectNo = $('#ProjectNo').val();
+        params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
+        params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+
+        $.ajax({
+            type: "GET",
+            url: "/ProjectSheet/ExportProcessSheet",
+            data:params
+        }).done(function (response) {
+            var actualFileName = response.actualFileName;
+            var url = "/ProjectSheet/DownLoadExcel?actualFileName=" + actualFileName;
+           // window.open("/ProjectSheet/DownLoadExcel?actualFileName=" + actualFileName, "_blank");
+            window.location.href = url;
+        });
+
     },
     fnSearch = function (e) {
             e.preventDefault();

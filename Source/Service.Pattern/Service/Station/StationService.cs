@@ -162,8 +162,10 @@ namespace Service.Pattern.Service
                 var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
                 var _scanStatus = _scanStatusRepo.TableAsNoTracking;
                 var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();
+
+                var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 //var _previousAndCurrentStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <= _currentStageSequenceNumber).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
-                if (processingStage == "Completion Station")//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
+                if (processingStage == lastStage.Name)//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
                 {
                     foreach (var item in _previousAndCurrentScannedStages)
                     {
@@ -174,7 +176,7 @@ namespace Service.Pattern.Service
                 {
                     //If project reverts back to previous station then the destination station becomes orange and source station and station in between becomes red.
                     //var allStages = _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completion Station").OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
-                    var allScannedStages = _previousAndCurrentScannedStages.Where(x => x.Name != "Completion Station").OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                    var allScannedStages = _previousAndCurrentScannedStages.Where(x => x.Name != lastStage.Name).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
                     var currentStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == processingStage);
                     foreach (var item in allScannedStages)
                     {
