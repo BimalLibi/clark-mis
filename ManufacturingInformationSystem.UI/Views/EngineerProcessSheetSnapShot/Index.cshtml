@@ -1,0 +1,751 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
+}
+@section css {
+
+}
+<div id="planned-set-goals">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Planned <span class="text-white">Set</span> Goals</h1>
+        <div class="right-content">
+            <span class="date">FEB 27, 2017</span>
+            <span class="time">12:05:25 AM</span>
+        </div>
+    </header>
+
+    <div class="clearfix hero-section first-page">
+        <div class="listing-wrapper">
+            <h2 class="list-title">High Volume Line</h2>
+            <ul class="lists" state-for="planned-set-goals">
+                <project-item v-for="projectItem in setGoals.hvlineSetGoalsDataSource" v-bind:projectitem="projectItem"></project-item>
+                @*<li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>*@
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">Low Volume Line</h2>
+            <ul class="lists" state-for="planned-set-goals">
+                <project-item v-for="projectItem in setGoals.lvlineSetGoalsDataSource" v-bind:projectitem="projectItem"></project-item>
+                @*<li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>*@
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">Class 3 Line</h2>
+            <ul class="lists" state-for="planned-set-goals">
+                <project-item v-for="projectItem in setGoals.class3lineSetGoalsDataSource" v-bind:projectitem="projectItem"></project-item>
+                @*<li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>*@
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="planned-offline-goals">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>
+        <div class="right-content">
+            <span class="date">FEB 27, 2017</span>
+            <span class="time">12:05:25 AM</span>
+        </div>
+    </header>
+
+    <div class="clearfix hero-section first-page">
+        <div class="listing-wrapper">
+            <h2 class="list-title">High Volume Line</h2>
+            <ul class="lists" state-for="planned-offline-goals">
+                <li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">Low Volume Line</h2>
+            <ul class="lists" state-for="planned-offline-goals">
+                <li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">Class 3 Line</h2>
+            <ul class="lists" state-for="planned-offline-goals">
+                <li><span>TMX12-120656</span> <span class="status-group"><span class="status-green"></span><span class="status-red"></span><span class="status-orange"></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li><span>TMX12-120656</span> <span class="status-group"><span></span><span></span><span></span><span></span></span></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <span>21</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <span>16</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        <span>5</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span>80%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="monthly-goals">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Feb <span class="text-white">Goals</span></h1>
+        <div class="right-content">
+            <span class="date">FEB 27, 2017</span>
+            <span class="time">12:05:25 AM</span>
+        </div>
+    </header>
+    <div class="clearfix hero-section">
+        <section class="set-goals">
+            <h2 class="section-title">Set <span>Goals</span></h2>
+            <div class="goals-reviews clearfix">
+                <div class="HV-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-dark-blue.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+                <div class="LV-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-dark-green.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+                <div class="CL3-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-dark-gray.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="seprator">
+            <div class="seprator-title-wrap clearfix">
+                <div class="seprator-titles">
+                    <span class="hexagon">HV</span>
+                    <span class="connector bg-dark-blue"></span>
+                    <span class="connector bottom bg-light-blue"></span>
+                </div>
+                <div class="seprator-titles">
+                    <span class="hexagon">LV</span>
+                    <span class="connector bg-dark-green"></span>
+                    <span class="connector bottom bg-light-green"></span>
+                </div>
+                <div class="seprator-titles">
+                    <span class="hexagon">CL3</span>
+                    <span class="connector bg-dark-grey"></span>
+                    <span class="connector bottom bg-light-grey"></span>
+                </div>
+            </div>
+        </div>
+        <section class="set-goals">
+            <h2 class="section-title top">Offline <span>Goals</span></h2>
+            <div class="goals-reviews clearfix">
+                <div class="HV-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-light-blue.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+                <div class="LV-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-light-green.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+                <div class="CL3-goals">
+                    <img src="~/Content/img/Rolling30Days/hex-light-gray.svg" alt="" />
+                    <div class="goals-counts">
+                        <span class="goals-completed">15</span>
+                        <span class="goals-pending">05</span>
+                        <span class="total-goals">20</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div id="detail-planned-goals" style="display:none">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Project Sheet <span class="text-white">Detail</span></h1>
+        <div class="right-content">
+            <span class="date">FEB 27, 2017</span>
+            <span class="time">12:05:25 AM</span>
+        </div>
+    </header><br /><br /><br /><br /><br /><br />
+    <div class="clearfix hero-section detail-page">
+        <input type="button" id="back" value="Back" data-url="first-page" state-for="" />
+        <input type="hidden" id="projectSheetId" value="" />
+        <div class="listing-wrapper">
+            <h2 class="list-title">Variant Option</h2>
+            <ul class="lists"></ul>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">CBOM</h2>
+            <ul class="lists"></ul>
+        </div>
+        <div class="listing-wrapper">
+            <h2 class="list-title">Pick List</h2>
+            <ul class="lists"></ul>
+        </div>
+        <div class="table-detail">
+
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/tween.js"></script>
+    <script src="~/Scripts/vue.min.js"></script>
+    <script src="~/Scripts/velocity.min.js"></script>
+    <script src="~/Scripts/velocity.ui.js"></script>
+    <script src="~/Scripts/App/Common/array.js"></script>
+    <script src="~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js"></script>
+    <script>
+        (function () {
+            function loadClassLines() {
+                var truckClassLines = [];
+                truckClassLines.push({
+                    name: 'HV Line',
+                    classLine: 'hvline',
+                    orderNumber: 1
+                });
+                truckClassLines.push({
+                    name: 'LV Line',
+                    classLine: 'lvline',
+                    orderNumber: 2
+                });
+                truckClassLines.push({
+                    name: 'Class3 Line',
+                    classLine: 'class3line',
+                    orderNumber: 3
+                });
+                return truckClassLines;
+            }
+
+            function loadSetGoals() {
+                var setGoals = [];
+                for (var i = 0; i <= 20; i++) {
+                    setGoals.push({
+                        name: "HV Line",
+                        classLine: "hvline",
+                        projectNumber: "13700" + i,
+                        model: 'TMX12',
+                        sequenceNumber: i,
+                        plannedDate: 1,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'InProcess',
+                                color: 'status-green',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: i % 3 == 0 ? 'status-orange' : '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: i % 2 == 0 ? 'status-red' : '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+                }
+
+                for (var i = 0; i <= 6; i++) {
+                    setGoals.push({
+                        name: "LV Line",
+                        classLine: "lvline",
+                        projectNumber: "120656" + i,
+                        model: 'NPX12',
+                        sequenceNumber: i,
+                        plannedDate: 1,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'InProcess',
+                                color: 'status-green',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+                }
+
+                for (var i = 0; i <= 5; i++) {
+                    setGoals.push({
+                        name: "Class3 Line",
+                        classLine: "class3line",
+                        projectNumber: "120656" + i,
+                        model: 'ECX12',
+                        sequenceNumber: i,
+                        plannedDate: 1,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'InProcess',
+                                color: 'status-green',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+                }
+
+                return setGoals;
+            }
+
+            Vue.component('project-stations', {
+                props: ['projectstations'],
+                template:
+                    '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span></span>'
+            });
+
+            Vue.component('project-item', {
+                props: ['projectitem'],
+                template: '<li v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span v-bind:data-id="projectitem.projectNumber">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></li>'
+            });
+
+            $(function () {
+                var pageSize = 7;
+                var pageIndex = 1;
+                var totalPages = 1;
+
+                var truckClassLines = loadClassLines();
+                console.log(truckClassLines);
+
+                var setGoals = loadSetGoals();
+                console.log(setGoals);
+
+                var setGoalsApp = new Vue({
+                    el: '#planned-set-goals',
+                    data: {
+                        setGoals: {
+                            hvlineSetGoalsDataSource: [],
+                            lvlineSetGoalsDataSource: [],
+                            class3lineSetGoalsDataSource: [],
+                            hvlineSetGoals: setGoals.filter(function (el) {
+                                return el['name'] == 'HV Line';
+                            }),
+                            lvlineSetGoals: setGoals.filter(function (el) {
+                                return el['name'] == 'LV Line';
+                            }),
+                            class3lineSetGoals: setGoals.filter(function (el) {
+                                return el['name'] == 'Class3 Line';
+                            })
+                        }
+                    }
+                });
+
+                for (var i = 0; i < pageSize * 2; i++) {
+                    setGoalsApp.setGoals.hvlineSetGoalsDataSource.push({
+                        name: "",
+                        classLine: "",
+                        projectNumber: "",
+                        model: '',
+                        sequenceNumber: '',
+                        index: i,
+                        plannedDate: '',
+                        needsAnimation: 0,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+
+                    setGoalsApp.setGoals.lvlineSetGoalsDataSource.push({
+                        name: "",
+                        classLine: "",
+                        projectNumber: "",
+                        model: '',
+                        sequenceNumber: '',
+                        index: i,
+                        plannedDate: '',
+                        needsAnimation: 0,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+
+                    setGoalsApp.setGoals.class3lineSetGoalsDataSource.push({
+                        name: "",
+                        classLine: "",
+                        projectNumber: "",
+                        model: '',
+                        sequenceNumber: '',
+                        index: i,
+                        plannedDate: '',
+                        needsAnimation: 0,
+                        stations: [
+                            {
+                                name: 'Set Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 1
+                            },
+                            {
+                                name: 'Offline Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 2
+                            },
+                            {
+                                name: 'QA Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 3
+                            },
+                            {
+                                name: 'Completion Station',
+                                status: 'NoAction',
+                                color: '',
+                                orderNumber: 4
+                            }
+                        ]
+                    });
+                }
+
+                function renderSetGoalsElement() {
+                    var startIndex = pageSize * (pageIndex - 1);
+                    var endIndex = startIndex + pageSize - 1;
+                    var setGoalsLocal = setGoals;
+                    totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
+
+                    if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
+                        totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
+                    }
+
+                    if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPages) {
+                        totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
+                    }
+
+                    if (totalPages % pageSize == 0) {
+                        totalPages = totalPages / pageSize;
+                    } else {
+                        totalPages = parseInt(totalPages / pageSize) + 1;
+                    }
+
+                    var setGoalsLineWise = [];
+                    setGoalsLineWise.push({
+                        lineName: "hvline",
+                        items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
+                            return i >= startIndex && i <= endIndex;
+                        })
+                    });
+
+                    setGoalsLineWise.push({
+                        lineName: "lvline",
+                        items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
+                            return i >= startIndex && i <= endIndex;
+                        })
+                    });
+
+                    setGoalsLineWise.push({
+                        lineName: "class3line",
+                        items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+                            return i >= startIndex && i <= endIndex;
+                        })
+                    });
+
+
+                    $(setGoalsLineWise).each(function (index, val) {
+                        if (val.items.length > 0) {
+                            //$("#set-goal ." + val.lineName + " ul").empty();
+                            var linePropertyName = val.lineName + "SetGoalsDataSource";
+                            var iLength = val.items.length;
+                            var pageEvenOrOdd = (pageIndex + 1) % 2;
+                            for (var j = 0; j < iLength; j++) {
+                                var i = 0;
+                                if (pageEvenOrOdd != 0) {
+                                    i = j * 2;
+                                } else {
+                                    i = j * 2 + 1;
+                                }
+                                setGoalsApp.setGoals[linePropertyName][i].name = val.items[j].name;
+                                setGoalsApp.setGoals[linePropertyName][i].classLine = val.items[j].classLine;
+                                setGoalsApp.setGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
+                                setGoalsApp.setGoals[linePropertyName][i].model = val.items[j].model;
+                                setGoalsApp.setGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
+                                setGoalsApp.setGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                                setGoalsApp.setGoals[linePropertyName][i].needsAnimation = 1;
+                                setGoalsApp.setGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
+                                setGoalsApp.setGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
+                                setGoalsApp.setGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
+                                setGoalsApp.setGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
+                            }
+                        }
+                        //$(val.items).each(function (ii, vv) {
+                        //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
+                        //})
+                    });
+                }
+
+                function runSetGoalAnimation() {
+                    renderSetGoalsElement();
+                    if (pageIndex > totalPages) {
+                        initOfflineGoalAnimation();
+                        return;
+                    }
+                    setTimeout(function () {
+                        var setGoalAnimationSequence = [];
+
+                        $("#planned-set-goals .listing-wrapper").each(function (index, val) {
+                            var lineSequence = [];
+                            $(val).find("ul>li").each(function (ii, vv) {
+                                if ($(vv).find("input[type=hidden]").val() == 1) {
+                                    $(vv).find("input[type=hidden]").val(0);
+                                    lineSequence.push({ elements: vv, properties: 'transition.perspectiveUpIn', options: { duration: 300 } });
+                                }
+                            });
+
+                            setGoalAnimationSequence.push({
+                                sequence: lineSequence,
+                                itemCount: lineSequence.length
+                            });
+                        });
+
+                        var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
+                        if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
+                            //if (pageIndex == totalPages) {
+                            //    sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = initOfflineGoalAnimation;
+                            //} else {
+                            sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
+                            //}
+                            $(setGoalAnimationSequence).each(function (index, val) {
+                                if (val.sequence.length > 0) {
+                                    $.Velocity.RunSequence(val.sequence);
+                                }
+                            });
+                        }
+                    });
+                    pageIndex++;
+                }
+
+                function initOfflineGoalAnimation() {
+                    console.log('init offline goal section');
+                }
+
+                runSetGoalAnimation();
+            })
+        }());
+    </script>
+}

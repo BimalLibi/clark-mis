@@ -1,0 +1,75 @@
+﻿/// <reference path="../../jquery-2.1.1.min.js" />
+
+
+if (!window.app) {
+    window.app = {};
+}
+
+window.app.engineerProjectSheet = (function ($) {
+    var onDocumentReady = function () {
+        initEvent();
+    },
+    initEvent = function () {
+        $(document).on('click', '.lists li', fnDetail);
+        $(document).on('click', '#back', fnBack);
+        $(document).on('click', '#detail-planned-goals .list-title', fnLoadData);
+    },
+    fnLoadData = function (e) {
+        e.preventDefault();
+        var detailOption = $(this).text();
+        var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+        var url = "";
+
+        if (detailOption == "Variant Option") {
+            url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
+        } else if (detailOption == "CBOM") {
+            url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
+        } else if (detailOption == "Pick List") {
+            url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
+        }
+
+        $.get(url, { projectSheetId: projectSheetId }, function (response) {
+            $(document).find('div .table-detail').html('');
+            $(document).find('div .table-detail').html(response);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
+    },
+    fnBack = function (e) {
+        e.preventDefault();
+        var nextPage = '.' + $(this).attr('data-url');
+        var currentState = $(this).attr('state-for');
+
+        if ($(this).attr('data-url') == "first-page") {
+            $(currentState).show();
+            $('#detail-planned-goals').hide();
+        } else {
+
+        }
+
+    },
+    fnDetail = function (e) {
+        e.preventDefault();
+        var projectNumber = $(this).find('span[data-id]').attr('data-id');
+        var currentStateId = '#' + $(this).parent().attr('state-for');
+
+        $(currentStateId).hide();
+
+        $(document).find('div .table-detail').html('');
+        $('#detail-planned-goals').show();
+        $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
+        $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
+    };
+    return {
+        onDocumentReady: onDocumentReady,
+    };
+}(jQuery));
+
+jQuery(app.engineerProjectSheet.onDocumentReady);

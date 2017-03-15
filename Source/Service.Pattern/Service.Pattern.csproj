@@ -82,6 +82,8 @@
     <Compile Include="Service\LookUp\LookUpService.cs" />
     <Compile Include="Service\ProcessiongStage\IProcessingStageService.cs" />
     <Compile Include="Service\ProcessiongStage\ProcessingStageService.cs" />
+    <Compile Include="Service\EngineerProjectSheetDetail\IEngineerProjectSheetDetailService.cs" />
+    <Compile Include="Service\EngineerProjectSheetDetail\EngineerProjectSheetDetailService.cs" />
     <Compile Include="Service\ProjectSheetSchedule\IProjectSheetScheduleService.cs" />
     <Compile Include="Service\ProjectSheetSchedule\ProjectSheetScheduleService.cs" />
     <Compile Include="Service\ProjectSheet\IProjectSheetService.cs" />

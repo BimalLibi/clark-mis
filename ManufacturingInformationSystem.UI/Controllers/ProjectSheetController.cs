@@ -830,8 +830,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             var folderName = ConfigurationManager.AppSettings["ProcessReport"];
-            var actualFileName= CreateExcel(filteredProjectSheetList, folderName);
-            return Json(new {success=true,actualFileName=actualFileName },JsonRequestBehavior.AllowGet);
+            var actualFileName = CreateExcel(filteredProjectSheetList, folderName);
+            return Json(new { success = string.IsNullOrEmpty(actualFileName) ? false : true, actualFileName = actualFileName }, JsonRequestBehavior.AllowGet);
 
         }
 
@@ -840,51 +840,194 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var _fileName = actualFileName;
             var folderName = ConfigurationManager.AppSettings["ProcessReport"];
             string fileSource = Path.Combine(Server.MapPath("~/" + folderName), _fileName);
-            return File(fileSource, "application/vnd.ms-excel","ProcessReport" + ".xlsx");
+            return File(fileSource, "application/vnd.ms-excel", "ProcessReport" + ".xlsx");
         }
+
+        public string CreateExcel(IQueryable<ProjectSheet> entity, string folderName)
+        {
+            try
+            {
+                var uniqueFileName = Guid.NewGuid();
+                var fileName = uniqueFileName + ".xlsx";
+                var path = Server.MapPath("~/" + folderName);
+                string fileSource = Path.Combine(Server.MapPath("~/" + folderName), fileName);
+                bool isExists = Directory.Exists(path);
+                if (!isExists)
+                {
+                    Directory.CreateDirectory(path);
+                }
+                if (System.IO.File.Exists(fileSource))
+                {
+                    System.IO.File.Delete(fileSource);
+                }
+
+
+                using (
+                    SpreadsheetDocument document = SpreadsheetDocument.Create(fileSource,
+                        SpreadsheetDocumentType.Workbook))
+                {
+                    WorkbookPart workbookPart = document.AddWorkbookPart();
+                    workbookPart.Workbook = new Workbook();
+
+                    WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
+                    worksheetPart.Worksheet = new Worksheet();
+
+                    Sheets sheets = workbookPart.Workbook.AppendChild(new Sheets());
+
+                    Sheet sheet = new Sheet()
+                    {
+                        Id = workbookPart.GetIdOfPart(worksheetPart),
+                        SheetId = 1,
+                        Name = "Sheet1"
+                    };
+
+                    sheets.Append(sheet);
+                    workbookPart.Workbook.Save();
+                    SheetData sheetData = worksheetPart.Worksheet.AppendChild(new SheetData());
+
+                    // Constructing header
+                    Row row = new Row();
+                    // Insert the header row to the Sheet Data
+                    sheetData.AppendChild(this.GetHeader());
+
+
+                    var allData = entity.OrderBy(x => x.PlannedSetDate).ToList().Select(c => new
+                    {
+                        c.Id,
+                        c.SequenceNumber,
+                        c.ProjectNumber,
+                        c.SerialNumber,
+                        PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
+                        ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
+                        PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                        ActualOfflineDate = c.ActualOfflineDate.HasValue ? c.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                        ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
+                        ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
+                        PromiseDate = c.PromiseDate != null ? c.PromiseDate.ToApplicationDateString() : string.Empty,
+                        TruckModel = c.TruckModel.Caption,
+                        c.SOLDFS,
+                        c.EstimatedCost,
+                        ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
+                        JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
+                        c.Notes,
+                        c.MFGNotes,
+                        c.BarcodeNumber,
+                        ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
+                        CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                        CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
+                    }).ToList();
+                    // Inserting
+                    uint rowIndex = 2;
+                    var plannedSetDate = "";
+
+
+                    foreach (var x in allData)
+                    {
+                        if (x != null)
+                        {
+                            row = new Row();
+                            row.RowIndex = new UInt32Value(rowIndex);
+
+                            rowIndex = row.RowIndex.Value + 1;
+                            //rowIndex++;
+                            row.Append(
+                 ConstructCell("", CellValues.String),
+                 ConstructCell(x.SequenceNumber.ToString(), CellValues.String),
+                 ConstructCell(x.ProjectNumber, CellValues.String),
+                 ConstructCell(x.SerialNumber, CellValues.String),
+                 ConstructCell(x.PlannedSetDate, CellValues.String),
+                 ConstructCell(x.ActualSetDate, CellValues.String),
+                 ConstructCell(x.PlannedOfflineDate, CellValues.String),
+                 ConstructCell(x.ActualOfflineDate, CellValues.String),
+                 ConstructCell(x.ProductionCompleteDate, CellValues.String),
+                 ConstructCell(x.ProjectCloseDate, CellValues.String),
+                 ConstructCell(x.PromiseDate, CellValues.String),
+                 ConstructCell(x.TruckModel, CellValues.String),
+                 ConstructCell(x.SOLDFS, CellValues.String),
+                 ConstructCell(x.EstimatedCost.ToString(), CellValues.String),
+                 ConstructCell(x.ProductionOrdersStatus, CellValues.String),
+                 ConstructCell(x.JobCard, CellValues.String),
+                 ConstructCell(x.Notes, CellValues.String),
+                 ConstructCell(x.MFGNotes, CellValues.String)
+                 );
+
+                            sheetData.AppendChild(row);
+
+
+                        }
+                    }
+                    worksheetPart.Worksheet.Save();
+
+                }
+                // Merge(fileSource);
+                return fileName;
+
+            }
+            catch (Exception ex)
+            {
+                return string.Empty;
+            }
+
+
+        }
+
 
         private void Merge(string filesource)
         {
             string docName = filesource;
             string sheetName = "Sheet1";
-            string cell1Name = "A1";
-            string cell2Name = "A3";
+            string cell1Name = "A2";
+            string cell2Name = "A6";
+
+
 
             using (SpreadsheetDocument document = SpreadsheetDocument.Open(docName, true))
             {
+
                 Worksheet worksheet = GetWorksheet(document, sheetName);
+
+
+
 
                 //foreach (var item in cells)
                 //{
-                    // Create Spreadsheet cells.
-                CreateSpreadsheetCell(worksheet, "A1");
-                CreateSpreadsheetCell(worksheet, "A2");
-                    MergeCells mergeCells;
+                //Create Spreadsheet cells.
+                CreateSpreadsheetCell(worksheet, cell1Name);
+                CreateSpreadsheetCell(worksheet, cell2Name);
+                MergeCells mergeCells;
 
-                    if (worksheet.Elements<MergeCells>().Count() > 0)
-                        mergeCells = worksheet.Elements<MergeCells>().First();
+                if (worksheet.Elements<MergeCells>().Count() > 0)
+                    mergeCells = worksheet.Elements<MergeCells>().First();
+                else
+                {
+                    mergeCells = new MergeCells();
+
+                    // Insert a MergeCells object into the specified position.
+                    if (worksheet.Elements<CustomSheetView>().Count() > 0)
+                        worksheet.InsertAfter(mergeCells, worksheet.Elements<CustomSheetView>().First());
                     else
-                    {
-                        mergeCells = new MergeCells();
+                        worksheet.InsertAfter(mergeCells, worksheet.Elements<SheetData>().First());
+                }
 
-                        // Insert a MergeCells object into the specified position.
-                        if (worksheet.Elements<CustomSheetView>().Count() > 0)
-                            worksheet.InsertAfter(mergeCells, worksheet.Elements<CustomSheetView>().First());
-                        else
-                            worksheet.InsertAfter(mergeCells, worksheet.Elements<SheetData>().First());
-                    }
+                // Create the merged cell and append it to the MergeCells collection.
+                MergeCell mergeCell = new MergeCell()
+                {
+                    Reference =
+                        new StringValue(cell1Name + ":" + cell2Name)
 
-                    // Create the merged cell and append it to the MergeCells collection.
-                    MergeCell mergeCell = new MergeCell()
-                    {
-                        Reference =
-                            new StringValue("A1:A2")
-
-                    };
-                    mergeCells.Append(mergeCell);
-                    worksheet.Save();
-               // }
+                };
+                mergeCells.Append(mergeCell);
+                worksheet.Save();
+                //}
             }
+        }
+        private static Worksheet GetWorksheet(SpreadsheetDocument document, string worksheetName)
+        {
+            IEnumerable<Sheet> sheets = document.WorkbookPart.Workbook
+                .Descendants<Sheet>().Where(s => s.Name == worksheetName);
+            WorksheetPart worksheetPart = (WorksheetPart)document.WorkbookPart
+                .GetPartById(sheets.First().Id);
+            return worksheetPart.Worksheet;
         }
 
         // Create a spreadsheet cell. 
@@ -897,9 +1040,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             Row row = rows.First();
             IEnumerable<Cell> cells = row.Elements<Cell>().Where(c => c.CellReference
                 .Value == cellName);
-           //var cells =worksheet.Descendants<Cell>();//.Where(c => c.CellReference == cellName).FirstOrDefault();
+            //var cells =worksheet.Descendants<Cell>();//.Where(c => c.CellReference == cellName).FirstOrDefault();
         }
-
         private static uint GetRowIndex(string cellName)
         {
             // Create a regular expression to match the row index portion the cell name.
@@ -908,151 +1050,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return uint.Parse(match.Value);
         }
-
+        // Parse the cell name to get the column name.
         private static string GetColumnName(string cellName)
         {
             // Create a regular expression to match the column name portion of the cell name.
             Regex regex = new Regex("[A-Za-z]+");
             Match match = regex.Match(cellName);
             return match.Value;
-        }
-
-        private static Worksheet GetWorksheet(SpreadsheetDocument document, string worksheetName)
-        {
-            IEnumerable<Sheet> sheets = document.WorkbookPart.Workbook
-                .Descendants<Sheet>().Where(s => s.Name == worksheetName);
-            WorksheetPart worksheetPart = (WorksheetPart)document.WorkbookPart
-                .GetPartById(sheets.First().Id);
-            return worksheetPart.Worksheet;
-        }
-        private string CreateExcel(IQueryable<ProjectSheet> entity, string folderName)
-        {
-
-            var uniqueFileName = Guid.NewGuid();
-            var fileName = uniqueFileName + ".xlsx";
-            var path = Server.MapPath("~/" + folderName);
-            string fileSource = Path.Combine(Server.MapPath("~/" + folderName), fileName);
-            bool isExists = Directory.Exists(fileSource);
-            if (!isExists)
-            {
-                Directory.CreateDirectory(path);
-            }
-            using (
-                SpreadsheetDocument document = SpreadsheetDocument.Create(fileSource,
-                    SpreadsheetDocumentType.Workbook))
-            {
-                WorkbookPart workbookPart = document.AddWorkbookPart();
-                workbookPart.Workbook = new Workbook();
-
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
-                worksheetPart.Worksheet = new Worksheet();
-
-                Sheets sheets = workbookPart.Workbook.AppendChild(new Sheets());
-
-                Sheet sheet = new Sheet()
-                {
-                    Id = workbookPart.GetIdOfPart(worksheetPart),
-                    SheetId = 1,
-                    Name = "Sheet1"
-                };
-
-                sheets.Append(sheet);
-                workbookPart.Workbook.Save();
-
-                
-
-                // Adding style
-                //WorkbookStylesPart stylePart = workbookPart.AddNewPart<WorkbookStylesPart>();
-                //stylePart.Stylesheet = GenerateStylesheet();
-                //stylePart.Stylesheet.Save();
-
-                // Setting up columns for Custom Width
-                //Columns columns = new Columns(
-                //        new Column
-                //        {
-                //            Min = 1,//column start index
-                //            Max = 1,//column end index
-                //            Width = 36,
-                //            CustomWidth = true
-                //        },
-                //        new Column
-                //        {
-                //            Min = 1,//column start index
-                //            Max = 2,//column end index
-                //            Width = 16,
-                //            CustomWidth = true
-                //        });
-                //worksheetPart.Worksheet.AppendChild(columns);
-                SheetData sheetData = worksheetPart.Worksheet.AppendChild(new SheetData());
-
-                // Constructing header
-
-                var header = this.GetHeader();
-                sheetData.AppendChild(header);
-
-                var allData = entity.OrderBy(x => x.PlannedSetDate).ToList().Select(c => new
-                {
-                    c.Id,
-                    c.SequenceNumber,
-                    c.ProjectNumber,
-                    c.SerialNumber,
-                    PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
-                    ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
-                    PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
-                    ActualOfflineDate = c.ActualOfflineDate.HasValue ? c.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty,
-                    ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
-                    ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
-                    PromiseDate = c.PromiseDate != null ? c.PromiseDate.ToApplicationDateString() : string.Empty,
-                    TruckModel = c.TruckModel.Caption,
-                    c.SOLDFS,
-                    c.EstimatedCost,
-                    ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
-                    JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
-                    c.Notes,
-                    c.MFGNotes,
-                    c.BarcodeNumber,
-                    ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
-                    CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
-                    CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
-                });
-
-
-                uint rowIndex = 1;
-                foreach (var x in allData)
-                {
-                    if (x != null)
-                    {
-                        var row = new Row();
-                        row.RowIndex = rowIndex;
-                        rowIndex++;
-                        row.Append(
-             ConstructCell("", CellValues.String),
-             ConstructCell(x.SequenceNumber.ToString(), CellValues.String),
-             ConstructCell(x.ProjectNumber, CellValues.String),
-             ConstructCell(x.SerialNumber, CellValues.String),
-             ConstructCell(x.PlannedSetDate, CellValues.String),
-             ConstructCell(x.ActualSetDate, CellValues.String),
-             ConstructCell(x.PlannedOfflineDate, CellValues.String),
-             ConstructCell(x.ActualOfflineDate, CellValues.String),
-             ConstructCell(x.ProductionCompleteDate, CellValues.String),
-             ConstructCell(x.ProjectCloseDate, CellValues.String),
-             ConstructCell(x.PromiseDate, CellValues.String),
-             ConstructCell(x.TruckModel, CellValues.String),
-             ConstructCell(x.SOLDFS, CellValues.String),
-             ConstructCell(x.EstimatedCost.ToString(), CellValues.String),
-             ConstructCell(x.ProductionOrdersStatus, CellValues.String),
-             ConstructCell(x.JobCard, CellValues.String),
-             ConstructCell(x.Notes, CellValues.String),
-             ConstructCell(x.MFGNotes, CellValues.String)
-             );
-
-                        sheetData.AppendChild(row);
-                    }
-                }
-                worksheetPart.Worksheet.Save();
-            }
-          // Merge(fileSource);
-            return fileName.ToString();
         }
 
         private Cell ConstructCell(string value, CellValues dataType)
@@ -1069,7 +1073,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //var _list = new ArrayList();
             // Constructing header
             Row row = new Row();
-            row.RowIndex = 0;
+            row.RowIndex = 1;
             row.Append(
             ConstructCell("MONTH SCHEDULE", CellValues.String),
             ConstructCell("SEQ", CellValues.String),
