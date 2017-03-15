@@ -16,5 +16,8 @@ namespace Repository.Pattern.Repositories
     {
         List<UserManagementDTO> UserManagement_ListOfUsers();
         List<ProjectImported> GetProjectFromBAAN(List<string> projectNumbers, out int totalCount, int rowStart, int rowEnd);
+        List<VariantOptionDTO> GetVariantOptionByProjectSheet(string projectSheetNumber);
+        List<CBOMDTO> GetCBOMByProjectSheet(string projectSheetNumber);
+        List<PickListDTO> GetPickListByProjectSheet(string projectSheetNumber);
     }
 }
