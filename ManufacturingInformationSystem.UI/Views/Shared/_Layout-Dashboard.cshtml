@@ -1,7 +1,6 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -10,186 +9,190 @@
 
     <!-- App Favicon -->
     <link rel="shortcut icon" href="~/content/img/favicon.ico">
-    
-    <!-- App CSS -->
-    @*<link href="~/assets/css/style.css" rel="stylesheet" type="text/css" />*@
-    
-    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
-    <link href="~/assets/plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
-    <!-- DataTables -->
-    <link href="/assets/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="/assets/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-
-    <link href="~/assets/plugins/datatables/dataTables.responsive.css" rel="stylesheet" />
-    <link href="/assets/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="~/Content/admin/admin.css" rel="stylesheet" />
-    <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
-    <link href="~/Content/Site.css" rel="stylesheet" />
-    <link href="~/Content/sweetalert.css" rel="stylesheet" />
-    <link href="~/Content/css/sidemenu-theme.css" rel="stylesheet" />
     <!-- Fonts -->
-    <link rel="stylesheet" href="../../Content/css/font-awesome.min.css">
+    <!-- META SECTION -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- END META SECTION -->
+    <!-- CSS INCLUDE -->
+    <link rel="stylesheet" type="text/css" id="theme" href="~/admin-asset/css/theme-default.css" />
+    <!-- EOF CSS INCLUDE -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
 
     @RenderSection("css", required: false)
     <link href="~/Content/css/main.css" rel="stylesheet" />
+    <script src="~/Scripts/App/Common/application-config.js"></script>
 </head>
 <body>
-    <header class="clearfix headerdiv">
-        <a class="navbar-brand" href="/Home/Index" class="logo">
-            <img class="img-responsive" src="~/Content/img/logo.png" alt="clark"/>
-        </a>
+    <!-- START PAGE CONTAINER -->
+    <div class="page-container">
 
-        <div class="logoutWrap">
-            <a href="javascript:document.getElementById('logoutForm').submit()"> <i class="fa fa-sign-out"></i> &nbsp;&nbsp;Logout </a>
-            @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
-            {
-                @Html.AntiForgeryToken()
-            }
-        </div>
-        <button class="main-nav-toggle"><i class="fa fa-dedent"></i></button>
-        <button class="nav-toggle" type="button"> <span class="nav-btn"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
-    </header>
-    <section class="content-area clearfix">
-        <nav id="toggleNav" class="navbar sidebarMenu">
-            <div class="nav-main">
-                <ul class="nav navbar-nav">
-                    @{
-                        var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
-                        var user = userIdentity == null ? string.Empty : userIdentity.Value;
-                        <li class="text-muted menu-title userProfile"><b class="navbar-profile-label">Welcome @user</b></li>
-                        @*<li><a href="#" class="request-Passcode">Request Passcode</a></li>*@
-                        <li class="has_sub active">
-                            <a href="/Home/Index" class="w waves-effect parentMenu active">
-                                <i class="fa fa-tachometer" aria-hidden="true"></i><span> Dashboard </span>
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
-                    {
-                        <li class="has_sub" id="usermanagement">
-                            <a href="/UserManagement/Index" class="w waves-effect parentMenu">
-                                <i class="fa fa-users" aria-hidden="true"></i><span> User Management </span>
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
-                    {
-                        <li class="has_sub" id="truck">
-                            <a href="/TruckModel/Index" class="w waves-effect parentMenu">
-                                <i class="truck-model">
-                                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
-                                    <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
-                                </i><span> Truck Model Management </span>
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
-                    {
-                        <li class="has_sub" id="truck">
-                            <a href="/Station/Index" class="w waves-effect parentMenu">
+        <!-- START PAGE SIDEBAR -->
+        <div class="page-sidebar">
+            <!-- START X-NAVIGATION -->
+            <ul class="x-navigation">
 
-                                Station Management
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
-                    {
-                        <li class="has_sub" id="truck">
-                            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
-                                Import Process Sheet From Baan
-                            </a>
-                        </li>
-                    }
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
-                    {
-                        <li class="has_sub" id="truck">
-                            <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
-                                Process Schedule
-                            </a>
-                        </li>
-                    }
+                <li class="xn-profile">
+                    <div class="profile">
 
-                    
-                    <li class="has_sub" id="changePassword">
-                        <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
-                            <i class="truck-model">
-                                <img class="sidebar-forklift-img" src="~/Content/img/icon-change-password.svg" />
-                                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-change-password-active.svg" />
-                            </i>
-                            <span> Change Password</span>
+                        <div class="profile-data">
+                            @{ var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
+                             var user = userIdentity == null ? string.Empty : userIdentity.Value;
+                            <div class="profile-data-name">Welcome @user</div>
+                            }
+                        </div>
+                    </div>
+                </li>
+                <li class="xn-title"></li>
+                <li class="active">
+                    <a href="index.html"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
+                </li>
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
+                {
+                    <li id="usermanagement">
+                        <a href="/UserManagement/Index" class="w waves-effect parentMenu">
+                            <i class="fa fa-users" aria-hidden="true"></i><span> User Management </span>
                         </a>
                     </li>
-                    <li class="has_sub btn-side-logout">
+                }
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
+                {
+                    <li class="has_sub" id="truck">
+                        <a href="/TruckModel/Index" class="w waves-effect parentMenu">
+                            <i class="truck-model">
+                                <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
+                            </i>
+                            <span>
+                                Truck Model Management
+                            </span>
+                        </a>
+                    </li>
+                }
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
+                {
+                    <li class="has_sub" id="truck">
+                        <a href="/Station/Index" class="w waves-effect parentMenu">
+
+                            Station Management
+                        </a>
+                    </li>
+                }
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+                {
+                    <li class="has_sub" id="truck">
+                        <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                            Import Process Sheet From Baan
+                        </a>
+                    </li>
+                }
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
+                {
+                    <li class="has_sub" id="truck">
+                        <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
+                            Process Schedule
+                        </a>
+                    </li>
+                }
+
+                <li class="has_sub" id="changePassword">
+                    <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
+                        <i class="truck-model">
+                            <img class="sidebar-forklift-img" src="~/Content/img/icon-change-password.svg" />
+                            <img class="sidebar-forklift-img-active" src="~/Content/img/icon-change-password-active.svg" />
+                        </i>
+                        <span> Change Password</span>
+                    </a>
+                </li>
+
+
+
+            </ul>
+            <!-- END X-NAVIGATION -->
+        </div>
+        <!-- END PAGE SIDEBAR -->
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- START X-NAVIGATION VERTICAL -->
+            <ul class="x-navigation x-navigation-horizontal x-navigation-panel">
+                <!-- TOGGLE NAVIGATION -->
+                <li class="xn-icon-button">
+                    <a href="#" class="x-navigation-minimize"><span class="fa fa-dedent"></span></a>
+                </li>
+                <!-- END TOGGLE NAVIGATION -->
+                <!-- SIGN OUT -->
+                <li class="xn-icon-button pull-right">
+                    <a href="#" class="mb-control" data-box="#mb-signout"><span class="fa fa-sign-out"></span></a>
+                </li>
+                @*<li class="xn-icon-button pull-right">
                         <a href="javascript:document.getElementById('logoutForm').submit()">
                             <i class="fa fa-sign-out"></i>
                             <span>Logout</span>
                         </a>
-                    </li>
-                    </ul>
+                    </li>*@
+
+                <!-- END SIGN OUT -->
+            </ul>
+            <!-- END X-NAVIGATION VERTICAL -->
+            <!-- START BREADCRUMB -->
+            <ul class="breadcrumb">
+                @RenderSection("breadCrumb", required: false)
+                @*<li><a href="#">Home</a></li>
+                    <li class="active">Dashboard</li>*@
+            </ul>
+            <!-- END BREADCRUMB -->
+            <!-- PAGE CONTENT WRAPPER -->
+            <div class="page-content-wrap">
+                @RenderBody()
             </div>
-        </nav>
-        <div class="main-content">
-            @RenderBody()
+            <!-- END PAGE CONTENT WRAPPER -->
         </div>
-    </section>
-    <footer>
-        <div class="footer-bottom">
-            <div class="container"> </div>
-        </div>
-        <div class="copyright">
-            <div class="copyright-text"> © @DateTime.Now.Year.ToString() Clark ECR System</div>
-        </div>
-    </footer>
+        <!-- END PAGE CONTENT -->
+    </div>
+    <!-- END PAGE CONTAINER -->
     <div class="loadingDiv">
     </div>
+    <!-- START PRELOADS -->
+    <audio id="audio-alert" src="~/admin-asset/audio/alert.mp3" preload="auto"></audio>
+    <audio id="audio-fail" src="~/admin-asset/audio/fail.mp3" preload="auto"></audio>
+    <!-- END PRELOADS -->
+    <!-- START SCRIPTS -->
+    <!-- START PLUGINS -->
+    <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/plugins/bootstrap/bootstrap.min.js"></script>
+    <!-- END PLUGINS -->
+    <!-- START THIS PAGE PLUGINS-->
+    <script type='text/javascript' src='~/admin-asset/js/plugins/icheck/icheck.min.js'></script>
+    <script type="text/javascript" src="~/admin-asset/js/plugins/mcustomscrollbar/jquery.mCustomScrollbar.min.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/plugins/scrolltotop/scrolltopcontrol.js"></script>
 
+    <script type='text/javascript' src='~/admin-asset/js/plugins/bootstrap/bootstrap-datepicker.js'></script>
+  
+
+    <script type="text/javascript" src="~/admin-asset/js/plugins/moment.min.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/plugins/daterangepicker/daterangepicker.js"></script>
+    <!-- END THIS PAGE PLUGINS-->
+    <!-- START TEMPLATE -->
+
+
+    <script type="text/javascript" src="~/admin-asset/js/plugins.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/actions.js"></script>
+    <!-- END TEMPLATE -->
+    <!-- END SCRIPTS -->
     <script>
-        var resizefunc = [];
-    </script>
-
-    <!-- jQuery  -->
-    <script src="~/Scripts/jquery-min.js"></script>
-    <script src="http://code.jquery.com/ui/1.8.24/jquery-ui.min.js"></script>
-    <script src="~/Scripts/bootstrap.min.js"></script>
-    <script src="~/Scripts/jquery.validate.min.js"></script>
-    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
-    <script src="~/Scripts/js/plugins/select2/js/select2.min.js"></script>
-
-
-    <!-- Page specific js -->
-    <script src="~/Scripts/js/moment.min.js"></script>
-    @*<script src="~/Scripts/js/bootstrap-datetimepicker.js"></script>*@
-    <script src="~/assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
-    <!-- Required datatable js -->
-    <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
-    <script src="/assets/plugins/datatables/dataTables.bootstrap4.min.js"></script>
-    <!-- Responsive examples -->
-    @*<script src="~/assets/plugins/datatables/dataTables.responsive.js"></script>*@
-    <script src="/assets/plugins/datatables/dataTables.responsive.min.js"></script>
-    <script src="/assets/plugins/datatables/responsive.bootstrap4.min.js"></script>
-    @*<script src="//cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.15.1/jquery.validate.min.js"></script>*@
-    <script src="//cdnjs.cloudflare.com/ajax/libs/bootbox.js/4.4.0/bootbox.min.js"></script>
-
-    <!--Select 2-->
-    <script src="~/Scripts/select-two/select2.min.js"></script>
-    <script src="~/Scripts/sidemenu-theme.js"></script>
-    <!-- Sweet Alert js -->
-    <script src="~/Scripts/sweetalert.js"></script>
-    @*<script src="~/assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>*@
-    <script src="~/assets/pages/jquery.sweet-alert.init.js"></script>
-    <!-- jQuery dataTables global initialization properties  -->
-
-
-    <script>
-        $.extend(true, $.fn.DataTable.defaults, {
-            "oLanguage": {
-                "sProcessing": function () {
-                    return '<i class="fa fa-refresh fa-spin fa-3x fa-fw"></i>' +
-                        '<span class="sr-only">Loading...</span>'
-                }
-            }
-        });
+        //$.extend(true, $.fn.DataTable.defaults, {
+        //    "oLanguage": {
+        //        "sProcessing": function () {
+        //            return '<i class="fa fa-refresh fa-spin fa-3x fa-fw"></i>' +
+        //                '<span class="sr-only">Loading...</span>'
+        //        }
+        //    }
+        //});
     </script>
 
     @RenderSection("scripts", required: false)
