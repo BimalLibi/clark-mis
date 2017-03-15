@@ -4,9 +4,11 @@
 }
 
 <!-- Page-Title -->
-
-<h1 class="h1-title">Dashboard</h1>
-
+@section breadCrumb{
+<ul class="breadcrumb">
+    <li class="active">Dashboard</li>
+</ul>
+}
 <div class="row dashboard-item-wrapper">
    @* @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECR"))
     {

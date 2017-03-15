@@ -27,7 +27,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [StringLength(50)]
         public string TruckFamilyName { get; set; }
 
-        [Required]
+        [Required(ErrorMessage="Truck Model Category is required.")]
         [ForeignKey("TruckModelCategory")]
         public Guid TruckModelCategoryId { get; set; }
         public virtual TruckModelCategory TruckModelCategory { get; set; }

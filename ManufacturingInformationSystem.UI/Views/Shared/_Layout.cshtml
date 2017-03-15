@@ -145,11 +145,11 @@
             </ul>
             <!-- END X-NAVIGATION VERTICAL -->
             <!-- START BREADCRUMB -->
-            <ul class="breadcrumb">
+            
                 @RenderSection("breadCrumb", required: false)
-                @*<li><a href="#">Home</a></li>
-                    <li class="active">Dashboard</li>*@
-            </ul>
+                @*<ul class="breadcrumb"><li><a href="#">Home</a></li>
+    <li class="active">Dashboard</li></ul>*@
+            
             <!-- END BREADCRUMB -->
             <!-- PAGE CONTENT WRAPPER -->
             <div class="page-content-wrap">
@@ -222,16 +222,32 @@
 
     <script type="text/javascript" src="~/admin-asset/js/plugins/moment.min.js"></script>
     <script type="text/javascript" src="~/admin-asset/js/plugins/daterangepicker/daterangepicker.js"></script>
+
+
+    <!--Noty-->
+    <script type='text/javascript' src='~/admin-asset/js/plugins/noty/jquery.noty.js'></script>
+    <script type='text/javascript' src='~/admin-asset/js/plugins/noty/layouts/topCenter.js'></script>
+    <script type='text/javascript' src='~/admin-asset/js/plugins/noty/layouts/topLeft.js'></script>
+    <script type='text/javascript' src='~/admin-asset/js/plugins/noty/layouts/topRight.js'></script>
+
+    <script type='text/javascript' src='~/admin-asset/js/plugins/noty/themes/default.js'></script>
+
+
+    <!--Datatable-->
+    <script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>   
     <!-- END THIS PAGE PLUGINS-->
     <!-- START TEMPLATE -->
-    <script type="text/javascript" src="~/admin-asset/js/settings.js"></script>
 
     <script type="text/javascript" src="~/admin-asset/js/plugins.js"></script>
     <script type="text/javascript" src="~/admin-asset/js/actions.js"></script>
 
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/Scripts/js/plugins/select2/js/select2.min.js"></script>
+
     <!-- END TEMPLATE -->
     <!-- END SCRIPTS -->
-    @*<script>
+    <script>
         $.extend(true, $.fn.DataTable.defaults, {
             "oLanguage": {
                 "sProcessing": function () {
@@ -240,7 +256,7 @@
                 }
             }
         });
-    </script>*@
+    </script>
     <script src="~/Scripts/ajaxloader.js"></script>
     @RenderSection("scripts", required: false)
 

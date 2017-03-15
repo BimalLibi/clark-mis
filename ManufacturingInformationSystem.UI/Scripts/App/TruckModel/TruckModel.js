@@ -27,7 +27,7 @@ window.app.truckModel = (function ($) {
     },
     tableStyles = function () {
         $('.dataTables_filter input').addClass("input-small");
-        $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
+        //$('.dataTables_filter input').parent().parent().parent().addClass("text-right");
         $('.dataTables_length select').addClass("select2-wrapper span12");
         $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
         $('.dataTables_length').parent().removeClass('col-sm-6');
@@ -42,6 +42,7 @@ window.app.truckModel = (function ($) {
             "destroy": true,
             "responsive": true,
             "bServerSide": true,
+            "scrollX": true,
             "sAjaxSource": "/TruckModel/GetAllTruckModels",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [

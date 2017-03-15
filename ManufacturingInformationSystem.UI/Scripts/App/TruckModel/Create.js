@@ -10,7 +10,7 @@ window.app.truckModelCreate = (function ($) {
         initUI();
     },
     initEvent = function () {
-        
+
     },
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
@@ -52,30 +52,58 @@ window.app.truckModelCreate = (function ($) {
             //dataType: "json"
         }).done(function (response) {
             message = response.message;
-            
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    window.location.href = "/TruckModel/Index";
-                }
-            });
+
+            if (response.success) {
+                noty({
+                    text: message,
+                    layout: 'topCenter',
+                    buttons: [
+                            {
+                                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                                    $noty.close();
+                                    window.location.href = "/TruckModel/Index";
+                                }
+                            }
+                    ]
+                });
+            } else {
+                notification(message, "error");
+            }
+
+            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //}).then(function (isConfirm) {
+            //    if (response.success) {
+            //        window.location.href = "/TruckModel/Index";
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
+            notification(message, "error");
+
             return false;
         });
-    };
+    },
+        notification = function (message, type) {
+            var notify = noty({
+                text: message,
+                layout: 'topCenter',
+                type: type
+            })
+
+            notify.setTimeout(2000);
+        };
     return {
         onDocumentReady: onDocumentReady,
     };
