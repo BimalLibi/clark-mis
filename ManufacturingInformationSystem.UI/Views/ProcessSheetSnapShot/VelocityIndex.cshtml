@@ -3,35 +3,6 @@
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
 }
 @section css {
-    <style>
-        .project-container { 
-            width: 200px;
-            height: 260px;
-            position: relative;
-            perspective: 800px;
-        }
-
-        .card {
-          width: 100%;
-          height: 100%;
-          position: absolute;
-          transform-style: preserve-3d;
-          transition: transform 1s;
-        }
-
-        .card div {
-          margin: 0;
-          display: block;
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          backface-visibility: hidden;
-        }
-
-        .card .back {
-          transform: rotateX( 180deg );
-        }
-    </style>
 }
 <div id="planned-set-goals">
     <header class="clearfix">
@@ -46,7 +17,7 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
-            <ul class="lists project-container">
+            <ul class="lists flip-animate">
                 <li v-for="item in organize(setGoals.hvlineSetGoalsDataSource, 'index')" class="card">
                     <project-item2 v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item2>
                 </li>
