@@ -1,15 +1,18 @@
 ﻿@{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Project Sheet Management";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<style>
-    #stationScanLog .stationScanLog {
-    }
-</style>
+@section breadCrumb{
+
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
 
 <div class="row">
     <div class="col-sm-6">
-        <h1 class="page-title">Project Sheet Management</h1>
+        @*<h1 class="page-title">Project Sheet Management</h1>*@
     </div>
 
     @*<div class="col-sm-6 add-btn-container">
@@ -19,131 +22,141 @@
         </div>*@
 </div>
 
+<div class="row">
 
-<form id="searchForm" class="ecrreport-search-form form-container filter-container">
-    <div class="view-less">
-        <div class="row">
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
-                <div class="form-group">
-                    <label class="control-label" for="ecrNumber">Truck Model</label>
-                    @Html.DropDownList("requester", @ViewBag.TruckModelList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "truckModel", @multiple = "" })
+    <div class="col-sm-12">
+        <form id="searchForm" class="ecrreport-search-form form-container filter-container">
+            <div class="view-less">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                        <div class="form-group">
+                            <label class="control-label" for="ecrNumber">Truck Model</label>
+                            @Html.DropDownList("requester", @ViewBag.TruckModelList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "truckModel", @multiple = "" })
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                        <div class="form-group">
+                            <label class="control-label" for="requester">Project No</label>
+                            <input type="text" class="form-control" id="ProjectNo" name="projectNo" value="" placeholder="Project Number" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
+                        <div class="form-group">
+                            <label class="control-label" for="dateType">Date Type</label>
+                            @Html.DropDownList("dateType", @ViewBag.DateTypeList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "dateType" })
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
+                        <div class="form-group">
+                            <label class="control-label" for="fromDate">From Date</label>
+                            <input type="text" class="form-control datepicker" id="fromDate" name="fromDate" value="" placeholder="" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
+                        <div class="form-group">
+                            <label class="control-label" for="toDate">To Date</label>
+                            <input type="text" class="form-control datepicker" id="toDate" name="toDate" value="" placeholder="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                        <div class="form-group">
+                            <label class="control-label" for="models">Station</label>
+                            @Html.DropDownList("models", @ViewBag.StationList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "station", @multiple = "" })
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-md-6 text-right">
+                        <div class="form-group">
+                            <label class="control-label">&nbsp;</label>
+                            <button class="btn btn-primary search btn-uniform" type="button">Search</button>
+                            <button class="btn btn-default reset btn-uniform" type="button" id="reset">Reset</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
-                <div class="form-group">
-                    <label class="control-label" for="requester">Project No</label>
-                    <input type="text" class="form-control" id="ProjectNo" name="projectNo" value="" placeholder="Project Number" />
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
-                <div class="form-group">
-                    <label class="control-label" for="dateType">Date Type</label>
-                    @Html.DropDownList("dateType", @ViewBag.DateTypeList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "dateType" })
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
-                <div class="form-group">
-                    <label class="control-label" for="fromDate">From Date</label>
-                    <input type="text" class="form-control datepicker" id="fromDate" name="fromDate" value="" placeholder="" />
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
-                <div class="form-group">
-                    <label class="control-label" for="toDate">To Date</label>
-                    <input type="text" class="form-control datepicker" id="toDate" name="toDate" value="" placeholder="" />
+        </form>
+
+
+        <div class="row margin-zero">
+            <div class="col-sm-12 padding-zero datatable-group">
+                <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer panel panel-default">
+                    <div class="panel-heading">
+
+                        <ul class="panel-controls">
+                            <li>
+                                <button class="btn btn-primary export-to-pdf btn-uniform" type="button">Export to PDF</button>
+                            </li>
+                            <li>
+                                <button class="btn btn-primary export-to-xls btn-uniform" type="button">Export to Excel</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="panel-body">
+                        <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                            <thead>
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Project Number</th>
+                                    <th>Serial Number</th>
+                                    <th>Planned Set Date</th>
+                                    <th>Actual Set Date</th>
+                                    <th>Planned Offline Date</th>
+                                    <th>Actual Offline Date</th>
+                                    <th>Production Complete Date</th>
+                                    <th>Project Close Date</th>
+                                    <th>Promise Date</th>
+                                    <th>Truck Model</th>
+                                    <th>SOLD/FS</th>
+                                    <th>Estimated Cost</th>
+                                    <th>Production Orders Status</th>
+                                    <th>Job Card</th>
+                                    <th>Barcode</th>
+                                    <th>Current Station</th>
+                                    <th>Current Station Date</th>
+                                    <th>Notes</th>
+                                    <th>MFG Notes</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
-                <div class="form-group">
-                    <label class="control-label" for="models">Station</label>
-                    @Html.DropDownList("models", @ViewBag.StationList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "station", @multiple = "" })
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-6 col-md-6 col-md-6 text-right">
-                <div class="form-group">
-                    <label class="control-label">&nbsp;</label>
-                    <button class="btn btn-primary search btn-uniform" type="button">Search</button>
-                    <button class="btn btn-default reset btn-uniform" type="button" id="reset">Reset</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</form>
-
-
-<div class="row margin-zero">
-    <div class="col-sm-12 padding-zero datatable-group">
-        <div class="export-btn-group">
-            <button class="btn btn-primary export-to-pdf btn-uniform" type="button">Export to PDF</button>
-            <button class="btn btn-primary export-to-xls btn-uniform" type="button">Export to Excel</button>
-        </div>
-        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
-            <div class="col-md-12 table-responsive form-container">
-                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
-                    <thead>
-                        <tr>
-                            <th>S.No.</th>
-                            <th>Project Number</th>
-                            <th>Serial Number</th>
-                            <th>Planned Set Date</th>
-                            <th>Actual Set Date</th>
-                            <th>Planned Offline Date</th>
-                            <th>Actual Offline Date</th>
-                            <th>Production Complete Date</th>
-                            <th>Project Close Date</th>
-                            <th>Promise Date</th>
-                            <th>Truck Model</th>
-                            <th>SOLD/FS</th>
-                            <th>Estimated Cost</th>
-                            <th>Production Orders Status</th>
-                            <th>Job Card</th>
-                            <th>Barcode</th>
-                            <th>Current Station</th>
-                            <th>Current Station Date</th>
-                            <th>Notes</th>
-                            <th>MFG Notes</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-
     </div>
 </div>
 
 @section modal{
     <!-- Modal -->
-<div id="SetSequenceModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
+    <div id="SetSequenceModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
 
-        <!-- Modal content-->
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-                <h4 class="modal-title">Set Sequence</h4>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label for="sequenceNumber">Sequence Number <span class="error">*</span></label>
-                            <input type="number" class="form-control" id="sequenceNumber" name="sequenceNumber" value="" required />
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Set Sequence</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="sequenceNumber">Sequence Number <span class="error">*</span></label>
+                                <input type="number" class="form-control" id="sequenceNumber" name="sequenceNumber" value="" required />
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btnModelSave" type="button">Save</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button class="btn btn-primary" id="btnModelSave" type="button">Save</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-            </div>
-        </div>
 
+        </div>
     </div>
-</div>
     <div id="detailModal" class="modal fade" role="dialog">
         <div class="modal-dialog" style="width:60%;">
 
