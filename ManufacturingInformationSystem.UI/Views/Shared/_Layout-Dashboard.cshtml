@@ -34,7 +34,11 @@
         <div class="page-sidebar">
             <!-- START X-NAVIGATION -->
             <ul class="x-navigation">
-
+                <!-- END TOGGLE NAVIGATION -->
+                <li class="xn-logo">
+                    <a href="~/Home/Index"></a>
+                    <a href="#" class="x-navigation-control"></a>
+                </li>
                 <li class="xn-profile">
                     <div class="profile">
 
@@ -48,13 +52,13 @@
                 </li>
                 <li class="xn-title"></li>
                 <li class="active">
-                    <a href="index.html"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
+                    <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
                 </li>
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
                 {
                     <li id="usermanagement">
                         <a href="/UserManagement/Index" class="w waves-effect parentMenu">
-                            <i class="fa fa-users" aria-hidden="true"></i><span> User Management </span>
+                            <span class="fa fa-users"></span><span class="xn-text"> User Management </span>
                         </a>
                     </li>
                 }
@@ -62,49 +66,44 @@
                 {
                     <li class="has_sub" id="truck">
                         <a href="/TruckModel/Index" class="w waves-effect parentMenu">
-                            <i class="truck-model">
-                                <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
-                                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
-                            </i>
-                            <span>
-                                Truck Model Management
+                            <span class="fa fa-users">
+                                @*<img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                                    <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />*@
                             </span>
+                            <span class="xn-text"> Truck Model Management </span>
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="station">
                         <a href="/Station/Index" class="w waves-effect parentMenu">
+                            <span class="fa fa-users"></span><span class="xn-text"> Station Management </span>
 
-                            Station Management
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="importProcess">
+
                         <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
-                            Import Process Sheet From Baan
+                            <span class="fa fa-users"></span><span class="xn-text"> Import Process Sheet From Baan </span>
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="processSchedule">
                         <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
-                            Process Schedule
+                            <span class="fa fa-users"></span><span class="xn-text"> Process Schedule </span>
                         </a>
                     </li>
                 }
 
                 <li class="has_sub" id="changePassword">
                     <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
-                        <i class="truck-model">
-                            <img class="sidebar-forklift-img" src="~/Content/img/icon-change-password.svg" />
-                            <img class="sidebar-forklift-img-active" src="~/Content/img/icon-change-password-active.svg" />
-                        </i>
-                        <span> Change Password</span>
+                        <span class="fa fa-users"></span><span class="xn-text"> Change Password</span>
                     </a>
                 </li>
 
@@ -128,17 +127,16 @@
                 <li class="xn-icon-button pull-right">
                     <a href="#" class="mb-control" data-box="#mb-signout"><span class="fa fa-sign-out"></span></a>
                 </li>
-        
+
 
                 <!-- END SIGN OUT -->
             </ul>
             <!-- END X-NAVIGATION VERTICAL -->
             <!-- START BREADCRUMB -->
-
-                @RenderSection("breadCrumb", required: false)
-                @*            <ul class="breadcrumb">
-    <li><a href="#">Home</a></li>
-    <li class="active">Dashboard</li></ul>*@
+            @RenderSection("breadCrumb", required: false)
+            @*            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li class="active">Dashboard</li></ul>*@
 
             <!-- END BREADCRUMB -->
             <!-- PAGE CONTENT WRAPPER -->
@@ -150,7 +148,6 @@
         <!-- END PAGE CONTENT -->
     </div>
     <!-- END PAGE CONTAINER -->
-
     <!-- MESSAGE BOX-->
     <div class="message-box animated fadeIn" data-sound="alert" id="mb-signout">
         <div class="mb-container">
@@ -193,7 +190,7 @@
     <script type="text/javascript" src="~/admin-asset/js/plugins/scrolltotop/scrolltopcontrol.js"></script>
 
     <script type='text/javascript' src='~/admin-asset/js/plugins/bootstrap/bootstrap-datepicker.js'></script>
-  
+
 
     <script type="text/javascript" src="~/admin-asset/js/plugins/moment.min.js"></script>
     <script type="text/javascript" src="~/admin-asset/js/plugins/daterangepicker/daterangepicker.js"></script>
@@ -219,7 +216,7 @@
     @RenderSection("scripts", required: false)
 
     <script>
-       
+
         $(document).ready(function () {
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
             $body = $("body");
@@ -231,7 +228,7 @@
                     $body.removeClass("loading");
                 }
             });
-           
+
             $(document).on('click', '.request-Passcode', function (e) {
                 e.preventDefault();
                 $.ajax({
@@ -263,4 +260,5 @@
         });
     </script>
 </body>
+
 </html>

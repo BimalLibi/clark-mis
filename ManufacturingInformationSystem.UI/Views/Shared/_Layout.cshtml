@@ -29,15 +29,15 @@
     <script src="~/Scripts/App/Common/application-config.js"></script>
 </head>
 <body>
-   
+
     @*<footer>
-        <div class="footer-bottom">
-            <div class="container"> </div>
-        </div>
-        <div class="copyright">
-            <div class="copyright-text"> © @DateTime.Now.Year.ToString() Clark Manufacturing Information System</div>
-        </div>
-    </footer>*@
+            <div class="footer-bottom">
+                <div class="container"> </div>
+            </div>
+            <div class="copyright">
+                <div class="copyright-text"> © @DateTime.Now.Year.ToString() Clark Manufacturing Information System</div>
+            </div>
+        </footer>*@
 
     <!-- START PAGE CONTAINER -->
     <div class="page-container">
@@ -46,7 +46,11 @@
         <div class="page-sidebar">
             <!-- START X-NAVIGATION -->
             <ul class="x-navigation">
-
+                <!-- END TOGGLE NAVIGATION -->
+                <li class="xn-logo">
+                    <a href="~/Home/Index"></a>
+                    <a href="#" class="x-navigation-control"></a>
+                </li>
                 <li class="xn-profile">
                     <div class="profile">
 
@@ -60,13 +64,13 @@
                 </li>
                 <li class="xn-title"></li>
                 <li class="active">
-                    <a href="index.html"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
+                    <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
                 </li>
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
                 {
                     <li id="usermanagement">
                         <a href="/UserManagement/Index" class="w waves-effect parentMenu">
-                            <i class="fa fa-users" aria-hidden="true"></i><span> User Management </span>
+                            <span class="fa fa-users"></span><span class="xn-text"> User Management </span>
                         </a>
                     </li>
                 }
@@ -74,49 +78,44 @@
                 {
                     <li class="has_sub" id="truck">
                         <a href="/TruckModel/Index" class="w waves-effect parentMenu">
-                            <i class="truck-model">
-                                <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
-                                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />
-                            </i>
-                            <span>
-                                Truck Model Management
+                            <span class="fa fa-users">
+                                @*<img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                                <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />*@
                             </span>
+                            <span class="xn-text"> Truck Model Management </span>
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="station">
                         <a href="/Station/Index" class="w waves-effect parentMenu">
-
-                            Station Management
+                            <span class="fa fa-users"></span><span class="xn-text"> Station Management </span>
+                            
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="importProcess">
+                        
                         <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
-                            Import Process Sheet From Baan
+                            <span class="fa fa-users"></span><span class="xn-text"> Import Process Sheet From Baan </span>
                         </a>
                     </li>
                 }
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
                 {
-                    <li class="has_sub" id="truck">
+                    <li class="has_sub" id="processSchedule">
                         <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
-                            Process Schedule
+                            <span class="fa fa-users"></span><span class="xn-text"> Process Schedule </span>
                         </a>
                     </li>
                 }
 
                 <li class="has_sub" id="changePassword">
                     <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
-                        <i class="truck-model">
-                            <img class="sidebar-forklift-img" src="~/Content/img/icon-change-password.svg" />
-                            <img class="sidebar-forklift-img-active" src="~/Content/img/icon-change-password-active.svg" />
-                        </i>
-                        <span> Change Password</span>
+                        <span class="fa fa-users"></span><span class="xn-text"> Change Password</span>
                     </a>
                 </li>
 
@@ -146,11 +145,10 @@
             </ul>
             <!-- END X-NAVIGATION VERTICAL -->
             <!-- START BREADCRUMB -->
-            
-                @RenderSection("breadCrumb", required: false)
-                @*<ul class="breadcrumb"><li><a href="#">Home</a></li>
-    <li class="active">Dashboard</li></ul>*@
-            
+            @RenderSection("breadCrumb", required: false)
+            @*<ul class="breadcrumb"><li><a href="#">Home</a></li>
+                <li class="active">Dashboard</li></ul>*@
+
             <!-- END BREADCRUMB -->
             <!-- PAGE CONTENT WRAPPER -->
             <div class="page-content-wrap">
@@ -161,7 +159,6 @@
         <!-- END PAGE CONTENT -->
     </div>
     <!-- END PAGE CONTAINER -->
-
     <!-- MESSAGE BOX-->
     <div class="message-box animated fadeIn" data-sound="alert" id="mb-signout">
         <div class="mb-container">
@@ -235,7 +232,7 @@
 
 
     <!--Datatable-->
-    <script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>   
+    <script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>
     <!-- END THIS PAGE PLUGINS-->
     <!-- START TEMPLATE -->
 
