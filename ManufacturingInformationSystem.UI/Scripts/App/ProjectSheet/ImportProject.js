@@ -8,6 +8,7 @@ if (!window.app) {
 window.app.ImportProject = (function ($) {
     var view = $('#table-list');
     var selectedRowIndex = [];
+    var currentPage = 0;
 
     var onDocumentReady = function () {
         initEvent();
@@ -15,7 +16,7 @@ window.app.ImportProject = (function ($) {
     },
     initEvent = function () {
 
-        $(document).on('click', '#table-list .select-all', function (e) {
+        $(document).on('click', '.select-all', function (e) {
             var isChecked = $(this).prop('checked');
             fnSelectDeselectAllRow(isChecked)
         });
@@ -105,7 +106,8 @@ window.app.ImportProject = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
+            //"responsive": true,
+            "scrollX": true,
             "bFilter": false,
             "bServerSide": true,
             "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN",
@@ -194,7 +196,12 @@ window.app.ImportProject = (function ($) {
 
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-
+                var pageInfo = table.page.info().page;
+                if (currentPage != pageInfo) {
+                    $('.select-all').prop('checked', false);
+                    currentPage = pageInfo
+                    selectedRowIndex = [];
+                }
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
                     fnSelectDeselectAllRow(false);

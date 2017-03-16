@@ -8,6 +8,7 @@ if (!window.app) {
 window.app.ProjectSheetSchedule = (function ($) {
     var view = $('#table-list');
     var selectedRowIndex = [];
+    var currentPage = 0;
 
     var onDocumentReady = function () {
         initEvent();
@@ -15,7 +16,7 @@ window.app.ProjectSheetSchedule = (function ($) {
     },
     initEvent = function () {
 
-        $(document).on('click', '#table-list .select-all', function (e) {
+        $(document).on('click', '.select-all', function (e) {
             var isChecked = $(this).prop('checked');
             fnSelectDeselectAllRow(isChecked)
         });
@@ -32,7 +33,7 @@ window.app.ProjectSheetSchedule = (function ($) {
         $(document).on('click', '#table-list .undo-project', fnUndoProject);
         $(document).on('change', '#selected_station', function (e) {
             e.preventDefault();
-            $('#table-list .select-all').prop('checked', false);
+            $('.select-all').prop('checked', false);
             fnSelectDeselectAllRow(false);
             refreshGrid();
         });
@@ -104,7 +105,8 @@ window.app.ProjectSheetSchedule = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
+            //"responsive": true,
+            "scrollX": true,
             "bFilter": false,
             "bServerSide": true,
             "sAjaxSource": "/ProjectSheetSchedule/GetAllProjectsForSchedule?processingStageId=" + $('#selected_station option:selected').val(),
@@ -163,6 +165,13 @@ window.app.ProjectSheetSchedule = (function ($) {
 
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                var pageInfo = table.page.info().page;
+                if (currentPage != pageInfo) {
+                    $('.select-all').prop('checked', false);
+                    currentPage = pageInfo
+                    selectedRowIndex = [];
+                }
+
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
                     fnSelectDeselectAllRow(false);
@@ -205,9 +214,7 @@ window.app.ProjectSheetSchedule = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            swal({
-                text: "Please select atleast one project to import"
-            });
+            notification(response.message, "error");
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -225,65 +232,66 @@ window.app.ProjectSheetSchedule = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
+            if (response.success) {
+                selectedRowIndex = [];
+                refreshGrid();
+            }
+            var type = response.success ? "success" : "error";
+            notification(response.message, type);
 
-            swal({
-                text: response.message,
-                confirmButtonText: 'Ok'
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    selectedRowIndex = [];
-                    refreshGrid();
-                }
-            });
-            //selectedRowIndex = [];
-            //refreshGrid();          
-            //swal({
-            //    text: response.message
-            //});
         }).fail(function (response) {
-            swal({
-                text: response.message
-            });
+            notification(response.message, "error");
         });
     };
     fnUndoProject = function (e) {
         e.preventDefault();
         var projectId = $(this).attr('data-projectid');
         var processStationId = $('#selected_station option:selected').val();
-        swal({
-            text: "Are you sure you want unschedule this project?",
-            confirmButtonText: 'Ok'
-        }).then(function (isConfirm) {
 
-            if (!isConfirm) {
-                return;
-            }
 
-            $.ajax({
-                url: '/ProjectSheetSchedule/UndoSchedule',
-                type: 'GET',
-                data: { projectId: projectId, processStageId: processStationId },
-                contentType: "application/json; charset=utf-8",
-                dataType: "json"
-            }).done(function (response) {
+        noty({
+            text: 'Are you sure you want unschedule this project?',
+            layout: 'topCenter',
+            buttons: [
+                    {
+                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                            $noty.close();
+                            $.ajax({
+                                url: '/ProjectSheetSchedule/UndoSchedule',
+                                type: 'GET',
+                                data: { projectId: projectId, processStageId: processStationId },
+                                contentType: "application/json; charset=utf-8",
+                                dataType: "json"
+                            }).done(function (response) {
+                                if (response.success) {
+                                    selectedRowIndex = [];
+                                    refreshGrid();
+                                }
+                                var type = response.success ? "success" : "error";
+                                notification(response.message, type);
 
-                swal({
-                    text: response.message,
-                    confirmButtonText: 'Ok'
-                }).then(function (isConfirm) {
-                    if (response.success) {
-                        selectedRowIndex = [];
-                        refreshGrid();
+                            }).fail(function (response) {
+                                notification(response.message, "error");
+                            });
+                        }
+                    },
+                    {
+                        addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
+                            $noty.close();
+                        }
                     }
-                });
-
-            }).fail(function (response) {
-                swal({
-                    text: response.message
-                });
-            });
+            ]
         });
-    }
+    },
+    notification = function (message, type) {
+        var notify = noty({
+            text: message,
+            layout: 'topCenter',
+            type: type
+        })
+
+        notify.setTimeout(2000);
+    };
 
 
     return {

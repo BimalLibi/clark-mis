@@ -42,7 +42,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult Index()
         {
-            ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name != "QA Station" && x.Name != "Completion Station").ToList(), "Id", "Caption");
+            ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name=="Set Station" || x.Name == "Offline Station").ToList(), "Id", "Caption");
             return View();
         }
 
