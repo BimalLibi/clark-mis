@@ -1,30 +1,34 @@
 ﻿
 @{
-    ViewBag.Title = "ImportProject";
+    ViewBag.Title = "Import Project Sheet From BAAN";
     Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section breadCrumb{
+
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
 }
 
 <div class="row">
-    <div class="col-sm-6">
-        <h1 class="page-title">Import Process Sheet From BAAN</h1>
-    </div>
+    <div class="col-sm-12">
+        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer panel panel-default">
+            <div class="panel-heading">
 
-    @*<div class="col-sm-6 add-btn-container">
-        <a class="btn btn-success crea add-btn" href="#" title="Add New">
-            <i class="fa fa-plus"></i> @*Add Truck Model
-        </a>
-    </div>*@
-</div>
-
-<div class="row margin-zero">
-    <div class="col-sm-12 padding-zero datatable-group">
-        <div class="export-btn-group">
-            <button class="btn btn-primary btn-refresh btn-uniform" type="button">Refresh</button>
-            <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>
-        </div>
-        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
-            <div class="col-md-12 table-responsive form-container">
-                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+                <ul class="panel-controls">
+                    <li><button class="btn btn-primary btn-refresh btn-uniform" type="button">Refresh</button></li>
+                    <li>
+                        <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>
+                    </li>
+                </ul>
+            </div>
+            @*<div class="export-btn-group">
+                <button class="btn btn-primary btn-refresh btn-uniform" type="button">Refresh</button>
+                <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>
+            </div>*@
+            <div class="panel-body">
+                <table id="table-list" class="table table-striped datatable_simples table-list" role="grid" aria-describedby="datatable_info">
                     <thead>
                         <tr>
                             <th>S.No.</th>
@@ -37,15 +41,15 @@
                             <th>Promise Date</th>
                             <th>Cost Price</th>
                             <th>
-                                <input type="checkbox" class="select-all" />                                                   
+                                <input type="checkbox" class="select-all" />
                             </th>
                         </tr>
                     </thead>
                     <tbody></tbody>
                 </table>
             </div>
-        </div>
 
+        </div>
     </div>
 </div>
 

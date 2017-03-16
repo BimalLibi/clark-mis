@@ -15,7 +15,7 @@ window.app.ImportProject = (function ($) {
     },
     initEvent = function () {
 
-        $(document).on('click', '#table-list .select-all', function (e) {
+        $(document).on('click', '.table-list .select-all', function (e) {
             var isChecked = $(this).prop('checked');
             fnSelectDeselectAllRow(isChecked)
         });
@@ -57,9 +57,9 @@ window.app.ImportProject = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            swal({
-                text: "Please select atleast one project to import"
-            });
+            //swal({
+            //    text: "Please select atleast one project to import"
+            //});
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -105,9 +105,10 @@ window.app.ImportProject = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
-            "bFilter": false,
+            //"responsive": true,
             "bServerSide": true,
+            "scrollX": true,
+            "bFilter": false,
             "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
@@ -208,7 +209,7 @@ window.app.ImportProject = (function ($) {
                         });
                     }
                 }
-                return iStart + " to " + iEnd;
+                return "Showing <b> " + iStart + " to " + iEnd + " </b> of " + iTotal + " entries";
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
@@ -229,7 +230,7 @@ window.app.ImportProject = (function ($) {
                 table.search("");
             }
         });
-        tableStyles();
+        //tableStyles();
     };
 
     return {
