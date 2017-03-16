@@ -34,16 +34,6 @@ window.app.truckModelCreate = (function ($) {
             return;
         }
 
-        //var isActive = $('#IsActive').prop('checked');
-        //var model = {
-        //    Id: $("#Id").val(),
-        //    Name: $("#Name").val(),
-        //    Caption: $("#Caption").val(),
-        //    OrderCode: $("#OrderCode").val(),
-        //    IsActive: isActive,
-        //    AdditionalInfo: $("#AdditionalInfo").val()
-        //};
-
         $.ajax({
             type: 'POST',
             url: '/TruckModel/Save',
@@ -70,28 +60,9 @@ window.app.truckModelCreate = (function ($) {
                 notification(message, "error");
             }
 
-            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //}).then(function (isConfirm) {
-            //    if (response.success) {
-            //        window.location.href = "/TruckModel/Index";
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             notification(message, "error");
-
             return false;
         });
     },

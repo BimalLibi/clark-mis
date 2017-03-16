@@ -23,6 +23,12 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
 
+    <link href="/assets/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/plugins/datatables/dataTables.responsive.css" rel="stylesheet" />
+    <link href="/assets/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
     @RenderSection("css", required: false)
     <link href="~/Content/css/main.css" rel="stylesheet" />
     <script src="~/Scripts/App/Common/application-config.js"></script>
@@ -232,9 +238,11 @@
 
     <script type='text/javascript' src='~/admin-asset/js/plugins/noty/themes/default.js'></script>
 
-
-    <!--Datatable-->
-    <script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>   
+    @*<script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>*@
+    <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="/assets/plugins/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="/assets/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="/assets/plugins/datatables/responsive.bootstrap4.min.js"></script>  
     <!-- END THIS PAGE PLUGINS-->
     <!-- START TEMPLATE -->
 
@@ -247,7 +255,7 @@
 
     <!-- END TEMPLATE -->
     <!-- END SCRIPTS -->
-    <script>
+    @*<script>
         $.extend(true, $.fn.DataTable.defaults, {
             "oLanguage": {
                 "sProcessing": function () {
@@ -256,7 +264,7 @@
                 }
             }
         });
-    </script>
+    </script>*@
     <script src="~/Scripts/ajaxloader.js"></script>
     @RenderSection("scripts", required: false)
 
