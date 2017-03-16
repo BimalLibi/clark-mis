@@ -8,7 +8,6 @@ if (!window.app) {
 window.app.ImportProject = (function ($) {
     var view = $('#table-list');
     var selectedRowIndex = [];
-    var currentPage = 0;
 
     var onDocumentReady = function () {
         initEvent();
@@ -16,7 +15,7 @@ window.app.ImportProject = (function ($) {
     },
     initEvent = function () {
 
-        $(document).on('click', '.select-all', function (e) {
+        $(document).on('click', '.table-list .select-all', function (e) {
             var isChecked = $(this).prop('checked');
             fnSelectDeselectAllRow(isChecked)
         });
@@ -58,9 +57,9 @@ window.app.ImportProject = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            swal({
-                text: "Please select atleast one project to import"
-            });
+            //swal({
+            //    text: "Please select atleast one project to import"
+            //});
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -107,9 +106,9 @@ window.app.ImportProject = (function ($) {
             "bAutoWidth": false,
             "destroy": true,
             //"responsive": true,
+            "bServerSide": true,
             "scrollX": true,
             "bFilter": false,
-            "bServerSide": true,
             "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
@@ -196,12 +195,7 @@ window.app.ImportProject = (function ($) {
 
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                var pageInfo = table.page.info().page;
-                if (currentPage != pageInfo) {
-                    $('.select-all').prop('checked', false);
-                    currentPage = pageInfo
-                    selectedRowIndex = [];
-                }
+
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
                     fnSelectDeselectAllRow(false);
@@ -215,7 +209,7 @@ window.app.ImportProject = (function ($) {
                         });
                     }
                 }
-                return iStart + " to " + iEnd;
+                return "Showing <b> " + iStart + " to " + iEnd + " </b> of " + iTotal + " entries";
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
@@ -236,7 +230,7 @@ window.app.ImportProject = (function ($) {
                 table.search("");
             }
         });
-        tableStyles();
+        //tableStyles();
     };
 
     return {

@@ -51,7 +51,7 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label>Truck Model Category<span class="text-danger">*</span></label>
-                                    @Html.DropDownListFor(q => q.TruckModelCategoryId, _truckModelCategory, "--Select Category--", new { @class = "form-control", @required = "required", @id = "TruckModelCategory" })
+                                    @Html.DropDownListFor(q => q.TruckModelCategoryId, _truckModelCategory, "--Select Category--", new { @class = "btn dropdown-toggle  btn-default", @required = "required", @id = "TruckModelCategory" })
                                     @Html.ValidationMessageFor(q => q.TruckModelCategoryId, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

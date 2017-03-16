@@ -204,9 +204,10 @@ window.app.projectSheet = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
-            "bFilter": false,
+            //"responsive": false,
             "bServerSide": true,
+            "scrollX": true,
+            "bFilter": false,
             'ajax': {
                 "url": "/ProjectSheet/GetAllProjectSheets",
                 "type": "POST",
