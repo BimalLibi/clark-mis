@@ -40,7 +40,8 @@ window.app.Station = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
+            //"responsive": true,
+            "scrollX": true,
             "bServerSide": true,
             "sAjaxSource": "/Station/GetAllStation",
             "pagingType": "simple_numbers",
@@ -134,47 +135,62 @@ window.app.Station = (function ($) {
         e.preventDefault();
         var url = '/Station/Delete';
         var id = $(this).attr("data-Id");
-        swal({
-            text: "Are you sure you want to delete this item?",
-            showCancelButton: true,
-            cancelButtonClass: 'btn-secondary waves-effect',
-            confirmButtonClass: 'btn-warning',
-            confirmButtonText: "Yes, delete it!",
-            closeOnConfirm: false,
-            closeOnCancel: false
-        }).then(function (isConfirm) {
-            $.ajax({
-                type: 'POST',
-                url: '/Station/Delete/' + id,
-                contentType: "application/json; charset=utf-8",
-                dataType: "json"
-            }).done(function (response) {
-                message = response.message;
+        noty({
+            text: 'Are you sure you want to delete this item?',
+            layout: 'topCenter',
+            buttons: [
+                    {
+                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                            $noty.close();
 
-                buttonClass = response.success == true ? "btn-success" : "btn-danger";
-                swal({
-                    text: message,
-                    showCancelButton: false,
-                    confirmButtonClass: buttonClass,
-                    confirmButtonText: 'Ok',
-                    closeOnConfirm: response
-                }).then(function (isConfirm) {
-                    if (response.success) {
-                        //window.location.href = "/Station/Index";
-                        refreshGrid();
+                            $.ajax({
+                                type: 'POST',
+                                url: '/Station/Delete/' + id,
+                                contentType: "application/json; charset=utf-8",
+                                dataType: "json"
+                            }).done(function (response) {
+                                message = response.message;
+
+                                if (response.success) {
+                                    noty({
+                                        text: message,
+                                        layout: 'topCenter',
+                                        buttons: [
+                                                {
+                                                    addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                                                        $noty.close();
+                                                        refreshGrid();
+                                                    }
+                                                }
+                                        ]
+                                    });
+                                } else {
+                                    notification(message, "error");
+                                }
+                            }).fail(function (err) {
+                                var message = "Error occurred. Query cannot be processed.";
+                                notification(message, error);
+                                return false;
+                            });
+
+                        }
+                    },
+                    {
+                        addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
+                            $noty.close();
+                        }
                     }
-                });
-            }).fail(function (err) {
-                var message = "Error occurred. Query cannot be processed.";
-                swal({
-                    text: message,
-                    showCancelButton: true,
-                    cancelButtonClass: 'btn-secondary waves-effect',
-                    confirmButtonClass: 'btn-danger waves-effect waves-light'
-                });
-                return false;
-            });
+            ]
         });
+    },
+    notification = function (message, type) {
+        var notify = noty({
+            text: message,
+            layout: 'topCenter',
+            type: type
+        })
+
+        notify.setTimeout(2000);
     };
     return {
         onDocumentReady: onDocumentReady,

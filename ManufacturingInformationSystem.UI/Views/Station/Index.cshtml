@@ -1,42 +1,47 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li class="active">Station Management</li>
+    </ul>
+}
+
 <div class="row">
-    <div class="col-sm-6">
-        <h1 class="page-title">Station Management</h1>
-    </div>
+    <div class="col-md-12">
 
-    <div class="col-sm-6 add-btn-container">
-        <a class="btn btn-success createStation add-btn" href="#" title="Add New">
-            <i class="fa fa-plus"></i> Add Station
-        </a>
-    </div>
-</div>
-
-<div class="row margin-zero">
-    <div class="col-sm-12 padding-zero">
-        <div>
-            <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
-                <div class="col-md-12 table-responsive form-container">
-                    <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
-                        <thead>
-                            <tr>
-                                <th>S.No.</th>
-                                <th>Name</th>
-                                <th>Caption</th>
-                                <th>Main Station</th>
-                                <th>IsActive</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
+        <!-- START DEFAULT DATATABLE -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createStation add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add Station
+                            </a>
+                        </div>
+                    </li>
+                </ul>
             </div>
+            <div class="panel-body">
+                <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Name</th>
+                            <th>Caption</th>
+                            <th>Main Station</th>
+                            <th>IsActive</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>            </div>
         </div>
+
+
     </div>
 </div>
-
 
 @section scripts{
     <script src="~/Scripts/App/Station/Station.js"></script>

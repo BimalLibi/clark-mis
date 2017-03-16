@@ -178,15 +178,15 @@ window.app.truckModel = (function ($) {
             ]
         });
     },
-        notification = function (message, type) {
-            var notify = noty({
-                text: message,
-                layout: 'topCenter',
-                type: type
-            })
+    notification = function (message, type) {
+        var notify = noty({
+            text: message,
+            layout: 'topCenter',
+            type: type
+        })
 
-            notify.setTimeout(2000);
-        };
+        notify.setTimeout(2000);
+    };
     return {
         onDocumentReady: onDocumentReady,
     };
