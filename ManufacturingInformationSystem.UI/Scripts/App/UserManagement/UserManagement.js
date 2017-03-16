@@ -65,8 +65,9 @@ window.app.userManagement = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
+            //"responsive": true,
             "bServerSide": true,
+            "scrollX": true,
             "sAjaxSource": "/UserManagement/GetAllUsers",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
