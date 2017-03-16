@@ -9,64 +9,93 @@
     }
     var _processingStage = (IEnumerable<SelectListItem>)ViewBag.ProcessingStage;
 }
-<h1>Add/Edit Station</h1>
-<form id="StationForm" data-parsley-validate="" novalidate="" class="form-container filter-container">
-    <div class="row">
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                @Html.Hidden("Id", Model.Id)
-                @Html.Hidden("CreatedBy",Guid.Empty)
 
-                <label for="Name">Name<span class="text-danger">*</span></label>
-                <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
-                @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <label for="Caption">Caption<span class="text-danger">*</span></label>
-                <input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">
-                @Html.ValidationMessageFor(q => q.Caption, "", htmlAttributes: new { @class = "text-danger" })
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <label for="Caption">Barcode<span class="text-danger">*</span></label>
-                @*@Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})*@
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li class="active">Truck Model Management</li>
+    </ul>
+}
 
-                <input class="form-control" data-val="true" data-val-length="Length of barcode must be 12"
-                       data-val-length-max="12" data-val-length-min="12" data-val-regex="Please enter only aplhanumeric characters" data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text" value="">
-                @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
-            </div>
-        </div>
+<div class="row">
+    <div class="col-md-12">
+        <form id="StationForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><strong>ADD/EDIT</strong></h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.Hidden("Id", Model.Id)
+                                    @Html.Hidden("CreatedBy", Guid.Empty)
 
+                                    <label for="Name">Name<span class="text-danger">*</span></label>
+                                    <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
+                                    @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="Caption">Caption<span class="text-danger">*</span></label>
+                                    <input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">
+                                    @Html.ValidationMessageFor(q => q.Caption, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="Caption">Barcode<span class="text-danger">*</span></label>
+                                    @*@Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})*@
+                                    <input class="form-control" data-val="true" data-val-length="Length of barcode must be 12"
+                                           data-val-length-max="12" data-val-length-min="12" data-val-regex="Please enter only aplhanumeric characters" data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text" value="">
+                                    @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label>Main Station<span class="text-danger">*</span></label>
+                                    @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "form-control type-dropdown", @id = "ProcessingStage" })
+                                    @Html.ValidationMessageFor(q => q.ProcessingStageId, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="active">Is Active</label>
+                                    <input type="checkbox" id="active" class="form-check IsActive" @isActive />
+                                    @Html.HiddenFor(q => q.IsActive)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel-footer">
+                    <button type="button" class="btn btn-default btnCancel btn-uniform">
+                        Cancel
+                    </button>
+                    <button class="btn btn-primary btn-submit pull-right">Submit</button>
+                </div>
+            </div>
+        </form>
     </div>
-    <div class="row">
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <label>Main Station<span class="text-danger">*</span></label>
-                @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "form-control type-dropdown", @id = "ProcessingStage" })
-                @Html.ValidationMessageFor(q => q.ProcessingStageId, "Main station is required", htmlAttributes: new { @class = "text-danger" })
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <label for="active">Is Active</label>
-                <input type="checkbox" id="active" class="form-check IsActive" @isActive />
-                @Html.HiddenFor(q => q.IsActive)
-            </div>
-        </div>
-    </div>
-    <div class="form-group text-right">
-        <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
-            Submit
-        </button>
-        <button type="button" class="btn btn-secondary waves-effect m-l-5 btnCancel btn-uniform">
-            Cancel
-        </button>
-    </div>
-</form>
-
+</div>
 
 @section scripts{
     <script src="~/Scripts/App/Station/Create.js"></script>

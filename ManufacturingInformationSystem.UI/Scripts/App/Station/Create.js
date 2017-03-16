@@ -34,30 +34,55 @@ window.app.StationCreate = (function ($) {
             data: form.serialize()
         }).done(function (response) {
             message = response.message;
+            if (response.success) {
+                noty({
+                    text: message,
+                    layout: 'topCenter',
+                    buttons: [{
+                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                            $noty.close();
+                            window.location.href = "/Station/Index";
+                        }
+                    }
+                    ]
+                });
+            } else {
+                notification(message, "error");
+            }
 
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    window.location.href = "/Station/Index";
-                }
-            });
+            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //}).then(function (isConfirm) {
+            //    if (response.success) {
+
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            notification(message, 'error');
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
-    };
+    },
+      notification = function (message, type) {
+          var notify = noty({
+              text: message,
+              layout: 'topCenter',
+              type: type
+          })
+
+          notify.setTimeout(2000);
+      };
     return {
         onDocumentReady: onDocumentReady,
     };
