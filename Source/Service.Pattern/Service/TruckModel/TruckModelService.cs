@@ -97,7 +97,7 @@ namespace Service.Pattern.Service
                     _truckModelRepository.Update(model);
 
                     result.Output = _unitOfWork.Commit();
-                    result.Message = "Truck Model Successfully Created";
+                    result.Message = "Truck Model Successfully Updated";
                 }
 
                 return result;
