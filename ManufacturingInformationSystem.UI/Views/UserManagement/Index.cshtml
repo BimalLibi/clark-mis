@@ -7,7 +7,7 @@
 @section breadCrumb{
 
     <ul class="breadcrumb">
-        <li><a href="#">Home</a></li>
+        <li><a href="/Home/Index">Home</a></li>
         <li class="active">@ViewBag.Title</li>
     </ul>
 }
@@ -16,19 +16,27 @@
     <div class="col-sm-6">
         @*<h1 class="page-title">@ViewBag.Title</h1>*@
     </div>
-    <div class="col-sm-6 add-btn-container">
-        <a class="btn btn-success createUser add-btn" href="#" title="Add New">
-            <i class="fa fa-plus"></i> Add User
-        </a>
-    </div>
+    
 </div>
 
 <div class="row">
 
     <div class="col-sm-12">
-        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
-            <div class="col-md-12 table-responsive form-container">
-                <table id="table-list-role" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+        <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer panel panel-default">
+            <div class="panel-heading">
+                
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createUser add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add User
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="panel-body">
+                <table id="table-list-role" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
                     <thead>
                         <tr>
                             <th>S.No.</th>

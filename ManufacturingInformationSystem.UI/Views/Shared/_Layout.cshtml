@@ -23,9 +23,10 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
     <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
+    <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
 
     @RenderSection("css", required: false)
-    <link href="~/Content/css/main.css" rel="stylesheet" />
+    @*<link href="~/Content/css/main.css" rel="stylesheet" />*@
     <script src="~/Scripts/App/Common/application-config.js"></script>
 </head>
 <body>
@@ -214,6 +215,9 @@
     <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
     <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
     <script type="text/javascript" src="~/admin-asset/js/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/Scripts/js/plugins/select2/js/select2.min.js"></script>
     <!-- END PLUGINS -->
     <!-- START THIS PAGE PLUGINS-->
     <script type='text/javascript' src='~/admin-asset/js/plugins/icheck/icheck.min.js'></script>
@@ -251,7 +255,7 @@
     <!-- START TEMPLATE -->
 
     <script type="text/javascript" src="~/admin-asset/js/plugins.js"></script>
-    <script type="text/javascript" src="~/admin-asset/js/actions.js"></script>
+    <script type="text/javascript" src="~/admin-asset/js/actions.js"></script>   
 
     <script src="~/Scripts/jquery.validate.min.js"></script>
     <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
