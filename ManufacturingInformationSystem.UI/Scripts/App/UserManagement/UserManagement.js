@@ -65,8 +65,9 @@ window.app.userManagement = (function ($) {
             "sPagination": true,
             "bAutoWidth": false,
             "destroy": true,
-            "responsive": true,
+            //"responsive": true,
             "bServerSide": true,
+            "scrollX": true,
             "sAjaxSource": "/UserManagement/GetAllUsers",
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
@@ -113,6 +114,7 @@ window.app.userManagement = (function ($) {
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
+                "oLanguage": { "search": "" },
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
             },
             "createdRow": function (row, data, index) {
@@ -130,7 +132,7 @@ window.app.userManagement = (function ($) {
                 table.search("");
             }
         });
-        tableStyles();
+        //tableStyles();
     },
     fnSetPasscode = function (e) {
         e.preventDefault();
