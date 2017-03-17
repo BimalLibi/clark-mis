@@ -30,13 +30,25 @@ window.app.ProjectSheetSchedule = (function ($) {
             }
         });
         $(document).on('click', '.btn-save', fnSaveSchedule);
-        $(document).on('click', '#table-list .undo-project', fnUndoProject);
+        $(document).on('click', '#table-list .undo-project', fnConfirmUndo);
         $(document).on('change', '#selected_station', function (e) {
             e.preventDefault();
             $('.select-all').prop('checked', false);
             fnSelectDeselectAllRow(false);
             refreshGrid();
         });
+        $(document).on('click', '#warning-box .btn-Ok', function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            var obj = $(this).data('param');
+            var params=JSON.parse(obj)
+            console.log(params)
+
+            fnUndoProject(params.projectId, params.processStationId);
+            $(this).data('param', "");
+
+        })
+
     },
 
     initUI = function () {
@@ -214,7 +226,9 @@ window.app.ProjectSheetSchedule = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            notification(response.message, "error");
+            // notification("Please choose atleast one project to schedule", "error");
+            var message = "<p>Please choose atleast one project to schedule</p>"
+            errorBox(message);
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -232,56 +246,56 @@ window.app.ProjectSheetSchedule = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
+            var message = "<p>" + response.message + "</p>";
+            if (response.success) {
+                successBox(message);
+                selectedRowIndex = [];
+                refreshGrid();
+            } else {
+                errorBox(message);
+            }
+            //var type = response.success ? "success" : "error";
+            //notification(response.message, type);
+
+        }).fail(function (response) {
+            errorBox("<p>" + response.message + "</p>");
+            // notification(response.message, "error");
+        });
+    },
+    fnUndoProject = function (projectId, processStationId) {
+
+        $.ajax({
+            url: '/ProjectSheetSchedule/UndoSchedule',
+            type: 'GET',
+            data: { projectId: projectId, processStageId: processStationId },
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            console.log(response);
+            var message = "<p>" + response.message + "</p>";
             if (response.success) {
                 selectedRowIndex = [];
                 refreshGrid();
+                successBox(message);
+            } else {
+                errorBox(message);
             }
-            var type = response.success ? "success" : "error";
-            notification(response.message, type);
 
         }).fail(function (response) {
-            notification(response.message, "error");
+            var message = "<p>" + response.message + "</p>";
+            errorBox(message);
         });
-    };
-    fnUndoProject = function (e) {
+    },
+    fnConfirmUndo = function (e) {
         e.preventDefault();
+        var message = "<p>Are you sure you want unschedule this project?</p>";
         var projectId = $(this).attr('data-projectid');
         var processStationId = $('#selected_station option:selected').val();
-
-
-        noty({
-            text: 'Are you sure you want unschedule this project?',
-            layout: 'topCenter',
-            buttons: [
-                    {
-                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                            $noty.close();
-                            $.ajax({
-                                url: '/ProjectSheetSchedule/UndoSchedule',
-                                type: 'GET',
-                                data: { projectId: projectId, processStageId: processStationId },
-                                contentType: "application/json; charset=utf-8",
-                                dataType: "json"
-                            }).done(function (response) {
-                                if (response.success) {
-                                    selectedRowIndex = [];
-                                    refreshGrid();
-                                }
-                                var type = response.success ? "success" : "error";
-                                notification(response.message, type);
-
-                            }).fail(function (response) {
-                                notification(response.message, "error");
-                            });
-                        }
-                    },
-                    {
-                        addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
-                            $noty.close();
-                        }
-                    }
-            ]
-        });
+        var param = {
+            projectId: projectId,
+            processStationId: processStationId
+        };
+        warningBox(message, fnUndoProject, param);
     },
     notification = function (message, type) {
         var notify = noty({
@@ -291,6 +305,24 @@ window.app.ProjectSheetSchedule = (function ($) {
         })
 
         notify.setTimeout(2000);
+    },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, callBack, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+       
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
     };
 
 
