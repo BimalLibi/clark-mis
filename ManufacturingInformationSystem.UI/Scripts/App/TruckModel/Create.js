@@ -82,11 +82,11 @@ window.app.truckModelCreate = (function ($) {
 
             notify.setTimeout(2000);
         },
-         errorBox = function (message) {
-             $('#error-box .mb-content').empty();
-             $('#error-box .mb-content').html(message);
-             $('#error-box').addClass('open');
-         },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
     successBox = function (message) {
         $('#success-box .mb-content').empty();
         $('#success-box .mb-content').html(message);
@@ -98,7 +98,6 @@ window.app.truckModelCreate = (function ($) {
         $('#warning-box').addClass('open');
 
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-
     };
     return {
         onDocumentReady: onDocumentReady,

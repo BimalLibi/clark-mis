@@ -35,19 +35,14 @@ window.app.StationCreate = (function ($) {
         }).done(function (response) {
             message = response.message;
             if (response.success) {
-                noty({
-                    text: message,
-                    layout: 'topCenter',
-                    buttons: [{
-                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                            $noty.close();
-                            window.location.href = "/Station/Index";
-                        }
-                    }
-                    ]
-                });
+                successBox(message);
+                setTimeout(function () {
+                    $('#success-box').removeClass('open');
+                    window.location.href = "/Station/Index";
+                }, 1000);
             } else {
-                notification(message, "error");
+                errorBox(message);
+                //notification(message, "error");
             }
 
             //buttonClass = response.success == true ? "btn-success" : "btn-danger";
@@ -64,7 +59,8 @@ window.app.StationCreate = (function ($) {
             //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            notification(message, 'error');
+            errorBox(message);
+            //notification(message, 'error');
             //swal({
             //    text: message,
             //    showCancelButton: true,
@@ -74,15 +70,32 @@ window.app.StationCreate = (function ($) {
             return false;
         });
     },
-      notification = function (message, type) {
-          var notify = noty({
-              text: message,
-              layout: 'topCenter',
-              type: type
-          })
+    notification = function (message, type) {
+        var notify = noty({
+            text: message,
+            layout: 'topCenter',
+            type: type
+        })
 
-          notify.setTimeout(2000);
-      };
+        notify.setTimeout(2000);
+    },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+    };
     return {
         onDocumentReady: onDocumentReady,
     };
