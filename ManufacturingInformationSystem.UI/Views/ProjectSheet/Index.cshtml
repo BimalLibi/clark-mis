@@ -9,32 +9,18 @@
         <li class="active">@ViewBag.Title</li>
     </ul>
 }
-
 <div class="row">
-    <div class="col-sm-6">
-        @*<h1 class="page-title">Project Sheet Management</h1>*@
-    </div>
-
-    @*<div class="col-sm-6 add-btn-container">
-            <a class="btn btn-success createProjectSheet add-btn" href="#" title="Add New">
-                <i class="fa fa-plus"></i> @*Add Truck Model
-            </a>
-        </div>*@
-</div>
-
-<div class="row">
-
     <div class="col-sm-12">
         <form id="searchForm" class="ecrreport-search-form form-container filter-container">
             <div class="view-less">
                 <div class="row">
-                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
                         <div class="form-group">
                             <label class="control-label" for="ecrNumber">Truck Model</label>
                             @Html.DropDownList("requester", @ViewBag.TruckModelList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "truckModel", @multiple = "" })
                         </div>
                     </div>
-                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
                         <div class="form-group">
                             <label class="control-label" for="requester">Project No</label>
                             <input type="text" class="form-control" id="ProjectNo" name="projectNo" value="" placeholder="Project Number" />
@@ -58,15 +44,13 @@
                             <input type="text" class="form-control datepicker" id="toDate" name="toDate" value="" placeholder="" />
                         </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
+                    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-2">
                         <div class="form-group">
                             <label class="control-label" for="models">Station</label>
                             @Html.DropDownList("models", @ViewBag.StationList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "station", @multiple = "" })
                         </div>
                     </div>
-                    <div class="col-xs-12 col-sm-6 col-md-6 col-md-6 text-right">
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-12 text-right">
                         <div class="form-group">
                             <label class="control-label">&nbsp;</label>
                             <button class="btn btn-primary search btn-uniform" type="button">Search</button>
@@ -78,8 +62,8 @@
         </form>
 
 
-        <div class="row margin-zero">
-            <div class="col-sm-12 padding-zero datatable-group">
+        
+            <div class="datatable-group">
                 <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer panel panel-default">
                     <div class="panel-heading">
 
@@ -124,7 +108,6 @@
                     </div>
                 </div>
             </div>
-        </div>
     </div>
 </div>
 

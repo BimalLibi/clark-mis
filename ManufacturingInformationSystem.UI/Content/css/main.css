@@ -28,6 +28,7 @@ a:hover {
 
 .page-title {
   display: inline-block;
+  padding: 5px 15px;
 }
 
 .add-btn-container {
@@ -41,6 +42,7 @@ a:hover {
 
 .form-group{
     position: relative;
+    margin-bottom: 15px !important;
 }
 
 label {
@@ -171,6 +173,7 @@ select[multiple], select[size] {
 /* ---------------- Start Date Table Table Border ---------------- */
 .table,
 table.dataTable {
+    margin: 0;
     border: 1px solid rgb(220, 220, 220);
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
@@ -203,6 +206,7 @@ table.table tbody tr td {
 table.table thead tr th {
     padding: 15px 15px;
     border-bottom-width: 0;
+    vertical-align: middle;
 }
 
 table.table tbody tr td {
@@ -213,7 +217,11 @@ table.dataTable tbody tr td:last-child {
     text-align: left;
     background-color: rgb(208, 223, 237);
 }
-
+tbody td .btn {
+  margin: 0 0 5px;
+  width: 100%;
+  text-align: left;
+}
 .dataTables_length {
   text-align: right !important;
 }
@@ -1035,7 +1043,7 @@ h1 {
   text-shadow: none;
 }
 .modal-body {
-  padding: 25px;
+  padding: 25px 0;
   background-color: rgb(211, 224, 232);
 }
 
@@ -1171,12 +1179,6 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > th:first-child::before {
     -ms-transform: translateY(-50%);
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
-}
-
-@media only screen and (min-width: 768px){
-  body table.dataTable{
-    margin-top: 10px !important;
-  }
 }
 
 @media only screen and (max-width: 767px){
