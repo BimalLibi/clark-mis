@@ -28,6 +28,7 @@ window.app.Station = (function ($) {
     },
     initUI = function () {
         refreshGrid();
+
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
@@ -128,6 +129,7 @@ window.app.Station = (function ($) {
             }
         });
         tableStyles();
+        
     },
     fnCreate = function (e) {
         e.preventDefault();
