@@ -30,6 +30,10 @@ window.app.userCreate = (function ($) {
         });
         $(document).on('click', '#btn_Update', fnEditUser);
         $(document).on('blur', "#Email", fnEmailValidator);
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            window.location.href = "/UserManagement/Index";
+        });
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
@@ -143,25 +147,21 @@ window.app.userCreate = (function ($) {
             var title = response.success == true ? "Success" : "Error";
             message = response.message;
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,                
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    window.location.href = "/UserManagement/Index";
-                }
-            });
+            notification(message, title);
+            //swal({
+            //    text: message,                
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //}).then(function (isConfirm) {
+            //    if (response.success) {
+            //        window.location.href = "/UserManagement/Index";
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({                
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            notification(message, "error");
             return false;
         });
     },
@@ -205,34 +205,41 @@ window.app.userCreate = (function ($) {
             message = response.message;
             
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    window.location.href = "/UserManagement/Index";
-                }
-            });
+            notification(message, title);
+
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //}).then(function (isConfirm) {
+            //    if (response.success) {
+            //        window.location.href = "/UserManagement/Index";
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light',
-                closeOnConfirm: true
-            });
+            notification(message, "error");
             return false;
         });
     },
     notification = function (message, type) {
-        swal({
-            text: message,
-            type: type
-        });
+        if (type.toLowerCase() == "error") {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        } else if (type.toLowerCase() == "success") {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        } else if (type.toLowerCase() == "warning") {
+            $('#warning-box .mb-content').empty();
+            $('#warning-box .mb-content').html(message);
+            $('#warning-box').addClass('open');
+
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        }
     };
     return {
         onDocumentReady: onDocumentReady,

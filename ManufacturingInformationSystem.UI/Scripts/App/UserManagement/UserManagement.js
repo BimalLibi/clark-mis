@@ -142,7 +142,7 @@ window.app.userManagement = (function ($) {
             frmDialogPasscode.modal({ backdrop: 'static' });
             frmDialogPasscode.find('.modal-title').html('Set Passcode');
         });
-        
+
     },
     fnSavePasscode = function (e) {
         e.preventDefault();
@@ -152,28 +152,24 @@ window.app.userManagement = (function ($) {
         validatePasscode();
         if ($('#userPasscodeForm').valid()) {
             $.post('/UserManagement/SetUserPassCode', { id: userId, passcode: value }, function (response) {
+                var title = "error";
                 if (response.success) {
                     frmDialogPasscode.modal('hide');
+                    title = "success";
                 }
-
-                var title = response.success == true ? "Success" : "Error";
                 message = response.message;
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
-                swal({
-                    text: message,
-                    showCancelButton: false,
-                    confirmButtonClass: buttonClass,
-                    confirmButtonText: 'Ok',
-                    closeOnConfirm: response
-                });
+                notification(message, title);
+                //swal({
+                //    text: message,
+                //    showCancelButton: false,
+                //    confirmButtonClass: buttonClass,
+                //    confirmButtonText: 'Ok',
+                //    closeOnConfirm: response
+                //});
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
-                swal({
-                    text: message,
-                    showCancelButton: true,
-                    cancelButtonClass: 'btn-secondary waves-effect',
-                    confirmButtonClass: 'btn-danger waves-effect waves-light'
-                });
+                notification(message, "error");
                 return false;
             });
         }
@@ -205,24 +201,29 @@ window.app.userManagement = (function ($) {
             data: { id: id },
             dataType: 'json'
         }).done(function (response) {
-            var title = response.success == true ? "Success" : "Error";
+            var title = "error";
+            if (response.success) {
+                title = "success";
+            }
             message = response.message;
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            });
+            notification(message, title);
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            notification(message, "error");
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
     },
@@ -255,10 +256,21 @@ window.app.userManagement = (function ($) {
         });
     },
     notification = function (message, type) {
-        swal({
-            text: message,
-            type: type
-        });
+        if (type.toLowerCase() == "error") {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        } else if (type.toLowerCase() == "success") {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        } else if (type.toLowerCase() == "warning") {
+            $('#warning-box .mb-content').empty();
+            $('#warning-box .mb-content').html(message);
+            $('#warning-box').addClass('open');
+
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        }
     };
     return {
         onDocumentReady: onDocumentReady,
