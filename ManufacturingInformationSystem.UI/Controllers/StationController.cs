@@ -56,20 +56,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<Station, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.Name : c.Caption
+            Expression<Func<Station, DateTime>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate
                 );
 
             var sortDirection = Request["sSortDir_0"];
 
-            if (sortDirection == "asc")
-            {
-                filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
-            }
-            else
-            {
+            //if (sortDirection == "asc")
+            //{
+            //    filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
+            //}
+            //else
+            //{
                 filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
-            }
+            //}
 
             var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
@@ -153,7 +153,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _stationService.Delete(Id);
-                return Json(new { success = true, message = "Delete successful" }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch(Exception ex)
             {

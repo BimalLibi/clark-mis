@@ -25,6 +25,10 @@ window.app.Station = (function ($) {
             fnDelete(params.id);
             $(this).data('param', "");
         });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
     },
     initUI = function () {
         refreshGrid();
@@ -146,7 +150,7 @@ window.app.Station = (function ($) {
         e.preventDefault();
         var id = $(this).attr("data-Id");
         var param = { id: id };
-        var message = '<p>Are you sure you want to delete this item?</p>';
+        var message = '<p>Are you sure you want to delete this station?</p>';
         warningBox(message, param);
     },
     fnDelete = function (id) {
@@ -161,7 +165,7 @@ window.app.Station = (function ($) {
 
             if (response.success) {
                 successBox(message);
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(message);
             }

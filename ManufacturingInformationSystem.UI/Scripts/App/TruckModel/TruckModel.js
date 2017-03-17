@@ -25,6 +25,10 @@ window.app.truckModel = (function ($) {
             fnDelete(params.id);
             $(this).data('param', "");
         });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
     },
     initUI = function () {
         refreshGrid();
@@ -45,6 +49,7 @@ window.app.truckModel = (function ($) {
     },
     refreshGrid = function () {
         var table = view.DataTable({
+            "orderSequence": ["desc"],
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
@@ -98,6 +103,7 @@ window.app.truckModel = (function ($) {
                     }
                 }
             ],
+           
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
@@ -110,6 +116,7 @@ window.app.truckModel = (function ($) {
                 var pageInfo = table.page.info();
                 $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
             }
+            
         });
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
@@ -138,7 +145,7 @@ window.app.truckModel = (function ($) {
         e.preventDefault();
         var id = $(this).attr("data-Id");
         var param = { id: id };
-        var message = '<p>Are you sure you want to delete this item?</p>';
+        var message = '<p>Are you sure you want to delete this model?</p>';
         warningBox(message, param);
     },
     fnDelete = function (id) {
@@ -153,19 +160,8 @@ window.app.truckModel = (function ($) {
 
             if (response.success) {
                 successBox(message);
-                refreshGrid();
-                //noty({
-                //    text: message,
-                //    layout: 'topCenter',
-                //    buttons: [
-                //            {
-                //                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                //                    $noty.close();
-                //                    refreshGrid();
-                //                }
-                //            }
-                //    ]
-                //});
+               // refreshGrid();
+                
             } else {
                 errorBox(message);
             }

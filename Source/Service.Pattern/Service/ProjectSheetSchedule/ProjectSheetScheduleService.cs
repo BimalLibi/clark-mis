@@ -52,7 +52,7 @@ namespace Service.Pattern.Service
             {
                 foreach (var item in entity)
                 {
-                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId))
+                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId,item.ProcessingStageId))
                     {
                         item.Id = Guid.NewGuid();
                         item.CreatedBy = _authenticationHelper.LoggedInUserID;
@@ -76,9 +76,9 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool ISProjectAlreadyScheduledToday(Guid projectSheetId)
+        private bool ISProjectAlreadyScheduledToday(Guid projectSheetId,Guid processStageId)
         {
-            return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId).Any();
+            return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId).Any();
         }
 
         public IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule()

@@ -35,9 +35,10 @@
                                 <div class="col-md-12">
                                     @Html.Hidden("Id", Model.Id)
                                     <label for="Name">Name<span class="text-danger">*</span></label>
-                                    <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name"
-                                           data-val-length-max="20"
-                                           value="@Model.Name" data-parsley-id="4">
+                                    @*<input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name"
+                                           data-val-length-max="20" placeholder="Name"
+                                           value="@Model.Name" data-parsley-id="4">*@
+                                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control",@placeholder="Name",@id="Name"})
                                     @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>
@@ -46,7 +47,8 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label for="Caption">Caption<span class="text-danger">*</span></label>
-                                    <input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">
+                                    @*<input type="text" name="Caption" placeholder="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">*@
+                                    @Html.TextBoxFor(model => model.Caption, new { @class = "form-control", @placeholder = "Caption", @id = "Caption" })
                                     @Html.ValidationMessageFor(q => q.Caption, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

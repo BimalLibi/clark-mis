@@ -17,20 +17,23 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid Id { get; set; }
         [StringLength(20)]
 
-        [Required]
+        [Required(ErrorMessage="This field is required")]
         public string Name { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "This field is required")]
         [StringLength(20)]
         public string Caption { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "This field is required")]
+
         [StringLength(50)]
-        [RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
+        //[RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
+        [RegularExpression("^[a-zA-Z\\d]+[-a-zA-Z\\d]+[a-zA-Z\\d]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
         public string BarCode { get; set; }
+
         public bool IsActive { get; set; }
         [ForeignKey("ProcessingStage")]
-        [Required(ErrorMessage = "Main station is required")]
+        [Required(ErrorMessage = "This field is required")]
         public Guid ProcessingStageId { get; set; }
         public virtual ProcessingStage ProcessingStage { get; set; }
 

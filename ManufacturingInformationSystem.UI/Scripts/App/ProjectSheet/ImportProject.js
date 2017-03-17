@@ -29,6 +29,10 @@ window.app.ImportProject = (function ($) {
                 selectedRowIndex.pop($this.closest('tr').index());
             }
         });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
 
 
     },
@@ -78,18 +82,10 @@ window.app.ImportProject = (function ($) {
             if (response.success) {
                 selectedRowIndex = [];
                 successBox(response.message);
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(response.message);
             }
-
-
-            //swal({
-            //    text: response.message,
-            //    confirmButtonText: 'Ok'
-            //}).then(function (isConfirm) {
-               
-            //});
         }).fail(function (response) {
             errorBox(response.message);
             //swal({
@@ -138,19 +134,19 @@ window.app.ImportProject = (function ($) {
                     "aTargets": [2]
                 },
                  {
-                     "mData": 'PlannedStartDate',
+                     "mData": 'TruckModel',
                      "bSearchable": false,
                      "bSortable": false,
                      "aTargets": [3]
                  },
                 {
-                    "mData": 'PlannedFinishedDate',
+                    "mData": 'PlannedStartDate',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [4]
                 },
                  {
-                     "mData": 'TruckModel',
+                     "mData": 'PlannedFinishedDate',
                      "aTargets": [5],
                      "bSortable": false,
                      "bSearchable": false
@@ -239,7 +235,7 @@ window.app.ImportProject = (function ($) {
         });
         //tableStyles();
     },
-     errorBox = function (message) {
+    errorBox = function (message) {
          $('#error-box .mb-content').empty();
          $('#error-box .mb-content').html(message);
          $('#error-box').addClass('open');

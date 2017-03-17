@@ -17,6 +17,11 @@ window.app.truckModelCreate = (function ($) {
         $(document).on('click', '.btnCancel', function () {
             document.location.href = "/TruckModel";
         });
+
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            window.location.href = "/TruckModel/Index";
+        });
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
@@ -45,22 +50,10 @@ window.app.truckModelCreate = (function ($) {
 
             if (response.success) {
                 successBox(message);
-                setTimeout(function () {
-                    $('#success-box').removeClass('open');
-                    window.location.href = "/TruckModel/Index";
-                }, 1000);
-                //noty({
-                //    text: message,
-                //    layout: 'topCenter',
-                //    buttons: [
-                //            {
-                //                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                //                    $noty.close();
-                //                    window.location.href = "/TruckModel/Index";
-                //                }
-                //            }
-                //    ]
-                //});
+                //setTimeout(function () {
+                //    $('#success-box').removeClass('open');
+                //    window.location.href = "/TruckModel/Index";
+                //}, 1000);
             } else {
                 errorBox(message);
                 //notification(message, "error");
@@ -73,7 +66,7 @@ window.app.truckModelCreate = (function ($) {
             return false;
         });
     },
-        notification = function (message, type) {
+    notification = function (message, type) {
             var notify = noty({
                 text: message,
                 layout: 'topCenter',

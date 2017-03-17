@@ -176,7 +176,7 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
-                    result.Message = "Projectsheet Successfully Created";
+                    result.Message = "Projectsheet successfully imported";
                 }
 
                 return result;

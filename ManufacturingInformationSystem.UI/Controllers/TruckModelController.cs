@@ -49,7 +49,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (!string.IsNullOrEmpty(param.sSearch))
             {
                 filteredTruckModelList = truckmodel.Where(c => c.Name.ToLower().Contains(param.sSearch.ToLower()) ||
-                             c.Caption.ToLower().Contains(param.sSearch.ToLower())
+                             c.Caption.ToLower().Contains(param.sSearch.ToLower()) || c.TruckModelCategory.Caption.ToLower().Contains(param.sSearch.ToLower())
                          );
             }
             else
@@ -59,20 +59,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<TruckModel, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.Name : c.Caption
+            Expression<Func<TruckModel, DateTime>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate
                 );
 
             var sortDirection = Request["sSortDir_0"];
 
-            if (sortDirection == "asc")
-            {
-                filteredTruckModelList = filteredTruckModelList.OrderBy(orderingFunction).AsQueryable();
-            }
-            else
-            {
+            //if (sortDirection == "asc")
+            //{
+            //    filteredTruckModelList = filteredTruckModelList.OrderBy(orderingFunction).AsQueryable();
+            //}
+            //else
+            //{
                 filteredTruckModelList = filteredTruckModelList.OrderByDescending(orderingFunction).AsQueryable();
-            }
+           // }
 
             var displayedTruckModelList = filteredTruckModelList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 

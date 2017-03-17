@@ -15,16 +15,16 @@ namespace ManufacturingInformationSystem.Entities.Model
     {
         [Required]
         public Guid Id { get; set; }
-        [StringLength(20)]
 
-        [Required]
+        [StringLength(20)]
+        [Required(ErrorMessage="This field is required")]
         public string Name { get; set; }
-        [StringLength(20)]
 
-        [Required]
+        [StringLength(20)]
+        [Required(ErrorMessage = "This field is required")]
         public string Caption { get; set; }
 
-        [StringLength(50)]
+        [StringLength(50, ErrorMessage = "The field truck family name must be a string with a maximum length of 20.")]
         public string TruckFamilyName { get; set; }
 
         [Required(ErrorMessage="Truck Model Category is required.")]

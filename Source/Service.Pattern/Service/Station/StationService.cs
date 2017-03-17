@@ -324,6 +324,8 @@ namespace Service.Pattern.Service
                     model.Name = entity.Name;
                     model.Caption = entity.Caption;
                     model.IsActive = entity.IsActive;
+                    model.BarCode = entity.BarCode;
+                    model.ProcessingStageId = entity.ProcessingStageId;
 
                     _stationRepository.Update(model);
 
@@ -391,8 +393,16 @@ namespace Service.Pattern.Service
             var ok = new ValidationDTO();
             try
             {
+                //var entity = _stationRepository.TableAsNoTracking;
+
                 _stationRepository.Delete(id);
                 ok.Output = _unitOfWork.Commit();
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                ok.Output = false;
+                ok.Message = "Cannot delete this station because of dependencies.";
                 return ok;
             }
             catch (Exception ex)

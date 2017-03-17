@@ -44,6 +44,10 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '#submitComment', fnSubmitComment);
 
         $(document).on('click', '.export-to-xls', fnExportToXLS);
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
     },
 
     initUI = function () {
@@ -124,34 +128,13 @@ window.app.projectSheet = (function ($) {
             if (response.success) {
                 modalSetSequence.modal('hide');
                 successBox(message);
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(message);
             }
-
-            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response.success
-            //}).then(function (isConfirm) {
-            //    if (isConfirm) {
-            //        if (isSuccess) {
-            //            refreshGrid();
-            //        }
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
     },
@@ -430,17 +413,19 @@ window.app.projectSheet = (function ($) {
             }).then(function (isConfirm) {
                 if (response.success) {
                     //window.location.href = "/TruckModel/Index";
-                    refreshGrid();
+                    successBox(response.message);
+                    //refreshGrid();
                 }
             });
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            errorBox(err.message);
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
     },
@@ -459,36 +444,13 @@ window.app.projectSheet = (function ($) {
             if (response.success) {
                 detailModal.modal('hide');
                 successBox(response.message);
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(message);
             }
-
-            //message = response.message;
-
-            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response.success
-            //}).then(function (isConfirm) {
-            //    if (isConfirm) {
-            //        if (isSuccess) {
-            //            refreshGrid();
-            //        }
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
         

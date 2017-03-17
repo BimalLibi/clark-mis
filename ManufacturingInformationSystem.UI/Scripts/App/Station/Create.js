@@ -17,6 +17,10 @@ window.app.StationCreate = (function ($) {
         $(document).on('click', '.btnCancel', function () {
             document.location.href = "/Station";
         });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            window.location.href = "/Station/Index";
+        });
     },
     fnSave = function (e) {
         e.preventDefault();
@@ -36,10 +40,10 @@ window.app.StationCreate = (function ($) {
             message = response.message;
             if (response.success) {
                 successBox(message);
-                setTimeout(function () {
-                    $('#success-box').removeClass('open');
-                    window.location.href = "/Station/Index";
-                }, 1000);
+                //setTimeout(function () {
+                //    $('#success-box').removeClass('open');
+                //    window.location.href = "/Station/Index";
+                //}, 1000);
             } else {
                 errorBox(message);
                 //notification(message, "error");

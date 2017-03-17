@@ -46,6 +46,10 @@ window.app.ProjectSheetSchedule = (function ($) {
             fnUndoProject(params.projectId, params.processStationId);
             $(this).data('param', "");
         });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
     },
 
     initUI = function () {
@@ -247,7 +251,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             if (response.success) {
                 successBox(message);
                 selectedRowIndex = [];
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(message);
             }
@@ -272,7 +276,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             var message = "<p>" + response.message + "</p>";
             if (response.success) {
                 selectedRowIndex = [];
-                refreshGrid();
+                //refreshGrid();
                 successBox(message);
             } else {
                 errorBox(message);

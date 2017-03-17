@@ -35,7 +35,8 @@
                                     @Html.Hidden("CreatedBy", Guid.Empty)
 
                                     <label for="Name">Name<span class="text-danger">*</span></label>
-                                    <input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">
+                                    @*<input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name" value="@Model.Name" data-parsley-id="4">*@
+                                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @placeholder = "Name", @id = "Name" })
                                     @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>
@@ -45,7 +46,8 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label for="Caption">Caption<span class="text-danger">*</span></label>
-                                    <input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">
+                                    @*<input type="text" name="Caption" parsley-trigger="change" required="" class="form-control" id="Caption" value="@Model.Caption" data-parsley-id="6">*@
+                                    @Html.TextBoxFor(model => model.Caption, new { @class = "form-control", @placeholder = "Caption", @id = "Caption" })
                                     @Html.ValidationMessageFor(q => q.Caption, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>
@@ -56,8 +58,14 @@
                                 <div class="col-md-12">
                                     <label for="Caption">Barcode<span class="text-danger">*</span></label>
                                     @*@Html.TextBoxFor(q => q.BarCode, new { @class="form-control"})*@
-                                    <input class="form-control" data-val="true" data-val-length="Length of barcode must be 12"
-                                           data-val-length-max="12" data-val-length-min="12" data-val-regex="Please enter only aplhanumeric characters" data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$" data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text" value="">
+
+                                    <input class="form-control" data-val="true" data-val-length="Length of barcode must be 20" placeholder="Barcode" value="@Model.BarCode"
+                                           data-val-length-max="20"
+                                            @*data-val-length-min="12"*@
+                                            data-val-regex="Please enter only aplhanumeric characters"
+                                           @*data-val-regex-pattern="^(?=.*[a-zA-Z])(?=(?:.*[-]{0,})(?=.*[0-9])[a-zA-Z0-9]+$"*@
+                                           data-val-regex-pattern="^[a-zA-Z\d]+[-a-zA-Z\d]+[a-zA-Z\d]+$"
+                                           data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text">
                                     @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

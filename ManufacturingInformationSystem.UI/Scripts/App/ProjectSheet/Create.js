@@ -22,6 +22,10 @@ window.app.ProjectSheetCreate = (function ($) {
             autoclose: true
         });
         $(document).on('change', '#PlannedSetDate', fnSetPlannedOfflineDate);
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            window.location.href = "/ProjectSheet/Index";
+        });
     },
     fnSetPlannedOfflineDate = function (e) {
         e.preventDefault();
@@ -58,36 +62,17 @@ window.app.ProjectSheetCreate = (function ($) {
 
             if (response.success) {
                 successBox(message);
-                setTimeout(function () {
-                    $('#success-box').removeClass('open');
-                    window.location.href = "/ProjectSheet/Index";
-                }, 1000);
+                //setTimeout(function () {
+                //    $('#success-box').removeClass('open');
+                //    window.location.href = "/ProjectSheet/Index";
+                //}, 1000);
             }
             else {
                 errorBox(message);
             }
-            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //}).then(function (isConfirm) {
-            //    if (response.success) {
-
-            //        window.location.href = "/ProjectSheet/Index";
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
     },
