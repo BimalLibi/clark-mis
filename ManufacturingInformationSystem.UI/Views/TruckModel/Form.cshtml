@@ -1,7 +1,8 @@
 ﻿@model ManufacturingInformationSystem.Entities.Model.TruckModel
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "Truck Model";
+    //ViewBag.Title = "Truck Model";
+    ViewBag.Title = Model.Id == Guid.Empty ? "Create Truck  Model" : "Edit Truck Model";
     var isActive = "";
 
     if (Model.IsActive == true)
@@ -15,7 +16,7 @@
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
         <li><a href="/TruckModel">Truck Model Management</a></li>
-        <li class="active">Add/Edit</li>
+        <li class="active">@ViewBag.Title</li>
     </ul>
 }
 
@@ -25,7 +26,7 @@
         <form id="TruckModelForm" data-parsley-validate="" novalidate="" class="form-horizontal">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title"><strong>ADD/EDIT</strong></h3>
+                    <h3 class="panel-title"><strong></strong></h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">

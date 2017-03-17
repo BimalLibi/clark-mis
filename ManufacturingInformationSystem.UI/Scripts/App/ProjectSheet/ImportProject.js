@@ -60,6 +60,7 @@ window.app.ImportProject = (function ($) {
             //swal({
             //    text: "Please select atleast one project to import"
             //});
+            errorBox("<p>Please select atleast one project to import.</p>")
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -74,20 +75,26 @@ window.app.ImportProject = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
+            if (response.success) {
+                selectedRowIndex = [];
+                successBox(response.message);
+                refreshGrid();
+            } else {
+                errorBox(response.message);
+            }
 
-            swal({
-                text: response.message,
-                confirmButtonText: 'Ok'
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    selectedRowIndex = [];
-                    refreshGrid();
-                }
-            });
+
+            //swal({
+            //    text: response.message,
+            //    confirmButtonText: 'Ok'
+            //}).then(function (isConfirm) {
+               
+            //});
         }).fail(function (response) {
-            swal({
-                text: response.message
-            });
+            errorBox(response.message);
+            //swal({
+            //    text: response.message
+            //});
         });
     },
     tableStyles = function () {
@@ -231,6 +238,24 @@ window.app.ImportProject = (function ($) {
             }
         });
         //tableStyles();
+    },
+     errorBox = function (message) {
+         $('#error-box .mb-content').empty();
+         $('#error-box .mb-content').html(message);
+         $('#error-box').addClass('open');
+     },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
     };
 
     return {

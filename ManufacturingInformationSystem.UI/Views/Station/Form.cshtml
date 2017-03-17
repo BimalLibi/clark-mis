@@ -1,6 +1,7 @@
 ﻿@model ManufacturingInformationSystem.Entities.Model.Station
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title =Model.Id==Guid.Empty?"Create Station":"Edit Station";
     var isActive = "";
 
     if (Model.IsActive == true)
@@ -13,8 +14,8 @@
 @section breadCrumb{
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
-        <li><a href="/Station">Station</a></li>
-        <li class="active">Add/Edit</li>
+        <li><a href="/Station">Station Management</a></li>
+        <li class="active">@ViewBag.Title</li>
     </ul>
 }
 
@@ -23,7 +24,7 @@
         <form id="StationForm" data-parsley-validate="" novalidate="" class="form-horizontal">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title"><strong>ADD/EDIT</strong></h3>
+                    <h3 class="panel-title"><strong></strong></h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">

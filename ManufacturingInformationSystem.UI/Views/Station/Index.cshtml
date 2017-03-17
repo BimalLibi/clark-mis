@@ -1,10 +1,11 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Station Management";
 }
 @section breadCrumb{
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
-        <li class="active">Station Management</li>
+        <li class="active">@ViewBag.Title</li>
     </ul>
 }
 

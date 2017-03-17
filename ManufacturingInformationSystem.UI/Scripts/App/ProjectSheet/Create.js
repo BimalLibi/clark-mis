@@ -55,28 +55,58 @@ window.app.ProjectSheetCreate = (function ($) {
             //dataType: "json"
         }).done(function (response) {
             message = response.message;
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
+
+            if (response.success) {
+                successBox(message);
+                setTimeout(function () {
+                    $('#success-box').removeClass('open');
                     window.location.href = "/ProjectSheet/Index";
-                }
-            });
+                }, 1000);
+            }
+            else {
+                errorBox(message);
+            }
+            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response
+            //}).then(function (isConfirm) {
+            //    if (response.success) {
+
+            //        window.location.href = "/ProjectSheet/Index";
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            errorBox(message);
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
+    },
+        errorBox = function (message) {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
     return {
         onDocumentReady: onDocumentReady,

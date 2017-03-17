@@ -36,7 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "TruckModel")]
         public ActionResult Index()
         {
-            ViewBag.Title = "Truck Model";
+            
             return View();
         }
 

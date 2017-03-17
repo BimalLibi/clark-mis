@@ -21,7 +21,15 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '#reset', fnReset);
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
-        $(document).on('click', '.btnDelete', fnDelete);
+        $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '#warning-box .btn-Ok', function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            var obj = $(this).data('param');
+            var params = JSON.parse(obj)
+            fnDelete(params.id);
+            $(this).data('param', "");
+        });
         $(document).on('click', '.btnViewDetails', fnViewDetails);
         $(document).on('click', '.btnSetSequence', function (e) {
             e.preventDefault();
@@ -112,34 +120,38 @@ window.app.projectSheet = (function ($) {
 
         $.post(url, { id: id, sequence: sequenceNumber }, function (response) {
             isSuccess = response.success;
+            message = response.message;
             if (response.success) {
                 modalSetSequence.modal('hide');
+                successBox(message);
+                refreshGrid();
+            } else {
+                errorBox(message);
             }
 
-            message = response.message;
-
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response.success
-            }).then(function (isConfirm) {
-                if (isConfirm) {
-                    if (isSuccess) {
-                        refreshGrid();
-                    }
-                }
-            });
+            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response.success
+            //}).then(function (isConfirm) {
+            //    if (isConfirm) {
+            //        if (isSuccess) {
+            //            refreshGrid();
+            //        }
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            errorBox(message);
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
     },
@@ -391,50 +403,45 @@ window.app.projectSheet = (function ($) {
         var url = "/ProjectSheet/Edit/" + id;
         window.location.href = url;
     },
-    fnDelete = function (e) {
+    fnConfirmDelete = function (e) {
         e.preventDefault();
-        var url = '/TruckModel/Delete';
         var id = $(this).attr("data-Id");
-        swal({
-            text: "Are you sure you want to delete this item?",
-            showCancelButton: true,
-            cancelButtonClass: 'btn-secondary waves-effect',
-            confirmButtonClass: 'btn-warning',
-            confirmButtonText: "Yes, delete it!",
-            closeOnConfirm: false,
-            closeOnCancel: false
-        }).then(function (isConfirm) {
-            $.ajax({
-                type: 'POST',
-                url: '/TruckModel/Delete/' + id,
-                contentType: "application/json; charset=utf-8",
-                dataType: "json"
-            }).done(function (response) {
-                message = response.message;
+        var param = { id: id };
+        var message = '<p>Are you sure you want to delete this item?</p>';
+        warningBox(message, param);
+    },
+    fnDelete = function (id) {
+        var url = '/TruckModel/Delete';
+        $.ajax({
+            type: 'POST',
+            url: '/TruckModel/Delete?Id=' + id,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            message = response.message;
 
-                buttonClass = response.success == true ? "btn-success" : "btn-danger";
-                swal({
-                    text: message,
-                    showCancelButton: false,
-                    confirmButtonClass: buttonClass,
-                    confirmButtonText: 'Ok',
-                    closeOnConfirm: response
-                }).then(function (isConfirm) {
-                    if (response.success) {
-                        //window.location.href = "/TruckModel/Index";
-                        refreshGrid();
-                    }
-                });
-            }).fail(function (err) {
-                var message = "Error occurred. Query cannot be processed.";
-                swal({
-                    text: message,
-                    showCancelButton: true,
-                    cancelButtonClass: 'btn-secondary waves-effect',
-                    confirmButtonClass: 'btn-danger waves-effect waves-light'
-                });
-                return false;
+            buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            swal({
+                text: message,
+                showCancelButton: false,
+                confirmButtonClass: buttonClass,
+                confirmButtonText: 'Ok',
+                closeOnConfirm: response
+            }).then(function (isConfirm) {
+                if (response.success) {
+                    //window.location.href = "/TruckModel/Index";
+                    refreshGrid();
+                }
             });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
         });
     },
     fnSubmitComment = function (e) {
@@ -451,35 +458,57 @@ window.app.projectSheet = (function ($) {
             isSuccess = response.success;
             if (response.success) {
                 detailModal.modal('hide');
+                successBox(response.message);
+                refreshGrid();
+            } else {
+                errorBox(message);
             }
 
-            message = response.message;
+            //message = response.message;
 
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response.success
-            }).then(function (isConfirm) {
-                if (isConfirm) {
-                    if (isSuccess) {
-                        refreshGrid();
-                    }
-                }
-            });
+            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            //swal({
+            //    text: message,
+            //    showCancelButton: false,
+            //    confirmButtonClass: buttonClass,
+            //    confirmButtonText: 'Ok',
+            //    closeOnConfirm: response.success
+            //}).then(function (isConfirm) {
+            //    if (isConfirm) {
+            //        if (isSuccess) {
+            //            refreshGrid();
+            //        }
+            //    }
+            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            errorBox(message);
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
         
+    },
+     errorBox = function (message) {
+         $('#error-box .mb-content').empty();
+         $('#error-box .mb-content').html(message);
+         $('#error-box').addClass('open');
+     },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
     return {
         onDocumentReady: onDocumentReady,
