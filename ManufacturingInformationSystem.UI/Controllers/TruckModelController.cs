@@ -99,7 +99,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             TruckModel obj = new TruckModel();
             ViewBag.TruckModelCategory =new SelectList( _truckMCService.GetAllCategory(),"Id","Caption");
-            ViewBag.Title = "Create Truck Model";
             return View("Form", obj);
         }
 

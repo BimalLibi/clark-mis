@@ -1104,7 +1104,6 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\imageUpload.js" />
-    <Content Include="Scripts\App\ProjectSheetSchedule\Create.js" />
     <Content Include="Scripts\App\ProjectSheetSchedule\ProjectSheetSchedule.js" />
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\Scan\main.js" />

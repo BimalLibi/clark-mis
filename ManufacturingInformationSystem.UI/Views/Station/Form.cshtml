@@ -12,7 +12,9 @@
 
 @section breadCrumb{
     <ul class="breadcrumb">
-        <li class="active">Truck Model Management</li>
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/Station">Station</a></li>
+        <li class="active">Add/Edit</li>
     </ul>
 }
 
@@ -67,8 +69,10 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label>Main Station<span class="text-danger">*</span></label>
-                                    @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "form-control type-dropdown", @id = "ProcessingStage" })
-                                    @Html.ValidationMessageFor(q => q.ProcessingStageId, "", htmlAttributes: new { @class = "text-danger" })
+                                    <div class="btn-group bootstrap-select form-control">
+                                        @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "btn dropdown-toggle  btn-default", @id = "ProcessingStage" })
+                                        @Html.ValidationMessageFor(q => q.ProcessingStageId, "", htmlAttributes: new { @class = "text-danger" })
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -88,11 +92,12 @@
 
                 </div>
 
-                <div class="panel-footer">
-                    <button type="button" class="btn btn-default btnCancel btn-uniform">
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary btn-submit">Submit</button>
+                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
                         Cancel
                     </button>
-                    <button class="btn btn-primary btn-submit pull-right">Submit</button>
+                    
                 </div>
             </div>
         </form>

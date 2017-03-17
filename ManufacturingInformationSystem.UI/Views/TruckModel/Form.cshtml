@@ -1,6 +1,7 @@
 ﻿@model ManufacturingInformationSystem.Entities.Model.TruckModel
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Truck Model";
     var isActive = "";
 
     if (Model.IsActive == true)
@@ -12,7 +13,9 @@
 }
 @section breadCrumb{
     <ul class="breadcrumb">
-        <li class="active">Truck Model Management</li>
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/TruckModel">Truck Model Management</a></li>
+        <li class="active">Add/Edit</li>
     </ul>
 }
 
@@ -51,8 +54,10 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label>Truck Model Category<span class="text-danger">*</span></label>
-                                    @Html.DropDownListFor(q => q.TruckModelCategoryId, _truckModelCategory, "--Select Category--", new { @class = "btn dropdown-toggle  btn-default", @required = "required", @id = "TruckModelCategory" })
-                                    @Html.ValidationMessageFor(q => q.TruckModelCategoryId, "", htmlAttributes: new { @class = "text-danger" })
+                                    <div class="btn-group bootstrap-select form-control">
+                                        @Html.DropDownListFor(q => q.TruckModelCategoryId, _truckModelCategory, "--Select Category--", new { @class = "btn dropdown-toggle  btn-default", @required = "required", @id = "TruckModelCategory" })
+                                        @Html.ValidationMessageFor(q => q.TruckModelCategoryId, "", htmlAttributes: new { @class = "text-danger" })
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -72,8 +77,8 @@
                                 <div class="col-md-12">
                                     <label for="isActive">Is Active</label>
                                     <div class="checkbox col-md-12">
-                                    <input type="checkbox" id="active" class="IsActive" style="margin-left:-12px" @isActive />
-                                    @Html.HiddenFor(q => q.IsActive)
+                                        <input type="checkbox" id="active" class="IsActive" style="margin-left:-12px" @isActive />
+                                        @Html.HiddenFor(q => q.IsActive)
                                     </div>
                                 </div>
                             </div>
@@ -82,11 +87,12 @@
 
                 </div>
 
-                <div class="panel-footer">
-                    <button type="button" class="btn btn-default btnCancel btn-uniform">
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary btn-submit ">Submit</button>
+                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
                         Cancel
                     </button>
-                    <button class="btn btn-primary btn-submit pull-right">Submit</button>
+                    
                 </div>
             </div>
         </form>
