@@ -41,14 +41,11 @@ window.app.ProjectSheetSchedule = (function ($) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
             var obj = $(this).data('param');
-            var params=JSON.parse(obj)
-            console.log(params)
+            var params = JSON.parse(obj)
 
             fnUndoProject(params.projectId, params.processStationId);
             $(this).data('param', "");
-
-        })
-
+        });
     },
 
     initUI = function () {
@@ -271,7 +268,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            console.log(response);
+            
             var message = "<p>" + response.message + "</p>";
             if (response.success) {
                 selectedRowIndex = [];
@@ -295,7 +292,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             projectId: projectId,
             processStationId: processStationId
         };
-        warningBox(message, fnUndoProject, param);
+        warningBox(message,param);
     },
     notification = function (message, type) {
         var notify = noty({
@@ -316,7 +313,7 @@ window.app.ProjectSheetSchedule = (function ($) {
         $('#success-box .mb-content').html(message);
         $('#success-box').addClass('open');
     },
-    warningBox = function (message, callBack, param) {
+    warningBox = function (message,param) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');

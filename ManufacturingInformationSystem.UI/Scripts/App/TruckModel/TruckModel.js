@@ -15,7 +15,16 @@ window.app.truckModel = (function ($) {
     initEvent = function () {
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
-        $(document).on('click', '.btnDelete', fnDelete);
+        $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '#warning-box .btn-Ok', function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            var obj = $(this).data('param');
+            var params = JSON.parse(obj)
+
+            fnDelete(params.id);
+            $(this).data('param', "");
+        });
     },
     initUI = function () {
         refreshGrid();
@@ -125,58 +134,68 @@ window.app.truckModel = (function ($) {
         var url = "/TruckModel/Edit/" + id;
         window.location.href = url;
     },
-    fnDelete = function (e) {
+    fnConfirmDelete = function (e) {
         e.preventDefault();
-        var url = '/TruckModel/Delete';
         var id = $(this).attr("data-Id");
+        var param = { id: id };
+        var message = '<p>Are you sure you want to delete this item?</p>';
+        warningBox(message, param);
+    },
+    fnDelete = function (id) {
 
-        noty({
-            text: 'Are you sure you want to delete this item?',
-            layout: 'topCenter',
-            buttons: [
-                    {
-                        addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                            $noty.close();
+        $.ajax({
+            type: 'POST',
+            url: '/TruckModel/Delete?Id=' + id,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            message = response.message;
 
-                            $.ajax({
-                                type: 'POST',
-                                url: '/TruckModel/Delete/' + id,
-                                contentType: "application/json; charset=utf-8",
-                                dataType: "json"
-                            }).done(function (response) {
-                                message = response.message;
-
-                                if (response.success) {
-                                    noty({
-                                        text: message,
-                                        layout: 'topCenter',
-                                        buttons: [
-                                                {
-                                                    addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-                                                        $noty.close();
-                                                        refreshGrid();
-                                                    }
-                                                }
-                                        ]
-                                    });
-                                } else {
-                                    notification(message, "error");
-                                }
-                            }).fail(function (err) {
-                                var message = "Error occurred. Query cannot be processed.";
-                                notification(message, error);
-                                return false;
-                            });
-
-                        }
-                    },
-                    {
-                        addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
-                            $noty.close();
-                        }
-                    }
-            ]
+            if (response.success) {
+                successBox(message);
+                refreshGrid();
+                //noty({
+                //    text: message,
+                //    layout: 'topCenter',
+                //    buttons: [
+                //            {
+                //                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+                //                    $noty.close();
+                //                    refreshGrid();
+                //                }
+                //            }
+                //    ]
+                //});
+            } else {
+                errorBox(message);
+            }
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            errorBox(message);
+           // notification(message, error);
+            return false;
         });
+
+
+        //noty({
+        //    text: 'Are you sure you want to delete this item?',
+        //    layout: 'topCenter',
+        //    buttons: [
+        //            {
+        //                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
+        //                    $noty.close();
+
+                         
+
+        //                }
+        //            },
+        //            {
+        //                addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
+        //                    $noty.close();
+        //                }
+        //            }
+        //    ]
+        //});
     },
     notification = function (message, type) {
         var notify = noty({
@@ -186,6 +205,24 @@ window.app.truckModel = (function ($) {
         })
 
         notify.setTimeout(2000);
+    },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
+    successBox = function (message) {
+        $('#success-box .mb-content').empty();
+        $('#success-box .mb-content').html(message);
+        $('#success-box').addClass('open');
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
     };
     return {
         onDocumentReady: onDocumentReady,
