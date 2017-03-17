@@ -910,17 +910,6 @@ h1 {
     position: relative;
     overflow-y: auto;
 }
-
-/*.comment-section::after {
-  background-color: rgb(44, 62, 77);
-  content: "";
-  height: 100%;
-  position: absolute;
-  right: -11px;
-  top: 0;
-  width: 11px;
-}*/
-
 .comment-section h5 {
   color: rgb(255, 255, 255);
   display: block;
@@ -990,6 +979,36 @@ h1 {
     color: rgb(43, 61, 81);
     min-width: 20px;
 }
+.comment-lists-wrapper {
+    padding: 0 15px 0 0;
+}
+.scanLog-header {
+  background-color: rgb(78, 96, 111);
+  margin: 0 0 25px;
+  padding: 15px 14px;
+}
+.scanLog-header h4 {
+  color: rgb(255, 255, 255);
+}
+.scanLog-AddComments .select2-container {
+    z-index: 9999;
+}
+.scanLog-AddComments .select2.select2-container.select2-container--default .selection .select2-selection.select2-selection--multiple {
+  border: medium none;
+  border-radius: 0;
+}
+.scanLog-AddComments textarea {
+  background-color: rgb(248, 248, 248);
+  border: medium none;
+  margin: 10px 0 0;
+  width: 100%;
+}
+.scanLog-AddComments input {
+  border: medium none;
+  box-shadow: none;
+  margin: 15px 0 0;
+  padding: 5px 10px;
+}
 @media(min-width: 992px) {
     .table-group > div {
         display: table-cell;
@@ -1010,10 +1029,6 @@ h1 {
 }
 
 /*Modal Box*/
-.modal-open .modal{
-  z-index: 9998;
-}
-
 .modal-open .logoutWrap{
   margin-right: 1%;
 }
@@ -1186,40 +1201,6 @@ table.dataTable.dtr-inline.collapsed > tbody > tr > th:first-child::before {
     margin-top: 7px !important;
   }
 }
-
-/*========== Start Select 2 ==========*/
-.select2-container {
-    min-height: 30px;
-}
-.select2-container--default .select2-selection--multiple .select2-selection__rendered {
-    padding: 0 10px;
-}
-.select2-container .select2-selection--multiple .select2-selection__rendered {
-    white-space: normal;
-}
-/*========== End Select 2 ==========*/
-
-/*========== Start Sweet Alert ==========*/
-.swal2-container.swal2-in {
-  background-color: rgba(255, 255, 255, 0.4);
-}
-.swal2-modal {
-  background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(238, 238, 238) 0%, rgb(204, 204, 204) 100%) repeat scroll 0 0 !important;
-  box-shadow: 0 0 50px 0 rgba(0, 0, 0, 0.3);
-  min-height: 155px !important;
-  padding: 30px !important;
-  width: 370px !important;
-}
-.swal2-icon {
-  margin: 0 auto 30px;
-}
-.swal2-modal .swal2-spacer {
-  margin: 15px 0;
-}
-.swal2-modal .swal2-styled {
-    padding: 6px 25px;
-}
-/*========== End Sweet Alert ==========*/
 
 #loadingDiv {
     width: 100% !important;
