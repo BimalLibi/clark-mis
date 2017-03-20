@@ -343,12 +343,13 @@ namespace Service.Pattern.Service
                          pss.ProcessingStageId == setStationId
                          select new ProjectGoals()
                          {
-                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
                              classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
                              currentStation = j.Station.Caption,
+                             ProjectNumber=pss.ProjectSheet.ProjectNumber,
                              //pss.ProjectSheetId,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
@@ -399,12 +400,13 @@ namespace Service.Pattern.Service
                          pss.ProcessingStageId == offlineStationId
                          select new ProjectGoals()
                          {
-                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption,
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
                              classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedOfflineDate.Value,
                              //pss.ProjectSheetId,
+                             ProjectNumber = pss.ProjectSheet.ProjectNumber,
                              currentStation = j.Station.Caption,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()

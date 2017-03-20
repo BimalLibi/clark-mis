@@ -18,6 +18,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int sequenceNumber { get; set; }
         public DateTime plannedDate { get; set; }
         public string currentStation { get; set; }
+        public string ProjectNumber { get; set; }
 
         public IEnumerable<StationDTO> stations { get; set; }
     }
