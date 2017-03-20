@@ -288,7 +288,7 @@ td.fixed-content {
 .dataTables_info,
 .dataTables_filter {
     display: inline-block;
-  color: rgb(255, 255, 255);
+  color: rgb(62, 58, 58);/*rgb(255, 255, 255);*/
 }
 
 .dataTables_info {
