@@ -742,8 +742,6 @@
 
             var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals);
             initializeLineDataSource(offlineGoalsApp, pageSize);
-
-            console.log(monthGoals.plannedSet);
        
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",

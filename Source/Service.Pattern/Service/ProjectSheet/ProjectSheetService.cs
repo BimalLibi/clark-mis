@@ -328,13 +328,16 @@ namespace Service.Pattern.Service
                          orderNumber = 0
                      });
 
-            var query = (from x in
+            var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                         join x in
                              (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
                               //where pssL.Station.ProcessingStageId != lastStationId.Id
                               group pssL by pssL.ProjectSheetId
                                   into groups
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
-                         join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
+                             on pss.ProjectSheetId equals x.ProjectSheetId
+                             into joined
+                         from j in joined.DefaultIfEmpty()
                          where
                              DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == setStationId
@@ -345,10 +348,10 @@ namespace Service.Pattern.Service
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
-                             currentStation = x.Station.Caption,
+                             currentStation = j.Station.Caption,
                              //pss.ProjectSheetId,
                              stations =
-                             (x.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
                              {
                                  name = st.ProcessingStage.Name,
                                  status = st.ScanStatus.Name,
@@ -356,7 +359,7 @@ namespace Service.Pattern.Service
                                  orderNumber = st.ProcessingStage.SequenceNumber
                              }).Concat(
                                  (from a in c
-                                  where !(x.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                  where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                    .Contains(a.name)
                                   select a)
                              )).Where(y => y.name != "Completed Station")
@@ -381,13 +384,16 @@ namespace Service.Pattern.Service
                          orderNumber = 4
                      });
 
-            var query = (from x in
+            var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                         join x in
                              (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
                               //where pssL.Station.ProcessingStageId != lastStationId.Id
                               group pssL by pssL.ProjectSheetId
                                   into groups
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
-                         join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
+                             on pss.ProjectSheetId equals x.ProjectSheetId
+                             into joined
+                         from j in joined.DefaultIfEmpty()
                          where
                              DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == offlineStationId
@@ -399,9 +405,9 @@ namespace Service.Pattern.Service
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedOfflineDate.Value,
                              //pss.ProjectSheetId,
-                             currentStation = x.Station.Caption,
+                             currentStation = j.Station.Caption,
                              stations =
-                             (x.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
                              {
                                  name = st.ProcessingStage.Name,
                                  status = st.ScanStatus.Name,
@@ -409,7 +415,7 @@ namespace Service.Pattern.Service
                                  orderNumber = st.ProcessingStage.SequenceNumber
                              }).Concat(
                                  (from a in c
-                                  where !(x.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                  where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                    .Contains(a.name)
                                   select a)
                              )).Where(y => y.name != "Completed Station")
