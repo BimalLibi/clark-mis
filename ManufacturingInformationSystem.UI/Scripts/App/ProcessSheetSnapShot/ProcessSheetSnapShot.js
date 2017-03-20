@@ -561,17 +561,17 @@
     }
 
     $(function () {
-        var pageSize = 7;
+        var pageSize = 6;
         var pageIndex = 1;
         var totalPages = 1;
 
         var pageIndexOffline = 1;
         var totalPagesOffline = 1;
-
+        
         var setGoals = loadSetGoals();
         var offlineGoals = loadOfflineGoals();
-
         var monthGoals = loadMonthGoals();
+        
 
         $("a").on("click", function () {
             i = 999;
@@ -1032,11 +1032,11 @@
             initializeLineDataSource(setGoalsApp, pageSize);
             pageIndex = 1;
 
-            $("#monthly-goals").velocity("transition.slideLeftOut", {
+            $("#monthly-goals").velocity("transition.fadeOut", {
                 duration: PAGE_TRANSITION_DURATION,
                 complete: function () {
                     resetMonthGoalAnimation();
-                    $("#planned-set-goals").velocity("transition.slideRightIn", {
+                    $("#planned-set-goals").velocity("transition.fadeIn", {
                         duration: PAGE_TRANSITION_DURATION,
                         complete: function () {
                             animateGoalPercent(setGoalsApp.hvlineAchievedPercent, 0, setGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
@@ -1053,11 +1053,11 @@
             initializeLineDataSource(offlineGoalsApp, pageSize);
             pageIndexOffline = 1;
 
-            $("#planned-set-goals").velocity("transition.slideLeftOut", {
+            $("#planned-set-goals").velocity("transition.fadeOut", {
                 duration: PAGE_TRANSITION_DURATION,
                 complete: function () {
                     resetSetGoalAnimation();
-                    $("#planned-offline-goals").velocity("transition.slideRightIn", {
+                    $("#planned-offline-goals").velocity("transition.fadeIn", {
                         duration: PAGE_TRANSITION_DURATION,
                         complete: function () {
                             animateGoalPercent(offlineGoalsApp.hvlineAchievedPercent, 0, offlineGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
@@ -1071,11 +1071,11 @@
         }
 
         function initMonthGoalAnimation() {
-            $("#planned-offline-goals").velocity("transition.slideLeftOut", {
+            $("#planned-offline-goals").velocity("transition.fadeOut", {
                 duration: PAGE_TRANSITION_DURATION,
                 complete: function () {
                     resetOfflineGoalAnimation();
-                    $("#monthly-goals").velocity("transition.slideRightIn", {
+                    $("#monthly-goals").velocity("transition.fadeIn", {
                         duration: PAGE_TRANSITION_DURATION,
                         complete: function () {
                             runMonthGoalAnimation();
