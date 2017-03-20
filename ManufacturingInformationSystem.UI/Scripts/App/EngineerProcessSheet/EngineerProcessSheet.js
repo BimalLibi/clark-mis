@@ -25,7 +25,7 @@ window.app.engineerProjectSheet = (function ($) {
             var url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
             fnGetData(url, projectSheetId);
         });
-        $(document).on('click', '#refreshVariantOptions', function (e) {
+        $(document).on('click', '#refreshVariantOption', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
