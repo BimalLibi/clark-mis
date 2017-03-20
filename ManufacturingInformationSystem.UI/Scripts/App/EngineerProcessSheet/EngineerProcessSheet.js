@@ -13,6 +13,24 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '.lists li', fnDetail);
         $(document).on('click', '#back', fnBack);
         $(document).on('click', '#detail-planned-goals .list-title', fnLoadData);
+        $(document).on('click', '#refreshPickList', function (e) {
+            e.preventDefault();
+            var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+            var url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
+            fnGetData(url, projectSheetId);
+        });
+        $(document).on('click', '#refreshCBOM', function (e) {
+            e.preventDefault();
+            var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+            var url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
+            fnGetData(url, projectSheetId);
+        });
+        $(document).on('click', '#refreshVariantOptions', function (e) {
+            e.preventDefault();
+            var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+            var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
+            fnGetData(url, projectSheetId);
+        });
     },
     fnLoadData = function (e) {
         e.preventDefault();
@@ -28,6 +46,9 @@ window.app.engineerProjectSheet = (function ($) {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
         }
 
+        fnGetData(url, projectSheetId);
+    },
+    fnGetData = function (url, projectSheetId) {
         $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
