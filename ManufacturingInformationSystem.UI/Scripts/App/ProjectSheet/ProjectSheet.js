@@ -48,6 +48,13 @@ window.app.projectSheet = (function ($) {
             e.preventDefault();
             refreshGrid();
         });
+
+        $(document).keypress(function (e) {
+            if (e.which == 13) {
+                //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
+                fnSearch();
+            }
+        });
     },
 
     initUI = function () {
@@ -56,6 +63,8 @@ window.app.projectSheet = (function ($) {
             //beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
+
+        
 
         $('#truckModel').select2({
             placeholder: "Select Truck Model",
@@ -91,9 +100,7 @@ window.app.projectSheet = (function ($) {
         });
 
     },
-    fnSearch = function (e) {
-            e.preventDefault();
-
+    fnSearch = function () {
             var params = {};
 
             params.dateType = $('#dateType').val();

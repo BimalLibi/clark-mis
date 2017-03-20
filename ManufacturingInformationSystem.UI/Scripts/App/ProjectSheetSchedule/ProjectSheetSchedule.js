@@ -198,7 +198,7 @@ window.app.ProjectSheetSchedule = (function ($) {
                         });
                     }
                 }
-                return iStart + " to " + iEnd;
+                return "Showing <b> " + iStart + " to " + iEnd + " </b> of " + iTotal + " entries";
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
