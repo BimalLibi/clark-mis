@@ -336,7 +336,7 @@ namespace Service.Pattern.Service
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
                          join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
                          where
-                             //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == setStationId
                          select new ProjectGoals()
                          {
@@ -389,7 +389,7 @@ namespace Service.Pattern.Service
                                   select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
                          join pss in _projectSheetScheduleRepository.TableAsNoTracking on x.ProjectSheetId equals pss.ProjectSheetId
                          where
-                             //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == offlineStationId
                          select new ProjectGoals()
                          {
