@@ -58,11 +58,11 @@ window.app.projectSheet = (function ($) {
         });
 
         $('#truckModel').select2({
-            placeholder: "Select Truck Models",
+            placeholder: "Select Truck Model",
             width: "100%"
         });
         $('#station').select2({
-            placeholder: "Select Stations",
+            placeholder: "Select Station",
             width: "100%"
         });
         var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null }
