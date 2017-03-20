@@ -1049,6 +1049,16 @@
                                 $.Velocity.RunSequence(val.sequence);
                             }
                         });
+                    } else {
+                        $("#planned-set-goals").velocity({
+                            properties: {
+                                opacity: 1
+                            },
+                            options: {
+                                delay: SCREEN_PAUSE_DURATION,
+                                complete: runSetGoalAnimation
+                            }
+                        });
                     }
                 });
                 pageIndex++;
@@ -1087,6 +1097,16 @@
                         $(setGoalAnimationSequence).each(function (index, val) {
                             if (val.sequence.length > 0) {
                                 $.Velocity.RunSequence(val.sequence);
+                            }
+                        });
+                    } else {
+                        $("#planned-offline-goals").velocity({
+                            properties: {
+                                opacity: 1
+                            },
+                            options: {
+                                delay: SCREEN_PAUSE_DURATION,
+                                complete: runOfflineGoalAnimation
                             }
                         });
                     }
