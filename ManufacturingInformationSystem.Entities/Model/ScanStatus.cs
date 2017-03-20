@@ -26,7 +26,7 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         public bool IsActive { get; set; }
 
-        [StringLength(10)]
+        [StringLength(20)]
         public string ColorCode { get; set; }
 
         [ForeignKey("CreatedByUser")]

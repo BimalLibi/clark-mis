@@ -204,6 +204,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\EngineerProcessSheetSnapShotController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProcessSheetSnapShotController.cs" />
     <Compile Include="Controllers\ProjectSheetController.cs" />
@@ -1104,6 +1105,8 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\imageUpload.js" />
+    <Content Include="Scripts\App\EngineerProcessSheet\EngineerProcessSheet.js" />
+    <Content Include="Scripts\App\ProcessSheetSnapShot\ProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\ProjectSheetSchedule\ProjectSheetSchedule.js" />
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\Scan\main.js" />
@@ -1642,6 +1645,7 @@
     <Content Include="Views\ProjectSheetSchedule\Index.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_Layout-Dashboard.cshtml" />
+    <Content Include="Views\ProcessSheetSnapShot\VelocityIndex.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

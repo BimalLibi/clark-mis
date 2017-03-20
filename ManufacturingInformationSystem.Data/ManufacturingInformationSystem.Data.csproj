@@ -128,6 +128,10 @@
     <Compile Include="Migrations\201703100656458_UpdateTbllProjectSheetScanSnapShot.Designer.cs">
       <DependentUpon>201703100656458_UpdateTbllProjectSheetScanSnapShot.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703200637406_ChangeInScanStatusColumn.cs" />
+    <Compile Include="Migrations\201703200637406_ChangeInScanStatusColumn.Designer.cs">
+      <DependentUpon>201703200637406_ChangeInScanStatusColumn.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -201,6 +205,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703100656458_UpdateTbllProjectSheetScanSnapShot.resx">
       <DependentUpon>201703100656458_UpdateTbllProjectSheetScanSnapShot.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703200637406_ChangeInScanStatusColumn.resx">
+      <DependentUpon>201703200637406_ChangeInScanStatusColumn.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

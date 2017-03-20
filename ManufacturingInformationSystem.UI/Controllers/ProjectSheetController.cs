@@ -687,65 +687,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #endregion
 
-        #region Goals
-        public JsonResult GetPlannedSetGoals()
-        {
-            try
-            {
-                var result = _projectSheetService.GetPlannedSetGoals();
-                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
-
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        public JsonResult GetPlannedOfflineGoals()
-        {
-            try
-            {
-                var result = _projectSheetService.GetPlannedOfflineGoals();
-                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
-
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-
-        public JsonResult GetMonthlySetGoals()
-        {
-            try
-            {
-                var result = _projectSheetService.GetMonthlySetGoals();
-                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
-
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        public JsonResult GetMonthlyOfflineGoals()
-        {
-            try
-            {
-                var result = _projectSheetService.GetMonthlyOfflineGoals();
-                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
-
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        #endregion
+        
 
         #region ExportToExcel
 
