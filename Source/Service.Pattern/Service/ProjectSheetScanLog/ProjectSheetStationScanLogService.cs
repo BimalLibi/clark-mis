@@ -28,7 +28,6 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetScanLogCommentReasonRepository _projectSheetScanLogCommentReasonRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepository;
-        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
 
         public ProjectSheetStationScanLogService(
             IUnitOfWorkAsync unitOfWork,

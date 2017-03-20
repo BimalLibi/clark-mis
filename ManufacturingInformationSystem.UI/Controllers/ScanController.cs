@@ -1,4 +1,7 @@
-﻿using Repository.Pattern.Infrastructure.Core;
+﻿using ManufacturingInformationSystem.Entities.Model;
+using ManufacturingInformationSystem.UI.HubCollection;
+using Newtonsoft.Json;
+using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
@@ -20,6 +23,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStationService _stationService;
+
+        private MessageNotification notificationService;
         public ScanController(IAuthenticationHelper authenticationHelper,
             IUserManagementService userManagementService,
             ISendEmailService sendEmailService,
@@ -35,11 +40,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _blacklistPasscodeService = blacklistPasscodeService;
             _projectSheetService = projectSheetService;
             _stationService = stationService;
+            this.notificationService = MessageNotification.Instance;
         }
         //
         // GET: /Scan/
         public ActionResult Index()
         {
+           
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
@@ -101,11 +108,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (user.Id != Guid.Empty || user != null)
             {
-                bool result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
-                if (!result)
+                var result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
+                if (!result.Output)
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
                 }
+
+                var goals = JsonConvert.DeserializeObject<ProjectGoals>(result.Data);
+                var monthlySetGoals= _projectSheetService.GetMonthlySetGoals();
+                var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                notificationService.BroadcastStationChangeEvent(goals,monthlySetGoals,monthlyOfflineGoals);
             }
             else
             {

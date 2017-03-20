@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
+using Newtonsoft.Json;
 
 namespace Service.Pattern.Service
 {
@@ -30,6 +31,8 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
         private readonly IScanStatusRepository _scanStatusRepo;
         private readonly IProcessingStageRepository _processStageRepo;
+
+        
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -75,18 +78,16 @@ namespace Service.Pattern.Service
             return exist;
         }
 
-        public bool SubmitScan(string barCode, string barcodeNumber, Guid userId)
+        public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
         {
-            bool exist = false;
+            //bool exist = false;
+            var result = new ValidationDTO();
+            result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
             var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
             if (query != null)
             {
-                var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                if (data.Output)
-                {
-                    exist = true;
-                }
+                result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
                 //if (query.ProcessingStage.Name == "Set Station")
                 //{
                 //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
@@ -120,8 +121,7 @@ namespace Service.Pattern.Service
                 //    }
                 //}
             }
-
-            return exist;
+            return result;
         }
 
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
@@ -249,7 +249,46 @@ namespace Service.Pattern.Service
                     result.Message = "The process cannot be continued because of error.";
                     return result;
                 }
+
+                //signalR
+
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+                     select new StationDTO()
+                     {
+                         name = x.Name,
+                         status = "NoAction",
+                         color = "",
+                         orderNumber = 0
+                     });
+
+                var _goals = new ProjectGoals()
+                           {
+                               name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,
+                               classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                               model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                               sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                               plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
+                               currentStation = objProjectSheetStationScanLog.Station.Caption,
+                               ProjectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                               //pss.ProjectSheetId,
+                               stations =
+                               (objProjectSheetStationScanLog.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                               {
+                                   name = st.ProcessingStage.Name,
+                                   status = st.ScanStatus.Name,
+                                   color = st.ScanStatus.ColorCode,
+                                   orderNumber = st.ProcessingStage.SequenceNumber
+                               }).Concat(
+                                   (from a in c
+                                    where !(objProjectSheetStationScanLog.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                     .Contains(a.name)
+                                    select a)
+                               )).Where(y => y.name != "Completed Station")
+                           };
+
                 result.Message = "Station Successfully Updated";
+                result.Data = JsonConvert.SerializeObject(_goals);
+               
                 return result;
             }
             catch (DbUpdateException ex)

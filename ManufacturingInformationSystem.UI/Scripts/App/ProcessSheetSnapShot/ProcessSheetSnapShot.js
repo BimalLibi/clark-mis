@@ -8,45 +8,45 @@
         var setGoals = [];
         setGoals = data;
 
-         //for (var i = 0; i < data.length; i++) {
+        //for (var i = 0; i < data.length; i++) {
  
-             //setGoals.push(data[i]);
-             //setGoals.push({
-             //    name: "HV Line",
-             //    classLine: "hvline",
-             //    projectNumber: "13700" + i,
-             //    model: 'TMX12',
-             //    sequenceNumber: i,
-             //    plannedDate: 1,
-             //    currentStation: i % 3 == 0 ? "Completed" : "Set",
-             //    stations: [
-             //        {
-             //            name: 'Set Station',
-             //            status: 'InProcess',
-             //            color: 'status-green',
-             //            orderNumber: 1
-             //        },
-             //        {
-             //            name: 'Offline Station',
-             //            status: 'NoAction',
-             //            color: i % 3 == 0 ? 'status-orange' : '',
-             //            orderNumber: 2
-             //        },
-             //        {
-             //            name: 'QA Station',
-             //            status: 'NoAction',
-             //            color: i % 2 == 0 ? 'status-red' : '',
-             //            orderNumber: 3
-             //        },
-             //        {
-             //            name: 'Completion Station',
-             //            status: 'NoAction',
-             //            color: '',
-             //            orderNumber: 4
-             //        }
-             //    ]
-             //});
-         //}
+        //setGoals.push(data[i]);
+        //setGoals.push({
+        //    name: "HV Line",
+        //    classLine: "hvline",
+        //    projectNumber: "13700" + i,
+        //    model: 'TMX12',
+        //    sequenceNumber: i,
+        //    plannedDate: 1,
+        //    currentStation: i % 3 == 0 ? "Completed" : "Set",
+        //    stations: [
+        //        {
+        //            name: 'Set Station',
+        //            status: 'InProcess',
+        //            color: 'status-green',
+        //            orderNumber: 1
+        //        },
+        //        {
+        //            name: 'Offline Station',
+        //            status: 'NoAction',
+        //            color: i % 3 == 0 ? 'status-orange' : '',
+        //            orderNumber: 2
+        //        },
+        //        {
+        //            name: 'QA Station',
+        //            status: 'NoAction',
+        //            color: i % 2 == 0 ? 'status-red' : '',
+        //            orderNumber: 3
+        //        },
+        //        {
+        //            name: 'Completion Station',
+        //            status: 'NoAction',
+        //            color: '',
+        //            orderNumber: 4
+        //        }
+        //    ]
+        //});
+        //}
 
         /* for (var i = 0; i <= 14; i++) {
              setGoals.push({
@@ -304,6 +304,16 @@
             return rv;
         }, {});
     }
+
+    var ticker = $.connection.messageNotification;
+    $.extend(ticker.client, {
+        broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {
+            console.log("a");
+        }
+    });
+    $.connection.hub.start();
+
+
 
     var dateValueObject = {
         dateValue: moment().format("MMM DD, YYYY").toUpperCase(),
@@ -594,6 +604,10 @@
         });
     };
 
+
+
+
+
     $(function () {
         var pageSize = 6;
         var pageIndex = 1;
@@ -732,17 +746,17 @@
             }
 
             if (monthlySetGoals[0].success && monthlyOfflineGoals[0].success) {
-                monthGoals= loadMonthGoals(monthlySetGoals[0].data, monthlyOfflineGoals[0].data);
+                monthGoals = loadMonthGoals(monthlySetGoals[0].data, monthlyOfflineGoals[0].data);
             }
 
-            
+
             var setGoalsApp = createVueInstance("#planned-set-goals", setGoals);
             initializeLineDataSource(setGoalsApp, pageSize);
 
 
             var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals);
             initializeLineDataSource(offlineGoalsApp, pageSize);
-       
+
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
                 data: {
@@ -756,7 +770,7 @@
                     },
                     hvLineSetCompleted: function () {
                         return this.monthGoals.plannedSet.filter(function (el) {
-                            
+
                             return el["className"] === "hvline";
                         })[0].completed;
                     },
@@ -845,328 +859,332 @@
                 }
 
             });
-       
-
-        function renderSetGoalsElement() {
-            var startIndex = pageSize * (pageIndex - 1);
-            var endIndex = startIndex + pageSize - 1;
-            var setGoalsLocal = setGoals;
-            totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
-
-            if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
-                totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
-            }
-
-            if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPages) {
-                totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
-            }
-
-            if (totalPages % pageSize == 0) {
-                totalPages = totalPages / pageSize;
-            } else {
-                totalPages = parseInt(totalPages / pageSize) + 1;
-            }
-
-            var setGoalsLineWise = [];
-            setGoalsLineWise.push({
-                lineName: "hvline",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
-
-            setGoalsLineWise.push({
-                lineName: "lvline",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
-
-            setGoalsLineWise.push({
-                lineName: "class3line",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
 
 
-            $(setGoalsLineWise).each(function (index, val) {
-                if (val.items.length > 0) {
-                    //$("#set-goal ." + val.lineName + " ul").empty();
-                    var linePropertyName = val.lineName + "DataSource";
-                    var iLength = val.items.length;
-                    var pageEvenOrOdd = (pageIndex + 1) % 2;
-                    for (var j = 0; j < iLength; j++) {
-                        var i = 0;
-                        if (pageEvenOrOdd != 0) {
-                            i = j * 2;
-                        } else {
-                            i = j * 2 + 1;
-                        }
-                        setGoalsApp.plannedGoals[linePropertyName][i].name = val.items[j].name;
-                        setGoalsApp.plannedGoals[linePropertyName][i].classLine = val.items[j].classLine;
-                        setGoalsApp.plannedGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
-                        setGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
-                        setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
-                        setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
-                        setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
-                    }
+            function renderSetGoalsElement() {
+                var startIndex = pageSize * (pageIndex - 1);
+                var endIndex = startIndex + pageSize - 1;
+                var setGoalsLocal = setGoals;
+                totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
+
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
+                    totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
                 }
-                //$(val.items).each(function (ii, vv) {
-                //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
-                //})
-            });
-        }
 
-        function renderOfflineGoalsElement() {
-            var startIndex = pageSize * (pageIndexOffline - 1);
-            var endIndex = startIndex + pageSize - 1;
-            var setGoalsLocal = offlineGoals;
-            totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
-
-            if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
-                totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
-            }
-
-            if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPagesOffline) {
-                totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
-            }
-
-            if (totalPagesOffline % pageSize == 0) {
-                totalPagesOffline = totalPagesOffline / pageSize;
-            } else {
-                totalPagesOffline = parseInt(totalPagesOffline / pageSize) + 1;
-            }
-
-            var setGoalsLineWise = [];
-            setGoalsLineWise.push({
-                lineName: "hvline",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
-
-            setGoalsLineWise.push({
-                lineName: "lvline",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
-
-            setGoalsLineWise.push({
-                lineName: "class3line",
-                items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
-                    return i >= startIndex && i <= endIndex;
-                })
-            });
-
-
-            $(setGoalsLineWise).each(function (index, val) {
-                if (val.items.length > 0) {
-                    //$("#set-goal ." + val.lineName + " ul").empty();
-                    var linePropertyName = val.lineName + "DataSource";
-                    var iLength = val.items.length;
-                    var pageEvenOrOdd = (pageIndexOffline + 1) % 2;
-                    for (var j = 0; j < iLength; j++) {
-                        var i = 0;
-                        if (pageEvenOrOdd != 0) {
-                            i = j * 2;
-                        } else {
-                            i = j * 2 + 1;
-                        }
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].name = val.items[j].name;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].classLine = val.items[j].classLine;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
-                        offlineGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
-                    }
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPages) {
+                    totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
                 }
-            });
 
-        }
+                if (totalPages % pageSize == 0) {
+                    totalPages = totalPages / pageSize;
+                } else {
+                    totalPages = parseInt(totalPages / pageSize) + 1;
+                }
 
-        function renderMonthGoalsElement() {
-
-        }
-
-
-        function runSetGoalAnimation() {
-            renderSetGoalsElement();
-            if (pageIndex > totalPages) {
-                initOfflineGoalAnimation();
-                return;
-            }
-            setTimeout(function () {
-                var setGoalAnimationSequence = [];
-
-                $("#planned-set-goals .listing-wrapper").each(function (index, val) {
-                    var lineSequence = [];
-                    $(val).find("ul>li>div.card").each(function (ii, vv) {
-                        if ($(vv).find("input[type=hidden][value=1]").val() == 1) {
-                            $(vv).find("input[type=hidden][value=1]").val(0);
-                            lineSequence.push({ elements: vv, properties: { rotateX: "+=180" }, options: { duration: PROJECT_ITEM_ANIMATION_DURATION } });
-                        }
-                    });
-
-                    setGoalAnimationSequence.push({
-                        sequence: lineSequence,
-                        itemCount: lineSequence.length
-                    });
+                var setGoalsLineWise = [];
+                setGoalsLineWise.push({
+                    lineName: "hvline",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
                 });
 
-                var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
-                if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
-                    //sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
-                    sortedSetGoalAnimationSequence[0].sequence.push(
-                        { elements: $("#planned-set-goals"), properties: { opacity: 1 }, options: { delay: SCREEN_PAUSE_DURATION, complete: runSetGoalAnimation } }
-                    );
-                    $(setGoalAnimationSequence).each(function (index, val) {
-                        if (val.sequence.length > 0) {
-                            $.Velocity.RunSequence(val.sequence);
-                        }
-                    });
-                }
-            });
-            pageIndex++;
-        }
-
-        function runOfflineGoalAnimation() {
-            renderOfflineGoalsElement();
-            if (pageIndexOffline > totalPages) {
-                initMonthGoalAnimation();
-                return;
-            }
-            setTimeout(function () {
-                var setGoalAnimationSequence = [];
-
-                $("#planned-offline-goals .listing-wrapper").each(function (index, val) {
-                    var lineSequence = [];
-                    $(val).find("ul>li>div.card").each(function (ii, vv) {
-                        if ($(vv).find("input[type=hidden][value=1]").val() == 1) {
-                            $(vv).find("input[type=hidden][value=1]").val(0);
-                            lineSequence.push({ elements: vv, properties: { rotateX: "+=180" }, options: { duration: PROJECT_ITEM_ANIMATION_DURATION } });
-                        }
-                    });
-
-                    setGoalAnimationSequence.push({
-                        sequence: lineSequence,
-                        itemCount: lineSequence.length
-                    });
+                setGoalsLineWise.push({
+                    lineName: "lvline",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
                 });
 
-                var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
-                if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
-                    //sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
-                    sortedSetGoalAnimationSequence[0].sequence.push(
-                        { elements: $("#planned-offline-goals"), properties: { opacity: 1 }, options: { delay: SCREEN_PAUSE_DURATION, complete: runOfflineGoalAnimation } }
-                    );
-                    $(setGoalAnimationSequence).each(function (index, val) {
-                        if (val.sequence.length > 0) {
-                            $.Velocity.RunSequence(val.sequence);
+                setGoalsLineWise.push({
+                    lineName: "class3line",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
+                });
+
+
+                $(setGoalsLineWise).each(function (index, val) {
+                    if (val.items.length > 0) {
+                        //$("#set-goal ." + val.lineName + " ul").empty();
+                        var linePropertyName = val.lineName + "DataSource";
+                        var iLength = val.items.length;
+                        var pageEvenOrOdd = (pageIndex + 1) % 2;
+                        for (var j = 0; j < iLength; j++) {
+                            var i = 0;
+                            if (pageEvenOrOdd != 0) {
+                                i = j * 2;
+                            } else {
+                                i = j * 2 + 1;
+                            }
+                            setGoalsApp.plannedGoals[linePropertyName][i].name = val.items[j].name;
+                            setGoalsApp.plannedGoals[linePropertyName][i].classLine = val.items[j].classLine;
+                            setGoalsApp.plannedGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
+                            setGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
+                            setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
+                            setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                            setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
+                            setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
+                            setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
+                            setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
+                            setGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
                         }
-                    });
+                    }
+                    //$(val.items).each(function (ii, vv) {
+                    //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
+                    //})
+                });
+            }
+
+            function renderOfflineGoalsElement() {
+                var startIndex = pageSize * (pageIndexOffline - 1);
+                var endIndex = startIndex + pageSize - 1;
+                var setGoalsLocal = offlineGoals;
+                totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
+
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
+                    totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
                 }
-            });
-            pageIndexOffline++;
-        }
 
-        function runMonthGoalAnimation() {
-            $("#monthly-goals")
-                .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION })
-                .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION, complete: initSetGoalAnimation });
-        }
+                if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPagesOffline) {
+                    totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
+                }
+
+                if (totalPagesOffline % pageSize == 0) {
+                    totalPagesOffline = totalPagesOffline / pageSize;
+                } else {
+                    totalPagesOffline = parseInt(totalPagesOffline / pageSize) + 1;
+                }
+
+                var setGoalsLineWise = [];
+                setGoalsLineWise.push({
+                    lineName: "hvline",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
+                });
+
+                setGoalsLineWise.push({
+                    lineName: "lvline",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
+                });
+
+                setGoalsLineWise.push({
+                    lineName: "class3line",
+                    items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+                        return i >= startIndex && i <= endIndex;
+                    })
+                });
 
 
-        function initSetGoalAnimation() {
-            initializeLineDataSource(setGoalsApp, pageSize);
-            pageIndex = 1;
-
-            $("#monthly-goals").velocity("transition.fadeOut", {
-                duration: PAGE_TRANSITION_DURATION,
-                complete: function () {
-                    resetMonthGoalAnimation();
-                    $("#planned-set-goals").velocity("transition.fadeIn", {
-                        duration: PAGE_TRANSITION_DURATION,
-                        complete: function () {
-                            animateGoalPercent(setGoalsApp.hvlineAchievedPercent, 0, setGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            animateGoalPercent(setGoalsApp.lvlineAchievedPercent, 0, setGoalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            animateGoalPercent(setGoalsApp.class3lineAchievedPercent, 0, setGoalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            runSetGoalAnimation();
+                $(setGoalsLineWise).each(function (index, val) {
+                    if (val.items.length > 0) {
+                        //$("#set-goal ." + val.lineName + " ul").empty();
+                        var linePropertyName = val.lineName + "DataSource";
+                        var iLength = val.items.length;
+                        var pageEvenOrOdd = (pageIndexOffline + 1) % 2;
+                        for (var j = 0; j < iLength; j++) {
+                            var i = 0;
+                            if (pageEvenOrOdd != 0) {
+                                i = j * 2;
+                            } else {
+                                i = j * 2 + 1;
+                            }
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].name = val.items[j].name;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].classLine = val.items[j].classLine;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
+                            offlineGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
                         }
-                    });
+                    }
+                });
+
+            }
+
+            function renderMonthGoalsElement() {
+
+            }
+
+
+            function runSetGoalAnimation() {
+                renderSetGoalsElement();
+                if (pageIndex > totalPages) {
+                    initOfflineGoalAnimation();
+                    return;
                 }
-            });
-        }
+                setTimeout(function () {
+                    var setGoalAnimationSequence = [];
 
-        function initOfflineGoalAnimation() {
-            initializeLineDataSource(offlineGoalsApp, pageSize);
-            pageIndexOffline = 1;
+                    $("#planned-set-goals .listing-wrapper").each(function (index, val) {
+                        var lineSequence = [];
+                        $(val).find("ul>li>div.card").each(function (ii, vv) {
+                            if ($(vv).find("input[type=hidden][value=1]").val() == 1) {
+                                $(vv).find("input[type=hidden][value=1]").val(0);
+                                lineSequence.push({ elements: vv, properties: { rotateX: "+=180" }, options: { duration: PROJECT_ITEM_ANIMATION_DURATION } });
+                            }
+                        });
 
-            $("#planned-set-goals").velocity("transition.fadeOut", {
-                duration: PAGE_TRANSITION_DURATION,
-                complete: function () {
-                    resetSetGoalAnimation();
-                    $("#planned-offline-goals").velocity("transition.fadeIn", {
-                        duration: PAGE_TRANSITION_DURATION,
-                        complete: function () {
-                            animateGoalPercent(offlineGoalsApp.hvlineAchievedPercent, 0, offlineGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            animateGoalPercent(offlineGoalsApp.lvlineAchievedPercent, 0, offlineGoalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            animateGoalPercent(offlineGoalsApp.class3lineAchievedPercent, 0, offlineGoalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                            runOfflineGoalAnimation();
-                        }
+                        setGoalAnimationSequence.push({
+                            sequence: lineSequence,
+                            itemCount: lineSequence.length
+                        });
                     });
-                }
-            });
-        }
 
-        function initMonthGoalAnimation() {
-            $("#planned-offline-goals").velocity("transition.fadeOut", {
-                duration: PAGE_TRANSITION_DURATION,
-                complete: function () {
-                    resetOfflineGoalAnimation();
-                    $("#monthly-goals").velocity("transition.fadeIn", {
-                        duration: PAGE_TRANSITION_DURATION,
-                        complete: function () {
-                            runMonthGoalAnimation();
-                        }
+                    var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
+                    if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
+                        //sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
+                        sortedSetGoalAnimationSequence[0].sequence.push(
+                            { elements: $("#planned-set-goals"), properties: { opacity: 1 }, options: { delay: SCREEN_PAUSE_DURATION, complete: runSetGoalAnimation } }
+                        );
+                        $(setGoalAnimationSequence).each(function (index, val) {
+                            if (val.sequence.length > 0) {
+                                $.Velocity.RunSequence(val.sequence);
+                            }
+                        });
+                    }
+                });
+                pageIndex++;
+            }
+
+            function runOfflineGoalAnimation() {
+                renderOfflineGoalsElement();
+                if (pageIndexOffline > totalPages) {
+                    initMonthGoalAnimation();
+                    return;
+                }
+                setTimeout(function () {
+                    var setGoalAnimationSequence = [];
+
+                    $("#planned-offline-goals .listing-wrapper").each(function (index, val) {
+                        var lineSequence = [];
+                        $(val).find("ul>li>div.card").each(function (ii, vv) {
+                            if ($(vv).find("input[type=hidden][value=1]").val() == 1) {
+                                $(vv).find("input[type=hidden][value=1]").val(0);
+                                lineSequence.push({ elements: vv, properties: { rotateX: "+=180" }, options: { duration: PROJECT_ITEM_ANIMATION_DURATION } });
+                            }
+                        });
+
+                        setGoalAnimationSequence.push({
+                            sequence: lineSequence,
+                            itemCount: lineSequence.length
+                        });
                     });
-                }
-            });
-        }
+
+                    var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
+                    if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
+                        //sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
+                        sortedSetGoalAnimationSequence[0].sequence.push(
+                            { elements: $("#planned-offline-goals"), properties: { opacity: 1 }, options: { delay: SCREEN_PAUSE_DURATION, complete: runOfflineGoalAnimation } }
+                        );
+                        $(setGoalAnimationSequence).each(function (index, val) {
+                            if (val.sequence.length > 0) {
+                                $.Velocity.RunSequence(val.sequence);
+                            }
+                        });
+                    }
+                });
+                pageIndexOffline++;
+            }
+
+            function runMonthGoalAnimation() {
+                $("#monthly-goals")
+                    .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION })
+                    .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION, complete: initSetGoalAnimation });
+            }
 
 
-        function resetSetGoalAnimation() {
-            initializeLineDataSource(setGoalsApp, pageSize);
-            $("#planned-set-goals div.card").velocity({ rotateX: 0 });
-            setGoalsApp.animatedhvlineAchievedPercent = 0;
-            setGoalsApp.animatedlvlineAchievedPercent = 0;
-            setGoalsApp.animatedclass3lineAchievedPercent = 0;
-        }
+            function initSetGoalAnimation() {
+                initializeLineDataSource(setGoalsApp, pageSize);
+                pageIndex = 1;
 
-        function resetOfflineGoalAnimation() {
-            initializeLineDataSource(offlineGoalsApp, pageSize);
-            $("#planned-offline-goals div.card").velocity({ rotateX: 0 });
-            offlineGoalsApp.animatedhvlineAchievedPercent = 0;
-            offlineGoalsApp.animatedlvlineAchievedPercent = 0;
-            offlineGoalsApp.animatedclass3lineAchievedPercent = 0;
-        }
+                $("#monthly-goals").velocity("transition.fadeOut", {
+                    duration: PAGE_TRANSITION_DURATION,
+                    complete: function () {
+                        resetMonthGoalAnimation();
+                        $("#planned-set-goals").velocity("transition.fadeIn", {
+                            duration: PAGE_TRANSITION_DURATION,
+                            complete: function () {
+                                animateGoalPercent(setGoalsApp.hvlineAchievedPercent, 0, setGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                animateGoalPercent(setGoalsApp.lvlineAchievedPercent, 0, setGoalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                animateGoalPercent(setGoalsApp.class3lineAchievedPercent, 0, setGoalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                runSetGoalAnimation();
+                            }
+                        });
+                    }
+                });
+            }
 
-        function resetMonthGoalAnimation() {
+            function initOfflineGoalAnimation() {
+                initializeLineDataSource(offlineGoalsApp, pageSize);
+                pageIndexOffline = 1;
 
-        }
+                $("#planned-set-goals").velocity("transition.fadeOut", {
+                    duration: PAGE_TRANSITION_DURATION,
+                    complete: function () {
+                        resetSetGoalAnimation();
+                        $("#planned-offline-goals").velocity("transition.fadeIn", {
+                            duration: PAGE_TRANSITION_DURATION,
+                            complete: function () {
+                                animateGoalPercent(offlineGoalsApp.hvlineAchievedPercent, 0, offlineGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                animateGoalPercent(offlineGoalsApp.lvlineAchievedPercent, 0, offlineGoalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                animateGoalPercent(offlineGoalsApp.class3lineAchievedPercent, 0, offlineGoalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                                runOfflineGoalAnimation();
+                            }
+                        });
+                    }
+                });
+            }
+
+            function initMonthGoalAnimation() {
+                $("#planned-offline-goals").velocity("transition.fadeOut", {
+                    duration: PAGE_TRANSITION_DURATION,
+                    complete: function () {
+                        resetOfflineGoalAnimation();
+                        $("#monthly-goals").velocity("transition.fadeIn", {
+                            duration: PAGE_TRANSITION_DURATION,
+                            complete: function () {
+                                runMonthGoalAnimation();
+                            }
+                        });
+                    }
+                });
+            }
 
 
-        initSetGoalAnimation();
-        })
+            function resetSetGoalAnimation() {
+                initializeLineDataSource(setGoalsApp, pageSize);
+                $("#planned-set-goals div.card").velocity({ rotateX: 0 });
+                setGoalsApp.animatedhvlineAchievedPercent = 0;
+                setGoalsApp.animatedlvlineAchievedPercent = 0;
+                setGoalsApp.animatedclass3lineAchievedPercent = 0;
+            }
+
+            function resetOfflineGoalAnimation() {
+                initializeLineDataSource(offlineGoalsApp, pageSize);
+                $("#planned-offline-goals div.card").velocity({ rotateX: 0 });
+                offlineGoalsApp.animatedhvlineAchievedPercent = 0;
+                offlineGoalsApp.animatedlvlineAchievedPercent = 0;
+                offlineGoalsApp.animatedclass3lineAchievedPercent = 0;
+            }
+
+            function resetMonthGoalAnimation() {
+
+            }
+
+            initSetGoalAnimation();
+
+
+        });
+
+
+
     })
 }());

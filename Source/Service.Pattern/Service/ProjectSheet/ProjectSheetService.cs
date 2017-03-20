@@ -370,7 +370,6 @@ namespace Service.Pattern.Service
             return query;
         }
 
-
         public List<ProjectGoals> GetPlannedOfflineGoals()
         {
             var offlineStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Offline Station").Id;
@@ -422,9 +421,6 @@ namespace Service.Pattern.Service
                                   select a)
                              )).Where(y => y.name != "Completed Station")
                          }).ToList();
-
-
-
             return query;
         }
 

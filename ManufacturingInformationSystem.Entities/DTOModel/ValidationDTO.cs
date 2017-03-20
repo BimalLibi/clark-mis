@@ -13,5 +13,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool Output { get; set; }
         public bool IsModelError { get; set; }
         public Guid DataId { get; set; }
+        public string Data { get; set; }
     }
 }
