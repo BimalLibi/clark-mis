@@ -317,63 +317,70 @@ namespace Service.Pattern.Service
 
         public List<ProjectGoals> GetPlannedSetGoals()
         {
-            var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Set Station").Id;
-            //var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
-                     select new StationDTO()
-                     {
-                         name = x.Name,
-                         status = "NoAction",
-                         color = "",
-                         orderNumber = 0
-                     });
-
-            var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
-                         join x in
-                             (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
-                              //where pssL.Station.ProcessingStageId != lastStationId.Id
-                              group pssL by pssL.ProjectSheetId
-                                  into groups
-                                  select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
-                             on pss.ProjectSheetId equals x.ProjectSheetId
-                             into joined
-                         from j in joined.DefaultIfEmpty()
-                         where
-                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
-                         pss.ProcessingStageId == setStationId
-                         select new ProjectGoals()
+            try
+            {
+                var setStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Set Station").Id;
+                //var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+                         select new StationDTO()
                          {
-                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
-                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
-                             model = pss.ProjectSheet.TruckModel.Caption,
-                             sequenceNumber = pss.ProjectSheet.SequenceNumber,
-                             plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
-                             currentStation = j.Station.Caption,
-                             projectNumber=pss.ProjectSheet.ProjectNumber,
-                             //pss.ProjectSheetId,
-                             stations =
-                             (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             name = x.Name,
+                             status = "NoAction",
+                             color = "",
+                             orderNumber = 0
+                         });
+
+                var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                             join x in
+                                 (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                                  //where pssL.Station.ProcessingStageId != lastStationId.Id
+                                  group pssL by pssL.ProjectSheetId
+                                      into groups
+                                      select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
+                                 on pss.ProjectSheetId equals x.ProjectSheetId
+                                 into joined
+                             from j in joined.DefaultIfEmpty()
+                             where
+                                 //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                             pss.ProcessingStageId == setStationId
+                             select new ProjectGoals()
                              {
-                                 name = st.ProcessingStage.Name,
-                                 status = st.ScanStatus.Name,
-                                 color = st.ScanStatus.ColorCode,
-                                 orderNumber = st.ProcessingStage.SequenceNumber
-                             }).Concat(
-                                 (from a in c
-                                  where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
-                                   .Contains(a.name)
-                                  select a)
-                             )).Where(y => y.name != "Completed Station")
-                         }).ToList();
+                                 name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
+                                 classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                 model = pss.ProjectSheet.TruckModel.Caption,
+                                 sequenceNumber = pss.ProjectSheet.SequenceNumber,
+                                 plannedDate = pss.ProjectSheet.PlannedSetDate.HasValue?pss.ProjectSheet.PlannedSetDate.Value:DateTime.Now,
+                                 currentStation = j.Station.Caption,
+                                 projectNumber = pss.ProjectSheet.ProjectNumber,
+                                 //pss.ProjectSheetId,
+                                 stations =
+                                 (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                                 {
+                                     name = st.ProcessingStage.Name,
+                                     status = st.ScanStatus.Name,
+                                     color = st.ScanStatus.ColorCode,
+                                     orderNumber = st.ProcessingStage.SequenceNumber
+                                 }).Concat(
+                                     (from a in c
+                                      where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                       .Contains(a.name)
+                                      select a)
+                                 )).Where(y => y.name != "Completed Station")
+                             }).ToList();
 
 
-            return query;
+                return query;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
 
         public List<ProjectGoals> GetPlannedOfflineGoals()
         {
             var offlineStationId = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Offline Station").Id;
-            var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            //var lastStationId = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
 
                      select new StationDTO()
@@ -395,7 +402,7 @@ namespace Service.Pattern.Service
                              into joined
                          from j in joined.DefaultIfEmpty()
                          where
-                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                             //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == offlineStationId
                          select new ProjectGoals()
                          {

@@ -46,7 +46,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // GET: /Scan/
         public ActionResult Index()
         {
-           
+            //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+            //var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+            //notificationService.BroadcastStationChangeEvent(new ProjectGoals() { name="test"}, monthlySetGoals, monthlyOfflineGoals);
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
