@@ -79,10 +79,7 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label for="isActive">Is Active</label>
-                                    <div class="checkbox col-md-12">
-                                        <input type="checkbox" id="active" class="IsActive" style="margin-left:-12px" @isActive />
-                                        @Html.HiddenFor(q => q.IsActive)
-                                    </div>
+                                    <input type="checkbox" id="active" class="form-check IsActive" @isActive />
                                 </div>
                             </div>
                         </div>

@@ -543,7 +543,7 @@ td.fixed-content {
 {
   width: auto;
   display: block;
-  margin: 7px 5px;
+  margin: 7px 5px !important;
 }
 
 .table>tbody>tr>td{

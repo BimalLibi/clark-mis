@@ -10,7 +10,10 @@ window.app.truckModelCreate = (function ($) {
         initUI();
     },
     initEvent = function () {
-
+        $('#TruckModelCategory').select2({
+            placeholder: "Select a Category",
+            width: "100%"
+        });
     },
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);

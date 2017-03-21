@@ -10,7 +10,10 @@ window.app.StationCreate = (function ($) {
         initUI();
     },
     initEvent = function () {
-
+        $('#ProcessingStage').select2({
+            placeholder: "Select a Main Station",
+            width: "100%"
+        });
     },
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
