@@ -36,7 +36,7 @@
 header {
     width: 100%;
     position: relative;
-    padding: 4vh 9vh 9vh;
+    padding: 4vh 9vh 10vh;
     background-color: rgba(0, 0, 0, 0.1);
 }
 .logo {
@@ -48,7 +48,7 @@ header {
 header h1 {
     display: inline-block;
     position: absolute;
-    top: 44%;
+    top: 38%;
     left: 50%;
     padding: 0 2%;
     color: rgb(156, 255, 230);
@@ -83,15 +83,52 @@ header h1 {
 }
 /*===================== End Default Header =====================*/
 
+/*===================== Start BG =====================*/
+.bg-wrapper {
+    position: relative;
+    z-index: -1;
+}
+.bg-wrapper img {
+    position: absolute;    
+    opacity: .1;
+}
+.bg-1 {
+    left:0;
+    top: 0;
+}
+.bg-2 {
+    left: 4vh;
+    top: 18vh;
+}
+.bg-3 {
+    top: 0;
+    left: 55vh;
+}
+.bg-4 {
+    top: 0;
+    left: 55vh;
+}
+.bg-5 {
+    top: 8vh;
+    left: 89vh;
+}
+.bg-6 {
+    top: 0;
+    right: 0;
+}
+/*===================== End BG =====================*/
+
 /*===================== Start Planned Offline Goals =====================*/
 #planned-offline-goals {
     width: 100%;
     display: none;
+    position: relative;
     background-color: rgb(25, 25, 25);
     background-image: url("../img/PlannedSetGoals/bg-planned-offline-goals.jpg");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
+    z-index: 1;
 }
 /*===================== End Planned Offline Goals =====================*/
 
@@ -99,11 +136,15 @@ header h1 {
 #planned-set-goals {
     width: 100%;
     display: none;
+    position: relative;
     background-color: rgb(25, 25, 25);
-    background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
+    z-index: 1;
+}
+#planned-set-goals .head-title {
+    color: #00affe;
 }
 /*===================== End Planned Set Goals =====================*/
 
@@ -124,7 +165,7 @@ header h1 {
     padding-right: 2vh;
 }
 .list-title {
-    margin: -9vh 0 3.2vh;
+    margin: -9vh 0 5.2vh;
     font-size: 4vh;
     font-weight: 700;
     color: rgb(255, 255, 255);
@@ -132,7 +173,7 @@ header h1 {
     text-transform: uppercase;
 }
 .listing-wrapper ul {
-    margin: 0 0 3.4vh;
+    margin: 0 0 4.4vh;
     list-style: none;
 }
 .listing-wrapper ul li .card {
@@ -140,6 +181,11 @@ header h1 {
     width: 100%;
     display: block;
     padding: 1vh 1.5vh 1vh 2.4vh;
+    color: rgb(11, 11, 11);
+    font-size: 3.6vh;
+    font-weight: 700;
+}
+.listing-wrapper ul li .card div {
     border-bottom: 4px solid rgb(140, 139, 139);
     border-top: 4px solid rgb(255, 255, 255);
     background: rgb(235,235,236);
@@ -147,14 +193,11 @@ header h1 {
     background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
     background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
-    color: rgb(11, 11, 11);
-    font-size: 3.6vh;
-    font-weight: 700;
 }
-.listing-wrapper ul li:first-child .card {
+.listing-wrapper ul li:first-child .card div {
     border-top: none
 }
-.listing-wrapper ul li:last-child .card {
+.listing-wrapper ul li:last-child .card div {
     border-bottom: none
 }
 .listing-wrapper ul li span {
@@ -163,6 +206,11 @@ header h1 {
 }
 .listing-wrapper ul li > span {
     width: 70%;
+}
+.sequence-number {
+    display: inline-block;
+    margin: 0 2vh 0 0;
+    color: #064a69;
 }
 .status-group {
     width: 30% !important;
@@ -235,19 +283,19 @@ header h1 {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
+    box-shadow: -7px 7px 17px -5px rgba(0, 0, 0, 0.7);
     font-family: 'Fjalla One', sans-serif;
     font-size: 7vh;
 }
 .total-count {
-    border: 0.6vw solid rgb(27, 153, 246);
+    border: 0.65vw solid rgb(27, 153, 246);
 }
 .total-complete-count {
-    border: 0.6vw solid rgb(238, 110, 10);
+    border: 0.65vw solid #51c52c;
 }
 .total-count-pending-count {
     margin: 0 !important;
-    border: 0.6vw solid rgb(208, 44, 39);
+    border: 0.65vw solid #d65e14;
 }
 .progress {
     width: 32vh;
@@ -276,8 +324,10 @@ header h1 {
 /*===================== Start Rolling 30 Days =====================*/
 #monthly-goals {
     display: none;
+    position: relative;
     padding: 0 0 3%;
     background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
+    z-index: 1;
 }
 #monthly-goals header {
     background-color: transparent;
@@ -309,7 +359,7 @@ header h1 {
     line-height: 80px;
 }
 .goals-reviews {
-    width: calc(100% - 42%);
+    width: calc(100% - 36%);
     display: block;
     margin: 0 auto;
 }
@@ -347,9 +397,21 @@ header h1 {
     float: left;
 }
 .goals-completed {
+    position: relative;
     padding: 0 0 10% 0;
-    border-right: 8px solid rgb(255, 255, 255);
     text-align: left;
+}
+.goals-counts span.total-goals {
+    font-size: 10vh;
+}
+.goals-completed:after {
+    width: .7vh;
+    height: 100%;
+    content: "";
+    background-color: #fff;
+    position: absolute;
+    right: -.6vh;
+    top: 0;
 }
 .goals-pending {
     text-align: right;
@@ -362,7 +424,7 @@ header h1 {
 }
 .total-goals::before {
     width: 70%;
-    height: 8px;
+    height: .7vh;
     content: "";
     position: absolute;
     left: 50%;
@@ -406,7 +468,7 @@ header h1 {
     right: -110px;
 }
 .seprator-title-wrap {
-    width: calc(100% - 42%);
+    width: calc(100% - 36%);
     position: absolute;
     left: 50%;
     top: 50%;
@@ -428,12 +490,14 @@ header h1 {
     display: inline-block;
     padding: 0.58vh 0 0;
     position: relative;
-    background-color: rgb(255, 255, 255);
+    background-image: url(../img/icon-hexagon.png);
+    background-size: contain;
+    background-repeat: no-repeat;
     color: rgb(0, 0, 0);
     font-size: 5.2vh;
     font-weight: 700;
 }
-.hexagon::before, 
+/*.hexagon::before, 
 .hexagon::after {
     width: 0;
     content: "";
@@ -450,13 +514,13 @@ header h1 {
     width: 0;
     right: -2.8vh;
     border-left: 2.9vh solid rgb(255, 255, 255);
-}
+}*/
 .connector {
     width: 25px;
     height: 100%;
     display: block;
     position: absolute;
-    left: calc(50% - 7.6%);
+    left: 12.7vh;
     bottom: 100%;
 }
 .connector.bottom {
