@@ -46,7 +46,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // GET: /Scan/
         public ActionResult Index()
         {
-           
+            //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+            //var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+            //notificationService.BroadcastStationChangeEvent(new ProjectGoals() { name="test"}, monthlySetGoals, monthlyOfflineGoals);
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
@@ -114,7 +116,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
                 }
 
-                var goals = JsonConvert.DeserializeObject<ProjectGoals>(result.Data);
+                var goals = JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
                 var monthlySetGoals= _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
                 notificationService.BroadcastStationChangeEvent(goals,monthlySetGoals,monthlyOfflineGoals);

@@ -1,15 +1,89 @@
 ﻿(function () {
+
+    //start:SignalR 
+
+    var ticker = $.connection.messageNotification;
+    $.extend(ticker.client, {
+        broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {
+            console.log(goals, mthSetGoals, mthOfflineGoals);
+        }
+    });
+    $.connection.hub.start({ transport: ['webSockets'] });
+
+
+    function reconnect() {
+        // Start the connection
+        $.connection.hub.start({ transport: ['webSockets'] })
+            .then(function () {
+                loadAllGoals();
+            });
+    }
+
+    var loadAllGoals = function () {
+        return $.when(
+        getPlannedSetGoals(), getPlannedOfflineGoals(), getMonthlySetGoals(), getMonthlyOfflineGoals()
+                    ).then(function (setGoalsResp, offlineGoalsResp, monthlySetGoalsResp, monthlyOfflineGoalsResp) {
+
+                        
+                        if (setGoalsResp[0].success) {
+                            setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
+                        }
+
+                        if (offlineGoalsResp[0].success) {
+                            offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
+                        }
+
+                        if (monthlySetGoalsResp[0].success && monthlyOfflineGoalsResp[0].success) {
+                            monthGoals = loadMonthGoals(monthlySetGoalsResp[0].data, monthlyOfflineGoalsResp[0].data);
+                        }
+                    });
+    }
+
+    var tryingToReconnect = false;
+
+    $.connection.hub.reconnecting(function () {
+        tryingToReconnect = true;
+    });
+
+    $.connection.hub.reconnected(function () {
+        tryingToReconnect = false;
+        console.log("reconnected");
+        //call all Three goals related to fucntion
+    });
+
+    $.connection.hub.disconnected(function () {
+        if (tryingToReconnect) {
+            //notifyUserOfDisconnect(); // Your function to notify user.
+            console.log("disconnected");
+            setTimeout(function () {
+                reconnect();
+            }, 10000);
+        }
+    });
+
+
+    //End:SignalR
+
+    //$(document).on('click', '#test', function (e) {
+    //    e.preventDefault();
+        
+    //    loadAllGoals();
+    //});
+
     var SCREEN_PAUSE_DURATION = 5000,
         PAGE_TRANSITION_DURATION = 2000,
         PROJECT_ITEM_ANIMATION_DURATION = 300,
         PERCENTAGE_ANIMATION_DURATION = 3000;
+    var setGoals = [];//;loadSetGoals();
+    var offlineGoals = [];//; loadOfflineGoals();
+    var monthGoals = [];//; loadMonthGoals();
 
     function loadSetGoals(data) {
         var setGoals = [];
         setGoals = data;
 
         //for (var i = 0; i < data.length; i++) {
- 
+
         //setGoals.push(data[i]);
         //setGoals.push({
         //    name: "HV Line",
@@ -305,14 +379,7 @@
         }, {});
     }
 
-    //SignalR 
-    var ticker = $.connection.messageNotification;
-    $.extend(ticker.client, {
-        broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {
-            console.log("a");
-        }
-    });
-    $.connection.hub.start();
+
 
 
 
@@ -617,9 +684,7 @@
         var pageIndexOffline = 1;
         var totalPagesOffline = 1;
 
-        var setGoals = [];//;loadSetGoals();
-        var offlineGoals = [];//; loadOfflineGoals();
-        var monthGoals = [];//; loadMonthGoals();
+        
 
         $("a").on("click", function () {
             i = 999;
@@ -733,27 +798,9 @@
         });
 
 
-        $.when(
-            getPlannedSetGoals(), getPlannedOfflineGoals(), getMonthlySetGoals(), getMonthlyOfflineGoals()
-
-        ).then(function (setGoals, offlineGoals, monthlySetGoals, monthlyOfflineGoals) {
-
-            if (setGoals[0].success) {
-                setGoals = loadSetGoals(setGoals[0].data);
-            }
-
-            if (offlineGoals[0].success) {
-                offlineGoals = loadOfflineGoals(offlineGoals[0].data)
-            }
-
-            if (monthlySetGoals[0].success && monthlyOfflineGoals[0].success) {
-                monthGoals = loadMonthGoals(monthlySetGoals[0].data, monthlyOfflineGoals[0].data);
-            }
-
-
+        loadAllGoals().then(function () {
             var setGoalsApp = createVueInstance("#planned-set-goals", setGoals);
             initializeLineDataSource(setGoalsApp, pageSize);
-
 
             var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals);
             initializeLineDataSource(offlineGoalsApp, pageSize);

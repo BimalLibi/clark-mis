@@ -1104,6 +1104,7 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
+    <Content Include="Scripts\App\Common\array.js" />
     <Content Include="Scripts\App\Common\imageUpload.js" />
     <Content Include="Scripts\App\EngineerProcessSheet\EngineerProcessSheet.js" />
     <Content Include="Scripts\App\ProcessSheetSnapShot\ProcessSheetSnapShot.js" />

@@ -109,6 +109,9 @@ window.app.Station = (function ($) {
                     }
                 }
             ],
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
+            },
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 

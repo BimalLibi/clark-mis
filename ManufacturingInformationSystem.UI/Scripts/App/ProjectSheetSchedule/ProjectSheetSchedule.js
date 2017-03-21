@@ -53,6 +53,9 @@ window.app.ProjectSheetSchedule = (function ($) {
     },
 
     initUI = function () {
+        $('#selected_station').select2({
+            width: "100%"
+        });
         refreshGrid();
     },
     fnSelectDeselectAllRow = function (isSelectAll) {
@@ -176,8 +179,9 @@ window.app.ProjectSheetSchedule = (function ($) {
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
-            },
+            }, 
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
                 var pageInfo = table.page.info().page;
                 if (currentPage != pageInfo) {
                     $('.select-all').prop('checked', false);

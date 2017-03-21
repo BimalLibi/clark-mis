@@ -108,6 +108,9 @@ window.app.truckModel = (function ($) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
             },
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
+            },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"

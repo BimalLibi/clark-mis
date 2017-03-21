@@ -79,7 +79,7 @@
                                 <div class="col-md-12">
                                     <label>Main Station<span class="text-danger">*</span></label>
                                     <div class="btn-group bootstrap-select form-control">
-                                        @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "btn dropdown-toggle  btn-default", @id = "ProcessingStage" })
+                                        @Html.DropDownListFor(q => q.ProcessingStageId, _processingStage, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "ProcessingStage" })
                                         @Html.ValidationMessageFor(q => q.ProcessingStageId, "", htmlAttributes: new { @class = "text-danger" })
                                     </div>
                                 </div>
@@ -90,10 +90,7 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     <label for="active">Is Active</label>
-                                    <div class="checkbox col-md-12">
-                                        <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActive />
-                                        @Html.HiddenFor(q => q.IsActive)
-                                    </div>
+                                    <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActive />
                                 </div>
                             </div>
                         </div>

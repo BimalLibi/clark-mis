@@ -118,6 +118,45 @@ Array.prototype.mergeUniqueByID = function(objs) {
 }; //mergeUniqueByID()
 
 /****
+ * Adds pushUniqueByID() to Arrays
+ * - requires each object have field 'prop'
+ * - adds object only if its 'prop' is not found
+ * - if found, object is updated
+ * @return (bool) whether any object has been added/updated
+ ****/
+Array.prototype.pushUniqueByProperty = function (obj,prop) {
+    if (obj == null) return false;
+    if (obj[prop] == null) return false;
+    for (var i = 0; i < this.length; i++) {
+        if (this[i][prop] == obj[prop]) {
+            this[i] = obj;
+            return true;
+        }
+    }
+
+    this.push(obj);
+    return true;
+}; //pushUniqueByProperty()
+
+
+
+/****
+ * Merges an input Array of objects into this Array
+ * - requires each object have field 'property'
+ * - adds object only if its 'property' is not found
+ * - if found, object is updated
+ * @return (bool) whether any object has been added/updated
+ ****/
+Array.prototype.mergeUniqueByProperty = function (objs,prop) {
+    if (objs == null) return false;
+    var changed = false;
+    for (var i = 0; i < objs.length; i++) {
+        if (this.pushUniqueByProperty(objs[i],prop)) changed = true;
+    }
+    return changed;
+}; //mergeUniqueByProperty()
+
+/****
  * Gets an object by its ID
  * - requires array to contain objects with field 'id'
  * @return object or null if not found

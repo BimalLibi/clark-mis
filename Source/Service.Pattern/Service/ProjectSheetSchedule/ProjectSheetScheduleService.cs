@@ -54,11 +54,11 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             try
             {
-                //List<Guid> ids = new List<Guid>();
-                //var processStageId=entity[0].ProcessingStageId;
+                List<Guid> ids = new List<Guid>();
+                var processStageId = entity[0].ProcessingStageId;
                 foreach (var item in entity)
                 {
-                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId,item.ProcessingStageId))
+                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId, item.ProcessingStageId))
                     {
                         item.Id = Guid.NewGuid();
                         item.CreatedBy = _authenticationHelper.LoggedInUserID;
@@ -68,17 +68,17 @@ namespace Service.Pattern.Service
                         item.ScheduledDate = DateTime.Now;
 
                         _projectSheetScheduleRepository.Insert(item);
-                        //ids.Add(item.Id);
+                        ids.Add(item.ProjectSheetId);
 
                     }
                 }
                 result.Output = _unitOfWork.Commit();
-                //if (result.Output)
-                //{
-                //    var data = _projectSheetService.GetGoalsByIds(ids, processStageId);
-                //    result.Data = JsonConvert.SerializeObject(data);
+                if (result.Output)
+                {
+                    var data = _projectSheetService.GetGoalsByIds(ids, processStageId);
+                    result.Data = JsonConvert.SerializeObject(data);
 
-                //}
+                }
                 result.Message = result.Output ? "Projects scheduled successfully." : "The query cannnot be processed because of error.";
                 return result;
             }

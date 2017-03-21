@@ -31,7 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ICommonService _commonService;
         private readonly IProjectSheetStationScanLogService _projectSheetStationScanLogService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
-        private readonly IProjectSheetStationScanLogService _projectSheetScanLogService;
+        private readonly IProcessingStageService _processStageService;
 
         public ProjectSheetController(IAuthenticationHelper authenticationHelper,
             IProjectSheetService projectSheetService,
@@ -39,7 +39,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IStationService stationService,
             ICommonService commonService,
             IProjectSheetStationScanLogService projectSheetStationScanLogService,
-            IProjectSheetScheduleService projectSheetScheduleService
+            IProjectSheetScheduleService projectSheetScheduleService,
+            IProcessingStageService processStageService
 )
         {
             _authenticationHelper = authenticationHelper;
@@ -49,6 +50,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _commonService = commonService;
             _projectSheetStationScanLogService = projectSheetStationScanLogService;
             _projectSheetScheduleService = projectSheetScheduleService;
+            _processStageService = processStageService;
         }
 
         #region ProjectSheet
@@ -534,7 +536,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStage.Name != "Completion Station").ToList();
+            var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id).ToList();
             if (data.Count == 0)
             {
                 var obj = _projectSheetService.SetSequenceOrder(id, sequence);
