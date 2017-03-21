@@ -269,7 +269,7 @@ namespace Service.Pattern.Service
                                sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
                                plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
                                currentStation = objProjectSheetStationScanLog.Station.Caption,
-                               ProjectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                               projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                                //pss.ProjectSheetId,
                                stations =
                                (objProjectSheetStationScanLog.ProjectSheetScanSnapShotList.Select(st => new StationDTO()

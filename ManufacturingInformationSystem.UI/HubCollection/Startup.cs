@@ -20,7 +20,7 @@ namespace ManufacturingInformationSystem.UI.HubCollection
         {
             // For more information on how to configure your application using OWIN startup, visit http://go.microsoft.com/fwlink/?LinkID=316888
 
-            GlobalHost.DependencyResolver.Register(typeof(IUserIdProvider), () => new CustomUserIdProvider());
+            //GlobalHost.DependencyResolver.Register(typeof(IUserIdProvider), () => new CustomUserIdProvider());
             app.MapSignalR();
         }
         public class CustomUserIdProvider : IUserIdProvider
