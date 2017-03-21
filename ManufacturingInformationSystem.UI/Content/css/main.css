@@ -538,6 +538,13 @@ td.fixed-content {
 /* =========================  End Users comments ============================ */
 
 
+/* check box*/
+.form-check
+{
+  width: auto;
+  display: block;
+  margin: 7px 5px;
+}
 
 .table>tbody>tr>td{
     vertical-align: middle;

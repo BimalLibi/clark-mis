@@ -24,7 +24,7 @@
         getPlannedSetGoals(), getPlannedOfflineGoals(), getMonthlySetGoals(), getMonthlyOfflineGoals()
                     ).then(function (setGoalsResp, offlineGoalsResp, monthlySetGoalsResp, monthlyOfflineGoalsResp) {
 
-                        console.log(setGoalsResp[0].data)
+                        
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }

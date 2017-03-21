@@ -101,11 +101,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _projectSheetScheduleService.SaveProjectScheduleList(entity);
-                //if (result.Output)
-                //{
-                //    var _data=JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
-                //    //notificationService.BroadcastStationChangeEvent(_data);
-                //}
+                if (result.Output)
+                {
+                    var _data = JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
+                    if (_data.Any())
+                    {
+                        var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                        notificationService.BroadcastStationChangeEvent(_data, monthlySetGoals, monthlyOfflineGoals);
+                    }
+                }
                 
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
