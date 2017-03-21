@@ -53,6 +53,9 @@ window.app.ProjectSheetSchedule = (function ($) {
     },
 
     initUI = function () {
+        $('#selected_station').select2({
+            width: "100%"
+        });
         refreshGrid();
     },
     fnSelectDeselectAllRow = function (isSelectAll) {

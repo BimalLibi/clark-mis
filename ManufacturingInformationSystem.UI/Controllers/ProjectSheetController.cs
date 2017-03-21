@@ -40,7 +40,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ICommonService commonService,
             IProjectSheetStationScanLogService projectSheetStationScanLogService,
             IProjectSheetScheduleService projectSheetScheduleService,
-            IProjectSheetScheduleService processStageService
+            IProcessingStageService processStageService
 )
         {
             _authenticationHelper = authenticationHelper;

@@ -26,6 +26,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IProcessingStageService _processStageService;
+
         private MessageNotification notificationService;
 
 
@@ -53,7 +54,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param,Guid processingStageId)
         {
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.SequenceNumber > 0 && x.CurrentStation.ProcessingStage.Name != "Completion Station");
+            var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStation.ProcessingStageId != _lastStage.Id && x.SequenceNumber > 0);
             IQueryable<ProjectSheet> filteredProjectSheet=projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
             Expression<Func<ProjectSheet, string>> orderingFunction = (c =>
