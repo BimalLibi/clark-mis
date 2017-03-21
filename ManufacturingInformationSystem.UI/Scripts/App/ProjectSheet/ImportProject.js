@@ -94,13 +94,13 @@ window.app.ImportProject = (function ($) {
         });
     },
     tableStyles = function () {
-        $('.dataTables_filter input').addClass("input-small");
-        $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
-        $('.dataTables_length select').addClass("select2-wrapper span12");
-        $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
-        $('.dataTables_length').parent().removeClass('col-sm-6');
-        $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
-        $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
+        // $('.dataTables_filter input').addClass("input-small");
+        // $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
+        // $('.dataTables_length select').addClass("select2-wrapper span12");
+        // $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
+        // $('.dataTables_length').parent().removeClass('col-sm-6');
+        // $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
+        // $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
     },
     refreshGrid = function () {
         var table = view.DataTable({
@@ -198,7 +198,7 @@ window.app.ImportProject = (function ($) {
 
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-
+                $('.page-content').css('height', $('.page-container').height());
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
                     fnSelectDeselectAllRow(false);

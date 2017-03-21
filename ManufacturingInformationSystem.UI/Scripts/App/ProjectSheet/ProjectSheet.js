@@ -64,7 +64,10 @@ window.app.projectSheet = (function ($) {
             autoclose: true
         });
 
-        
+         $('#dateType').select2({
+            placeholder: "Select Date Type",
+            width: "100%"
+        });
 
         $('#truckModel').select2({
             placeholder: "Select Truck Model",
@@ -360,6 +363,9 @@ window.app.projectSheet = (function ($) {
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
+            },
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
