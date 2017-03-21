@@ -286,8 +286,10 @@ namespace Service.Pattern.Service
                                )).Where(y => y.name != "Completed Station")
                            };
 
+                var _list = new List<ProjectGoals>();
+                _list.Add(_goals);
                 result.Message = "Station Successfully Updated";
-                result.Data = JsonConvert.SerializeObject(_goals);
+                result.Data = JsonConvert.SerializeObject(_list);
                
                 return result;
             }
