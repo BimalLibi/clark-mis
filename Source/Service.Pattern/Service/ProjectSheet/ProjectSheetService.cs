@@ -341,7 +341,7 @@ namespace Service.Pattern.Service
                                  into joined
                              from j in joined.DefaultIfEmpty()
                              where
-                                 //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                                 DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                              pss.ProcessingStageId == setStationId
                              select new ProjectGoals()
                              {
@@ -402,7 +402,7 @@ namespace Service.Pattern.Service
                              into joined
                          from j in joined.DefaultIfEmpty()
                          where
-                             //DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
+                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
                          pss.ProcessingStageId == offlineStationId
                          select new ProjectGoals()
                          {

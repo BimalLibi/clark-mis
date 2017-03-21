@@ -213,7 +213,7 @@ table.dataTable tbody tr td:last-child {
 }
 tbody td .btn {
   margin: 0 0 5px;
-  width: 100%;
+  min-width: 80px;
   text-align: left;
 }
 .dataTables_length {
@@ -299,6 +299,32 @@ td.fixed-content {
   }
 }
 /* ==================== End Data Table =========================== */
+
+/* ==================== Start Button ==================== */
+.btn-uniform {
+  min-width: 80px;
+}
+
+.btn.btn-ViewMore.btn-link {
+  padding-right: 0;
+}
+
+.export-btn-group {
+  margin: 10px 0 20px;
+}
+
+@media(min-width: 768px) {
+    .btn-uniform {
+      margin: 0 0 0 10px;
+  }
+}
+
+@media(min-width: 1200px) {
+    .filter-container .btn-default.btn-uniform {
+      margin: 0 23px 0 10px;
+  }
+}
+/* ==================== End Button ==================== */
 
 
 /*Modal Box*/

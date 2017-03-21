@@ -22,17 +22,19 @@
     var loadAllGoals = function () {
         return $.when(
         getPlannedSetGoals(), getPlannedOfflineGoals(), getMonthlySetGoals(), getMonthlyOfflineGoals()
-                    ).then(function (setGoals, offlineGoals, monthlySetGoals, monthlyOfflineGoals) {
-                        if (setGoals[0].success) {
-                            setGoals.mergeUniqueByProperty(setGoals, 'projectNumber');
+                    ).then(function (setGoalsResp, offlineGoalsResp, monthlySetGoalsResp, monthlyOfflineGoalsResp) {
+
+                        console.log(setGoalsResp[0].data)
+                        if (setGoalsResp[0].success) {
+                            setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
 
-                        if (offlineGoals[0].success) {
-                            offlineGoals.mergeUniqueByProperty(offlineGoals, 'projectNumber');
+                        if (offlineGoalsResp[0].success) {
+                            offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
 
-                        if (monthlySetGoals[0].success && monthlyOfflineGoals[0].success) {
-                            monthGoals = loadMonthGoals(monthlySetGoals[0].data, monthlyOfflineGoals[0].data);
+                        if (monthlySetGoalsResp[0].success && monthlyOfflineGoalsResp[0].success) {
+                            monthGoals = loadMonthGoals(monthlySetGoalsResp[0].data, monthlyOfflineGoalsResp[0].data);
                         }
                     });
     }
@@ -64,12 +66,13 @@
 
     //$(document).on('click', '#test', function (e) {
     //    e.preventDefault();
+        
     //    loadAllGoals();
     //});
 
     var SCREEN_PAUSE_DURATION = 5000,
-        PAGE_TRANSITION_DURATION = 5000,
-        PROJECT_ITEM_ANIMATION_DURATION = 3000,
+        PAGE_TRANSITION_DURATION = 2000,
+        PROJECT_ITEM_ANIMATION_DURATION = 300,
         PERCENTAGE_ANIMATION_DURATION = 3000;
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
@@ -802,7 +805,6 @@
             var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals);
             initializeLineDataSource(offlineGoalsApp, pageSize);
 
-            console.log(monthGoals);
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
                 data: {
