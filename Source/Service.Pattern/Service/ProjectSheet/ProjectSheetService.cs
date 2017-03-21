@@ -556,7 +556,7 @@ namespace Service.Pattern.Service
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
                              currentStation = j.Station.Caption,
-                             ProjectNumber = pss.ProjectSheet.ProjectNumber,
+                             projectNumber = pss.ProjectSheet.ProjectNumber,
                              //pss.ProjectSheetId,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
