@@ -11,6 +11,8 @@ using System.Web.Mvc;
 using ManufacturingInformationSystem.UI.Utility;
 using System.Data.Entity;
 using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.HubCollection;
+using Newtonsoft.Json;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -24,6 +26,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IProcessingStageService _processStageService;
+        private MessageNotification notificationService;
 
 
         public ProjectSheetScheduleController(IAuthenticationHelper authenticationHelper,
@@ -35,6 +38,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._projectSheetScheduleService = projectSheetScheduleService;
             this._projectSheetService = projectSheetService;
             this._processStageService = processStageService;
+            this.notificationService = MessageNotification.Instance;
         }
 
         #endregion
@@ -97,6 +101,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _projectSheetScheduleService.SaveProjectScheduleList(entity);
+                if (result.Output)
+                {
+                    var _data=JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
+                    //notificationService.BroadcastStationChangeEvent(_data);
+                }
+                
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

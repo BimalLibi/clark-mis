@@ -524,6 +524,59 @@ namespace Service.Pattern.Service
             return finalData;
         }
 
+        public List<ProjectGoals> GetGoalsByIds(List<Guid> ids, Guid processStageId)
+        {
+            var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+                     select new StationDTO()
+                     {
+                         name = x.Name,
+                         status = "NoAction",
+                         color = "",
+                         orderNumber = 0
+                     });
+
+            var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                         join x in
+                             (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
+                              //where pssL.Station.ProcessingStageId != lastStationId.Id
+                              group pssL by pssL.ProjectSheetId
+                                  into groups
+                                  select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
+                             on pss.ProjectSheetId equals x.ProjectSheetId
+                             into joined
+                         from j in joined.DefaultIfEmpty()
+                         where
+                             ids.Contains(pss.ProjectSheetId) &&
+                         pss.ProcessingStageId == processStageId
+                         select new ProjectGoals()
+                         {
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
+                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                             model = pss.ProjectSheet.TruckModel.Caption,
+                             sequenceNumber = pss.ProjectSheet.SequenceNumber,
+                             plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
+                             currentStation = j.Station.Caption,
+                             ProjectNumber = pss.ProjectSheet.ProjectNumber,
+                             //pss.ProjectSheetId,
+                             stations =
+                             (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
+                             {
+                                 name = st.ProcessingStage.Name,
+                                 status = st.ScanStatus.Name,
+                                 color = st.ScanStatus.ColorCode,
+                                 orderNumber = st.ProcessingStage.SequenceNumber
+                             }).Concat(
+                                 (from a in c
+                                  where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
+                                   .Contains(a.name)
+                                  select a)
+                             )).Where(y => y.name != "Completed Station")
+                         }).ToList();
+
+
+            return query;
+        }
+
 
 
         #endregion

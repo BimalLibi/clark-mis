@@ -35,6 +35,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.broadcastStationChangeEvent(goals, mthSetGoals, mthOfflineGoals);
         }
 
+        public void BroadcastStationChangeEvent(List<ProjectGoals> goals)
+        {
+            Clients.All.broadcastStationChangeEvent(goals);
+        }
+
         //public void SendNotification(List<NotificationUserDTO> recipients)
         //{
         //    foreach (var item in recipients)

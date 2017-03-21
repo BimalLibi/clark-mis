@@ -305,6 +305,7 @@
         }, {});
     }
 
+    //SignalR 
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {

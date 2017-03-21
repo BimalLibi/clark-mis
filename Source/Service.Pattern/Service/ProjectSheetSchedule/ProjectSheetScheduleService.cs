@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity;
+using Newtonsoft.Json;
 
 namespace Service.Pattern.Service
 {
@@ -25,13 +26,15 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepository;
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
         private readonly IProcessingStageRepository _processStageRepo;
+        private readonly IProjectSheetService _projectSheetService;
 
         public ProjectSheetScheduleService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IProjectSheetScheduleRepository projectSheetScheduleRepository,
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
-            IProcessingStageRepository processStageRepo
+            IProcessingStageRepository processStageRepo,
+            IProjectSheetService projectSheetService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -39,6 +42,7 @@ namespace Service.Pattern.Service
             this._projectSheetScheduleRepository = projectSheetScheduleRepository;
             this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
             this._processStageRepo = processStageRepo;
+            this._projectSheetService = projectSheetService;
         }
 
         #endregion
@@ -50,6 +54,8 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             try
             {
+                //List<Guid> ids = new List<Guid>();
+                //var processStageId=entity[0].ProcessingStageId;
                 foreach (var item in entity)
                 {
                     if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId,item.ProcessingStageId))
@@ -62,9 +68,17 @@ namespace Service.Pattern.Service
                         item.ScheduledDate = DateTime.Now;
 
                         _projectSheetScheduleRepository.Insert(item);
+                        //ids.Add(item.Id);
+
                     }
                 }
                 result.Output = _unitOfWork.Commit();
+                //if (result.Output)
+                //{
+                //    var data = _projectSheetService.GetGoalsByIds(ids, processStageId);
+                //    result.Data = JsonConvert.SerializeObject(data);
+
+                //}
                 result.Message = result.Output ? "Projects scheduled successfully." : "The query cannnot be processed because of error.";
                 return result;
             }
