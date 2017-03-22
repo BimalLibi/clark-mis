@@ -70,9 +70,9 @@ window.app.Scan = (function ($) {
             var projectNumber = $('#projectBarcode').val();
             $.get('/Scan/CheckAppropriateBarCode', { barCode: stationBarcode, projectNumber: projectNumber }, function (response) {
                 if (response.success) {
-                    $(document).find('span [trigger-id="step1"]').hide();
-                    $(document).find('span [trigger-id="step2"]').hide();
-                    $(document).find('span [trigger-id="step3"]').show();
+                    $(document).find("#stepH1").hide();
+                    $(document).find("#stepH2").hide();
+                    $(document).find("#stepH3").show();
 
                     $(document).find('div [id="step1"]').hide();
                     $(document).find('div [id="step2"]').hide();
