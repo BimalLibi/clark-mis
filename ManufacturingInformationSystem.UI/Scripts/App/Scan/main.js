@@ -50,7 +50,7 @@ $j(function(){
         }
     });
 
-    $j(document).keydown(function(e){
+    function handleKeyDown(e) {
         var dataLength = number.val().length;
         if (dataLength < parseInt(passcodeLength)) {
             switch (e.which) {
@@ -137,5 +137,12 @@ $j(function(){
         }
 
         e.preventDefault();
+    }
+    $j(document).on('attachKeyDownEvent', function () {
+        $j(document).on("keydown", handleKeyDown);
+    });
+
+    $j(document).on('detachKeyDownEvent', function () {
+        $j(document).off("keydown",handleKeyDown);
     });
 });

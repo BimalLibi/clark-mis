@@ -19,10 +19,10 @@ window.app.Scan = (function ($) {
     initUI = function () {
         //on keyup, start the countdown
         $input.on('keyup', function (e) {
-            //if (e.keyCode == 13) {
+            if (e.keyCode == 13) {
                 clearTimeout(typingTimer);
                 typingTimer = setTimeout(doneTyping, doneTypingInterval);
-            //}
+            }
         });
 
         //on keydown, clear the countdown 
@@ -79,6 +79,7 @@ window.app.Scan = (function ($) {
                     $(document).find('div [id="step3"]').show();
                     $input = $('#projectNumber');
                     steps = 'projectNumber';
+                    $(document).trigger("attachKeyDownEvent");
                     initUI();
                 } else {
                     var message = "Station Barcode doesn't exist.";
@@ -136,6 +137,7 @@ window.app.Scan = (function ($) {
                         $('.number').val("");
                         $input = $('#projectNumber');
                         steps = 'projectNumber';
+                        $(document).trigger("detachKeyDownEvent");
                         initUI();
                     }
                 });
