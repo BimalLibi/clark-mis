@@ -1,11 +1,21 @@
 ﻿(function () {
-
+    var SCREEN_PAUSE_DURATION = 5000,
+    PAGE_TRANSITION_DURATION = 2000,
+    PROJECT_ITEM_ANIMATION_DURATION = 300,
+    PERCENTAGE_ANIMATION_DURATION = 3000;
+    var setGoals = [];//;loadSetGoals();
+    var offlineGoals = [];//; loadOfflineGoals();
+    var monthGoals = {};//; loadMonthGoals();
     //start:SignalR 
 
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {
-            console.log(goals, mthSetGoals, mthOfflineGoals);
+            //console.log(goals, mthSetGoals, mthOfflineGoals);
+
+            setGoals.mergeUniqueByProperty(goals, 'projectNumber');
+            offlineGoals.mergeUniqueByProperty(goals, 'projectNumber');
+            monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
         }
     });
     $.connection.hub.start({ transport: ['webSockets'] });
@@ -21,18 +31,17 @@
 
     var loadAllGoals = function () {
         return $.when(
-        getPlannedSetGoals(), getPlannedOfflineGoals(), getMonthlySetGoals(), getMonthlyOfflineGoals()
+                        getPlannedSetGoals(),
+                        getPlannedOfflineGoals(),
+                        getMonthlySetGoals(),
+                        getMonthlyOfflineGoals()
                     ).then(function (setGoalsResp, offlineGoalsResp, monthlySetGoalsResp, monthlyOfflineGoalsResp) {
-
-                        
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
-
                         if (offlineGoalsResp[0].success) {
                             offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
-
                         if (monthlySetGoalsResp[0].success && monthlyOfflineGoalsResp[0].success) {
                             monthGoals = loadMonthGoals(monthlySetGoalsResp[0].data, monthlyOfflineGoalsResp[0].data);
                         }
@@ -47,8 +56,8 @@
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
-        console.log("reconnected");
         //call all Three goals related to fucntion
+        loadAllGoals();
     });
 
     $.connection.hub.disconnected(function () {
@@ -66,17 +75,11 @@
 
     //$(document).on('click', '#test', function (e) {
     //    e.preventDefault();
-        
+
     //    loadAllGoals();
     //});
 
-    var SCREEN_PAUSE_DURATION = 5000,
-        PAGE_TRANSITION_DURATION = 2000,
-        PROJECT_ITEM_ANIMATION_DURATION = 300,
-        PERCENTAGE_ANIMATION_DURATION = 3000;
-    var setGoals = [];//;loadSetGoals();
-    var offlineGoals = [];//; loadOfflineGoals();
-    var monthGoals = [];//; loadMonthGoals();
+
 
     function loadSetGoals(data) {
         var setGoals = [];
@@ -400,7 +403,7 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
+        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
     });
 
     Vue.component('clock', {
@@ -681,7 +684,7 @@
         var pageIndexOffline = 1;
         var totalPagesOffline = 1;
 
-        
+
 
         $("a").on("click", function () {
             i = 999;

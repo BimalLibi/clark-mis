@@ -491,7 +491,7 @@ header h1 {
     padding: 0.58vh 0 0;
     position: relative;
     background-image: url(../img/icon-hexagon.png);
-    background-size: contain;
+    background-size: 13.23vh 6vh;
     background-repeat: no-repeat;
     color: rgb(0, 0, 0);
     font-size: 5.2vh;
@@ -520,8 +520,13 @@ header h1 {
     height: 100%;
     display: block;
     position: absolute;
-    left: 12.7vh;
+    left: 45%;
     bottom: 100%;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
 }
 .connector.bottom {
     top: 100%;
