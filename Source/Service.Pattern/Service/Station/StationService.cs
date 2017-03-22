@@ -156,6 +156,12 @@ namespace Service.Pattern.Service
 
                 _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
 
+               var ok= _unitOfWork.Commit();
+               if (!ok)
+               {
+                   result.Output = false;
+                   result.Message = "The process cannot be continued because of error";
+               }
 
                 #region ProjectSheetStationScanlogSnapShot
 
@@ -215,36 +221,48 @@ namespace Service.Pattern.Service
                         }
                         else
                         {
-                            isConsecutiveScan = false;
+                           // isConsecutiveScan = false;
                             break;
                         }
                     }
 
-                    //if (_allScanLog.Count)
-                    //{
-
-                    //}
-
-                    foreach (var item in _previousAndCurrentScannedStages)
+                    if (_allScanLog.Count() == 0)
                     {
-                        var scanStatusId = Guid.Empty;
-                        if (item.Name == processingStage)//check if it is current station or not
+                        var scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                        var firstStage = _processStageRepo.TableAsNoTracking.OrderBy(x => x.SequenceNumber).FirstOrDefault();
+                        this.InsertToProjectSheetStationScanSnapShot(firstStage.Id, objProjectSheetStationScanLog.Id, scanStatusId, firstStage.SequenceNumber);
+                    }
+                    else
+                    {
+
+                        foreach (var item in _previousAndCurrentScannedStages)
                         {
-                            //check if oddScan or even scan
-                            if (!isConsecutiveScan)//since no consecutive scan color is orange
+                            var scanStatusId = Guid.Empty;
+                            if (item.Name == processingStage)//check if it is current station or not
                             {
-                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                                //check if oddScan or even scan
+                                if (!isConsecutiveScan)//since no consecutive scan color is orange
+                                {
+                                    scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                                }
+                                else
+                                {
+                                    //if (count > 1)
+                                    //{
+                                        scanStatusId = ((count % 2) != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                                    //}
+                                    //else
+                                    //{
+                                    //    scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                                    //}
+                                }
                             }
                             else
                             {
-                                scanStatusId = (count % 2 != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
                             }
+                            this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
                         }
-                        else
-                        {
-                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
-                        }
-                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
                     }
                 }
 
@@ -265,7 +283,7 @@ namespace Service.Pattern.Service
                          name = x.Name,
                          status = "NoAction",
                          color = "",
-                         orderNumber = 0
+                         orderNumber = x.SequenceNumber
                      });
                 var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
                                {
@@ -278,7 +296,7 @@ namespace Service.Pattern.Service
                                     where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
                                      .Contains(a.name)
                                     select a)
-                               ).Where(y => y.name != "Completed Station");
+                               ).Where(y => y.name != "Completed Station").OrderBy(x=>x.orderNumber);
                 var _goals = new ProjectGoals()
                            {
                                name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,

@@ -35,9 +35,9 @@ window.app.Scan = (function ($) {
             var projectBarcode = $('#projectBarcode').val();
             $.get('/Scan/CheckAppropriateProjectBarcode', { projectBarcode: projectBarcode }, function (response) {
                 if (response.success) {
-                    $(document).find('span [trigger-id="step1"]').hide();
-                    $(document).find('span [trigger-id="step2"]').show();
-                    $(document).find('span [trigger-id="step3"]').hide();
+                    $(document).find("#stepH1").hide();
+                    $(document).find("#stepH2").show();
+                    $(document).find("#stepH3").hide();
 
                     $(document).find('div [id="step1"]').hide();
                     $(document).find('div [id="step2"]').show();
@@ -132,7 +132,7 @@ window.app.Scan = (function ($) {
                         $(document).find('div [id="step1"]').show();
                         $(document).find('div [id="step2"]').hide();
                         $(document).find('div [id="step3"]').hide();
-                        $('#projectNumber').val("");
+                        $('#projectBarcode').val("");
                         $('#stationBarcode').val("");
                         $('.number').val("");
                         $input = $('#projectNumber');

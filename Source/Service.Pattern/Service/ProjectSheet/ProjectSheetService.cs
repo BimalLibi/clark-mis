@@ -327,7 +327,7 @@ namespace Service.Pattern.Service
                              name = x.Name,
                              status = "NoAction",
                              color = "",
-                             orderNumber = 0
+                             orderNumber = x.SequenceNumber
                          });
 
                 var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
@@ -365,7 +365,7 @@ namespace Service.Pattern.Service
                                       where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                        .Contains(a.name)
                                       select a)
-                                 )).Where(y => y.name != "Completed Station")
+                                 )).OrderBy(zz=>zz.orderNumber).Where(y => y.name != "Completed Station")
                              }).ToList();
 
 
@@ -388,7 +388,7 @@ namespace Service.Pattern.Service
                          name = x.Name,
                          status = "NoAction",
                          color = "",
-                         orderNumber = 4
+                         orderNumber = x.SequenceNumber
                      });
 
             var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
@@ -426,7 +426,7 @@ namespace Service.Pattern.Service
                                   where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                    .Contains(a.name)
                                   select a)
-                             )).Where(y => y.name != "Completed Station")
+                             )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Completed Station")
                          }).ToList();
             return query;
         }
