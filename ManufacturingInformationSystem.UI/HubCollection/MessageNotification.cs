@@ -30,9 +30,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             set;
         }
 
-        public void BroadcastStationChangeEvent(List<ProjectGoals> goals,List<MonthlyProjectGoals> mthSetGoals,List<MonthlyProjectGoals> mthOfflineGoals)
+        public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthSetGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
-            Clients.All.broadcastStationChangeEvent(goals, mthSetGoals, mthOfflineGoals);
+            Clients.All.broadcastStationChangeEvent(setGoals,offlineGoals, mthSetGoals, mthOfflineGoals);
         }
 
 

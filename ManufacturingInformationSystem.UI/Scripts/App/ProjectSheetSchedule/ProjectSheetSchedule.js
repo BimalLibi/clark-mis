@@ -171,7 +171,9 @@ window.app.ProjectSheetSchedule = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var dd = "";
-                        dd += "<button data-projectId='" + data + "' class='btn btn-primary no-border undo-project '><i class='fa fa-undo'></i>&nbsp Undo</button>";
+                        if (!full.IsScheduled) {
+                            dd += "<button data-projectId='" + data + "' class='btn btn-primary no-border undo-project '><i class='fa fa-undo'></i>&nbsp Undo</button>";
+                        }
                         return dd;
                     }
                 }
@@ -179,7 +181,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
 
-            }, 
+            },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
                 var pageInfo = table.page.info().page;
@@ -276,7 +278,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            
+
             var message = "<p>" + response.message + "</p>";
             if (response.success) {
                 selectedRowIndex = [];
@@ -300,7 +302,7 @@ window.app.ProjectSheetSchedule = (function ($) {
             projectId: projectId,
             processStationId: processStationId
         };
-        warningBox(message,param);
+        warningBox(message, param);
     },
     notification = function (message, type) {
         var notify = noty({
@@ -321,11 +323,11 @@ window.app.ProjectSheetSchedule = (function ($) {
         $('#success-box .mb-content').html(message);
         $('#success-box').addClass('open');
     },
-    warningBox = function (message,param) {
+    warningBox = function (message, param) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');
-       
+
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
 
     };

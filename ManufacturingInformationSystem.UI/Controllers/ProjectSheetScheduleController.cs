@@ -47,16 +47,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
         public ActionResult Index()
         {
-            ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name=="Set Station" || x.Name == "Offline Station").ToList(), "Id", "Caption");
+            ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name == "Set Station" || x.Name == "Offline Station").ToList(), "Id", "Caption");
             return View();
         }
 
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
-        public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param,Guid processingStageId)
+        public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param, Guid processingStageId)
         {
             var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStation.ProcessingStageId != _lastStage.Id && x.SequenceNumber > 0);
-            IQueryable<ProjectSheet> filteredProjectSheet=projectSheet;
+            IQueryable<ProjectSheet> filteredProjectSheet = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
             Expression<Func<ProjectSheet, string>> orderingFunction = (c =>
                 sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
@@ -75,15 +75,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var displayedProjectSheetList = filteredProjectSheet.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
-            var _todaysScheculedProject = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProcessingStageId==processingStageId);
+            var _todaysScheculedProject = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProcessingStageId == processingStageId);
             var result = displayedProjectSheetList.Select(c => new
             {
                 Id = c.Id,
                 SequenceNumber = c.SequenceNumber,
                 c.ProjectNumber,
-                PlannedSetDate=c.PlannedSetDate.HasValue?c.PlannedSetDate.Value.ToApplicationDateString():string.Empty,
-                PlannedOfflineDate=c.PlannedOfflineDate.HasValue?c.PlannedOfflineDate.Value.ToApplicationDateString():string.Empty,
-                IsScheduled=_todaysScheculedProject.Where(x=>x.ProjectSheetId==c.Id).Any()?true:false
+                PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
+                PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                IsScheduled = _todaysScheculedProject.Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
 
             return Json(new
@@ -93,7 +93,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 iTotalDisplayRecords = filteredProjectSheet.Count(),
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
-         
+
         }
 
         [HttpPost]
@@ -105,15 +105,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _projectSheetScheduleService.SaveProjectScheduleList(entity);
                 if (result.Output)
                 {
-                    var _data = JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
-                    if (_data.Any())
-                    {
-                        var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
-                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                        notificationService.BroadcastStationChangeEvent(_data, monthlySetGoals, monthlyOfflineGoals);
-                    }
+                    var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+
+                    var plannedSetGoals = _data.plannedSetGoals;
+                    var plannedOfflineGoals = _data.plannedOfflineGoals;
+                    var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                    var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                    notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+
                 }
-                
+
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -123,11 +124,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
-        public ActionResult UndoSchedule(Guid projectId,Guid processStageId)
+        public ActionResult UndoSchedule(Guid projectId, Guid processStageId)
         {
             try
             {
-                var result = _projectSheetScheduleService.UndoSchedule(projectId,processStageId);
+                var result = _projectSheetScheduleService.UndoSchedule(projectId, processStageId);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

@@ -531,8 +531,12 @@ namespace Service.Pattern.Service
             return finalData;
         }
 
-        public List<ProjectGoals> GetGoalsByIds(List<Guid> ids, Guid processStageId)
+        public ProjectGoalsDTO GetGoalsByIds(List<Guid> ids, Guid processStageId)
         {
+            var processStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == processStageId);
+            var _listDTO = new ProjectGoalsDTO();
+            _listDTO.plannedSetGoals = new List<ProjectGoals>();
+            _listDTO.plannedOfflineGoals = new List<ProjectGoals>();
             var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
                      select new StationDTO()
                      {
@@ -581,10 +585,17 @@ namespace Service.Pattern.Service
                          }).ToList();
 
 
-            return query;
+
+            if (processStage.Name == "Set Station")
+            {
+                _listDTO.plannedSetGoals=query;
+            }
+            else
+            {
+                _listDTO.plannedOfflineGoals = query;
+            }
+            return _listDTO;
         }
-
-
 
         #endregion
 

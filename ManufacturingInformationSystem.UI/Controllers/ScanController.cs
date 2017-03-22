@@ -116,10 +116,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
                 }
 
-                var goals = JsonConvert.DeserializeObject<List<ProjectGoals>>(result.Data);
+                var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+                var plannedSetGoals = goals.plannedSetGoals;
+                var plannedOfflineGoals = goals.plannedOfflineGoals;
                 var monthlySetGoals= _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                notificationService.BroadcastStationChangeEvent(goals,monthlySetGoals,monthlyOfflineGoals);
+                notificationService.BroadcastStationChangeEvent(plannedSetGoals,plannedOfflineGoals,monthlySetGoals, monthlyOfflineGoals);
             }
             else
             {

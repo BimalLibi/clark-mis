@@ -31,7 +31,7 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
         private readonly IScanStatusRepository _scanStatusRepo;
         private readonly IProcessingStageRepository _processStageRepo;
-
+        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
         
 
         public StationService(
@@ -43,7 +43,8 @@ namespace Service.Pattern.Service
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
             IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
             IScanStatusRepository scanStatusRepo,
-            IProcessingStageRepository processStageRepo
+            IProcessingStageRepository processStageRepo,
+            IProjectSheetScheduleRepository projectSheetScheduleRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -55,6 +56,7 @@ namespace Service.Pattern.Service
             this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
             this._scanStatusRepo = scanStatusRepo;
             this._processStageRepo = processStageRepo;
+            this._projectSheetScheduleRepo = projectSheetScheduleRepo;
         }
 
         #endregion
@@ -285,11 +287,28 @@ namespace Service.Pattern.Service
                                     select a)
                                )).Where(y => y.name != "Completed Station")
                            };
+                var _plannedSetGoals = new List<ProjectGoals>();
 
-                var _list = new List<ProjectGoals>();
-                _list.Add(_goals);
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, "Set Station"))
+                {
+                    _plannedSetGoals.Add(_goals);
+                }
+
+                var _plannedOfflineGoals = new List<ProjectGoals>();
+
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, "Offline Station"))
+                {
+                    _plannedOfflineGoals.Add(_goals);
+                }
+
+                ProjectGoalsDTO _dto = new ProjectGoalsDTO()
+                {
+                    plannedSetGoals=_plannedSetGoals,
+                    plannedOfflineGoals=_plannedOfflineGoals
+                };
+              
                 result.Message = "Station Successfully Updated";
-                result.Data = JsonConvert.SerializeObject(_list);
+                result.Data = JsonConvert.SerializeObject(_dto);
                
                 return result;
             }
@@ -299,6 +318,12 @@ namespace Service.Pattern.Service
                 result.Message = ex.Message;
                 return result;
             }
+        }
+
+        private bool IsThisProjectScheduled(Guid projectSheetId,string processStageName)
+        {
+            return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
+            
         }
 
 

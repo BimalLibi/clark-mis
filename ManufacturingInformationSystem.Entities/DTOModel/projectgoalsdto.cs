@@ -23,6 +23,12 @@ namespace ManufacturingInformationSystem.Entities.Model
         public IEnumerable<StationDTO> stations { get; set; }
     }
 
+    public class ProjectGoalsDTO
+    {
+        public List<ProjectGoals> plannedSetGoals { get; set; }
+        public List<ProjectGoals> plannedOfflineGoals { get; set; }
+    }
+
     public class StationDTO
     {
         public string name { get; set; }

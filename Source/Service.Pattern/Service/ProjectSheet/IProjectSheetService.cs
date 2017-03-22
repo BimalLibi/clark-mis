@@ -25,7 +25,7 @@ namespace Service.Pattern.Service
         List<ProjectGoals> GetPlannedOfflineGoals();
         List<MonthlyProjectGoals> GetMonthlySetGoals();
         List<MonthlyProjectGoals> GetMonthlyOfflineGoals();
-        List<ProjectGoals> GetGoalsByIds(List<Guid> ids, Guid processStageId);
+        ProjectGoalsDTO GetGoalsByIds(List<Guid> ids, Guid processStageId);
         
     }
 }

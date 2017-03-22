@@ -380,9 +380,6 @@
     }
 
 
-
-
-
     var dateValueObject = {
         dateValue: moment().format("MMM DD, YYYY").toUpperCase(),
         timeValue: moment().format("hh:mm:ss A"),

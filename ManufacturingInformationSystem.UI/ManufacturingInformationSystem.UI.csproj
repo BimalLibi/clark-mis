@@ -1723,7 +1723,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>40572</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:40590/</IISUrl>
+          <IISUrl>http://localhost:9843/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
