@@ -29,7 +29,7 @@ namespace ManufacturingInformationSystem.UI.App_Start
         private static void SetAutofac()
         {
             var builder = new ContainerBuilder();
-            builder.RegisterControllers(Assembly.GetExecutingAssembly()).InstancePerRequest();
+            builder.RegisterControllers(Assembly.GetExecutingAssembly());
             builder.RegisterType<Entity>().As<IObjectState>().InstancePerRequest();
             builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerRequest();
             builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerRequest();
