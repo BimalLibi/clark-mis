@@ -156,17 +156,17 @@ namespace Service.Pattern.Service
 
                 _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
 
-               var ok= _unitOfWork.Commit();
-               if (!ok)
-               {
-                   result.Output = false;
-                   result.Message = "The process cannot be continued because of error";
-               }
+               //var ok= _unitOfWork.Commit();
+               //if (!ok)
+               //{
+               //    result.Output = false;
+               //    result.Message = "The process cannot be continued because of error";
+               //}
 
                 #region ProjectSheetStationScanlogSnapShot
 
-                var _allScanLog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectId).OrderByDescending(x => x.ScannedDate);
-                var _currentStageSequenceNumber = _processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
+                var _allScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(x => x.ProjectSheetId == projectId).OrderByDescending(x => x.ScannedDate);
+                var _currentStageSequenceNumber = _processStageRepo.GetAllQueryable().FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
                 var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
                 var _scanStatus = _scanStatusRepo.TableAsNoTracking.ToList();
                 var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();
@@ -177,7 +177,7 @@ namespace Service.Pattern.Service
                 {
                     foreach (var item in _previousAndCurrentScannedStages)
                     {
-                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber);
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber,userId);
                     }
                 }
                 else if (_isThisJumpedStation)//jumped to previous station
@@ -201,7 +201,7 @@ namespace Service.Pattern.Service
                         {
                             scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
                         }
-                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber,userId);
                     }
                 }
                 else
@@ -230,7 +230,7 @@ namespace Service.Pattern.Service
                     {
                         var scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
                         var firstStage = _processStageRepo.TableAsNoTracking.OrderBy(x => x.SequenceNumber).FirstOrDefault();
-                        this.InsertToProjectSheetStationScanSnapShot(firstStage.Id, objProjectSheetStationScanLog.Id, scanStatusId, firstStage.SequenceNumber);
+                        this.InsertToProjectSheetStationScanSnapShot(firstStage.Id, objProjectSheetStationScanLog.Id, scanStatusId, firstStage.SequenceNumber,userId);
                     }
                     else
                     {
@@ -261,7 +261,7 @@ namespace Service.Pattern.Service
                             {
                                 scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
                             }
-                            this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber);
+                            this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber,userId);
                         }
                     }
                 }
@@ -349,10 +349,10 @@ namespace Service.Pattern.Service
         }
 
 
-        private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber)
+        private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber,Guid userID)
         {
             var entity = new ProjectSheetStationScanSnapShot();
-            entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+            entity.CreatedBy = userID;
             entity.CreatedDate = DateTime.Now;
             entity.Id = Guid.NewGuid();
             entity.ProcessingStageId = processingStageId;
