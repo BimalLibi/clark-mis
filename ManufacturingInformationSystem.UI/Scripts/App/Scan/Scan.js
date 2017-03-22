@@ -125,9 +125,9 @@ window.app.Scan = (function ($) {
                     closeOnConfirm: response
                 }).then(function (isConfirm) {
                     if (response.success) {
-                        $(document).find('span [trigger-id="step1"]').show();
-                        $(document).find('span [trigger-id="step2"]').hide();
-                        $(document).find('span [trigger-id="step3"]').hide();
+                        $(document).find("#stepH1").show();
+                        $(document).find("#stepH2").hide();
+                        $(document).find("#stepH3").hide();
 
                         $(document).find('div [id="step1"]').show();
                         $(document).find('div [id="step2"]').hide();

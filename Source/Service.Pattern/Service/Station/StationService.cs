@@ -165,8 +165,10 @@ namespace Service.Pattern.Service
 
                 #region ProjectSheetStationScanlogSnapShot
 
-                var _allScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(x => x.ProjectSheetId == projectId).OrderByDescending(x => x.ScannedDate);
-                var _currentStageSequenceNumber = _processStageRepo.GetAllQueryable().FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
+                var allScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(x => x.ProjectSheetId == projectId).OrderByDescending(cs=>cs.ScannedDate).ToList();
+               // allScanLog.AddRange(_projectSheetStationScanLogRepository.TableLocal.ToList());
+                var _allScanLog = _projectSheetStationScanLogRepository.TableLocal.ToList().OrderByDescending(cc => cc.ScannedDate);
+                var _currentStageSequenceNumber = _processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
                 var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
                 var _scanStatus = _scanStatusRepo.TableAsNoTracking.ToList();
                 var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();

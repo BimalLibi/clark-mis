@@ -26,5 +26,7 @@ namespace Repository.Pattern.Repositories
         IQueryable<TEntity> GetAllQueryable();
 
         IQueryable<TEntity> TableAsNoTracking { get; }
+
+        IQueryable<TEntity> TableLocal { get; }
     }
 }

@@ -265,5 +265,13 @@ namespace Repository.Pattern.Ef6
                 return _dbSet.AsNoTracking();
             }
         }
+
+
+        public IQueryable<TEntity> TableLocal
+        {
+            get { 
+                return _dbSet.Local.AsQueryable(); 
+            }
+        }
     }
 }

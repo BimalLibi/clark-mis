@@ -29,18 +29,18 @@ namespace ManufacturingInformationSystem.UI.App_Start
         private static void SetAutofac()
         {
             var builder = new ContainerBuilder();
-            builder.RegisterControllers(Assembly.GetExecutingAssembly());
-            builder.RegisterType<Entity>().As<IObjectState>().InstancePerLifetimeScope();
-            builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerLifetimeScope();
-            builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerLifetimeScope();
+            builder.RegisterControllers(Assembly.GetExecutingAssembly()).InstancePerRequest();
+            builder.RegisterType<Entity>().As<IObjectState>().InstancePerRequest();
+            builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerRequest();
+            builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerRequest();
             builder.RegisterAssemblyTypes(typeof(ApplicationUserRepository).Assembly)
                 .Where(t => t.Name.EndsWith("Repository"))
                 .AsImplementedInterfaces().InstancePerRequest();
             builder.RegisterAssemblyTypes(typeof(RoleManagementService).Assembly)
                .Where(t => t.Name.EndsWith("Service"))
-               .AsImplementedInterfaces().InstancePerLifetimeScope();
+               .AsImplementedInterfaces().InstancePerRequest();
             builder.RegisterFilterProvider();
-            builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerLifetimeScope();
+            builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerRequest();
             IContainer container = builder.Build();
             DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
         }
