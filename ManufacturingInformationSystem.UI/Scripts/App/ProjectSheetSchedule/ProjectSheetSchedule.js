@@ -171,7 +171,7 @@ window.app.ProjectSheetSchedule = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var dd = "";
-                        if (!full.IsScheduled) {
+                        if (full.IsScheduled) {
                             dd += "<button data-projectId='" + data + "' class='btn btn-primary no-border undo-project '><i class='fa fa-undo'></i>&nbsp Undo</button>";
                         }
                         return dd;

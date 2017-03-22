@@ -195,6 +195,24 @@ Array.prototype.removeByID = function(id) {
     return false;
 }; //removeByID()
 
+
+
+/****
+ * Remove an object from the array
+ * - requires array to contain objects with field 'prop'
+ * @return (bool) success
+ ****/
+Array.prototype.removeByProperty = function (prop,projectNumber) {
+    for (var i = 0; i < this.length; i++) {
+        if (this[i][prop] == projectNumber) {
+            this.splice(i, 1);
+            return true;
+        }
+    }
+
+    return false;
+}; //removeByProperty()
+
 /****
  * Remove an element from the array
  * @return (bool) success

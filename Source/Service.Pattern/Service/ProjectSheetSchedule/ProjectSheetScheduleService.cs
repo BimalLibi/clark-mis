@@ -108,9 +108,11 @@ namespace Service.Pattern.Service
             if (projectSheetToUnSchedule.Any())
             {
                 _projectSheetScheduleRepository.Delete(projectSheetToUnSchedule.FirstOrDefault().Id);
+                result.Data = projectSheetToUnSchedule.FirstOrDefault().ProjectSheet.ProjectNumber;
                 result.Output = _unitOfWork.Commit();
             }
             result.Message = result.Output ? "Project unscheduled successfully" : "The query cannot be processed because of error";
+            
             return result;
         }
 

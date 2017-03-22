@@ -162,7 +162,7 @@ namespace Service.Pattern.Service
                 var _allScanLog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectId).OrderByDescending(x => x.ScannedDate);
                 var _currentStageSequenceNumber = _processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
                 var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
-                var _scanStatus = _scanStatusRepo.TableAsNoTracking;
+                var _scanStatus = _scanStatusRepo.TableAsNoTracking.ToList();
                 var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();
 
                 var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
@@ -220,6 +220,11 @@ namespace Service.Pattern.Service
                         }
                     }
 
+                    //if (_allScanLog.Count)
+                    //{
+
+                    //}
+
                     foreach (var item in _previousAndCurrentScannedStages)
                     {
                         var scanStatusId = Guid.Empty;
@@ -262,7 +267,18 @@ namespace Service.Pattern.Service
                          color = "",
                          orderNumber = 0
                      });
-
+                var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
+                               {
+                                   name = st.ProcessingStage.Name,
+                                   status = st.ScanStatus.Name,
+                                   color = st.ScanStatus.ColorCode,
+                                   orderNumber = st.ProcessingStage.SequenceNumber
+                               }).Concat(
+                                   (from a in c
+                                    where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
+                                     .Contains(a.name)
+                                    select a)
+                               ).Where(y => y.name != "Completed Station");
                 var _goals = new ProjectGoals()
                            {
                                name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,
@@ -273,19 +289,7 @@ namespace Service.Pattern.Service
                                currentStation = objProjectSheetStationScanLog.Station.Caption,
                                projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                                //pss.ProjectSheetId,
-                               stations =
-                               (objProjectSheetStationScanLog.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
-                               {
-                                   name = st.ProcessingStage.Name,
-                                   status = st.ScanStatus.Name,
-                                   color = st.ScanStatus.ColorCode,
-                                   orderNumber = st.ProcessingStage.SequenceNumber
-                               }).Concat(
-                                   (from a in c
-                                    where !(objProjectSheetStationScanLog.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
-                                     .Contains(a.name)
-                                    select a)
-                               )).Where(y => y.name != "Completed Station")
+                               stations = _obj
                            };
                 var _plannedSetGoals = new List<ProjectGoals>();
 

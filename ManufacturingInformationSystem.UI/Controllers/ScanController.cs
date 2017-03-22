@@ -58,11 +58,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         /// </summary>
         /// <param name="projectNumber">Barcode</param>
         /// <returns></returns>
-        public JsonResult CheckAppropriateProjectNumber(string projectNumber)
+        public JsonResult CheckAppropriateProjectBarcode(string projectBarcode)
         {
-            if (!string.IsNullOrEmpty(projectNumber.Trim()))
+            if (!string.IsNullOrEmpty(projectBarcode.Trim()))
             {
-                bool result = _projectSheetService.CheckProjectNumberExist(projectNumber.Trim());
+                bool result = _projectSheetService.CheckProjectNumberExist(projectBarcode.Trim());
                 if (!result)
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);

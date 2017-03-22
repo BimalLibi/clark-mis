@@ -5,8 +5,8 @@ if (!window.app) {
 
 window.app.Scan = (function ($) {
     var typingTimer;                //timer identifier
-    var doneTypingInterval = 2000;  //time in ms, 2 second for example
-    var $input = $('#projectNumber');
+    var doneTypingInterval = 200;  //time in ms, 2 second for example
+    var $input = $('#projectBarcode');
     var steps = 'projectNumber';
 
     var onDocumentReady = function () {
@@ -18,9 +18,11 @@ window.app.Scan = (function ($) {
     },
     initUI = function () {
         //on keyup, start the countdown
-        $input.on('keyup', function () {
-            clearTimeout(typingTimer);
-            typingTimer = setTimeout(doneTyping, doneTypingInterval);
+        $input.on('keyup', function (e) {
+            //if (e.keyCode == 13) {
+                clearTimeout(typingTimer);
+                typingTimer = setTimeout(doneTyping, doneTypingInterval);
+            //}
         });
 
         //on keydown, clear the countdown 
@@ -65,7 +67,7 @@ window.app.Scan = (function ($) {
             });
         } else if (steps == 'stationBarcode') {
             var stationBarcode = $('#stationBarcode').val();
-            var projectNumber = $('#projectNumber').val();
+            var projectNumber = $('#projectBarcode').val();
             $.get('/Scan/CheckAppropriateBarCode', { barCode: stationBarcode, projectNumber: projectNumber }, function (response) {
                 if (response.success) {
                     $(document).find('span [trigger-id="step1"]').hide();
@@ -102,8 +104,12 @@ window.app.Scan = (function ($) {
     },
     submitScan = function () {
         var stationBarcode = $('#stationBarcode').val();
-        var projectNumber = $('#projectNumber').val();
+        var projectNumber = $('#projectBarcode').val();
         var passCode = $('.number').val();
+
+        if (stationBarcode == "" && projectNumber =="" && passCode =="") {
+            return;
+        }
 
         $.post('/Scan/SubmitScan', { barCode: stationBarcode, projectNumber: projectNumber, passCode: passCode }, function (response) {
             if (response.success) {

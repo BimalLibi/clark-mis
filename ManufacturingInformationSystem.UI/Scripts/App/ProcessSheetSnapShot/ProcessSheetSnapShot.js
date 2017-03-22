@@ -10,11 +10,21 @@
 
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
-        broadcastStationChangeEvent: function (goals, mthSetGoals, mthOfflineGoals) {
-            //console.log(goals, mthSetGoals, mthOfflineGoals);
-
-            setGoals.mergeUniqueByProperty(goals, 'projectNumber');
-            offlineGoals.mergeUniqueByProperty(goals, 'projectNumber');
+        broadcastStationChangeEvent: function (plannedSetGoals,plannedOfflineGoals, mthSetGoals, mthOfflineGoals) {
+            console.log("broadcast");
+            setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
+            offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+            monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
+        }//
+        ,
+        broadcastProjectUnScheduled: function (stationName, projectNumber, mthSetGoals, mthOfflineGoals) {
+            //console.log("broadcast unscheduled");
+            if (stationName == "Set Station") {
+                setGoals.removeByProperty('projectNumber', projectNumber);
+            }
+            if (stationName == "Offline Station") {
+                offlineGoals.removeByProperty('projectNumber', projectNumber);
+            }
             monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
         }
     });

@@ -35,6 +35,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.broadcastStationChangeEvent(setGoals,offlineGoals, mthSetGoals, mthOfflineGoals);
         }
 
+        public void broadcastProjectUnScheduled(string stationName, string projectNumber, List<MonthlyProjectGoals> mthSetGoals, List<MonthlyProjectGoals> mthOfflineGoals)
+        {
+            Clients.All.broadcastProjectUnScheduled(stationName, projectNumber, mthSetGoals, mthOfflineGoals);
+        }
+
 
 
         //public void SendNotification(List<NotificationUserDTO> recipients)

@@ -129,7 +129,7 @@ $j(function(){
 
                 case 13:
 
-                    $('.pad-action').click();
+                    $j('.pad-action').click();
                     break;
 
                 default: return;

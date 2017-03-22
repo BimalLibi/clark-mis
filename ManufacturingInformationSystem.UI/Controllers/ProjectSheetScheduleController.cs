@@ -129,6 +129,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _projectSheetScheduleService.UndoSchedule(projectId, processStageId);
+                if (result.Output)
+                {
+                    var stationName = _processStageService.GetAllProcessingStage().FirstOrDefault(x => x.Id == processStageId).Name;
+                    var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                    var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                    notificationService.broadcastProjectUnScheduled(stationName, result.Data, monthlySetGoals, monthlyOfflineGoals);
+                }
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
