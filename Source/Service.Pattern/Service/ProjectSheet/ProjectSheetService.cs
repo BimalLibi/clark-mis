@@ -290,8 +290,15 @@ namespace Service.Pattern.Service
         private ValidationDTO ValidateProjectSheetModel(ProjectSheet entity)
         {
             var res = new ValidationDTO();
-
             res.Output = true;
+
+            if (entity.PlannedSetDate > entity.PlannedOfflineDate)
+            {
+                res.Output = false;
+                res.Message = "Planned Offline date cannot be less than planned set date";
+            }
+
+            
             return res;
         }
         public ValidationDTO Delete(Guid id)

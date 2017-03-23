@@ -55,10 +55,21 @@ window.app.projectSheet = (function ($) {
                 fnSearch();
             }
         });
+
+        $(document).on('click', '#table-list .dropdown-toggle', function () {
+            var tableH = $('#table-list').offset().top + $('#table-list').height();
+            var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
+            if (popupHeight > tableH) {
+                $(this).next('.dropdown-menu').css({
+                    bottom: '100%',
+                    top: 'auto'
+                });
+            }
+        });
     },
 
     initUI = function () {
-        $(document).find(".datepicker").datepicker({
+        $(document).find(".date").datepicker({
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });

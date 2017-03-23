@@ -102,8 +102,8 @@ window.app.Station = (function ($) {
                         button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
                                     + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
 
-                        button += '<button class="btn btn-primary no-border btnBarcode" data-Id="' + full.Barcode
-                                    + '" title="Barcode"><i class="fa fa-barcode"></i>&nbsp Barcode</button> ';
+                        //button += '<button class="btn btn-primary no-border btnBarcode" data-Id="' + full.Barcode
+                        //            + '" title="Barcode"><i class="fa fa-barcode"></i>&nbsp Barcode</button> ';
 
                         return button;
                     }
