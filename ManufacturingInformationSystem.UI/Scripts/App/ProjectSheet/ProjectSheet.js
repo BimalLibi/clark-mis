@@ -60,11 +60,10 @@ window.app.projectSheet = (function ($) {
     initUI = function () {
         $(document).find(".datepicker").datepicker({
             format: applicationConfig.datePickerFormat,
-            //beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
 
-         $('#dateType').select2({
+        $('#dateType').select2({
             placeholder: "Select Date Type",
             width: "100%"
         });
@@ -94,35 +93,35 @@ window.app.projectSheet = (function ($) {
         $.ajax({
             type: "GET",
             url: "/ProjectSheet/ExportProcessSheet",
-            data:params
+            data: params
         }).done(function (response) {
             var actualFileName = response.actualFileName;
             var url = "/ProjectSheet/DownLoadExcel?actualFileName=" + actualFileName;
-           // window.open("/ProjectSheet/DownLoadExcel?actualFileName=" + actualFileName, "_blank");
+            // window.open("/ProjectSheet/DownLoadExcel?actualFileName=" + actualFileName, "_blank");
             window.location.href = url;
         });
 
     },
     fnSearch = function () {
-            var params = {};
+        var params = {};
 
-            params.dateType = $('#dateType').val();
-            params.from = $('#fromDate').val();
-            params.to = $('#toDate').val();
-            params.projectNo = $('#ProjectNo').val();
-            params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
-            params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
-            refreshGrid(params);
-            view.DataTable().draw();
-        },
+        params.dateType = $('#dateType').val();
+        params.from = $('#fromDate').val();
+        params.to = $('#toDate').val();
+        params.projectNo = $('#ProjectNo').val();
+        params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
+        params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+        refreshGrid(params);
+        view.DataTable().draw();
+    },
     fnReset = function (e) {
-         e.preventDefault();
-         $('#dateType').val('');
-         $('#fromDate').val('')
-         $('#toDate').val('')
-         $('#ProjectNo').val('');
-         $("#station").select2("val", "");
-         $("#truckModel").select2("val", "");
+        e.preventDefault();
+        $('#dateType').val('');
+        $('#fromDate').val('')
+        $('#toDate').val('')
+        $('#ProjectNo').val('');
+        $("#station").select2("val", "");
+        $("#truckModel").select2("val", "");
 
     },
     fnSetSequence = function (e) {
@@ -219,10 +218,39 @@ window.app.projectSheet = (function ($) {
                 "data": obj
             },
             "pagingType": "simple_numbers",
+            //"fixedColumns": {
+            //    "leftColumns": 1
+            //},
             "aoColumnDefs": [
+                
+                {
+                    "mData": 'Id',
+                    "aTargets": [0],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+
+                        var button = '<a class="dropdown-item btnTruckModelEdit" data-Id="' + data + '" title="Edit">Edit</a>';
+                        button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a> ';
+
+                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "Completion Station") {
+                            button += '<a class=" dropdown-item btnSetSequence" data-Id="' + data + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence">Set Sequence</a> ';
+                        }
+                        var dd = "";
+
+                        dd += '<div class="btn btn-group">';
+                        dd += '<button type="button" class="btn btn-info dropdown-toggle" data-toggle="dropdown" aria-expanded="false">Action <i class="fa fa-caret-down" aria-hidden="true"></i></button>';
+                        dd += '<div class="dropdown-menu">'
+                        dd += button;
+                        dd += '</div></div>';
+
+
+                        return dd;
+                    }
+                },
                 {
                     "mData": 'SequenceNumber',
-                    "aTargets": [0],
+                    "aTargets": [1],
                     "bSortable": false,
                     "bSearchable": false
                 },
@@ -230,29 +258,29 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ProjectNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [1]
+                    "aTargets": [2]
                 },
                 {
                     "mData": 'SerialNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [2]
+                    "aTargets": [3]
                 },
                  {
                      "mData": 'PlannedSetDate',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [3]
+                     "aTargets": [4]
                  },
                 {
                     "mData": 'ActualSetDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [4]
+                    "aTargets": [5]
                 },
                  {
                      "mData": 'PlannedOfflineDate',
-                     "aTargets": [5],
+                     "aTargets": [6],
                      "bSortable": false,
                      "bSearchable": false
                  },
@@ -260,104 +288,85 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ActualOfflineDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [6]
+                    "aTargets": [7]
                 },
                 {
                     "mData": 'ProductionCompleteDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [7]
+                    "aTargets": [8]
                 },
                  {
                      "mData": 'ProjectCloseDate',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [8]
+                     "aTargets": [9]
                  },
                 {
                     "mData": 'PromiseDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [9]
+                    "aTargets": [10]
                 },
                  {
                      "mData": 'TruckModel',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [10]
+                     "aTargets": [11]
                  },
                 {
                     "mData": 'SOLDFS',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [11]
+                    "aTargets": [12]
                 },
                  {
                      "mData": 'EstimatedCost',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [12]
+                     "aTargets": [13]
                  },
                 {
                     "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [13]
+                    "aTargets": [14]
                 },
                 {
                     "mData": 'JobCard',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [14]
+                    "aTargets": [15]
                 },
                 {
                     "mData": 'BarcodeNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [15]
+                    "aTargets": [16]
                 },
                 {
                     "mData": 'CurrentStation',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [16]
+                    "aTargets": [17]
                 },
                 {
                     "mData": 'CurrentStationDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [17]
+                    "aTargets": [18]
                 },
                 {
                     "mData": 'Notes',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [18]
+                    "aTargets": [19]
                 },
                 {
                     "mData": 'MFGNotes',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [19]
-                },
-                {
-                    "mData": 'Id',
-                    "aTargets": [20],
-                    "bSortable": false,
-                    "bSearchable": false,
-                    "mRender": function (data, type, full) {
-                        var button = '<button class="btn btn-primary no-border btnTruckModelEdit" data-Id="' + data
-                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ' +
-                        '<button class="btn btn-primary no-border btnViewDetails" data-Id="' + data
-                                + '" title="View Details"><i class="fa fa-eye"></i>&nbsp View Details</button> ';
-
-                        if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "Completion Station") {
-                            button += '<button class="btn btn-success no-border btnSetSequence" data-Id="' + data
-                                    + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence"><i class="fa fa-pencil"></i>&nbsp Set Sequence</button> ';
-                        }
-
-                        return button;
-                    }
+                    "aTargets": [20]
                 }
             ],
             "fnDrawCallback": function (oSettings) {
@@ -466,7 +475,7 @@ window.app.projectSheet = (function ($) {
             errorBox(message);
             return false;
         });
-        
+
     },
      errorBox = function (message) {
          $('#error-box .mb-content').empty();

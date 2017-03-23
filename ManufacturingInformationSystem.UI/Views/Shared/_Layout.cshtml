@@ -24,13 +24,12 @@
     <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
-
-    @RenderSection("css", required: false)
+    
+          @RenderSection("css", required: false)
     <link href="~/Content/css/main.css" rel="stylesheet" />
-    <script src="~/Scripts/App/Common/application-config.js"></script>
+  
 </head>
 <body>
-
     @*<footer>
             <div class="footer-bottom">
                 <div class="container"> </div>
@@ -287,7 +286,7 @@
 
 
     <script type="text/javascript" src="~/admin-asset/js/plugins/moment.min.js"></script>
-    <script type="text/javascript" src="~/admin-asset/js/plugins/daterangepicker/daterangepicker.js"></script>
+    @*<script type="text/javascript" src="~/admin-asset/js/plugins/daterangepicker/daterangepicker.js"></script>*@
     <script src="~/assets/plugins/datatables/jquery.dataTables.min.js"></script>
     <script src="~/assets/plugins/datatables/dataTables.bootstrap4.min.js"></script>
     <!-- Responsive examples -->
@@ -309,7 +308,6 @@
 
 
     <!--Datatable-->
-    <!--<script type="text/javascript" src="~/admin-asset/js/plugins/datatables/jquery.dataTables.min.js"></script>-->
     <!-- END THIS PAGE PLUGINS-->
     <!-- START TEMPLATE -->
 
@@ -337,6 +335,7 @@
         });
     </script>
     <script src="~/Scripts/ajaxloader.js"></script>
+    <script src="~/Scripts/App/Common/application-config.js"></script>
 
     @RenderSection("scripts", required: false)
 

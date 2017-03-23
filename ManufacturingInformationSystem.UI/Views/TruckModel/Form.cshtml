@@ -80,6 +80,7 @@
                                 <div class="col-md-12">
                                     <label for="isActive">Is Active</label>
                                     <input type="checkbox" id="active" class="form-check IsActive" @isActive />
+                                    @Html.HiddenFor(model => model.IsActive)
                                 </div>
                             </div>
                         </div>

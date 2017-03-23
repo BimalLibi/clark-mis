@@ -59,20 +59,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<TruckModel, DateTime>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate
+            Expression<Func<TruckModel, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.Name : c.Name
                 );
 
             var sortDirection = Request["sSortDir_0"];
 
-            //if (sortDirection == "asc")
-            //{
-            //    filteredTruckModelList = filteredTruckModelList.OrderBy(orderingFunction).AsQueryable();
-            //}
-            //else
-            //{
+            if (sortDirection == "asc")
+            {
+                filteredTruckModelList = filteredTruckModelList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
                 filteredTruckModelList = filteredTruckModelList.OrderByDescending(orderingFunction).AsQueryable();
-           // }
+            }
 
             var displayedTruckModelList = filteredTruckModelList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
@@ -98,7 +98,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create()
         {
             TruckModel obj = new TruckModel();
-            ViewBag.TruckModelCategory =new SelectList( _truckMCService.GetAllCategory(),"Id","Caption");
+            ViewBag.TruckModelCategory =new SelectList( _truckMCService.GetAllCategory().OrderBy(x=>x.Name),"Id","Caption");
             return View("Form", obj);
         }
 
@@ -107,7 +107,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Edit(Guid id)
         {
             var query = this._truckModelService.GetById(id);
-            ViewBag.TruckModelCategory = new SelectList(_truckMCService.GetAllCategory(), "Id", "Caption");
+            ViewBag.TruckModelCategory = new SelectList(_truckMCService.GetAllCategory().OrderBy(x => x.Name), "Id", "Caption");
             ViewBag.Title = "Edit Truck Model";
             return View("Form", query);
         }

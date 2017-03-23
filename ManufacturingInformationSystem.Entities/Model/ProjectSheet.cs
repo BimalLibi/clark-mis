@@ -68,7 +68,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string MFGNotes { get; set; }
 
         [StringLength(50)]
-        [RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
+        //[RegularExpression("^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
+        [RegularExpression("^[a-zA-Z\\d]+[-a-zA-Z\\d]+[a-zA-Z\\d]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
         public string BarcodeNumber { get; set; }
 
         [ForeignKey("CurrentStation")]

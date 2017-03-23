@@ -56,20 +56,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<Station, DateTime>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate
+            Expression<Func<Station, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.Name : c.Name
                 );
 
             var sortDirection = Request["sSortDir_0"];
 
-            //if (sortDirection == "asc")
-            //{
-            //    filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
-            //}
-            //else
-            //{
+            if (sortDirection == "asc")
+            {
+                filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
                 filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
-            //}
+            }
 
             var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
@@ -96,7 +96,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create()
         {
             Station obj = new Station();
-            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage(), "Id", "Caption");
+            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage().OrderBy(x=>x.Name), "Id", "Caption");
             ViewBag.Title = "Station";
             return View("Form", obj);
         }
@@ -106,7 +106,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Edit(Guid id)
         {
             var query = this._stationService.GetById(id);
-            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage(), "Id", "Caption");
+            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage().OrderBy(x => x.Name), "Id", "Caption");
             ViewBag.Title = "Station";
             ViewBag.Title = "Edit Station";
             return View("Form", query);
