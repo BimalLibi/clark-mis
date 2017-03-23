@@ -1,4 +1,5 @@
-﻿(function () {
+﻿"use strict";
+(function () {
     var SCREEN_PAUSE_DURATION = 5000,
     PAGE_TRANSITION_DURATION = 2000,
     PROJECT_ITEM_ANIMATION_DURATION = 300,
@@ -402,7 +403,7 @@
     setInterval(function () {
         dateValueObject.dateValue = moment().format("MMM DD, YYYY").toUpperCase();
         dateValueObject.timeValue = moment().format("hh:mm:ss A");
-        currentMonth = moment().format("MMMM").toUpperCase();
+        dateValueObject.currentMonth = moment().format("MMMM").toUpperCase();
     }, 1000);
 
     Vue.component('project-stations', {
@@ -447,18 +448,18 @@
                 achievedGoals: {
                     hvline: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length,
-                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length
+                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed Station"; }).length,
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed Station"; }).length
                     },
                     lvline: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length,
-                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length
+                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed Station"; }).length,
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed Station"; }).length
                     },
                     class3line: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length,
-                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length
+                        achieved: goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed Station"; }).length,
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed Station"; }).length
                     }
                 },
                 animatedhvlineAchievedPercent: 0,
@@ -494,15 +495,15 @@
             watch: {
                 goals: function (val) {
                     this.achievedGoals.hvline.total = val.filter(function (el) { return el["classLine"] === "hvline"; }).length;
-                    this.achievedGoals.hvline.achieved = val.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length
+                    this.achievedGoals.hvline.achieved = val.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.hvline.remaining = this.achievedGoals.hvline.total - this.achievedGoals.hvline.achieved;
 
                     this.achievedGoals.lvline.total = val.filter(function (el) { return el["classLine"] === "lvline"; }).length;
-                    this.achievedGoals.lvline.achieved = val.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length
+                    this.achievedGoals.lvline.achieved = val.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.lvline.remaining = this.achievedGoals.lvline.total - this.achievedGoals.lvline.achieved;
 
                     this.achievedGoals.class3line.total = val.filter(function (el) { return el["classLine"] === "class3line"; }).length;
-                    this.achievedGoals.class3line.achieved = val.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length
+                    this.achievedGoals.class3line.achieved = val.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.class3line.remaining = this.achievedGoals.class3line.total - this.achievedGoals.class3line.achieved;
                 },
                 hvlineAchievedPercent: function (newValue, oldValue) {
@@ -694,120 +695,6 @@
         var pageIndexOffline = 1;
         var totalPagesOffline = 1;
 
-
-
-        $("a").on("click", function () {
-            i = 999;
-            offlineGoals.push({
-                name: "HV Line",
-                classLine: "hvline",
-                projectNumber: "13700" + i,
-                model: 'TMX12',
-                sequenceNumber: i,
-                plannedDate: 1,
-                currentStation: i % 3 == 0 ? "Completed" : "Set",
-                stations: [
-                    {
-                        name: 'Set Station',
-                        status: 'InProcess',
-                        color: 'status-green',
-                        orderNumber: 1
-                    },
-                    {
-                        name: 'Offline Station',
-                        status: 'NoAction',
-                        color: i % 3 == 0 ? 'status-orange' : '',
-                        orderNumber: 2
-                    },
-                    {
-                        name: 'QA Station',
-                        status: 'NoAction',
-                        color: i % 2 == 0 ? 'status-red' : '',
-                        orderNumber: 3
-                    },
-                    {
-                        name: 'Completion Station',
-                        status: 'NoAction',
-                        color: '',
-                        orderNumber: 4
-                    }
-                ]
-            });
-
-            setGoals.push({
-                name: "LV Line",
-                classLine: "lvline",
-                projectNumber: "13700" + i,
-                model: 'TMX12',
-                sequenceNumber: i,
-                plannedDate: 1,
-                currentStation: i % 3 == 0 ? "Completed" : "Set",
-                stations: [
-                    {
-                        name: 'Set Station',
-                        status: 'InProcess',
-                        color: 'status-green',
-                        orderNumber: 1
-                    },
-                    {
-                        name: 'Offline Station',
-                        status: 'NoAction',
-                        color: i % 3 == 0 ? 'status-orange' : '',
-                        orderNumber: 2
-                    },
-                    {
-                        name: 'QA Station',
-                        status: 'NoAction',
-                        color: i % 2 == 0 ? 'status-red' : '',
-                        orderNumber: 3
-                    },
-                    {
-                        name: 'Completion Station',
-                        status: 'NoAction',
-                        color: '',
-                        orderNumber: 4
-                    }
-                ]
-            });
-
-            setGoals.push({
-                name: "Class3 Line",
-                classLine: "class3line",
-                projectNumber: "13700" + i,
-                model: 'TMX12',
-                sequenceNumber: i,
-                plannedDate: 1,
-                currentStation: i % 3 == 0 ? "Completed" : "Set",
-                stations: [
-                    {
-                        name: 'Set Station',
-                        status: 'InProcess',
-                        color: 'status-green',
-                        orderNumber: 1
-                    },
-                    {
-                        name: 'Offline Station',
-                        status: 'NoAction',
-                        color: i % 3 == 0 ? 'status-orange' : '',
-                        orderNumber: 2
-                    },
-                    {
-                        name: 'QA Station',
-                        status: 'NoAction',
-                        color: i % 2 == 0 ? 'status-red' : '',
-                        orderNumber: 3
-                    },
-                    {
-                        name: 'Completion Station',
-                        status: 'NoAction',
-                        color: '',
-                        orderNumber: 4
-                    }
-                ]
-            });
-        });
-
-
         loadAllGoals().then(function () {
             var setGoalsApp = createVueInstance("#planned-set-goals", setGoals);
             initializeLineDataSource(setGoalsApp, pageSize);
@@ -922,7 +809,7 @@
             function renderSetGoalsElement() {
                 var startIndex = pageSize * (pageIndex - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = setGoals;
+                var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
                 totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
@@ -997,7 +884,7 @@
             function renderOfflineGoalsElement() {
                 var startIndex = pageSize * (pageIndexOffline - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = offlineGoals;
+                var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
                 totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
@@ -1261,8 +1148,5 @@
 
 
         });
-
-
-
     })
 }());
