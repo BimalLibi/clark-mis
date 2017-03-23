@@ -13,6 +13,8 @@
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (plannedSetGoals,plannedOfflineGoals, mthSetGoals, mthOfflineGoals) {
             console.log("broadcast");
+            console.log(mthSetGoals)
+
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
             monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);

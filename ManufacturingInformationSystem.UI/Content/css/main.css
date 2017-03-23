@@ -160,6 +160,14 @@ select[multiple], select[size] {
         width: 90% !important;
     }
 }
+.page-sidebar li .img-icon {
+  display: inline-block;
+  margin: 0 10px 0 0;
+  width: 20px;
+}
+.page-sidebar li .img-icon img {
+  width: 100%;
+}
 
 /* ==================== End Default ====================== */
 
