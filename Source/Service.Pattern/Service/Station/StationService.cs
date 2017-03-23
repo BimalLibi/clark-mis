@@ -299,7 +299,7 @@ namespace Service.Pattern.Service
                                model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
                                sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
                                plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
-                               currentStation = objProjectSheetStationScanLog.Station.Caption,
+                               currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
                                projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                                //pss.ProjectSheetId,
                                stations = _obj

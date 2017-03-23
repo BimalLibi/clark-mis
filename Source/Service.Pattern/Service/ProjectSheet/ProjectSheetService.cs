@@ -357,7 +357,7 @@ namespace Service.Pattern.Service
                                  model = pss.ProjectSheet.TruckModel.Caption,
                                  sequenceNumber = pss.ProjectSheet.SequenceNumber,
                                  plannedDate = pss.ProjectSheet.PlannedSetDate.HasValue?pss.ProjectSheet.PlannedSetDate.Value:DateTime.Now,
-                                 currentStation = j.Station.Caption,
+                                 currentStation = j.Station.ProcessingStage.Name,
                                  projectNumber = pss.ProjectSheet.ProjectNumber,
                                  //pss.ProjectSheetId,
                                  stations =
@@ -420,7 +420,7 @@ namespace Service.Pattern.Service
                              plannedDate = pss.ProjectSheet.PlannedOfflineDate.Value,
                              //pss.ProjectSheetId,
                              projectNumber = pss.ProjectSheet.ProjectNumber,
-                             currentStation = j.Station.Caption,
+                             currentStation = j.Station.ProcessingStage.Name,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
                              {
@@ -573,7 +573,7 @@ namespace Service.Pattern.Service
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = pss.ProjectSheet.PlannedSetDate.Value,
-                             currentStation = j.Station.Caption,
+                             currentStation = j.Station.ProcessingStage.Name,
                              projectNumber = pss.ProjectSheet.ProjectNumber,
                              //pss.ProjectSheetId,
                              stations =
