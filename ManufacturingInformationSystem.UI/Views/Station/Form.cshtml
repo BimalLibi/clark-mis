@@ -61,8 +61,7 @@
 
                                     <input class="form-control" data-val="true" data-val-length="Length of barcode must be 20" placeholder="Barcode" value="@Model.BarCode"
                                            data-val-length-max="20"
-                                           @*data-val-length-min="12"*@
-                                           data-val-regex="Please enter only aplhanumeric characters"
+                                           data-val-regex="Only alphanumeric characters and '-' are allowed"
                                            @*data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$"*@
                                            data-val-regex-pattern="^[a-zA-Z\d]+[-a-zA-Z\d]+[a-zA-Z\d]+$"
                                            data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text">
