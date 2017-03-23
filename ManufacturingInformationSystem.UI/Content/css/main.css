@@ -549,3 +549,19 @@ td.fixed-content {
 .table>tbody>tr>td{
     vertical-align: middle;
 }
+
+/* ======================= Start Table Drop Down ======================= */
+#table-list .dropdown-toggle {
+  margin: 0;
+}
+
+#table-list .dropdown-menu {
+  min-width: 130px;
+  margin: 0;
+}
+
+#table-list .dropdown-item {
+  display: block;
+  padding: 5px 14px;
+}
+/* ======================= End Table Drop Down ======================= */

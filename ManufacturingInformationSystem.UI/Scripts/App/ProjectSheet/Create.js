@@ -17,10 +17,12 @@ window.app.ProjectSheetCreate = (function ($) {
         $(document).on('click', '.btnCancel', function () {
             document.location.href = "/ProjectSheet";
         });
-        $(document).find(".datepicker").datepicker({
+
+        $(document).find(".date").datepicker({
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });
+
         $(document).on('change', '#PlannedSetDate', fnSetPlannedOfflineDate);
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
@@ -30,6 +32,10 @@ window.app.ProjectSheetCreate = (function ($) {
     fnSetPlannedOfflineDate = function (e) {
         e.preventDefault();
         var selectedPlannedDate = $(this).val();
+
+        if (!selectedPlannedDate) {
+            return;
+        }
         var plannedOfflineDate = new Date(selectedPlannedDate);
         plannedOfflineDate.setDate(plannedOfflineDate.getDate() + parseInt(numberOfDaysToAdd));
         if (plannedOfflineDate.getDay() == 6) {
@@ -48,6 +54,11 @@ window.app.ProjectSheetCreate = (function ($) {
         jQuery.ajaxSettings.traditional = false;
         var form = $("#frmProjectSheet");
         if (!form.valid()) {
+            return;
+        }
+
+        if (new Date($('#PlannedSetDate').val()) > new Date($('#PlannedOfflineDate').val())) {
+            errorBox("Planned Offline date cannot be less than planned set date");
             return;
         }
 
