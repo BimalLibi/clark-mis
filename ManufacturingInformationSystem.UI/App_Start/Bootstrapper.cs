@@ -30,17 +30,17 @@ namespace ManufacturingInformationSystem.UI.App_Start
         {
             var builder = new ContainerBuilder();
             builder.RegisterControllers(Assembly.GetExecutingAssembly());
-            builder.RegisterType<Entity>().As<IObjectState>().InstancePerRequest();
-            builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerRequest();
-            builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerRequest();
+            builder.RegisterType<Entity>().As<IObjectState>().InstancePerLifetimeScope();
+            builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerLifetimeScope();
+            builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerLifetimeScope();
             builder.RegisterAssemblyTypes(typeof(ApplicationUserRepository).Assembly)
                 .Where(t => t.Name.EndsWith("Repository"))
                 .AsImplementedInterfaces().InstancePerRequest();
             builder.RegisterAssemblyTypes(typeof(RoleManagementService).Assembly)
                .Where(t => t.Name.EndsWith("Service"))
-               .AsImplementedInterfaces().InstancePerRequest();
+               .AsImplementedInterfaces().InstancePerLifetimeScope();
             builder.RegisterFilterProvider();
-            builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerRequest();
+            builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerLifetimeScope();
             IContainer container = builder.Build();
             DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
         }
