@@ -1,0 +1,88 @@
+﻿
+<!-- START X-NAVIGATION -->
+<ul class="x-navigation">
+    <!-- END TOGGLE NAVIGATION -->
+    <li class="xn-logo">
+        <a href="~/Home/Index"></a>
+        <a href="#" class="x-navigation-control"></a>
+    </li>
+    <li class="xn-profile">
+        <div class="profile">
+
+            <div class="profile-data">
+                @{ var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
+                 var user = userIdentity == null ? string.Empty : userIdentity.Value;
+                <div class="profile-data-name">Welcome @user</div>
+                }
+            </div>
+        </div>
+    </li>
+    <li class="xn-title"></li>
+    <li class="active">
+        <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
+    </li>
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
+    {
+        <li id="usermanagement">
+            <a href="/UserManagement/Index" class="w waves-effect parentMenu">
+                <span class="fa fa-users"></span><span class="xn-text"> User Management </span>
+            </a>
+        </li>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
+    {
+        <li class="has_sub" id="truck">
+            <a href="/TruckModel/Index" class="w waves-effect parentMenu">
+                <span class="fa fa-users">
+                    @*<img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                        <img class="sidebar-forklift-img-active" src="~/Content/img/icon-forklift-active.svg" />*@
+                </span>
+                <span class="xn-text"> Truck Model Management </span>
+            </a>
+        </li>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
+    {
+        <li class="has_sub" id="stationMgmnt">
+            <a href="/Station/Index" class="w waves-effect parentMenu">
+                <span class="fa fa-wrench"></span><span class="xn-text"> Station Management </span>
+
+            </a>
+        </li>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+    {
+        <li class="has_sub" id="importProcess">
+
+            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                <span class="fa fa-download"></span><span class="xn-text"> Import Process Sheet From Baan </span>
+            </a>
+        </li>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
+    {
+        <li class="has_sub" id="processSchedule">
+            <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
+                <span class="fa fa-calendar"></span><span class="xn-text"> Schedule Process </span>
+            </a>
+        </li>
+    }
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+    {
+        <li class="has_sub" id="processSchedule">
+            <a href="/ProjectSheet" class="w waves-effect parentMenu">
+                <span class="fa fa-users"></span><span class="xn-text"> Project Sheet </span>
+            </a>
+        </li>
+    }
+
+    <li class="has_sub" id="changePassword">
+        <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
+            <span class="fa fa-users"></span><span class="xn-text"> Change Password</span>
+        </a>
+    </li>
+
+
+
+</ul>
+<!-- END X-NAVIGATION -->
