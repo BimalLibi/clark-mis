@@ -56,6 +56,31 @@
         <link href="css/ie.css" media="screen, projection" type="text/css" rel="stylesheet" />
     <![endif]-->
     <link href="~/Content/print.css" media="print" type="text/css" rel="stylesheet" />
+    <style>
+        /* ======================= Start Loader ======================= */
+        #loadingDiv {
+            width: 100% !important;
+            height: 100% !important;
+            background-color: rgba(0, 0, 0, .5);
+            z-index: 999999;
+            position: fixed;
+            display: block;
+            top: 0;
+        }
+
+            #loadingDiv i {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                color: rgb(255, 255, 255);
+                -webkit-transform: translate(-50%, -50%);
+                -moz-transform: translate(-50%, -50%);
+                -ms-transform: translate(-50%, -50%);
+                -o-transform: translate(-50%, -50%);
+                transform: translate(-50%, -50%);
+            }
+        /* ======================= End Loader ======================= */
+    </style>
 </head>
 <body>
     <!--[if lte IE 8]>
@@ -136,5 +161,6 @@
     <script src="~/Scripts/sweetalert.js"></script>
     <script src="~/Scripts/App/Scan/main.js"></script>
     <script src="~/Scripts/App/Scan/Scan.js"></script>
+    <script src="~/Scripts/ajaxloader.js"></script>
 </body>
 </html>
