@@ -298,7 +298,15 @@ namespace Service.Pattern.Service
                 res.Message = "Planned Offline date cannot be less than planned set date";
             }
 
-            
+            if (!string.IsNullOrEmpty(entity.BarcodeNumber))
+            {
+                if (_projectSheetRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.BarcodeNumber == entity.BarcodeNumber).Any())
+                {
+                    res.Output = false;
+                    res.Message = "Barcode cannot be duplicate";
+                    return res;
+                }
+            }           
             return res;
         }
         public ValidationDTO Delete(Guid id)

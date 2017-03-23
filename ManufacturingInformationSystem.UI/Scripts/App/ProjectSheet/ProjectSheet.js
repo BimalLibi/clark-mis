@@ -475,7 +475,7 @@ window.app.projectSheet = (function ($) {
         $.post('/ProjectSheet/AddComment', { projectScanLogId: projectSheetStationScanLogId, comment: comments, reason: commentReason }, function (response) {
             isSuccess = response.success;
             if (response.success) {
-                detailModal.modal('hide');
+                //detailModal.modal('hide');
                 successBox(response.message);
                 //refreshGrid();
             } else {
