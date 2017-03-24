@@ -315,7 +315,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Detail(Guid id)
         {
-            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(id);
+            //var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(id);
             List<dynamic> SoldFs = new List<dynamic>();
             SoldFs.Add(new
             {
@@ -333,12 +333,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
             ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
-            ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+            //ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
-            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+            //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
             return View(_projectSheet);
+        }
+
+        public ActionResult ScanLogsAndComment(Guid projectSheetId)
+        {
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
+            
+            ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+
+            return View("_ScanLogsAndComment");
         }
 
         public ActionResult GetFilesAndFoldersForRelatedTrucks(Guid projectSheetId)

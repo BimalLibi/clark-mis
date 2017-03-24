@@ -160,6 +160,14 @@ select[multiple], select[size] {
         width: 90% !important;
     }
 }
+.page-sidebar li .img-icon {
+  display: inline-block;
+  margin: 0 10px 0 0;
+  width: 20px;
+}
+.page-sidebar li .img-icon img {
+  width: 100%;
+}
 
 /* ==================== End Default ====================== */
 
@@ -565,3 +573,27 @@ td.fixed-content {
   padding: 5px 14px;
 }
 /* ======================= End Table Drop Down ======================= */
+
+/* ======================= Start Loader ======================= */
+#loadingDiv {
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(0, 0, 0, .5);
+    z-index: 999999;
+    position: fixed;
+    display: block;
+    top: 0;
+}
+
+#loadingDiv i {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    color: rgb(255, 255, 255);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+/* ======================= End Loader ======================= */

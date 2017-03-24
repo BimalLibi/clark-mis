@@ -49,12 +49,38 @@
     <link href="~/Content/normalize.css" media="screen,projection" type="text/css" rel="stylesheet" />
     <link href="~/Content/bootstrap.min.css" media="screen,projection" type="text/css" rel="stylesheet" />
     <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" media="screen,projection" type="text/css">
-    <link href="~/Content/main.css" media="screen,projection" type="text/css" rel="stylesheet" />
+    <link href="~/Content/main.css" rel="stylesheet" />
+    <link href="~/Content/css/scan.css" rel="stylesheet" />
     <link href="~/Content/sweetalert.css" rel="stylesheet" />
     <!--[if lte IE 8]>
         <link href="css/ie.css" media="screen, projection" type="text/css" rel="stylesheet" />
     <![endif]-->
     <link href="~/Content/print.css" media="print" type="text/css" rel="stylesheet" />
+    <style>
+        /* ======================= Start Loader ======================= */
+        #loadingDiv {
+            width: 100% !important;
+            height: 100% !important;
+            background-color: rgba(0, 0, 0, .5);
+            z-index: 999999;
+            position: fixed;
+            display: block;
+            top: 0;
+        }
+
+            #loadingDiv i {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                color: rgb(255, 255, 255);
+                -webkit-transform: translate(-50%, -50%);
+                -moz-transform: translate(-50%, -50%);
+                -ms-transform: translate(-50%, -50%);
+                -o-transform: translate(-50%, -50%);
+                transform: translate(-50%, -50%);
+            }
+        /* ======================= End Loader ======================= */
+    </style>
 </head>
 <body>
     <!--[if lte IE 8]>
@@ -63,63 +89,63 @@
     <![endif]-->
     <input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
     <div id="header">
-        <h1><span id="stepH1">Step 1</span></h1>
-        <h1><span id="stepH2" style="display:none;">Step 2</span></h1>
-        <h1><span id="stepH3" style="display:none;">Step 3</span></h1>
+        <div class="container">
+            <img class="logo-main" src="~/Content/img/logo-large.png" />
+            <h1>Manufacturing Information System</h1>
+        </div>
     </div>
     <div id="wrapper">
         <div id="step1" class="">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <label for="projectNumber">Project Barcode</label>
-                        <input type="text" class="form-control" id="projectBarcode" name="projectBarcode" value="" />
-                    </div>
+            <div class="container">
+                <div class="content-box">
+                    <h2><span id="stepH1">Step 1</span></h2>
+                    <label for="projectNumber">Scan Project Barcode</label>
+                    <input type="text" class="form-control" id="projectBarcode" name="projectBarcode" value="" />
                 </div>
             </div>
         </div>
+
         <div id="step2" class="" style="display:none;">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <label for="stationBarcode">Station Barcode</label>
-                        <input type="text" class="form-control" id="stationBarcode" name="stationBarcode" value="" />
-                    </div>
+            <div class="container">
+                <div class="content-box">
+                    <h2><span id="stepH2">Step 2</span></h2>
+                    <label for="stationBarcode">Scan Station Barcode</label>
+                    <input type="text" class="form-control" id="stationBarcode" name="stationBarcode" value="" />
                 </div>
             </div>
         </div>
+
         <div id="step3" class="dialpad compact" style="display:none;">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="form-group">
-                        <label for="passCode">Passcode</label>
-                        <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
-                        <div class="dials">
-                            <ol>
-                                <li class="digits"><p><strong>1</strong></p></li>
-                                <li class="digits"><p><strong>2</strong><sup>abc</sup></p></li>
-                                <li class="digits"><p><strong>3</strong><sup>def</sup></p></li>
-                                <li class="digits"><p><strong>4</strong><sup>ghi</sup></p></li>
-                                <li class="digits"><p><strong>5</strong><sup>jkl</sup></p></li>
-                                <li class="digits"><p><strong>6</strong><sup>mno</sup></p></li>
-                                <li class="digits"><p><strong>7</strong><sup>pqrs</sup></p></li>
-                                <li class="digits"><p><strong>8</strong><sup>tuv</sup></p></li>
-                                <li class="digits"><p><strong>9</strong><sup>wxyz</sup></p></li>
-                                <li class="digits"><p><strong>*</strong></p></li>
-                                <li class="digits"><p><strong>0</strong><sup>+</sup></p></li>
-                                <li class="digits"><p><strong>#</strong></p></li>
-                                <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
-                                <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                                <li class="digits pad-action">
-                                    <p>
-                                        <strong><i class="fa fa-sign-in"></i></strong> <sup>
-                                            Done
-                                        </sup>
-                                    </p>
-                                </li>
-                            </ol>
-                        </div>
-                    </div>
+            <div class="container">
+                <h2><span id="stepH3">Step 3</span></h2>
+                <label for="passCode">Enter Passcode</label>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
+                <div class="dials">
+                    <ol>
+                        <li class="digits"><p><strong>1</strong></p></li>
+                        <li class="digits"><p><strong>2</strong><sup>abc</sup></p></li>
+                        <li class="digits"><p><strong>3</strong><sup>def</sup></p></li>
+                        <li class="digits"><p><strong>4</strong><sup>ghi</sup></p></li>
+                        <li class="digits"><p><strong>5</strong><sup>jkl</sup></p></li>
+                        <li class="digits"><p><strong>6</strong><sup>mno</sup></p></li>
+                        <li class="digits"><p><strong>7</strong><sup>pqrs</sup></p></li>
+                        <li class="digits"><p><strong>8</strong><sup>tuv</sup></p></li>
+                        <li class="digits"><p><strong>9</strong><sup>wxyz</sup></p></li>
+                        <li class="digits"><p><strong>*</strong></p></li>
+                        <li class="digits"><p><strong>0</strong><sup>+</sup></p></li>
+                        <li class="digits"><p><strong>#</strong></p></li>
+                        <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                        <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                        <li class="digits pad-action">
+                            <p>
+                                <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                    Done
+                                </sup>
+                            </p>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </div>
@@ -135,5 +161,6 @@
     <script src="~/Scripts/sweetalert.js"></script>
     <script src="~/Scripts/App/Scan/main.js"></script>
     <script src="~/Scripts/App/Scan/Scan.js"></script>
+    <script src="~/Scripts/ajaxloader.js"></script>
 </body>
 </html>

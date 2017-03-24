@@ -179,8 +179,6 @@
             </div>
         </div>
     </div>
-    <div id="loadingDiv">
-    </div>
     <!-- START PRELOADS -->
     <audio id="audio-alert" src="~/admin-asset/audio/alert.mp3" preload="auto"></audio>
     <audio id="audio-fail" src="~/admin-asset/audio/fail.mp3" preload="auto"></audio>
@@ -237,7 +235,8 @@
 
     <!-- END TEMPLATE -->
     <!-- END SCRIPTS -->
-
+    <script src="~/Scripts/ajaxloader.js"></script>
+    <script src="~/Scripts/App/Common/application-config.js"></script>
     <script>
         $.extend(true, $.fn.DataTable.defaults, {
             "oLanguage": {
@@ -251,8 +250,6 @@
             },
         });
     </script>
-    <script src="~/Scripts/ajaxloader.js"></script>
-    <script src="~/Scripts/App/Common/application-config.js"></script>
 
     @RenderSection("scripts", required: false)
 
@@ -312,15 +309,15 @@
             }
 
 
-            $body = $("body");
-            $(document).on({
-                ajaxStart: function () {
-                    $body.addClass("loading");
-                },
-                ajaxStop: function () {
-                    $body.removeClass("loading");
-                }
-            });
+            //$body = $("body");
+            //$(document).on({
+            //    ajaxStart: function () {
+            //        $body.addClass("loading");
+            //    },
+            //    ajaxStop: function () {
+            //        $body.removeClass("loading");
+            //    }
+            //});
 
             $(document).on('click', '.request-Passcode', function (e) {
                 e.preventDefault();

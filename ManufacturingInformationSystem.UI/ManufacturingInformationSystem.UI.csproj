@@ -1648,6 +1648,16 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_Layout-Dashboard.cshtml" />
     <Content Include="Views\ProcessSheetSnapShot\VelocityIndex.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\Index.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\_CBOM.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\_PickList.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\_VariantOptions.cshtml" />
+    <Content Include="Views\Scan\Index.cshtml" />
+    <Content Include="Views\ProjectSheet\Detail.cshtml" />
+    <Content Include="Views\ProjectSheet\GetFilesAndFoldersForRelatedTrucks.cshtml" />
+    <Content Include="Views\Shared\_MenuPartial.cshtml" />
+    <Content Include="Views\UserManagement\SetPassCode.cshtml" />
+    <Content Include="Views\ProjectSheet\_ScanLogsAndComment.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

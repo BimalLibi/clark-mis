@@ -15,6 +15,7 @@
             console.log("broadcast");
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+           
             monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
         }//
         ,
@@ -339,44 +340,45 @@
 
     function loadMonthGoals(setData, offlineData) {
         var monthGoals = {
-            plannedSet: setData,
+            plannedSet: setData
 
             //[
             //{
-            //    className: "hvLine",
+            //    className: "hvline",
             //    planned: 30,
             //    completed: 20,
             //    left: 10
             //},
             //{
-            //    className: "lvLine",
+            //    className: "lvline",
             //    planned: 20,
             //    completed: 10,
             //    left: 10
             //},
             //{
-            //    className: "class3Line",
+            //    className: "class3line",
             //    planned: 40,
             //    completed: 25,
             //    left: 15
             //}
-            //],
+            //]
+            ,
             plannedOffline: offlineData
             //    [
             //    {
-            //        className: "hvLine",
+            //        className: "hvline",
             //        planned: 30,
             //        completed: 20,
             //        left: 10
             //    },
             //    {
-            //        className: "lvLine",
+            //        className: "lvline",
             //        planned: 20,
             //        completed: 10,
             //        left: 10
             //    },
             //    {
-            //        className: "class3Line",
+            //        className: "class3line",
             //        planned: 40,
             //        completed: 25,
             //        left: 15

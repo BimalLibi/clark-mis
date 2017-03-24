@@ -24,7 +24,7 @@ window.app.Scan = (function ($) {
                 typingTimer = setTimeout(doneTyping, doneTypingInterval);
             }
         });
-
+        $('#projectBarcode').focus();
         //on keydown, clear the countdown 
         $input.on('keydown', function () {
             clearTimeout(typingTimer);
@@ -45,6 +45,8 @@ window.app.Scan = (function ($) {
                     $input = $('#stationBarcode');
                     steps = 'stationBarcode';
                     initUI();
+
+                    $('#stationBarcode').focus();
                 } else {
                     var message = "Project Number doesn't exist.";
                     swal({
@@ -81,6 +83,7 @@ window.app.Scan = (function ($) {
                     steps = 'projectNumber';
                     $(document).trigger("attachKeyDownEvent");
                     initUI();
+                    $('.number').focus();
                 } else {
                     var message = "Station Barcode doesn't exist.";
                     swal({

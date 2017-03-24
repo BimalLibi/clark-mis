@@ -11,8 +11,6 @@
         $('#loadingDiv').css("width", $('body').width());
         $('#loadingDiv').css("height", $('body').height());
         $('html, body').css({ 'overflow': 'hidden', 'height': '100%' });
-        //$('#loadingDiv').center();
-        //$('#loadingDiv').css("height", document.body.clientWidth);
         $('#loadingDiv').show();
     })
     $(document).ajaxStop(function () {
