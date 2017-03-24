@@ -6,11 +6,18 @@ if (!window.app) {
 }
 
 window.app.engineerProjectSheet = (function ($) {
+    var overlay;
     var onDocumentReady = function () {
+        ajaxLoader();
+
         initEvent();
     },
     initEvent = function () {
         $(document).on('click', '.lists li', fnDetail);
+        $(document).on('click', '.search-lists li', fnGetSearchDetail);
+        $(document).on('click', '#changeStation', fnChangeStation);
+        $(document).on('click', '#searchbtn', fnSearch);
+        $(document).on('click', '#searchProjectNumber', fnGetSearchData);
         $(document).on('click', '#back', fnBack);
         $(document).on('click', '#detail-planned-goals .list-title', fnLoadData);
         $(document).on('click', '#refreshPickList', function (e) {
@@ -32,6 +39,37 @@ window.app.engineerProjectSheet = (function ($) {
             fnGetData(url, projectSheetId);
         });
     },
+    ajaxLoader = function () {
+        console.log('asdasd');
+        if ($('#loadingDiv').length == 0) {
+            $('body').append($('<div id = "loadingDiv"><i class="fa fa-refresh fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span>'));
+        }
+        $('#loadingDiv').css("width", $('body').width());
+        $('#loadingDiv').css("height", $('body').height());
+
+        $('#loadingDiv').hide();  // hide it initially
+        $(document).ajaxStart(function () {
+            $('#loadingDiv').css("width", $('body').width());
+            $('#loadingDiv').css("height", $('body').height());
+            $('html, body').css({ 'overflow': 'hidden', 'height': '100%' });
+            $('#loadingDiv').show();
+        })
+        $(document).ajaxStop(function () {
+            $('#loadingDiv').hide();
+            $('html, body').removeAttr('style');
+        });
+    },
+    showLoadingDiv = function () {
+        $('#loadingDiv').css("width", $('body').width());
+        $('#loadingDiv').css("height", $('body').height());
+        //$('#loadingDiv').center();
+        //$('#loadingDiv').css("height", document.body.clientWidth);
+        $('#loadingDiv').show();
+    }
+
+    hideLoadingDiv = function () {
+        $('#loadingDiv').hide();
+    }
     fnLoadData = function (e) {
         e.preventDefault();
         var detailOption = $(this).text();
@@ -48,10 +86,62 @@ window.app.engineerProjectSheet = (function ($) {
 
         fnGetData(url, projectSheetId);
     },
+    fnChangeStation = function (e) {
+        e.preventDefault();
+        var id = '#' + $(this).attr('current-station');
+        if ($(this).attr('current-station') == "planned-offline-goals") {
+            $(id).hide();
+            $('#planned-set-goals').show();
+        } else {
+            $(id).hide();
+            $('#planned-offline-goals').show();
+        }
+    },
     fnGetData = function (url, projectSheetId) {
         $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
+    },
+    fnSearch = function (e) {
+        e.preventDefault();
+        $('#projectNumber').val('');
+        $('.search-result').html('');
+        overlay = document.querySelector('#search-planned-goals');
+        toggleOverlay();
+    },
+    fnGetSearchDetail = function (e) {
+        e.preventDefault();
+        var projectNumber = $(this).attr('data-id');
+        var currentStateId = '#' + $(this).parent().attr('state-for');
+
+        //$(currentStateId).hide();
+
+        $(document).find('div .table-detail').html('');
+        //$('#detail-planned-goals').show();
+        $('#search-planned-goals').removeClass("open");
+        $('#search-planned-goals').addClass("close");
+        overlay = document.querySelector('#detail-planned-goals');
+        toggleOverlay();
+        $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
+        $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
+        $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
+    },
+    fnGetSearchData = function (e) {
+        e.preventDefault();
+        var searchVal = $('#projectNumber').val();
+        $.get('/EngineerProcessSheetSnapShot/GetDataByProjectNumber', { projectNumber: searchVal }, function (response) {
+            $('.search-result').html('');
+            $('.search-result').html(response);
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -72,8 +162,11 @@ window.app.engineerProjectSheet = (function ($) {
             //$(currentState).show();
             //$('#detail-planned-goals').hide();
             toggleOverlay();
-        } else {
-
+        } else if ($(this).attr('data-url') == "search-page") {
+            $('#detail-planned-goals').removeClass("open");
+            $('#search-planned-goals').removeClass("close");
+            $('#search-planned-goals').addClass("open");
+            overlay = document.querySelector('#search-planned-goals');
         }
 
     },
@@ -86,13 +179,12 @@ window.app.engineerProjectSheet = (function ($) {
 
         $(document).find('div .table-detail').html('');
         //$('#detail-planned-goals').show();
+        overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
+        $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
     };
-
-    var
-		overlay = document.querySelector('#detail-planned-goals');
     transEndEventNames = {
         'WebkitTransition': 'webkitTransitionEnd',
         'MozTransition': 'transitionend',

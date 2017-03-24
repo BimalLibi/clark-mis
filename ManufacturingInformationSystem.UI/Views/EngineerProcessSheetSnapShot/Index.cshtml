@@ -5,9 +5,11 @@
 @section css {
     <link href="~/Scripts/FullscreenOverlayStyles/css/demo.css" rel="stylesheet" />
     <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
+    <link href="~/Content/css/main.css" rel="stylesheet" />
     <link href="~/Content/css/mis-main.css" rel="stylesheet" />
 }
-
+<input type="button" id="searchbtn" value="Search" />
 <div id="planned-set-goals">
     @*<div class="bg-wrapper">
         <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
@@ -25,6 +27,10 @@
             <clock></clock>
         </div>
     </header>
+
+    <div>
+        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" />
+    </div>
 
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
@@ -118,6 +124,10 @@
             <clock></clock>
         </div>
     </header>
+
+    <div>
+        <input type="button" id="changeStation" current-station="planned-offline-goals" value="Planned Set" />
+    </div>
 
     <div class="clearfix hero-section">
         <div class="clearfix hero-section">
@@ -220,6 +230,31 @@
             <ul class="lists"></ul>
         </div>
         <div class="table-detail">
+
+        </div>
+    </div>
+</div>
+
+<div id="search-planned-goals" class="overlay overlay-scale">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Search by <span class="text-white">Project Number</span></h1>
+    </header><br /><br /><br /><br /><br /><br />
+    <div class="clearfix hero-section detail-page">
+        <input type="button" id="back" value="Back" data-url="first-page" state-for="" />
+        <input type="hidden" id="projectSheetId" value="" />
+        <div class="wrapper">
+            <div id="step1" class="">
+                <div class="container">
+                    <div class="content-box">
+                        <label for="projectNumber">Search</label>
+                        <input type="text" class="form-control" id="projectNumber" name="projectNumber" value="" />
+                        <input type="button" id="searchProjectNumber" value="Search" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-result">
 
         </div>
     </div>

@@ -55,6 +55,10 @@ window.app.projectSheet = (function ($) {
 
         });
 
+        //$(window).scroll(function () {
+        //    $(".select2-container.select2-dropdown-open").not($(this)).select2('positionDropdown');
+        //});
+
         $(document).keypress(function (e) {
             if (e.which == 13) {
                 //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
@@ -136,7 +140,8 @@ window.app.projectSheet = (function ($) {
             $(document).find('div #commentReason').each(function (index, value) {
                 $(this).select2({
                     placeholder: "Select Reasons",
-                    width: "100%"
+                    width: "100%",
+                    DropdownAdapter: "AttachContainer"
                 });
             });
         }).fail(function (err) {
@@ -216,7 +221,8 @@ window.app.projectSheet = (function ($) {
             $(document).find('div #commentReason').each(function (index, value) {
                 $(this).select2({
                     placeholder: "Select Reasons",
-                    width: "100%"
+                    width: "100%",
+                    DropdownAdapter: "AttachContainer"
                 });
             });
 

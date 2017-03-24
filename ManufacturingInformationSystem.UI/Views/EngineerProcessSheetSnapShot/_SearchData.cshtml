@@ -1,0 +1,33 @@
+﻿@model List<ManufacturingInformationSystem.Entities.Model.ProjectSheet>
+@{
+    Layout = "";
+}
+
+<ul class="search-lists" state-for="search-planned-goals">
+    @if (Model.Count > 0)
+    {
+        foreach (var item in Model)
+        {
+            <li data-id="@item.ProjectNumber">
+                <div>
+                    <input type="hidden">
+                    <span class="sequence-number">@item.SequenceNumber</span>-<span>HWX30-@item.ProjectNumber</span>
+
+                </div>
+            </li>
+        }
+
+    }
+    else
+    {
+        <li>
+            <div>
+                <input type="hidden">
+                <span class="sequence-number">
+                    No records found
+                </span>
+            </div>
+        </li>
+    }
+
+</ul>

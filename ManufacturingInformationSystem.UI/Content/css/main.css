@@ -404,6 +404,24 @@ td.fixed-content {
 /* ========================= End of ECR Detail ============================ */
 
 /* =========================  Start Users comments ============================ */
+.color-box {
+    width: 13px;
+    height: 13px;
+    display: inline-block !important;
+    margin: 0 0 0 5px;
+    /*background-color: red;*/
+    vertical-align: middle;
+}
+
+.status-green {
+    background-color: rgb(195, 214, 0);
+}
+.status-red {
+    background-color: rgb(233, 37, 37);
+}
+.status-orange {
+    background-color: rgb(238, 110, 10);
+}
 
 .table-group{
   display: table;

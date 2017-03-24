@@ -12,11 +12,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IEngineerProjectSheetDetailService _engineerProjectSheetDetailService;
+        private readonly IProjectSheetService _projectSheetService;
         public EngineerProcessSheetSnapShotController(IAuthenticationHelper authenticationHelper,
-            IEngineerProjectSheetDetailService engineerProjectSheetDetailService)
+            IEngineerProjectSheetDetailService engineerProjectSheetDetailService,
+            IProjectSheetService projectSheetService)
         {
             _authenticationHelper = authenticationHelper;
             _engineerProjectSheetDetailService = engineerProjectSheetDetailService;
+            _projectSheetService = projectSheetService;
         }
         //
         // GET: /EngineerProcessSheetSnapShot/
@@ -38,6 +41,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var data = _engineerProjectSheetDetailService.GetRelevantPickListByProjectSheet(projectSheetId);
             return View("_PickList", data);
+        }
+
+        public ActionResult GetDataByProjectNumber(string projectNumber)
+        {
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectNumber).ToList();
+
+            return View("_SearchData", data);
         }
 	}
 }

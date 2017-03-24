@@ -15,6 +15,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid ScannedById { get; set; }
         public string ScannedByUser { get; set; }
         public string ScannedDate { get; set; }
+        public string Color { get; set; }
         public bool IsReasonVisible { get; set; }
         public List<CommentDTO> Comment { get; set; }
     }

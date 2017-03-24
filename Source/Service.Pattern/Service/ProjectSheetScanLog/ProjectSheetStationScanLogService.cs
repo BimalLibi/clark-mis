@@ -74,8 +74,25 @@ namespace Service.Pattern.Service
                 objProjectSheet.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
                 objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy");
 
-                var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheet.Id && q.ScanStatus.Name == "Problem").Select(q => q.Id != Guid.Empty ? true : false).FirstOrDefault();
-                objProjectSheet.IsReasonVisible = objReasonsAvailable;
+                var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheet.Id).FirstOrDefault();
+
+                if (objReasonsAvailable != null)
+                {
+                    if (objReasonsAvailable.Id != Guid.Empty && objReasonsAvailable.ScanStatus.Caption == "Problem")
+                    {
+                        objProjectSheet.IsReasonVisible = true;
+                    }
+                    else
+                    {
+                        objProjectSheet.IsReasonVisible = false;
+                    }
+                    objProjectSheet.Color = objReasonsAvailable.ScanStatus.ColorCode;
+                }
+                else
+                {
+                    objProjectSheet.IsReasonVisible = false;
+                }
+
 
                 var objComment = _projectSheetScanLogCommentRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == item.Id).ToList();
                 foreach (var data in objComment)

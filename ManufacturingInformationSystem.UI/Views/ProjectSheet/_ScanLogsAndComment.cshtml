@@ -10,7 +10,7 @@
         foreach (var item in _scanLogsAndComment)
         {
             <div class="scanLog-header">
-                <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser</h4>
+                <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser | <span class="color-box @item.Color"></span></h4>
                 <div class="scanLog-Comments">
 
                     @foreach (var data in item.Comment)
