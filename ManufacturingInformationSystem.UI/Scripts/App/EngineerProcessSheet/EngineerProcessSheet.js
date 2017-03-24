@@ -79,7 +79,7 @@ window.app.engineerProjectSheet = (function ($) {
     },
     fnDetail = function (e) {
         e.preventDefault();
-        var projectNumber = $(this).find('span[data-id]').attr('data-id');
+        var projectNumber = $(this).attr('data-id');
         var currentStateId = '#' + $(this).parent().attr('state-for');
 
         //$(currentStateId).hide();

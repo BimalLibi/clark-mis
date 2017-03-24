@@ -30,8 +30,8 @@
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
             <ul class="lists flip-animate">
-                <li v-for="item in hvlineGoals" class="card">
-                    <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                    <project-item v-bind:projectitem="item"></project-item>
                 </li>
             </ul>
             <div class="totals">
@@ -54,8 +54,8 @@
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
             <ul class="lists flip-animate">
-                <li v-for="item in lvlineGoals" class="card">
-                    <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                    <project-item v-bind:projectitem="item"></project-item>
                 </li>
             </ul>
             <div class="totals">
@@ -78,8 +78,8 @@
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
             <ul class="lists flip-animate">
-                <li v-for="item in class3lineGoals" class="card">
-                    <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
+                    <project-item v-bind:projectitem="item"></project-item>
                 </li>
             </ul>
             <div class="totals">
@@ -124,8 +124,8 @@
             <div class="listing-wrapper">
                 <h2 class="list-title">High Volume Line</h2>
                 <ul class="lists flip-animate">
-                    <li v-for="item in hvlineGoals" class="card">
-                        <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                    <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
                 <div class="totals">
@@ -148,8 +148,8 @@
             <div class="listing-wrapper">
                 <h2 class="list-title">Low Volume Line</h2>
                 <ul class="lists flip-animate">
-                    <li v-for="item in lvlineGoals" class="card">
-                        <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                    <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
                 <div class="totals">
@@ -172,8 +172,8 @@
             <div class="listing-wrapper">
                 <h2 class="list-title">Class 3 Line</h2>
                 <ul class="lists flip-animate">
-                    <li v-for="item in class3lineGoals" class="card">
-                        <project-item v-for="projectItem in item" v-bind:projectitem="projectItem"></project-item>
+                    <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
                 <div class="totals">
