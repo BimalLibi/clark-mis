@@ -46,7 +46,13 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '.export-to-xls', fnExportToXLS);
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
-            refreshGrid();
+            if (!$('#success-box').hasClass('scanLogAndComment-success')) {
+                refreshGrid();
+            } else {
+                $(this).removeClass('scanLogAndComment-success');
+                fnGetScanLogsAndComment();
+            }
+
         });
 
         $(document).keypress(function (e) {
@@ -112,6 +118,32 @@ window.app.projectSheet = (function ($) {
             window.location.href = url;
         });
 
+    },
+    fnGetScanLogsAndComment = function () {
+        var projectSheetId = $('#Id').val();
+        $.get('/ProjectSheet/ScanLogsAndComment', { projectSheetId: projectSheetId }, function (data) {
+            $('.comment-section').html('');
+            $('.comment-section').html(data);
+
+            setTimeout(function () {
+                var commentWrapHeight = $('.form-details').height() - 75;
+                $('.comment-lists-wrapper').slimScroll({
+                    height: commentWrapHeight + 'px',
+                    alwaysVisible: true
+                });
+            }, 500);
+
+            $(document).find('div #commentReason').each(function (index, value) {
+                $(this).select2({
+                    placeholder: "Select Reasons",
+                    width: "100%"
+                });
+            });
+        }).fail(function (err) {
+            var message = "Please refresh the page to reload the data.";
+            errorBox(message);
+            return false;
+        });
     },
     fnSearch = function () {
         var params = {};
@@ -465,6 +497,7 @@ window.app.projectSheet = (function ($) {
     fnSubmitComment = function (e) {
         e.preventDefault();
         var projectSheetStationScanLogId = $(this).attr("data-logid");
+        var projectSheetId = $('#Id').val();
         var comments = $(this).parent().find('#comment').val();
         var commentReason = $(this).parent().find("#commentReason").val() != null ? $(this).parent().find("#commentReason").val().join(',') : null;
         //console.log(projectSheetStationScanLogId);
@@ -475,8 +508,12 @@ window.app.projectSheet = (function ($) {
         $.post('/ProjectSheet/AddComment', { projectScanLogId: projectSheetStationScanLogId, comment: comments, reason: commentReason }, function (response) {
             isSuccess = response.success;
             if (response.success) {
-                detailModal.modal('hide');
-                successBox(response.message);
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(response.message);
+                $('#success-box').addClass('scanLogAndComment-success');
+                $('#success-box').addClass('open');
+                
+
                 //refreshGrid();
             } else {
                 errorBox(message);
