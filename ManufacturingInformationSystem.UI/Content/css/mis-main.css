@@ -98,7 +98,7 @@ header h1 {
 /*===================== Start Planned Set Goals =====================*/
 #planned-set-goals {
     width: 100%;
-    display: block;
+    display: none;
     background-color: rgb(25, 25, 25);
     background-image: url("../img/PlannedOfflineGoals/bg-planned-offline-goals.png");
     background-repeat: no-repeat;
