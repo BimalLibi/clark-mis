@@ -18,7 +18,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime ScheduledDate { get; set; }
 
         [ForeignKey("ProcessingStage")]
-        public Guid ProcessingStageId { get; set; }
+        public Guid? ProcessingStageId { get; set; }
         public virtual ProcessingStage ProcessingStage { get; set; }
         [ForeignKey("CreatedByUser")]
         public Guid CreatedBy { get; set; }
