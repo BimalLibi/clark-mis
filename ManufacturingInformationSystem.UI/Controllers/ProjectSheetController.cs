@@ -302,6 +302,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [HttpPost]
         [CustomAuthorize(Module = "NumberofDaysConfiguration")]
         public JsonResult UpdateConfigNumberOfDays(int day)
         {

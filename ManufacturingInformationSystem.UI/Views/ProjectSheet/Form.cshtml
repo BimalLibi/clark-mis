@@ -295,26 +295,7 @@
     <script src="~/Scripts/bootstrap.min.js"></script>
     <script>
         var numberOfDaysToAdd = $('#configNumberOfDays').val();
-        console.log(numberOfDaysToAdd);
-        var typingTimer;                //timer identifier
-        var doneTypingInterval = 1;  //time in ms, 2 second for example
-        var $input = $(document).find('#configNumberOfDays');
-
-        //on keyup, start the countdown
-        $input.on('keyup', function (e) {
-            if (e.keyCode == 13) {
-                clearTimeout(typingTimer);
-                typingTimer = setTimeout(function () {
-
-                    numberOfDaysToAdd = $('#configNumberOfDays').val();
-                    console.log("numberOfDaysToAdd: " + numberOfDaysToAdd);
-                }, 200);
-            }
-        });
-        //on keydown, clear the countdown
-        $input.on('keydown', function () {
-            clearTimeout(typingTimer);
-        });
+        
     </script>
     <script src="~/Scripts/App/ProjectSheet/Create.js"></script>
 }

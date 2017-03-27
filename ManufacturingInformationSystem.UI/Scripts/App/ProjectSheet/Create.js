@@ -6,6 +6,10 @@ if (!window.app) {
 }
 window.app.ProjectSheetCreate = (function ($) {
     var arrHolidayDate = [];
+    var typingTimer;                //timer identifier
+    var doneTypingInterval = 300;  //time in ms, 2 second for example
+    var $input = $(document).find('#configNumberOfDays');
+
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -21,6 +25,36 @@ window.app.ProjectSheetCreate = (function ($) {
             errorBox(message);
             return false;
         });
+
+        //on keyup, start the countdown
+        $input.on('keyup', function (e) {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(function () {
+                numberOfDaysToAdd = $('#configNumberOfDays').val();
+                //console.log("numberOfDaysToAdd: " + numberOfDaysToAdd);
+                $.post('/ProjectSheet/UpdateConfigNumberOfDays', { day: numberOfDaysToAdd }, function (response) {
+                    if (response.success) {
+                        //successBox(response.message);
+                        //setTimeout(function () {
+                        //    $('#success-box').removeClass('open');
+                        //    window.location.href = "/ProjectSheet/Index";
+                        //}, 1000);
+                    }
+                    else {
+                        errorBox(response.message);
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+            }, 300);
+        });
+        //on keydown, clear the countdown
+        $input.on('keydown', function () {
+            clearTimeout(typingTimer);
+        });
+
     },
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
