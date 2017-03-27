@@ -64,14 +64,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             ViewBag.DateTypeList = new SelectList(this.GetDateTypeList(), "Key", "Value");
             ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
-            ViewBag.TruckModelCategory=this._truckModelCategoryService.GetAllCategory().ToList();
+            ViewBag.TruckModelCategory = this._truckModelCategoryService.GetAllCategory().ToList();
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             return View();
         }
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, List<Guid> truckCatIds=null)
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, List<Guid> truckCatIds = null)
         {
 
             param.sEcho = Request.Params["draw"];
@@ -79,8 +79,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             param.sSearch = Request.Params["search[value]"];
             param.iDisplayLength = Convert.ToInt32(Request.Params["length"]);
             var sortDirection = Request.Params["order[0][dir]"];
-            var lastStage=_processStageService.GetAllProcessingStage().OrderByDescending(x=>x.SequenceNumber).FirstOrDefault();
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x=>x.CurrentStationId != lastStage.Id);
+            var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStationId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
             if (!string.IsNullOrEmpty(currentStationIds))
@@ -99,7 +99,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredProjectSheetList = projectSheet.Where(x => truckModels.Contains(x.TruckModelId));
             }
 
-            if (truckCatIds !=null && truckCatIds.Count > 0)
+            if (truckCatIds != null && truckCatIds.Count > 0)
             {
                 filteredProjectSheetList = projectSheet.Where(x => truckCatIds.Contains(x.TruckModel.TruckModelCategoryId));
             }
@@ -205,8 +205,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
-                IsDisplayed=_projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x=>x.ProjectSheetId==c.Id).Any()?_projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x=>x.ProjectSheetId==c.Id).IsDisplayed:false,
-                IsScannedAlready=_projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x=>x.ProjectSheetId==c.Id).Any()?true:false
+                IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
+                IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
 
             return Json(new
@@ -270,6 +270,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
                 }
 
+                var holidayDateList = _commonService.GetHolidayList();
+                foreach (var item in holidayDateList)
+                {
+                    var date = DateTime.Parse(item);
+                    if (entity.PlannedSetDate.HasValue)
+                    {
+                        if (date == entity.PlannedSetDate)
+                        {
+                            result.Message = "Date selected for Planned Set date is a holiday. Please select another date.";
+                            return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+
+                    if (entity.PlannedOfflineDate.HasValue)
+                    {
+                        if (date == entity.PlannedOfflineDate)
+                        {
+                            result.Message = "Date selected for Planned Offline date is a holiday. Please select another date.";
+                            return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                }
+
                 result = _projectSheetService.Edit(entity);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
@@ -277,6 +300,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 return Json(new { success = false, message = "The query cannot be processed because of error." });
             }
+        }
+
+        [CustomAuthorize(Module = "NumberofDaysConfiguration")]
+        public JsonResult UpdateConfigNumberOfDays(int day)
+        {
+            var data = _commonService.UpdateConfigNumberOfDays(day);
+
+            return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
         }
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -350,14 +381,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
-            ViewBag.ScheduleDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null? "" : x.ScheduledDate.ToString()).FirstOrDefault();
+            ViewBag.ScheduleDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
             return View(_projectSheet);
         }
 
         public ActionResult ScanLogsAndComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
-            
+
             ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
 
@@ -666,10 +697,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param,DateTime? plannedSetDate=null)
+        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param, DateTime? plannedSetDate = null)
         {
             var totalCount = 0;
-            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength,plannedSetDate).AsQueryable();
+            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength, plannedSetDate).AsQueryable();
             IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
             Expression<Func<ProjectImported, string>> orderingFunction = (c =>

@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.Model;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
 using Repository.Identity;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -107,6 +108,36 @@ namespace Service.Pattern
                 }
             }
 
+        }
+
+        public ValidationDTO UpdateConfigNumberOfDays(int day)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                if (day > 0)
+                {
+                    var model = _configurationNumberOfDays.GetAllQueryable().Where(q => q.KeySystemName == "NumberofDays").FirstOrDefault();
+                    model.KeyValue = day.ToString();
+
+                    _configurationNumberOfDays.Update(model);
+
+                    result.Output = _unitOfWork.Commit();
+                    result.Message = "Configuration Number of Days was successfully updated.";
+                }
+                else
+                {
+                    result.Output = false;
+                    result.Message = "Configuration Number of Days entered was not valid.";
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
         }
         
     }

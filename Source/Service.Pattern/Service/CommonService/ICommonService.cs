@@ -17,5 +17,6 @@ namespace Service.Pattern.Service
         IQueryable<Reason> GetAllReason();
         IQueryable<ConfigurationNumberOfDays> GetNumberOfDays();
         List<string> GetHolidayList();
+        ValidationDTO UpdateConfigNumberOfDays(int day);
     }
 }
