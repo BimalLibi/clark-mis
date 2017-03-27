@@ -230,6 +230,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
+            ViewBag.NumberOfDays = _commonService.GetNumberOfDays().Select(q => q.KeyValue).FirstOrDefault();
             var _projectSheet = _projectSheetService.GetById(Id);
             return View("Form", _projectSheet);
         }
@@ -338,6 +339,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
+            ViewBag.ScheduleDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null? "" : x.ScheduledDate.ToString()).FirstOrDefault();
             return View(_projectSheet);
         }
 
@@ -349,6 +351,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
 
             return View("_ScanLogsAndComment");
+        }
+
+        public JsonResult GetHolidayList()
+        {
+            var holidayDates = this._commonService.GetHolidayList();
+
+            return Json(new { data = holidayDates }, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult GetFilesAndFoldersForRelatedTrucks(Guid projectSheetId)

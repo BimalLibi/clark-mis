@@ -92,6 +92,7 @@
     <Compile Include="Repositories\ProjectSheetScheduleRepository.cs" />
     <Compile Include="Repositories\ProjectSheetStationScanLogRepository.cs" />
     <Compile Include="Repositories\ScanStatusRepository.cs" />
+    <Compile Include="Repositories\ConfigurationNumberOfDaysRepository.cs" />
     <Compile Include="Repositories\StationRepository.cs" />
     <Compile Include="Repositories\TruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\ProjectSheetRepository.cs" />

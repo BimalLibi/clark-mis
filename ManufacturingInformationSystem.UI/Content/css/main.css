@@ -1,42 +1,41 @@
 ﻿/* ==================== Start Default ====================== */
 html {
-  height: 100%;
+    height: 100%;
 }
 
 body {
-  height: 100%;
-  font-family: "Roboto", sans-serif;
-  position: relative;
-  padding: 0;
+    height: 100%;
+    font-family: "Roboto", sans-serif;
+    position: relative;
+    padding: 0;
 }
 
-body#body-dashboard {
-  background-color: rgb(238, 238, 238);
-}
+    body#body-dashboard {
+        background-color: rgb(238, 238, 238);
+    }
 
 h1 {
-
 }
 
 a:hover {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 .page-title {
-  display: inline-block;
-  padding: 5px 15px;
+    display: inline-block;
+    padding: 5px 15px;
 }
 
 .add-btn-container {
-  margin: 0 0 25px;
-  text-align: center;
+    margin: 0 0 25px;
+    text-align: center;
 }
 
 .add-btn {
-  width: 100%;
+    width: 100%;
 }
 
-.form-group{
+.form-group {
     position: relative;
     margin-bottom: 15px !important;
 }
@@ -46,20 +45,20 @@ label {
     margin-bottom: 5px;
     padding-left: 5px;
     font-family: Helvetica;
-    font-size: 13px; 
+    font-size: 13px;
     font-weight: 700;
 }
 
 input, select, textarea {
-  max-width: 100%;
+    max-width: 100%;
 }
 
 .text-align-right {
-  text-align: right;
+    text-align: right;
 }
 
 .navbar.navbar-custom {
-  border-radius: 0;
+    border-radius: 0;
 }
 
 .form-control {
@@ -69,33 +68,33 @@ input, select, textarea {
     padding: 4px 10px;
     box-shadow: none;
 }
+
 select[multiple], select[size] {
     min-height: auto;
 }
 
 .btn-group .btnECOEdit,
- .btn-group .btnECREdit
- {
+.btn-group .btnECREdit {
     padding: 5px 17px 5px 14px;
 }
 
-.btnAddEffectivityDate{
+.btnAddEffectivityDate {
     margin: 0 0 0 10px;
     padding: 6px 17px 6px 14px;
 }
 
- .btn-group .btnECREdit i,
+.btn-group .btnECREdit i,
 .btn-group .btnECOEdit i {
     margin: 0 9px 0 0;
 }
 
 .form-check[type="checkbox"] {
-  margin: 8px 0 0;
-  -webkit-transform: scale(1.1);
-  -moz-transform: scale(1.1);
-  -ms-transform: scale(1.1);
-  -o-transform: scale(1.1);
-  transform: scale(1.1);
+    margin: 8px 0 0;
+    -webkit-transform: scale(1.1);
+    -moz-transform: scale(1.1);
+    -ms-transform: scale(1.1);
+    -o-transform: scale(1.1);
+    transform: scale(1.1);
 }
 
 .box-container {
@@ -113,12 +112,14 @@ select[multiple], select[size] {
     border-radius: 5px;
     box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.1);
 }
+
 .text-danger.field-validation-error {
     display: block;
 }
+
 .table-responsive.form-container {
-  background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(69, 99, 126) 0%, rgb(117, 161, 204) 100%) repeat scroll 0 0;
-  overflow-x:auto;
+    background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(69, 99, 126) 0%, rgb(117, 161, 204) 100%) repeat scroll 0 0;
+    overflow-x: auto;
 }
 
 .filter-container {
@@ -130,17 +131,17 @@ select[multiple], select[size] {
     background: -moz-linear-gradient(to bottom, rgb(238, 238, 238) 0%, rgb(204, 204, 204) 100%);
 }
 
-.form-group.text-right{
-  margin-bottom: 20px;
+.form-group.text-right {
+    margin-bottom: 20px;
 }
 
 @media (min-width: 768px) {
     .add-btn-container {
-    text-align: right;
+        text-align: right;
     }
 
     .add-btn {
-    width: auto;
+        width: auto;
     }
 }
 
@@ -148,9 +149,9 @@ select[multiple], select[size] {
     .btn-side-logout {
         display: none !important;
     }
-    .table-responsive.form-container
-    {
-        overflow-x:visible;
+
+    .table-responsive.form-container {
+        overflow-x: visible;
     }
 }
 
@@ -160,14 +161,16 @@ select[multiple], select[size] {
         width: 90% !important;
     }
 }
+
 .page-sidebar li .img-icon {
-  display: inline-block;
-  margin: 0 10px 0 0;
-  width: 20px;
+    display: inline-block;
+    margin: 0 10px 0 0;
+    width: 20px;
 }
-.page-sidebar li .img-icon img {
-  width: 100%;
-}
+
+    .page-sidebar li .img-icon img {
+        width: 100%;
+    }
 
 /* ==================== End Default ====================== */
 
@@ -195,15 +198,15 @@ table.table tbody tr:nth-of-type(2n+1) {
     background-color: rgb(255, 255, 255);
 }
 
-table.table tbody tr:nth-of-type(even) {
-    background-color: rgb(245, 245, 245);
-}
+    table.table tbody tr:nth-of-type(even) {
+        background-color: rgb(245, 245, 245);
+    }
 
-table.table thead tr th,
-table.table tbody tr td {
-    border-color: #aaa;
-    border: none;
-}
+    table.table thead tr th,
+    table.table tbody tr td {
+        border-color: #aaa;
+        border: none;
+    }
 
 table.table thead tr th {
     padding: 15px 15px;
@@ -219,23 +222,25 @@ table.dataTable tbody tr td:last-child {
     text-align: left;
     background-color: rgb(208, 223, 237);
 }
+
 tbody td .btn {
-  margin: 0 0 5px;
-  min-width: 80px;
-  text-align: left;
-}
-.dataTables_length {
-  text-align: right !important;
+    margin: 0 0 5px;
+    min-width: 80px;
+    text-align: left;
 }
 
-.datatable-group .dataTables_length{
-  text-align: left !important;
+.dataTables_length {
+    text-align: right !important;
+}
+
+.datatable-group .dataTables_length {
+    text-align: left !important;
 }
 
 .dataTables_filter {
-  text-align: right !important;
+    text-align: right !important;
 }
- 
+
 table.dataTable thead .sorting_asc::before,
 table.dataTable thead .sorting_desc::before,
 table.dataTable thead .sorting_asc_disabled::before,
@@ -258,28 +263,30 @@ table.dataTable thead .sorting_desc_disabled::after {
     bottom: auto !important;
     font-size: 14px;
 }
+
 .dataTables_paginate {
-  padding: 10px 0 0;
-  float: right;
+    padding: 10px 0 0;
+    float: right;
 }
 /* ---------------- End Date Table Table Border ---------------- */
 
 /* ---------------- Start Edit Page Table Border ---------------- */
 table#tblComments {
-  border: 1px solid rgb(220, 220, 220);
+    border: 1px solid rgb(220, 220, 220);
 }
+
 .table-bordered > tbody > tr > td,
 .table-bordered > tbody > tr > th,
 .table-bordered > tfoot > tr > td,
 .table-bordered > tfoot > tr > th,
 .table-bordered > thead > tr > td,
 .table-bordered > thead > tr > th {
-  border: none;
+    border: none;
 }
 /* ---------------- End Edit Page Table Border ---------------- */
 
 .form-group.text-right:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 td.fixed-content {
@@ -290,7 +297,7 @@ td.fixed-content {
 .dataTables_info,
 .dataTables_filter {
     display: inline-block;
-  color: rgb(62, 58, 58);/*rgb(255, 255, 255);*/
+    color: rgb(62, 58, 58); /*rgb(255, 255, 255);*/
 }
 
 .dataTables_info {
@@ -298,46 +305,46 @@ td.fixed-content {
 }
 
 @media (min-width: 1024px) {
-  .dataTables_length {
-    text-align: left !important;
-  }
+    .dataTables_length {
+        text-align: left !important;
+    }
 
-  .dataTables_filter {
-    text-align: right !important;
-  }
+    .dataTables_filter {
+        text-align: right !important;
+    }
 }
 /* ==================== End Data Table =========================== */
 
 /* ==================== Start Button ==================== */
 .btn-uniform {
-  min-width: 80px;
+    min-width: 80px;
 }
 
 .btn.btn-ViewMore.btn-link {
-  padding-right: 0;
+    padding-right: 0;
 }
 
 .export-btn-group {
-  margin: 10px 0 20px;
+    margin: 10px 0 20px;
 }
 
 @media(min-width: 768px) {
     .btn-uniform {
-      margin: 0 0 0 10px;
-  }
+        margin: 0 0 0 10px;
+    }
 }
 
 @media(min-width: 1200px) {
     .filter-container .btn-default.btn-uniform {
-      margin: 0 23px 0 10px;
-  }
+        margin: 0 23px 0 10px;
+    }
 }
 /* ==================== End Button ==================== */
 
 
 /*Modal Box*/
-.modal-open .logoutWrap{
-  margin-right: 1%;
+.modal-open .logoutWrap {
+    margin-right: 1%;
 }
 
 .modal-content {
@@ -352,21 +359,22 @@ td.fixed-content {
     text-align: center;
 }
 
-.modal-header .modal-title {
-    color: rgb(255, 255, 255);
-    font-size: 20px;
-    font-weight: bold;
-}
+    .modal-header .modal-title {
+        color: rgb(255, 255, 255);
+        font-size: 20px;
+        font-weight: bold;
+    }
 
-.modal-header button.close {
-  color: rgb(255, 255, 255);
-  font-size: 30px;
-  opacity: 1;
-  text-shadow: none;
-}
+    .modal-header button.close {
+        color: rgb(255, 255, 255);
+        font-size: 30px;
+        opacity: 1;
+        text-shadow: none;
+    }
+
 .modal-body {
-  padding: 25px 0;
-  background-color: rgb(211, 224, 232);
+    padding: 25px 0;
+    background-color: rgb(211, 224, 232);
 }
 
 /* ========================= Start of ECR Detail ============================ */
@@ -376,22 +384,22 @@ td.fixed-content {
     padding: 10px 10px 0;
     border: 1px solid rgb(173, 192, 204);
     border-radius: 5px;
-    background-color: rgb(245, 245, 245)
+    background-color: rgb(245, 245, 245);
 }
 
 #View-Detail .modal-dialog.modal-lg {
-  width: 75% !important;
+    width: 75% !important;
 }
 
 .custom-textarea {
-  background-color: rgb(233, 233, 233);
-  border: 1px dashed rgb(170, 170, 170);
-  border-radius: 3px;
-  display: block;
-  margin-bottom: 10px;
-  min-height: 60px;
-  padding: 5px 10px;
-  overflow-wrap: break-word;
+    background-color: rgb(233, 233, 233);
+    border: 1px dashed rgb(170, 170, 170);
+    border-radius: 3px;
+    display: block;
+    margin-bottom: 10px;
+    min-height: 60px;
+    padding: 5px 10px;
+    overflow-wrap: break-word;
 }
 
 
@@ -416,32 +424,34 @@ td.fixed-content {
 .status-green {
     background-color: rgb(195, 214, 0);
 }
+
 .status-red {
     background-color: rgb(233, 37, 37);
 }
+
 .status-orange {
     background-color: rgb(238, 110, 10);
 }
 
-.table-group{
-  display: table;
-  width: 100%;
-  table-layout: fixed;
-  margin: 0 auto;
+.table-group {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 0 auto;
 }
 
-.p-default{
-  padding: 0;
+.p-default {
+    padding: 0;
 }
 
-.table-group>div{
-  float: none;
-  vertical-align: top;
+.table-group > div {
+    float: none;
+    vertical-align: top;
 }
 
-.last-group{
-  padding-bottom: 0;
-  margin-bottom: 0;
+.last-group {
+    padding-bottom: 0;
+    margin-bottom: 0;
 }
 
 .comment-section {
@@ -449,58 +459,63 @@ td.fixed-content {
     background-color: rgb(44, 62, 77);
     border-radius: 5px 0 0 5px;
     margin: 30px 0 0;
-    padding: 20px ;
+    padding: 20px;
     position: relative;
     overflow-y: auto;
 }
-.comment-section h5 {
-  color: rgb(255, 255, 255);
-  display: block;
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 15px;
-  text-align: left;
-  text-transform: uppercase;
-  width: 100%;
-}
-.comment-section .form-group {
-  background-color: rgb(249, 249, 249);
-  border-radius: 5px;
-  box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
-  color: rgb(119, 119, 119);
-  padding: 5px 10px;
-}
-.comment-section p {
-  margin: 0px;
-  position: relative;
-  padding-top: 15px;
-  color: rgb(43, 61, 81);
-  text-align: left;
-  white-space: normal;
-  word-wrap: break-word;
-}
-.comment-section p::after {
-  background-color: rgb(173, 192, 204);
-  top: 5px;
-  content: "";
-  height: 2px;
-  left: 0;
-  position: absolute;
-  width: 100%;
-}
-.comment-section span {
-  display: block;
-  color: rgb(43, 61, 81);
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 5px;
-}
 
-.comment-section span.date-time {
-    color: rgb(119, 119, 119);
-  font-size: 12px;
-  font-weight: normal;
-}
+    .comment-section h5 {
+        color: rgb(255, 255, 255);
+        display: block;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 15px;
+        text-align: left;
+        text-transform: uppercase;
+        width: 100%;
+    }
+
+    .comment-section .form-group {
+        background-color: rgb(249, 249, 249);
+        border-radius: 5px;
+        box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
+        color: rgb(119, 119, 119);
+        padding: 5px 10px;
+    }
+
+    .comment-section p {
+        margin: 0px;
+        position: relative;
+        padding-top: 15px;
+        color: rgb(43, 61, 81);
+        text-align: left;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+        .comment-section p::after {
+            background-color: rgb(173, 192, 204);
+            top: 5px;
+            content: "";
+            height: 2px;
+            left: 0;
+            position: absolute;
+            width: 100%;
+        }
+
+    .comment-section span {
+        display: block;
+        color: rgb(43, 61, 81);
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+        .comment-section span.date-time {
+            color: rgb(119, 119, 119);
+            font-size: 12px;
+            font-weight: normal;
+        }
 
 .form-group.alignRight {
     text-align: right;
@@ -510,52 +525,61 @@ td.fixed-content {
     text-align: left;
 }
 
-.comment-section .alignRight span i{
-  float: right;
-  margin: 0 0 0 5px;
+.comment-section .alignRight span i {
+    float: right;
+    margin: 0 0 0 5px;
 }
 
 .comment-section span i {
-      display: inline-block;
+    display: inline-block;
     font-size: 14px;
     margin: 0 5px 0 0;
     color: rgb(43, 61, 81);
     min-width: 20px;
 }
+
 .comment-lists-wrapper {
     padding: 0 15px 0 0;
 }
+
 .scanLog-header {
-  background-color: rgb(78, 96, 111);
-  margin: 0 0 25px;
-  padding: 15px 14px;
+    background-color: rgb(78, 96, 111);
+    margin: 0 0 25px;
+    padding: 15px 14px;
 }
-.scanLog-header h4 {
-  color: rgb(255, 255, 255);
-}
+
+    .scanLog-header h4 {
+        color: rgb(255, 255, 255);
+    }
+
 .scanLog-AddComments .select2-container {
     z-index: 9999;
 }
+
 .scanLog-AddComments .select2.select2-container.select2-container--default .selection .select2-selection.select2-selection--multiple {
-  border: medium none;
-  border-radius: 0;
+    border: medium none;
+    border-radius: 0;
 }
+
 .scanLog-AddComments textarea {
-  background-color: rgb(248, 248, 248);
-  border: medium none;
-  margin: 10px 0 0;
-  width: 100%;
+    background-color: rgb(248, 248, 248);
+    border: medium none;
+    margin: 10px 0 0;
+    width: 100%;
 }
+
 .scanLog-AddComments input {
-  border: medium none;
-  box-shadow: none;
-  margin: 15px 0 0;
-  padding: 5px 10px;
+    border: medium none;
+    box-shadow: none;
+    margin: 15px 0 0;
+    padding: 5px 10px;
 }
+
 @media(min-width: 992px) {
     .table-group > div {
         display: table-cell;
     }
+
     .comment-section {
         right: -11px;
         margin: 0;
@@ -565,30 +589,29 @@ td.fixed-content {
 
 
 /* check box*/
-.form-check
-{
-  width: auto;
-  display: block;
-  margin: 7px 5px !important;
+.form-check {
+    width: auto;
+    display: block;
+    margin: 7px 5px !important;
 }
 
-.table>tbody>tr>td{
+.table > tbody > tr > td {
     vertical-align: middle;
 }
 
 /* ======================= Start Table Drop Down ======================= */
 #table-list .dropdown-toggle {
-  margin: 0;
+    margin: 0;
 }
 
 #table-list .dropdown-menu {
-  min-width: 130px;
-  margin: 0;
+    min-width: 130px;
+    margin: 0;
 }
 
 #table-list .dropdown-item {
-  display: block;
-  padding: 5px 14px;
+    display: block;
+    padding: 5px 14px;
 }
 /* ======================= End Table Drop Down ======================= */
 
@@ -603,15 +626,19 @@ td.fixed-content {
     top: 0;
 }
 
-#loadingDiv i {
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    color: rgb(255, 255, 255);
-    -webkit-transform: translate(-50%, -50%);
-    -moz-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    -o-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-}
+    #loadingDiv i {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        color: rgb(255, 255, 255);
+        -webkit-transform: translate(-50%, -50%);
+        -moz-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        -o-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+    }
 /* ======================= End Loader ======================= */
+
+span.error {
+    color: red;
+}

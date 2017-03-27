@@ -35,6 +35,8 @@
     <div class="col-sm-12 col-xs-9 col-md-9">
         <form id="ProjectSheetForm" class="form-details" data-parsley-validate="" novalidate="">
             @Html.HiddenFor(model => model.Id)
+
+
             <div class="row-group">
                 <div class="row">
                     <div class="col-md-6">
@@ -171,6 +173,12 @@
                         <div class="form-group">
                             <label for="MFGNotes">MFG Notes :</label>
                             <span for="MFGNotes">@Model.MFGNotes</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ScheduleDate">Schedule Date :</label>
+                            <span for="ScheduleDate">@ViewBag.ScheduleDate</span>
                         </div>
                     </div>
                 </div>
