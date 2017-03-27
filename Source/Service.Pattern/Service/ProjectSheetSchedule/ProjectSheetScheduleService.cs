@@ -55,11 +55,11 @@ namespace Service.Pattern.Service
             try
             {
                 List<Guid> ids = new List<Guid>();
-                var processStageId = entity[0].ProcessingStageId;
+                var processStageId = entity[0].ProcessingStageId.Value;
                 foreach (var item in entity)
                 {
-                    if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId, item.ProcessingStageId))
-                    {
+                    //if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId, item.ProcessingStageId.Value))
+                    //{
                         item.Id = Guid.NewGuid();
                         item.CreatedBy = _authenticationHelper.LoggedInUserID;
                         item.CreatedDate = DateTime.Now;
@@ -70,12 +70,12 @@ namespace Service.Pattern.Service
                         _projectSheetScheduleRepository.Insert(item);
                         ids.Add(item.ProjectSheetId);
 
-                    }
+                    //}
                 }
                 result.Output = _unitOfWork.Commit();
                 if (result.Output)
                 {
-                    var data = _projectSheetService.GetGoalsByIds(ids, processStageId);
+                    var data = _projectSheetService.GetGoalsByIds(ids);//, processStageId);
                     result.Data = JsonConvert.SerializeObject(data);
 
                 }
@@ -90,10 +90,10 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool ISProjectAlreadyScheduledToday(Guid projectSheetId,Guid processStageId)
-        {
-            return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId).Any();
-        }
+        //private bool ISProjectAlreadyScheduledToday(Guid projectSheetId,Guid processStageId)
+        //{
+        //    return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId).Any();
+        //}
 
         public IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule()
         {

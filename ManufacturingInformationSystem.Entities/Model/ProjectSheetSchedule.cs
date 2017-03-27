@@ -17,6 +17,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual ProjectSheet ProjectSheet { get; set; }
         public DateTime ScheduledDate { get; set; }
 
+        public bool IsDisplayed { get; set; }
+
         [ForeignKey("ProcessingStage")]
         public Guid? ProcessingStageId { get; set; }
         public virtual ProcessingStage ProcessingStage { get; set; }

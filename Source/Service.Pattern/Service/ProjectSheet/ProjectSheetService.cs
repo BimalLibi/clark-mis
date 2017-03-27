@@ -356,8 +356,9 @@ namespace Service.Pattern.Service
                                  into joined
                              from j in joined.DefaultIfEmpty()
                              where
-                                 DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
-                             pss.ProcessingStageId == setStationId
+                                 DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now)
+                                 //&& pss.ProcessingStageId == setStationId
+                                 && pss.IsDisplayed == true
                              select new ProjectGoals()
                              {
                                  name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
@@ -417,8 +418,9 @@ namespace Service.Pattern.Service
                              into joined
                          from j in joined.DefaultIfEmpty()
                          where
-                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) &&
-                         pss.ProcessingStageId == offlineStationId
+                             DbFunctions.TruncateTime(pss.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now)
+                             //&&  pss.ProcessingStageId == offlineStationId
+                             && pss.IsDisplayed==true
                          select new ProjectGoals()
                          {
                              name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
@@ -546,9 +548,9 @@ namespace Service.Pattern.Service
             return finalData;
         }
 
-        public ProjectGoalsDTO GetGoalsByIds(List<Guid> ids, Guid processStageId)
+        public ProjectGoalsDTO GetGoalsByIds(List<Guid> ids)
         {
-            var processStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == processStageId);
+            //var processStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == processStageId);
             var _listDTO = new ProjectGoalsDTO();
             _listDTO.plannedSetGoals = new List<ProjectGoals>();
             _listDTO.plannedOfflineGoals = new List<ProjectGoals>();
@@ -573,7 +575,8 @@ namespace Service.Pattern.Service
                          from j in joined.DefaultIfEmpty()
                          where
                              ids.Contains(pss.ProjectSheetId) &&
-                         pss.ProcessingStageId == processStageId
+                             pss.IsDisplayed==true
+                         //pss.ProcessingStageId == processStageId
                          select new ProjectGoals()
                          {
                              name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
@@ -601,14 +604,14 @@ namespace Service.Pattern.Service
 
 
 
-            if (processStage.Name == "Set Station")
-            {
+            //if (processStage.Name == "Set Station")
+            //{
                 _listDTO.plannedSetGoals=query;
-            }
-            else
-            {
+            //}
+            //else
+            //{
                 _listDTO.plannedOfflineGoals = query;
-            }
+           // }
             return _listDTO;
         }
 

@@ -626,7 +626,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             dateTypeList.Add(new
             {
                 Key = "Actual Set Date",
-                Value = "Actual Offline Date"
+                Value = "Actual Set Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "Actual Set Date",
+                Value = "Actual Set Date"
             });
             return dateTypeList;
         }
@@ -699,8 +704,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #endregion
-
-        
 
         #region ExportToExcel
 

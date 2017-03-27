@@ -132,6 +132,10 @@
     <Compile Include="Migrations\201703200637406_ChangeInScanStatusColumn.Designer.cs">
       <DependentUpon>201703200637406_ChangeInScanStatusColumn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703270846021_ChangeInProjectSheetScheduleTable.cs" />
+    <Compile Include="Migrations\201703270846021_ChangeInProjectSheetScheduleTable.Designer.cs">
+      <DependentUpon>201703270846021_ChangeInProjectSheetScheduleTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -208,6 +212,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703200637406_ChangeInScanStatusColumn.resx">
       <DependentUpon>201703200637406_ChangeInScanStatusColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703270846021_ChangeInProjectSheetScheduleTable.resx">
+      <DependentUpon>201703270846021_ChangeInProjectSheetScheduleTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
