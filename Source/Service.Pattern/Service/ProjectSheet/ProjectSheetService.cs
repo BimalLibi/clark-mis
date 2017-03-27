@@ -60,6 +60,8 @@ namespace Service.Pattern.Service
             return _projectSheetRepository.TableAsNoTracking;
         }
 
+ 
+
         public bool SetSequenceOrder(Guid id, int sequenceOrder)
         {
             bool exist = false;
@@ -204,13 +206,13 @@ namespace Service.Pattern.Service
             }
         }
 
-        public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take)
+        public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take,DateTime? plannedSetDate)
         {
             var rowStart = displayStart;
             var rowEnd = rowStart + take;
 
             List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
-            var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd);
+            var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd, plannedSetDate);
 
             return Projects;
         }

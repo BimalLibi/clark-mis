@@ -27,6 +27,8 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
         private readonly IProcessingStageRepository _processStageRepo;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly IProjectSheetRepository _projectSheetRepo;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetScanLogRepo;
 
         public ProjectSheetScheduleService(
             IUnitOfWorkAsync unitOfWork,
@@ -34,7 +36,9 @@ namespace Service.Pattern.Service
             IProjectSheetScheduleRepository projectSheetScheduleRepository,
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
             IProcessingStageRepository processStageRepo,
-            IProjectSheetService projectSheetService
+            IProjectSheetService projectSheetService,
+            IProjectSheetRepository projectSheetRepo,
+            IProjectSheetStationScanLogRepository projectSheetScanLogRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -43,6 +47,8 @@ namespace Service.Pattern.Service
             this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
             this._processStageRepo = processStageRepo;
             this._projectSheetService = projectSheetService;
+            this._projectSheetRepo = projectSheetRepo;
+            this._projectSheetScanLogRepo = projectSheetScanLogRepo;
         }
 
         #endregion
@@ -52,14 +58,23 @@ namespace Service.Pattern.Service
         public ValidationDTO SaveProjectScheduleList(List<ProjectSheetSchedule> entity)
         {
             var result = new ValidationDTO();
+
             try
             {
                 List<Guid> ids = new List<Guid>();
-                var processStageId = entity[0].ProcessingStageId.Value;
+                //var processStageId = entity[0].ProcessingStageId.Value;
                 foreach (var item in entity)
                 {
-                    //if (!this.ISProjectAlreadyScheduledToday(item.ProjectSheetId, item.ProcessingStageId.Value))
-                    //{
+                    var validate = ValidateProjectSchedule(item);
+                    if (!validate.Output)
+                    {
+                        result.Output = false;
+                        result.Message = validate.Message;
+                        return result;
+                    }
+
+                    if (!this.ISProjectAlreadyScheduled(item.ProjectSheetId))
+                    {
                         item.Id = Guid.NewGuid();
                         item.CreatedBy = _authenticationHelper.LoggedInUserID;
                         item.CreatedDate = DateTime.Now;
@@ -67,10 +82,21 @@ namespace Service.Pattern.Service
                         item.ModifiedDate = DateTime.Now;
                         item.ScheduledDate = DateTime.Now;
 
+
                         _projectSheetScheduleRepository.Insert(item);
                         ids.Add(item.ProjectSheetId);
+                    }
+                    else
+                    {
+                        var _itemToUpdate = _projectSheetScheduleRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == item.ProjectSheetId);
+                        _itemToUpdate.IsDisplayed = item.IsDisplayed;
+                        item.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                        item.ModifiedDate = DateTime.Now;
+                        item.ScheduledDate = DateTime.Now;
 
-                    //}
+                        _projectSheetScheduleRepository.Update(_itemToUpdate);
+                        ids.Add(item.ProjectSheetId);
+                    }
                 }
                 result.Output = _unitOfWork.Commit();
                 if (result.Output)
@@ -90,14 +116,40 @@ namespace Service.Pattern.Service
             }
         }
 
-        //private bool ISProjectAlreadyScheduledToday(Guid projectSheetId,Guid processStageId)
-        //{
-        //    return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId).Any();
-        //}
+        private bool ISProjectAlreadyScheduled(Guid projectSheetId)
+        {
+            //return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStageId == processStageId).Any();
+            return _projectSheetScheduleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).Any();
+        }
+
+        private ValidationDTO ValidateProjectSchedule(ProjectSheetSchedule entity)
+        {
+            var validate = new ValidationDTO();
+            validate.Output = true;
+        
+
+            if (!_projectSheetRepo.TableAsNoTracking.Where(x => x.Id == entity.Id && x.SequenceNumber > 0).Any())
+            {
+                validate.Output = false;
+                validate.Message = String.Format("Sequence number for the project {0} cannot be zero.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.Id).ProjectNumber);
+
+                return validate;
+            }
+            if (_projectSheetScanLogRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == entity.Id).Any())
+            {
+                if (!entity.IsDisplayed)
+                {
+                    validate.Output = false;
+                    validate.Message = String.Format("The project {0} cannot be unscheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.Id).ProjectNumber);
+                    return validate;
+                }
+            }
+            return validate;
+        }
 
         public IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule()
         {
-           
+
             return _projectSheetScheduleRepository.TableAsNoTracking;
         }
 
@@ -112,7 +164,7 @@ namespace Service.Pattern.Service
                 result.Output = _unitOfWork.Commit();
             }
             result.Message = result.Output ? "Project unscheduled successfully" : "The query cannot be processed because of error";
-            
+
             return result;
         }
 

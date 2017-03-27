@@ -165,7 +165,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd)
+        public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd,DateTime? plannedSetDate)
         {
             totalCount = 0;
             var dbContext = this._context as DbContext;
@@ -187,6 +187,11 @@ namespace Repository.Pattern.Ef6.Repositories
                 });
             }
 
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "plannedSetDate",
+                Value = (DateTime?)plannedSetDate.Value??null
+            });
             parameters.Add(new SqlParameter()
             {
                 ParameterName = "rowStart",

@@ -76,6 +76,9 @@ window.app.projectSheet = (function ($) {
                 });
             }
         });
+
+        $(document).on('change', '#table-list .scheduleProject', scheduleProject);
+        $(document).on('change', '.truckCat', fnSearch);
     },
 
     initUI = function () {
@@ -159,6 +162,17 @@ window.app.projectSheet = (function ($) {
         params.projectNo = $('#ProjectNo').val();
         params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
         params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+
+        var truckCategoriesId = [];
+        $(document).find('.truckCat').each(function (index, elem) {
+            var $this = $(elem);
+            if($this.prop('checked')){
+                truckCategoriesId.push($this.attr('data-catId'));
+            }
+        });
+
+        params.truckCatIds = truckCategoriesId;
+
         refreshGrid(params);
         view.DataTable().draw();
     },
@@ -271,7 +285,7 @@ window.app.projectSheet = (function ($) {
             //    "leftColumns": 1
             //},
             "aoColumnDefs": [
-                
+
                 {
                     "mData": 'Id',
                     "aTargets": [0],
@@ -297,9 +311,29 @@ window.app.projectSheet = (function ($) {
                         return dd;
                     }
                 },
+                   {
+                       "mData": null,
+                       "aTargets": [1],
+                       "bSortable": false,
+                       "bSearchable": false,
+                       "mRender": function (data, type, full) {
+
+                           var disabled = "disabled";
+                           if (full.SequenceNumber > 0) {
+                               disabled = full.IsScannedAlready == true ? "disabled" : "";
+                           }
+
+                           var checked = full.IsDisplayed == true ? "checked" : "";
+                           var dd = '<label class="switch">';
+                           dd += '<input class="scheduleProject" type="checkbox" data-id="' + full.Id + '"' + disabled + " " + checked + '>';
+                           dd += '<span></span>';
+                           dd += '</label>'
+                           return dd;
+                       }
+                   },
                 {
                     "mData": 'SequenceNumber',
-                    "aTargets": [1],
+                    "aTargets": [2],
                     "bSortable": false,
                     "bSearchable": false
                 },
@@ -307,29 +341,29 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ProjectNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [2]
+                    "aTargets": [3]
                 },
                 {
                     "mData": 'SerialNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [3]
+                    "aTargets": [4]
                 },
                  {
                      "mData": 'PlannedSetDate',
                      "bSearchable": false,
-                     "bSortable": false,
-                     "aTargets": [4]
+                     "bSortable": true,
+                     "aTargets": [5]
                  },
                 {
                     "mData": 'ActualSetDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [5]
+                    "aTargets": [6]
                 },
                  {
                      "mData": 'PlannedOfflineDate',
-                     "aTargets": [6],
+                     "aTargets": [7],
                      "bSortable": false,
                      "bSearchable": false
                  },
@@ -337,85 +371,85 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ActualOfflineDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [7]
+                    "aTargets": [8]
                 },
                 {
                     "mData": 'ProductionCompleteDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [8]
+                    "aTargets": [9]
                 },
                  {
                      "mData": 'ProjectCloseDate',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [9]
+                     "aTargets": [10]
                  },
                 {
                     "mData": 'PromiseDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [10]
+                    "aTargets": [11]
                 },
                  {
                      "mData": 'TruckModel',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [11]
+                     "aTargets": [12]
                  },
                 {
                     "mData": 'SOLDFS',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [12]
+                    "aTargets": [13]
                 },
                  {
                      "mData": 'EstimatedCost',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [13]
+                     "aTargets": [14]
                  },
                 {
                     "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [14]
+                    "aTargets": [15]
                 },
                 {
                     "mData": 'JobCard',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [15]
+                    "aTargets": [16]
                 },
                 {
                     "mData": 'BarcodeNumber',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [16]
+                    "aTargets": [17]
                 },
                 {
                     "mData": 'CurrentStation',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [17]
+                    "aTargets": [18]
                 },
                 {
                     "mData": 'CurrentStationDate',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [18]
+                    "aTargets": [19]
                 },
                 {
                     "mData": 'Notes',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [19]
+                    "aTargets": [20]
                 },
                 {
                     "mData": 'MFGNotes',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [20]
+                    "aTargets": [21]
                 }
             ],
             "fnDrawCallback": function (oSettings) {
@@ -428,7 +462,8 @@ window.app.projectSheet = (function ($) {
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            }//,
+            },
+            "order": [[ 5, 'desc' ]]//,
             //"createdRow": function (row, data, index) {
             //    var pageInfo = table.page.info();
             //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
@@ -518,7 +553,7 @@ window.app.projectSheet = (function ($) {
                 $('#success-box .mb-content').html(response.message);
                 $('#success-box').addClass('scanLogAndComment-success');
                 $('#success-box').addClass('open');
-                
+
 
                 //refreshGrid();
             } else {
@@ -531,11 +566,38 @@ window.app.projectSheet = (function ($) {
         });
 
     },
-     errorBox = function (message) {
-         $('#error-box .mb-content').empty();
-         $('#error-box .mb-content').html(message);
-         $('#error-box').addClass('open');
-     },
+    scheduleProject = function (e) {
+        alert('a');
+        return;
+        var projectId = $(this).attr('data-id');
+        var obj = {
+            ProjectSheetId: $(this).prop('checked')
+        }
+        model.push(obj);
+
+        $.ajax({
+            url: '/ProjectSheetSchedule/SaveSchedule',
+            type: 'POST',
+            data: JSON.stringify(model),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            var message = "<p>" + response.message + "</p>";
+            if (response.success) {
+                successBox(message);
+                refreshGrid();
+            } else {
+                errorBox(message);
+            }
+        }).fail(function (response) {
+            errorBox("<p>" + response.message + "</p>");
+        });
+    },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
     successBox = function (message) {
         $('#success-box .mb-content').empty();
         $('#success-box .mb-content').html(message);

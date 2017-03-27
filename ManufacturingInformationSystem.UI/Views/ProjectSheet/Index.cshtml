@@ -95,6 +95,20 @@
                 <div class="panel-heading">
 
                     <ul class="panel-controls">
+                        @foreach (var item in ViewBag.TruckModelCategory)
+                        {
+                            <li>
+                                <div class="form-group">
+                                    <label class="col-md-5 control-label">@item.Caption</label>
+                                    <div class="col-md-7">
+                                        <label class="switch">
+                                            <input data-caption="@item.Caption" data-catId="@item.Id" class="truckCat" type="checkbox">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </li>
+                        }
                         <li>
                             <button class="btn btn-primary export-to-pdf btn-uniform" type="button">Export to PDF</button>
                         </li>
@@ -108,6 +122,7 @@
                         <thead>
                             <tr>
                                 <th>Action</th>
+                                <th>Is Displayed</th>
                                 <th>S.No.</th>
                                 <th>Project Number</th>
                                 <th>Serial Number</th>
