@@ -72,6 +72,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         [RegularExpression("^[a-zA-Z\\d]+[-a-zA-Z\\d]+[a-zA-Z\\d]+$", ErrorMessage = "Please enter only aplhanumeric characters")]
         public string BarcodeNumber { get; set; }
 
+        public string Keywords { get; set; }
+
         [ForeignKey("CurrentStation")]
         public Guid? CurrentStationId { get; set; }
 

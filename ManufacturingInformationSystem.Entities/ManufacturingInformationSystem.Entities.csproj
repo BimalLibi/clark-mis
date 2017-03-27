@@ -97,6 +97,7 @@
     </Compile>
     <Compile Include="Model\ScanStatus.cs" />
     <Compile Include="Model\ProjectSheetStationScanSnapShot.cs" />
+    <Compile Include="Model\ConfigurationNumberOfDays.cs" />
     <Compile Include="Model\TruckModelCategory.cs" />
     <Compile Include="Model\Station.cs" />
     <Compile Include="Model\TruckModel.cs" />

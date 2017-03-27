@@ -68,6 +68,7 @@ namespace ManufacturingInformationSystem.Data
 
         public DbSet<ProjectSheetStationScanSnapShot> ProjectSheetStationScanSnapShot { get; set; }
         public DbSet<ScanStatus> ScanStatus { get; set; }
+        public DbSet<ConfigurationNumberOfDays> ConfigurationNumberOfDays { get; set; }
 
 
         //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }

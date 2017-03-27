@@ -136,6 +136,10 @@
     <Compile Include="Migrations\201703270846021_ChangeInProjectSheetScheduleTable.Designer.cs">
       <DependentUpon>201703270846021_ChangeInProjectSheetScheduleTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703270918408_configurationNumberofDays.cs" />
+    <Compile Include="Migrations\201703270918408_configurationNumberofDays.Designer.cs">
+      <DependentUpon>201703270918408_configurationNumberofDays.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -215,6 +219,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703270846021_ChangeInProjectSheetScheduleTable.resx">
       <DependentUpon>201703270846021_ChangeInProjectSheetScheduleTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703270918408_configurationNumberofDays.resx">
+      <DependentUpon>201703270918408_configurationNumberofDays.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
