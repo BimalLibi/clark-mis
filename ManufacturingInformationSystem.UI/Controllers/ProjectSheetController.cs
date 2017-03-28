@@ -207,7 +207,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
-                IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
+               // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
 
             return Json(new
