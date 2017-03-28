@@ -556,8 +556,6 @@ namespace Service.Pattern.Service
 
         public List<MonthlyProjectGoals> GetMonthlyOfflineGoals()
         {
-
-
             var data = new List<MonthlyProjectGoals>();
             data.Add(new MonthlyProjectGoals()
             {

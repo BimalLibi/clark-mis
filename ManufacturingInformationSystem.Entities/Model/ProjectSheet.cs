@@ -37,7 +37,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [Required]
         public DateTime PromiseDate { get; set; }
 
-        [Required]
+        [Required(ErrorMessage="Truck model is required")]
         [ForeignKey("TruckModel")]
         public Guid TruckModelId { get; set; }
 

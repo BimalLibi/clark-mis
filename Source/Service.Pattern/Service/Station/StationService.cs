@@ -283,7 +283,7 @@ namespace Service.Pattern.Service
 
                 var _plannedSetGoals = new List<ProjectGoals>();
                 var _plannedOfflineGoals = new List<ProjectGoals>();
-                var _plannedGoals = new List<ProjectGoals>();
+                //var _plannedGoals = new List<ProjectGoals>();
 
                 if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                 {
@@ -323,7 +323,7 @@ namespace Service.Pattern.Service
                     //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                     //{
                     _plannedOfflineGoals.Add(_goals);
-                    _plannedGoals.Add(_goals);
+                    //_plannedGoals.Add(_goals);
 
                     //}
                 }
@@ -331,7 +331,7 @@ namespace Service.Pattern.Service
                 {
                     plannedSetGoals = _plannedSetGoals,
                     plannedOfflineGoals = _plannedOfflineGoals,
-                    plannedGoals=_plannedGoals
+                    //plannedGoals=_plannedGoals
                 };
 
                 result.Message = "Station Successfully Updated";
@@ -352,8 +352,6 @@ namespace Service.Pattern.Service
             //return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
             return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId && x.IsDisplayed).Any();
         }
-
-
 
         private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber, Guid userID)
         {
