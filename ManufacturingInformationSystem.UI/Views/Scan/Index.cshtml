@@ -105,7 +105,7 @@
             </div>
         </div>
 
-        <div id="step2" class="" style="display:block;">
+        <div id="step2" class="" style="display:none;">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-xs-12 col-sm-4">
@@ -143,37 +143,67 @@
             </div>
         </div>
 
-        <div id="step3" class="dialpad compact" style="display:none;">
-            <div class="container">
-                <h2><span id="stepH3">Step 3</span></h2>
-                <label for="passCode">Enter Passcode</label>
-            </div>
-            <div class="form-group">
-                <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
-                <div class="dials">
-                    <ol>
-                        <li class="digits"><p><strong>1</strong></p></li>
-                        <li class="digits"><p><strong>2</strong><sup>abc</sup></p></li>
-                        <li class="digits"><p><strong>3</strong><sup>def</sup></p></li>
-                        <li class="digits"><p><strong>4</strong><sup>ghi</sup></p></li>
-                        <li class="digits"><p><strong>5</strong><sup>jkl</sup></p></li>
-                        <li class="digits"><p><strong>6</strong><sup>mno</sup></p></li>
-                        <li class="digits"><p><strong>7</strong><sup>pqrs</sup></p></li>
-                        <li class="digits"><p><strong>8</strong><sup>tuv</sup></p></li>
-                        <li class="digits"><p><strong>9</strong><sup>wxyz</sup></p></li>
-                        <li class="digits"><p><strong>*</strong></p></li>
-                        <li class="digits"><p><strong>0</strong><sup>+</sup></p></li>
-                        <li class="digits"><p><strong>#</strong></p></li>
-                        <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
-                        <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                        <li class="digits pad-action">
-                            <p>
-                                <strong><i class="fa fa-sign-in"></i></strong> <sup>
-                                    Done
-                                </sup>
-                            </p>
-                        </li>
-                    </ol>
+        <div id="step3" class="dialpad compact" style="display:block;">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-4">
+                        <div class="scan-details">
+                            <div class="detail">
+                                <span class="label">Project Number:</span>
+                                <span class="detail-value">111111</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Line Category:</span>
+                                <span class="detail-value">HV Line</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Model:</span>
+                                <span class="detail-value">TMX25</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Last Scanned Station:</span>
+                                <span class="detail-value">HV-O-Set Station</span>
+                            </div>
+                            <div class="detail">
+                                <span class="label">Last Scanned Date Time:</span>
+                                <span class="detail-value">16/10/2017, 12:12 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-8">                    
+                        <h2><span id="stepH3">Step 3</span></h2>
+                        <label for="passCode">Enter Passcode</label>
+                        
+                    
+                        <div class="form-group keypad-wrapper">
+                            <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
+                            <div class="dials">
+                                <ol>
+                                    <li class="digits"><p><strong>1</strong></p></li>
+                                    <li class="digits"><p><strong>2</strong></p></li>
+                                    <li class="digits"><p><strong>3</strong></p></li>
+                                    <li class="digits"><p><strong>4</strong></p></li>
+                                    <li class="digits"><p><strong>5</strong></p></li>
+                                    <li class="digits"><p><strong>6</strong></p></li>
+                                    <li class="digits"><p><strong>7</strong></p></li>
+                                    <li class="digits"><p><strong>8</strong></p></li>
+                                    <li class="digits"><p><strong>9</strong></p></li>
+                                    <li class="digits"><p><strong>*</strong></p></li>
+                                    <li class="digits"><p><strong>0</strong></p></li>
+                                    <li class="digits"><p><strong>#</strong></p></li>
+                                    <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                    <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                    <li class="digits pad-action">
+                                        <p>
+                                            <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                Done
+                                            </sup>
+                                        </p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
