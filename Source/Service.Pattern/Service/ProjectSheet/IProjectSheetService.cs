@@ -23,6 +23,7 @@ namespace Service.Pattern.Service
         bool CheckProjectNumberExist(string barcode);
         List<ProjectGoals> GetPlannedSetGoals();
         List<ProjectGoals> GetPlannedOfflineGoals();
+        List<ProjectGoals> GetPlannedGoals();
         List<MonthlyProjectGoals> GetMonthlySetGoals();
         List<MonthlyProjectGoals> GetMonthlyOfflineGoals();
         ProjectGoalsDTO GetGoalsByIds(List<Guid> ids);//, Guid processStageId);

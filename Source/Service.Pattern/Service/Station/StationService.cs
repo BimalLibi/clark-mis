@@ -280,48 +280,58 @@ namespace Service.Pattern.Service
                              color = "",
                              orderNumber = x.SequenceNumber
                          });
-                var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
-                               {
-                                   name = st.ProcessingStage.Name,
-                                   status = st.ScanStatus.Name,
-                                   color = st.ScanStatus.ColorCode,
-                                   orderNumber = st.ProcessingStage.SequenceNumber
-                               }).Concat(
-                                   (from a in c
-                                    where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
-                                     .Contains(a.name)
-                                    select a)
-                               ).Where(y => y.name != "Completed Station").OrderBy(x => x.orderNumber);
-                var _goals = new ProjectGoals()
-                           {
-                               name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,
-                               classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
-                               model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
-                               sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                               plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
-                               currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
-                               projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
-                               //pss.ProjectSheetId,
-                               stations = _obj
-                           };
+
                 var _plannedSetGoals = new List<ProjectGoals>();
-
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, "Set Station"))
-                {
-                    _plannedSetGoals.Add(_goals);
-                }
-
                 var _plannedOfflineGoals = new List<ProjectGoals>();
+                var _plannedGoals = new List<ProjectGoals>();
 
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, "Offline Station"))
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                 {
-                    _plannedOfflineGoals.Add(_goals);
-                }
+                    var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
+                                   {
+                                       name = st.ProcessingStage.Name,
+                                       status = st.ScanStatus.Name,
+                                       color = st.ScanStatus.ColorCode,
+                                       orderNumber = st.ProcessingStage.SequenceNumber
+                                   }).Concat(
+                                       (from a in c
+                                        where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
+                                         .Contains(a.name)
+                                        select a)
+                                   ).Where(y => y.name != "Completed Station").OrderBy(x => x.orderNumber);
+                    var _goals = new ProjectGoals()
+                               {
+                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,
+                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                   model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                                   sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                                   plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
+                                   currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                                   projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                                   //pss.ProjectSheetId,
+                                   stations = _obj
+                               };
 
+
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedSetGoals.Add(_goals);
+                    //}
+
+
+
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedOfflineGoals.Add(_goals);
+                    _plannedGoals.Add(_goals);
+
+                    //}
+                }
                 ProjectGoalsDTO _dto = new ProjectGoalsDTO()
                 {
                     plannedSetGoals = _plannedSetGoals,
-                    plannedOfflineGoals = _plannedOfflineGoals
+                    plannedOfflineGoals = _plannedOfflineGoals,
+                    plannedGoals=_plannedGoals
                 };
 
                 result.Message = "Station Successfully Updated";
@@ -337,11 +347,12 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool IsThisProjectScheduled(Guid projectSheetId, string processStageName)
+        private bool IsThisProjectScheduled(Guid projectSheetId)
         {
-            return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
-
+            //return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
+            return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId && x.IsDisplayed).Any();
         }
+
 
 
         private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber, Guid userID)
