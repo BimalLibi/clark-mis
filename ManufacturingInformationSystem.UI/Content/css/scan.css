@@ -93,6 +93,10 @@ input:focus {
   width: 280px;
 }
 
+.compact .dials .digits p {
+  text-align: center;
+}
+
 .compact .dials .digits p strong i {
   margin: 0 0 15px;
 }
