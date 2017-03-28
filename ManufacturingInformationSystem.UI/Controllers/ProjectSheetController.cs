@@ -64,7 +64,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             ViewBag.DateTypeList = new SelectList(this.GetDateTypeList(), "Key", "Value");
             ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
-            ViewBag.TruckModelCategory=this._truckModelCategoryService.GetAllCategory().ToList();
+            ViewBag.TruckModelCategory = this._truckModelCategoryService.GetAllCategory().ToList();
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             return View();
         }
@@ -79,8 +79,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             param.sSearch = Request.Params["search[value]"];
             param.iDisplayLength = Convert.ToInt32(Request.Params["length"]);
             var sortDirection = Request.Params["order[0][dir]"];
-            var lastStage=_processStageService.GetAllProcessingStage().OrderByDescending(x=>x.SequenceNumber).FirstOrDefault();
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x=>x.CurrentStationId != lastStage.Id);
+            var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStationId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
             if (!string.IsNullOrEmpty(currentStationIds))
@@ -206,8 +206,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
-                IsDisplayed=_projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x=>x.ProjectSheetId==c.Id).Any()?_projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x=>x.ProjectSheetId==c.Id).IsDisplayed:false,
-                IsScannedAlready=_projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x=>x.ProjectSheetId==c.Id).Any()?true:false
+                IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
+                IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
 
             return Json(new
@@ -242,6 +242,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
+            ViewBag.NumberOfDays = _commonService.GetNumberOfDays().Select(q => q.KeyValue).FirstOrDefault();
             var _projectSheet = _projectSheetService.GetById(Id);
             return View("Form", _projectSheet);
         }
@@ -270,6 +271,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
                 }
 
+                var holidayDateList = _commonService.GetHolidayList();
+                foreach (var item in holidayDateList)
+                {
+                    var date = DateTime.Parse(item);
+                    if (entity.PlannedSetDate.HasValue)
+                    {
+                        if (date == entity.PlannedSetDate)
+                        {
+                            result.Message = "Date selected for Planned Set date is a holiday. Please select another date.";
+                            return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+
+                    if (entity.PlannedOfflineDate.HasValue)
+                    {
+                        if (date == entity.PlannedOfflineDate)
+                        {
+                            result.Message = "Date selected for Planned Offline date is a holiday. Please select another date.";
+                            return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                }
+
                 result = _projectSheetService.Edit(entity);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
@@ -277,6 +301,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 return Json(new { success = false, message = "The query cannot be processed because of error." });
             }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "NumberofDaysConfiguration")]
+        public JsonResult UpdateConfigNumberOfDays(int day)
+        {
+            var data = _commonService.UpdateConfigNumberOfDays(day);
+
+            return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
         }
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -350,6 +383,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
+            ViewBag.ScheduleDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
             return View(_projectSheet);
         }
 
@@ -361,6 +395,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
 
             return View("_ScanLogsAndComment");
+        }
+
+        public JsonResult GetHolidayList()
+        {
+            var holidayDates = this._commonService.GetHolidayList();
+
+            return Json(new { data = holidayDates }, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult GetFilesAndFoldersForRelatedTrucks(Guid projectSheetId)
@@ -665,7 +706,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if (fromDate.Value > toDate.Value)
                 {
                     return Json(new
-                    {
+        {
                         param.sEcho,
                         iTotalRecords = 0,
                         iTotalDisplayRecords = 0,

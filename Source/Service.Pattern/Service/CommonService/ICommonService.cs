@@ -15,5 +15,8 @@ namespace Service.Pattern.Service
         IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus();
         IQueryable<JobCard> GetAllJobCard();
         IQueryable<Reason> GetAllReason();
+        IQueryable<ConfigurationNumberOfDays> GetNumberOfDays();
+        List<string> GetHolidayList();
+        ValidationDTO UpdateConfigNumberOfDays(int day);
     }
 }

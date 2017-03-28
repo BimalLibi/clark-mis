@@ -241,6 +241,7 @@ namespace Service.Pattern.Service
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
                     model.TruckModelId = entity.TruckModelId;
+                    model.Keywords = entity.Keywords;
                     if (entity.ProductionOrdersStatusId.HasValue)
                     {
                         model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;

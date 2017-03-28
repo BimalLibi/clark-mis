@@ -5,11 +5,55 @@ if (!window.app) {
     window.app = {};
 }
 window.app.ProjectSheetCreate = (function ($) {
+    var arrHolidayDate = [];
+    var typingTimer;                //timer identifier
+    var doneTypingInterval = 300;  //time in ms, 2 second for example
+    var $input = $(document).find('#configNumberOfDays');
+
     var onDocumentReady = function () {
         initEvent();
         initUI();
     },
     initEvent = function () {
+        $.get('/ProjectSheet/GetHolidayList', function (response) {
+            $.each(response, function (index, val) {
+                arrHolidayDate.push(val);
+            });
+            //console.log(arrHolidayDate[0]);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            errorBox(message);
+            return false;
+        });
+
+        //on keyup, start the countdown
+        $input.on('keyup', function (e) {
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(function () {
+                numberOfDaysToAdd = $('#configNumberOfDays').val();
+                //console.log("numberOfDaysToAdd: " + numberOfDaysToAdd);
+                $.post('/ProjectSheet/UpdateConfigNumberOfDays', { day: numberOfDaysToAdd }, function (response) {
+                    if (response.success) {
+                        //successBox(response.message);
+                        //setTimeout(function () {
+                        //    $('#success-box').removeClass('open');
+                        //    window.location.href = "/ProjectSheet/Index";
+                        //}, 1000);
+                    }
+                    else {
+                        errorBox(response.message);
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+            }, 300);
+        });
+        //on keydown, clear the countdown
+        $input.on('keydown', function () {
+            clearTimeout(typingTimer);
+        });
 
     },
     initUI = function () {
@@ -45,9 +89,29 @@ window.app.ProjectSheetCreate = (function ($) {
             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
         }
         var month = (plannedOfflineDate.getMonth() + 1) < 10 ? "0" + (plannedOfflineDate.getMonth() + 1) : plannedOfflineDate.getMonth() + 1;
-        var day = plannedOfflineDate.getDate()<10?"0"+plannedOfflineDate.getDate():plannedOfflineDate.getDate();
-        var year=plannedOfflineDate.getFullYear();
+        var day = plannedOfflineDate.getDate() < 10 ? "0" + plannedOfflineDate.getDate() : plannedOfflineDate.getDate();
+        var year = plannedOfflineDate.getFullYear();
+        var offlineDate = month + "/" + day + "/" + year;
+
+        $.each(arrHolidayDate[0], function (i, v) {
+            //console.log(offlineDate);
+            if (v == offlineDate) {
+                //console.log(v);
+                if (plannedOfflineDate.getDate() + 1 == 1) {
+                    day = 1;
+                    if (plannedOfflineDate.getMonth() + 2 == 1) {
+                        month = 1;
+                        year += 1;
+                    }
+                } else {
+                    day += 1;
+                }
+            }
+            
+        });
+
         $('#PlannedOfflineDate').val(month + "/" + day + "/" + year);
+
     },
     fnSave = function (e) {
         e.preventDefault();
@@ -87,11 +151,11 @@ window.app.ProjectSheetCreate = (function ($) {
             return false;
         });
     },
-        errorBox = function (message) {
-            $('#error-box .mb-content').empty();
-            $('#error-box .mb-content').html(message);
-            $('#error-box').addClass('open');
-        },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
     successBox = function (message) {
         $('#success-box .mb-content').empty();
         $('#success-box .mb-content').html(message);

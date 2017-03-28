@@ -38,9 +38,14 @@ window.app.engineerProjectSheet = (function ($) {
             var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
             fnGetData(url, projectSheetId);
         });
+        $(document).on('click', '#refreshSupportList', function (e) {
+            e.preventDefault();
+            var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+            var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
+            fnGetData(url, projectSheetId);
+        });
     },
     ajaxLoader = function () {
-        console.log('asdasd');
         if ($('#loadingDiv').length == 0) {
             $('body').append($('<div id = "loadingDiv"><i class="fa fa-refresh fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span>'));
         }
@@ -82,6 +87,8 @@ window.app.engineerProjectSheet = (function ($) {
             url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
         } else if (detailOption == "Pick List") {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
+        } else if (detailOption == "Support Files") {
+            url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
         }
 
         fnGetData(url, projectSheetId);

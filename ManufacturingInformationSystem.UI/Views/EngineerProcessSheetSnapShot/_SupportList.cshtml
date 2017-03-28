@@ -1,0 +1,37 @@
+﻿@model List<ManufacturingInformationSystem.UI.Models.DirectoryBrowsingModel>
+@{
+    Layout = "";
+}
+
+<input type="button" id="refreshSupportList" value="Refresh" />
+<div class="row" detail-for="SupportList">
+    <div class="col-sm-12>
+                <div id=" datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+        <div class="col-md-12 table-responsive form-container">
+            <table id="table-list" class="table table-bordered table-striped nowrap " cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th>Resources</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count > 0)
+                    {
+                        foreach (var val in Model)
+                        {
+                            <tr class="directoryFileList-data" data-url="@val.FileUrl">
+                                <td><a href="@Url.Content(val.FileUrl)" target="_blank">@val.FileName</a></td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td>No records found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

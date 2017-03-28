@@ -42,13 +42,26 @@
                     @*<h3 class="panel-title"><strong>ADD</strong></h3>*@
                 </div>
                 <div class="panel-body">
+                    @Html.ValidationSummary(true)
+                    @Html.HiddenFor(model => model.Id)
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+                    {
+                        <div class="row-group">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label for="configNumberOfDays">Number of Days : <span class="error"> No. of days to populate planned offline days</span></label>
+                                        <input type="text" id="configNumberOfDays" value="@ViewBag.NumberOfDays" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
                     <div class="row">
-                        @Html.ValidationSummary(true)
-                        @Html.HiddenFor(model => model.Id)
 
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
-                                @Html.LabelFor(model => model.ProjectNumber)
+                                @Html.LabelFor(model => model.ProjectNumber, "Project Number")
                                 @Html.TextBoxFor(model => model.ProjectNumber, new { @class = "form-control", @readonly = "readonly" })
                                 @Html.ValidationMessageFor(model => model.ProjectNumber, "", new { @class = "text-danger", @readonly = "readonly" })
                             </div>
@@ -183,14 +196,14 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
-                                @Html.LabelFor(model => model.ProductionOrdersStatusId, "ProductionOrdersStatus", new { @class = "" })
+                                @Html.LabelFor(model => model.ProductionOrdersStatusId, "Production Orders Status", new { @class = "" })
                                 @Html.DropDownListFor(q => q.ProductionOrdersStatusId, _productionOrderStatus, "--Select Production Orders Status--", new { @class = "form-control type-dropdown", @id = "ProductionOrderStatus" })
                                 @Html.ValidationMessageFor(model => model.ProductionOrdersStatusId, "", new { @class = "text-danger" })
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
-                                @Html.LabelFor(model => model.JobCardId, "Job card", new { @class = "" })
+                                @Html.LabelFor(model => model.JobCardId, "Job Card", new { @class = "" })
                                 @Html.DropDownListFor(q => q.JobCardId, _jobCard, "--Select Job card--", new { @class = "form-control type-dropdown", @id = "JobCard" })
                                 @Html.ValidationMessageFor(model => model.JobCardId, "", new { @class = "text-danger" })
                             </div>
@@ -236,25 +249,31 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
-                                @Html.LabelFor(model => model.MFGNotes, new { @class = "" })
+                                @Html.LabelFor(model => model.MFGNotes, "MFG Notes", new { @class = "" })
                                 @Html.TextAreaFor(model => model.MFGNotes, new { @class = "form-control" })
                                 @Html.ValidationMessageFor(model => model.MFGNotes, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Keywords, "Keywords", new { @class = "" })
+                                @Html.TextBoxFor(model => model.Keywords, new { @class = "form-control" })
                             </div>
                         </div>
 
                     </div>
                     @*<div class="row">
-                        <div class="col-xs-12 col-sm-4">
-                            <div class="form-group">
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
 
-                                <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
-                                    Save
-                                </button>
-                                @Html.ActionLink("Cancel", "Index", new { @class = "" })
-                                <a href="/ProjectSheet" class="btn btn-danger waves-effect btnCancel btn-uniform">Cancel</a>
+                                    <button class="btn btn-primary waves-effect waves-light btn-submit btn-uniform" type="button">
+                                        Save
+                                    </button>
+                                    @Html.ActionLink("Cancel", "Index", new { @class = "" })
+                                    <a href="/ProjectSheet" class="btn btn-danger waves-effect btnCancel btn-uniform">Cancel</a>
+                                </div>
                             </div>
-                        </div>
-                    </div>*@
+                        </div>*@
                 </div>
                 <div class="panel-footer">
                     <div class="col-xs-12 col-sm-12 col-md-12 text-right">
@@ -273,8 +292,10 @@
 
 
 @section scripts{
+    <script src="~/Scripts/bootstrap.min.js"></script>
     <script>
-        var numberOfDaysToAdd = '@ConfigurationManager.AppSettings["numberOfDaysToAdd"].ToString()';
+        var numberOfDaysToAdd = $('#configNumberOfDays').val();
+        
     </script>
     <script src="~/Scripts/App/ProjectSheet/Create.js"></script>
 }

@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.Model;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
 using Repository.Identity;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -28,6 +29,7 @@ namespace Service.Pattern
         private readonly IProductionOrdersStatusRepository _prodOSRepo;
         private readonly IJobCardRepository _jobCardRepo;
         private readonly IReasonRepository _reasonRepo;
+        private readonly IConfigurationNumberOfDaysRepository _configurationNumberOfDays;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -36,7 +38,8 @@ namespace Service.Pattern
             IUserManagementService userManagementService,
             IProductionOrdersStatusRepository prodOSRepo,
             IJobCardRepository jobCardRepo,
-            IReasonRepository reasonRepo
+            IReasonRepository reasonRepo,
+            IConfigurationNumberOfDaysRepository configurationNumberOfDays
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -48,6 +51,7 @@ namespace Service.Pattern
             this._prodOSRepo=prodOSRepo;
             this._jobCardRepo = jobCardRepo;
             this._reasonRepo = reasonRepo;
+            this._configurationNumberOfDays = configurationNumberOfDays;
         }
 
         public IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus()
@@ -63,6 +67,77 @@ namespace Service.Pattern
         public IQueryable<Reason> GetAllReason()
         {
             return this._reasonRepo.TableAsNoTracking;
+        }
+
+        public IQueryable<ConfigurationNumberOfDays> GetNumberOfDays()
+        {
+            return this._configurationNumberOfDays.TableAsNoTracking;
+        }
+
+        public List<string> GetHolidayList()
+        {
+            string conString = WebConfigurationManager.ConnectionStrings["HolidayDataConStr"].ConnectionString;
+            using (SqlConnection con =
+            new SqlConnection(conString))
+            {
+                try
+                {
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand();
+                    cmd.Connection = con;
+                    var lastyear = DateTime.Now.Year - 1;
+
+                    cmd.CommandText = "SELECT * FROM Holiday WHERE YEAR(HolidayDate) >= '" + lastyear + "'";
+
+                    SqlDataAdapter sdaDealers = new SqlDataAdapter(cmd);
+                    DataTable dtTruckData = new DataTable();
+                    sdaDealers.Fill(dtTruckData);
+                    List<string> dateList = new List<string>();
+
+                    foreach (DataRow row in dtTruckData.Rows)
+                    {
+                        var date = DateTime.Parse(row["HolidayDate"].ToString());
+                        dateList.Add(date.ToString("MM/dd/yyyy"));
+                    }
+
+                    return dateList;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+
+        }
+
+        public ValidationDTO UpdateConfigNumberOfDays(int day)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                if (day > 0)
+                {
+                    var model = _configurationNumberOfDays.GetAllQueryable().Where(q => q.KeySystemName == "NumberofDays").FirstOrDefault();
+                    model.KeyValue = day.ToString();
+
+                    _configurationNumberOfDays.Update(model);
+
+                    result.Output = _unitOfWork.Commit();
+                    result.Message = "Configuration Number of Days was successfully updated.";
+                }
+                else
+                {
+                    result.Output = false;
+                    result.Message = "Configuration Number of Days entered was not valid.";
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
         }
         
     }
