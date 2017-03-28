@@ -206,13 +206,13 @@ namespace Service.Pattern.Service
             }
         }
 
-        public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take,DateTime? plannedSetDate)
+        public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? fromDate, DateTime? toDate)
         {
             var rowStart = displayStart;
             var rowEnd = rowStart + take;
 
             List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
-            var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd, plannedSetDate);
+            var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd, fromDate,toDate);
 
             return Projects;
         }

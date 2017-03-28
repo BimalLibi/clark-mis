@@ -15,11 +15,15 @@ window.app.ImportProject = (function ($) {
     },
     initEvent = function () {
 
-        $(document).on('click', '.table-list .select-all', function (e) {
+        $(document).on('click', '.select-all', function (e) {
             var isChecked = $(this).prop('checked');
             fnSelectDeselectAllRow(isChecked)
         });
-        $(document).on('click', '.btn-refresh', function (e) { e.preventDefault(); refreshGrid(); })
+        $(document).on('click', '.btn-refresh', function (e) {
+            e.preventDefault();
+            reset();
+            refreshGrid(null,null);
+        })
         $(document).on('click', '.btn-import', fnImportProject);
         $(document).on('click', '#table-list .choose-project', function () {
             var $this = $(this);
@@ -31,19 +35,35 @@ window.app.ImportProject = (function ($) {
         });
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
-            refreshGrid();
+            reset();
+            refreshGrid(null,null);
+        });
+        $(document).on('click', '.search', function (e) {
+            e.preventDefault();
+            var from = $('#fromDate').val();
+            var to = $('#toDate').val();
+
+            if (fromDate && toDate) {
+                if (new Date(from) > new Date(to)) {
+                    errorBox('<p>The from date cannot be greater than to date.</p>');
+                    return;
+                }
+            }
+            refreshGrid(from, to);
         });
 
 
     },
-
+    reset = function () {
+        $('#fromDate').val('');
+        $('#toDate').val('');
+    },
     initUI = function () {
-        $(document).find(".datepicker").datepicker({
+        $(document).find(".date").datepicker({
             format: applicationConfig.datePickerFormat,
-            //beforeShowDay: $.datepicker.noWeekends,
             autoclose: true
         });
-        refreshGrid();
+        refreshGrid(null, null);
     },
     fnSelectDeselectAllRow = function (isSelectAll) {
         selectedRowIndex = [];
@@ -94,15 +114,15 @@ window.app.ImportProject = (function ($) {
         });
     },
     tableStyles = function () {
-        // $('.dataTables_filter input').addClass("input-small");
-        // $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
-        // $('.dataTables_length select').addClass("select2-wrapper span12");
-        // $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
-        // $('.dataTables_length').parent().removeClass('col-sm-6');
-        // $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
-        // $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
+         $('.dataTables_filter input').addClass("input-small");
+         $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
+         $('.dataTables_length select').addClass("select2-wrapper span12");
+         $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
+         $('.dataTables_length').parent().removeClass('col-sm-6');
+         $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
+         $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
     },
-    refreshGrid = function () {
+    refreshGrid = function (from,to) {
         var table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
@@ -112,7 +132,7 @@ window.app.ImportProject = (function ($) {
             "bServerSide": true,
             "scrollX": true,
             "bFilter": false,
-            "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN",
+            "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN?fromDate="+from+"&toDate="+to,
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {
