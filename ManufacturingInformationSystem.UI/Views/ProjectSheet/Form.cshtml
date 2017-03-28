@@ -250,7 +250,7 @@
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
                                 @Html.LabelFor(model => model.MFGNotes, "MFG Notes", new { @class = "" })
-                                @Html.TextAreaFor(model => model.MFGNotes, new { @class = "form-control" })
+                                @Html.TextAreaFor(model => model.MFGNotes, new { @class = "form-control", @rows = "7" })
                                 @Html.ValidationMessageFor(model => model.MFGNotes, "", new { @class = "text-danger" })
                             </div>
                         </div>
@@ -295,7 +295,7 @@
     <script src="~/Scripts/bootstrap.min.js"></script>
     <script>
         var numberOfDaysToAdd = $('#configNumberOfDays').val();
-        
+
     </script>
     <script src="~/Scripts/App/ProjectSheet/Create.js"></script>
 }

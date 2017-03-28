@@ -62,3 +62,28 @@ input:focus {
     border: none;
     box-shadow: none !important;
 }
+
+
+/* ============================ Start Project Details ============================ */
+.scan-details {
+  margin: 50px 0 0;
+  padding: 40px 20px;
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+}
+
+.scan-details .detail {
+  margin: 0 0 15px;
+}
+
+.scan-details .label {
+  color: rgb(195, 214, 0);
+  font-size: 16px;
+}
+
+.scan-details .detail-value {
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+}
+/* ============================ End Project Details ============================ */

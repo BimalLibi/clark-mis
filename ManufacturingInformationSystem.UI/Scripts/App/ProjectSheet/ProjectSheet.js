@@ -166,7 +166,7 @@ window.app.projectSheet = (function ($) {
         var truckCategoriesId = [];
         $(document).find('.truckCat').each(function (index, elem) {
             var $this = $(elem);
-            if($this.prop('checked')){
+            if ($this.prop('checked')) {
                 truckCategoriesId.push($this.attr('data-catId'));
             }
         });
@@ -289,7 +289,6 @@ window.app.projectSheet = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-
                         var button = '<a class="dropdown-item btnTruckModelEdit" data-Id="' + data + '" title="Edit">Edit</a>';
                         button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a> ';
 
@@ -303,8 +302,6 @@ window.app.projectSheet = (function ($) {
                         dd += '<div class="dropdown-menu">'
                         dd += button;
                         dd += '</div></div>';
-
-
                         return dd;
                     }
                 },
@@ -317,7 +314,7 @@ window.app.projectSheet = (function ($) {
 
                            var disabled = "disabled";
                            if (full.SequenceNumber > 0) {
-                               disabled = full.IsScannedAlready == true ? "disabled" : "";
+                               disabled = "";// full.IsScannedAlready == true ? "disabled" : "";
                            }
 
                            var checked = full.IsDisplayed == true ? "checked" : "";
@@ -460,7 +457,7 @@ window.app.projectSheet = (function ($) {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
             },
-            "order": [[ 5, 'desc' ]]//,
+            "order": [[5, 'desc']]//,
             //"createdRow": function (row, data, index) {
             //    var pageInfo = table.page.info();
             //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
@@ -564,13 +561,16 @@ window.app.projectSheet = (function ($) {
 
     },
     scheduleProject = function (e) {
-        var projectId = $(this).attr('data-id');
+        var $this = $(this);
+        var projectId = $this.attr('data-id');
+        var currentValue = $this.prop('checked');
+        var previousValue = currentValue ? false : true;//if current value is true then previous is false
         //var model = [];
         var entity = {
             ProjectSheetId: projectId,
-            IsDisplayed:$(this).prop('checked')
+            IsDisplayed: currentValue
         }
-       // model.push(obj);
+        // model.push(obj);
 
         $.ajax({
             url: '/ProjectSheetSchedule/SaveSchedule',
@@ -584,10 +584,12 @@ window.app.projectSheet = (function ($) {
                 successBox(message);
                 //refreshGrid();
             } else {
+                $this.prop('checked', previousValue);
                 errorBox(message);
             }
         }).fail(function (response) {
             errorBox("<p>" + response.message + "</p>");
+
         });
     },
     errorBox = function (message) {

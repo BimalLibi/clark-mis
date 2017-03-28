@@ -174,7 +174,7 @@ namespace Service.Pattern.Service
                     }
 
                 }
-                result.Message = result.Output ? "Projects scheduled successfully." : "The query cannnot be processed because of error.";
+                result.Message = result.Output ? "Project scheduled successfully." : "The query cannnot be processed because of error.";
                 return result;
             }
             catch
@@ -208,10 +208,18 @@ namespace Service.Pattern.Service
             {
                 if (!entity.IsDisplayed)
                 {
-                    validate.Output = false;
                     validate.Message = String.Format("The project {0} cannot be unscheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
-                    return validate;
                 }
+                else
+                {
+                    validate.Message = String.Format("The project {0} cannot be rescheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
+                }
+
+                //if (!entity.IsDisplayed)
+                //{
+                    validate.Output = false;
+                    return validate;
+                //}
             }
             return validate;
         }
