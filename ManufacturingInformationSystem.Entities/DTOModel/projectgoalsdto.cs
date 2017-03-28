@@ -27,6 +27,7 @@ namespace ManufacturingInformationSystem.Entities.Model
     {
         public List<ProjectGoals> plannedSetGoals { get; set; }
         public List<ProjectGoals> plannedOfflineGoals { get; set; }
+        public List<ProjectGoals> plannedGoals { get; set; }
     }
 
     public class StationDTO

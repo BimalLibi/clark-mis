@@ -78,7 +78,7 @@ window.app.projectSheet = (function ($) {
         });
 
         $(document).on('change', '#table-list .scheduleProject', scheduleProject);
-        $(document).on('change', '.truckCat', fnSearch);
+        $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
     },
 
     initUI = function () {
@@ -171,10 +171,10 @@ window.app.projectSheet = (function ($) {
             }
         });
 
-        params.truckCatIds = truckCategoriesId;
+        params.truckCatIds = truckCategoriesId.join();
 
         refreshGrid(params);
-        view.DataTable().draw();
+        //view.DataTable().draw();
     },
     fnReset = function (e) {
         e.preventDefault();
@@ -281,9 +281,6 @@ window.app.projectSheet = (function ($) {
                 "data": obj
             },
             "pagingType": "simple_numbers",
-            //"fixedColumns": {
-            //    "leftColumns": 1
-            //},
             "aoColumnDefs": [
 
                 {
@@ -567,25 +564,25 @@ window.app.projectSheet = (function ($) {
 
     },
     scheduleProject = function (e) {
-        alert('a');
-        return;
         var projectId = $(this).attr('data-id');
-        var obj = {
-            ProjectSheetId: $(this).prop('checked')
+        //var model = [];
+        var entity = {
+            ProjectSheetId: projectId,
+            IsDisplayed:$(this).prop('checked')
         }
-        model.push(obj);
+       // model.push(obj);
 
         $.ajax({
             url: '/ProjectSheetSchedule/SaveSchedule',
             type: 'POST',
-            data: JSON.stringify(model),
+            data: JSON.stringify(entity),
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
             var message = "<p>" + response.message + "</p>";
             if (response.success) {
                 successBox(message);
-                refreshGrid();
+                //refreshGrid();
             } else {
                 errorBox(message);
             }

@@ -71,7 +71,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, List<Guid> truckCatIds = null)
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null)
         {
 
             param.sEcho = Request.Params["draw"];
@@ -99,9 +99,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredProjectSheetList = projectSheet.Where(x => truckModels.Contains(x.TruckModelId));
             }
 
-            if (truckCatIds != null && truckCatIds.Count > 0)
+            if (!string.IsNullOrEmpty(truckCatIds))
             {
-                filteredProjectSheetList = projectSheet.Where(x => truckCatIds.Contains(x.TruckModel.TruckModelCategoryId));
+                var Ids = truckCatIds.Split(',').Select(s => Guid.Parse(s)).ToList();
+                filteredProjectSheetList = projectSheet.Where(x => Ids.Contains(x.TruckModel.TruckModelCategoryId));
             }
 
             if (!string.IsNullOrEmpty(dateType))
@@ -390,7 +391,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult ScanLogsAndComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
-
+            
             ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
 
@@ -699,14 +700,27 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param, DateTime? plannedSetDate = null)
+        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param, DateTime? fromDate = null, DateTime? toDate = null)
         {
+            if (fromDate.HasValue && toDate.HasValue)
+            {
+                if (fromDate.Value > toDate.Value)
+                {
+                    return Json(new
+        {
+                        param.sEcho,
+                        iTotalRecords = 0,
+                        iTotalDisplayRecords = 0,
+                        aaData = new { },
+                    }, JsonRequestBehavior.AllowGet);
+                }
+            }
             var totalCount = 0;
-            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength, plannedSetDate).AsQueryable();
+            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength,fromDate,toDate).AsQueryable();
             IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
-            Expression<Func<ProjectImported, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.ProjectNumber.ToString() : c.ProjectNumber.ToString()
+            Expression<Func<ProjectImported, DateTime>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.PlannedStartDate : c.PlannedStartDate
                 );
 
             var sortDirection = Request["sSortDir_0"];

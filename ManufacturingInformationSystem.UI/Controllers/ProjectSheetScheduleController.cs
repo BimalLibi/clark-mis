@@ -98,7 +98,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetSchedule")]
-        public ActionResult SaveSchedule(List<ProjectSheetSchedule> entity)
+        public ActionResult SaveScheduleList(List<ProjectSheetSchedule> entity)
         {
             try
             {
@@ -111,7 +111,44 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var plannedOfflineGoals = _data.plannedOfflineGoals;
                     var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                     var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+
                     notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+
+                }
+
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannnot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        public ActionResult SaveSchedule(ProjectSheetSchedule entity)
+        {
+            try
+            {
+                var result = _projectSheetScheduleService.SaveProjectSchedule(entity);
+                if (result.Output)
+                {
+                    var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                    var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                    if (entity.IsDisplayed)
+                    {
+                        var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+                        var plannedSetGoals = _data.plannedSetGoals;
+                        var plannedOfflineGoals = _data.plannedOfflineGoals;
+                        notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+                    }
+                    else//remove from velocity index
+                    {
+                        notificationService.broadcastProjectUnScheduled("Set Station", result.Data, monthlySetGoals, monthlyOfflineGoals);
+                        notificationService.broadcastProjectUnScheduled("Offline Station", result.Data, monthlySetGoals, monthlyOfflineGoals);
+
+                    }
 
                 }
 

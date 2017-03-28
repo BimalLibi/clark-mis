@@ -13,10 +13,23 @@
 
 <div class="row">
     <div class="col-sm-12">
+
+        
         <div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer panel panel-default">
             <div class="panel-heading">
 
                 <ul class="panel-controls">
+                    <li>
+                        <label class="control-label" for="fromDate">From Date</label>
+                        <input type="text" class="form-control date" id="fromDate" name="fromDate" value="" placeholder="" />
+                    </li>
+                    <li>
+                        <label class="control-label" for="toDate">To Date</label>
+                        <input type="text" class="form-control date" id="toDate" name="toDate" value="" placeholder="" />
+                    </li>
+                    <li>
+                        <button class="btn btn-primary search btn-uniform" type="button">Search</button>
+                    </li>
                     <li><button class="btn btn-primary btn-refresh btn-uniform" type="button">Refresh</button></li>
                     <li>
                         <button class="btn btn-primary btn-import btn-uniform" type="button">Import</button>

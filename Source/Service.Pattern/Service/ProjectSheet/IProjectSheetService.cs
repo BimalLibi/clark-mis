@@ -19,10 +19,11 @@ namespace Service.Pattern.Service
         ValidationDTO Create(ProjectSheet entity);
         ValidationDTO Delete(Guid id);
         ValidationDTO CreateProjectSheet(List<ProjectImported> entity);
-        List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? plannedSetDate);
+        List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? fromDate, DateTime? toDate);
         bool CheckProjectNumberExist(string barcode);
         List<ProjectGoals> GetPlannedSetGoals();
         List<ProjectGoals> GetPlannedOfflineGoals();
+        List<ProjectGoals> GetPlannedGoals();
         List<MonthlyProjectGoals> GetMonthlySetGoals();
         List<MonthlyProjectGoals> GetMonthlyOfflineGoals();
         ProjectGoalsDTO GetGoalsByIds(List<Guid> ids);//, Guid processStageId);
