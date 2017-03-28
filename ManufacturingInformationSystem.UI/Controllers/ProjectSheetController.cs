@@ -383,7 +383,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
-            ViewBag.ScheduleDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
+            var scheduledDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
+            ViewBag.ScheduleDate = DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
             return View(_projectSheet);
         }
 
