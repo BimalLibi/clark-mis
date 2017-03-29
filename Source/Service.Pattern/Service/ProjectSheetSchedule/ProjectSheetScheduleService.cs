@@ -213,10 +213,10 @@ namespace Service.Pattern.Service
                 {
                     validate.Message = String.Format("The project {0} cannot be unscheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
                 }
-                else
-                {
-                    validate.Message = String.Format("The project {0} cannot be rescheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
-                }
+                //else
+                //{
+                //    validate.Message = String.Format("The project {0} cannot be rescheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
+                //}
 
                 //if (!entity.IsDisplayed)
                 //{
