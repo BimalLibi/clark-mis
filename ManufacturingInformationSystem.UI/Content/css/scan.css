@@ -65,6 +65,12 @@ input:focus {
     box-shadow: none !important;
 }
 
+#step1,
+#step2,
+#step3 {
+  padding: 30px 0 0;
+}
+
 @media (min-width: 1024px) {
   #header h1 {
     margin: 0 0 0 15%;
@@ -85,7 +91,7 @@ input:focus {
 
 /* ============================ Start Project Details ============================ */
 .scan-details {
-  margin: 60px 0;
+  margin: 0 0 60px;
   padding: 30px 20px;
   background-color: rgba(0, 0, 0, 0.3);
   box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
@@ -108,13 +114,19 @@ input:focus {
   color: rgb(255, 255, 255);
   font-size: 16px;
 }
+
+@media (min-width: 1024px) {
+  .scan-details {
+    margin: 60px 0;
+  }
+}
 /* ============================ End Project Details ============================ */
 
 
 /* ---------------------------------- Start Step 3 --------------------------------- */
-.step3-wrapper {
+/*.step3-wrapper {
   margin: 30px 0 0;
-}
+}*/
 
 #step3 .detail-wrapper {
   margin: 0 0 30px;
