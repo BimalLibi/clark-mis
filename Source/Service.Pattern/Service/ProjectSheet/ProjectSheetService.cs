@@ -230,11 +230,19 @@ namespace Service.Pattern.Service
                     // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
                     if (entity.PlannedSetDate.HasValue)
                     {
-                        model.PlannedSetDate = entity.PlannedSetDate;
+                        model.PlannedSetDate = entity.PlannedSetDate.Value;
+                    }
+                    else
+                    {
+                        model.PlannedSetDate = null;
                     }
                     if (entity.PlannedOfflineDate.HasValue)
                     {
-                        model.PlannedOfflineDate = entity.PlannedOfflineDate;
+                        model.PlannedOfflineDate = entity.PlannedOfflineDate.Value;
+                    }
+                    else
+                    {
+                        model.PlannedOfflineDate = null;
                     }
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
@@ -242,21 +250,37 @@ namespace Service.Pattern.Service
                     model.Keywords = entity.Keywords;
                     if (entity.ProductionOrdersStatusId.HasValue)
                     {
-                        model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                        model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId.Value;
+                    }
+                    else
+                    {
+                        model.ProductionOrdersStatusId = null;
                     }
                     if (entity.JobCardId.HasValue)
                     {
                         model.JobCardId = entity.JobCardId;
+                    }
+                    else
+                    {
+                        model.JobCardId = null;
                     }
                     model.BarcodeNumber = entity.BarcodeNumber;
                     if (entity.CurrentStationId.HasValue)
                     {
                         model.CurrentStationId = entity.CurrentStationId.Value;
                     }
+                    else
+                    {
+                        model.CurrentStationId = null;
+                    }
                     model.SOLDFS = entity.SOLDFS;
                     if (entity.CurrentStationDate.HasValue)
                     {
                         model.CurrentStationDate = entity.CurrentStationDate.Value;
+                    }
+                    else
+                    {
+                        model.CurrentStationDate = null;
                     }
                     model.Notes = entity.Notes;
                     model.MFGNotes = entity.MFGNotes;

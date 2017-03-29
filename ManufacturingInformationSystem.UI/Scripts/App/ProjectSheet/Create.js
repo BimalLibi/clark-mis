@@ -130,12 +130,12 @@ window.app.ProjectSheetCreate = (function ($) {
 
         $.each(arrHolidayDate[0], function (i, v) {
             if (new Date(v) == plannedSetDate) {
-                errorBox("Planned Set Date cannot be set on holidays.");
+                errorBox("Date selected for Planned Set date is a holiday. Please select another date.");
                 return false;
             }
 
             if (new Date(v) == offlineDate) {
-                errorBox("Planned Offline Date cannot be set on holidays.");
+                errorBox("Date selected for Planned Offline date is a holiday. Please select another date.");
                 return false;
             }
 
@@ -146,12 +146,12 @@ window.app.ProjectSheetCreate = (function ($) {
         }
 
         if (new Date($('#PlannedSetDate').val()).getDay() == 6 || new Date($('#PlannedSetDate').val()).getDay() == 0) {
-            errorBox("Planned Set Date must not be set on holidays.");
+            errorBox("Date selected for Planned Set date is a holiday. Please select another date.");
             return;
         };
 
         if (new Date($('#PlannedOfflineDate').val()).getDay() == 6 || new Date($('#PlannedOfflineDate').val()).getDay() == 0) {
-            errorBox("Planned Offline Date must not be set on holidays.");
+            errorBox("Date selected for Planned Offline date is a holiday. Please select another date.");
             return;
         }
     },
