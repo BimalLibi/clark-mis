@@ -31,17 +31,20 @@ window.app.ProjectSheetCreate = (function ($) {
             clearTimeout(typingTimer);
             typingTimer = setTimeout(function () {
                 numberOfDaysToAdd = $('#configNumberOfDays').val();
+
+                if (!numberOfDaysToAdd) {
+                    return;
+                }
+
                 //console.log("numberOfDaysToAdd: " + numberOfDaysToAdd);
-                $.post('/ProjectSheet/UpdateConfigNumberOfDays', { day: numberOfDaysToAdd }, function (response) {
+                $.post('/ProjectSheet/UpdateConfigNumberOfDays', { day: !numberOfDaysToAdd ? 0 :numberOfDaysToAdd }, function (response) {
                     if (response.success) {
-                        //successBox(response.message);
-                        //setTimeout(function () {
-                        //    $('#success-box').removeClass('open');
-                        //    window.location.href = "/ProjectSheet/Index";
-                        //}, 1000);
+                        var selectedPlannedDate = $('#PlannedSetDate').val();
+                        fnSetPlannedOfflineDate(selectedPlannedDate);
                     }
                     else {
                         errorBox(response.message);
+                        //$('#configNumberOfDays').val(numberOfDaysToAdd);
                     }
                 }).fail(function (err) {
                     var message = "Error occurred. Query cannot be processed.";
@@ -55,29 +58,37 @@ window.app.ProjectSheetCreate = (function ($) {
             clearTimeout(typingTimer);
         });
 
-    },
-    initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
         $(document).on('click', '.btnCancel', function () {
             document.location.href = "/ProjectSheet";
         });
+        $(document).on('change', '#PlannedSetDate', function (e) {
+            e.preventDefault();
+            var selectedPlannedDate = $(this).val();
+            fnSetPlannedOfflineDate(selectedPlannedDate);
+        });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            window.location.href = "/ProjectSheet/Index";
+        });
+
+    },
+    initUI = function () {
+      
 
         $(document).find(".date").datepicker({
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });
 
-        $(document).on('change', '#PlannedSetDate', fnSetPlannedOfflineDate);
-        $("#success-box").find(".mb-control-close").on('click', function (e) {
-            e.preventDefault();
-            window.location.href = "/ProjectSheet/Index";
-        });
     },
-    fnSetPlannedOfflineDate = function (e) {
-        e.preventDefault();
-        var selectedPlannedDate = $(this).val();
-
+    fnSetPlannedOfflineDate = function (selectedPlannedDate) {
+       
         if (!selectedPlannedDate) {
+            return;
+        }
+
+        if (!numberOfDaysToAdd) {
             return;
         }
         var plannedOfflineDate = new Date(selectedPlannedDate);

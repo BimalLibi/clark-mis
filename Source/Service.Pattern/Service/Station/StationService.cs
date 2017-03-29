@@ -90,38 +90,6 @@ namespace Service.Pattern.Service
             if (query != null)
             {
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                //if (query.ProcessingStage.Name == "Set Station")
-                //{
-                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                //    if (data.Output)
-                //    {
-                //        exist = true;
-                //    }
-                //}
-                //else if (query.ProcessingStage.Name == "Offline Station")
-                //{
-                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                //    if (data.Output)
-                //    {
-                //        exist = true;
-                //    }
-                //}
-                //else if (query.ProcessingStage.Name == "QA Station")
-                //{
-                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                //    if (data.Output)
-                //    {
-                //        exist = true;
-                //    }
-                //}
-                //else if (query.ProcessingStage.Name == "Completion Station")
-                //{
-                //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-                //    if (data.Output)
-                //    {
-                //    }                //        exist = true;
-
-                //}
             }
             return result;
         }

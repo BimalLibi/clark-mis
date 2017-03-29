@@ -25,6 +25,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [StringLength(50)]
         public string SerialNumber { get; set; }
 
+       
         public DateTime? PlannedSetDate { get; set; }
         public DateTime? ActualSetDate { get; set; }
 

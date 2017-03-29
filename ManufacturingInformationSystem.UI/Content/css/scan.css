@@ -64,16 +64,21 @@ input:focus {
     box-shadow: none !important;
 }
 
+/* ============================ Start Content Box ============================ */
+#step2 .content-box {
+  width: 90%;
+}
 
-/* ============================ Start Project Details ============================ */
 .content-box h2,
 .content-box label {
   text-transform: uppercase;
 }
+/* ============================ End Content Box ============================ */
 
+/* ============================ Start Project Details ============================ */
 .scan-details {
-  margin: 100px 0 0;
-  padding: 40px 20px;
+  margin: 100px 0 50px;
+  padding: 30px 20px;
   background-color: rgba(0, 0, 0, 0.3);
   box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
   border-radius: 0;
@@ -84,19 +89,52 @@ input:focus {
 }
 
 .scan-details .label {
+  display: inline-block;
+  padding: 0;
   color: rgb(195, 214, 0);
   font-size: 16px;
 }
 
 .scan-details .detail-value {
+  display: inline-block;
   color: rgb(255, 255, 255);
   font-size: 16px;
 }
 /* ============================ End Project Details ============================ */
 
-/* ============================ Start Step 3 and Keypad ============================ */
-.scan-details {
-  margin: 32px 0 0;
+
+/* ---------------------------- Start Step 3 ---------------------------- */
+
+/* ============================ Start Scanned Station ============================ */
+.scanned-station {
+  padding: 30px 20px;
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
+}
+
+.scanned-station h3 {
+  margin: 0 0 15px;
+  color: rgb(255, 255, 255);
+  font-size: 30px;
+}
+
+.scanned-station .label {
+  display: inline-block;
+  padding: 0;
+  color: rgb(195, 214, 0);
+  font-size: 16px;
+}
+
+.scanned-station .detail-value {
+  display: inline-block;
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+}
+/* ============================ End Scanned Station ============================ */
+
+/* ============================ Start Step3 Scan Details ============================ */
+#step3 .scan-details {
+  margin: 32px 0 30px;
 }
 
 .step-wrapper {
@@ -121,8 +159,10 @@ input:focus {
 
 #step3 label {
   text-align: right;
-  font-size: 40px;
 }
+/* ============================ End Step3 Scan Details ============================ */
+
+/* ============================ Start Keypad ============================ */
 
 .keypad-wrapper {
   width: 200px;

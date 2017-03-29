@@ -108,7 +108,7 @@
         <div id="step2" class="" style="display:none;">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-xs-12 col-sm-4">
+                    <div class="col-xs-12 col-md-5">
                         <div class="scan-details">
                             <div class="detail">
                                 <span class="label">Project Number:</span>
@@ -132,7 +132,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xs-12 col-sm-8">
+                    <div class="col-xs-12 col-md-7">
                         <div class="content-box">
                             <h2><span id="stepH2">Step 2</span></h2>
                             <label for="stationBarcode">Scan Station Barcode</label>
@@ -143,41 +143,52 @@
             </div>
         </div>
 
-        <div id="step3" class="dialpad compact" style="display:none;">
+        <div id="step3" class="dialpad compact" style="display:block;">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-xs-12 col-sm-4">
-                        <div class="scan-details">
-                            <div class="detail">
-                                <span class="label">Project Number:</span>
-                                <span class="detail-value">111111</span>
+                    <div class="col-xs-12 col-md-4">
+                        <div class="row detail-wrapper">
+                            <div class="col-xs-7 col-sm-12">
+                                <div class="scan-details">
+                                    <div class="detail">
+                                        <span class="label">Project Number:</span>
+                                        <span class="detail-value">111111</span>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="label">Line Category:</span>
+                                        <span class="detail-value">HV Line</span>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="label">Model:</span>
+                                        <span class="detail-value">TMX25</span>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="label">Last Scanned Station:</span>
+                                        <span class="detail-value">HV-O-Set Station</span>
+                                    </div>
+                                    <div class="detail">
+                                        <span class="label">Last Scanned Date Time:</span>
+                                        <span class="detail-value">16/10/2017, 12:12 PM</span>
+                                    </div>
+                                </div>                            
                             </div>
-                            <div class="detail">
-                                <span class="label">Line Category:</span>
-                                <span class="detail-value">HV Line</span>
-                            </div>
-                            <div class="detail">
-                                <span class="label">Model:</span>
-                                <span class="detail-value">TMX25</span>
-                            </div>
-                            <div class="detail">
-                                <span class="label">Last Scanned Station:</span>
-                                <span class="detail-value">HV-O-Set Station</span>
-                            </div>
-                            <div class="detail">
-                                <span class="label">Last Scanned Date Time:</span>
-                                <span class="detail-value">16/10/2017, 12:12 PM</span>
+                            <div class="col-xs-5 col-sm-12">
+                                <div class="scanned-station">
+                                    <h3>Scanned Station</h3>
+                                    <span class="label">Station:</span>
+                                    <span class="detail-value">HV-O-OfflineStation</span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xs-12 col-sm-7 col-sm-offset-1 step-wrapper">
+                    <div class="col-xs-12 col-md-7 col-md-offset-1 step-wrapper">
                         <div class="content-box">
                             <div class="row">
-                                <div class="col-xs-12 col-sm-6 step-title">
+                                <div class="col-xs-12 col-sm-7 col-md-6 step-title">
                                     <h2><span id="stepH3">Step 3</span></h2>
                                     <label for="passCode">Enter Passcode</label>
                                 </div>
-                                <div class="col-xs-12 col-sm-6 form-group">
+                                <div class="col-xs-12 col-sm-5 col-md-6 form-group">
                                     <div class="keypad-wrapper">
                                         <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
                                         <div class="dials">

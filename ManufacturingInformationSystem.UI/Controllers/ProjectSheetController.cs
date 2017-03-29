@@ -57,6 +57,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #region ProjectSheet
+
         public static List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -304,6 +305,106 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id, int sequence)
+        {
+            if (sequence == 0)
+            {
+                return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+            }
+
+            var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id).ToList();
+            if (data.Count == 0)
+            {
+                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                if (obj)
+                {
+                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            else
+            {
+                return Json(new { success = false, message = "Error occured. Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
+            }
+
+            #region auto generated sequence number logic
+
+            //int sequenceOrder;
+            //var data = _projectSheetService.GetAllProjectSheet().ToList();
+            //var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
+            //foreach (var item in data)
+            //{
+            //    if (item.CurrentStation.Caption == "CompletionStationA")
+            //    {
+            //        var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
+
+            //        if (objSequenceList.Count == 0)
+            //        {
+            //            sequenceOrder = item.SequenceNumber;
+            //            var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+            //            if (obj)
+            //            {
+            //                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //            else
+            //            {
+            //                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //            }
+            //        }
+            //    }
+            //}
+
+            //sequenceOrder = largestSequenceNumber + 1;
+            //var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
+
+            //if (objSequence)
+            //{
+            //    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+            //}
+            //else
+            //{
+            //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+            //}
+            #endregion
+        }
+
+        private List<dynamic> GetDateTypeList()
+        {
+            List<dynamic> dateTypeList = new List<dynamic>();
+            dateTypeList.Add(new
+            {
+                Key = "ImportedDate",
+                Value = "Imported Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "PlannedSetDate",
+                Value = "Planned Set Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "PlannedOfflineDate",
+                Value = "Planned Offline Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "ActualSetDate",
+                Value = "Actual Set Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "ActualOfflineDate",
+                Value = "Actual Offline Date"
+            });
+            return dateTypeList;
+        }
+
+        [HttpPost]
         [CustomAuthorize(Module = "NumberofDaysConfiguration")]
         public JsonResult UpdateConfigNumberOfDays(int day)
         {
@@ -311,6 +412,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
         }
+
+
+        #region Details
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult GetAllStationScanLog(jQueryDataTableParamModel param)
@@ -591,104 +695,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpPost]
-        [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult SetSequence(Guid id, int sequence)
-        {
-            if (sequence == 0)
-            {
-                return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
-            }
-
-            var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id).ToList();
-            if (data.Count == 0)
-            {
-                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
-                if (obj)
-                {
-                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                }
-                else
-                {
-                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                }
-            }
-            else
-            {
-                return Json(new { success = false, message = "Error occured. Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
-            }
-
-            #region auto generated sequence number logic
-            //int sequenceOrder;
-            //var data = _projectSheetService.GetAllProjectSheet().ToList();
-            //var largestSequenceNumber = data.OrderByDescending(q => q.SequenceNumber).Select(q => q.SequenceNumber).FirstOrDefault();
-            //foreach (var item in data)
-            //{
-            //    if (item.CurrentStation.Caption == "CompletionStationA")
-            //    {
-            //        var objSequenceList = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == item.SequenceNumber && q.Id != id && q.CurrentStation.Caption != "CompletionStationA").ToList();
-
-            //        if (objSequenceList.Count == 0)
-            //        {
-            //            sequenceOrder = item.SequenceNumber;
-            //            var obj = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
-            //            if (obj)
-            //            {
-            //                return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-            //            }
-            //            else
-            //            {
-            //                return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-            //            }
-            //        }
-            //    }
-            //}
-
-            //sequenceOrder = largestSequenceNumber + 1;
-            //var objSequence = _projectSheetService.SetSequenceOrder(id, sequenceOrder);
-
-            //if (objSequence)
-            //{
-            //    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-            //}
-            //else
-            //{
-            //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-            //}
-            #endregion
-        }
-
-        private List<dynamic> GetDateTypeList()
-        {
-            List<dynamic> dateTypeList = new List<dynamic>();
-            dateTypeList.Add(new
-            {
-                Key = "ImportedDate",
-                Value = "Imported Date"
-            });
-            dateTypeList.Add(new
-            {
-                Key = "PlannedSetDate",
-                Value = "Planned Set Date"
-            });
-            dateTypeList.Add(new
-            {
-                Key = "PlannedOfflineDate",
-                Value = "Planned Offline Date"
-            });
-            dateTypeList.Add(new
-            {
-                Key = "ActualSetDate",
-                Value = "Actual Set Date"
-            });
-            dateTypeList.Add(new
-            {
-                Key = "ActualOfflineDate",
-                Value = "Actual Offline Date"
-            });
-            return dateTypeList;
-        }
+        #endregion
 
         #endregion
 

@@ -50,7 +50,7 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
                                     <div class="form-group">
-                                        <label for="configNumberOfDays">Number of Days : <span class="error"> No. of days to populate planned offline days</span></label>
+                                        <label for="configNumberOfDays">@*Number of Days :*@ <span class="error"> No. of days to populate planned offline days</span></label>
                                         <input type="text" id="configNumberOfDays" value="@ViewBag.NumberOfDays" />
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@
                             <div class="form-group">
                                 @Html.LabelFor(model => model.PlannedOfflineDate, "Planned Offline Date")
                                 @*@Html.TextBoxFor(model => model.PlannedOfflineDate, new { @class = "form-control", @id = "PlannedOfflineDate", @readonly = "readonly" })*@
-                                <input class="form-control date valid" data-val="true" data-val-date="The field PlannedOfflineDate must be a date." id="PlannedOfflineDate" name="PlannedOfflineDate" type="text" value="@plannedOfflineDate">
+                                <input class="form-control date valid" data-val="true" data-val-date="The field Planned Offline Date must be a date." id="PlannedOfflineDate" name="PlannedOfflineDate" type="text" value="@plannedOfflineDate">
                                 @Html.ValidationMessageFor(model => model.PlannedOfflineDate, "", new { @class = "text-danger" })
                             </div>
                         </div>
