@@ -212,6 +212,8 @@ namespace Service.Pattern.Service
                 if (!entity.IsDisplayed)
                 {
                     validate.Message = String.Format("The project {0} cannot be unscheduled because it is already scanned at differenct scan stations.", _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId).ProjectNumber);
+                    validate.Output = false;
+                    return validate;
                 }
                 //else
                 //{
@@ -220,8 +222,7 @@ namespace Service.Pattern.Service
 
                 //if (!entity.IsDisplayed)
                 //{
-                    validate.Output = false;
-                    return validate;
+                    
                 //}
             }
             return validate;
