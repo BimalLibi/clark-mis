@@ -72,7 +72,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null)
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null,string keyword=null)
         {
 
             param.sEcho = Request.Params["draw"];
@@ -104,6 +104,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 var Ids = truckCatIds.Split(',').Select(s => Guid.Parse(s)).ToList();
                 filteredProjectSheetList = projectSheet.Where(x => Ids.Contains(x.TruckModel.TruckModelCategoryId));
+            }
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                filteredProjectSheetList = projectSheet.Where(x => x.Keywords.Contains(keyword.Trim()));
             }
 
             if (!string.IsNullOrEmpty(dateType))

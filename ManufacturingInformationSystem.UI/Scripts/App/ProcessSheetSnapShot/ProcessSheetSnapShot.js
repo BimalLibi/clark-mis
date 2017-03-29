@@ -661,19 +661,19 @@
     }
 
 
-    function getPlannedGoals() {
-        return $.ajax({//Planned SET GOALS
-            type: "GET",
-            url: "/ProcessSheetSnapShot/GetPlannedGoals"
-        });
-    };
-
-    //function getPlannedSetGoals() {
+    //function getPlannedGoals() {
     //    return $.ajax({//Planned SET GOALS
     //        type: "GET",
-    //        url: "/ProcessSheetSnapShot/GetPlannedSetGoals"
+    //        url: "/ProcessSheetSnapShot/GetPlannedGoals"
     //    });
     //};
+
+    function getPlannedSetGoals() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/ProcessSheetSnapShot/GetPlannedSetGoals"
+        });
+    };
     function getPlannedOfflineGoals() {
         return $.ajax({ //Planned Offline GOALS
             type: "GET",

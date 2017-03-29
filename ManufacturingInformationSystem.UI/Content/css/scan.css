@@ -25,7 +25,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 30px auto 0;
+  /*margin: 30px auto 0;*/
   padding: 40px;
   width: 60%;
 }
@@ -103,10 +103,31 @@ input:focus {
 /* ============================ End Project Details ============================ */
 
 
-/* ---------------------------- Start Step 3 ---------------------------- */
+/* ---------------------------------- Start Step 3 --------------------------------- */
+.step3-wrapper {
+  margin: 30px 0 0;
+}
+
+#step3 .detail-wrapper {
+  margin: 0 0 30px;
+}
+
+@media (min-width: 768px) {
+  #step3 .detail-wrapper {
+    display: flex;
+    margin: 0 0 30px;
+  }
+}
+
+@media (min-width: 992px) {
+  #step3 .detail-wrapper {
+    display: inline-block;
+  }
+}
 
 /* ============================ Start Scanned Station ============================ */
 .scanned-station {
+  height: 100%;
   padding: 30px 20px;
   background-color: rgba(0, 0, 0, 0.3);
   box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
@@ -130,11 +151,15 @@ input:focus {
   color: rgb(255, 255, 255);
   font-size: 16px;
 }
+
+@media (min-width: 992px) {
+
+}
 /* ============================ End Scanned Station ============================ */
 
 /* ============================ Start Step3 Scan Details ============================ */
 #step3 .scan-details {
-  margin: 32px 0 30px;
+  margin: 0 0 30px;
 }
 
 .step-wrapper {
@@ -159,6 +184,18 @@ input:focus {
 
 #step3 label {
   text-align: right;
+}
+
+@media (min-width: 768px) {
+  #step3 .scan-details {
+    margin: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  #step3 .scan-details {
+    margin: 0 0 30px;
+  }
 }
 /* ============================ End Step3 Scan Details ============================ */
 

@@ -162,6 +162,7 @@ window.app.projectSheet = (function ($) {
         params.projectNo = $('#ProjectNo').val();
         params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
         params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+        params.keyword = $("#keyword").val();
 
         var truckCategoriesId = [];
         $(document).find('.truckCat').each(function (index, elem) {

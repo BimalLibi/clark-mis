@@ -64,7 +64,7 @@
                                            data-val-regex="Only alphanumeric characters and '-' are allowed"
                                            @*data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$"*@
                                            data-val-regex-pattern="^[a-zA-Z\d]+[-a-zA-Z\d]+[a-zA-Z\d]+$"
-                                           data-val-required="The BarCode field is required." id="BarCode" name="BarCode" type="text">
+                                           data-val-required="This field is required" id="BarCode" name="BarCode" type="text">
                                     @Html.ValidationMessageFor(q => q.BarCode, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

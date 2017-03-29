@@ -241,7 +241,7 @@
                         <div class="col-xs-12 col-sm-4">
                             <div class="form-group">
                                 @Html.LabelFor(model => model.Notes, new { @class = "" })
-                                @Html.TextAreaFor(model => model.Notes, new { @class = "form-control" })
+                                @Html.TextAreaFor(model => model.Notes, new { @class = "form-control", @rows = "7" })
                                 @Html.ValidationMessageFor(model => model.Notes, "", new { @class = "text-danger" })
                             </div>
                         </div>

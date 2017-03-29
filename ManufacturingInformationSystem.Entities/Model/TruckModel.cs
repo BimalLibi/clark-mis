@@ -27,7 +27,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [StringLength(50, ErrorMessage = "The field truck family name must be a string with a maximum length of 20.")]
         public string TruckFamilyName { get; set; }
 
-        [Required(ErrorMessage="Truck Model Category is required.")]
+        [Required(ErrorMessage = "This field is required")]
         [ForeignKey("TruckModelCategory")]
         public Guid TruckModelCategoryId { get; set; }
         public virtual TruckModelCategory TruckModelCategory { get; set; }
