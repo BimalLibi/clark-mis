@@ -119,8 +119,8 @@ namespace Service.Pattern.Service
                 //    var data = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
                 //    if (data.Output)
                 //    {
-                //        exist = true;
-                //    }
+                //    }                //        exist = true;
+
                 //}
             }
             return result;

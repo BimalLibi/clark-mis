@@ -30,16 +30,16 @@ body {
   width: 60%;
 }
 h2 {
-    width: 100%;
+  width: 100%;
   color: rgb(195, 214, 0);
   font-size: 50px;
   margin: 0 0 30px;
   text-align: center;
 }
 label {
-    width: 100%;
+  width: 100%;
   color: rgb(255, 255, 255);
-  font-size: 45px;
+  font-size: 35px;
   margin: 0 0 15px;
   text-align: center;
 }
@@ -66,6 +66,11 @@ input:focus {
 
 
 /* ============================ Start Project Details ============================ */
+.content-box h2,
+.content-box label {
+  text-transform: uppercase;
+}
+
 .scan-details {
   margin: 100px 0 0;
   padding: 40px 20px;
