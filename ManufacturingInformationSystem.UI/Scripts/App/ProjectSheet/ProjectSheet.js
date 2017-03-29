@@ -100,8 +100,10 @@ window.app.projectSheet = (function ($) {
             placeholder: "Select Station",
             width: "100%"
         });
-        var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null }
-        refreshGrid(params);
+        //var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null,truckCatIds:null,keyword:null }
+        //refreshGrid(params);
+
+        fnSearch();
     },
     fnExportToXLS = function (e) {
         e.preventDefault();

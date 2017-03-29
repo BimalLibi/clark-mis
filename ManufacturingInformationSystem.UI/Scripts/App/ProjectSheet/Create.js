@@ -124,6 +124,37 @@ window.app.ProjectSheetCreate = (function ($) {
         $('#PlannedOfflineDate').val(month + "/" + day + "/" + year);
 
     },
+    validatePlannedDate = function () {
+        var plannedSetDate = new Date($('#PlannedSetDate').val());
+        var offlineDate = new Date($('#PlannedOfflineDate').val());
+
+        $.each(arrHolidayDate[0], function (i, v) {
+            if (new Date(v) == plannedSetDate) {
+                errorBox("Planned Set Date cannot be set on holidays.");
+                return false;
+            }
+
+            if (new Date(v) == offlineDate) {
+                errorBox("Planned Offline Date cannot be set on holidays.");
+                return false;
+            }
+
+        });
+        if (new Date($('#PlannedSetDate').val()) > new Date($('#PlannedOfflineDate').val())) {
+            errorBox("Planned Offline date cannot be less than planned set date");
+            return;
+        }
+
+        if (new Date($('#PlannedSetDate').val()).getDay() == 6 || new Date($('#PlannedSetDate').val()).getDay() == 0) {
+            errorBox("Planned Set Date must not be set on holidays.");
+            return;
+        };
+
+        if (new Date($('#PlannedOfflineDate').val()).getDay() == 6 || new Date($('#PlannedOfflineDate').val()).getDay() == 0) {
+            errorBox("Planned Offline Date must not be set on holidays.");
+            return;
+        }
+    },
     fnSave = function (e) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
@@ -132,11 +163,8 @@ window.app.ProjectSheetCreate = (function ($) {
             return;
         }
 
-        if (new Date($('#PlannedSetDate').val()) > new Date($('#PlannedOfflineDate').val())) {
-            errorBox("Planned Offline date cannot be less than planned set date");
-            return;
-        }
-
+        validatePlannedDate();
+        return;
         $.ajax({
             type: 'POST',
             url: '/ProjectSheet/Save',
