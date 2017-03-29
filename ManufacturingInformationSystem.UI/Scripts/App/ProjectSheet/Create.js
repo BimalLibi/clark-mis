@@ -164,7 +164,6 @@ window.app.ProjectSheetCreate = (function ($) {
         }
 
         validatePlannedDate();
-        return;
         $.ajax({
             type: 'POST',
             url: '/ProjectSheet/Save',

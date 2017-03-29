@@ -87,28 +87,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (!string.IsNullOrEmpty(currentStationIds))
             {
                 var stationIds = currentStationIds.Split(',').Select(s => Guid.Parse(s)).ToList();
-                filteredProjectSheetList = projectSheet.Where(x => x.CurrentStationId != null && stationIds.Contains(x.CurrentStationId.Value));
+                filteredProjectSheetList = filteredProjectSheetList.Where(x => x.CurrentStationId != null && stationIds.Contains(x.CurrentStationId.Value));
                 //filteredProjectSheetList = projectSheet.Where(x => stationIds.Contains(x.CurrentStationId.Value));
             }
-            else if (!string.IsNullOrEmpty(projectNo))
+            if (!string.IsNullOrEmpty(projectNo))
             {
-                filteredProjectSheetList = projectSheet.Where(x => x.ProjectNumber == projectNo.Trim());
+                filteredProjectSheetList = filteredProjectSheetList.Where(x => x.ProjectNumber == projectNo.Trim());
             }
-            else if (!string.IsNullOrEmpty(truckModelIds))
+            if (!string.IsNullOrEmpty(truckModelIds))
             {
                 var truckModels = truckModelIds.Split(',').Select(s => Guid.Parse(s)).ToList();
-                filteredProjectSheetList = projectSheet.Where(x => truckModels.Contains(x.TruckModelId));
+                filteredProjectSheetList = filteredProjectSheetList.Where(x => truckModels.Contains(x.TruckModelId));
             }
 
             if (!string.IsNullOrEmpty(truckCatIds))
             {
                 var Ids = truckCatIds.Split(',').Select(s => Guid.Parse(s)).ToList();
-                filteredProjectSheetList = projectSheet.Where(x => Ids.Contains(x.TruckModel.TruckModelCategoryId));
+                filteredProjectSheetList = filteredProjectSheetList.Where(x => Ids.Contains(x.TruckModel.TruckModelCategoryId));
             }
 
             if (!string.IsNullOrEmpty(keyword))
             {
-                filteredProjectSheetList = projectSheet.Where(x => x.Keywords.Contains(keyword.Trim()));
+                filteredProjectSheetList = filteredProjectSheetList.Where(x => x.Keywords.Contains(keyword.Trim()));
             }
 
             if (!string.IsNullOrEmpty(dateType))
@@ -117,55 +117,55 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     if (from.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) >= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.CreatedDate) >= DbFunctions.TruncateTime(from.Value));
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.CreatedDate) <= DbFunctions.TruncateTime(to.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.CreatedDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "plannedsetdate")
                 {
                     if (from.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) >= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) >= DbFunctions.TruncateTime(from.Value));
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(to.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.PlannedSetDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "plannedofflinedate")
                 {
                     if (from.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) >= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) >= DbFunctions.TruncateTime(from.Value));
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(to.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.PlannedOfflineDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "actualsetdate")
                 {
                     if (from.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) >= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) >= DbFunctions.TruncateTime(from.Value));
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) <= DbFunctions.TruncateTime(to.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualSetDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
                 else if (dateType.ToLower() == "actualofflinedate")
                 {
                     if (from.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) >= DbFunctions.TruncateTime(from.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) >= DbFunctions.TruncateTime(from.Value));
                     }
                     if (to.HasValue)
                     {
-                        filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(to.Value));
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
             }
