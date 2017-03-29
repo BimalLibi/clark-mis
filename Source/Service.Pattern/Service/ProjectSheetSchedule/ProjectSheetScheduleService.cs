@@ -195,6 +195,7 @@ namespace Service.Pattern.Service
         {
             var validate = new ValidationDTO();
             validate.Output = true;
+           var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
 
 
             if (!_projectSheetRepo.TableAsNoTracking.Where(x => x.Id == entity.ProjectSheetId && x.SequenceNumber > 0).Any())
@@ -204,7 +205,9 @@ namespace Service.Pattern.Service
 
                 return validate;
             }
-            if (_projectSheetScanLogRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == entity.ProjectSheetId).Any())
+            if (_projectSheetScanLogRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == entity.ProjectSheetId 
+                //&& x.Station.ProcessingStageId != lastStage.Id
+                ).Any())
             {
                 if (!entity.IsDisplayed)
                 {

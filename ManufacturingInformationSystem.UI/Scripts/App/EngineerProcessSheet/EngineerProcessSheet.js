@@ -19,7 +19,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '#searchbtn', fnSearch);
         $(document).on('click', '#searchProjectNumber', fnGetSearchData);
         $(document).on('click', '#back', fnBack);
-        $(document).on('click', '#detail-planned-goals .list-title', fnLoadData);
+        $(document).on('click', '#detail-planned-goals .btn-details', fnLoadData);
         $(document).on('click', '#refreshPickList', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();

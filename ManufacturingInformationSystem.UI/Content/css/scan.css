@@ -1,4 +1,4 @@
-﻿body {
+body {
     background-image: url(../img/bg-scan.jpg);
     background-repeat: no-repeat;
     background-size: cover;
@@ -48,7 +48,8 @@ label {
   border: 1px solid rgb(85, 85, 85);
   color: rgb(242, 242, 242);
   font-size: 45px;
-  padding: 20px;
+  text-align: right;
+  padding: 10px 20px;
   height: 120px;
 }
 #step3 input {
@@ -88,16 +89,63 @@ input:focus {
 }
 /* ============================ End Project Details ============================ */
 
-/* ============================ Start Keypad ============================ */
+/* ============================ Start Step 3 and Keypad ============================ */
+.scan-details {
+  margin: 32px 0 0;
+}
+
+.step-wrapper {
+  text-align: center;
+}
+
+#step3 .content-box {
+  width: 100%;
+  display: inline-block;
+}
+
+#step3 .step-title {
+  display: inline-block;
+  padding: 100px 15px 0;
+  vertical-align: middle;
+}
+
+#step3 h2 {
+  text-align: right;
+  margin: 0 0 10px;
+}
+
+#step3 label {
+  text-align: right;
+  font-size: 40px;
+}
+
 .keypad-wrapper {
-  width: 280px;
+  width: 200px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.dialpad .number {
+  height: 50px;
+  font-size: 20px;
 }
 
 .compact .dials .digits p {
   text-align: center;
+  padding: 15px 5px;
+}
+
+.compact .dials .digits p strong {
+  font-size: 18px;
+  margin-right: 0;
 }
 
 .compact .dials .digits p strong i {
-  margin: 0 0 15px;
+  display: block;
+  margin: 0 0 10px;
+}
+
+.compact .dials .digits p sup {
+  font-size: 12px;
 }
 /* ============================ End Keypad ============================ */

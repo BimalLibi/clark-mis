@@ -384,7 +384,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
             var scheduledDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
-            ViewBag.ScheduleDate = DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
+            ViewBag.ScheduleDate =scheduledDate ==null?string.Empty:DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
             return View(_projectSheet);
         }
 
@@ -774,9 +774,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region ExportToExcel
 
-        public JsonResult ExportProcessSheet(string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null)
+        public JsonResult ExportProcessSheet(string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds = null)
         {
-            var projectSheet = this._projectSheetService.GetAllProjectSheet();
+            var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStationId != lastStage.Id);
+            //var projectSheet = this._projectSheetService.GetAllProjectSheet();
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
             if (!string.IsNullOrEmpty(currentStationIds))
@@ -794,7 +796,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var truckModels = truckModelIds.Split(',').Select(s => Guid.Parse(s)).ToList();
                 filteredProjectSheetList = projectSheet.Where(x => truckModels.Contains(x.TruckModelId));
             }
-
+            if (!string.IsNullOrEmpty(truckCatIds))
+            {
+                var Ids = truckCatIds.Split(',').Select(s => Guid.Parse(s)).ToList();
+                filteredProjectSheetList = projectSheet.Where(x => Ids.Contains(x.TruckModel.TruckModelCategoryId));
+            }
             if (!string.IsNullOrEmpty(dateType))
             {
                 if (dateType.ToLower() == "importeddate")

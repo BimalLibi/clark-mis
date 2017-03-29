@@ -156,13 +156,6 @@ namespace Service.Pattern.Service
 
                 _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
 
-                //var ok= _unitOfWork.Commit();
-                //if (!ok)
-                //{
-                //    result.Output = false;
-                //    result.Message = "The process cannot be continued because of error";
-                //}
-
                 #region ProjectSheetStationScanlogSnapShot
 
                 var allScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(x => x.ProjectSheetId == projectId).OrderByDescending(cs => cs.ScannedDate).ToList();
@@ -174,13 +167,22 @@ namespace Service.Pattern.Service
                 var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();
 
                 var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                var isLastStage = false;//use for broadcast
                 //var _previousAndCurrentStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <= _currentStageSequenceNumber).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
                 if (processingStage == lastStage.Name)//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
                 {
+                    isLastStage = true;
                     foreach (var item in _previousAndCurrentScannedStages)
                     {
                         this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber, userId);
+
                     }
+                    //unschedule project when scanned at completed stage
+                    var unscheduleProject = _projectSheetScheduleRepo.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == projectId);
+                    unscheduleProject.IsDisplayed = false;
+                    unscheduleProject.ModifiedDate = DateTime.Now;
+                    unscheduleProject.ModifiedBy = userId;
+                    _projectSheetScheduleRepo.Update(unscheduleProject);
                 }
                 else if (_isThisJumpedStation)//jumped to previous station
                 {
@@ -272,7 +274,7 @@ namespace Service.Pattern.Service
 
                 //signalR
 
-                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Id != lastStage.Id)
                          select new StationDTO()
                          {
                              name = x.Name,
@@ -285,7 +287,7 @@ namespace Service.Pattern.Service
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
 
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId,isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
                                    {
@@ -317,9 +319,6 @@ namespace Service.Pattern.Service
                     //{
                     _plannedSetGoals.Add(_goals);
                     //}
-
-
-
                     //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                     //{
                     _plannedOfflineGoals.Add(_goals);
@@ -347,8 +346,12 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool IsThisProjectScheduled(Guid projectSheetId)
+        private bool IsThisProjectScheduled(Guid projectSheetId,bool isLastStage)
         {
+            if (isLastStage)
+            {
+                return true;
+            }
             //return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
             return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId && x.IsDisplayed).Any();
         }
