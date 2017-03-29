@@ -81,7 +81,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             param.iDisplayLength = Convert.ToInt32(Request.Params["length"]);
             var sortDirection = Request.Params["order[0][dir]"];
             var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStationId != lastStage.Id);
+            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
             if (!string.IsNullOrEmpty(currentStationIds))
@@ -413,9 +413,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "NumberofDaysConfiguration")]
         public JsonResult UpdateConfigNumberOfDays(int day)
         {
-            var data = _commonService.UpdateConfigNumberOfDays(day);
+            if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+            {
+                var data = _commonService.UpdateConfigNumberOfDays(day);
 
-            return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { success = false, message = "You are not authorized to change the configuratin days." }, JsonRequestBehavior.AllowGet);
+            }
         }
 
 
