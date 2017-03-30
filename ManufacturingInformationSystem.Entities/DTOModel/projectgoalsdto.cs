@@ -16,7 +16,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string classLine { get; set; }
         public string model { get; set; }
         public int sequenceNumber { get; set; }
-        public DateTime plannedDate { get; set; }
+        public DateTime? plannedDate { get; set; }
         public string currentStation { get; set; }
         public string projectNumber { get; set; }
 
@@ -44,6 +44,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int planned { get; set; }
         public int completed { get; set; }
         public int left { get; set; }
+        public int productionGoal { get; set; }
+        public int MTDPlan { get; set; }
+        public int MTDActual { get; set; }
+        public int VarianceToPlan { get; set; }
     }
 
 }

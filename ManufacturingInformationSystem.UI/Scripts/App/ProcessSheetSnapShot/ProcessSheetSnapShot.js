@@ -7,6 +7,8 @@
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
     var monthGoals = {};//; loadMonthGoals();
+    var configs = {};
+    var processStages = [];
     //start:SignalR 
 
     var ticker = $.connection.messageNotification;
@@ -44,19 +46,26 @@
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
-                        getPlannedOfflineGoals(),
-                        getMonthlySetGoals(),
-                        getMonthlyOfflineGoals()
-                    ).then(function (setGoalsResp, offlineGoalsResp, monthlySetGoalsResp, monthlyOfflineGoalsResp) {
+                        //getPlannedOfflineGoals(), //PLANNED GOALS FOR SET AND PLANNED  ARE SAME ACHIVED GOALS ARE CALCULATED ON CLIENT SIDE SO ONLY ONE REQUEST
+                        //getMonthlySetGoals(),
+                        getMonthlyOfflineGoals(),
+                        GetAllProcessStage(),
+                        GetConfigurations()
+                    ).then(function (setGoalsResp/*, offlineGoalsResp, monthlySetGoalsResp*/, monthlyOfflineGoalsResp,processStageResp,configsResp) {
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
                         if (offlineGoalsResp[0].success) {
-                            offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
+                            offlineGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
-                        if (monthlySetGoalsResp[0].success && monthlyOfflineGoalsResp[0].success) {
+                        if (/*monthlySetGoalsResp[0].success &&*/ monthlyOfflineGoalsResp[0].success) {
                             monthGoals = loadMonthGoals(monthlySetGoalsResp[0].data, monthlyOfflineGoalsResp[0].data);
                         }
+
+                        configs = configsResp[0].data;
+                        processStages = processStageResp[0].data;
+
+
                     });
     }
 
@@ -661,12 +670,19 @@
     }
 
 
-    //function getPlannedGoals() {
-    //    return $.ajax({//Planned SET GOALS
-    //        type: "GET",
-    //        url: "/ProcessSheetSnapShot/GetPlannedGoals"
-    //    });
-    //};
+    function GetAllProcessStage() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/ProcessSheetSnapShot/GetAllProcessStage"
+        });
+    };
+
+    function GetConfigurations() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/ProcessSheetSnapShot/GetConfigurations"
+        });
+    };
 
     function getPlannedSetGoals() {
         return $.ajax({//Planned SET GOALS
@@ -692,10 +708,6 @@
             url: "/ProcessSheetSnapShot/GetMonthlyOfflineGoals"
         });
     };
-
-
-
-
 
     $(function () {
         var pageSize = 6;

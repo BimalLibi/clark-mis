@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Repositories
 {
-    public interface IConfigurationNumberOfDaysRepository : IRepositoryAsync<ConfigurationNumberOfDays>
+    public interface IApplicationConfigRepository : IRepositoryAsync<ApplicationConfig>
     {
 
     }

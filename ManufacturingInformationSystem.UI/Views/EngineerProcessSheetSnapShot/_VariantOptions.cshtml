@@ -5,7 +5,8 @@
 <input type="button" id="refreshVariantOption" value="Refresh" />
 <div class="row" detail-for="VariantOption">
     <div class="col-lg-12">
-        <table id="table-list" class="table table-bordered table-striped dataTable no-footer" role="grid" aria-describedby="datatable_info">
+    <div>
+    <table class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
             <thead>
                 <tr>
                     <th>Seq. No.</th>
@@ -15,6 +16,11 @@
                     <th>Option Description</th>
                 </tr>
             </thead>
+    </table>
+    </div>
+    <div style="height: 400px; overflow: auto;">
+        <table id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
+            
             <tbody>
                 @if (Model.Count > 0)
                 {
@@ -41,5 +47,6 @@
                 }
         </tbody>
     </table>
+    </div>
 </div>
 </div>

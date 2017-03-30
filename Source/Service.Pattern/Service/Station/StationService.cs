@@ -275,7 +275,7 @@ namespace Service.Pattern.Service
                                    classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                                    model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
                                    sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                                   plannedDate = objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate.Value,
+                                   plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
                                    currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
                                    projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                                    //pss.ProjectSheetId,

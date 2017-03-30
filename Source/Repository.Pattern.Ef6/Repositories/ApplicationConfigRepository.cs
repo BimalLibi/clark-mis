@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Ef6.Repositories
 {
-    public class ConfigurationNumberOfDaysRepository : Repository<ConfigurationNumberOfDays>, IConfigurationNumberOfDaysRepository 
+    public class ApplicationConfigRepository : Repository<ApplicationConfig>, IApplicationConfigRepository 
     {
-        public ConfigurationNumberOfDaysRepository(IDataContextAsync context, IUnitOfWorkAsync unitOfWork)
+        public ApplicationConfigRepository(IDataContextAsync context, IUnitOfWorkAsync unitOfWork)
             :base(context, unitOfWork)
         {
 

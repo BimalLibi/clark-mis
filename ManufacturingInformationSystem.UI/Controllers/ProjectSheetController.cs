@@ -248,7 +248,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
-            ViewBag.NumberOfDays = _commonService.GetNumberOfDays().Select(q => q.KeyValue).FirstOrDefault();
+            ViewBag.NumberOfDays = _commonService.GetAllConfiguration().FirstOrDefault(x => x.KeySystemName == "NumberofDays").KeyValue;
             var _projectSheet = _projectSheetService.GetById(Id);
             return View("Form", _projectSheet);
         }
@@ -421,7 +421,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else
             {
-                return Json(new { success = false, message = "You are not authorized to change the configuratin days." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "You are not authorized to change the configuration days." }, JsonRequestBehavior.AllowGet);
             }
         }
 

@@ -140,6 +140,10 @@
     <Compile Include="Migrations\201703270918408_configurationNumberofDays.Designer.cs">
       <DependentUpon>201703270918408_configurationNumberofDays.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703301003525_ChangetableNameCofigDaysToApplicationConfig.cs" />
+    <Compile Include="Migrations\201703301003525_ChangetableNameCofigDaysToApplicationConfig.Designer.cs">
+      <DependentUpon>201703301003525_ChangetableNameCofigDaysToApplicationConfig.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -222,6 +226,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703270918408_configurationNumberofDays.resx">
       <DependentUpon>201703270918408_configurationNumberofDays.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703301003525_ChangetableNameCofigDaysToApplicationConfig.resx">
+      <DependentUpon>201703301003525_ChangetableNameCofigDaysToApplicationConfig.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

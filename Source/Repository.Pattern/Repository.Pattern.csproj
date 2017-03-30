@@ -97,7 +97,7 @@
     <Compile Include="Repositories\IJobCardRepository.cs" />
     <Compile Include="Repositories\IProductionOrdersStatusRepository.cs" />
     <Compile Include="Repositories\IProjectSheetScheduleRepository.cs" />
-    <Compile Include="Repositories\IConfigurationNumberOfDaysRepository.cs" />
+    <Compile Include="Repositories\IApplicationConfigRepository.cs" />
     <Compile Include="Repositories\IScanStatusRepository.cs" />
     <Compile Include="Repositories\IProjectSheetStationScanSnapShotRepository.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />

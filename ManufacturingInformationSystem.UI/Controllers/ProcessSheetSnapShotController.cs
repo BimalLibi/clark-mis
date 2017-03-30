@@ -14,18 +14,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IProcessingStageService _processStageService;
+        private readonly ICommonService _commonService;
 
 
         public ProcessSheetSnapShotController(
             IAuthenticationHelper authenticationHelper,
             IProjectSheetScheduleService projectSheetScheduleService,
             IProjectSheetService projectSheetService,
-            IProcessingStageService processStageService)
+            IProcessingStageService processStageService,
+            ICommonService commonService)
         {
             this._authenticationHelper = authenticationHelper;
             this._projectSheetScheduleService = projectSheetScheduleService;
             this._projectSheetService = projectSheetService;
             this._processStageService = processStageService;
+            this._commonService = commonService;
         }
 
         //
@@ -47,11 +50,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region Goals
 
-        public JsonResult GetPlannedGoals()
+        public JsonResult GetAllProcessStage()
         {
             try
             {
-                var result = _projectSheetService.GetPlannedGoals();
+                var result = _processStageService.GetAllProcessingStage();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }
@@ -60,6 +63,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
+
+        public JsonResult GetConfigurations()
+        {
+            try
+            {
+                var configs = _commonService.GetAllConfiguration();
+                var result = new
+                {
+                    DailyHours = configs.FirstOrDefault(x => x.KeySystemName == "DailyHours").KeyValue,
+                    ShiftStartTime = configs.FirstOrDefault(x => x.KeySystemName == "ShiftStartTime").KeyValue,
+                    LunchPeriod = configs.FirstOrDefault(x => x.KeySystemName == "LunchPeriod").KeyValue
+                };
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         public JsonResult GetPlannedSetGoals()
         {
             try
@@ -117,5 +140,5 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #endregion
-	}
+    }
 }

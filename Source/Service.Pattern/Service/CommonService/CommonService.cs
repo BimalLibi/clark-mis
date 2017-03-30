@@ -29,7 +29,7 @@ namespace Service.Pattern
         private readonly IProductionOrdersStatusRepository _prodOSRepo;
         private readonly IJobCardRepository _jobCardRepo;
         private readonly IReasonRepository _reasonRepo;
-        private readonly IConfigurationNumberOfDaysRepository _configurationNumberOfDays;
+        private readonly IApplicationConfigRepository _applicationConfig;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -39,7 +39,7 @@ namespace Service.Pattern
             IProductionOrdersStatusRepository prodOSRepo,
             IJobCardRepository jobCardRepo,
             IReasonRepository reasonRepo,
-            IConfigurationNumberOfDaysRepository configurationNumberOfDays
+            IApplicationConfigRepository applicationConfig
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -51,9 +51,13 @@ namespace Service.Pattern
             this._prodOSRepo=prodOSRepo;
             this._jobCardRepo = jobCardRepo;
             this._reasonRepo = reasonRepo;
-            this._configurationNumberOfDays = configurationNumberOfDays;
+            this._applicationConfig = applicationConfig;
         }
 
+        public IQueryable<ApplicationConfig> GetAllConfiguration()
+        {
+            return this._applicationConfig.TableAsNoTracking;
+        }
         public IQueryable<ProductionOrdersStatus> GetAllProductionOrderStatus()
         {
             return this._prodOSRepo.TableAsNoTracking;
@@ -67,11 +71,6 @@ namespace Service.Pattern
         public IQueryable<Reason> GetAllReason()
         {
             return this._reasonRepo.TableAsNoTracking;
-        }
-
-        public IQueryable<ConfigurationNumberOfDays> GetNumberOfDays()
-        {
-            return this._configurationNumberOfDays.TableAsNoTracking;
         }
 
         public List<string> GetHolidayList()
@@ -117,10 +116,10 @@ namespace Service.Pattern
             {
                 if (day > 0)
                 {
-                    var model = _configurationNumberOfDays.GetAllQueryable().Where(q => q.KeySystemName == "NumberofDays").FirstOrDefault();
+                    var model = _applicationConfig.GetAllQueryable().Where(q => q.KeySystemName == "NumberofDays").FirstOrDefault();
                     model.KeyValue = day.ToString();
 
-                    _configurationNumberOfDays.Update(model);
+                    _applicationConfig.Update(model);
 
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Configuration Number of Days was successfully updated.";

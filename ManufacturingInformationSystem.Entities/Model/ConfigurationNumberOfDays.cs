@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 
 namespace ManufacturingInformationSystem.Entities.Model
 {
-    [Table("ConfigurationNumberOfDays")]
-    public class ConfigurationNumberOfDays : IObjectState
+    [Table("ApplicationConfig")]
+    public class ApplicationConfig : IObjectState
     {
         [Required]
         public Guid Id { get; set; }
