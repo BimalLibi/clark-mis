@@ -206,8 +206,8 @@ namespace Service.Pattern.Service
 
         public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? fromDate, DateTime? toDate)
         {
-            var rowStart = displayStart;
-            var rowEnd = rowStart + take;
+            var rowStart = displayStart+1;
+            var rowEnd = displayStart+take;
 
             List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
             var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd, fromDate, toDate);

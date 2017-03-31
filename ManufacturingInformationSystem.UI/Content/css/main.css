@@ -642,3 +642,6 @@ td.fixed-content {
 span.error {
     color: red;
 }
+message-box .mb-container {
+    background: rgba(214, 185, 44, 0.9);
+}
