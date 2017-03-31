@@ -58,7 +58,13 @@ window.app.truckModelCreate = (function ($) {
                 //    window.location.href = "/TruckModel/Index";
                 //}, 1000);
             } else {
-                errorBox(message);
+                if (message.toLowerCase().indexOf("error") != -1) {
+                    errorBox(message);
+                } else {
+                    $('#loadingDiv').hide();
+                    warningBox(message);
+                }
+                
                 //notification(message, "error");
             }
 
@@ -88,7 +94,7 @@ window.app.truckModelCreate = (function ($) {
         $('#success-box .mb-content').html(message);
         $('#success-box').addClass('open');
     },
-    warningBox = function (message, param) {
+    warningBox = function (message) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');
