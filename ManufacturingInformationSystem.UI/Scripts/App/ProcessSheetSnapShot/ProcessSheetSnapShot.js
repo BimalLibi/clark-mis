@@ -13,15 +13,15 @@
 
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
-        broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthSetGoals, mthOfflineGoals) {
+        broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
             console.log("broadcast");
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
-            monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
+            monthGoals = loadMonthGoals(mthOfflineGoals);
         }//
         ,
-        broadcastProjectUnScheduled: function (stationName, projectNumber, mthSetGoals, mthOfflineGoals) {
+        broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
             //console.log("broadcast unscheduled");
             if (stationName == "Set Station") {
                 setGoals.removeByProperty('projectNumber', projectNumber);
@@ -29,7 +29,7 @@
             if (stationName == "Offline Station") {
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
-            monthGoals = loadMonthGoals(mthSetGoals, mthOfflineGoals);
+            monthGoals = loadMonthGoals(mthOfflineGoals);
         }
     });
     $.connection.hub.start({ transport: ['webSockets'] });
@@ -59,7 +59,9 @@
                             offlineGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
                         if (/*monthlySetGoalsResp[0].success &&*/ monthlyOfflineGoalsResp[0].success) {
-                            monthGoals = loadMonthGoals(monthlyOfflineGoalsResp[0].data, monthlyOfflineGoalsResp[0].data);
+                            monthGoals = loadMonthGoals(monthlyOfflineGoalsResp[0].data
+                                //, monthlyOfflineGoalsResp[0].data
+                                );
                         }
 
                         configs = configsResp[0].data;
@@ -347,9 +349,9 @@
         return setGoals;
     }
 
-    function loadMonthGoals(setData, offlineData) {
+    function loadMonthGoals(/*setData,*/offlineData) {
         var monthGoals = {
-            plannedSet: setData
+            //plannedSet: setData
 
             //[
             //{
@@ -371,7 +373,7 @@
             //    left: 15
             //}
             //]
-            ,
+            //,
             plannedOffline: offlineData
             //    [
             //    {
@@ -523,20 +525,20 @@
                     this.achievedGoals.hvline.total = val.filter(function (el) { return el["classLine"] === "hvline"; }).length;
                     this.achievedGoals.hvline.achieved = val.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.hvline.remaining = this.achievedGoals.hvline.total - this.achievedGoals.hvline.achieved;
-                    this.runrate = CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length);
-                    this.actual = CalulateAchievedGoals("hvline", station);
+                    this.achievedGoals.hvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "hvline"; }).length);
+                    this.achievedGoals.hvline.actual = CalulateAchievedGoals("hvline", station);
 
                     this.achievedGoals.lvline.total = val.filter(function (el) { return el["classLine"] === "lvline"; }).length;
                     this.achievedGoals.lvline.achieved = val.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.lvline.remaining = this.achievedGoals.lvline.total - this.achievedGoals.lvline.achieved;
-                    this.runrate = CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length);
-                    this.actual = CalulateAchievedGoals("lvline", station);
+                    this.achievedGoals.lvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "lvline"; }).length);
+                    this.achievedGoals.lvline.actual = CalulateAchievedGoals("lvline", station);
 
                     this.achievedGoals.class3line.total = val.filter(function (el) { return el["classLine"] === "class3line"; }).length;
                     this.achievedGoals.class3line.achieved = val.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed Station"; }).length
                     this.achievedGoals.class3line.remaining = this.achievedGoals.class3line.total - this.achievedGoals.class3line.achieved;
-                    this.runrate = CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length);
-                    this.actual = CalulateAchievedGoals("class3line", station);
+                    this.achievedGoals.class3line.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "class3line"; }).length);
+                    this.achievedGoals.class3line.actual = CalulateAchievedGoals("class3line", station);
 
                 },
                 hvlineAchievedPercent: function (newValue, oldValue) {
@@ -715,9 +717,11 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
         var lunchHours=configs.LunchPeriod;
         var allowLunchHours=parseInt(currentTime)>parseInt(configs.AllowLunchPeriodHrs)?configs.AllowLunchPeriodHrs:0;
-        var timeHourElapsed = parseInt(currentTime- shiftStartTime) - parseInt(allowLunchHours);
+        var timeHourElapsed = (parseInt(currentTime) - parseInt(shiftStartTime)) - parseInt(lunchHours);
 
-        var runRate = currentTime > shiftStartTime ? parseInt(timeHourElapsed) / parseInt(minPerTruck) : 0;
+        var runRate = currentTime > parseInt(shiftStartTime) ? parseInt(timeHourElapsed) / parseInt(minPerTruck) : 0;
+
+        return runRate;
 
     };
 
@@ -805,22 +809,22 @@
                     monthGoals: monthGoals
                 },
                 computed: {
-                    hvLineSetPlanned: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "hvline";
-                        })[0].planned;
-                    },
-                    hvLineSetCompleted: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
+                    //hvLineSetPlanned: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "hvline";
+                    //    })[0].planned;
+                    //},
+                    //hvLineSetCompleted: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
 
-                            return el["className"] === "hvline";
-                        })[0].completed;
-                    },
-                    hvLineSetLeft: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "hvline";
-                        })[0].left;
-                    },
+                    //        return el["className"] === "hvline";
+                    //    })[0].completed;
+                    //},
+                    //hvLineSetLeft: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "hvline";
+                    //    })[0].left;
+                    //},
                     hvLineOfflinePlanned: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "hvline";
@@ -836,22 +840,42 @@
                             return el["className"] === "hvline";
                         })[0].left;
                     },
+                    productionGoalHV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "hvline";
+                        })[0].productionGoal;
+                    },
+                    MTDPlanHV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "hvline";
+                        })[0].MTDPlan;
+                    },
+                    MTDActualHV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "hvline";
+                        })[0].MTDActual;
+                    },
+                    VarianceToPlanHV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "hvline";
+                        })[0].VarianceToPlan;
+                    },
 
-                    lvLineSetPlanned: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "lvline";
-                        })[0].planned;
-                    },
-                    lvLineSetCompleted: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "lvline";
-                        })[0].completed;
-                    },
-                    lvLineSetLeft: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "lvline";
-                        })[0].left;
-                    },
+                    //lvLineSetPlanned: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "lvline";
+                    //    })[0].planned;
+                    //},
+                    //lvLineSetCompleted: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "lvline";
+                    //    })[0].completed;
+                    //},
+                    //lvLineSetLeft: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "lvline";
+                    //    })[0].left;
+                    //},
                     lvLineOfflinePlanned: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "lvline";
@@ -867,22 +891,42 @@
                             return el["className"] === "lvline";
                         })[0].left;
                     },
-
-                    class3LineSetPlanned: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "class3line";
-                        })[0].planned;
+                    productionGoalLV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "lvline";
+                        })[0].productionGoal;
                     },
-                    class3LineSetCompleted: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "class3line";
-                        })[0].completed;
+                    MTDPlanLV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "lvline";
+                        })[0].MTDPlan;
                     },
-                    class3LineSetLeft: function () {
-                        return this.monthGoals.plannedSet.filter(function (el) {
-                            return el["className"] === "class3line";
-                        })[0].left;
+                    MTDActualLV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "lvline";
+                        })[0].MTDActual;
                     },
+                    VarianceToPlanLV:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "lvline";
+                        })[0].VarianceToPlan;
+                    }
+                    //class3LineSetPlanned: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "class3line";
+                    //    })[0].planned;
+                    //},
+                    //class3LineSetCompleted: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "class3line";
+                    //    })[0].completed;
+                    //},
+                    //class3LineSetLeft: function () {
+                    //    return this.monthGoals.plannedSet.filter(function (el) {
+                    //        return el["className"] === "class3line";
+                    //    })[0].left;
+                    //}
+                    ,
                     class3LineOfflinePlanned: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "class3line";
@@ -897,9 +941,28 @@
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "class3line";
                         })[0].left;
+                    },
+                    productionGoalclass3:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "class3line";
+                        })[0].productionGoal;
+                    },
+                    MTDPlanclass3:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "class3line";
+                        })[0].MTDPlan;
+                    },
+                    MTDActualclass3:function(){
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "class3line";
+                        })[0].MTDActual;
+                    },
+                    VarianceToPlanclass3: function () {
+                        return this.monthGoals.plannedOffline.filter(function (el) {
+                            return el["className"] === "class3line";
+                        })[0].VarianceToPlan;
                     }
                 }
-
             });
 
 

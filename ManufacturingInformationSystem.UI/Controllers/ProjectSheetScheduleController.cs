@@ -112,7 +112,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                     var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
 
-                    notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+                    notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals,monthlyOfflineGoals);
 
                 }
 
@@ -134,19 +134,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _projectSheetScheduleService.SaveProjectSchedule(entity);
                 if (result.Output)
                 {
-                    var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                   // var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                     var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
                     if (entity.IsDisplayed)
                     {
                         var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
                         var plannedSetGoals = _data.plannedSetGoals;
                         var plannedOfflineGoals = _data.plannedOfflineGoals;
-                        notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+                        notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals,monthlyOfflineGoals);
                     }
                     else//remove from velocity index
                     {
-                        notificationService.broadcastProjectUnScheduled("Set Station", result.Data, monthlySetGoals, monthlyOfflineGoals);
-                        notificationService.broadcastProjectUnScheduled("Offline Station", result.Data, monthlySetGoals, monthlyOfflineGoals);
+                        notificationService.broadcastProjectUnScheduled("Set Station", result.Data,monthlyOfflineGoals);
+                        notificationService.broadcastProjectUnScheduled("Offline Station", result.Data,monthlyOfflineGoals);
 
                     }
 
@@ -171,7 +171,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var stationName = _processStageService.GetAllProcessingStage().FirstOrDefault(x => x.Id == processStageId).Name;
                     var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                     var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                    notificationService.broadcastProjectUnScheduled(stationName, result.Data, monthlySetGoals, monthlyOfflineGoals);
+                    notificationService.broadcastProjectUnScheduled(stationName, result.Data,monthlyOfflineGoals);
                 }
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }

@@ -209,7 +209,7 @@ table.table tbody tr:nth-of-type(2n+1) {
     }
 
 table.table thead tr th {
-    padding: 15px 15px;
+    padding: 20px 20px;
     border-bottom-width: 0;
     vertical-align: middle;
 }
@@ -644,4 +644,12 @@ span.error {
 }
 message-box .mb-container {
     background: rgba(214, 185, 44, 0.9);
+} /*for the popup message*/
+
+.project-sheet #table-list {
+    min-height: 227px;
+}
+
+.project-sheet #table-list thead {
+    display: none;
 }

@@ -127,9 +127,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
                 var plannedSetGoals = goals.plannedSetGoals;
                 var plannedOfflineGoals = goals.plannedOfflineGoals;
-                var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
+                notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals,monthlyOfflineGoals);
             }
             else
             {

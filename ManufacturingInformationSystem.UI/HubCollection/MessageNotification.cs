@@ -30,14 +30,14 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             set;
         }
 
-        public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthSetGoals, List<MonthlyProjectGoals> mthOfflineGoals)
+        public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
-            Clients.All.broadcastStationChangeEvent(setGoals,offlineGoals, mthSetGoals, mthOfflineGoals);
+            Clients.All.broadcastStationChangeEvent(setGoals,offlineGoals,mthOfflineGoals);
         }
 
-        public void broadcastProjectUnScheduled(string stationName, string projectNumber, List<MonthlyProjectGoals> mthSetGoals, List<MonthlyProjectGoals> mthOfflineGoals)
+        public void broadcastProjectUnScheduled(string stationName, string projectNumber, List<MonthlyProjectGoals> mthOfflineGoals)
         {
-            Clients.All.broadcastProjectUnScheduled(stationName, projectNumber, mthSetGoals, mthOfflineGoals);
+            Clients.All.broadcastProjectUnScheduled(stationName, projectNumber, mthOfflineGoals);
         }
 
 

@@ -7,17 +7,17 @@
 }
 @*<a>here</a>*@
 @*<div>
-    <input type="button" id="test" value="test" />
-</div>
-<hr />*@
+        <input type="button" id="test" value="test" />
+    </div>
+    <hr />*@
 <div id="planned-set-goals">
     <div class="bg-wrapper">
         <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
-        <img class="bg-2"  src="~/Content/img/PlannedSetGoals/highlight-2.png" />
-        <img class="bg-3"  src="~/Content/img/PlannedSetGoals/highlight-3.png" />
-        <img class="bg-4"  src="~/Content/img/PlannedSetGoals/highlight-4.png" />
+        <img class="bg-2" src="~/Content/img/PlannedSetGoals/highlight-2.png" />
+        <img class="bg-3" src="~/Content/img/PlannedSetGoals/highlight-3.png" />
+        <img class="bg-4" src="~/Content/img/PlannedSetGoals/highlight-4.png" />
         <img class="bg-5" src="~/Content/img/PlannedSetGoals/highlight-5.png" />
-        <img class="bg-6"  src="~/Content/img/PlannedSetGoals/highlight-6.png" />
+        <img class="bg-6" src="~/Content/img/PlannedSetGoals/highlight-6.png" />
     </div>
 
     <header class="clearfix">
@@ -38,40 +38,45 @@
                     </div>
                 </li>
             </ul>
-            <div class="totals">
-                <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.hvline.total}}</span>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.hvline.remaining}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.hvline.achieved}}</span>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.hvline.remaining}}</span>
-                    </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
-                </div>
-            </div>
+                </div>*@
 
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <label>Goals</label>
-                        <span>{{achievedGoals.hvline.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <label>Run Rate</label>
-                        <span>{{achievedGoals.hvline.runrate}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        
-                        <label v-if="hvlineVariance<100">Red</label>
-                        <label v-if="hvlineVariance>100">Green</label>
-                        <label>Actual</label>
-                        <span>{{achievedGoals.hvline.actual}}</span>
-                        
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -85,20 +90,46 @@
                     </div>
                 </li>
             </ul>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.lvline.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.lvline.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.lvline.achieved}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.lvline.remaining}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
                 </div>
             </div>
         </div>
@@ -111,20 +142,46 @@
                     </div>
                 </li>
             </ul>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.class3line.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.class3line.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.class3line.achieved}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.class3line.remaining}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
                 </div>
             </div>
         </div>
@@ -158,20 +215,47 @@
                     </div>
                 </li>
             </ul>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.hvline.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
+
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.hvline.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.hvline.achieved}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.hvline.remaining}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
                 </div>
             </div>
         </div>
@@ -184,20 +268,46 @@
                     </div>
                 </li>
             </ul>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.lvline.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.lvline.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.lvline.achieved}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.lvline.remaining}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
                 </div>
             </div>
         </div>
@@ -210,20 +320,45 @@
                     </div>
                 </li>
             </ul>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.class3line.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
             <div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="counts total-count">
-                        <span>{{achievedGoals.class3line.total}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-complete-count">
-                        <span>{{achievedGoals.class3line.achieved}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.runrate}}</span>
+                        </div>
                     </div>
-                    <div class="counts total-count-pending-count">
-                        <span>{{achievedGoals.class3line.remaining}}</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
+                        <div v-if="hvlineVariance>100" class="counts variance-ahead">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
                     </div>
-                </div>
-                <div class="progress">
-                    <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
                 </div>
             </div>
         </div>
@@ -247,36 +382,36 @@
         </div>
     </header>
     <div class="clearfix hero-section">
-        <section class="set-goals">
-            <h2 class="section-title">Set <span>Goals</span></h2>
-            <div class="goals-reviews clearfix">
-                <div class="HV-goals">
-                    <img src="~/Content/img/Rolling30Days/hex-dark-blue.svg" alt="" />
-                    <div class="goals-counts">
-                        <span class="goals-completed">{{hvLineSetCompleted}}</span>
-                        <span class="goals-pending">{{hvLineSetLeft}}</span>
-                        <span class="total-goals">{{hvLineSetPlanned}}</span>
+        @*<section class="set-goals">
+                <h2 class="section-title">Set <span>Goals</span></h2>
+                <div class="goals-reviews clearfix">
+                    <div class="HV-goals">
+                        <img src="~/Content/img/Rolling30Days/hex-dark-blue.svg" alt="" />
+                        <div class="goals-counts">
+                            <span class="goals-completed">{{hvLineSetCompleted}}</span>
+                            <span class="goals-pending">{{hvLineSetLeft}}</span>
+                            <span class="total-goals">{{hvLineSetPlanned}}</span>
+                        </div>
+                    </div>
+                    <div class="LV-goals">
+                        <img src="~/Content/img/Rolling30Days/hex-dark-green.svg" alt="" />
+                        <div class="goals-counts">
+                            <span class="goals-completed">{{lvLineSetCompleted}}</span>
+                            <span class="goals-pending">{{lvLineSetLeft}}</span>
+                            <span class="total-goals">{{lvLineSetPlanned}}</span>
+                        </div>
+                    </div>
+                    <div class="CL3-goals">
+                        <img src="~/Content/img/Rolling30Days/hex-dark-gray.svg" alt="" />
+                        <div class="goals-counts">
+                            <span class="goals-completed">{{class3LineSetCompleted}}</span>
+                            <span class="goals-pending">{{class3LineSetLeft}}</span>
+                            <span class="total-goals">{{class3LineSetPlanned}}</span>
+                        </div>
                     </div>
                 </div>
-                <div class="LV-goals">
-                    <img src="~/Content/img/Rolling30Days/hex-dark-green.svg" alt="" />
-                    <div class="goals-counts">
-                        <span class="goals-completed">{{lvLineSetCompleted}}</span>
-                        <span class="goals-pending">{{lvLineSetLeft}}</span>
-                        <span class="total-goals">{{lvLineSetPlanned}}</span>
-                    </div>
-                </div>
-                <div class="CL3-goals">
-                    <img src="~/Content/img/Rolling30Days/hex-dark-gray.svg" alt="" />
-                    <div class="goals-counts">
-                        <span class="goals-completed">{{class3LineSetCompleted}}</span>
-                        <span class="goals-pending">{{class3LineSetLeft}}</span>
-                        <span class="total-goals">{{class3LineSetPlanned}}</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <div class="seprator">
+            </section>*@
+        @*<div class="seprator">
             <div class="seprator-title-wrap clearfix">
                 <div class="seprator-titles">
                     <span class="hexagon">HV</span>
@@ -294,8 +429,8 @@
                     <span class="connector bottom bg-light-grey"></span>
                 </div>
             </div>
-        </div>
-        <section class="set-goals">
+        </div>*@
+        @*<section class="set-goals">
             <h2 class="section-title top">Offline <span>Goals</span></h2>
             <div class="goals-reviews clearfix">
                 <div class="HV-goals">
@@ -323,7 +458,43 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section>*@
+
+        <table style="color:#fff;">
+            <thead>
+                <tr>
+                    <th>ASSEMBlY LINE</th>
+                    <th>PRODUCTION GOAL</th>
+                    <th>MTD PLAN</th>
+                    <th>MTD ACTUAL</th>
+                    <th>VARIANCE TO PLAN</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HIGH VOLUME</td>
+                    <td>{{productionGoalHV}}</td>
+                    <td>{{MTDPlanHV}}</td>
+                    <td>{{MTDActualHV}}</td>
+                    <td>{{VarianceToPlanHV}}</td>
+                </tr>
+                <tr>
+                    <td>LOW VOLUME</td>
+                    <td>{{productionGoalLV}}</td>
+                    <td>{{MTDPlanLV}}</td>
+                    <td>{{MTDActualLV}}</td>
+                    <td>{{VarianceToPlanLV}}</td>
+                </tr>
+                <tr>
+                    <td>Class</td>
+                    <td>{{productionGoalclass3}}</td>
+                    <td>{{MTDPlanclass3}}</td>
+                    <td>{{MTDActualclass3}}</td>
+                    <td>{{VarianceToPlanclass3}}</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </div>
 @section scripts {

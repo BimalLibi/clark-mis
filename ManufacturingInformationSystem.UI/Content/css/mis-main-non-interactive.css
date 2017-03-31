@@ -297,6 +297,15 @@ header h1 {
     margin: 0 !important;
     border: 0.65vw solid #d65e14;
 }
+.variance-behind {
+    border: 0.65vw solid red;
+}
+.variance-ahead {
+    border: 0.65vw solid green;
+}
+.project-status {
+    color: rgb(255, 255, 255);
+}
 .progress {
     width: 32vh;
     height: 3.7vh;
