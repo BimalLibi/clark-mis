@@ -85,7 +85,7 @@ window.app.ImportProject = (function ($) {
             //swal({
             //    text: "Please select atleast one project to import"
             //});
-            errorBox("<p>Please select atleast one project to import.</p>")
+            warningBox("<p>Please select atleast one project to import.</p>")
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -275,7 +275,7 @@ window.app.ImportProject = (function ($) {
         $('#success-box .mb-content').html(message);
         $('#success-box').addClass('open');
     },
-    warningBox = function (message, param) {
+    warningBox = function (message) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');

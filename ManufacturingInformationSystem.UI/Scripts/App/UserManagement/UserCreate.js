@@ -211,6 +211,7 @@ window.app.userCreate = (function ($) {
             }
 
             message = response.message;
+            $('#loadingDiv').hide();
             
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             notification(message, title);

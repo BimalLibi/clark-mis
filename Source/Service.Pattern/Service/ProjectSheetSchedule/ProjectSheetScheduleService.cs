@@ -121,6 +121,7 @@ namespace Service.Pattern.Service
         public ValidationDTO SaveProjectSchedule(ProjectSheetSchedule entity)
         {
             var result = new ValidationDTO();
+            var message = "";
 
             try
             {
@@ -154,7 +155,6 @@ namespace Service.Pattern.Service
                     _itemToUpdate.ModifiedDate = DateTime.Now;
                     _itemToUpdate.ScheduledDate = DateTime.Now;
 
-
                     _projectSheetScheduleRepository.Update(_itemToUpdate);
                     ids.Add(entity.ProjectSheetId);
                 }
@@ -166,15 +166,17 @@ namespace Service.Pattern.Service
                     {
                         var data = _projectSheetService.GetGoalsByIds(ids);//, processStageId);
                         result.Data = JsonConvert.SerializeObject(data);
+                        message = "Project scheduled successfully.";
                     }
                     else
                     {
                         var data = _projectSheetRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.ProjectSheetId);//, processStageId);
                         result.Data = data.ProjectNumber;
+                        message = "Project unscheduled successfully.";
                     }
 
                 }
-                result.Message = result.Output ? "Project scheduled successfully." : "The query cannnot be processed because of error.";
+                result.Message = result.Output ? message : "The query cannnot be processed because of error.";
                 return result;
             }
             catch

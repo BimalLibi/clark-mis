@@ -315,7 +315,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (sequence == 0)
             {
-                return Json(new { success = false, message = "Error occured. Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
             var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
@@ -334,7 +334,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else
             {
-                return Json(new { success = false, message = "Error occured. Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
             }
 
             #region auto generated sequence number logic

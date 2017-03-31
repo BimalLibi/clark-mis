@@ -58,54 +58,42 @@ window.app.Scan = (function ($) {
                         pageIdleInterval();
                     }).fail(function (er) {
                         var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                        clearTimeout(screeningInterval);
                         swal({
                             html: message,
                             //title: 'Please click anywhere in the screen to close the popup.',
                             timer: 9000,
                             showConfirmButton: false
-                        }).then(function () { },
-                        // handling the promise rejection
-                        function (dismiss) {
-                            if (dismiss === 'timer') {
-                                clearTimeout(screeningInterval);
-                                return false;
-                            }
+                        }).then(function () {
+                            clearTimeout(screeningInterval);
+                            return false;
                         });
-                        return false;
                     });
 
                 } else {
                     var message = "Project Number doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    clearTimeout(screeningInterval);
                     swal({
                         html: message,
                         //title: 'Please click anywhere in the screen to close the popup.',
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () { },
-                    // handling the promise rejection
-                    function (dismiss) {
-                        if (dismiss === 'timer') {
-                            clearTimeout(screeningInterval);
-                            return false;
-                        }
+                    }).then(function () {
+                        clearTimeout(screeningInterval);
+                        return false;
                     });
-                    return false;
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                clearTimeout(screeningInterval);
                 swal({
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () { },
-                // handling the promise rejection
-                function (dismiss) {
-                    if (dismiss === 'timer') {
-                        clearTimeout(screeningInterval);
-                        return false;
-                    }
+                }).then(function () {
+                    clearTimeout(screeningInterval);
+                    return false;
                 });
-                return false;
             });
         } else if (steps == 'stationBarcode') {
             var stationBarcode = $('#stationBarcode').val();
@@ -131,35 +119,27 @@ window.app.Scan = (function ($) {
                     pageIdleInterval();
                 } else {
                     var message = "Station Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    clearTimeout(screeningInterval);
                     swal({
                         html: message,
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () { },
-                    // handling the promise rejection
-                    function (dismiss) {
-                        if (dismiss === 'timer') {
-                            clearTimeout(screeningInterval);
-                            return false;
-                        }
+                    }).then(function () {
+                        clearTimeout(screeningInterval);
+                        return false;
                     });
-                    return false;
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                clearTimeout(screeningInterval);
                 swal({
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () { },
-                // handling the promise rejection
-                function (dismiss) {
-                    if (dismiss === 'timer') {
-                        clearTimeout(screeningInterval);
-                        return false;
-                    }
+                }).then(function () {
+                    clearTimeout(screeningInterval);
+                    return false;
                 });
-                return false;
             });
         }
     },
@@ -221,35 +201,29 @@ window.app.Scan = (function ($) {
                 });
             } else {
                 response.message += "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+
+                clearTimeout(screeningInterval);
                 swal({
                     html: response.message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () { },
-                  // handling the promise rejection
-                function (dismiss) {
-                    if (dismiss === 'timer') {
-                        clearTimeout(screeningInterval);
-                        return false;
-                    }
+                }).then(function () {
+                    clearTimeout(screeningInterval);
+                    return false;
                 });
-                return false;
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+
+            clearTimeout(screeningInterval);
             swal({
                 html: message,
                 timer: 9000,
                 showConfirmButton: false
-            }).then(function () { },
-                // handling the promise rejection
-            function (dismiss) {
-                if (dismiss === 'timer') {
-                    clearTimeout(screeningInterval);
-                    return false;
-                }
+            }).then(function () {
+                clearTimeout(screeningInterval);
+                return false;
             });
-            return false;
         });
     };
     return {

@@ -181,12 +181,14 @@ window.app.projectSheet = (function ($) {
     },
     fnReset = function (e) {
         e.preventDefault();
-        $('#dateType').val('');
+        //$('#dateType').val('');
         $('#fromDate').val('')
         $('#toDate').val('')
         $('#ProjectNo').val('');
         $("#station").select2("val", "");
         $("#truckModel").select2("val", "");
+        $("#dateType").select2("val", "");
+        $("#keyword").val('');
 
     },
     fnSetSequence = function (e) {
@@ -204,7 +206,12 @@ window.app.projectSheet = (function ($) {
                 successBox(message);
                 //refreshGrid();
             } else {
-                errorBox(message);
+                if (message.toLowerCase().indexOf("error") != -1) {
+                    errorBox(message);
+                } else {
+                    $('#loadingDiv').hide();
+                    warningBox(message);
+                }
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
@@ -588,7 +595,12 @@ window.app.projectSheet = (function ($) {
                 //refreshGrid();
             } else {
                 $this.prop('checked', previousValue);
-                errorBox(message);
+                if (message.toLowerCase().indexOf("error") != -1) {
+                    errorBox(message);
+                } else {
+                    $('#loadingDiv').hide();
+                    warningBox(message);
+                }
             }
         }).fail(function (response) {
             errorBox("<p>" + response.message + "</p>");
@@ -605,7 +617,7 @@ window.app.projectSheet = (function ($) {
         $('#success-box .mb-content').html(message);
         $('#success-box').addClass('open');
     },
-    warningBox = function (message, param) {
+    warningBox = function (message) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');
