@@ -68,17 +68,22 @@
             top: 0;
         }
 
-            #loadingDiv i {
-                position: fixed;
-                left: 50%;
-                top: 50%;
-                color: rgb(255, 255, 255);
-                -webkit-transform: translate(-50%, -50%);
-                -moz-transform: translate(-50%, -50%);
-                -ms-transform: translate(-50%, -50%);
-                -o-transform: translate(-50%, -50%);
-                transform: translate(-50%, -50%);
-            }
+        #loadingDiv i {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            color: rgb(255, 255, 255);
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            -o-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+        }
+
+        span.error {
+            color: red;
+            font-size: 14px;
+        }
         /* ======================= End Loader ======================= */
     </style>
 </head>
@@ -150,27 +155,8 @@
                         <div class="row detail-wrapper">
                             <div class="col-xs-12 col-sm-7 col-md-12">
                                 <div class="scan-details">
-                                    <div class="detail">
-                                        <span class="label">Project Number:</span>
-                                        <span class="detail-value">111111</span>
-                                    </div>
-                                    <div class="detail">
-                                        <span class="label">Line Category:</span>
-                                        <span class="detail-value">HV Line</span>
-                                    </div>
-                                    <div class="detail">
-                                        <span class="label">Model:</span>
-                                        <span class="detail-value">TMX25</span>
-                                    </div>
-                                    <div class="detail">
-                                        <span class="label">Last Scanned Station:</span>
-                                        <span class="detail-value">HV-O-Set Station</span>
-                                    </div>
-                                    <div class="detail">
-                                        <span class="label">Last Scanned Date Time:</span>
-                                        <span class="detail-value">16/10/2017, 12:12 PM</span>
-                                    </div>
-                                </div>                            
+
+                                </div>
                             </div>
                             <div class="col-xs-12 col-sm-5 col-md-12">
                                 <div class="scanned-station">
@@ -190,7 +176,7 @@
                                 </div>
                                 <div class="col-xs-12 col-sm-5 col-md-6 form-group">
                                     <div class="keypad-wrapper">
-                                        <input type="text" class="form-control number" id="passCode" name="passCode" value="" />
+                                        <input type="password" class="form-control number" id="passCode" name="passCode" value="" />
                                         <div class="dials">
                                             <ol>
                                                 <li class="digits"><p><strong>1</strong></p></li>
@@ -236,6 +222,6 @@
     <script src="~/Scripts/sweetalert.js"></script>
     <script src="~/Scripts/App/Scan/main.js"></script>
     <script src="~/Scripts/App/Scan/Scan.js"></script>
-    <script src="~/Scripts/ajaxloader.js"></script>
+    @*<script src="~/Scripts/ajaxloader.js"></script>*@
 </body>
 </html>

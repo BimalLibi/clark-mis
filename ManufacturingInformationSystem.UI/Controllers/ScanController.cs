@@ -76,6 +76,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
+        [HttpGet]
+        public ActionResult GetProjectDetails(string projectBarcode)
+        {
+            var result = _projectSheetService.GetAllProjectSheet().Where(q => q.BarcodeNumber == projectBarcode.Trim()).FirstOrDefault();
+            return View("_ProjectDetails", result);
+        }
+
         public JsonResult CheckAppropriateBarCode(string barCode, string projectNumber)
         {
             if (!string.IsNullOrEmpty(barCode.Trim()))
@@ -85,7 +92,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new { success = false }, JsonRequestBehavior.AllowGet);
                 }
-                return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+                var stationName = _stationService.GetAllStation().Where(q => q.BarCode == barCode.Trim()).Select(x => x.Caption).FirstOrDefault();
+                return Json(new { success = true, stationName = stationName }, JsonRequestBehavior.AllowGet);
             }
             else
             {
@@ -105,30 +113,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
-            
+
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
-            if (user.Id != Guid.Empty || user != null)
+            if (user != null && user.Id != Guid.Empty)
             {
                 var result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
                 if (!result.Output)
                 {
-                    return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, message="Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
                 }
 
                 var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
                 var plannedSetGoals = goals.plannedSetGoals;
                 var plannedOfflineGoals = goals.plannedOfflineGoals;
-                var monthlySetGoals= _projectSheetService.GetMonthlySetGoals();
+                var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                notificationService.BroadcastStationChangeEvent(plannedSetGoals,plannedOfflineGoals,monthlySetGoals, monthlyOfflineGoals);
+                notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlySetGoals, monthlyOfflineGoals);
             }
             else
             {
-                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Wrong Passcode" }, JsonRequestBehavior.AllowGet);
             }
 
             return Json(new { success = true }, JsonRequestBehavior.AllowGet);
         }
-	}
+    }
 }
