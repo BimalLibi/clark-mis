@@ -105,9 +105,6 @@ window.app.userCreate = (function ($) {
         jQuery.ajaxSettings.traditional = false;
 
         var form = $("#UserCreateForm");
-
-
-    
         if (!form.valid()) {
             return;
         }
@@ -144,9 +141,15 @@ window.app.userCreate = (function ($) {
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
-            var title = response.success == true ? "Success" : "Error";
+            var title = response.success == true ? "Success" : "Warning";
+
+            if (response.message.toLowerCase().indexOf("error") != -1) {
+                title = response.success == true ? "Success" : "Error";
+            }
+
             message = response.message;
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
+            $('#loadingDiv').hide();
             notification(message, title);
             //swal({
             //    text: message,                
@@ -201,7 +204,12 @@ window.app.userCreate = (function ($) {
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
-            var title = response.success == true ? "Success" : "Error";
+            var title = response.success == true ? "Success" : "Warning";
+
+            if (response.message.toLowerCase().indexOf("error") != -1) {
+                title = response.success == true ? "Success" : "Error";
+            }
+
             message = response.message;
             
             buttonClass = response.success == true ? "btn-success" : "btn-danger";

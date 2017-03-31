@@ -1,0 +1,26 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.ProjectSheet
+@{
+    Layout = "";
+    var date = Model.CurrentStationDate.HasValue ? Model.CurrentStationDate.ToString() : "";
+}
+
+<div class="detail">
+    <span class="label">Project Number:</span>
+    <span class="detail-value">@Model.ProjectNumber</span>
+</div>
+<div class="detail">
+    <span class="label">Line Category:</span>
+    <span class="detail-value">@Model.TruckModel.TruckModelCategory.Caption</span>
+</div>
+<div class="detail">
+    <span class="label">Model:</span>
+    <span class="detail-value">@Model.TruckModel.Caption</span>
+</div>
+<div class="detail">
+    <span class="label">Last Scanned Station:</span>
+    <span class="detail-value">@Model.CurrentStation.Caption</span>
+</div>
+<div class="detail">
+    <span class="label">Last Scanned Date Time:</span>
+    <span class="detail-value">@date</span>
+</div>
