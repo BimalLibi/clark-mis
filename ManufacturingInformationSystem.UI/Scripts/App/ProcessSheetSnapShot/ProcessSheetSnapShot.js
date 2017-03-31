@@ -22,7 +22,7 @@
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
-            //console.log("broadcast unscheduled");
+            console.log("broadcast unscheduled");
             if (stationName == "Set Station") {
                 setGoals.removeByProperty('projectNumber', projectNumber);
             }

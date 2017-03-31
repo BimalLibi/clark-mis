@@ -47,7 +47,7 @@ window.app.projectSheet = (function ($) {
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
             if (!$('#success-box').hasClass('scanLogAndComment-success')) {
-                refreshGrid();
+                fnSearch();
             } else {
                 $(this).removeClass('scanLogAndComment-success');
                 fnGetScanLogsAndComment();
