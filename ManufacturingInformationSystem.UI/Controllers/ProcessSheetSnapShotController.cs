@@ -73,7 +73,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     DailyHours = configs.FirstOrDefault(x => x.KeySystemName == "DailyHours").KeyValue,
                     ShiftStartTime = configs.FirstOrDefault(x => x.KeySystemName == "ShiftStartTime").KeyValue,
-                    LunchPeriod = configs.FirstOrDefault(x => x.KeySystemName == "LunchPeriod").KeyValue
+                    LunchPeriod = configs.FirstOrDefault(x => x.KeySystemName == "LunchPeriod").KeyValue,
+                    AllowLunchPeriodHrs = configs.FirstOrDefault(x => x.KeySystemName == "AllowLunchPeriodHrs").KeyValue
                 };
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
             }

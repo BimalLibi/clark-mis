@@ -8,6 +8,7 @@ if (!window.app) {
 window.app.ImportProject = (function ($) {
     var view = $('#table-list');
     var selectedRowIndex = [];
+    var currentPage = 0;
 
     var onDocumentReady = function () {
         initEvent();
@@ -191,11 +192,11 @@ window.app.ImportProject = (function ($) {
                     "mRender": function (data, type, full) {
                         var dd = "";
                         if (data != null || data != undefined) {
-                            dd = data.toFixed(2);
+                            dd = data.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");//;.toFixed(2);
                         } else {
                             dd = "";
                         }
-                        return dd;
+                        return '$'+dd;
                         // return data.toFixed(2);
                     }
                 },
@@ -219,6 +220,15 @@ window.app.ImportProject = (function ($) {
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
+
+                $('.page-content').css('height', $('.page-container').height());
+                var pageInfo = table.page.info().page;
+                if (currentPage != pageInfo) {
+                    $('.select-all').prop('checked', false);
+                    currentPage = pageInfo
+                    selectedRowIndex = [];
+                }
+
                 //maintain checked row when page 
                 if (selectedRowIndex.length == 0) {
                     fnSelectDeselectAllRow(false);

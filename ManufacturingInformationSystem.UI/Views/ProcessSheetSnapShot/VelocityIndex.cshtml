@@ -54,6 +54,27 @@
                     <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
                 </div>
             </div>
+
+            <div class="totals">
+                <div class="total-ongoing-status">
+                    <div class="counts total-count">
+                        <label>Goals</label>
+                        <span>{{achievedGoals.hvline.total}}</span>
+                    </div>
+                    <div class="counts total-complete-count">
+                        <label>Run Rate</label>
+                        <span>{{achievedGoals.hvline.runrate}}</span>
+                    </div>
+                    <div class="counts total-count-pending-count">
+                        
+                        <label v-if="hvlineVariance<100">Red</label>
+                        <label v-if="hvlineVariance>100">Green</label>
+                        <label>Actual</label>
+                        <span>{{achievedGoals.hvline.actual}}</span>
+                        
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>

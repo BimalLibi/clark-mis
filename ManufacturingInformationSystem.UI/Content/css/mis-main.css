@@ -508,16 +508,13 @@ header h1 {
     position:relative;
     padding:0 90px 0 100px;
     margin:0 auto;
-    overflow:;
+    overflow:hidden;
 }
 .table-wrapper .listing-wrapper{
 width:25%;
 
 padding:3.5vh 1vh 0 2vh;
-font-size:40px;
-font-family:'Rajdhani';
-font-weight:bold;
-color:#ffffff;
+
 }
 .back-button{
     width:50px;
@@ -540,80 +537,131 @@ color:#ffffff;
     
 }
 /*begins  the hovering button tab1*/
-.variant-option{
-    width:100%;
-    height:66px;
-    border-radius: 50px;
-    background:black;
-    border:none;
+/*.btn-details {
+    height:70px;
+  background-color: transparent;
+ 
+  background-repeat: no-repeat;
+  background-size: 98% auto;
+  border: medium none;
+  border-radius: 50px;
+  color: rgb(255, 255, 255);
+  font-family: "Rajdhani";
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0 50px 0 0;
+  padding: 10px 32px;
+  position: relative;
+  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+}*/
+.btn-details {
     background-image:url('../img/project-sheet-detail-images/Variant-option.png');
-    background-repeat:no-repeat;
-    background-size:cover;
-    background-position: top -80px;
-    position: relative;
-
-       z-index:999;
-} 
-.variant-option::after{
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border: medium none;
+  color: rgb(255, 255, 255);
+  font-family: "Rajdhani";
+  font-size: 30px;
+  font-weight:700;
+  height: 50px;
+  margin: 250px 22px 0 0;
+  padding: 6px 32px;
+  position: relative;
+  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+}
+.variant-option{
+  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
+}
+.variant-option::after {
+  border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+  bottom: 48%;
+  content: "";
+  position: absolute;
+  right: -27px;
+  width: 27px;
+}
+/*.variant-option::after{
     content:'';
     width:25px;
     position: absolute;
     bottom:45%;
     right:-25px;
     border-bottom:3px solid rgba(250,250,250,0.4);
-}
+}*/
 .variant-option:hover{
     background-image:url('../img/project-sheet-detail-images/Variant-option-hover.png');
 }
 /*for the hovering button tab1 end*/
 .cbom{
-     width:75%;
-height:70px;
-    border-radius: 50px;
-    background:black;
-    border:none;
-    background-image:url('../img/project-sheet-detail-images/CBOM.png');
-    background-repeat:no-repeat;
-    background-size:cover;
-    background-position: top -80px;
-    position: relative;
-   
-   
-    z-index:999;
+background-image:url('../img/project-sheet-detail-images/CBOM.png');
 }
 .cbom:hover{
 background-image:url('../img/project-sheet-detail-images/CBOM-hover.png');
 }
-.cbom::after{
+.cbom::after {
+  border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+  bottom: 50%;
+  content: "";
+  position: absolute;
+ right: -27px;
+  width: 27px;
+}
+/*.cbom::after{
     content:'';
     width:25px;
     position: absolute;
     bottom:45%;
     right:-25px;
     border-bottom:3px solid rgba(250,250,250,0.4);
+}*/
+.pick-list{
+background-image:url('../img/project-sheet-detail-images/pick-list.png');
+}
+.pick-list:hover{
+background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
+}
+.pick-list::after{
+    content:'';
+
+    position: absolute;
+    bottom:50%;
+   right: -27px;
+  width: 27px;
+    border-bottom:3px solid rgba(250,250,250,0.4);
+}
+.support-files{
+  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
+}
+.support-files:hover{
+  background-image: url("../img/project-sheet-detail-images/Variant-option-hover.png");
 }
 /*** Gradient Table Start***/
 table.gradient {
-    border-collapse: separate;
-    
+    border-collapse:collapse;
     width: 100%;
 }
 
 .gradient tbody {
-    margin: 0;
+    
     max-height: 100%;
     min-height: 0;
     overflow-y: scroll;
 }
-.gradient tr {
-    overflow: hidden;
+.gradient tr{
+border-bottom:20px solid transparent;
+/*overflow: hidden;*/
 }
+
 .gradient td {
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
     border-left: 5px solid #000000;
     font-size: 12px;
-    height: 18px;
+   /* height: 18px;*/
     margin: 0 0 20px;
+    padding:15px;
 }
 .gradient th {
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(39, 169, 244) 0%, rgb(35, 146, 211) 50%, rgb(9, 125, 193) 51%, rgb(5, 104, 163) 100%) repeat scroll 0 0;
@@ -636,5 +684,20 @@ table.gradient {
 .gradient th:last-child {
     border-radius: 0 5px 5px 0;
 }
+.table2{
+    height: 400px;
+     overflow: auto;
+}
+.table2 tr{
+    height:40px;
+    border-bottom:20px solid #000000;
 
+}
+.table2 tr td{
+    /*height:40px;*/
+    margin:0 0 0 20px;
+}
+table.table2 tbody tr td {
+  padding: 24px 15px;
+}
 /****Gradient Table End***/
