@@ -691,7 +691,7 @@ namespace Service.Pattern.Service
             var data = new List<MonthlyProjectGoals>();
             data.Add(new MonthlyProjectGoals()
             {
-                className = "LV Line",
+                className = "lvline",
                 productionGoal = 0,
                 MTDPlan = 0,
                 VarianceToPlan = 0
@@ -699,7 +699,7 @@ namespace Service.Pattern.Service
 
             data.Add(new MonthlyProjectGoals()
             {
-                className = "Class3 Line",
+                className = "class3line",
                 productionGoal = 0,
                 MTDPlan = 0,
                 VarianceToPlan = 0
@@ -707,7 +707,7 @@ namespace Service.Pattern.Service
 
             data.Add(new MonthlyProjectGoals()
             {
-                className = "HV Line",
+                className = "hvline",
                 productionGoal = 0,
                 MTDPlan = 0,
                 VarianceToPlan = 0
@@ -727,7 +727,7 @@ namespace Service.Pattern.Service
                          select ps);
 
 
-            var results = query.GroupBy(x => x.TruckModel.TruckModelCategoryId).
+            var results = query.GroupBy(x => x.TruckModel.TruckModelCategoryId).ToList().
                          Select(y => new MonthlyProjectGoals()
                          {
                              className = y.FirstOrDefault().TruckModel.TruckModelCategory.Name,
@@ -737,7 +737,7 @@ namespace Service.Pattern.Service
                              VarianceToPlan =
                              (int)Math.Floor((double)(y.Where(q => q.ActualOfflineDate != null && q.ActualOfflineDate <= monthToDate && q.CurrentStation.ProcessingStage.SequenceNumber > offlineStageSeqNo).Count()
                               /
-                              (double)y.Where(q => q.PlannedOfflineDate <= monthToDate).Count()) * 100)
+                              (double)Math.Max(y.Where(q => q.PlannedOfflineDate <= monthToDate).Count(), 1)) * 100)
                          }).ToList();
 
             var finalData = data.Where(x => !results.Select(y => y.className).Contains(x.className)).Union(results).ToList();
