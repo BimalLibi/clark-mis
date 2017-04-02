@@ -32,8 +32,14 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
@@ -60,7 +66,7 @@
                 </div>*@
 
             <div class="totals">
-                <span style="color: white;">SET STATUS</span>
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -88,8 +94,14 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
@@ -116,7 +128,7 @@
                 </div>*@
 
             <div class="totals">
-                <span style="color: white;">SET STATUS</span>
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -144,8 +156,14 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
@@ -172,7 +190,7 @@
                 </div>*@
 
             <div class="totals">
-                <span style="color: white;">SET STATUS</span>
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -222,8 +240,14 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
@@ -251,7 +275,7 @@
 
 
             <div class="totals">
-                <span style="color: white;">OFFLINE STATUS</span>
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -279,8 +303,14 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
@@ -307,7 +337,7 @@
                 </div>*@
 
             <div class="totals">
-                <span style="color: white;">OFFLINE STATUS</span>
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -335,8 +365,14 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
-            <div class="list-header" style="color:white;">
-                <span>SEQ#</span><span>PROJECT NUMBER</span><span><span>SET</span><span>OFF</span><span>INSP</span><span>COMP</span></span>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
             </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
@@ -362,7 +398,7 @@
                     </div>
                 </div>*@
             <div class="totals">
-                <span style="color: white;">OFFLINE STATUS</span>
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
