@@ -124,7 +124,6 @@ header h1 {
     display: none;
     position: relative;
     background-color: rgb(25, 25, 25);
-    background-image: url("../img/PlannedSetGoals/bg-planned-offline-goals.jpg");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
@@ -286,6 +285,7 @@ header h1 {
     box-shadow: -7px 7px 17px -5px rgba(0, 0, 0, 0.7);
     font-family: 'Fjalla One', sans-serif;
     font-size: 7vh;
+    /*background: radial-gradient(ellipse at center, rgba(0,18,20,1) 43%,rgba(11,100,188,1) 83%);*/
 }
 .total-count {
     border: 0.65vw solid rgb(27, 153, 246);
