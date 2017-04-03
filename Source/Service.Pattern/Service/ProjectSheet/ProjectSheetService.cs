@@ -775,8 +775,8 @@ namespace Service.Pattern.Service
                          //pss.ProcessingStageId == processStageId
                          select new ProjectGoals()
                          {
-                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
-                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                             name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                             classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
                              plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate??null,

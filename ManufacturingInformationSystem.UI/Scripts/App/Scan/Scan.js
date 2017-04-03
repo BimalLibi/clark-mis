@@ -71,7 +71,7 @@ window.app.Scan = (function ($) {
                     });
 
                 } else {
-                    var message = "Project Number doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    var message = "Project Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     clearTimeout(screeningInterval);
                     swal({
                         html: message,

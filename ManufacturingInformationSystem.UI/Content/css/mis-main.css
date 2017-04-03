@@ -514,9 +514,9 @@ header h1 {
     width:50px;
     height:50px;
     position: absolute;
-    top:76px;
+    top:20px;
     right:90px;
-    margin:0 0 204px 0;
+    margin:0 auto;
     background: none;
     background:url('../img/project-sheet-detail-images/back.png');
     background-repeat: no-repeat;
@@ -630,28 +630,24 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 }/*hover for the support tab*/
 /***/
 /*** Gradient Table Start***/
+.table, table.dataTable {
+  border: 1px solid rgb(220, 220, 220);
+  border-radius: 6px 5px 6px 6px;
+  margin: 0 0 8px;
+}/*for the gap and the border radius for the header part*/
 table.gradient {
     border-collapse:collapse;
     width: 100%;
-}/*for the table part */
-.gradient tr{
-height:26px;
-border-bottom:6px solid transparent;
-} /*for the row portion of the table*/
+}/*for the table part header*/
+/*.gradient tr {
+  height: 26px;
+}*/
 .gradient th {
-  background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(39, 169, 244) 0%, rgb(35, 146, 211) 50%, rgb(9, 125, 193) 50%, rgb(5, 104, 163) 100%) no-repeat scroll 0 0 / 100% 64px;
   border-left: 5px solid #000000;
   font-size: 14px;
   height: 26px;
-  margin: 0 0 20px;
+/*  margin: 0 0 20px;*/
   width:20%;
-}
-.gradient th:first-child {
-    border-left: 0 none;
-    border-radius: 5px 0 0 5px;
-}
-.gradient th:last-child {
-    border-radius: 0 5px 5px 0;
 }
 
 .gradient #table-list-role thead,
@@ -659,58 +655,57 @@ border-bottom:6px solid transparent;
 #tblComments thead,
 table thead {
     background:none;
-}
-.gradient  .table,
-table.dataTable {
-    border:none;
-}
+} /*for removing default white color */
  table.table thead tr th {
   border-bottom-width: 0;
   padding: 20px;
   text-align: left;
   vertical-align: middle;
-}
-/****Gradient Table End***/
+} /*for the header table*/
+/****Gradient Table End for header***/
 .table2{
     height: 400px;
     overflow: auto;
-}
-
+} /*for the scrolling table*/
 table.table2{
      border-collapse:collapse;
     width: 100%;
-}
+} /*for collapsing the row spaces*/
 .table2 tbody {
      max-height: 100%;
     min-height: 0;
     overflow-y: scroll;
-} /*for the tbody of the table*/
-
+} /*for the tbody of the table to srcoll*/
 .table2 tr {
-  border-bottom: 4px solid #000000;
-  height: 97px;
-} /*for the row portion of the table*/
+  border-bottom-color: currentcolor;
+  border-bottom-width: medium;
+  border-collapse: separate;
+  border-spacing: 20px;
+  width: 100%;
+ /*   height: 97px;*/
+}/*for the row portion of the table and border
+*/
 
 .table2 td {
       margin:0 0 0 20px;
     padding:15px;
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
-    border-left: 5px solid #000000;
+    border-left: 20px solid #000000;
     font-size: 12px;
-     height:40px;
+    
     width:20%;
-}
+} /*for the individual cell of body table*/
 table.table2 tbody tr td {
   padding: 24px 15px;
-}
+} 
 .table2 td:first-child {
     border-left: 0 none;
     border-radius: 5px 0 0 5px;
-}
+}/*for radius*/
 
 .table2 td:last-child {
     border-radius: 0 5px 5px 0;
-}
+}/*for radius*/
 
 .table2 #table-list-role thead,
 #table-list thead,
@@ -718,38 +713,60 @@ table.table2 tbody tr td {
 table tbody {
     background:none;
     border:none;
-}
+} /*for removing extra background and the border*/
 .table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n+1) {
-  background-color: rgb(255, 255, 255);
-}
-.table2 table.table tbody tr td {
-  padding: 4px 34px;
-  text-align: left;
-}
+  background-color: transparent;
+}/*for removing extra background and the border*/
+.table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n) {
+  background-color: transparent;
+}/*for removing extra background and the border*/
 
-.gradient2 th{
+.table2 table.table tbody tr td {
+  padding: 40px 34px;
+  text-align: left;
+}/*for the text*/
+.option1{
+    background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(39, 169, 244) 0%, rgb(35, 146, 211) 50%, rgb(9, 125, 193) 50%, rgb(5, 104, 163) 100%) no-repeat scroll 0 0 / 100% 64px;
+  } /*for the gradient border*/
+.option2 {
+background: rgb(166,212,26);
+background: -moz-linear-gradient(top, rgb(166,212,26) 0%, rgb(136,172,27) 50%, rgb(117,155,2) 51%, rgb(84,111,3) 100%);
+background: -webkit-linear-gradient(top, rgb(166,212,26) 0%,rgb(136,172,27) 50%,rgb(117,155,2) 51%,rgb(84,111,3) 100%);
+background: linear-gradient(to bottom, rgb(166,212,26) 0%,rgb(136,172,27) 50%,rgb(117,155,2) 51%,rgb(84,111,3) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a6d41a', endColorstr='#546f03',GradientType=0 );
+}/*for the gradient border*/
+.option3 {
 background: rgb(254,131,57);
 background: -moz-linear-gradient(top, rgb(254,131,57) 0%, rgb(221,99,43) 50%, rgb(213,78,18) 51%, rgb(178,44,3) 100%);
 background: -webkit-linear-gradient(top, rgb(254,131,57) 0%,rgb(221,99,43) 50%,rgb(213,78,18) 51%,rgb(178,44,3) 100%);
 background: linear-gradient(to bottom, rgb(254,131,57) 0%,rgb(221,99,43) 50%,rgb(213,78,18) 51%,rgb(178,44,3) 100%);
 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', endColorstr='#b22c03',GradientType=0 );
-border-left: 5px solid #000000;
-  font-size: 14px;
-  height: 26px;
-  margin: 0 0 20px;
-  width:20%;
+}/*for the gradient border*/
+.gradient .table, table.dataTable {
+  border:  none;
+} /*for removing border*/
+.transparent-part{
+    /*padding:5px 0;*/
+    height:2px;
+    background:transparent;
 }
-.option3{
-background-color:;
+.wrapper{
+        background-color:#000000,important!;
+    position: relative;
+    top:0;
+    opacity:1;
+    z-index:9;
 }
-
-
-
-
-
-
-
-
-/*.table2 table.table tbody tr td {
-  padding: 4px 126px;
-}*/
+.division1{
+    width:25%;
+    position: absolute;
+    top:0;
+    left:0;
+    background-image: url('../img/project-sheet-detail-images/clark-monster-vehicle.png');
+}
+.division2{
+    width:75%;
+    position: absolute;
+    top:0;
+    right:0;
+}

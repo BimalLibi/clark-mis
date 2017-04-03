@@ -2,6 +2,7 @@
 @{
     Layout = "";
     var date = Model.CurrentStationDate.HasValue ? Model.CurrentStationDate.ToString() : "";
+    var currentStation = Model.CurrentStation != null ? Model.CurrentStation.Caption : string.Empty;
 }
 
 <div class="detail">
@@ -18,7 +19,7 @@
 </div>
 <div class="detail">
     <span class="label">Last Scanned Station:</span>
-    <span class="detail-value">@Model.CurrentStation.Caption</span>
+    <span class="detail-value">@currentStation</span>
 </div>
 <div class="detail">
     <span class="label">Last Scanned Date Time:</span>

@@ -16,6 +16,7 @@ using Newtonsoft.Json;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
+    [Authorize]
     public class ProjectSheetScheduleController : Controller
     {
 
@@ -44,14 +45,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #endregion
 
-        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
         {
             ViewBag.ProcessStage = new SelectList(this._processStageService.GetAllProcessingStage().Where(x => x.Name == "Set Station" || x.Name == "Offline Station").ToList(), "Id", "Caption");
             return View();
         }
 
-        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult GetAllProjectsForSchedule(jQueryDataTableParamModel param, Guid processingStageId)
         {
             var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
@@ -97,7 +98,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult SaveScheduleList(List<ProjectSheetSchedule> entity)
         {
             try
@@ -126,7 +127,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         [HttpPost]
-        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult SaveSchedule(ProjectSheetSchedule entity)
         {
             try
@@ -160,7 +161,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [CustomAuthorize(Module = "ProjectSheetSchedule")]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult UndoSchedule(Guid projectId, Guid processStageId)
         {
             try

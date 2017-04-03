@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.Model;
+﻿using ManufacturingInformationSystem.Data;
+using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.HubCollection;
 using Newtonsoft.Json;
 using Repository.Pattern.Infrastructure.Core;
@@ -23,6 +24,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStationService _stationService;
+       
 
         private MessageNotification notificationService;
         public ScanController(IAuthenticationHelper authenticationHelper,
@@ -104,6 +106,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         public JsonResult SubmitScan(string barCode, string projectNumber, string passCode)
         {
+            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
+
+            /*var userCanScan=false;
+
+            if (user != null && user.Id != Guid.Empty)
+            {
+                using (ApplicationDBContext ctx = new ApplicationDBContext())
+                {
+                    var query = ((from applicationRoleModule in ctx.ApplicationRoleModule.AsNoTracking()
+                                  join applicationUserRole in ctx.ApplicationUserRole.AsNoTracking()
+                                  on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
+                                  where applicationUserRole.UserId == user.Id
+                                  select applicationRoleModule.ApplicationModule.Name).ToList()).Union(
+                                ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
+
+                    userCanScan = query.Where(x => x == "ScanUI").Any();
+                }             
+            }
+
+            if (!userCanScan)
+            {
+                return Json(new { success = false, message = "You are not authorized to scan the project." }, JsonRequestBehavior.AllowGet);
+            }*/
+
             passCode = passCode.Trim();
             var intPassCode = Int32.Parse(passCode);
             var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
@@ -114,14 +140,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             //var user = _userManagementService.GetAllUser().Where(q => Crypto.VerifyHashedPassword(q.Passcode, passCode)).FirstOrDefault();
 
-            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
-
             if (user != null && user.Id != Guid.Empty)
             {
                 var result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
                 if (!result.Output)
                 {
-                    return Json(new { success = false, message="Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, message = "Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
                 }
 
                 var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
@@ -129,7 +153,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var plannedOfflineGoals = goals.plannedOfflineGoals;
                 //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals,monthlyOfflineGoals);
+                notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
             }
             else
             {

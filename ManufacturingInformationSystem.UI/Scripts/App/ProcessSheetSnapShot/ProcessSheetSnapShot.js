@@ -14,7 +14,7 @@
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
-            console.log("broadcast", plannedSetGoals, plannedOfflineGoals);
+            console.log("broadcast");
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
@@ -43,6 +43,33 @@
             });
     }
 
+    var color="status-orange"
+    $(document).on('click', '#test', function (e) {
+        e.preventDefault();
+        if (color == "status-orange") {
+            color = "status-red";
+        }
+
+        alert('a');
+        var objForTest = {
+            classLine: "hvline",
+            currentStation: "Offline Station",
+            model: "ECX25",
+            name: "hvline",
+            plannedDate: "/Date(1490638500000)/",
+            projectNumber: "208302",
+            sequenceNumber: 15,
+            stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "NoAction" },
+                { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
+                { color: "status-red", name: "QA Station", orderNumber: 300, status: "NoAction" },
+                { color: "status-red", name: "Completion Station", orderNumber: 400, status: "NoAction" }
+            ]
+        };
+
+        setGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+    });
+    
+
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
@@ -58,6 +85,7 @@
                         if (setGoalsResp[0].success) {
                             offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
+
                         if (/*monthlySetGoalsResp[0].success &&*/ monthlyOfflineGoalsResp[0].success) {
                             monthGoals = loadMonthGoals(monthlyOfflineGoalsResp[0].data
                                 //, monthlyOfflineGoalsResp[0].data
@@ -448,7 +476,7 @@
         }
     });
 
-    function createVueInstance(el, goalsSource,station) {
+    function createVueInstance(el, goalsSource, station) {
         var app = new Vue({
             el: el,
             data: {
@@ -709,17 +737,17 @@
     };
 
     function CalculateRunRate(dailyGoals) {//all time are in hours
-        var dailyHours=configs.DailyHours;
+        var dailyHours = configs.DailyHours;
         var minPerTruck = parseInt(dailyHours) / parseInt(dailyGoals);
-        var shiftStartTime=configs.ShiftStartTime;
-        var today = new Date();                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+        var shiftStartTime = configs.ShiftStartTime;
+        var today = new Date();
         var currentTime = today.getHours();
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
-        var lunchHours=configs.LunchPeriod;
-        var allowLunchHours=parseInt(currentTime)>parseInt(configs.AllowLunchPeriodHrs)?configs.AllowLunchPeriodHrs:0;
+
+        var lunchHours = configs.LunchPeriod;
+        var allowLunchHours = parseInt(currentTime) > parseInt(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
         var timeHourElapsed = (parseInt(currentTime) - parseInt(shiftStartTime)) - parseInt(lunchHours);
 
-        var runRate = currentTime > parseInt(shiftStartTime) ? parseInt(timeHourElapsed) / parseInt(minPerTruck) : 0;
+        var runRate = currentTime > parseInt(shiftStartTime) ? Math.floor(parseInt(timeHourElapsed) / parseInt(minPerTruck)) : 0;
 
         return runRate;
 
@@ -794,14 +822,14 @@
         var totalPagesOffline = 1;
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals,"Set Station");
+            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
             initializeLineDataSource(setGoalsApp, pageSize);
 
-            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals,"Offline Station");
+            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineGoalsApp, pageSize);
 
 
-           // var achievedGoals = CalulateAchievedGoals("hvline", "Set Station");
+            // var achievedGoals = CalulateAchievedGoals("hvline", "Set Station");
 
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
@@ -840,22 +868,22 @@
                             return el["className"] === "hvline";
                         })[0].left;
                     },
-                    productionGoalHV:function(){
+                    productionGoalHV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "hvline";
                         })[0].productionGoal;
                     },
-                    MTDPlanHV:function(){
+                    MTDPlanHV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "hvline";
                         })[0].MTDPlan;
                     },
-                    MTDActualHV:function(){
+                    MTDActualHV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "hvline";
                         })[0].MTDActual;
                     },
-                    VarianceToPlanHV:function(){
+                    VarianceToPlanHV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "hvline";
                         })[0].VarianceToPlan;
@@ -891,22 +919,22 @@
                             return el["className"] === "lvline";
                         })[0].left;
                     },
-                    productionGoalLV:function(){
+                    productionGoalLV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "lvline";
                         })[0].productionGoal;
                     },
-                    MTDPlanLV:function(){
+                    MTDPlanLV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "lvline";
                         })[0].MTDPlan;
                     },
-                    MTDActualLV:function(){
+                    MTDActualLV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "lvline";
                         })[0].MTDActual;
                     },
-                    VarianceToPlanLV:function(){
+                    VarianceToPlanLV: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "lvline";
                         })[0].VarianceToPlan;
@@ -942,17 +970,17 @@
                             return el["className"] === "class3line";
                         })[0].left;
                     },
-                    productionGoalclass3:function(){
+                    productionGoalclass3: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "class3line";
                         })[0].productionGoal;
                     },
-                    MTDPlanclass3:function(){
+                    MTDPlanclass3: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "class3line";
                         })[0].MTDPlan;
                     },
-                    MTDActualclass3:function(){
+                    MTDActualclass3: function () {
                         return this.monthGoals.plannedOffline.filter(function (el) {
                             return el["className"] === "class3line";
                         })[0].MTDActual;

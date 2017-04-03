@@ -167,7 +167,16 @@ namespace Service.Pattern.Service
                         }
                         else if (item.SequenceNumber == currentStage.SequenceNumber)//Current Station(Destination) becomes ORANGE(InProcess)
                         {
-                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                            var count = 0;
+                            var isConsecutiveScan = this.IsConsecutiveScan(processingStage, _allScanLog.ToList(), out count);
+                            if (!isConsecutiveScan)//since no consecutive scan color is orange
+                            {
+                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                            }
+                            else
+                            {
+                                scanStatusId = ((count % 2) != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                            }
                         }
                         else //all Previouse station are resolves GREEN
                         {
@@ -178,7 +187,7 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
-                    bool isConsecutiveScan = false;
+                    /*bool isConsecutiveScan = false;
                     var count = 0;
                     //check if last scan is current station
                     foreach (var __ in _allScanLog.ToList())
@@ -196,7 +205,7 @@ namespace Service.Pattern.Service
                             // isConsecutiveScan = false;
                             break;
                         }
-                    }
+                    }*/
 
                     if (_allScanLog.Count() == 0)
                     {
@@ -206,7 +215,8 @@ namespace Service.Pattern.Service
                     }
                     else
                     {
-
+                        var count = 0;
+                        var isConsecutiveScan=this.IsConsecutiveScan(processingStage, _allScanLog.ToList(),out count);
                         foreach (var item in _previousAndCurrentScannedStages)
                         {
                             var scanStatusId = Guid.Empty;
@@ -271,8 +281,8 @@ namespace Service.Pattern.Service
                                    ).Where(y => y.name != "Completed Station").OrderBy(x => x.orderNumber);
                     var _goals = new ProjectGoals()
                                {
-                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Name,
-                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
                                    model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
                                    sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
                                    plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
@@ -312,6 +322,25 @@ namespace Service.Pattern.Service
                 result.Message = ex.Message;
                 return result;
             }
+        }
+
+        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog,out int count)
+        {
+            bool isConsecutiveScan = false;
+            count = 0;
+            foreach (var __ in _allScanLog)
+            {
+                if (__.Station.ProcessingStage.Name == processingStage) //check if last scanned station is current sation
+                {
+                    count++;
+                    isConsecutiveScan = true;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            return isConsecutiveScan;
         }
 
         private bool IsThisProjectScheduled(Guid projectSheetId,bool isLastStage)

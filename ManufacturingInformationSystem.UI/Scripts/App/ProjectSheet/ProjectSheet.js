@@ -276,6 +276,7 @@ window.app.projectSheet = (function ($) {
         $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
     },
     refreshGrid = function (obj) {
+
         var table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
@@ -458,10 +459,13 @@ window.app.projectSheet = (function ($) {
             ],
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
-
+                $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
+            },
+            "initComplete":function(){
+                $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
@@ -484,8 +488,6 @@ window.app.projectSheet = (function ($) {
             }
         });
         tableStyles();
-
-        $('.project-sheet #table-list thead th .sorting_desc').removeClass('sorting_desc');
     },
     fnCreate = function (e) {
         e.preventDefault();
