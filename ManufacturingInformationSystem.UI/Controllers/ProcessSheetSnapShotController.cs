@@ -134,7 +134,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }
-            catch (Exception ex)
+             catch (Exception ex)
             {
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }

@@ -551,7 +551,7 @@ header h1 {
 }*/
 .btn-details {
      height: 50px;
-  margin: 250px 22px 0 0;
+  margin: 156px 22px 20px 0;
   padding: 6px 32px;
   position: relative;
     background-image:url('../img/project-sheet-detail-images/Variant-option.png');
@@ -561,7 +561,8 @@ header h1 {
   border: medium none;
   color: rgb(255, 255, 255);
   font-family: "Rajdhani";
-  font-size: 30px;
+  text-transform: uppercase;
+  font-size: 24px;
   font-weight:700;
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   z-index: 999;
@@ -646,11 +647,17 @@ table.gradient {
   height: 26px;
 }*/
 .gradient th {
-  border-left: 5px solid #000000;
-  font-size: 14px;
+
   height: 26px;
 /*  margin: 0 0 20px;*/
   width:20%;
+  color: rgb(255, 255, 255);
+  font-family: "Rajdhani";
+  text-transform: uppercase;
+    border-left: 5px solid #000000;
+  font-size: 14px;
+  font-weight:500;
+  text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
 }
 
 .gradient #table-list-role thead,
@@ -661,14 +668,16 @@ table thead {
 } /*for removing default white color */
  table.table thead tr th {
   border-bottom-width: 0;
-  padding: 20px;
+  padding: 20px 16px;
   text-align: left;
   vertical-align: middle;
+  font-size:14px;
+
 } /*for the header table*/
 /****Gradient Table End for header***/
 .table2{
-    height: 400px;
-    overflow: auto;
+    height: 250px;
+    overflow: hidden;
 } /*for the scrolling table*/
 table.table2{
      border-collapse:collapse;
@@ -695,7 +704,6 @@ table.table2{
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
     border-left: 20px solid #000000;
     font-size: 12px;
-    
     width:20%;
 } /*for the individual cell of body table*/
 table.table2 tbody tr td {
@@ -725,7 +733,7 @@ table tbody {
 }/*for removing extra background and the border*/
 
 .table2 table.table tbody tr td {
-  padding: 40px 34px;
+  padding: 20px 34px;
   text-align: left;
 }/*for the text*/
 .option1{
@@ -755,24 +763,24 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 }
 .wrapper {
   width:100%;
-  height:100%;
-  background-color: #ffffff;
+  height:360px;
+  background-color: #eeeeee;
   border-radius: 5px;
   display: inline-block;
-  margin:20px;
+  
 
  }
 
 .division1{
        display: inline-block;
-     height:100%;
+     height:50%;
     width:25%;
-      margin:20px;
+      margin:97px 20px 20px 20px;
  }
  .division1 figure{
     display: inline-block;
     height:100%;
-    width:25%;
+    width:30%;
  }
 .division1 img{
     width:100%;
@@ -780,8 +788,23 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 vertical-align: middle;
 }
 .division2{
-    height:100%;
-    width:60%;
-     margin:-200px;
+    height:392px;
+    width:70%;
+     margin:-272px 332px;
     
+}
+
+.Item {
+  font-size: 65px;
+  font-family: "Rajdhani";
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: left;
+
+  position: absolute;
+  left: 1485.86px;
+  top: 914.855px;
+  z-index: 239;
 }

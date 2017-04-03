@@ -735,7 +735,7 @@ namespace Service.Pattern.Service
                              MTDPlan = y.Where(q => q.PlannedOfflineDate <= monthToDate).Count(),
                              MTDActual = y.Where(q => q.ActualOfflineDate != null && q.ActualOfflineDate <= monthToDate && q.CurrentStation.ProcessingStage.SequenceNumber >= offlineStageSeqNo).Count(),
                              VarianceToPlan =
-                             (int)Math.Floor((double)(y.Where(q => q.ActualOfflineDate != null && q.ActualOfflineDate <= monthToDate && q.CurrentStation.ProcessingStage.SequenceNumber > offlineStageSeqNo).Count()
+                             (int)Math.Floor((double)(y.Where(q => q.ActualOfflineDate != null && q.ActualOfflineDate <= monthToDate && q.CurrentStation.ProcessingStage.SequenceNumber >= offlineStageSeqNo).Count()
                               /
                               (double)Math.Max(y.Where(q => q.PlannedOfflineDate <= monthToDate).Count(), 1)) * 100)
                          }).ToList();
