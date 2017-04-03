@@ -742,12 +742,19 @@
         var shiftStartTime = configs.ShiftStartTime;
         var today = new Date();
         var currentTime = today.getHours();
+        var m = today.getMinutes();
+        var s = today.getSeconds();
+
+        console.log(currentTime, m, s);
 
         var lunchHours = configs.LunchPeriod;
         var allowLunchHours = parseInt(currentTime) > parseInt(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
         var timeHourElapsed = (parseInt(currentTime) - parseInt(shiftStartTime)) - parseInt(lunchHours);
 
-        var runRate = currentTime > parseInt(shiftStartTime) ? Math.floor(parseInt(timeHourElapsed) / parseInt(minPerTruck)) : 0;
+
+
+
+        var runRate = currentTime > parseInt(shiftStartTime) ?Math.floor(parseInt(timeHourElapsed) / parseInt(minPerTruck)) : 0;
 
         return runRate;
 

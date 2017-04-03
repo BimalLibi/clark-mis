@@ -751,22 +751,23 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     background:transparent;
 }
 .wrapper{
-        background-color:#000000,important!;
-    position: relative;
-    top:0;
-    opacity:1;
-    z-index:9;
+        background-color:#ffffff,important!;
+  
+   
+
+    border-radius:5px;
 }
 .division1{
-    width:25%;
-    position: absolute;
-    top:0;
-    left:0;
+
+    display: inline-block;
     background-image: url('../img/project-sheet-detail-images/clark-monster-vehicle.png');
+    height:100%;
+    width:25%;
 }
 .division2{
+    
+    display: inline-block;
+    height:100%;
     width:75%;
-    position: absolute;
-    top:0;
-    right:0;
+    
 }
