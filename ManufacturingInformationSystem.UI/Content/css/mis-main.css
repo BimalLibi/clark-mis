@@ -811,12 +811,26 @@ vertical-align: middle;
   top: 914.855px;
   z-index: 239;
 }
-.header-gradient{
+.header-gradient {
+  background-image: url("../img/project-sheet-detail-images/CBOM.png");
+  background-position: left 0 top -280px;
+  background-size: 100% 117px;
+  height: 70px;
+  left: 0;
+  margin: 0 auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 270px;
+}
+.header-gradient:hover{
     position: absolute;
     top:0;
+    left:0;
+    right:0;
     margin:0 auto;
-       width:250px;
-   height:60px;
+       width:280px;
+   height:70px;
     background-image:  url("../img/project-sheet-detail-images/upper-part.png");
-    background-size: cover;
+background-size: 100% 100%;
 }
