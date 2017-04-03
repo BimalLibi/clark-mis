@@ -124,7 +124,9 @@ window.app.engineerProjectSheet = (function ($) {
         $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
-            $('#scrollbar').slimScroll();
+            
+                $('#scrollbar').slimScroll();
+            
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
