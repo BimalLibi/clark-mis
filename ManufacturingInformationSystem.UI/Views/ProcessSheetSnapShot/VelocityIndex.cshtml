@@ -85,9 +85,9 @@
                         <div v-if="hvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.hvline.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.hvline.actual}}</span>
-                        </div>
+                        </div>                        
                     </div>
                 </div>
             </div>
@@ -147,7 +147,7 @@
                         <div v-if="lvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
-                        <div v-if="lvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
                     </div>
@@ -209,7 +209,7 @@
                         <div v-if="class3lineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
-                        <div v-if="class3lineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
                     </div>
@@ -296,7 +296,7 @@
                         <div v-if="hvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.hvline.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.hvline.actual}}</span>
                         </div>
                     </div>
@@ -358,7 +358,7 @@
                         <div v-if="lvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
-                        <div v-if="lvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
                     </div>
@@ -419,7 +419,7 @@
                         <div v-if="class3lineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
-                        <div v-if="class3lineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
                     </div>
