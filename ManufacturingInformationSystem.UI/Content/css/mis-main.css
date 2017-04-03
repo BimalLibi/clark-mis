@@ -577,10 +577,10 @@ header h1 {
     bottom: 48%;
     border-bottom: 3px solid rgba(250, 250, 250, 0.4);
 }/*for border*/
-.variant-option:hover{
+.variant-option:hover,
+.variant-option.active {
     background-image:url('../img/project-sheet-detail-images/Variant-option-hover.png');
 }/*hover of the tab image for the button*/
-
 
 
 /*.variant-option::after{
@@ -596,7 +596,8 @@ header h1 {
 .cbom{
 background-image:url('../img/project-sheet-detail-images/CBOM.png');
 }/*the tab image for the button*/
-.cbom:hover{
+.cbom:hover,
+.cbom.active {
 background-image:url('../img/project-sheet-detail-images/CBOM-hover.png');
 }/*hover of the tab image for the button*/
 .cbom::after {
@@ -611,7 +612,8 @@ background-image:url('../img/project-sheet-detail-images/CBOM-hover.png');
 .pick-list{
 background-image:url('../img/project-sheet-detail-images/pick-list.png');
 }/*the tab image for the button*/
-.pick-list:hover{
+.pick-list:hover,
+.pick-list.active{
 background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 }/*hover of the tab image for the button*/
 .pick-list::after{
@@ -625,7 +627,8 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 .support-files{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
 } /*for the support tab*/
-.support-files:hover{
+.support-files:hover,
+.support-files.active{
   background-image: url("../img/project-sheet-detail-images/Variant-option-hover.png");
 }/*hover for the support tab*/
 /***/
@@ -750,24 +753,30 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     height:2px;
     background:transparent;
 }
-.wrapper{
-        background-color:#ffffff,important!;
-  
-   
+.wrapper {
+  width:100%;
+  background-color: #ffffff;
+  border-radius: 5px;
+  display: inline-block;
 
-    border-radius:5px;
-}
+ }
+
 .division1{
-
-    display: inline-block;
-    background-image: url('../img/project-sheet-detail-images/clark-monster-vehicle.png');
-    height:100%;
+       display: inline-block;
+     height:100%;
     width:25%;
+ }
+ .division1 figure{
+           display: inline-block;
+ }
+.division1 img{
+    width:100%;
+    height:100%;
+vertical-align: middle;
 }
 .division2{
-    
-    display: inline-block;
     height:100%;
     width:75%;
+    display: inline-block;
     
 }

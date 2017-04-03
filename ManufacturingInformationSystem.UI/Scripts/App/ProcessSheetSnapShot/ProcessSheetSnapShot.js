@@ -738,23 +738,25 @@
 
     function CalculateRunRate(dailyGoals) {//all time are in hours
         var dailyHours = configs.DailyHours;
-        var minPerTruck = parseInt(dailyHours) / parseInt(dailyGoals);
+        var minPerTruck = parseFloat(dailyHours/dailyGoals);
         var shiftStartTime = configs.ShiftStartTime;
+        var shiftEndTime = parseFloat(shiftStartTime) +parseFloat(dailyHours);
+
         var today = new Date();
-        var currentTime = today.getHours();
-        var m = today.getMinutes();
-        var s = today.getSeconds();
 
-        console.log(currentTime, m, s);
-
+        var min = today.getMinutes()/60;
+        var sec = today.getSeconds() / (60 * 60);
+        var currentTime = today.getHours() + min + sec;
+        
         var lunchHours = configs.LunchPeriod;
-        var allowLunchHours = parseInt(currentTime) > parseInt(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
-        var timeHourElapsed = (parseInt(currentTime) - parseInt(shiftStartTime)) - parseInt(lunchHours);
+        var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
+        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(lunchHours);
+        if (currentTime > shiftEndTime) {
+            timeHourElapsed = shiftEndTime;
+        }
 
-
-
-
-        var runRate = currentTime > parseInt(shiftStartTime) ?Math.floor(parseInt(timeHourElapsed) / parseInt(minPerTruck)) : 0;
+        
+        var runRate = currentTime > parseFloat(shiftStartTime) ? Math.floor(parseFloat(timeHourElapsed) / parseFloat(minPerTruck)) : 0;
 
         return runRate;
 
