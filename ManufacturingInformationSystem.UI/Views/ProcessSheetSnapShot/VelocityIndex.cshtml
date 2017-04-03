@@ -21,8 +21,9 @@
     </div>
 
     <header class="clearfix">
-        <img class="logo" src="~/Content/img/logo-large.png" />
-        <h1 class="head-title">Planned <span class="text-white">Set</span> Goals</h1>
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        @*<h1 class="head-title">Planned <span class="text-white">Set</span> Goals</h1>*@
+        <h1 class="head-title">Daily Production Status</h1>
         <div class="right-content">
             <clock></clock>
         </div>
@@ -31,6 +32,15 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -56,6 +66,7 @@
                 </div>*@
 
             <div class="totals">
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -83,6 +94,15 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -108,6 +128,7 @@
                 </div>*@
 
             <div class="totals">
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -123,10 +144,10 @@
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                        <div v-if="lvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="lvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
                     </div>
@@ -135,6 +156,15 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -160,6 +190,7 @@
                 </div>*@
 
             <div class="totals">
+                <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -175,10 +206,10 @@
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                        <div v-if="class3lineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="class3lineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
                     </div>
@@ -198,8 +229,9 @@
         <img class="bg-6" src="~/Content/img/PlannedOfflineGoals/highlight-6.png" />
     </div>
     <header class="clearfix">
-        <img class="logo" src="~/Content/img/logo-large.png" />
-        <h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        @*<h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>*@
+        <h1 class="head-title">Daily Production Status</h1>
         <div class="right-content">
             <clock></clock>
         </div>
@@ -208,6 +240,15 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -234,6 +275,7 @@
 
 
             <div class="totals">
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -261,6 +303,15 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -286,6 +337,7 @@
                 </div>*@
 
             <div class="totals">
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -301,10 +353,10 @@
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                        <div v-if="lvlineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="lvlineVariance>=100" class="counts variance-ahead">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
                     </div>
@@ -313,6 +365,15 @@
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+            --><span>OFF</span><!--
+            --><span>INSP</span><!--
+            --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
                     <div class="card" style="transform: rotateX(0deg)">
@@ -337,6 +398,7 @@
                     </div>
                 </div>*@
             <div class="totals">
+                <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
@@ -352,10 +414,10 @@
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                        <div v-if="class3lineVariance<100" class="counts variance-behind">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
-                        <div v-if="hvlineVariance>100" class="counts variance-ahead">
+                        <div v-if="class3lineVariance>100" class="counts variance-ahead">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
                     </div>
@@ -375,7 +437,8 @@
         <img class="bg-6" src="~/Content/img/Rolling30Days/highlight-6.png" />
     </div>
     <header class="clearfix">
-        <img class="logo" src="~/Content/img/logo-large.png" />
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        <h1 class="main-head-title">PRODUCTION STATUS</h1>
         <h1 class="head-title"><current-month></current-month> <span class="text-white">Goals</span></h1>
         <div class="right-content">
             <clock></clock>
