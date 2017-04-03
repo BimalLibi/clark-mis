@@ -650,6 +650,10 @@ message-box .mb-container {
     min-height: 227px;
 }
 
-.project-sheet #table-list thead {
-    display: none;
-}
+/*.project-sheet #table-list thead {
+    height: 0;
+}*/
+
+/*.project-sheet #table-list thead .sorting_desc {
+    visibility: hidden;
+}*/

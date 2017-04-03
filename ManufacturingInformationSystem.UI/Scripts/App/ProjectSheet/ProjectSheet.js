@@ -484,6 +484,8 @@ window.app.projectSheet = (function ($) {
             }
         });
         tableStyles();
+
+        $('.project-sheet #table-list thead th .sorting_desc').removeClass('sorting_desc');
     },
     fnCreate = function (e) {
         e.preventDefault();

@@ -14,7 +14,7 @@
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
-            console.log("broadcast");
+            console.log("broadcast", plannedSetGoals, plannedOfflineGoals);
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
@@ -46,17 +46,17 @@
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
-                        //getPlannedOfflineGoals(), //PLANNED GOALS FOR SET AND PLANNED  ARE SAME ACHIVED GOALS ARE CALCULATED ON CLIENT SIDE SO ONLY ONE REQUEST
+                        getPlannedOfflineGoals(), //PLANNED GOALS FOR SET AND PLANNED  ARE SAME ACHIVED GOALS ARE CALCULATED ON CLIENT SIDE SO ONLY ONE REQUEST
                         //getMonthlySetGoals(),
                         getMonthlyOfflineGoals(),
                         GetAllProcessStage(),
                         GetConfigurations()
-                    ).then(function (setGoalsResp/*, offlineGoalsResp, monthlySetGoalsResp*/, monthlyOfflineGoalsResp, processStageResp, configsResp) {
+                    ).then(function (setGoalsResp, offlineGoalsResp/*, monthlySetGoalsResp*/, monthlyOfflineGoalsResp, processStageResp, configsResp) {
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
                         if (setGoalsResp[0].success) {
-                            offlineGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
+                            offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
                         if (/*monthlySetGoalsResp[0].success &&*/ monthlyOfflineGoalsResp[0].success) {
                             monthGoals = loadMonthGoals(monthlyOfflineGoalsResp[0].data
