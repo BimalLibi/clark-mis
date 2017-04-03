@@ -25,24 +25,36 @@ window.app.engineerProjectSheet = (function ($) {
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
             fnGetData(url, projectSheetId);
+            $('.table-pickList').slimScroll({
+                height: 'auto'
+            });
         });
         $(document).on('click', '#refreshCBOM', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
             fnGetData(url, projectSheetId);
+            $('.table-CBOM').slimScroll({
+                height: 'auto'
+            });
         });
         $(document).on('click', '#refreshVariantOption', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
             fnGetData(url, projectSheetId);
+            $('.table-variantOption').slimScroll({
+                height: 'auto'
+            });
         });
         $(document).on('click', '#refreshSupportList', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
             fnGetData(url, projectSheetId);
+            $('.table-supportFile').slimScroll({
+                height: 'auto'
+            });
         });
     },
     ajaxLoader = function () {
@@ -83,12 +95,24 @@ window.app.engineerProjectSheet = (function ($) {
 
         if (detailOption == "Variant Option") {
             url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
+            $('.table-variantOption').slimScroll({
+                height: 'auto'
+            });
         } else if (detailOption == "CBOM") {
             url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
+            $('.table-CBOM').slimScroll({
+                height: 'auto'
+            });
         } else if (detailOption == "Pick List") {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
+            $('.table-pickList').slimScroll({
+                height: 'auto'
+            });
         } else if (detailOption == "Support Files") {
             url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
+            $('.table-supportFile').slimScroll({
+                height: 'auto'
+            });
         }
 
         fnGetData(url, projectSheetId);
