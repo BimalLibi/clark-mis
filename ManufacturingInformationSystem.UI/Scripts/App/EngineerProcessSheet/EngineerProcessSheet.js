@@ -157,8 +157,19 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
-        $('#detail-planned-goals').find('#projectSheetData').html('');
-        $('#detail-planned-goals').find('#projectSheetData').html(projectNumber);
+        $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
+            $('#detail-planned-goals').find('#projectSheetData').html('');
+            $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" +projectNumber);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
     },
@@ -208,8 +219,19 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
-        $('#detail-planned-goals').find('#projectSheetData').html('');
-        $('#detail-planned-goals').find('#projectSheetData').html(projectNumber);
+        $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
+            $('#detail-planned-goals').find('#projectSheetData').html('');
+            $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" + projectNumber);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
     };

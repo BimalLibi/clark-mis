@@ -47,6 +47,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var data = _engineerProjectSheetDetailService.GetRelevantPickListByProjectSheet(projectSheetId);
             return View("_PickList", data);
         }
+        public JsonResult GetTruckFamilyName(string projectSheetId)
+        {
+            var truckFamilyName = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectSheetId).Select(x => x.TruckModel.Caption).FirstOrDefault().Trim();
+            return Json(new { data = truckFamilyName }, JsonRequestBehavior.AllowGet);
+        }
+
         public ActionResult GetSupportListByProjectSheet(string projectSheetId)
         {
             var filesAndFoldersList = new List<DirectoryBrowsingModel>();
@@ -62,8 +68,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             return View("_SupportList", data);
         }
-
-
 
         private List<DirectoryBrowsingModel> GetDirectoryInfo(string truckFamilyName, string location)
         {
