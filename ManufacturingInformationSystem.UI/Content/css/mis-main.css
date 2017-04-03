@@ -755,9 +755,11 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 }
 .wrapper {
   width:100%;
+  height:100%;
   background-color: #ffffff;
   border-radius: 5px;
   display: inline-block;
+  margin:20px;
 
  }
 
@@ -765,9 +767,12 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
        display: inline-block;
      height:100%;
     width:25%;
+      margin:20px;
  }
  .division1 figure{
-           display: inline-block;
+    display: inline-block;
+    height:100%;
+    width:25%;
  }
 .division1 img{
     width:100%;
@@ -776,7 +781,7 @@ vertical-align: middle;
 }
 .division2{
     height:100%;
-    width:75%;
-    display: inline-block;
+    width:60%;
+     margin:-200px;
     
 }

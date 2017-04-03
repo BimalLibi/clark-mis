@@ -49,10 +49,15 @@
                         <div class="row-group">
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
-                                    <div class="form-group">
+                                    <div class="col-sm-4">
                                         <label for="configNumberOfDays">@*Number of Days :*@ <span class="error"> No. of days to populate planned offline days</span></label>
-                                        <input type="text" id="configNumberOfDays" value="@ViewBag.NumberOfDays" />
                                     </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <input type="text" id="configNumberOfDays" class="form-control" value="@ViewBag.NumberOfDays" />
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -62,10 +67,16 @@
                         <div class="row-group">
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
-                                    <div class="form-group">
+                                    <div class="col-sm-4">
                                         <label for="configNumberOfDays">@*Number of Days :*@ <span class="error"> No. of days to populate planned offline days</span></label>
-                                        <input type="text" id="configNumberOfDays" value="@ViewBag.NumberOfDays" disabled />
+
                                     </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            <input type="text" id="configNumberOfDays" class="form-control" value="@ViewBag.NumberOfDays" disabled />
+                                        </div>
+                                    </div>
+                           
                                 </div>
                             </div>
                         </div>

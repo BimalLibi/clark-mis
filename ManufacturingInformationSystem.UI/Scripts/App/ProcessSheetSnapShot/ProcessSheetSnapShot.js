@@ -752,7 +752,7 @@
         var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
         var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(lunchHours);
         if (currentTime > shiftEndTime) {
-            timeHourElapsed = shiftEndTime;
+            currentTime = shiftEndTime;
         }
 
         

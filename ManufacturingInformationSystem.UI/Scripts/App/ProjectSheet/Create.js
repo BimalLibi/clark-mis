@@ -142,18 +142,20 @@ window.app.ProjectSheetCreate = (function ($) {
         });
         if (new Date($('#PlannedSetDate').val()) > new Date($('#PlannedOfflineDate').val())) {
             errorBox("Planned Offline date cannot be less than planned set date");
-            return;
+            return false;
         }
 
         if (new Date($('#PlannedSetDate').val()).getDay() == 6 || new Date($('#PlannedSetDate').val()).getDay() == 0) {
             errorBox("Date selected for Planned Set date is a holiday. Please select another date.");
-            return;
+            return false;
         };
 
         if (new Date($('#PlannedOfflineDate').val()).getDay() == 6 || new Date($('#PlannedOfflineDate').val()).getDay() == 0) {
             errorBox("Date selected for Planned Offline date is a holiday. Please select another date.");
-            return;
+            return false;
         }
+
+        return true;
     },
     fnSave = function (e) {
         e.preventDefault();
@@ -163,7 +165,9 @@ window.app.ProjectSheetCreate = (function ($) {
             return;
         }
 
-        validatePlannedDate();
+        if (!validatePlannedDate()) {
+            return;
+        };
         $.ajax({
             type: 'POST',
             url: '/ProjectSheet/Save',
