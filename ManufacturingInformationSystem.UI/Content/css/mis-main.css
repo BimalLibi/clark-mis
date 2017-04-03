@@ -654,7 +654,7 @@ table.gradient {
   color: rgb(255, 255, 255);
   font-family: "Rajdhani";
   text-transform: uppercase;
-    border-left: 5px solid #000000;
+
   font-size: 14px;
   font-weight:500;
   text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
@@ -810,4 +810,13 @@ vertical-align: middle;
   left: 1485.86px;
   top: 914.855px;
   z-index: 239;
+}
+.header-gradient{
+    position: absolute;
+    top:0;
+    margin:0 auto;
+       width:250px;
+   height:60px;
+    background-image:  url("../img/project-sheet-detail-images/upper-part.png");
+    background-size: cover;
 }

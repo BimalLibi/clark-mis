@@ -740,7 +740,7 @@
         var dailyHours = configs.DailyHours;
         var minPerTruck = parseFloat(dailyHours/dailyGoals);
         var shiftStartTime = configs.ShiftStartTime;
-        var shiftEndTime = parseFloat(shiftStartTime) +parseFloat(dailyHours);
+        var shiftEndTime = parseFloat(shiftStartTime) + parseFloat(dailyHours) + parseFloat(configs.LunchPeriod);
 
         var today = new Date();
 
@@ -749,11 +749,11 @@
         var currentTime = today.getHours() + min + sec;
         
         var lunchHours = configs.LunchPeriod;
-        var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
+        var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? lunchHours : 0;
         if (currentTime > shiftEndTime) {
             currentTime = shiftEndTime;
         }
-        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(lunchHours);
+        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(allowLunchHours);
         var runRate = currentTime > parseFloat(shiftStartTime) ? Math.floor(parseFloat(timeHourElapsed) / parseFloat(minPerTruck)) : 0;
 
         return runRate;
@@ -762,15 +762,24 @@
 
     function CalulateAchievedGoals(assemblyline, station) {
         var achievedGoals = 0;
-        var setStationSeqNumber = processStages.filter(function (el) {
+        var setStationSeqNumber = 0;
+            processStages.filter(function (el) {
             return el.Name == "Set Station";
         })[0].SequenceNumber;//
 
         var arr = [];
         if (station == "Set Station") {
+
+            setStationSeqNumber =processStages.filter(function (el) {
+                return el.Name == "Set Station";
+            })[0].SequenceNumber;//
+
             arr = setGoals;
         }
-        if (station == "Offline Station") {
+        else if (station == "Offline Station") {
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Offline Station";
+            })[0].SequenceNumber;//
             arr = offlineGoals;
         }
 
