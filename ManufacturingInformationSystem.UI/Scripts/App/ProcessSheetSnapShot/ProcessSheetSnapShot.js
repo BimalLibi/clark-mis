@@ -750,12 +750,10 @@
         
         var lunchHours = configs.LunchPeriod;
         var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? configs.AllowLunchPeriodHrs : 0;
-        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(lunchHours);
         if (currentTime > shiftEndTime) {
             currentTime = shiftEndTime;
         }
-
-        
+        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(lunchHours);
         var runRate = currentTime > parseFloat(shiftStartTime) ? Math.floor(parseFloat(timeHourElapsed) / parseFloat(minPerTruck)) : 0;
 
         return runRate;
