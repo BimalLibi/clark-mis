@@ -25,36 +25,24 @@ window.app.engineerProjectSheet = (function ($) {
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
             fnGetData(url, projectSheetId);
-            $('.table-pickList').slimScroll({
-                height: 'auto'
-            });
         });
         $(document).on('click', '#refreshCBOM', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
             fnGetData(url, projectSheetId);
-            $('.table-CBOM').slimScroll({
-                height: 'auto'
-            });
         });
         $(document).on('click', '#refreshVariantOption', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
             fnGetData(url, projectSheetId);
-            $('.table-variantOption').slimScroll({
-                height: 'auto'
-            });
         });
         $(document).on('click', '#refreshSupportList', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
             fnGetData(url, projectSheetId);
-            $('.table-supportFile').slimScroll({
-                height: 'auto'
-            });
         });
     },
     ajaxLoader = function () {
@@ -95,24 +83,28 @@ window.app.engineerProjectSheet = (function ($) {
 
         if (detailOption == "Variant Option") {
             url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
-            $('.table-variantOption').slimScroll({
-                height: 'auto'
-            });
+            $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).addClass('active');
         } else if (detailOption == "CBOM") {
             url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
-            $('.table-CBOM').slimScroll({
-                height: 'auto'
-            });
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).addClass('active');
         } else if (detailOption == "Pick List") {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
-            $('.table-pickList').slimScroll({
-                height: 'auto'
-            });
+            $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).addClass('active');
         } else if (detailOption == "Support Files") {
             url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
-            $('.table-supportFile').slimScroll({
-                height: 'auto'
-            });
+            $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).addClass('active');
         }
 
         fnGetData(url, projectSheetId);
@@ -132,6 +124,7 @@ window.app.engineerProjectSheet = (function ($) {
         $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
+            $('#scrollbar').slimScroll();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
