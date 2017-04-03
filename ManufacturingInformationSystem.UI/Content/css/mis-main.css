@@ -668,7 +668,7 @@ table thead {
 } /*for removing default white color */
  table.table thead tr th {
   border-bottom-width: 0;
-  padding: 20px 16px;
+  padding: 20px 18px;
   text-align: left;
   vertical-align: middle;
   font-size:14px;
@@ -699,12 +699,15 @@ table.table2{
 */
 
 .table2 td {
+      width:20%;
       margin:0 0 0 20px;
     padding:15px;
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
     border-left: 20px solid #000000;
     font-size: 12px;
-    width:20%;
+      font-family: "Rajdhani";
+  text-transform: capitalize;
+  
 } /*for the individual cell of body table*/
 table.table2 tbody tr td {
   padding: 24px 15px;
