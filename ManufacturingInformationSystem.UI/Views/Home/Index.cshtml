@@ -9,17 +9,63 @@
     <li class="active">Dashboard</li>
 </ul>
 }
-<div class="row dashboard-item-wrapper">
-   @* @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECR"))
-    {
-        <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
-            <a class="fixHeight" href="/ECR/Index">
-                <img class="dashboard-icon" src="../../Content/img/dashboard-icons/Engineering-change-request.svg" alt="">
-                <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/Engineering-change-request-hover.svg" alt="">
-                <h2 class="text-muted text-uppercase m-b-20">Engineering Change Request</h2>
-            </a>
+<div class="row">
+    <div class="col-md-3" style="float: right;">
+        <div class="widget widget-danger widget-padding-sm">
+            <div class="widget-big-int plugin-clock">00:00</div>
+            <div class="widget-subtitle plugin-date">Loading...</div>
+            <div class="widget-controls">
+                @*<a href="#" class="widget-control-right widget-remove" data-toggle="tooltip" data-placement="left" title="Remove Widget"><span class="fa fa-times"></span></a>*@
+            </div>
+            @*<div class="widget-buttons widget-c3">
+                    <div class="col">
+                        <a href="#"><span class="fa fa-clock-o"></span></a>
+                    </div>
+                    <div class="col">
+                        <a href="#"><span class="fa fa-bell"></span></a>
+                    </div>
+                    <div class="col">
+                        <a href="#"><span class="fa fa-calendar"></span></a>
+                    </div>
+                </div>*@
         </div>
-    }*@
-    
     </div>
-<!-- end row -->
+</div>
+
+<div class="row dashboard-item-wrapper">
+    @* @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ECR"))
+        {
+            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4 col-xl-3">
+                <a class="fixHeight" href="/ECR/Index">
+                    <img class="dashboard-icon" src="../../Content/img/dashboard-icons/Engineering-change-request.svg" alt="">
+                    <img class="dashboard-icon-hover" src="../../Content/img/dashboard-icons/Engineering-change-request-hover.svg" alt="">
+                    <h2 class="text-muted text-uppercase m-b-20">Engineering Change Request</h2>
+                </a>
+            </div>
+        }*@
+
+</div>
+
+<div class="card-box clearfix">
+    <div class="row">
+        <div class="col-sm-6 intro">
+            <p>Welcome to CLARK Manufacturing Information System.</p>
+        </div>
+
+        @*<div class="dashboard-slider">
+            <ul id="image-gallery" class="gallery list-unstyled cS-hidden">
+                <li data-thumb="/Content/img/parts-content-banner/Louisville.jpg"> <img src="/Content/img/parts-content-banner/Louisville.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/leaf-chain.jpg"> <img src="/Content/img/parts-content-banner/leaf-chain.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/lpg-gas.jpg"> <img src="/Content/img/parts-content-banner/lpg-gas.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/oils.jpg"> <img src="/Content/img/parts-content-banner/oils.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/pain-decals.jpg"> <img src="/Content/img/parts-content-banner/pain-decals.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/rain-cap.jpg"> <img src="/Content/img/parts-content-banner/rain-cap.jpg" /> </li>
+                <li data-thumb="/Content/img/parts-content-banner/tires.jpg"> <img src="/Content/img/parts-content-banner/tires.jpg" /> </li>
+            </ul>
+            </div>*@
+        <div class="col-sm-6 dashboard-img">
+            <img src="~/Content/img/c-25-2017.png" alt="" class="img-responsive" />
+        </div>
+    </div>
+</div>
+    <!-- end row -->
