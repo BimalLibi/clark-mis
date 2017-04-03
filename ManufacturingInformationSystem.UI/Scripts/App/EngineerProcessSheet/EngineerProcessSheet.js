@@ -157,6 +157,8 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
+        $('#detail-planned-goals').find('#projectSheetData').html('');
+        $('#detail-planned-goals').find('#projectSheetData').html(projectNumber);
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
     },
@@ -206,6 +208,8 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
+        $('#detail-planned-goals').find('#projectSheetData').html('');
+        $('#detail-planned-goals').find('#projectSheetData').html(projectNumber);
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
     };
