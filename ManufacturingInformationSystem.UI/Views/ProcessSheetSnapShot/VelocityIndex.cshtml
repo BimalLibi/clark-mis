@@ -440,8 +440,10 @@
     </div>
     <header class="clearfix">
         <img class="logo" src="~/Content/img/clark-100-years.png" />
-        <h1 class="main-head-title">PRODUCTION STATUS</h1>
-        <h1 class="head-title"><current-month></current-month> <span class="text-white">Goals</span></h1>
+        <div class="multi-header">
+            <h1 class="main-head-title">PRODUCTION STATUS</h1>
+            <div class="head-title"><current-month></current-month> <span class="text-white">Goals</span></div>
+        </div>
         <div class="right-content">
             <clock></clock>
         </div>
@@ -525,7 +527,7 @@
             </div>
         </section>*@
 
-        <table style="color:#fff;">
+        <table class="table-monthly-goals">
             <thead>
                 <tr>
                     <th>ASSEMBlY LINE</th>
@@ -539,24 +541,24 @@
             <tbody>
                 <tr>
                     <td>HIGH VOLUME</td>
-                    <td>{{productionGoalHV}}</td>
-                    <td>{{MTDPlanHV}}</td>
-                    <td>{{MTDActualHV}}</td>
-                    <td>{{VarianceToPlanHV}}</td>
+                    <td><span class="full-shadow-blue">{{productionGoalHV}}</span></td>
+                    <td><span class="mini-shadow-blue">{{MTDPlanHV}}</span></td>
+                    <td><span class="dashed-border">{{MTDActualHV}}</span></td>
+                    <td><span class="full-shadow-green">{{VarianceToPlanHV}}</span></td>
                 </tr>
                 <tr>
                     <td>LOW VOLUME</td>
-                    <td>{{productionGoalLV}}</td>
-                    <td>{{MTDPlanLV}}</td>
-                    <td>{{MTDActualLV}}</td>
-                    <td>{{VarianceToPlanLV}}</td>
+                    <td><span class="full-shadow-blue">{{productionGoalLV}}</span></td>
+                    <td><span class="mini-shadow-blue">{{MTDPlanLV}}</span></td>
+                    <td><span class="dashed-border">{{MTDActualLV}}</span></td>
+                    <td><span class="full-shadow-green">{{VarianceToPlanLV}}</span></td>
                 </tr>
                 <tr>
                     <td>Class</td>
-                    <td>{{productionGoalclass3}}</td>
-                    <td>{{MTDPlanclass3}}</td>
-                    <td>{{MTDActualclass3}}</td>
-                    <td>{{VarianceToPlanclass3}}</td>
+                    <td><span class="full-shadow-blue">{{productionGoalclass3}}</span></td>
+                    <td><span class="mini-shadow-blue">{{MTDPlanclass3}}</span></td>
+                    <td><span class="dashed-border">{{MTDActualclass3}}</span></td>
+                    <td><span class="full-shadow-green">{{VarianceToPlanclass3}}</span></td>
                 </tr>
             </tbody>
         </table>
