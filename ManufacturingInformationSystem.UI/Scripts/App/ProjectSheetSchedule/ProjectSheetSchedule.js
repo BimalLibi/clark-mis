@@ -77,9 +77,7 @@ window.app.ProjectSheetSchedule = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            swal({
-                text: "Please select atleast one project to import"
-            });
+            errorBox("Please select atleast one project to import");
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -94,15 +92,15 @@ window.app.ProjectSheetSchedule = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            selectedRowIndex = [];
-            refreshGrid();
-            swal({
-                text: response.message
-            });
+            if (response.success) {
+                selectedRowIndex = [];
+                refreshGrid();
+                successBox(response.message);
+            } else {
+                errorBox(response.message);
+            }
         }).fail(function (response) {
-            swal({
-                text: response.message
-            });
+            errorBox(response.message);
         });
     },
     tableStyles = function () {

@@ -163,13 +163,6 @@ window.app.userManagement = (function ($) {
                 message = response.message;
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
                 notification(message, title);
-                //swal({
-                //    text: message,
-                //    showCancelButton: false,
-                //    confirmButtonClass: buttonClass,
-                //    confirmButtonText: 'Ok',
-                //    closeOnConfirm: response
-                //});
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
                 notification(message, "error");
@@ -211,22 +204,9 @@ window.app.userManagement = (function ($) {
             message = response.message;
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             notification(message, title);
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             notification(message, "error");
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
     },

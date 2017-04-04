@@ -82,9 +82,6 @@ window.app.ImportProject = (function ($) {
         e.preventDefault();
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
-            //swal({
-            //    text: "Please select atleast one project to import"
-            //});
             warningBox("<p>Please select atleast one project to import.</p>")
             return;
         }
@@ -109,9 +106,6 @@ window.app.ImportProject = (function ($) {
             }
         }).fail(function (response) {
             errorBox(response.message);
-            //swal({
-            //    text: response.message
-            //});
         });
     },
     tableStyles = function () {
