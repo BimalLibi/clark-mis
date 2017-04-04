@@ -169,7 +169,7 @@ header h1 {
 }
 .status-head span {
     display: inline-block;
-    margin: 0 1vh 0 0;
+    margin: 0 1.6vh 0 0;
 }
 .listing-wrapper {
     width: 33.33%;
@@ -385,205 +385,119 @@ header h1 {
 #monthly-goals header {
     background-color: transparent;
 }
-#monthly-goals h1 {
-    color: rgb(195, 214, 0);
-}
-#monthly-goals .hero-section {
-    padding: 0 7%;
-}
-.set-goals {
-    position: relative;
-    z-index: 2;
-}
-.section-title {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    color: rgb(255, 255, 255);
-    font-size: 6vh;
-    font-weight: 700;
-}
-.section-title.top {
-    bottom: auto;
-    top: 0;
-}
-.section-title span {
-    display: block;
-    line-height: 80px;
-}
-.goals-reviews {
-    width: calc(100% - 36%);
-    display: block;
-    margin: 0 auto;
-}
-.goals-reviews .HV-goals,
-.goals-reviews .LV-goals,
-.goals-reviews .CL3-goals {
-    width: 33.33%;
-    position: relative;
-    padding: 0 3vh 0 0;
-    float: left;
-}
-.goals-reviews div img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-.goals-counts {
-    width: 90%;
-    position: absolute;
-    left: 0;
-    top: 26%;
-    padding: 0 12%;
-}
-.goals-counts span {
+.multi-header {
     display: inline-block;
-    color: rgb(255, 255, 255);
-    font-size: 7vh;
-    font-weight: 700;
-    line-height: 73%;
-    text-shadow: 0 12px 13px rgb(18, 25, 24);
-}
-.goals-completed,
-.goals-pending {
-    width: 50%;
-    float: left;
-}
-.goals-completed {
-    position: relative;
-    padding: 0 0 10% 0;
-    text-align: left;
-}
-.goals-counts span.total-goals {
-    font-size: 10vh;
-}
-.goals-completed:after {
-    width: .7vh;
-    height: 100%;
-    content: "";
-    background-color: #fff;
     position: absolute;
-    right: -.6vh;
-    top: 0;
-}
-.goals-pending {
-    text-align: right;
-}
-.total-goals {
-    width: 100%;
-    position: relative;
-    padding: 10% 0 0;
+    top: 40%;
+    left: 50%;
+    padding: 0 2%;
     text-align: center;
-}
-.total-goals::before {
-    width: 70%;
-    height: .7vh;
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    background-color: rgb(255, 255, 255);
-    -webkit-transform: translateX(-50%);
-    -moz-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    -o-transform: translateX(-50%);
-    transform: translateX(-50%);
-}
-.seprator {
-    width: 100%;
-    height: 15px;
-    display: block;
-    position: relative;
-    margin: 5vh 0;
-    background-color: rgb(195, 214, 0);
-}
-.seprator:before,
-.seprator:after {
-    width: 125px;
-    height: 95px;
-    content: "";
-    position: absolute;
-    top: 50%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    -webkit-transform: translateY(-50%);
-    -moz-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    -o-transform: translateY(-50%);
-    transform: translateY(-50%);
-}
-.seprator:before {
-    background-image: url("../img/Rolling30Days/green-ellipse-left.svg");
-    left: -110px;
-}
-.seprator:after {
-    background-image: url("../img/Rolling30Days/green-ellipse-right.svg");
-    right: -110px;
-}
-.seprator-title-wrap {
-    width: calc(100% - 36%);
-    position: absolute;
-    left: 50%;
-    top: 50%;
+    vertical-align: middle;
     -webkit-transform: translate(-50%, -50%);
     -moz-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
     -o-transform: translate(-50%, -50%);
-    transform: translateX(-50%, -50%);
+    transform: translate(-50%, -50%);
 }
-.seprator-titles {
-    width: 33.33%;
+#monthly-goals h1 {
     position: relative;
-    padding: 0 3.5% 0 0;
-    float: left;
+    top: auto;
+    left: auto;
+    padding: 0;
+    color: rgb(216, 216, 216);
+    font-size: 3vh;
+    -webkit-transform: translate(0 , 0);
+    -ms-transform: translate(0 , 0);
+    -o-transform: translate(0 , 0);
+    -moz-transform: translate(0 , 0);
+    transform: translate(0 , 0);
+}
+#monthly-goals .head-title {
+    display: block;
+    margin: 0.5vh 0 0;
+    padding: 1vh;
+    border: 1px solid rgb(0, 0, 0);
+    background: rgb(12,13,13);
+    background: -moz-linear-gradient(top, rgb(12,13,13) 0%, rgb(23,23,24) 100%);
+    background: -webkit-linear-gradient(top, rgb(12,13,13) 0%,rgb(23,23,24) 100%);
+    background: linear-gradient(to bottom, rgb(12,13,13) 0%,rgb(23,23,24) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#0c0d0d', endColorstr='#171718',GradientType=0 );
+    color: rgb(171, 244, 255);
+    font-size: 3vh;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.table-monthly-goals {
+  width: 100%;
+}
+.table-monthly-goals thead {
+    background: rgb(37,37,39);
+    background: -moz-linear-gradient(top, rgb(37,37,39) 0%, rgb(18,19,19) 100%);
+    background: -webkit-linear-gradient(top, rgb(37,37,39) 0%,rgb(18,19,19) 100%);
+    background: linear-gradient(to bottom, rgb(37,37,39) 0%,rgb(18,19,19) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#252527', endColorstr='#121313',GradientType=0 );
+    border-top: 1px solid rgb(0, 0, 0);
+    border-bottom: 1px solid rgb(0, 0, 0);
+    color: rgb(101, 207, 253);
+    font-size: 2vh;
+    font-weight: 600;
+}
+.table-monthly-goals thead tr th {
+    padding: 1vh;
     text-align: center;
 }
-.hexagon {
-    width: 50%;
-    display: inline-block;
-    padding: 0.58vh 0 0;
-    position: relative;
-    background-image: url(../img/icon-hexagon.png);
-    background-size: 13.23vh 6vh;
-    background-repeat: no-repeat;
-    color: rgb(0, 0, 0);
-    font-size: 5.2vh;
-    font-weight: 700;
+.table-monthly-goals thead tr th:first-child {
+    text-align: right;
 }
-/*.hexagon::before, 
-.hexagon::after {
-    width: 0;
-    content: "";
-    position: absolute;
-    top: 0;
-    border-bottom: 2.9vh solid rgba(0, 0, 0, 0);
-    border-top: 2.9vh solid rgba(0, 0, 0, 0);
+.table-monthly-goals tbody tr {
+    border-width: 1px 0 1px 2px;
+    border-color: #393939 transparent #000 #393939;
+    border-style: solid;
+    box-shadow: 0 1px 5px 0 rgb(30, 41, 59);
+    background: rgb(36,36,36);
+    background: -moz-linear-gradient(top, rgb(36,36,36) 0%, rgb(34,34,34) 100%);
+    background: -webkit-linear-gradient(top, rgb(36,36,36) 0%,rgb(34,34,34) 100%);
+    background: linear-gradient(to bottom, rgb(36,36,36) 0%,rgb(34,34,34) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#242424', endColorstr='#222222',GradientType=0 );
+    color: rgb(171, 244, 255);
 }
-.hexagon::before {
-    left: -2.8vh;
-    border-right: 2.9vh solid rgb(255, 255, 255);
+.table-monthly-goals tbody tr:last-child {
+    box-shadow: none;
 }
-.hexagon::after {
-    width: 0;
-    right: -2.8vh;
-    border-left: 2.9vh solid rgb(255, 255, 255);
-}*/
-.connector {
-    width: 25px;
-    height: 100%;
-    display: block;
-    position: absolute;
-    left: 45%;
-    bottom: 100%;
-    -webkit-transform: translateX(-50%);
-    -moz-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    -o-transform: translateX(-50%);
-    transform: translateX(-50%);
+.table-monthly-goals tbody tr td {
+    padding: 1vh;
+    font-size: 2vh;
+    font-weight: 600;
+    vertical-align: middle;
+    text-align: center;
 }
-.connector.bottom {
-    top: 100%;
-    bottom: auto;
+.table-monthly-goals tbody tr td:first-child {
+    text-align: right;
+}
+.table-monthly-goals tr td span {
+    width: 8vh;
+    height: 8vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    font-size: 3vh;
+}
+.table-monthly-goals tr td:last-child span {
+    font-size: 2vh;
+}
+.full-shadow-blue {
+    box-shadow: 0 0 1.5vh 9px rgb(35, 129, 187) inset,0 0 6px 0 rgba(0,0,0,.3);
+}
+.mini-shadow-blue {
+    box-shadow: 0 0 10px 0px rgb(35, 129, 187) inset, 0 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.full-shadow-green {
+    box-shadow: 0 0 1.5vh 9px rgb(45, 183, 35) inset, 0 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.dashed-border {
+   
 }
 /*===================== End Rolling 30 Days =====================*/
 

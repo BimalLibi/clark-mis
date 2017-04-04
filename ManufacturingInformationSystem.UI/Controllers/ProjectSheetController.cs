@@ -74,7 +74,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null,string keyword=null)
         {
-             _projectSheetService.ImportProjectSheetDataFromExcel();
+            // _projectSheetService.ImportProjectSheetDataFromExcel();
 
 
             param.sEcho = Request.Params["draw"];
