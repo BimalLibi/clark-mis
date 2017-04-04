@@ -151,17 +151,6 @@ window.app.userCreate = (function ($) {
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             $('#loadingDiv').hide();
             notification(message, title);
-            //swal({
-            //    text: message,                
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //}).then(function (isConfirm) {
-            //    if (response.success) {
-            //        window.location.href = "/UserManagement/Index";
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             notification(message, "error");
@@ -215,18 +204,6 @@ window.app.userCreate = (function ($) {
             
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             notification(message, title);
-
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //}).then(function (isConfirm) {
-            //    if (response.success) {
-            //        window.location.href = "/UserManagement/Index";
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             notification(message, "error");

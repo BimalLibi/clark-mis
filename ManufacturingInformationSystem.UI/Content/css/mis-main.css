@@ -500,7 +500,7 @@ header h1 {
 
 /*project-sheet-detail*/
 /*project-sheet-detail*/
-.table-wrapper{
+.main-wrapper{
     height:100%;
     width:100%;
     position:relative;
@@ -530,31 +530,12 @@ header h1 {
 .detail-tab{
     
 }
-/*begins  the hovering button tab1*/
-/*.btn-details {
-    height:70px;
-  background-color: transparent;
- 
-  background-repeat: no-repeat;
-  background-size: 98% auto;
-  border: medium none;
-  border-radius: 50px;
-  color: rgb(255, 255, 255);
-  font-family: "Rajdhani";
-  font-size: 30px;
-  font-weight: bold;
-  margin: 0 50px 0 0;
-  padding: 10px 32px;
-  position: relative;
-  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
-  z-index: 999;
-}*/
 .btn-details {
-     height: 50px;
+  height: 50px;
   margin: 156px 22px 20px 0;
   padding: 6px 32px;
   position: relative;
-    background-image:url('../img/project-sheet-detail-images/Variant-option.png');
+  background-image:url('../img/project-sheet-detail-images/Variant-option.png');
   background-color: transparent;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -582,17 +563,6 @@ header h1 {
 .variant-option.active {
     background-image:url('../img/project-sheet-detail-images/Variant-option-hover.png');
 }/*hover of the tab image for the button*/
-
-
-/*.variant-option::after{
-    content:'';
-    width:25px;
-    position: absolute;
-    bottom:45%;
-    right:-25px;
-    border-bottom:3px solid rgba(250,250,250,0.4);
-}*/
-
 /*for the hovering button tab1 end*/
 .cbom{
 background-image:url('../img/project-sheet-detail-images/CBOM.png');
@@ -643,9 +613,7 @@ table.gradient {
     border-collapse:collapse;
     width: 100%;
 }/*for the table part header*/
-/*.gradient tr {
-  height: 26px;
-}*/
+
 .gradient th {
 
   height: 26px;
@@ -667,16 +635,33 @@ table thead {
     background:none;
 } /*for removing default white color */
  table.table thead tr th {
+  position: relative;
   border-bottom-width: 0;
   padding: 20px 18px;
   text-align: left;
   vertical-align: middle;
   font-size:14px;
+    border-left:1px solid rgba(250,250,250,0.2);
 
 } /*for the header table*/
+table.table thead tr th:first-child {
+   border-left:none;
+}
+table.table thead tr th::after {
+  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+  content: "";
+  height: 100%;
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 1px;
+}
+table.table thead tr th:last-child::after {
+    display: none;
+}
 /****Gradient Table End for header***/
 .table2{
-    height: 250px;
+    height: 100%;
     overflow: hidden;
 } /*for the scrolling table*/
 table.table2{
@@ -699,19 +684,16 @@ table.table2{
 */
 
 .table2 td {
-      width:20%;
-      margin:0 0 0 20px;
+    width:20%;
+    margin:0 0 0 20px;
     padding:15px;
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
-    border-left: 20px solid #000000;
     font-size: 12px;
-      font-family: "Rajdhani";
-  text-transform: capitalize;
+    font-family: "Rajdhani";
+    text-transform: capitalize;
   
 } /*for the individual cell of body table*/
-table.table2 tbody tr td {
-  padding: 24px 15px;
-} 
+
 .table2 td:first-child {
     border-left: 0 none;
     border-radius: 5px 0 0 5px;
@@ -720,7 +702,6 @@ table.table2 tbody tr td {
 .table2 td:last-child {
     border-radius: 0 5px 5px 0;
 }/*for radius*/
-
 .table2 #table-list-role thead,
 #table-list thead,
 #tblComments thead,
@@ -735,10 +716,30 @@ table tbody {
   background-color: transparent;
 }/*for removing extra background and the border*/
 
-.table2 table.table tbody tr td {
-  padding: 20px 34px;
+
+    
+/*for the text on td*/
+.table2 table.table tbody tr td{
+    padding: 20px 20px 20px 10px;
   text-align: left;
-}/*for the text*/
+    border-left:1px solid rgba(250,250,250,0.2);
+    position: relative;
+ }
+.table2 table.table tbody tr td:first-child{
+    border-left: 0 none;
+  }
+.table2 table.table tbody tr td::after {
+  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+  content: "";
+  height: 100%;
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 1px;
+}
+.table2 table.table tbody tr td:last-child::after {
+   box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+}
 .option1{
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(39, 169, 244) 0%, rgb(35, 146, 211) 50%, rgb(9, 125, 193) 50%, rgb(5, 104, 163) 100%) no-repeat scroll 0 0 / 100% 64px;
   } /*for the gradient border*/
@@ -764,21 +765,19 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     height:2px;
     background:transparent;
 }
-.wrapper {
+.wrapper1 {
   width:100%;
   height:360px;
   background-color: #eeeeee;
   border-radius: 5px;
   display: inline-block;
-  
-
- }
+  }
 
 .division1{
-       display: inline-block;
-     height:50%;
+    display: inline-block;
+    height:50%;
     width:25%;
-      margin:97px 20px 20px 20px;
+    margin:97px 20px 20px 20px;
  }
  .division1 figure{
     display: inline-block;
@@ -788,49 +787,28 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 .division1 img{
     width:100%;
     height:100%;
-vertical-align: middle;
+    vertical-align: middle;
 }
 .division2{
-    height:392px;
+    height:100%;
     width:70%;
-     margin:-272px 332px;
-    
+    margin:-272px 332px;
 }
-
-.Item {
-  font-size: 65px;
-  font-family: "Rajdhani";
-  color: rgb(255, 255, 255);
-  font-weight: bold;
-  text-transform: uppercase;
-  line-height: 1.2;
-  text-align: left;
-
-  position: absolute;
-  left: 1485.86px;
-  top: 914.855px;
-  z-index: 239;
-}
-.header-gradient {
-  background-image: url("../img/project-sheet-detail-images/CBOM.png");
-  background-position: left 0 top -280px;
-  background-size: 100% 117px;
-  height: 70px;
-  left: 0;
-  margin: 0 auto;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 270px;
-}
-.header-gradient:hover{
+.header-gradient{
+    width:280px;
+    height:70px;
     position: absolute;
     top:0;
     left:0;
     right:0;
     margin:0 auto;
-       width:280px;
-   height:70px;
+    padding:18px 0;
     background-image:  url("../img/project-sheet-detail-images/upper-part.png");
-background-size: 100% 100%;
+    background-size: 100% 100%;
+    font-size:30px;
+    text-align:center;
+    font-family: "Rajdhani";
+    color: rgb(255, 255, 255);
+    text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
+    font-weight:700;
 }

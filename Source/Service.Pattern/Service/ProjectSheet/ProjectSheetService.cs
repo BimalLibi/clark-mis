@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
+using LinqToExcel;
 
 namespace Service.Pattern.Service
 {
@@ -206,8 +207,8 @@ namespace Service.Pattern.Service
 
         public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? fromDate, DateTime? toDate)
         {
-            var rowStart = displayStart+1;
-            var rowEnd = displayStart+take;
+            var rowStart = displayStart + 1;
+            var rowEnd = displayStart + take;
 
             List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
             var Projects = _storeProcedureRepository.GetProjectFromBAAN(_importedProjects, out totalCount, rowStart, rowEnd, fromDate, toDate);
@@ -491,10 +492,10 @@ namespace Service.Pattern.Service
             //if currentstaion sequence number >=0 set station seqnumber then goal is achieved
             try
             {
-                var _allStage=_processStageRepo.TableAsNoTracking;
+                var _allStage = _processStageRepo.TableAsNoTracking;
                 var setStationId = _allStage.FirstOrDefault(x => x.Name == "Set Station").Id;
                 var setStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Set Station").SequenceNumber;
-                var _lastStage=_allStage.OrderByDescending(x=>x.SequenceNumber).FirstOrDefault();
+                var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _allStage.Where(x => x.Name != "Completed Station")
                          select new StationDTO()
                          {
@@ -515,8 +516,8 @@ namespace Service.Pattern.Service
                              from j in joined.DefaultIfEmpty()
                              where
                              pss.IsDisplayed == true ||
-                            (j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate)==DbFunctions.TruncateTime(DateTime.Now)
-                            && j.Station.ProcessingStageId==_lastStage.Id)
+                            (j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
+                            && j.Station.ProcessingStageId == _lastStage.Id)
                              select new ProjectGoals()
                              {
                                  name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
@@ -779,7 +780,7 @@ namespace Service.Pattern.Service
                              classLine = pss.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
                              model = pss.ProjectSheet.TruckModel.Caption,
                              sequenceNumber = pss.ProjectSheet.SequenceNumber,
-                             plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate??null,
+                             plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate ?? null,
                              currentStation = j.Station.ProcessingStage.Name,
                              projectNumber = pss.ProjectSheet.ProjectNumber,
                              //pss.ProjectSheetId,
@@ -813,6 +814,38 @@ namespace Service.Pattern.Service
 
         #endregion
 
+        #region MigrateProjectSheetData
+
+
+        public void ImportProjectSheetDataFromExcel()
+        {
+            try
+            {
+                var today = DateTime.Now;
+                var firstDateOfThisMonth = new DateTime(today.Year, today.Month, 1);
+                var lastDateOfThisMonth = firstDateOfThisMonth.AddMonths(1).AddDays(-1);
+                var pathToExcel = @"G:\AmnilProjects\ClarkManufacturingInformationSystem\ManufacturingInformationSystem.UI\Resources\ProcessSheetExcel\2017_PS_report.xlsx";
+
+                string sheetName = "TMX ECX";
+                var excelFile = new ExcelQueryFactory(pathToExcel);
+                var packages = from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
+                               //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
+                               select a;
+
+
+                var data = packages.ToList();
+            }
+            catch (Exception ex)
+            {
+                //add log
+            }
+        }
+
+
+
+
+        #endregion
 
     }
+
 }

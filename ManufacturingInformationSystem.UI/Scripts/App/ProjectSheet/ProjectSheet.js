@@ -534,12 +534,6 @@ window.app.projectSheet = (function ($) {
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(err.message);
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
     },

@@ -56,29 +56,9 @@ window.app.StationCreate = (function ($) {
                 }
                 //notification(message, "error");
             }
-
-            //buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            //swal({
-            //    text: message,
-            //    showCancelButton: false,
-            //    confirmButtonClass: buttonClass,
-            //    confirmButtonText: 'Ok',
-            //    closeOnConfirm: response
-            //}).then(function (isConfirm) {
-            //    if (response.success) {
-
-            //    }
-            //});
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
-            //notification(message, 'error');
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
     },

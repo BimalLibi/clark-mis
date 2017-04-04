@@ -24,7 +24,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStationService _stationService;
-       
+
 
         private MessageNotification notificationService;
         public ScanController(IAuthenticationHelper authenticationHelper,
@@ -108,7 +108,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
-            /*var userCanScan=false;
+            var userCanScan = false;
 
             if (user != null && user.Id != Guid.Empty)
             {
@@ -122,13 +122,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                 ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
 
                     userCanScan = query.Where(x => x == "ScanUI").Any();
-                }             
+                }
             }
 
             if (!userCanScan)
             {
-                return Json(new { success = false, message = "You are not authorized to scan the project." }, JsonRequestBehavior.AllowGet);
-            }*/
+                return Json(new { success = false, message = "You are not authorized to scan at stations." }, JsonRequestBehavior.AllowGet);
+            }
 
             passCode = passCode.Trim();
             var intPassCode = Int32.Parse(passCode);
