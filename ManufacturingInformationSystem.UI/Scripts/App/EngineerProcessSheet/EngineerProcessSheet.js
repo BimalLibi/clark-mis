@@ -200,6 +200,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.cbom').removeClass("active");
         $(document).find('.pick-list').removeClass("active");
         $(document).find('.variant-option').removeClass("active");
+        $('#detail-planned-goals').find('#projectSheetData').html('');
 
         if ($(this).attr('data-url') == "first-page") {
             //$(currentState).show();
