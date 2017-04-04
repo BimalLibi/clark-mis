@@ -827,7 +827,10 @@ namespace Service.Pattern.Service
                 var pathToExcel = @"G:\AmnilProjects\ClarkManufacturingInformationSystem\ManufacturingInformationSystem.UI\Resources\ProcessSheetExcel\2017_PS_report.xlsx";
 
                 string sheetName = "TMX ECX";
+
                 var excelFile = new ExcelQueryFactory(pathToExcel);
+
+                //var firstRow =  excelFile.GetColumnNames(sheetName).ToArray();
                 var packages = from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
                                //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
                                select a;
