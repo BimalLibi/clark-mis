@@ -661,6 +661,22 @@ message-box .mb-container {
 /*thead, tbody { display: block; }*/
 
 tbody {
-   height: 200px;       /* For the demo  */
-   
+   height: 200px;       /* For the demo  */  
 }
+
+
+/* ========================== Start View Detail ========================== */
+.detail-popup {
+    background-color: rgb(255, 255, 255);
+}
+
+.detail-data {
+    height: ;
+    margin: 15px;
+}
+
+.detail-data .table-group {
+    margin-left: -15px;
+    margin-right: -15px;
+}
+/* ========================== End View Detail ========================== */

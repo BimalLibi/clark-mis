@@ -32,7 +32,7 @@
 
 }
 <div class="row table-group">
-    <div class="col-sm-12 col-xs-9 col-md-9">
+    <div class="col-xs-12 col-sm-12">
         <form id="ProjectSheetForm" class="form-details" data-parsley-validate="" novalidate="">
             @Html.HiddenFor(model => model.Id)
 
@@ -186,7 +186,7 @@
             @{ Html.RenderAction("GetFilesAndFoldersForRelatedTrucks", "ProjectSheet", new { projectSheetId = Model.Id }); }
         </form>
     </div>
-    <div class="col-sm-12 col-xs-3 col-md-3 comment-section">
+    <div class="col-xs-12 col-sm-12 comment-section">
         @{ Html.RenderAction("ScanLogsAndComment", "ProjectSheet", new { projectSheetId = Model.Id }); }
 
     </div>

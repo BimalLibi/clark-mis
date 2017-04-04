@@ -812,24 +812,23 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 }
 
 .content-box-1 {
+    width: 40%;
     position: absolute;
-    top:16%;
+    top:20%;
     left:0;
     right:0;
- 
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding:40px 60px;
     background-color: rgba(0, 0, 0, 0.6);
     border-radius: 10px;
     box-shadow: 0 0 30px 0 rgb(0, 0, 0);
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    margin: 0 auto;
-    padding:40px;
-    width: 40%;
 } /*for the search page of EngineerProcessSheetSnapShot*/
 .content-box-1 .form-control {
     position: relative;
-    height: 120px;
+    height: 40px;
     width: 100%;
     display: block;
     padding: 10px 20px;
@@ -838,18 +837,17 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     border-radius: 4px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
     color: rgb(242, 242, 242);
-    font-size: 45px;
+    font-size: 20px;
     text-align: left;
     line-height: 1.42857;
     transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
  }
 .srch-button{
-   
-    height: 120px;
-    width: 120px;
+    height: 40px;
+    width: 40px;
     position: absolute;
-    right:4%;
-    top:51.5%;
+    right:11%;
+    top:57.5%;
     background-image: url('../img/project-sheet-detail-images/search.png');
     background-size:50%;
     background-position: top 50% left 50%;
@@ -861,27 +859,47 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     
 }
 .search-label1 {
-    text-transform: uppercase; color: rgb(255, 255, 255);
-    font-size: 35px;
-    margin: 0 0 15px;
+    text-transform: uppercase;
+        color: rgb(195, 214, 0);
+    font-size: 28px;
+    margin:20px 0;
     text-align: center;
     width: 100%;
 }
 
-.content-box-1 h2 {
-    margin:20px 0;
-    text-align:center;
-    color: rgb(195, 214, 0);
-    font-size:40px;
-text-transform: uppercase;
-
-}
 
 .search-result-wrapper{
-   width:20%;
-   margin:0 auto;
-   background: rgb(76,76,76);
-background: -moz-linear-gradient(top, rgb(76,76,76) 0%, rgb(89,89,89) 12%, rgb(102,102,102) 25%, rgb(71,71,71) 39%, rgb(44,44,44) 50%, rgb(0,0,0) 51%, rgb(17,17,17) 60%, rgb(43,43,43) 76%, rgb(28,28,28) 91%, rgb(19,19,19) 100%);
-background: -webkit-linear-gradient(top, rgb(76,76,76) 0%,rgb(89,89,89) 12%,rgb(102,102,102) 25%,rgb(71,71,71) 39%,rgb(44,44,44) 50%,rgb(0,0,0) 51%,rgb(17,17,17) 60%,rgb(43,43,43) 76%,rgb(28,28,28) 91%,rgb(19,19,19) 100%);
-background: linear-gradient(to bottom, rgb(76,76,76) 0%,rgb(89,89,89) 12%,rgb(102,102,102) 25%,rgb(71,71,71) 39%,rgb(44,44,44) 50%,rgb(0,0,0) 51%,rgb(17,17,17) 60%,rgb(43,43,43) 76%,rgb(28,28,28) 91%,rgb(19,19,19) 100%);
-filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#4c4c4c', endColorstr='#131313',GradientType=0 );}
+    width: 40%;
+   margin:30% auto;
+   position:relative;
+   padding:40px 100px;
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 10px;
+    box-shadow: 0 0 30px 0 rgb(0, 0, 0);
+
+}/*wrapper of search result*/
+.search-result{
+position:absolute;
+top:28%;
+left:0;
+right:0;
+margin:0 20px;
+background: rgb(107,107,107);
+background: -moz-linear-gradient(top, rgb(107,107,107) 0%, rgb(0,0,0) 100%);
+background: -webkit-linear-gradient(top, rgb(107,107,107) 0%,rgb(0,0,0) 100%);
+background: linear-gradient(to bottom, rgb(107,107,107) 0%,rgb(0,0,0) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#6b6b6b', endColorstr='#000000',GradientType=0 );
+border-radius:4px;
+text-align:center;
+font-size: 12px;
+font-family: "Rajdhani";
+}
+.search-result ul{
+    height:40px;
+    padding:15px 0 0 0 ;
+    text-transform: uppercase;
+    color: rgb(255, 255, 255);
+    font-family: "Rajdhani";
+    text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}

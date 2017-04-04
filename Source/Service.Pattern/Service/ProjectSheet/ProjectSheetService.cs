@@ -828,15 +828,14 @@ namespace Service.Pattern.Service
 
                 string sheetName = "TMX ECX";
 
+                var existingProjects = _projectSheetRepository.TableAsNoTracking.Select(x => x.ProjectNumber);
+
+                if (!File.Exists(pathToExcel)) { }
                 var excelFile = new ExcelQueryFactory(pathToExcel);
-
-                //var firstRow =  excelFile.GetColumnNames(sheetName).ToArray();
-                var packages = from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
-                               //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
-                               select a;
-
-
-                var data = packages.ToList();
+                var bbb = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
+                           
+                           select a).ToList().Where(x=>!existingProjects.Contains(x.ProjectNumber));
+                var data = bbb.ToList();
             }
             catch (Exception ex)
             {
