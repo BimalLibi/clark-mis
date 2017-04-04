@@ -380,8 +380,9 @@ td.fixed-content {
 /* ========================= Start of ECR Detail ============================ */
 
 .row-group {
+    height: 100%;
     margin: 0 0 25px;
-    padding: 10px 10px 0;
+    padding: 20px;
     border: 1px solid rgb(173, 192, 204);
     border-radius: 5px;
     background-color: rgb(245, 245, 245);
@@ -455,7 +456,8 @@ td.fixed-content {
 }
 
 .comment-section {
-    max-height: 780px;
+    /*max-height: 780px;*/
+    height: 100%;
     background-color: rgb(44, 62, 77);
     /*border-radius: 5px 0 0 5px;*/
     border-radius: 5px;
@@ -678,11 +680,20 @@ tbody {
     margin: 40px 15px 20px;
 }
 
+.detail-data .table-group {
+    height: 100%;
+}
+
 .detail-data .table-group > div {
     height: 100%;
 }
 
 .form-details {
     height: 100%;
+}
+
+.form-details .row-group .row {
+    margin-left: -10px;
+    margin-right: -10px;
 }
 /* ========================== End View Detail ========================== */

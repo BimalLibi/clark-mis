@@ -828,14 +828,33 @@ namespace Service.Pattern.Service
 
                 string sheetName = "TMX ECX";
 
-                var existingProjects = _projectSheetRepository.TableAsNoTracking.Select(x => x.ProjectNumber);
+                var existingProjects = _projectSheetRepository.TableAsNoTracking.Select(x => x.ProjectNumber).ToList();
 
                 if (!File.Exists(pathToExcel)) { }
                 var excelFile = new ExcelQueryFactory(pathToExcel);
-                var bbb = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
-                           
-                           select a).ToList().Where(x=>!existingProjects.Contains(x.ProjectNumber));
-                var data = bbb.ToList();
+                var tMXECX = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
+                              where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
+                              select a).ToList().Where(x => !existingProjects.Contains(x.ProjectNumber));
+
+                var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
+                var data = tMXECX.ToList();
+
+                foreach (var item in data)
+                {
+                    var _projectSheet = new ProjectSheet();
+
+
+                    if (!_truckModel.Any(x => x.Name == item.Model))
+                    {
+                        //add this item to log
+                    }
+                    else
+                    {
+                        _projectSheet.Id = Guid.NewGuid();
+                        _projectSheet.TruckModelId = _truckModel.FirstOrDefault(x => x.Name == item.Model).Id;
+                    }
+
+                }
             }
             catch (Exception ex)
             {

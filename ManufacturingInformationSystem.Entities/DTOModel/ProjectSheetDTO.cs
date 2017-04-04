@@ -24,7 +24,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string SerialNumber { get; set; }
 
         [ExcelColumn("PLANNED SET DATE")]
-        public DateTime? PlannedSetDate { get; set; }
+        public DateTime PlannedSetDate { get; set; }
 
         [ExcelColumn("ACTUAL SET DATE")]
         public DateTime? ActualSetDate { get; set; }

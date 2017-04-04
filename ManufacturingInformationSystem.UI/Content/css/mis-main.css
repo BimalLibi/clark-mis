@@ -903,15 +903,15 @@ font-family: "Rajdhani";
     text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }
-.main-btn-details {
+/*.main-btn-details {
   height: 50px;
   display: inline-block;
   margin: 15px;
   padding: 6px 32px;
-  background-image:url('../img/project-sheet-detail-images/cbom.png');
+  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
   background-color: transparent;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: 100% 98%;
   border: medium none;
   color: rgb(255, 255, 255);
   font-family: "Rajdhani";
@@ -925,14 +925,15 @@ font-family: "Rajdhani";
 {
     color:#c2d840;
 }
-.planned-buttons{
+ .planned-buttons{
     position: absolute;
-    left:50%;
+    left:25%;
     top:0;
-    background-image:url('../img/project-sheet-detail-images/variant-option.png');
-}
+    font-size: 18px;
+  font-weight:400;
+    }
 .main-btn-details.planned-buttons{
 position: relative;
-    top:0;
-      background-image:none;
-}
+top:0;
+  
+}*/
