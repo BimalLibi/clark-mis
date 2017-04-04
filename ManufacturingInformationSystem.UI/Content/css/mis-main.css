@@ -903,3 +903,36 @@ font-family: "Rajdhani";
     text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }
+.main-btn-details {
+  height: 50px;
+  display: inline-block;
+  margin: 15px;
+  padding: 6px 32px;
+  background-image:url('../img/project-sheet-detail-images/cbom.png');
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border: medium none;
+  color: rgb(255, 255, 255);
+  font-family: "Rajdhani";
+  text-transform: uppercase;
+  font-size: 24px;
+  font-weight:700;
+  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
+}
+.main-btn-details:hover,
+.main-btn-details.active 
+{
+    color:#c2d840;
+}
+.planned-buttons{
+    position: absolute;
+    left:50%;
+    top:0;
+    background-image:url('../img/project-sheet-detail-images/variant-option.png');
+}
+.main-btn-details.planned-buttons{
+position: relative;
+    top:0;
+      background-image:none;
+}
