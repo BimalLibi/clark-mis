@@ -14,6 +14,7 @@ using System.Web.Mvc;
 using Microsoft.AspNet.Identity.Owin;
 using System.Threading.Tasks;
 using System.Configuration;
+using ManufacturingInformationSystem.Entities.DTOModel;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -25,10 +26,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         private readonly IAuthenticationHelper _authenticationHelper;
         private ApplicationUserManager _userManager;
+        private readonly IUserManagementService _userManagementService;
+        private readonly ISendEmailService _sendEmailService;
 
-        public HomeController(IAuthenticationHelper authenthicationHelper)
+        public HomeController(IAuthenticationHelper authenthicationHelper,
+            IUserManagementService userManagementService,
+            ISendEmailService sendEmailService)
         {
             this._authenticationHelper = authenthicationHelper;
+            this._userManagementService = userManagementService;
+            this._sendEmailService = sendEmailService;
         }
 
         public HomeController(
@@ -70,7 +77,32 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //    ViewBag.Message = "Your contact page.";
 
         //    return View();
-        //}       
+        //}
+        public ActionResult MailAllUsers()
+        {
+            var activeUsers = _userManagementService.GetAllUser().Where(x => x.IsActive == true && x.UserName != "admin").ToList();
+
+            foreach (var item in activeUsers)
+            {
+                try
+                {
+                    //send email
+                    var emailInfoDTO = new EmailTemplateDTO()
+                    {
+                        UserName = item.Email,
+                        FullName = item.FullName,
+                        Password = ConfigurationManager.AppSettings["UserInitialPassword"]
+                    };
+                    var body = UserManagementController.RenderRazorViewToString(this, "EmailUserPasswordToAllTemplate", emailInfoDTO);
+                    _sendEmailService.SendEmailWhenUserCreated(item.Email, body);
+                }
+                catch (Exception ex)
+                {
+
+                }
+            }
+            return RedirectToAction("Index");
+        }
 
         #endregion
     }

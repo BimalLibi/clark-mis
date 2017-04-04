@@ -196,6 +196,10 @@ window.app.engineerProjectSheet = (function ($) {
         e.preventDefault();
         var nextPage = '.' + $(this).attr('data-url');
         var currentState = $(this).attr('state-for');
+        $(document).find('.support-files').removeClass("active");
+        $(document).find('.cbom').removeClass("active");
+        $(document).find('.pick-list').removeClass("active");
+        $(document).find('.variant-option').removeClass("active");
 
         if ($(this).attr('data-url') == "first-page") {
             //$(currentState).show();
