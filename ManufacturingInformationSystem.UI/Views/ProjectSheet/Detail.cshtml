@@ -186,9 +186,11 @@
             @{ Html.RenderAction("GetFilesAndFoldersForRelatedTrucks", "ProjectSheet", new { projectSheetId = Model.Id }); }
         </form>
     </div>
-    <div class="col-xs-12 col-sm-12 comment-section">
-        @{ Html.RenderAction("ScanLogsAndComment", "ProjectSheet", new { projectSheetId = Model.Id }); }
+    <div class="col-xs-12 col-sm-12">
+        <div class="comment-section">
+            @{ Html.RenderAction("ScanLogsAndComment", "ProjectSheet", new { projectSheetId = Model.Id }); }
 
+        </div>
     </div>
 </div>
 
