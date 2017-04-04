@@ -44,6 +44,13 @@ window.app.engineerProjectSheet = (function ($) {
             var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
             fnGetData(url, projectSheetId);
         });
+
+        $(document).keypress(function (e) {
+            if (e.which == 13) {
+                //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
+                fnGetSearchData();
+            }
+        });
     },
     ajaxLoader = function () {
         if ($('#loadingDiv').length == 0) {
@@ -175,8 +182,8 @@ window.app.engineerProjectSheet = (function ($) {
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
     },
-    fnGetSearchData = function (e) {
-        e.preventDefault();
+    fnGetSearchData = function () {
+        //e.preventDefault();
         var searchVal = $('#projectNumber').val();
         $.get('/EngineerProcessSheetSnapShot/GetDataByProjectNumber', { projectNumber: searchVal }, function (response) {
             $('.search-result').html('');
