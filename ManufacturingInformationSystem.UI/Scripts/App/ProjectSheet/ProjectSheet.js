@@ -22,6 +22,7 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '#back', fnBack);
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
@@ -155,6 +156,11 @@ window.app.projectSheet = (function ($) {
             return false;
         });
     },
+    fnBack = function (e) {
+        e.preventDefault();
+        $('.page-sidebar').show();
+        toggleOverlay();
+    },
     fnSearch = function () {
         var params = {};
 
@@ -223,9 +229,10 @@ window.app.projectSheet = (function ($) {
         e.preventDefault();
         var id = $(this).attr('data-Id');
         $.get('/ProjectSheet/Detail', { id: id }, function (response) {
-            detailModal.find('div.modal-body').html(response);
-            detailModal.modal({ backdrop: 'static' });
-            detailModal.find('.modal-title').html('Project Sheet Detail');
+            $('#detail-projectSheet').find('.detail-data').html('');
+            $('#detail-projectSheet').find('.detail-data').html(response);
+            //detailModal.modal({ backdrop: 'static' });
+            //detailModal.find('.modal-title').html('Project Sheet Detail');
             setTimeout(function () {
                 var commentWrapHeight = $('.form-details').height() - 75;
                 $('.comment-lists-wrapper').slimScroll({
@@ -250,6 +257,8 @@ window.app.projectSheet = (function ($) {
                 });
             });
 
+            $('.page-sidebar').hide();
+            toggleOverlay();
             //$('#commentReason').select2({
             //    placeholder: "Select Reasons",
             //    width: "100%"
@@ -622,6 +631,39 @@ window.app.projectSheet = (function ($) {
 
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
+    transEndEventNames = {
+        'WebkitTransition': 'webkitTransitionEnd',
+        'MozTransition': 'transitionend',
+        'OTransition': 'oTransitionEnd',
+        'msTransition': 'MSTransitionEnd',
+        'transition': 'transitionend'
+    },
+    overlay = document.querySelector('#detail-projectSheet'),
+    transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
+    support = { transitions: Modernizr.csstransitions };
+
+    function toggleOverlay() {
+        if (classie.has(overlay, 'open')) {
+            classie.remove(overlay, 'open');
+            classie.add(overlay, 'close');
+            var onEndTransitionFn = function (ev) {
+                if (support.transitions) {
+                    if (ev.propertyName !== 'visibility') return;
+                    this.removeEventListener(transEndEventName, onEndTransitionFn);
+                }
+                classie.remove(overlay, 'close');
+            };
+            if (support.transitions) {
+                overlay.addEventListener(transEndEventName, onEndTransitionFn);
+            }
+            else {
+                onEndTransitionFn();
+            }
+        }
+        else if (!classie.has(overlay, 'close')) {
+            classie.add(overlay, 'open');
+        }
+    }
     return {
         onDocumentReady: onDocumentReady,
     };

@@ -4,7 +4,10 @@
     ViewBag.Title = "Project Sheet Management";
 }
 @section css{
-<link href="//cdn.datatables.net/fixedcolumns/3.2.2/css/fixedColumns.dataTables.min.css" rel="stylesheet" />
+    <link href="//cdn.datatables.net/fixedcolumns/3.2.2/css/fixedColumns.dataTables.min.css" rel="stylesheet" />
+    <link href="~/Scripts/FullscreenOverlayStyles/css/demo.css" rel="stylesheet" />
+    <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
 }
 @section breadCrumb{
 
@@ -160,7 +163,12 @@
     </div>
 </div>
 
+<div id="detail-projectSheet" class="overlay overlay-scale">
+    <input type="button" id="back" value="Back" class="back-button">
+    <div class="detail-data">
 
+    </div>
+</div>
 
 
 @section modal{
@@ -215,6 +223,11 @@
 
 
 @section scripts{
+    <script src="~/Scripts/moment.min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/snap.svg-min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/modernizr.custom.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/classie.js"></script>
+    <script src="~/Scripts/App/Common/array.js"></script>
     <script src="~/Scripts/App/ProjectSheet/ProjectSheet.js"></script>
 }
 

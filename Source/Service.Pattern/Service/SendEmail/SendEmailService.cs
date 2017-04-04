@@ -46,7 +46,7 @@ namespace Service.Pattern.Service
                                 mail.Bcc.Add(item);
                             }
                         }
-                        mail.Subject = "ECR Portal Account Information";
+                        mail.Subject = "MIS Account Information";
                         mail.Body = body;
                         mail.IsBodyHtml = true;
                         client.Port = smtpPort;
@@ -74,7 +74,7 @@ namespace Service.Pattern.Service
                                 mail.CC.Add(item);
                             }
                         }
-                        mail.Subject = "ECR Portal Account Information";
+                        mail.Subject = "MIS Account Information";
                         mail.Body = body;
                         mail.IsBodyHtml = true;
                         client.Port = smtpPort;
