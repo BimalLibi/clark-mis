@@ -17,7 +17,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [ExcelColumn("SEQ")]
         public int SequenceNumber { get; set; }
 
-        [ExcelColumn("CMHC PJCT")]
+        [ExcelColumn("CMHC_PJCT")]
         public string ProjectNumber { get; set; }
 
         [ExcelColumn("SERIAL NUMBER")]
