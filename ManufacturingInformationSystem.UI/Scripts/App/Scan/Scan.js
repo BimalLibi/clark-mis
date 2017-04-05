@@ -21,9 +21,8 @@ window.app.Scan = (function ($) {
     initUI = function () {
         //on keyup, start the countdown
         $input.on('keyup', function (e) {
-            clearTimeout(typingScreeningTimer);
+            pageIdleInterval();
             if (e.keyCode == 13) {
-                clearTimeout(typingScreeningTimer);
                 clearTimeout(typingTimer);
                 typingTimer = setTimeout(doneTyping, doneTypingInterval);
             }
@@ -58,7 +57,6 @@ window.app.Scan = (function ($) {
                         $('#stationBarcode').focus();
 
                         pageIdleInterval();
-                        clearTimeout(typingScreeningTimer);
                     }).fail(function (er) {
                         var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                         clearTimeout(typingScreeningTimer);
@@ -67,10 +65,8 @@ window.app.Scan = (function ($) {
                             //title: 'Please click anywhere in the screen to close the popup.',
                             timer: 9000,
                             showConfirmButton: false
-                        }).then(function () {
-                            clearTimeout(typingScreeningTimer);
-                            return false;
                         });
+                        pageIdleInterval();
                     });
 
                 } else {
@@ -81,10 +77,8 @@ window.app.Scan = (function ($) {
                         //title: 'Please click anywhere in the screen to close the popup.',
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () {
-                        clearTimeout(typingScreeningTimer);
-                        return false;
                     });
+                    pageIdleInterval();
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -93,10 +87,8 @@ window.app.Scan = (function ($) {
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(typingScreeningTimer);
-                    return false;
                 });
+                pageIdleInterval();
             });
         } else if (steps == 'stationBarcode') {
             var stationBarcode = $('#stationBarcode').val();
@@ -113,15 +105,13 @@ window.app.Scan = (function ($) {
                     $(document).find('div [id="step1"]').hide();
                     $(document).find('div [id="step2"]').hide();
                     $(document).find('div [id="step3"]').show();
-                    $input = $('#projectNumber');
+                    $input = $('#passCode');
                     steps = 'projectNumber';
                     $(document).trigger("attachKeyDownEvent");
                     initUI();
                     $('.number').focus();
 
                     pageIdleInterval();
-
-                    clearTimeout(typingScreeningTimer);
                 } else {
                     var message = "Station Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     clearTimeout(typingScreeningTimer);
@@ -129,10 +119,8 @@ window.app.Scan = (function ($) {
                         html: message,
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () {
-                        clearTimeout(typingScreeningTimer);
-                        return false;
                     });
+                    pageIdleInterval();
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -141,16 +129,14 @@ window.app.Scan = (function ($) {
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(typingScreeningTimer);
-                    return false;
                 });
+                pageIdleInterval();
             });
         }
     },
     pageIdleInterval = function () {
         clearTimeout(typingScreeningTimer);
-        typingScreeningTimer = setTimeout(function () {
+        typingScreeningTimer= setTimeout(function () {
             $(document).find("#stepH1").show();
             $(document).find("#stepH2").hide();
             $(document).find("#stepH3").hide();
@@ -213,10 +199,8 @@ window.app.Scan = (function ($) {
                     html: response.message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(typingScreeningTimer);
-                    return false;
                 });
+                pageIdleInterval();
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -226,10 +210,8 @@ window.app.Scan = (function ($) {
                 html: message,
                 timer: 9000,
                 showConfirmButton: false
-            }).then(function () {
-                clearTimeout(typingScreeningTimer);
-                return false;
             });
+            pageIdleInterval();
         });
     };
     return {
