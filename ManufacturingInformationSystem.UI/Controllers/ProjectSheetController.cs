@@ -320,7 +320,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id).ToList();
+            var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
             if (data.Count == 0)
             {
                 var obj = _projectSheetService.SetSequenceOrder(id, sequence);

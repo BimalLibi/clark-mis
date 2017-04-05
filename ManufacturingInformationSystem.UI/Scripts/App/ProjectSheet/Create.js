@@ -130,28 +130,28 @@ window.app.ProjectSheetCreate = (function ($) {
 
         $.each(arrHolidayDate[0], function (i, v) {
             if (new Date(v) == plannedSetDate) {
-                errorBox("Date selected for Planned Set date is a holiday. Please select another date.");
+                warningBox("Date selected for Planned Set date is a holiday. Please select another date.");
                 return false;
             }
 
             if (new Date(v) == offlineDate) {
-                errorBox("Date selected for Planned Offline date is a holiday. Please select another date.");
+                warningBox("Date selected for Planned Offline date is a holiday. Please select another date.");
                 return false;
             }
 
         });
         if (new Date($('#PlannedSetDate').val()) > new Date($('#PlannedOfflineDate').val())) {
-            errorBox("Planned Offline date cannot be less than planned set date");
+            warningBox("Planned Offline date cannot be less than planned set date");
             return false;
         }
 
         if (new Date($('#PlannedSetDate').val()).getDay() == 6 || new Date($('#PlannedSetDate').val()).getDay() == 0) {
-            errorBox("Date selected for Planned Set date is a holiday. Please select another date.");
+            warningBox("Date selected for Planned Set date is a holiday. Please select another date.");
             return false;
         };
 
         if (new Date($('#PlannedOfflineDate').val()).getDay() == 6 || new Date($('#PlannedOfflineDate').val()).getDay() == 0) {
-            errorBox("Date selected for Planned Offline date is a holiday. Please select another date.");
+            warningBox("Date selected for Planned Offline date is a holiday. Please select another date.");
             return false;
         }
 
@@ -175,7 +175,7 @@ window.app.ProjectSheetCreate = (function ($) {
             data: form.serialize(), //JSON.stringify(model),
             //dataType: "json"
         }).done(function (response) {
-            message = response.message;
+            var message = response.message;
 
             if (response.success) {
                 successBox(message);

@@ -122,7 +122,7 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="EstimatedCost">Estimated Cost :</label>
-                            <span for="EstimatedCost">@Model.EstimatedCost</span>
+                            <span for="EstimatedCost">$@String.Format("{0:n}", Model.EstimatedCost)</span>
                         </div>
                     </div>
                 </div>
@@ -163,7 +163,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="Notes">Current Station Date :</label>
+                            <label for="Notes">Notes :</label>
                             <span for="Notes">@Model.Notes</span>
                         </div>
                     </div>

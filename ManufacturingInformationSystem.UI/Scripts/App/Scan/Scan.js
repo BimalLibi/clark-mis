@@ -56,6 +56,7 @@ window.app.Scan = (function ($) {
                         $('#stationBarcode').focus();
 
                         pageIdleInterval();
+                        clearTimeout(screeningInterval);
                     }).fail(function (er) {
                         var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                         clearTimeout(screeningInterval);
@@ -117,6 +118,8 @@ window.app.Scan = (function ($) {
                     $('.number').focus();
 
                     pageIdleInterval();
+
+                    clearTimeout(screeningInterval);
                 } else {
                     var message = "Station Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     clearTimeout(screeningInterval);

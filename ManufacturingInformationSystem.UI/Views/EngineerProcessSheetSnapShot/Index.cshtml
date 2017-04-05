@@ -9,19 +9,21 @@
     <link href="~/Content/css/main.css" rel="stylesheet" />
     <link href="~/Content/css/mis-main.css" rel="stylesheet" />
     <style>
-        thead, tbody { display: block; }
+        thead, tbody {
+            display: block;
+        }
     </style>
 }
-<input type="button" id="searchbtn" value="Search" />
+<input type="button" id="searchbtn" value="Search" class="main-btn-details" />
 <div id="planned-set-goals">
     @*<div class="bg-wrapper">
-        <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
-        <img class="bg-2" src="~/Content/img/PlannedSetGoals/highlight-2.png" />
-        <img class="bg-3" src="~/Content/img/PlannedSetGoals/highlight-3.png" />
-        <img class="bg-4" src="~/Content/img/PlannedSetGoals/highlight-4.png" />
-        <img class="bg-5" src="~/Content/img/PlannedSetGoals/highlight-5.png" />
-        <img class="bg-6" src="~/Content/img/PlannedSetGoals/highlight-6.png" />
-    </div>*@
+            <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
+            <img class="bg-2" src="~/Content/img/PlannedSetGoals/highlight-2.png" />
+            <img class="bg-3" src="~/Content/img/PlannedSetGoals/highlight-3.png" />
+            <img class="bg-4" src="~/Content/img/PlannedSetGoals/highlight-4.png" />
+            <img class="bg-5" src="~/Content/img/PlannedSetGoals/highlight-5.png" />
+            <img class="bg-6" src="~/Content/img/PlannedSetGoals/highlight-6.png" />
+        </div>*@
 
     <header class="clearfix">
         <img class="logo" src="~/Content/img/clark-100-years.png" />
@@ -32,7 +34,7 @@
     </header>
 
     <div class="planned-buttons">
-        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline"  />
+        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details" />
     </div>
 
     <div class="clearfix hero-section">
@@ -113,15 +115,15 @@
 
 <div id="planned-offline-goals">
     @*<div class="bg-wrapper">
-        <img class="bg-1" src="~/Content/img/PlannedOfflineGoals/highlight-1.png" />
-        <img class="bg-2" src="~/Content/img/PlannedOfflineGoals/highlight-2.png" />
-        <img class="bg-3" src="~/Content/img/PlannedOfflineGoals/highlight-3.png" />
-        <img class="bg-4" src="~/Content/img/PlannedOfflineGoals/highlight-4.png" />
-        <img class="bg-5" src="~/Content/img/PlannedOfflineGoals/highlight-5.png" />
-        <img class="bg-6" src="~/Content/img/PlannedOfflineGoals/highlight-6.png" />
-    </div>*@
+            <img class="bg-1" src="~/Content/img/PlannedOfflineGoals/highlight-1.png" />
+            <img class="bg-2" src="~/Content/img/PlannedOfflineGoals/highlight-2.png" />
+            <img class="bg-3" src="~/Content/img/PlannedOfflineGoals/highlight-3.png" />
+            <img class="bg-4" src="~/Content/img/PlannedOfflineGoals/highlight-4.png" />
+            <img class="bg-5" src="~/Content/img/PlannedOfflineGoals/highlight-5.png" />
+            <img class="bg-6" src="~/Content/img/PlannedOfflineGoals/highlight-6.png" />
+        </div>*@
     <header class="clearfix">
-        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        <img class="logo" src="~/Content/img/logo-large.png" />
         <h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>
         <div class="right-content">
             <clock></clock>
@@ -214,49 +216,50 @@
 
 <div id="detail-planned-goals" class="overlay overlay-scale">
     <div class="main-wrapper">
-      <div class="container">
-    <div class="header-gradient"><span id="projectSheetData"></span></div>
-    <div class="clearfix hero-section detail-page ">
-        <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button"></div>
-        <input type="hidden" id="projectSheetId" value="" />
-        <button class="btn-details variant-option " type="button">Variant Option</button>
-        <button class="btn-details cbom" type="button">CBOM</button>
-        <button class="btn-details pick-list" type="button">Pick List</button>
-        <button class="btn-details support-files" type="button">Support Files</button>
-        <div class="table-detail">
-       </div>
+        <div class="container">
+            <div class="header-gradient"><span id="projectSheetData"></span></div>
+            <div class="clearfix hero-section detail-page ">
+                <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
+            </div>
+            <input type="hidden" id="projectSheetId" value="" />
+            <button class="btn-details variant-option " type="button">Variant Option</button>
+            <button class="btn-details cbom" type="button">CBOM</button>
+            <button class="btn-details pick-list" type="button">Pick List</button>
+            <button class="btn-details support-files" type="button">Support Files</button>
+            <div class="table-detail">
+            </div>
+        </div>
     </div>
-</div>
 </div> <!-- for the table of the snapshots -->
 <div id="search-planned-goals" class="overlay overlay-scale">
-<div class="main-wrapper">
-    <div class="clearfix hero-section detail-page">
-        <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button"/>
-        <input type="hidden" id="projectSheetId" value="" />
-        <div class="wrapper">
-            <div id="step1" class="">
-                <div class="container">
-                    <div class="content-box-1">
+    <div class="main-wrapper">
+        <div class="clearfix hero-section detail-page">
+            <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button" />
+            <input type="hidden" id="projectSheetId" value="" />
+            <div class="wrapper">
+                <div id="step1" class="">
+                    <div class="container">
+                        <div class="content-box-1">
 
-                    
-                        <label for="projectNumber" class="search-label1">Search</label>
-                        <input type="text" class="form-control" id="projectNumber" name="projectNumber" value="" />
-                        <input type="button" id="searchProjectNumber" class="srch-button" value="Search" />
-                        
-                    </div>
 
-                </div>
-            </div>
-      <div class="search-result-wrapper">
-                       <div class="search-result">
-      
-            </div>
+                            <label for="projectNumber" class="search-label1">Search</label>
+                            <input type="text" class="form-control" id="projectNumber" name="projectNumber" value="" />
+                            <input type="button" id="searchProjectNumber" class="srch-button" value="Search" />
+
                         </div>
 
+                    </div>
+                </div>
+                <div class="search-result-wrapper">
+                    <div class="search-result">
+
+                    </div>
+                </div>
+
+            </div>
+
         </div>
-       
     </div>
-</div>
 </div>
 @section scripts {
     <script src="~/Scripts/moment.min.js"></script>
@@ -272,8 +275,8 @@
     <script src="~/Scripts/App/Common/array.js"></script>
     <script src="~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js"></script>
     <script src="~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js"></script>
-     
+
 }
 
-     
+
 
