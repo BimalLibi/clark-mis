@@ -931,6 +931,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
                     worksheetPart.Worksheet = new Worksheet();
 
+                    //WorkbookStylesPart stylePart = workbookPart.AddNewPart<WorkbookStylesPart>();
+                    //stylePart.Stylesheet = CreateStylesheet();
+                    //stylePart.Stylesheet.Save();
+
                     Sheets sheets = workbookPart.Workbook.AppendChild(new Sheets());
 
                     Sheet sheet = new Sheet()
@@ -940,8 +944,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         Name = "Sheet1"
                     };
 
+                   
+
                     sheets.Append(sheet);
-                    
+
+                  
+
+
                     workbookPart.Workbook.Save();
                     SheetData sheetData = worksheetPart.Worksheet.AppendChild(new SheetData());
 
@@ -1032,7 +1041,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
+        private  Stylesheet CreateStylesheet()
+        {
+            Stylesheet ss = new Stylesheet();
 
+            var nfs = new NumberingFormats();
+            var nformatDateTime = new NumberingFormat
+            {
+                NumberFormatId = UInt32Value.FromUInt32(1),
+                FormatCode = StringValue.FromString("dd/mm/yyyy")
+            };
+            nfs.Append(nformatDateTime);
+            ss.Append(nfs);
+
+            ss.InsertAt<NumberingFormats>(nfs, 5);
+
+            return ss;
+        }
         private void Merge(string filesource)
         {
             string docName = filesource;

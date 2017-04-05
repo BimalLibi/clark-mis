@@ -500,6 +500,17 @@ header h1 {
 
 /*project-sheet-detail*/
 /*project-sheet-detail*/
+.main-wrapper {
+  background-image: url("../img/project-sheet-detail-images/table-bg.jpg");
+  background-size: cover;
+  height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding:0;
+}
+@media(min-width:760px){
 .main-wrapper{
     height:100%;
     width:100%;
@@ -510,6 +521,7 @@ header h1 {
     background-size: cover;
     overflow:hidden;
 } /*the background of er section*/
+}
 .back-button{
     width:50px;
     height:50px;
@@ -527,7 +539,15 @@ header h1 {
     overflow: hidden;
     border:none;
 } /*for the back button*/
-
+@media(max-width:550px){
+    .back-button {
+    height: 30px;
+  position: absolute;
+  right: 14px;
+  top: 9px;
+  width: 30px;
+}
+}
 .btn-details {
   height: 50px;
   margin: 156px 22px 20px 0;
@@ -857,6 +877,13 @@ vertical-align: top;
     color: rgb(255, 255, 255);
     text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
     font-weight:700;
+}
+.header-gradient {
+    width: 196px;
+      height: 46px;
+  padding: 8px 0;
+  font-size: 18px;
+  font-weight: 700;
 }
 .content-box-1 {
     width: 40%;
