@@ -5,6 +5,7 @@ if (!window.app) {
 
 window.app.Scan = (function ($) {
     var typingTimer;                //timer identifier
+    var typingScreeningTimer;
     var doneTypingInterval = 200;  //time in ms, 2 second for example
     var screeningInterval = 30000;
     var $input = $('#projectBarcode');
@@ -20,7 +21,7 @@ window.app.Scan = (function ($) {
     initUI = function () {
         //on keyup, start the countdown
         $input.on('keyup', function (e) {
-            clearTimeout(screeningInterval);
+            pageIdleInterval();
             if (e.keyCode == 13) {
                 clearTimeout(typingTimer);
                 typingTimer = setTimeout(doneTyping, doneTypingInterval);
@@ -30,7 +31,7 @@ window.app.Scan = (function ($) {
         //on keydown, clear the countdown 
         $input.on('keydown', function () {
             clearTimeout(typingTimer);
-            clearTimeout(screeningInterval);
+            clearTimeout(typingScreeningTimer);
         });
     },
     doneTyping = function () {
@@ -56,45 +57,38 @@ window.app.Scan = (function ($) {
                         $('#stationBarcode').focus();
 
                         pageIdleInterval();
-                        clearTimeout(screeningInterval);
                     }).fail(function (er) {
                         var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                        clearTimeout(screeningInterval);
+                        clearTimeout(typingScreeningTimer);
                         swal({
                             html: message,
                             //title: 'Please click anywhere in the screen to close the popup.',
                             timer: 9000,
                             showConfirmButton: false
-                        }).then(function () {
-                            clearTimeout(screeningInterval);
-                            return false;
                         });
+                        pageIdleInterval();
                     });
 
                 } else {
                     var message = "Project Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                    clearTimeout(screeningInterval);
+                    clearTimeout(typingScreeningTimer);
                     swal({
                         html: message,
                         //title: 'Please click anywhere in the screen to close the popup.',
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () {
-                        clearTimeout(screeningInterval);
-                        return false;
                     });
+                    pageIdleInterval();
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                clearTimeout(screeningInterval);
+                clearTimeout(typingScreeningTimer);
                 swal({
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(screeningInterval);
-                    return false;
                 });
+                pageIdleInterval();
             });
         } else if (steps == 'stationBarcode') {
             var stationBarcode = $('#stationBarcode').val();
@@ -111,43 +105,38 @@ window.app.Scan = (function ($) {
                     $(document).find('div [id="step1"]').hide();
                     $(document).find('div [id="step2"]').hide();
                     $(document).find('div [id="step3"]').show();
-                    $input = $('#projectNumber');
+                    $input = $('#passCode');
                     steps = 'projectNumber';
                     $(document).trigger("attachKeyDownEvent");
                     initUI();
                     $('.number').focus();
 
                     pageIdleInterval();
-
-                    clearTimeout(screeningInterval);
                 } else {
                     var message = "Station Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                    clearTimeout(screeningInterval);
+                    clearTimeout(typingScreeningTimer);
                     swal({
                         html: message,
                         timer: 9000,
                         showConfirmButton: false
-                    }).then(function () {
-                        clearTimeout(screeningInterval);
-                        return false;
                     });
+                    pageIdleInterval();
                 }
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                clearTimeout(screeningInterval);
+                clearTimeout(typingScreeningTimer);
                 swal({
                     html: message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(screeningInterval);
-                    return false;
                 });
+                pageIdleInterval();
             });
         }
     },
     pageIdleInterval = function () {
-        setTimeout(function () {
+        clearTimeout(typingScreeningTimer);
+        typingScreeningTimer= setTimeout(function () {
             $(document).find("#stepH1").show();
             $(document).find("#stepH2").hide();
             $(document).find("#stepH3").hide();
@@ -205,28 +194,24 @@ window.app.Scan = (function ($) {
             } else {
                 response.message += "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
 
-                clearTimeout(screeningInterval);
+                clearTimeout(typingScreeningTimer);
                 swal({
                     html: response.message,
                     timer: 9000,
                     showConfirmButton: false
-                }).then(function () {
-                    clearTimeout(screeningInterval);
-                    return false;
                 });
+                pageIdleInterval();
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
 
-            clearTimeout(screeningInterval);
+            clearTimeout(typingScreeningTimer);
             swal({
                 html: message,
                 timer: 9000,
                 showConfirmButton: false
-            }).then(function () {
-                clearTimeout(screeningInterval);
-                return false;
             });
+            pageIdleInterval();
         });
     };
     return {
