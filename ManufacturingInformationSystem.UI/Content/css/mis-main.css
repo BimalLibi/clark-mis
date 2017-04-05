@@ -531,7 +531,7 @@ header h1 {
 .btn-details {
   height: 50px;
   margin: 156px 22px 20px 0;
-  padding: 6px 32px;
+  padding: 6px 31px;
   position: relative;
   background-image:url('../img/project-sheet-detail-images/Variant-option.png');
   background-color: transparent;
@@ -545,7 +545,16 @@ header h1 {
   font-weight:700;
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   z-index: 999;
-} /*for the tab like buttons in the engineer process page*/
+
+}/*for the tab like buttons in the engineer process page*/
+@media(max-width:1023px){
+.btn-details {
+    height: 50px;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 700;
+}
+}
 .variant-option{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
 } /*the tab image for the button*/
@@ -729,7 +738,7 @@ table tbody {
 .table2 table.table tbody tr td::after {
   box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
   content: "";
-  height: 100%;
+  height: 94%;
   position: absolute;
   right: -1px;
   top: 0;
@@ -765,22 +774,24 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 }
 .wrapper1 {
   width:100%;
-  height:360px;
+ 
+  display: inline-block;
+  padding:20px 0 0 0;
   background-color: #eeeeee;
   border-radius: 5px;
-  display: inline-block;
+  
+  overflow: hidden;
   }
+.division1 {
+  display: inline-block;
+   width: 25%;
 
-.division1{
-    display: inline-block;
-    height:50%;
-    width:25%;
-    margin:97px 20px 20px 20px;
- }
+}
+
  .division1 figure{
     display: inline-block;
     height:100%;
-    width:30%;
+    width:100%;
  }
 .division1 img{
     width:100%;
@@ -788,10 +799,46 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     vertical-align: middle;
 }
 .division2{
-    height:100%;
-    width:70%;
-    margin:-272px 332px;
+      height: 100%;
+           width:74%;
+     display: inline-block;
+vertical-align: top;
+
+
 }
+@media(min-width:760px){
+      .division1{
+
+     margin:150px 0 0 1px;
+}
+.division2{
+        padding:20px 0 20px 0;
+
+    }     }
+@media(min-width:1024px){
+    .division1{
+        margin:0;
+  width: 30%;
+  padding: 120px 0 0 12px;
+}
+    .division2{
+
+        width:69%;
+     padding: 20px;
+    }        
+}
+@media(min-width:1366px){
+    .division1 {
+               margin:0;
+           width: 25%;
+ padding: 6% 0 2% 1%;
+}
+.division2{
+    width: 74%;
+  padding: 20px;
+}
+}
+
 .header-gradient{
     width:280px;
     height:70px;
@@ -856,8 +903,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     border:transparent;
     color:transparent;
     border-radius:0 4px 4px 0;
-    
-}
+    }
 .search-label1 {
     text-transform: uppercase;
         color: rgb(195, 214, 0);
@@ -866,8 +912,6 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
     text-align: center;
     width: 100%;
 }
-
-
 .search-result-wrapper{
     width: 40%;
    margin:30% auto;
@@ -891,7 +935,7 @@ background: linear-gradient(to bottom, rgb(107,107,107) 0%,rgb(0,0,0) 100%);
 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#6b6b6b', endColorstr='#000000',GradientType=0 );
 border-radius:4px;
 text-align:center;
-font-size: 12px;
+font-size: 18px;
 font-family: "Rajdhani";
 }
 .search-result ul{
@@ -903,37 +947,3 @@ font-family: "Rajdhani";
     text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
     cursor: pointer;
 }
-/*.main-btn-details {
-  height: 50px;
-  display: inline-block;
-  margin: 15px;
-  padding: 6px 32px;
-  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-size: 100% 98%;
-  border: medium none;
-  color: rgb(255, 255, 255);
-  font-family: "Rajdhani";
-  text-transform: uppercase;
-  font-size: 24px;
-  font-weight:700;
-  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
-}
-.main-btn-details:hover,
-.main-btn-details.active 
-{
-    color:#c2d840;
-}
- .planned-buttons{
-    position: absolute;
-    left:25%;
-    top:0;
-    font-size: 18px;
-  font-weight:400;
-    }
-.main-btn-details.planned-buttons{
-position: relative;
-top:0;
-  
-}*/

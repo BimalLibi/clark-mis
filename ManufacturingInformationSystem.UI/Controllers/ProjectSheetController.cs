@@ -73,18 +73,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null,string keyword=null)
-        {
-            
+        {          
             //_projectSheetService.ImportProjectSheetDataFromExcel();
-
-
             param.sEcho = Request.Params["draw"];
             param.iDisplayStart = Convert.ToInt32(Request.Params["start"]);
             param.sSearch = Request.Params["search[value]"];
             param.iDisplayLength = Convert.ToInt32(Request.Params["length"]);
             var sortDirection = Request.Params["order[0][dir]"];
-            var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
+            //var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet();//.Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
             if (!string.IsNullOrEmpty(currentStationIds))
@@ -215,6 +212,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
+                IsProblematic=c.CurrentStationId.HasValue?_projectSheetService.IsInProblematicState(c.Id,c.CurrentStation.ProcessingStageId):false,
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
                // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
@@ -798,8 +796,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult ExportProcessSheet(string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, string truckCatIds = null, string keyword = null)
         {
-            var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var projectSheet = this._projectSheetService.GetAllProjectSheet().Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
+            //var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var projectSheet = this._projectSheetService.GetAllProjectSheet();//.Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             //var projectSheet = this._projectSheetService.GetAllProjectSheet();
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
