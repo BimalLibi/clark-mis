@@ -278,7 +278,7 @@ namespace Service.Pattern.Service
                                         where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
                                          .Contains(a.name)
                                         select a)
-                                   ).Where(y => y.name != "Completed Station").OrderBy(x => x.orderNumber);
+                                   ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
                     var _goals = new ProjectGoals()
                                {
                                    name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
