@@ -105,7 +105,7 @@ window.app.Scan = (function ($) {
                     $(document).find('div [id="step1"]').hide();
                     $(document).find('div [id="step2"]').hide();
                     $(document).find('div [id="step3"]').show();
-                    $input = $('#passCode');
+                    $input = $('#projectNumber');
                     steps = 'projectNumber';
                     $(document).trigger("attachKeyDownEvent");
                     initUI();
@@ -216,6 +216,7 @@ window.app.Scan = (function ($) {
     };
     return {
         onDocumentReady: onDocumentReady,
+        pageIdleInterval: pageIdleInterval,
     };
 
 }(jQuery));
