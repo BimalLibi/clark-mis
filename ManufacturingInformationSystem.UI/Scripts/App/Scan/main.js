@@ -15,24 +15,24 @@ $j(function(){
 
         index = dials.index(this);
 
-        if(index == 9){
-
+        if (index == 9) {
+            window.app.Scan.pageIdleInterval();
             number.val(number.val() + "*");
 
-        }else if(index == 10){
-
+        } else if (index == 10) {
+            window.app.Scan.pageIdleInterval();
             number.val(number.val() + "0");
 
-        }else if(index == 11){
-
+        } else if (index == 11) {
+            window.app.Scan.pageIdleInterval();
             number.val(number.val() + "#");
 
-        }else if(index == 12){
-
+        } else if (index == 12) {
+            window.app.Scan.pageIdleInterval();
             number.val("");
 
-        }else if(index == 13){
-
+        } else if (index == 13) {
+            window.app.Scan.pageIdleInterval();
             total = number.val();
             total = total.slice(0,-1);
             number.val("").val(total);
@@ -42,6 +42,7 @@ $j(function(){
             //add any call action here
 
         } else {
+            window.app.Scan.pageIdleInterval();
             var value = index + 1;
             var dataLength = number.val().length;
             if (dataLength < parseInt(passcodeLength)) {
@@ -57,78 +58,79 @@ $j(function(){
 
                 case 96:
 
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "0");
                     break;
 
                 case 97:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "1");
                     break;
 
                 case 98:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "2");
                     break;
 
                 case 99:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "3");
                     break;
 
                 case 100:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "4");
                     break;
 
                 case 101:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "5");
                     break;
 
                 case 102:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "6");
                     break;
 
                 case 103:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "7");
                     break;
 
                 case 104:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "8");
                     break;
 
                 case 105:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "9");
                     break;
 
                 case 8:
-
+                    window.app.Scan.pageIdleInterval();
                     total = number.val();
                     total = total.slice(0, -1);
                     number.val("").val(total);
                     break;
 
                 case 27:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val("");
                     break;
 
                 case 106:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "*");
                     break;
 
                 case 35:
-
+                    window.app.Scan.pageIdleInterval();
                     number.val(number.val() + "#");
                     break;
 
                 case 13:
-
+                    window.app.Scan.pageIdleInterval();
                     $j('.pad-action').click();
                     break;
 
