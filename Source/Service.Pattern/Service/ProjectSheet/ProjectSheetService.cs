@@ -504,7 +504,7 @@ namespace Service.Pattern.Service
                 var setStationId = _allStage.FirstOrDefault(x => x.Name == "Set Station").Id;
                 var setStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Set Station").SequenceNumber;
                 var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-                var c = (from x in _allStage.Where(x => x.Name != "Completed Station")
+                var c = (from x in _allStage.Where(x => x.Name != "Closed Station")
                          select new StationDTO()
                          {
                              name = x.Name,
@@ -547,7 +547,7 @@ namespace Service.Pattern.Service
                                       where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                        .Contains(a.name)
                                       select a)
-                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Completed Station")
+                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station")
                              }).ToList();
 
 
@@ -581,7 +581,7 @@ namespace Service.Pattern.Service
                 var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
                 var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
                 var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Closed Station")
 
                          select new StationDTO()
                          {
@@ -627,7 +627,7 @@ namespace Service.Pattern.Service
                                       where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                        .Contains(a.name)
                                       select a)
-                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Completed Station")
+                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station")
                              }).ToList();
                 return query;
             }
@@ -771,7 +771,7 @@ namespace Service.Pattern.Service
             var _listDTO = new ProjectGoalsDTO();
             _listDTO.plannedSetGoals = new List<ProjectGoals>();
             _listDTO.plannedOfflineGoals = new List<ProjectGoals>();
-            var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completed Station")
+            var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Closed Station")
                      select new StationDTO()
                      {
                          name = x.Name,
@@ -816,7 +816,7 @@ namespace Service.Pattern.Service
                                   where !(j.ProjectSheetScanSnapShotList.Select(st => st.ProcessingStage.Name))
                                    .Contains(a.name)
                                   select a)
-                             )).Where(y => y.name != "Completed Station")
+                             )).Where(y => y.name != "Closed Station")
                          }).ToList();
 
 

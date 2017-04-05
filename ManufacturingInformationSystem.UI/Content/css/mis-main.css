@@ -829,16 +829,17 @@ vertical-align: top;
 }
 @media(min-width:1366px){
     .division1 {
-               margin:0;
-           width: 25%;
- padding: 6% 0 2% 1%;
-}
-.division2{
-    width: 74%;
-  padding: 20px;
+    margin:0;
+    width: 25%;
+    padding: 6% 0 2% 1%;
 }
 }
-
+@media(min-width: 1575px){
+    .division2{
+    width: 60%;
+      padding: 20px;
+}
+}
 .header-gradient{
     width:280px;
     height:70px;

@@ -977,7 +977,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }).ToList();
                     // Inserting
                     uint rowIndex = 2;
-                    var plannedSetDate = "";
+                    //var plannedSetDate = "";
 
 
                     foreach (var x in allData)
@@ -992,8 +992,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             row.Append(
                  ConstructCell("", CellValues.String),
                  ConstructCell(x.SequenceNumber.ToString(), CellValues.String),
-                 ConstructCell(x.ProjectNumber, CellValues.String),
-                 ConstructCell(x.SerialNumber, CellValues.String),
+                 ConstructCell(x.ProjectNumber, CellValues.Number),
+                 ConstructCell(x.SerialNumber, CellValues.Number),
+                 //ConstructCell(DateTime.Now.ToOADate().ToString(System.Globalization.CultureInfo.InvariantCulture), CellValues.Number),
                  ConstructCell(x.PlannedSetDate, CellValues.String),
                  ConstructCell(x.ActualSetDate, CellValues.String),
                  ConstructCell(x.PlannedOfflineDate, CellValues.String),
@@ -1003,7 +1004,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                  ConstructCell(x.PromiseDate, CellValues.String),
                  ConstructCell(x.TruckModel, CellValues.String),
                  ConstructCell(x.SOLDFS, CellValues.String),
-                 ConstructCell(x.EstimatedCost.ToString(), CellValues.String),
+                 ConstructCell(x.EstimatedCost.ToString(), CellValues.Number),
                  ConstructCell(x.ProductionOrdersStatus, CellValues.String),
                  ConstructCell(x.JobCard, CellValues.String),
                  ConstructCell(x.Notes, CellValues.String),
