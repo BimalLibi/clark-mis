@@ -150,6 +150,7 @@ window.app.engineerProjectSheet = (function ($) {
         $('#projectNumber').val('');
         $('.search-result').html('');
         overlay = document.querySelector('#search-planned-goals');
+        $('.search-result-wrapper').hide();
         toggleOverlay();
     },
     fnGetSearchDetail = function (e) {
@@ -188,6 +189,7 @@ window.app.engineerProjectSheet = (function ($) {
         $.get('/EngineerProcessSheetSnapShot/GetDataByProjectNumber', { projectNumber: searchVal }, function (response) {
             $('.search-result').html('');
             $('.search-result').html(response);
+            $('.search-result-wrapper').show();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({

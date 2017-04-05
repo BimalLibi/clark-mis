@@ -38,8 +38,8 @@ window.app.projectSheet = (function ($) {
             var sequenceNumber = $(this).attr("sequence-number");
             $(document).find('#sequenceNumber').val(sequenceNumber);
             $(document).find('#sequenceNumber').attr("data-Id", id);
-
             modalSetSequence.modal({ backdrop: 'static' });
+            //modalSetSequence.find('#sequenceNumber').focus();
         });
         $(document).on('click', '#btnModelSave', fnSetSequence);
         $(document).on('click', '#submitComment', fnSubmitComment);
