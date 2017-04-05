@@ -673,6 +673,7 @@ tbody {
     padding: 15px;
     /*background-color: rgb(255, 255, 255);*/
     background-color: rgb(51, 51, 51);
+    z-index: 100;
 }
 
 .detail-popup .back-button {
@@ -698,12 +699,31 @@ tbody {
     height: 100%;
 }
 
-.form-details {
+.detail-data .form-details {
     height: 100%;
 }
 
-.form-details .row-group .row {
+.detail-data .form-details .row-group .row {
     margin-left: -10px;
     margin-right: -10px;
 }
+
+.detail-data .form-details .form-group label,
+.detail-data .form-details .form-group span {
+    width: 100%;
+}
+
+.detail-data .form-details .form-group label {
+    margin-bottom: 3px;
+    padding: 0;
+}
 /* ========================== End View Detail ========================== */
+
+ .highlight{
+        background-color:red !important;
+        color:black;
+    }
+
+    .highlight td {
+        background: none !important;
+    }

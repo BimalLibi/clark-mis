@@ -27,7 +27,8 @@ namespace Service.Pattern.Service
         List<MonthlyProjectGoals> GetMonthlyOfflineGoals();
         ProjectGoalsDTO GetGoalsByIds(List<Guid> ids);//, Guid processStageId);
 
-        void ImportProjectSheetDataFromExcel();
+        bool IsInProblematicState(Guid projectId, Guid currentStage);
+        bool ImportProjectSheetDataFromExcel();
         
     }
 }

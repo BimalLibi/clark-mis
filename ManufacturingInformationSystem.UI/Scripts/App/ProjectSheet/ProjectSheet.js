@@ -421,7 +421,16 @@ window.app.projectSheet = (function ($) {
                      "mData": 'EstimatedCost',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [14]
+                     "aTargets": [14],
+                     "mRender": function (data, type, full) {
+                         var dd = "";
+                         if (data != null || data != undefined) {
+                             dd = data.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");//;.toFixed(2);
+                         } else {
+                             dd = "";
+                         }
+                         return '$' + dd;
+                     }
                  },
                 {
                     "mData": 'ProductionOrdersStatus',
@@ -479,6 +488,13 @@ window.app.projectSheet = (function ($) {
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
                 "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+            },
+            "fnRowCallback": function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+                if (aData.IsProblematic) {
+                    $(nRow).addClass('highlight');
+                } else {
+                    $(nRow).removeClass('highlight');
+                }
             },
             "order": [[5, 'desc']]//,
             //"createdRow": function (row, data, index) {

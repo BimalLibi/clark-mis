@@ -11,6 +11,6 @@ namespace Repository.Pattern.Infrastructure.Core
         Guid LoggedInUserID { get; }
         string LoggedInUserName { get; }
 
-        string BaseURL { get; }
+        //string BaseURL { get; }
     }
 }
