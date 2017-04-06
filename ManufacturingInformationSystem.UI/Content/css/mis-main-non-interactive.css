@@ -496,6 +496,9 @@ header h1 {
 .full-shadow-green {
     box-shadow: 0 0 1.5vh 9px rgb(45, 183, 35) inset, 0 0 6px 0 rgba(0, 0, 0, 0.3);
 }
+.full-shadow-red {
+    box-shadow: 0 0 1.5vh 9px rgb(255,0,0) inset,0 0 6px 0 rgba(0,0,0,.3);
+}
 .dashed-border {
    
 }

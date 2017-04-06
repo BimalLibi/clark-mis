@@ -862,6 +862,11 @@ vertical-align: top;
 
 }
 @media(min-width:768px){
+.wrapper1 {
+    margin:20px 0 0 0;
+}
+}
+@media(min-width:768px){
       .division1{
 
      margin:150px 0 0 1px;
@@ -1015,10 +1020,46 @@ font-family: "Rajdhani";
     cursor: pointer;
 }
 
-.main-search{
-
+.main-btn{
+    width: 196px;
+      height: 46px;
+   position: relative;
+    top:0;
+    left:0;
+    padding: 8px 0;
+    margin:0 auto;
+    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
+    background-size: 100% 100%;
+    text-align:center;
+    font-family: "Rajdhani";
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+background-color: transparent;
+border:transparent;
 }
 
+.main-btn-img{
+
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    top:5%;
+    left:5%;
+    margin:0 auto;
+    padding:0;
+    background-image: url('../img/project-sheet-detail-images/search-icon.png');
+    background-size:100%;
+    
+    background-repeat: no-repeat;
+    background-color:transparent;
+    border:transparent;
+    color:transparent;
+    border-radius:0 4px 4px 0;
+    z-index:9;
+    }
+}
 
 /*@media(min-width:569px){
     
