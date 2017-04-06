@@ -17,19 +17,46 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IEngineerProjectSheetDetailService _engineerProjectSheetDetailService;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly ITruckModelService _truckModelService;
+        private readonly IStationService _stationService;
+        private readonly ICommonService _commonService;
+        private readonly IProjectSheetStationScanLogService _projectSheetStationScanLogService;
+        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+        private readonly IProcessingStageService _processStageService;
+        private readonly ITruckModelCategoryService _truckModelCategoryService;
         public EngineerProcessSheetSnapShotController(IAuthenticationHelper authenticationHelper,
             IEngineerProjectSheetDetailService engineerProjectSheetDetailService,
-            IProjectSheetService projectSheetService)
+            IProjectSheetService projectSheetService,
+            ITruckModelService truckModelService,
+            IStationService stationService,
+            ICommonService commonService,
+            IProjectSheetStationScanLogService projectSheetStationScanLogService,
+            IProjectSheetScheduleService projectSheetScheduleService,
+            IProcessingStageService processStageService,
+            ITruckModelCategoryService truckModelCategoryService)
         {
             _authenticationHelper = authenticationHelper;
             _engineerProjectSheetDetailService = engineerProjectSheetDetailService;
             _projectSheetService = projectSheetService;
+            _truckModelService = truckModelService;
+            _stationService = stationService;
+            _commonService = commonService;
+            _projectSheetStationScanLogService = projectSheetStationScanLogService;
+            _projectSheetScheduleService = projectSheetScheduleService;
+            _processStageService = processStageService;
+            _truckModelCategoryService = truckModelCategoryService;
         }
         //
         // GET: /EngineerProcessSheetSnapShot/
         public static List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
-        public ActionResult Index()
+        public ActionResult Index(string pageName)
         {
+            var isScanPageButtonAvailable = false;
+            if (!string.IsNullOrEmpty(pageName) && pageName.ToLower().Trim() == "scan")
+            {
+                isScanPageButtonAvailable = true;
+            }
+            ViewBag.ScanButtonAvailable = isScanPageButtonAvailable;
             return View();
         }
         public ActionResult GetVariantOptionsByProjectSheet(string projectSheetId)
@@ -51,6 +78,50 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var truckFamilyName = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectSheetId).Select(x => x.TruckModel.Caption).FirstOrDefault().Trim();
             return Json(new { data = truckFamilyName }, JsonRequestBehavior.AllowGet);
+        }
+
+
+        [HttpGet]
+        public ActionResult Detail(string projectNumber)
+        {
+            //var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(id);
+            List<dynamic> SoldFs = new List<dynamic>();
+            SoldFs.Add(new
+            {
+                Text = "SOLD",
+                Value = "SOLD"
+            });
+            SoldFs.Add(new
+            {
+                Text = "FS",
+                Value = "FS"
+            });
+
+            ViewBag.SoldFs = new SelectList(SoldFs, "Text", "Value");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
+            ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
+            //ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+
+            var id = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectNumber).Select(x => x.Id).FirstOrDefault();
+
+            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
+            //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+            var _projectSheet = _projectSheetService.GetById(id);
+            var scheduledDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
+            ViewBag.ScheduleDate = scheduledDate == null ? string.Empty : DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
+            return View("_Detail", _projectSheet);
+        }
+
+        public ActionResult ScanLogsAndComment(Guid projectSheetId)
+        {
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
+
+            ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
+            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+
+            return View("_ScanLogsAndComment");
         }
 
         public ActionResult GetSupportListByProjectSheet(string projectSheetId)

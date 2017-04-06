@@ -1,6 +1,7 @@
 ﻿@{
     ViewBag.Title = "Goals";
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
+    bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
 }
 @section css {
     <link href="~/Scripts/FullscreenOverlayStyles/css/demo.css" rel="stylesheet" />
@@ -17,6 +18,11 @@
 <div class=" main-btn">
 <input type="button" id="searchbtn" value="Search" class="main-btn-details main-btn-img " >
 </div>
+<input type="button" id="searchbtn" value="Search" class="main-btn-details" />
+@if (isScanRedirectionAvailable)
+{
+    <a href="/Scan">Scan Project</a>
+}
 <div id="planned-set-goals">
     @*<div class="bg-wrapper">
             <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
@@ -225,6 +231,7 @@
             </div>
          
             <input type="hidden" id="projectSheetId" value="" />
+            <button class="btn-details home " type="button">Home</button>
             <button class="btn-details variant-option " type="button">Variant Option</button>
             <button class="btn-details cbom" type="button">CBOM</button>
             <button class="btn-details pick-list" type="button">Pick List</button>

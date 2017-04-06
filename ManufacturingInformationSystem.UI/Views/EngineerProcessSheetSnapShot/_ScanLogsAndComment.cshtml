@@ -1,0 +1,66 @@
+﻿@using ManufacturingInformationSystem.Entities.DTOModel;
+@{
+    Layout = "";
+    var _scanLogsAndComment = (IEnumerable<ProjectSheetStationScanLogDTO>)ViewBag.ScanLogsAndComment;
+}
+<h5>Scan Logs and Comment</h5>
+<div class="comment-lists-wrapper">
+    @{
+        var i = 0;
+        foreach (var item in _scanLogsAndComment)
+        {
+            <div class="scanLog-header">
+                <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser | <span class="color-box @item.Color"></span></h4>
+                <div class="scanLog-Comments">
+
+                    @foreach (var data in item.Comment)
+                    {
+                        var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
+
+                        <div class="comment-lists">
+                            <div class="form-group clearfix @alignmentClass">
+                                <span><i class="fa fa-user"></i>@data.CommentByUser</span>
+                                <span class="date-time"><i class="fa fa-calendar"></i>@data.CommentDate</span>
+                                <p>@data.Comment</p>
+                                @foreach (var val in data.Reason)
+                                {
+                                    <p>@val.Caption</p>
+                                }
+
+                            </div>
+                        </div>
+                                i++;
+                    }
+                    @*<div class="scanLog-AddComments">
+                        @if (item.IsReasonVisible)
+                        {
+                            @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
+                        }
+                        <textarea id="comment"></textarea>
+                        <input type="button" id="submitComment" data-logid="@item.Id" class="btn-success" value="Submit" />
+                    </div>*@
+                </div>
+
+            </div>
+        }
+        <div class="row">
+            @*@{
+                    var i = 0;
+                    foreach (var item in Model.CommentList)
+                    {
+                        var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
+
+                        <div class="col-md-12 comment-lists">
+                            <div class="form-group clearfix @alignmentClass">
+                                <span><i class="fa fa-user"></i>@item.CreatedByUser.FirstName  @item.CreatedByUser.LastName</span>
+                                <span class="date-time"><i class="fa fa-calendar"></i>@item.CreatedDate.ToApplicationDateString()</span>
+                                <p>@item.Comment</p>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                }*@
+        </div>
+
+    }
+</div>

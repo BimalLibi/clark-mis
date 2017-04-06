@@ -91,24 +91,35 @@ window.app.engineerProjectSheet = (function ($) {
         if (detailOption == "Variant Option") {
             url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
             $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).addClass('active');
+        } else if (detailOption == "Home") {
+            url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectSheetId;
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.cbom').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "CBOM") {
             url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
             $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Pick List") {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
             $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.variant-option').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Support Files") {
             url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
             $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.variant-option').removeClass("active");
             $(this).addClass('active');
@@ -180,6 +191,16 @@ window.app.engineerProjectSheet = (function ($) {
             });
             return false;
         });
+
+        var url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectNumber;
+        $(document).find('.variant-option').removeClass("active");
+        $(document).find('.cbom').removeClass("active");
+        $(document).find('.pick-list').removeClass("active");
+        $(document).find('.support-files').removeClass("active");
+        $(document).find('.home').addClass('active');
+
+        fnGetData(url, projectNumber);
+
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
     },
@@ -209,6 +230,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.cbom').removeClass("active");
         $(document).find('.pick-list').removeClass("active");
         $(document).find('.variant-option').removeClass("active");
+        $(document).find('.home').removeClass("active");
         $('#detail-planned-goals').find('#projectSheetData').html('');
 
         if ($(this).attr('data-url') == "first-page") {
@@ -248,6 +270,16 @@ window.app.engineerProjectSheet = (function ($) {
             });
             return false;
         });
+
+        var url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectNumber;
+        $(document).find('.variant-option').removeClass("active");
+        $(document).find('.cbom').removeClass("active");
+        $(document).find('.pick-list').removeClass("active");
+        $(document).find('.support-files').removeClass("active");
+        $(document).find('.home').addClass('active');
+
+        fnGetData(url, projectNumber);
+
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
     };

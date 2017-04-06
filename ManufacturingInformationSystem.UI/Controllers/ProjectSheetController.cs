@@ -506,6 +506,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View(_projectSheet);
         }
 
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult ScanLogsAndComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
@@ -516,6 +517,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_ScanLogsAndComment");
         }
 
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult GetHolidayList()
         {
             var holidayDates = this._commonService.GetHolidayList();
@@ -523,6 +525,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return Json(new { data = holidayDates }, JsonRequestBehavior.AllowGet);
         }
 
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult GetFilesAndFoldersForRelatedTrucks(Guid projectSheetId)
         {
             var filesAndFoldersList = new List<DirectoryBrowsingModel>();
