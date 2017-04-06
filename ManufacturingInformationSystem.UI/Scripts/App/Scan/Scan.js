@@ -19,6 +19,7 @@ window.app.Scan = (function ($) {
         $(document).on('click', '.pad-action', submitScan);
     },
     initUI = function () {
+        pageIdleInterval();
         //on keyup, start the countdown
         $input.on('keyup', function (e) {
             pageIdleInterval();
@@ -151,6 +152,9 @@ window.app.Scan = (function ($) {
             steps = 'projectNumber';
             $(document).trigger("detachKeyDownEvent");
             initUI();
+
+            var url = "/EngineerProcessSheetSnapshot?pageName=scan";
+            window.location.href = url;
         }, screeningInterval);
     },
     submitScan = function () {
