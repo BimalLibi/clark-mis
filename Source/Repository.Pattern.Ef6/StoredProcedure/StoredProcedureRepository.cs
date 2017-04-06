@@ -224,5 +224,30 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+
+        public ProjectImported GetProjectByProjectNumberFromBAAN(string projectNumber)
+        {
+
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "Sp_GetProjectByProjectNumberFROMBAAN";
+
+            var parameters = new List<SqlParameter>();
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "projectNumber",
+                Value = projectNumber
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProjectImported>(reader).FirstOrDefault();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
     }
 }

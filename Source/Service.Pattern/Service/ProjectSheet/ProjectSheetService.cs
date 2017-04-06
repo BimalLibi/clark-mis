@@ -224,6 +224,23 @@ namespace Service.Pattern.Service
             return Projects;
         }
 
+        public bool SyncProjectSheet(string projectNumber)
+        {
+          
+            var projectSheetFromMISDB = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectNumber == projectNumber.Trim());
+            var projectSheetFromBAANDB = _storeProcedureRepository.GetProjectByProjectNumberFromBAAN(projectNumber);
+
+            projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
+            projectSheetFromMISDB.EstimatedCost = Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString());
+          // projectSheetFromMISDB.SOLDFS=projectSheetFromBAANDB.
+
+            projectSheetFromMISDB.ModifiedDate = DateTime.Now;
+            projectSheetFromMISDB.ModifiedBy = _authenticationHelper.LoggedInUserID;
+
+            _projectSheetRepository.Update(projectSheetFromMISDB);
+            return _unitOfWork.Commit();
+        }
+
         public ValidationDTO Edit(ProjectSheet entity)
         {
             var result = new ValidationDTO();
@@ -852,7 +869,8 @@ namespace Service.Pattern.Service
 
                 var existingProjects = _projectSheetRepository.TableAsNoTracking.Select(x => x.ProjectNumber).ToList();
 
-                if (!File.Exists(pathToExcel)) {
+                if (!File.Exists(pathToExcel))
+                {
                     System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "File Not found");
                     return ok;
                 }
@@ -916,14 +934,14 @@ namespace Service.Pattern.Service
                         //_projectSheet.CurrentStationId=
 
                         _projectSheetRepository.Insert(_projectSheet);
-                        ok= _unitOfWork.Commit();
+                        ok = _unitOfWork.Commit();
                     }
 
                 }
 
                 if (sb.Length > 0)
                 {
-                    System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt",sb.ToString());
+                    System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", sb.ToString());
 
                 }
                 return ok;

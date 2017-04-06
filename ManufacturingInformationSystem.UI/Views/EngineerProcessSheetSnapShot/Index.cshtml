@@ -15,13 +15,15 @@
         }
     </style>
 }
-<div class=" main-btn">
-    <input type="button" id="searchbtn" value="Search" class="main-btn-details main-btn-img ">
+
+<input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn"><div class="main-btn-img"></div></input>
+
     @if (isScanRedirectionAvailable)
     {
-        <a href="/Scan">Scan Project</a>
+    <a href="/Scan" class="scan-btn">Scan Project</a>
     }
-</div>
+
+
 <div id="planned-set-goals">
     @*<div class="bg-wrapper">
             <img class="bg-1" src="~/Content/img/PlannedSetGoals/highlight-1.png" />
@@ -228,7 +230,7 @@
             <div class="clearfix hero-section detail-page ">
                 <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
             </div>
-
+         
             <input type="hidden" id="projectSheetId" value="" />
             <button class="btn-details home " type="button">Home</button>
             <button class="btn-details variant-option " type="button">Variant Option</button>
@@ -237,9 +239,9 @@
             <button class="btn-details support-files" type="button">Support Files</button>
             <div class="table-detail">
             </div>
+            </div>
         </div>
     </div>
-</div>
 </div> <!-- for the table of the snapshots -->
 
 <div id="search-planned-goals" class="overlay overlay-scale">

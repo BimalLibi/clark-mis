@@ -538,6 +538,7 @@ header h1 {
     font-size: 0;
     overflow: hidden;
     border:none;
+    cursor:pointer;
 } /*for the back button*/
 @media(max-width:550px){
     .back-button {
@@ -575,6 +576,7 @@ position:absolute;
   text-transform: uppercase;
   z-index: 999;
   position: relative;
+  cursor:pointer;
 }
 
 @media(max-width:1023px){
@@ -1025,8 +1027,28 @@ font-family: "Rajdhani";
       height: 46px;
    position: relative;
     top:0;
-    left:0;
-    padding: 8px 0;
+    left:40%;
+    padding: 0;
+    margin:0 auto;
+    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
+    background-size: 100% 100%;
+    text-align:center;
+    font-family: "Rajdhani";
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+background-color: transparent;
+border:transparent;
+cursor:pointer;
+}
+.scan-btn{
+    width: 196px;
+      height: 46px;
+   position: relative;
+    top:0;
+    left:40%;
+    padding: 20px 20px 10px 20px;
     margin:0 auto;
     background-image:  url("../img/project-sheet-detail-images/blue-top.png");
     background-size: 100% 100%;
@@ -1039,14 +1061,13 @@ font-family: "Rajdhani";
 background-color: transparent;
 border:transparent;
 }
-
 .main-btn-img{
 
     height: 20px;
     width: 20px;
     position: absolute;
-    top:5%;
-    left:5%;
+    top:1.5%;
+    left:42%;
     margin:0 auto;
     padding:0;
     background-image: url('../img/project-sheet-detail-images/search-icon.png');
@@ -1057,10 +1078,15 @@ border:transparent;
     border:transparent;
     color:transparent;
     border-radius:0 4px 4px 0;
-    z-index:9;
+ 
     }
-}
 
+.option1.table,.option1 table.dataTable {
+  border: medium none;
+  border-radius: 6px 5px 6px 6px;
+  margin: 0 0 8px;
+}
+    
 /*@media(min-width:569px){
     
  .overlay{
