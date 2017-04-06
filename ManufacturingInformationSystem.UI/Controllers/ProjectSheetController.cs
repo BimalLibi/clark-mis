@@ -72,8 +72,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null,string truckCatIds=null,string keyword=null)
-        {          
+        public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, string truckCatIds = null, string keyword = null)
+        {
             //_projectSheetService.ImportProjectSheetDataFromExcel();
             param.sEcho = Request.Params["draw"];
             param.iDisplayStart = Convert.ToInt32(Request.Params["start"]);
@@ -212,9 +212,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
-                IsProblematic=c.CurrentStationId.HasValue?_projectSheetService.IsInProblematicState(c.Id,c.CurrentStation.ProcessingStageId):false,
+                IsProblematic = c.CurrentStationId.HasValue ? _projectSheetService.IsInProblematicState(c.Id, c.CurrentStation.ProcessingStageId) : false,
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
-               // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
+                // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
             });
 
             return Json(new
@@ -502,7 +502,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
             var _projectSheet = _projectSheetService.GetById(id);
             var scheduledDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
-            ViewBag.ScheduleDate =scheduledDate ==null?string.Empty:DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
+            ViewBag.ScheduleDate = scheduledDate == null ? string.Empty : DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
             return View(_projectSheet);
         }
 
@@ -510,7 +510,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult ScanLogsAndComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
-            
+
             ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
 
@@ -732,15 +732,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new
         {
-                        param.sEcho,
-                        iTotalRecords = 0,
-                        iTotalDisplayRecords = 0,
-                        aaData = new { },
-                    }, JsonRequestBehavior.AllowGet);
+            param.sEcho,
+            iTotalRecords = 0,
+            iTotalDisplayRecords = 0,
+            aaData = new { },
+        }, JsonRequestBehavior.AllowGet);
                 }
             }
             var totalCount = 0;
-            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength,fromDate,toDate).AsQueryable();
+            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength, fromDate, toDate).AsQueryable();
             IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
             Expression<Func<ProjectImported, DateTime>> orderingFunction = (c =>
@@ -934,26 +934,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
                     worksheetPart.Worksheet = new Worksheet();
 
-                    //WorkbookStylesPart stylePart = workbookPart.AddNewPart<WorkbookStylesPart>();
-                    //stylePart.Stylesheet = CreateStylesheet();
-                    //stylePart.Stylesheet.Save();
+                    WorkbookStylesPart stylePart = workbookPart.AddNewPart<WorkbookStylesPart>();
+                    stylePart.Stylesheet = CreateStylesheet();
+                    stylePart.Stylesheet.Save();
 
                     Sheets sheets = workbookPart.Workbook.AppendChild(new Sheets());
-
                     Sheet sheet = new Sheet()
                     {
                         Id = workbookPart.GetIdOfPart(worksheetPart),
                         SheetId = 1,
                         Name = "Sheet1"
                     };
-
-                   
-
                     sheets.Append(sheet);
-
-                  
-
-
                     workbookPart.Workbook.Save();
                     SheetData sheetData = worksheetPart.Worksheet.AppendChild(new SheetData());
 
@@ -1007,14 +999,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                  ConstructCell(x.SequenceNumber.ToString(), CellValues.String),
                  ConstructCell(x.ProjectNumber, CellValues.Number),
                  ConstructCell(x.SerialNumber, CellValues.Number),
-                 //ConstructCell(DateTime.Now.ToOADate().ToString(System.Globalization.CultureInfo.InvariantCulture), CellValues.Number),
-                 ConstructCell(x.PlannedSetDate, CellValues.String),
-                 ConstructCell(x.ActualSetDate, CellValues.String),
-                 ConstructCell(x.PlannedOfflineDate, CellValues.String),
-                 ConstructCell(x.ActualOfflineDate, CellValues.String),
-                 ConstructCell(x.ProductionCompleteDate, CellValues.String),
-                 ConstructCell(x.ProjectCloseDate, CellValues.String),
-                 ConstructCell(x.PromiseDate, CellValues.String),
+                 ConstructCell(x.PlannedSetDate, CellValues.Date),
+                 ConstructCell(x.ActualSetDate, CellValues.Date),
+                 ConstructCell(x.PlannedOfflineDate, CellValues.Date),
+                 ConstructCell(x.ActualOfflineDate, CellValues.Date),
+                 ConstructCell(x.ProductionCompleteDate, CellValues.Date),
+                 ConstructCell(x.ProjectCloseDate, CellValues.Date),
+                 ConstructCell(x.PromiseDate, CellValues.Date),
                  ConstructCell(x.TruckModel, CellValues.String),
                  ConstructCell(x.SOLDFS, CellValues.String),
                  ConstructCell(x.EstimatedCost.ToString(), CellValues.Number),
@@ -1044,22 +1035,38 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
-        private  Stylesheet CreateStylesheet()
+        private Stylesheet CreateStylesheet()
         {
-            Stylesheet ss = new Stylesheet();
+            var StyleSheet = new Stylesheet();
+            StyleSheet.NumberingFormats = new NumberingFormats();
+            var numberingFormats = StyleSheet.NumberingFormats;
 
-            var nfs = new NumberingFormats();
-            var nformatDateTime = new NumberingFormat
+            //start : custom date format
+            string dateFormatCode = "dd/mm/yyyy";
+            var dateFormat = new NumberingFormat
+                        {
+                            NumberFormatId = UInt32Value.FromUInt32(164),//deafault upto 163 so any custom should start from 164
+                            FormatCode = StringValue.FromString(dateFormatCode)
+                        };
+            numberingFormats.AppendChild(dateFormat);
+            numberingFormats.Count = Convert.ToUInt32(numberingFormats.Count());
+
+            //end custom format
+
+            var CellFormats = new CellFormats();
+            CellFormats.Append(new CellFormat()
             {
-                NumberFormatId = UInt32Value.FromUInt32(1),
-                FormatCode = StringValue.FromString("dd/mm/yyyy")
-            };
-            nfs.Append(nformatDateTime);
-            ss.Append(nfs);
+                BorderId = 0,
+                FillId = 0,
+                FontId = 0,
+                NumberFormatId = 164,
+                FormatId = 0,
+                ApplyNumberFormat = true
+            });
 
-            ss.InsertAt<NumberingFormats>(nfs, 5);
-
-            return ss;
+            CellFormats.Count = (uint)CellFormats.ChildElements.Count;
+            StyleSheet.Append(CellFormats);
+            return StyleSheet;
         }
         private void Merge(string filesource)
         {
@@ -1074,8 +1081,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
 
                 Worksheet worksheet = GetWorksheet(document, sheetName);
-
-
 
 
                 //foreach (var item in cells)
@@ -1148,8 +1153,25 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return match.Value;
         }
 
-        private Cell ConstructCell(string value, CellValues dataType)
+        private Cell ConstructCell(string value, CellValues dataType
+            // , UInt32 dateStyleIndex = 0
+            )
         {
+
+            if (dataType == CellValues.Date)
+            {
+                //if (!string.IsNullOrEmpty(value))
+                //{
+                //    var a = Convert.ToDateTime(value);
+
+                //}
+                return new Cell()
+                {
+                    CellValue = new CellValue(!string.IsNullOrEmpty(value) ? Convert.ToDateTime(value).ToOADate().ToString() : value),
+                    DataType = new EnumValue<CellValues>(CellValues.Date),
+                    StyleIndex = 0
+                };
+            }
             return new Cell()
             {
                 CellValue = new CellValue(value),

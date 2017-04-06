@@ -365,6 +365,7 @@ namespace Service.Pattern.Service
         #region SetGoals
 
         #region oldCode
+
         //public List<ProjectGoals> GetPlannedSetGoals()
         //{
         //    try
@@ -852,7 +853,7 @@ namespace Service.Pattern.Service
                 var existingProjects = _projectSheetRepository.TableAsNoTracking.Select(x => x.ProjectNumber).ToList();
 
                 if (!File.Exists(pathToExcel)) {
-                //add log
+                    System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "File Not found");
                     return ok;
                 }
                 var excelFile = new ExcelQueryFactory(pathToExcel);
@@ -867,7 +868,7 @@ namespace Service.Pattern.Service
 
                 var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
                 //var data = tMXECX.ToList();
-
+                var sb = new StringBuilder();
                 foreach (var item in _listDTO)
                 {
                     var _projectSheet = new ProjectSheet();
@@ -875,10 +876,12 @@ namespace Service.Pattern.Service
 
                     if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
                     {
+                        sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
                         //add this item to log
                     }
                     else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
                     {
+                        sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
                         //add this item to log
                     }
                     else
@@ -917,10 +920,18 @@ namespace Service.Pattern.Service
                     }
 
                 }
+
+                if (sb.Length > 0)
+                {
+                    System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt",sb.ToString());
+
+                }
                 return ok;
             }
             catch (Exception ex)
             {
+                System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", ex.ToString());
+
                 //add log
                 return false;
             }
