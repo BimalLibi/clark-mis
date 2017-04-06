@@ -919,7 +919,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     System.IO.File.Delete(fileSource);
                 }
-           
+
 
                 using (
                     SpreadsheetDocument document = SpreadsheetDocument.Create(fileSource,
@@ -1035,23 +1035,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private Stylesheet CreateStylesheet()
         {
             var StyleSheet = new Stylesheet();
-            // Create "fonts" node.
-            var Fonts = new Fonts();
-            Fonts.Append(new Font()
-            {
-                FontName = new FontName() { Val = "Calibri" },
-                FontSize = new FontSize() { Val = 11 },
-                FontFamilyNumbering = new FontFamilyNumbering() { Val = 2 },
-            });
+            StyleSheet.NumberingFormats = new NumberingFormats();
+            var numberingFormats = StyleSheet.NumberingFormats;
 
-            Fonts.Count = (uint)Fonts.ChildElements.Count;
+            //start : custom date format
+            string dateFormatCode = "dd/mm/yyyy";
+            var dateFormat = new NumberingFormat
+                        {
+                            NumberFormatId = UInt32Value.FromUInt32(164),//deafault upto 163 so any custom should start from 164
+                            FormatCode = StringValue.FromString(dateFormatCode)
+                        };
+            numberingFormats.AppendChild(dateFormat);
+            numberingFormats.Count = Convert.ToUInt32(numberingFormats.Count());
+
+            //end custom format
+
             var CellFormats = new CellFormats();
             CellFormats.Append(new CellFormat()
             {
                 BorderId = 0,
                 FillId = 0,
                 FontId = 0,
-                NumberFormatId = 14,
+                NumberFormatId = 164,
                 FormatId = 0,
                 ApplyNumberFormat = true
             });
@@ -1146,10 +1151,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         private Cell ConstructCell(string value, CellValues dataType
-           // , UInt32 dateStyleIndex = 0
+            // , UInt32 dateStyleIndex = 0
             )
         {
-            
+
             if (dataType == CellValues.Date)
             {
                 //if (!string.IsNullOrEmpty(value))
@@ -1159,7 +1164,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 //}
                 return new Cell()
                 {
-                    CellValue = new CellValue(!string.IsNullOrEmpty(value) ? Convert.ToDateTime(value).ToOADate().ToString() :value),
+                    CellValue = new CellValue(!string.IsNullOrEmpty(value) ? Convert.ToDateTime(value).ToOADate().ToString() : value),
                     DataType = new EnumValue<CellValues>(CellValues.Date),
                     StyleIndex = 0
                 };

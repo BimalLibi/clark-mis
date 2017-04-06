@@ -569,11 +569,12 @@ position:absolute;
   font-size: 24px;
   font-weight: 700;
   height: 50px;
-  margin: 40px 0 10px 0;
+  margin: 80px 0 10px 0;
   padding: 6px 31px;
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   text-transform: uppercase;
   z-index: 999;
+  position: relative;
 }
 
 @media(max-width:1023px){
@@ -589,6 +590,7 @@ position:absolute;
       padding: 6px 31px;
     }
 }
+    
 @media(min-width:570px){
 .btn-details {
      margin: 156px 22px 20px 0;
@@ -608,6 +610,7 @@ position:absolute;
     right: -27px;
     bottom: 48%;
     border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    display: block;
 }/*for border*/
 .variant-option:hover,
 .variant-option.active {
@@ -628,6 +631,7 @@ background-image:url('../img/project-sheet-detail-images/CBOM-hover.png');
     bottom: 50%;
     right: -27px;
     border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    display: block;
 }/*for border*/
 
 .pick-list{
@@ -644,6 +648,7 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
     bottom:50%;
     right: -27px;
     border-bottom:3px solid rgba(250,250,250,0.4);
+    display: block;
 }
 .support-files{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
@@ -653,6 +658,13 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
   background-image: url("../img/project-sheet-detail-images/Variant-option-hover.png");
 }/*hover for the support tab*/
 /***/
+@media(max-width:569px){
+    .variant-option::after, 
+.cbom::after,
+.pick-list::after{
+    display: none;
+}
+}
 /*** Gradient Table Start***/
 .table, table.dataTable {
   border: 1px solid rgb(220, 220, 220);
