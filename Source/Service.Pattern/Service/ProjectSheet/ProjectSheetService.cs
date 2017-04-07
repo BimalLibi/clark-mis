@@ -160,12 +160,13 @@ namespace Service.Pattern.Service
                         _project.SequenceNumber = 0;
                         _project.SerialNumber = item.SRNumber;
                         _project.TruckModelId = _truckModelId.FirstOrDefault().Id;
-                        _project.EstimatedCost = item.CostPrice.HasValue ? decimal.Parse(item.CostPrice.Value.ToString()) : 0.00m;
+                        _project.EstimatedCost = item.CostPrice.HasValue ? Math.Round(decimal.Parse(item.CostPrice.Value.ToString()), 2) : 0.00m;
                         _project.PlannedSetDate = null;//item.PlannedStartDate;
                         _project.PlannedOfflineDate = null; //item.PlannedFinishedDate;
                         _project.PromiseDate = item.PromiseDate;
                         _project.Id = Guid.NewGuid();
                         _project.CreatedBy = loggedInUser;
+                        _project.SOLDFS = !string.IsNullOrEmpty(item.SOLD_FS) ? item.SOLD_FS.Trim() : string.Empty;
                         _project.CreatedDate = DateTime.Now;
                         _project.ModifiedDate = DateTime.Now;
                         _project.ModifiedBy = loggedInUser;
@@ -224,21 +225,43 @@ namespace Service.Pattern.Service
             return Projects;
         }
 
-        public bool SyncProjectSheet(string projectNumber)
+        public ValidationDTO SyncProjectSheet(Guid projectId)
         {
-          
-            var projectSheetFromMISDB = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectNumber == projectNumber.Trim());
-            var projectSheetFromBAANDB = _storeProcedureRepository.GetProjectByProjectNumberFromBAAN(projectNumber);
+            var result = new ValidationDTO();
+            try
+            {
 
-            projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
-            projectSheetFromMISDB.EstimatedCost = Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString());
-          // projectSheetFromMISDB.SOLDFS=projectSheetFromBAANDB.
+                var projectSheetFromMISDB = _projectSheetRepository.Find(projectId);
+                var projectSheetFromBAANDB = _storeProcedureRepository.GetProjectByProjectNumberFromBAAN(projectSheetFromMISDB.ProjectNumber);
+                if (projectSheetFromBAANDB == null)
+                {
+                    result.Output = false;
+                    result.Message = String.Format("Project-{0} is not available.", projectSheetFromMISDB.ProjectNumber);
+                    return result;
+                }
+                projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
+                projectSheetFromMISDB.EstimatedCost = Math.Round(Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString()), 2);
+                projectSheetFromMISDB.SOLDFS = projectSheetFromBAANDB.SOLD_FS;
 
-            projectSheetFromMISDB.ModifiedDate = DateTime.Now;
-            projectSheetFromMISDB.ModifiedBy = _authenticationHelper.LoggedInUserID;
-
-            _projectSheetRepository.Update(projectSheetFromMISDB);
-            return _unitOfWork.Commit();
+                projectSheetFromMISDB.ModifiedDate = DateTime.Now;
+                projectSheetFromMISDB.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                _projectSheetRepository.Update(projectSheetFromMISDB);
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    result.Message = "Project synced successfully.";
+                }
+                else
+                {
+                    result.Message = "Sync operation failed to complete.";
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                return result;
+            }
         }
 
         public ValidationDTO Edit(ProjectSheet entity)

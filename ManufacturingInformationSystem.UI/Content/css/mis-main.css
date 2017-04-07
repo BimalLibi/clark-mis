@@ -557,10 +557,12 @@ height:900px;
 position:absolute;
 }
 }
-
+.button-wrapper{
+      margin: 80px 0 20px 0;
+}
 .btn-details {
   background-color: transparent;
-  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
+  margin:20px 10px  0;
   background-repeat: no-repeat;
   background-size: 100% 100%;
   border: medium none;
@@ -570,7 +572,6 @@ position:absolute;
   font-size: 24px;
   font-weight: 700;
   height: 50px;
-  margin: 80px 0 10px 0;
   padding: 6px 31px;
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   text-transform: uppercase;
@@ -588,19 +589,39 @@ position:absolute;
 }
 }
 @media(max-width:569px){
+    .button-wrapper {
+     margin: 70px 10px 30px 10px;
+
+}
     .btn-details{
+        margin:10px 0 0 0;
       padding: 6px 31px;
     }
 }
     
 @media(min-width:570px){
-.btn-details {
-     margin: 156px 22px 20px 0;
+.button-wrapper {
+     margin: 156px 0 20px 0;
 
 }/*for the tab like buttons in the engineer process page
 */
 }
-
+.home{
+  background-image: url("../img/project-sheet-detail-images/Variant-option.png");
+} /*the tab image for the button*/
+.home::after {
+    content: "";
+    width: 27px;
+    position: absolute;
+    right: -27px;
+    bottom: 48%;
+    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    display: block;
+}/*for border*/
+.home:hover,
+.home.active {
+    background-image:url('../img/project-sheet-detail-images/home-hover.png');
+}/*hover of the tab image for the button*/
 
 .variant-option{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
@@ -657,13 +678,14 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 } /*for the support tab*/
 .support-files:hover,
 .support-files.active{
-  background-image: url("../img/project-sheet-detail-images/Variant-option-hover.png");
+  background-image: url("../img/project-sheet-detail-images/select-hover.png");
 }/*hover for the support tab*/
 /***/
 @media(max-width:569px){
     .variant-option::after, 
 .cbom::after,
-.pick-list::after{
+.pick-list::after,
+.home::after{
     display: none;
 }
 }

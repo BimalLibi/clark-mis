@@ -160,6 +160,11 @@ namespace Repository.Pattern.Ef6
                 _transaction.Rollback();
                 throw;
             }
+            catch (Exception ex)
+            {
+                _transaction.Rollback();
+                throw;
+            }
         }
 
         public void Rollback()

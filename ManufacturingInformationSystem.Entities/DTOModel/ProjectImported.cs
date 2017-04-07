@@ -20,6 +20,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int? SalesOrder { get; set; }
         public  DateTime PromiseDate { get; set; }
         public double? CostPrice { get; set; }
+        public string SOLD_FS { get; set; }
     }
 
 }

@@ -29,7 +29,7 @@ namespace Service.Pattern.Service
 
         bool IsInProblematicState(Guid projectId, Guid currentStage);
         bool ImportProjectSheetDataFromExcel();
-        bool SyncProjectSheet(string projectNumber);
+        ValidationDTO SyncProjectSheet(Guid projectId);
         
     }
 }

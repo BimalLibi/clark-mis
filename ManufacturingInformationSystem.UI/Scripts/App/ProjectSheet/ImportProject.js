@@ -186,7 +186,13 @@ window.app.ImportProject = (function ($) {
                     "mRender": function (data, type, full) {
                         var dd = "";
                         if (data != null || data != undefined) {
-                            dd = data.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");//;.toFixed(2);
+                            if (data.toString().indexOf('.') !== -1) {
+                                var cost = data.toFixed(4).split('.');
+                                dd = cost[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + cost[1];//.toFixed(2);  
+                            } else {
+                                dd = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            }
+                            
                         } else {
                             dd = "";
                         }

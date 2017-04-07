@@ -427,6 +427,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SyncProjectSheet(Guid projectId)
+        {
+            try
+            {
+                var result = _projectSheetService.SyncProjectSheet(projectId);
+                if (result.Output)
+                {
+                    return Json(new { success = true, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
+
+            }
+        }
+
 
         #region Details
 
@@ -767,7 +787,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 PromiseDate = (c.PromiseDate != null || c.PromiseDate != DateTime.MinValue) ? c.PromiseDate.ToApplicationDateString() : string.Empty,
                 TruckModel = c.TruckModel,
                 c.SalesOrder,
-                CostPrice = c.CostPrice
+                CostPrice = c.CostPrice,
+                SOLD_FS=c.SOLD_FS
             });
             return Json(new
             {

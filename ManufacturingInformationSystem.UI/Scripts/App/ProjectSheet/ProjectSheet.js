@@ -43,7 +43,6 @@ window.app.projectSheet = (function ($) {
         });
         $(document).on('click', '#btnModelSave', fnSetSequence);
         $(document).on('click', '#submitComment', fnSubmitComment);
-
         $(document).on('click', '.export-to-xls', fnExportToXLS);
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
@@ -55,18 +54,12 @@ window.app.projectSheet = (function ($) {
             }
 
         });
-
-        //$(window).scroll(function () {
-        //    $(".select2-container.select2-dropdown-open").not($(this)).select2('positionDropdown');
-        //});
-
         $(document).keypress(function (e) {
             if (e.which == 13) {
                 //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
                 fnSearch();
             }
         });
-
         $(document).on('click', '#table-list .dropdown-toggle', function () {
             var tableH = $('#table-list').offset().top + $('#table-list').height();
             var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
@@ -77,9 +70,9 @@ window.app.projectSheet = (function ($) {
                 });
             }
         });
-
         $(document).on('change', '#table-list .scheduleProject', scheduleProject);
         $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
+        $(document).on('click', '#table-list .btnSync', fnSync);
     },
 
     initUI = function () {
@@ -310,7 +303,8 @@ window.app.projectSheet = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var button = '<a class="dropdown-item btnTruckModelEdit" data-Id="' + data + '" title="Edit">Edit</a>';
-                        button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a> ';
+                        button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a>';
+                        button += '<a class=" dropdown-item btnSync" data-Id="' + data + '" title="sync project">Sync</a>';
 
                         if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "Completion Station") {
                             button += '<a class=" dropdown-item btnSetSequence" data-Id="' + data + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence">Set Sequence</a> ';
@@ -425,7 +419,12 @@ window.app.projectSheet = (function ($) {
                      "mRender": function (data, type, full) {
                          var dd = "";
                          if (data != null || data != undefined) {
-                             dd = data.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");//;.toFixed(2);
+                             if (data.toString().indexOf('.') !== -1) {
+                                 var cost = data.toFixed(4).split('.');
+                                 dd = cost[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + cost[1];//;.toFixed(2);
+                             } else {
+                                 dd = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                             }
                          } else {
                              dd = "";
                          }
@@ -482,7 +481,7 @@ window.app.projectSheet = (function ($) {
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
             },
-            "initComplete":function(){
+            "initComplete": function () {
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
             },
             "oLanguage": {
@@ -629,6 +628,23 @@ window.app.projectSheet = (function ($) {
             errorBox("<p>" + response.message + "</p>");
 
         });
+    },
+    fnSync = function (e) {
+        e.preventDefault();
+        var projectId = $(this).attr('data-Id');
+        $.ajax({
+            type: "GET",
+            url: "/ProjectSheet/SyncProjectSheet?projectId=" + projectId
+        }).done(function (response) {
+            if (response.success) {
+                successBox(response.message);
+            } else {
+                errorBox(response.message);
+            }
+        }).fail(function (error) {
+            errorBox(error.message);
+        })
+
     },
     errorBox = function (message) {
         $('#error-box .mb-content').empty();

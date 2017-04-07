@@ -1,4 +1,5 @@
-﻿using Repository.Identity;
+﻿using ManufacturingInformationSystem.Entities.helper;
+using Repository.Identity;
 using Repository.Pattern.Infrastructure;
 using System;
 using System.Collections.Generic;
@@ -48,6 +49,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string SOLDFS { get; set; }
 
         [Required]
+        //[DecimalPrecision(20,15)]
         public Decimal EstimatedCost { get; set; }
 
         //[Required]
