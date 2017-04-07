@@ -54,7 +54,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _processStageService.GetAllProcessingStage();
+                var result = _processStageService.GetAllProcessingStage().ToList();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }

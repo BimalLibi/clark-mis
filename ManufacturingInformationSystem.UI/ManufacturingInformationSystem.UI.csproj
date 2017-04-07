@@ -1060,9 +1060,16 @@
     <Content Include="Content\bootstrap-datetimepicker.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\css\dashboard.css" />
+    <Content Include="Content\css\font-awesome.min.css" />
     <Content Include="Content\css\login-clarkmhc.css" />
     <Content Include="Content\css\main.css" />
-    <Content Include="Content\css\style.css" />
+    <Content Include="Content\css\main1.css" />
+    <Content Include="Content\css\mis-main-non-interactive.css" />
+    <Content Include="Content\css\mis-main.css" />
+    <Content Include="Content\css\reset.css" />
+    <Content Include="Content\css\scan.css" />
+    <Content Include="Content\css\sidemenu-theme.css" />
     <Content Include="Content\datetimepicker.css" />
     <Content Include="Content\fancybox\blank.gif" />
     <Content Include="Content\fancybox\fancybox_buttons.png" />
@@ -1107,6 +1114,7 @@
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\array.js" />
     <Content Include="Scripts\App\Common\imageUpload.js" />
+    <Content Include="Scripts\App\EngineerProcessSheet\EngineeringProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\EngineerProcessSheet\EngineerProcessSheet.js" />
     <Content Include="Scripts\App\ProcessSheetSnapShot\ProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\ProjectSheetSchedule\ProjectSheetSchedule.js" />
@@ -1659,6 +1667,8 @@
     <Content Include="Views\Shared\_MenuPartial.cshtml" />
     <Content Include="Views\UserManagement\SetPassCode.cshtml" />
     <Content Include="Views\ProjectSheet\_ScanLogsAndComment.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\_SearchData.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\_SupportList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

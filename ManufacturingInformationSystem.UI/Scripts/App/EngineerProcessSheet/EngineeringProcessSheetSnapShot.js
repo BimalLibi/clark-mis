@@ -6,21 +6,27 @@
     PERCENTAGE_ANIMATION_DURATION = 3000;
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
+    var configs = {};
+    var processStages = [];
 
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
-                        getPlannedOfflineGoals()
-                    ).then(function (setGoalsResp, offlineGoalsResp) {
+                        getPlannedOfflineGoals(),
+                         GetAllProcessStage(),
+                         GetConfigurations()
+                    ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp) {
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
                         if (offlineGoalsResp[0].success) {
                             offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
+
+                        configs = configsResp[0].data;
+                        processStages = processStageResp[0].data;
                     });
     }
-
 
 
     var organize = function (xs, key) {
@@ -29,8 +35,6 @@
             return rv;
         }, {});
     }
-
-
 
     var dateValueObject = {
         dateValue: moment().format("MMM DD, YYYY").toUpperCase(),
@@ -73,7 +77,7 @@
         }
     });
 
-    function createVueInstance(el, goalsSource) {
+    function createVueInstance(el, goalsSource,station) {
         var app = new Vue({
             el: el,
             data: {
@@ -82,17 +86,23 @@
                     hvline: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length,
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length,
+                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length),
+                        actual: CalulateAchievedGoals("hvline", station),
                     },
                     lvline: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length,
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length,
+                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length),
+                        actual: CalulateAchievedGoals("lvline", station),
                     },
                     class3line: {
                         total: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length,
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
-                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length
+                        remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
+                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length),
+                        actual: CalulateAchievedGoals("class3line", station),
                     }
                 },
                 animatedhvlineAchievedPercent: 0,
@@ -135,6 +145,15 @@
                     return this.goals.filter(function (el) {
                         return el["classLine"] == "class3line";
                     });
+                },
+                hvlineVariance: function () {
+                    return parseInt(this.achievedGoals.hvline.actual * 100 / this.achievedGoals.hvline.runrate);
+                },
+                lvlineVariance: function () {
+                    return parseInt(this.achievedGoals.lvline.actual * 100 / this.achievedGoals.lvline.runrate);
+                },
+                class3lineVariance: function () {
+                    return parseInt(this.achievedGoals.class3line.actual * 100 / this.achievedGoals.class3line.runrate);
                 }
             },
             methods: {
@@ -145,14 +164,20 @@
                     this.achievedGoals.hvline.total = val.filter(function (el) { return el["classLine"] === "hvline"; }).length;
                     this.achievedGoals.hvline.achieved = val.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.hvline.remaining = this.achievedGoals.hvline.total - this.achievedGoals.hvline.achieved;
+                    this.achievedGoals.hvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "hvline"; }).length);
+                    this.achievedGoals.hvline.actual = CalulateAchievedGoals("hvline", station);
 
                     this.achievedGoals.lvline.total = val.filter(function (el) { return el["classLine"] === "lvline"; }).length;
                     this.achievedGoals.lvline.achieved = val.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.lvline.remaining = this.achievedGoals.lvline.total - this.achievedGoals.lvline.achieved;
+                    this.achievedGoals.lvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "lvline"; }).length);
+                    this.achievedGoals.lvline.actual = CalulateAchievedGoals("lvline", station);
 
                     this.achievedGoals.class3line.total = val.filter(function (el) { return el["classLine"] === "class3line"; }).length;
                     this.achievedGoals.class3line.achieved = val.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.class3line.remaining = this.achievedGoals.class3line.total - this.achievedGoals.class3line.achieved;
+                    this.achievedGoals.class3line.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "class3line"; }).length);
+                    this.achievedGoals.class3line.actual = CalulateAchievedGoals("class3line", station);
                 },
                 hvlineAchievedPercent: function (newValue, oldValue) {
                     animateGoalPercent(newValue, oldValue, this, "animatedhvlineAchievedPercent", 500);
@@ -187,7 +212,7 @@
           .start()
         animationFrame = requestAnimationFrame(animate);
     }
-    
+
     function getPlannedSetGoals() {
         return $.ajax({//Planned SET GOALS
             type: "GET",
@@ -201,15 +226,87 @@
         });
     };
 
+    function GetAllProcessStage() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/ProcessSheetSnapShot/GetAllProcessStage"
+        });
+    };
+    function GetConfigurations() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/ProcessSheetSnapShot/GetConfigurations"
+        });
+    };
 
+    function CalculateRunRate(dailyGoals) {//all time are in hours
+        var dailyHours = configs.DailyHours;
+        var minPerTruck = parseFloat(dailyHours / dailyGoals);
+        var shiftStartTime = configs.ShiftStartTime;
+        var shiftEndTime = parseFloat(shiftStartTime) + parseFloat(dailyHours) + parseFloat(configs.LunchPeriod);
 
+        var today = new Date();
 
+        var min = today.getMinutes() / 60;
+        var sec = today.getSeconds() / (60 * 60);
+        var currentTime = today.getHours() + min + sec;
+
+        var lunchHours = configs.LunchPeriod;
+        var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? lunchHours : 0;
+        if (currentTime > shiftEndTime) {
+            currentTime = shiftEndTime;
+        }
+        var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(allowLunchHours);
+        var runRate = currentTime > parseFloat(shiftStartTime) ? Math.floor(parseFloat(timeHourElapsed) / parseFloat(minPerTruck)) : 0;
+
+        return runRate;
+
+    };
+
+    function CalulateAchievedGoals(assemblyline, station) {
+        var achievedGoals = 0;
+        var setStationSeqNumber = 0;
+        processStages.filter(function (el) {
+            return el.Name == "Set Station";
+        })[0].SequenceNumber;//
+
+        var arr = [];
+        if (station == "Set Station") {
+
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Set Station";
+            })[0].SequenceNumber;//
+
+            arr = setGoals;
+        }
+        else if (station == "Offline Station") {
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Offline Station";
+            })[0].SequenceNumber;//
+            arr = offlineGoals;
+        }
+
+        arr.filter(function (el) {
+            if (el["classLine"] === assemblyline) {
+                var currentStation = processStages.filter(function (i) {
+                    if (i.Name == el["currentStation"]) {
+                        var currentStationSeqNumber = i.SequenceNumber;
+                        if (currentStationSeqNumber >= setStationSeqNumber) {
+                            achievedGoals++;
+                        }
+
+                    }
+                });
+            }
+        });
+        return achievedGoals;
+    }
 
     $(function () {
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals);
-            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals);
+            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
+            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals, "Offline Station");
 
             $("#planned-set-goals").velocity("transition.fadeIn", {
                 duration: PAGE_TRANSITION_DURATION

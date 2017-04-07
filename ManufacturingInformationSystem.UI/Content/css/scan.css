@@ -251,3 +251,97 @@ input:focus {
   font-size: 12px;
 }
 /* ============================ End Keypad ============================ */
+
+
+/*for the step 2 detail*/
+.table2{
+    height: 100%;
+    overflow: hidden;
+} /*for the scrolling table*/
+table.table2{
+     border-collapse:collapse;
+    width: 100%;
+} /*for collapsing the row spaces*/
+.table2 tbody {
+     max-height: 100%;
+    min-height: 0;
+    overflow-y: scroll;
+} /*for the tbody of the table to srcoll*/
+.table2 tr {
+  border-bottom-color: currentcolor;
+  border-bottom-width: medium;
+  border-collapse: separate;
+  border-spacing: 20px;
+  width: 100%;
+ /*   height: 97px;*/
+}/*for the row portion of the table and border
+*/
+
+.table2 td {
+    width:20%;
+    margin:0 0 0 20px;
+    padding:15px;
+    background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(214, 214, 214) 0%, rgb(230, 230, 230) 100%) repeat scroll 0 0;
+    font-size: 12px;
+    font-family: "Rajdhani";
+    text-transform: capitalize;
+  
+} /*for the individual cell of body table*/
+
+.table2 td:first-child {
+    border-left: 0 none;
+    border-radius: 5px 0 0 5px;
+}/*for radius*/
+
+.table2 td:last-child {
+    border-radius: 0 5px 5px 0;
+}/*for radius*/
+.table2 #table-list-role thead,
+#table-list thead,
+#tblComments thead,
+table tbody {
+    background:transparent;
+    border:transparent;
+} /*for removing extra background and the border*/
+.table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n+1) {
+  background-color: transparent;
+}/*for removing extra background and the border*/
+.table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n) {
+  background-color: transparent;
+}/*for removing extra background and the border*/
+
+
+    
+/*for the text on td*/
+.table2 table.table tbody tr td{
+    padding: 20px 20px 20px 10px;
+  text-align: left;
+    border-left:1px solid rgba(250,250,250,0.2);
+    position: relative;
+ }
+.table2 table.table tbody tr td:first-child{
+    border-left: 0 none;
+  }
+.table2 table.table tbody tr td::after {
+  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+  content: "";
+  height: 94%;
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 1px;
+}
+.table2 table.table tbody tr td:last-child::after {
+   box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+}
+
+/*step2 detail*/
+.scan-details .label {
+  color: rgb(177, 213, 0);
+  
+}
+.scan-details .detail-value {
+  color: #000000;
+  
+
+}

@@ -82,7 +82,7 @@
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
-                        if (setGoalsResp[0].success) {
+                        if (offlineGoalsResp[0].success) {
                             offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
                         }
 

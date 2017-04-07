@@ -236,7 +236,7 @@ namespace Service.Pattern.Service
                 if (projectSheetFromBAANDB == null)
                 {
                     result.Output = false;
-                    result.Message = String.Format("Project-{0} is not available.", projectSheetFromMISDB.ProjectNumber);
+                    result.Message = String.Format("Project-{0} is not available. in BAAN", projectSheetFromMISDB.ProjectNumber);
                     return result;
                 }
                 projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
