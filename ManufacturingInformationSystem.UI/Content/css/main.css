@@ -649,9 +649,9 @@ message-box .mb-container {
     background: rgba(214, 185, 44, 0.9);
 } /*for the popup message*/
 
-.project-sheet #table-list {
+/*.project-sheet #table-list {
     min-height: 227px;
-}
+}*/
 
 /*.project-sheet #table-list thead {
     height: 0;
