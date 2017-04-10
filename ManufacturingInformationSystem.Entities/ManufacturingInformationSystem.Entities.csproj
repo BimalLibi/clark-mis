@@ -92,7 +92,6 @@
     <Compile Include="DTOModel\ResetPasswordDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
-    <Compile Include="helper\DecimalPrecisionAttribute.cs" />
     <Compile Include="Model\ApplicationUserType.cs" />
     <Compile Include="Model\BaseEntity\BaseEntity.cs" />
     <Compile Include="Model\ApplicationUserModule.cs" />
@@ -140,6 +139,7 @@
       <Name>Repository.Infrastructure</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
