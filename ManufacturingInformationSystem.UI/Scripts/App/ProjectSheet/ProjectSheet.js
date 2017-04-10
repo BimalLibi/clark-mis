@@ -62,12 +62,21 @@ window.app.projectSheet = (function ($) {
         });
         $(document).on('click', '#table-list .dropdown-toggle', function () {
             var tableH = $('#table-list').offset().top + $('#table-list').height();
-            var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
-            if (popupHeight > tableH) {
+            var lengthOftable = $('#table-list tbody tr').length;
+            if (lengthOftable == 1) {
                 $(this).next('.dropdown-menu').css({
-                    bottom: '100%',
-                    top: 'auto'
+                    bottom: 'auto',
+                    top: '100%',
+                    position: 'relative'
                 });
+            } else {
+                var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
+                if (popupHeight > tableH) {
+                    $(this).next('.dropdown-menu').css({
+                        bottom: '100%',
+                        top: 'auto'
+                    });
+                }
             }
         });
         $(document).on('change', '#table-list .scheduleProject', scheduleProject);

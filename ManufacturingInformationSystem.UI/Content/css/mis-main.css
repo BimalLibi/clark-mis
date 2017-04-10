@@ -505,7 +505,7 @@ header h1 {
   background-size: cover;
   height: 100%;
   margin: 0 auto;
-  overflow: auto;
+  overflow: hidden;
   position: relative;
   width: 100%;
   padding:0;
@@ -561,18 +561,22 @@ position:absolute;
       margin: 80px 0 10px 0;
 }
 .btn-details {
+     height: 50px;
+     position: relative;
+    display: inline-block;
+     margin:0 0 20px 0;
+      padding: 6px 31px;
   background-color: transparent;
-  margin:0 0 20px 0;
+ 
   background-repeat: no-repeat;
   background-size: 100% 100%;
   border: medium none;
   color: rgb(255, 255, 255);
-  display: inline-block;
+  
   font-family: "Rajdhani";
   font-size: 24px;
   font-weight: 700;
-  height: 50px;
-  padding: 6px 31px;
+  
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   text-transform: uppercase;
   z-index: 999;
@@ -661,7 +665,7 @@ background-image:url('../img/project-sheet-detail-images/pick-list.png');
 .pick-list.active{
 background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 }/*hover of the tab image for the button*/
-.pick-list::after{
+/*.pick-list::after{
     content:'';
     width: 27px;
     position: absolute;
@@ -669,9 +673,10 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
     right: -27px;
     border-bottom:3px solid rgba(250,250,250,0.4);
     display: block;
-}
+}*/
 .support-files{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
+  margin:10px 0 0 0;
 } /*for the support tab*/
 .support-files:hover,
 .support-files.active{
@@ -685,6 +690,9 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 .home::after{
     display: none;
 }
+.support-files{
+  margin:60px 0 0 0;
+} 
 }
 /*** Gradient Table Start***/
 .table, table.dataTable {
@@ -747,6 +755,7 @@ table.table thead tr th:last-child::after {
     height: 100%;
     overflow: hidden;
 } /*for the scrolling table*/
+
 table.table2{
      border-collapse:collapse;
     width: 100%;
@@ -823,6 +832,26 @@ table tbody {
 .table2 table.table tbody tr td:last-child::after {
    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
 }
+@media(max-width:767px){
+
+    .table2{
+    height: 100%;
+    width:300px;
+    overflow: scroll;
+} /*for the scrolling table*/
+.table2 table.table tbody tr td{
+  padding:20px 10px;
+
+}
+table.table thead tr th {
+ 
+  font-size: 12px;
+  padding: 20px 6px;
+  
+}
+
+}
+
 .option1{
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(39, 169, 244) 0%, rgb(35, 146, 211) 50%, rgb(9, 125, 193) 50%, rgb(5, 104, 163) 100%) no-repeat scroll 0 0 / 100% 64px;
   } /*for the gradient border*/
@@ -850,7 +879,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
 }
 .wrapper1 {
   width:100%;
- 
+  height:100%;
   display: inline-block;
   padding:20px 0 0 0;
   background-color: #eeeeee;
@@ -889,7 +918,8 @@ vertical-align: top;
 }
 @media(min-width:768px){
       .division1{
-
+display: inline-block;
+   width: 20%;
      margin:150px 0 0 1px;
 }
 .division2{
