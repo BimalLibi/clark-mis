@@ -35,16 +35,10 @@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span>SET</span>
-                    <!--
-                    -->
-                    <span>OFF</span>
-                    <!--
-                    -->
-                    <span>INSP</span>
-                    <!--
-                    -->
-                    <span>COMP</span>
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
                 </span>
             </div>
             <ul class="lists flip-animate">
@@ -103,16 +97,10 @@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span>SET</span>
-                    <!--
-                    -->
-                    <span>OFF</span>
-                    <!--
-                    -->
-                    <span>INSP</span>
-                    <!--
-                    -->
-                    <span>COMP</span>
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
                 </span>
             </div>
             <ul class="lists flip-animate">
@@ -171,16 +159,10 @@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span>SET</span>
-                    <!--
-                    -->
-                    <span>OFF</span>
-                    <!--
-                    -->
-                    <span>INSP</span>
-                    <!--
-                    -->
-                    <span>COMP</span>
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
                 </span>
             </div>
             <ul class="lists flip-animate">
@@ -299,22 +281,22 @@
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
-                        <div class="counts total-count">
+                        <div class="counts total-count full-shadow-blue">
                             <span>{{achievedGoals.hvline.total}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count">
+                        <div class="counts total-complete-count mini-shadow-blue">
                             <span>{{achievedGoals.hvline.runrate}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                        <div v-if="hvlineVariance<100" class="counts variance-behind full-shadow-red">
                             <span>{{achievedGoals.hvline.actual}}</span>
                         </div>
-                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead full-shadow-red">
                             <span>{{achievedGoals.hvline.actual}}</span>
                         </div>
                     </div>
@@ -361,22 +343,22 @@
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
-                        <div class="counts total-count">
+                        <div class="counts total-count full-shadow-blue">
                             <span>{{achievedGoals.lvline.total}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count">
+                        <div class="counts total-complete-count mini-shadow-blue">
                             <span>{{achievedGoals.lvline.runrate}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="lvlineVariance<100" class="counts variance-behind">
+                        <div v-if="lvlineVariance<100" class="counts variance-behind full-shadow-red">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
-                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead full-shadow-red">
                             <span>{{achievedGoals.lvline.actual}}</span>
                         </div>
                     </div>
@@ -422,22 +404,22 @@
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
                         <span class="project-status">Goals</span>
-                        <div class="counts total-count">
+                        <div class="counts total-count full-shadow-blue">
                             <span>{{achievedGoals.class3line.total}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count">
+                        <div class="counts total-complete-count mini-shadow-blue">
                             <span>{{achievedGoals.class3line.runrate}}</span>
                         </div>
                     </div>
                     <div class="project-status-wrapper">
                         <span class="project-status goals">Actual</span>
-                        <div v-if="class3lineVariance<100" class="counts variance-behind">
+                        <div v-if="class3lineVariance<100" class="counts variance-behind full-shadow-red">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
-                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead">
+                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead full-shadow-red">
                             <span>{{achievedGoals.class3line.actual}}</span>
                         </div>
                     </div>

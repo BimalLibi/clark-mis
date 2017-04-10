@@ -129,6 +129,7 @@ header h1 {
     background-position: top center;
     background-size: cover;
     z-index: 1;
+    overflow: hidden;
 }
 /*===================== End Planned Offline Goals =====================*/
 
@@ -142,6 +143,7 @@ header h1 {
     background-position: top center;
     background-size: cover;
     z-index: 1;
+    overflow: hidden;
 }
 #planned-set-goals .head-title {
     color: #00affe;
@@ -385,6 +387,7 @@ header h1 {
     padding: 0 0 3%;
     background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
     z-index: 1;
+    overflow: hidden;
 }
 #monthly-goals header {
     background-color: transparent;
