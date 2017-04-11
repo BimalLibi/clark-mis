@@ -1,5 +1,17 @@
 ﻿"use strict";
 (function () {
+    function getParameterByName(name, url) {
+        if (!url) {
+            url = window.location.href;
+        }
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
     var SCREEN_PAUSE_DURATION = 5000,
     PAGE_TRANSITION_DURATION = 2000,
     PROJECT_ITEM_ANIMATION_DURATION = 300,
@@ -1166,7 +1178,11 @@
             function runSetGoalAnimation() {
                 renderSetGoalsElement();
                 if (pageIndex > totalPages) {
-                    initOfflineGoalAnimation();
+                    if (getParameterByName("pause") == "1") {
+                        
+                    } else {
+                        initOfflineGoalAnimation();
+                    }
                     return;
                 }
                 setTimeout(function () {
@@ -1264,9 +1280,12 @@
             }
 
             function runMonthGoalAnimation() {
-                $("#monthly-goals")
-                    .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION })
-                    .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION, complete: initSetGoalAnimation });
+                if (getParameterByName("pause") == "2") {
+                } else {
+                    $("#monthly-goals")
+                        .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION })
+                        .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION, complete: initSetGoalAnimation });
+                }
             }
 
 
