@@ -48,24 +48,7 @@
                     </div>
                 </li>
             </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.hvline.total}}</span>
-                        </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.hvline.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.hvline.remaining}}</span>
-                        </div>
-                    </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
-                    </div>
-                </div>*@
-
-            <div class="totals">
+            <div class="totals" id="set-hvline-totals">
                 <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
@@ -91,192 +74,7 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="listing-wrapper">
-            <h2 class="list-title">Low Volume Line</h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.lvline.total}}</span>
-                        </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.lvline.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.lvline.remaining}}</span>
-                        </div>
-                    </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
-                    </div>
-                </div>*@
-
-            <div class="totals">
-                <span class="total-title">SET STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.lvline.total}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.lvline.runrate}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="lvlineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
-                        </div>
-                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="listing-wrapper">
-            <h2 class="list-title">Class 3 Line</h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.class3line.total}}</span>
-                        </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.class3line.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.class3line.remaining}}</span>
-                        </div>
-                    </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
-                    </div>
-                </div>*@
-
-            <div class="totals">
-                <span class="total-title">SET STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.class3line.total}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.class3line.runrate}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="class3lineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
-                        </div>
-                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="planned-offline-goals">
-    <div class="bg-wrapper">
-        <img class="bg-1" src="~/Content/img/PlannedOfflineGoals/highlight-1.png" />
-        <img class="bg-2" src="~/Content/img/PlannedOfflineGoals/highlight-2.png" />
-        <img class="bg-3" src="~/Content/img/PlannedOfflineGoals/highlight-3.png" />
-        <img class="bg-4" src="~/Content/img/PlannedOfflineGoals/highlight-4.png" />
-        <img class="bg-5" src="~/Content/img/PlannedOfflineGoals/highlight-5.png" />
-        <img class="bg-6" src="~/Content/img/PlannedOfflineGoals/highlight-6.png" />
-    </div>
-    <header class="clearfix">
-        <img class="logo" src="~/Content/img/clark-100-years.png" />
-        @*<h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>*@
-        <h1 class="head-title">Daily Production Status</h1>
-        <div class="right-content">
-            <clock></clock>
-        </div>
-    </header>
-
-
-
-    <div class="clearfix hero-section">
-        <div class="listing-wrapper">
-            <h2 class="list-title">High Volume Line </h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.hvline.total}}</span>
-                        </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.hvline.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.hvline.remaining}}</span>
-                        </div>
-                    </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
-                    </div>
-                </div>*@
-
-
-            <div class="totals">
+            <div class="totals" id="offline-hvline-totals">
                 <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
@@ -321,24 +119,33 @@
                     </div>
                 </li>
             </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
+            <div class="totals" id="set-lvline-totals">
+                <span class="total-title">SET STATUS</span>
+                <div class="total-ongoing-status">
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count  ">
                             <span>{{achievedGoals.lvline.total}}</span>
                         </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.lvline.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.lvline.remaining}}</span>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count  ">
+                            <span>{{achievedGoals.lvline.runrate}}</span>
                         </div>
                     </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="lvlineVariance<100" class="counts variance-behind  ">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
+                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
                     </div>
-                </div>*@
-
-            <div class="totals">
+                </div>
+            </div>
+            <div class="totals" id="offline-lvline-totals">
                 <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
@@ -383,23 +190,33 @@
                     </div>
                 </li>
             </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
+            <div class="totals" id="set-class3line-totals">
+                <span class="total-title">SET STATUS</span>
+                <div class="total-ongoing-status">
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count  ">
                             <span>{{achievedGoals.class3line.total}}</span>
                         </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.class3line.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.class3line.remaining}}</span>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count  ">
+                            <span>{{achievedGoals.class3line.runrate}}</span>
                         </div>
                     </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="class3lineVariance<100" class="counts variance-behind  ">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
+                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
                     </div>
-                </div>*@
-            <div class="totals">
+                </div>
+            </div>
+            <div class="totals" id="offline-class3line-totals">
                 <span class="total-title">OFFLINE STATUS</span>
                 <div class="total-ongoing-status">
                     <div class="project-status-wrapper">
@@ -428,7 +245,6 @@
         </div>
     </div>
 </div>
-
 <div id="monthly-goals">
     <div class="bg-wrapper">
         <img class="bg-1" src="~/Content/img/Rolling30Days/highlight-1.png" />
@@ -449,84 +265,6 @@
         </div>
     </header>
     <div class="clearfix hero-section">
-        @*<section class="set-goals">
-                <h2 class="section-title">Set <span>Goals</span></h2>
-                <div class="goals-reviews clearfix">
-                    <div class="HV-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-dark-blue.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{hvLineSetCompleted}}</span>
-                            <span class="goals-pending">{{hvLineSetLeft}}</span>
-                            <span class="total-goals">{{hvLineSetPlanned}}</span>
-                        </div>
-                    </div>
-                    <div class="LV-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-dark-green.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{lvLineSetCompleted}}</span>
-                            <span class="goals-pending">{{lvLineSetLeft}}</span>
-                            <span class="total-goals">{{lvLineSetPlanned}}</span>
-                        </div>
-                    </div>
-                    <div class="CL3-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-dark-gray.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{class3LineSetCompleted}}</span>
-                            <span class="goals-pending">{{class3LineSetLeft}}</span>
-                            <span class="total-goals">{{class3LineSetPlanned}}</span>
-                        </div>
-                    </div>
-                </div>
-            </section>*@
-        @*<div class="seprator">
-                <div class="seprator-title-wrap clearfix">
-                    <div class="seprator-titles">
-                        <span class="hexagon">HV</span>
-                        <span class="connector bg-dark-blue"></span>
-                        <span class="connector bottom bg-light-blue"></span>
-                    </div>
-                    <div class="seprator-titles">
-                        <span class="hexagon">LV</span>
-                        <span class="connector bg-dark-green"></span>
-                        <span class="connector bottom bg-light-green"></span>
-                    </div>
-                    <div class="seprator-titles">
-                        <span class="hexagon">CL3</span>
-                        <span class="connector bg-dark-grey"></span>
-                        <span class="connector bottom bg-light-grey"></span>
-                    </div>
-                </div>
-            </div>*@
-        @*<section class="set-goals">
-                <h2 class="section-title top">Offline <span>Goals</span></h2>
-                <div class="goals-reviews clearfix">
-                    <div class="HV-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-light-blue.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{hvLineOfflineCompleted}}</span>
-                            <span class="goals-pending">{{hvLineOfflineLeft}}</span>
-                            <span class="total-goals">{{hvLineOfflinePlanned}}</span>
-                        </div>
-                    </div>
-                    <div class="LV-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-light-green.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{lvLineOfflineCompleted}}</span>
-                            <span class="goals-pending">{{lvLineOfflineLeft}}</span>
-                            <span class="total-goals">{{lvLineOfflinePlanned}}</span>
-                        </div>
-                    </div>
-                    <div class="CL3-goals">
-                        <img src="~/Content/img/Rolling30Days/hex-light-gray.svg" alt="" />
-                        <div class="goals-counts">
-                            <span class="goals-completed">{{class3LineOfflineCompleted}}</span>
-                            <span class="goals-pending">{{class3LineOfflineLeft}}</span>
-                            <span class="total-goals">{{class3LineOfflinePlanned}}</span>
-                        </div>
-                    </div>
-                </div>
-            </section>*@
-
         <table class="table-monthly-goals">
             <thead>
                 <tr>
