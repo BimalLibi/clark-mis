@@ -1289,6 +1289,8 @@
                         });
                     }
                 });
+
+                animationSetGoalsBackground();
             }
 
             function initOfflineGoalAnimation() {
@@ -1346,6 +1348,38 @@
 
             function resetMonthGoalAnimation() {
 
+            }
+
+
+            function animationSetGoalsBackground() {
+                var position;
+                var target;
+                var tween, tweenBack;
+                init();
+                animate();
+                function init() {
+                    position = { x: -40};
+                    target = $("#planned-set-goals .bg-wrapper");
+                    tween = new TWEEN.Tween(position)
+                        .to({ x: 40 }, 5000)
+                        //.delay(10000)
+                        .easing(TWEEN.Easing.Elastic.InOut)
+                        .onUpdate(update);
+                    tweenBack = new TWEEN.Tween(position)
+                        .to({ x: -40 }, 5000)
+                        .easing(TWEEN.Easing.Elastic.InOut)
+                        .onUpdate(update);
+                    tween.chain(tweenBack);
+                    tweenBack.chain(tween);
+                    tween.start();
+                }
+                function animate(time) {
+                    requestAnimationFrame(animate);
+                    TWEEN.update(time);
+                }
+                function update() {
+                    target.css("transform", "translateX(" + position.x + "vw)");
+                }
             }
 
             initSetGoalAnimation();
