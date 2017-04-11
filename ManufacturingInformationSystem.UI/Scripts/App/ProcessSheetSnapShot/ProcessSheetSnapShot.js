@@ -1232,7 +1232,10 @@
             function runOfflineGoalAnimation() {
                 renderOfflineGoalsElement();
                 if (pageIndexOffline > totalPages) {
-                    initMonthGoalAnimation();
+                    if (getParameterByName("pause") == "2") {
+                    } else {
+                        initMonthGoalAnimation();
+                    }
                     return;
                 }
                 setTimeout(function () {
@@ -1280,7 +1283,7 @@
             }
 
             function runMonthGoalAnimation() {
-                if (getParameterByName("pause") == "2") {
+                if (getParameterByName("pause") == "3") {
                 } else {
                     $("#monthly-goals")
                         .velocity({ opacity: 1 }, { delay: SCREEN_PAUSE_DURATION })
