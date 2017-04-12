@@ -850,8 +850,7 @@
         var totalPagesOffline = 1;
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
-            initializeLineDataSource(setGoalsApp, pageSize);
+           
 
             var offlineHvLineTotalsApp = createVueInstance("#offline-hvline-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
@@ -862,7 +861,8 @@
             var offlineClass3LineTotalsApp = createVueInstance("#offline-class3line-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
 
-
+            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
+            initializeLineDataSource(setGoalsApp, pageSize);
             // var achievedGoals = CalulateAchievedGoals("hvline", "Set Station");
 
             var monthGoalsApp = new Vue({
