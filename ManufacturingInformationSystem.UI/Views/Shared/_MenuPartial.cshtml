@@ -1,6 +1,6 @@
 ﻿
 <!-- START X-NAVIGATION -->
-<ul class="x-navigation">
+<ul class="x-navigation" id="sidebar-menu">
     <!-- END TOGGLE NAVIGATION -->
     <li class="xn-logo">
         <a href="~/Home/Index"></a>
@@ -18,7 +18,7 @@
         </div>
     </li>
     <li class="xn-title"></li>
-    <li class="active">
+    <li  id="dashboard">
         <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
     </li>
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
@@ -42,7 +42,7 @@
     }
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
     {
-        <li class="has_sub" id="stationMgmnt">
+        <li class="has_sub" id="stationMgmt">
             <a href="/Station/Index" class="w waves-effect parentMenu">
                 <span class="fa fa-wrench"></span><span class="xn-text"> Station Management </span>
 
@@ -59,16 +59,16 @@
         </li>
     }
     @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
-    {
-        <li class="has_sub" id="processSchedule">
-            <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
-                <span class="fa fa-calendar"></span><span class="xn-text"> Schedule Process </span>
-            </a>
-        </li>
-    }*@
+        {
+            <li class="has_sub" id="processSchedule">
+                <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
+                    <span class="fa fa-calendar"></span><span class="xn-text"> Schedule Process </span>
+                </a>
+            </li>
+        }*@
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
     {
-        <li class="has_sub" id="processSchedule">
+        <li class="has_sub" id="projectSheet">
             <a href="/ProjectSheet" class="w waves-effect parentMenu">
                 <span class="fa fa-bar-chart"></span><span class="xn-text"> Project Sheet </span>
             </a>

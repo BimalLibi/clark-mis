@@ -257,52 +257,39 @@
 
         $(document).ready(function () {
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
-            if (window.location.href.indexOf('User') != -1 || window.location.href.indexOf('user') != -1) {
+            if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
+                $('#sidebar-menu>ul li').removeClass('active')
+                $('#dashboard').closest('li').addClass('active')
+            }
+            else
+            if (window.location.href.indexOf('UserManagement').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#usermanagement').closest('li').addClass('active')
             }
-            else if (window.location.href.indexOf('Truck') != -1 || window.location.href.indexOf('truck') != -1) {
+            else if (window.location.href.indexOf('Truck').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#truck').closest('li').addClass('active')
 
             }
-            else if (window.location.href.indexOf('Status') != -1 || window.location.href.indexOf('status') != -1) {
+            else if (window.location.href.indexOf('Station').toString().toLowerCase() != -1 ) {
                 $('#sidebar-menu>ul li').removeClass('active')
-                $('#status').closest('li').addClass('active')
+                $('#stationMgmt').closest('li').addClass('active')
 
             }
 
-            if (window.location.href.indexOf('ECO') != -1 || window.location.href.indexOf('eco') != -1) {
-                $('.member-navigation a').removeClass('active')
-                $('.member-navigation #eco').addClass('active')
+           else if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
+                $('#sidebar-menu>ul li').removeClass('active')
+                $('#importProcess').addClass('active')
 
             }
 
-            if (window.location.href.indexOf('ECR') != -1 || window.location.href.indexOf('ecr') != -1) {
-                $('.member-navigation a').removeClass('active')
-                $('.member-navigation #ecr').addClass('active')
+           else if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
+                $('#sidebar-menu>ul li').removeClass('active')
+                $('#projectSheet').addClass('active')
+
             }
 
-            if (window.location.href.indexOf('Review') != -1 || window.location.href.indexOf('review') != -1) {
-                $('.member-navigation a').removeClass('active')
-                $('.member-navigation #ecrreview').addClass('active')
-            }
-
-            if (window.location.href.indexOf('Close') != -1 || window.location.href.indexOf('close') != -1) {
-                $('.member-navigation a').removeClass('active')
-                $('.member-navigation #closeeco').addClass('active')
-            }
-
-            if (window.location.href.indexOf('Report') != -1 || window.location.href.indexOf('report') != -1) {
-                $('.member-navigation a').removeClass('active')
-                $('.member-navigation #report').addClass('active')
-            }
-
-            if (window.location.href.indexOf('Status') != -1 || window.location.href.indexOf('status') != -1) {
-                $('.member-navigation a').removeClass('active')
-            }
-
-            if (window.location.href.indexOf('ChangePassword') != -1 || window.location.href.indexOf('changepassword') != -1) {
+           else if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
 
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#changePassword').closest('li').addClass('active')

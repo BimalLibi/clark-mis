@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewBag.Title = "Goals";
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
     bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
@@ -34,9 +34,10 @@
         </div>
     </header>
 
-    <div class="planned-buttons">
-        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details" />
-    </div>
+
+        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details 
+        planned-buttons grad1" ><div class="grad2"> <img class="logo" src="~/Content/img/project-sheet-detail-images/arrow.png" /></div></input>
+    
 
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
@@ -113,6 +114,7 @@
                         <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
                     </div>
                 </div>*@
+                
             <div class="totals">
                 <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">

@@ -2,7 +2,6 @@ body {
     font-family: 'Rajdhani', sans-serif;
     background-color: #191919;
 }
-
 .clearfix:after {
     height: 0;
     content: " ";
@@ -36,11 +35,12 @@ body {
 header {
     width: 100%;
     position: relative;
-    padding: 4vh 9vh 9vh;
+    padding: 52px 10px 72px;
     background-color: rgba(0, 0, 0, 0.1);
 }
-.logo {
-    width: 16.3vh;
+ .logo {
+    width: 76px;
+    height:32px;
     display: inline-block;
     margin: 0.5% 0 0;
     vertical-align: middle;
@@ -48,12 +48,12 @@ header {
 header h1 {
     display: inline-block;
     position: absolute;
-    top: 44%;
+    top: 40%;
     left: 50%;
     padding: 0 2%;
     color: rgb(156, 255, 230);
-    font-size: 7vh;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 500;
     text-align: center;
     text-transform: uppercase;
     vertical-align: middle;
@@ -71,7 +71,7 @@ header h1 {
 .time {
     display: block;
     font-family: 'Roboto', sans-serif;
-    font-size: 3vh;
+    font-size: 14px;
     font-weight: bold;
     color: rgb(255, 255, 255);
 }
@@ -80,6 +80,284 @@ header h1 {
 }
 .date {
   margin: 0 0 1%;
+} 
+/*header region with heading and logo and time for smaller screen*/
+@media(min-width:768px){
+header {
+    position: relative;
+    padding: 52px 66px 72px;
+    }
+    .logo {
+    width: 120px;
+    height:auto;
+    display: inline-block;
+    margin: 1% 0 0;
+    vertical-align: middle;
+}
+   header h1 {
+
+    font-size: 30px;
+    font-weight: 700;
+   
+}
+ .right-content {
+    margin: 2.2% 0 0;
+    float: right;
+}
+.date,
+.time{
+  font-size: 18px;
+}
+} /*for the responsive 768px and plus heading logo and time*/
+@media(min-width:1024px){
+   header h1 {
+    font-size: 48px;
+}
+.date,
+.time{
+  font-size: 24px;
+}
+} /*for responsive view for 1024 and plus view*/
+@media(min-width:1336px){
+header {
+       padding: 52px 66px 90px;
+    }
+    .logo {
+    width: 140px;
+    height:auto;
+    display: inline-block;
+    margin: 1% 0 0;
+    vertical-align: middle;
+}
+   header h1 {
+    font-size: 56px;
+    font-weight: 700;
+   }
+}/*for responsive view for 1366 and plus view*/
+@media(min-width:1530px){
+header {
+       padding: 52px 240px 120px 66px ;
+    }
+    .logo {
+    width: 163px;
+    height:auto;
+    display: inline-block;
+    margin: 1% 0 0;
+    vertical-align: middle;
+}
+   header h1 {
+
+    font-size: 70px;
+    font-weight: 700;
+   
+}
+ .date,
+.time{
+  font-size: 30px;
+}
+
+} /*for the responsive heading logo and time in large screen*/
+
+.main-btn{
+    width: 196px;
+      height: 46px;
+   position: relative;
+    top:0;
+    left:40%;
+    padding: 0;
+    margin:0 auto;
+    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
+    background-size: 100% 100%;
+    text-align:center;
+    font-family: "Rajdhani";
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+background-color: transparent;
+border:transparent;
+cursor:pointer;
+}
+.scan-btn{
+    width: 196px;
+      height: 46px;
+   position: relative;
+    top:0;
+    left:40%;
+    padding: 20px 20px 10px 20px;
+    margin:0 auto;
+    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
+    background-size: 100% 100%;
+    text-align:center;
+    font-family: "Rajdhani";
+    color: rgb(255, 255, 255);
+    text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+background-color: transparent;
+border:transparent;
+}
+.main-btn-img{
+
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    top:1.5%;
+    left:42%;
+    margin:0 auto;
+    padding:0;
+    background-image: url('../img/project-sheet-detail-images/search-icon.png');
+    background-size:100%;
+    
+    background-repeat: no-repeat;
+    background-color:transparent;
+    border:transparent;
+    color:transparent;
+    border-radius:0 4px 4px 0;
+ 
+    }
+
+@media(max-width:400px){
+    .main-btn {
+ 
+  font-size: 14px;
+  font-weight: 700;
+  height: 30px;
+  left: 34%;
+ 
+  padding: 0;
+ 
+  top: 0;
+  width: 98px;
+}
+.main-btn-img {
+
+  height: 14px;
+  left: 36%;
+
+  padding: 0;
+  position: absolute;
+  top: 2%;
+  width: 14px;
+}
+.scan-btn {
+  
+  font-size: 14px;
+  font-weight: 700;
+  height: 30px;
+  left: 33%;
+ 
+  padding: 6px;
+  position: relative;
+
+  top: 0;
+  width: 98px;
+}
+} /*for the search and scan buttons*/
+.planned-buttons{
+     height: 50px;
+    width:100px;
+    position: absolute;
+    top:0;
+    right:0;
+    padding: 8px 0 0 44px;
+      text-align: center;
+    border-top:5px  solid #ffffff;
+    border-left:5px  solid #ffffff;
+    border-right:0px  solid transparent;
+    border-bottom:5px  solid #ffffff;
+    border-radius: 50px 0 0 50px;
+    font-size:18px;
+    color:#ffffff;
+}
+@media(min-width:320px){
+    .planned-buttons {
+    height: 50px;
+    width:80px;
+    position: absolute;
+    top:0;
+    right:0;
+    padding: 0 0 0 44px;
+        font-size:0;
+  
+}
+}
+@media(min-width:768px){
+    .planned-buttons {
+    height: 50px;
+    width: 196px;
+    position: absolute;
+    top:4%;
+    right:0;
+    padding: 0 0 0 44px;
+      font-size:18px;
+}
+}
+@media(min-width:1366px){
+    .planned-buttons {
+    height: 50px;
+     position: absolute;
+    top:4%;
+    right:0;
+    padding: 0 0 0 44px;
+  
+}
+}
+@media(min-width:1530px){
+    .planned-buttons {
+   height: 87px;
+    position: absolute;
+    top:12%;
+    right:0;
+    padding: 8px 0 0 44px;
+  
+}
+}
+.grad1{
+   
+    background: rgb(220,170,1);
+background: -moz-linear-gradient(top, rgb(220,170,1) 0%, rgb(238,167,13) 50%, rgb(202,126,23) 100%);
+background: -webkit-linear-gradient(top, rgb(220,170,1) 0%,rgb(238,167,13) 50%,rgb(202,126,23) 100%);
+background: linear-gradient(to bottom, rgb(220,170,1) 0%,rgb(238,167,13) 50%,rgb(202,126,23) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#dcaa01', endColorstr='#ca7e17',GradientType=0 );
+}
+
+.grad2{
+    position: absolute;
+     right: 150px;
+  top: 27px;
+    height:35px;
+    width:35px;
+      padding:10px 5px;
+      border: 1px solid #f6b905;
+    border-radius: 50%;
+       background-color: rgb(202,126,23);
+background: -moz-linear-gradient(top, rgb(202,126,23) 0%, rgb(238,167,13) 50%, rgb(220,170,1) 100%);
+background: -webkit-linear-gradient(top, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+background: linear-gradient(to bottom, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', endColorstr='#dcaa01',GradientType=0 );
+}
+.grad2 img{
+    height:100%;
+    width:100%;
+}
+
+@media(min-width:1530px){
+.grad2{
+    position: absolute;
+     right: 136px;
+  top: 137px;
+    height:50px;
+    width:50px;
+      padding: 20px 0 0 12px;
+      border: 1px solid #f6b905;
+    border-radius: 50%;
+    background: rgb(202,126,23);
+background: -moz-linear-gradient(top, rgb(202,126,23) 0%, rgb(238,167,13) 50%, rgb(220,170,1) 100%);
+background: -webkit-linear-gradient(top, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+background: linear-gradient(to bottom, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', endColorstr='#dcaa01',GradientType=0 );
+}
 }
 /*===================== End Default Header =====================*/
 
@@ -110,7 +388,7 @@ header h1 {
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
     width: 33.33%;
-    padding: 3.5vh 1vh 0;
+    padding: 35px 10px 0;
     background-image: url("../img/PlannedOfflineGoals/list-bg.svg");
     background-position: left top;
     background-repeat: no-repeat;
@@ -118,28 +396,28 @@ header h1 {
     float: left;
 }
 .listing-wrapper:first-child {
-    padding-left: 2vh;
+    padding-left: 20px;
 }
 .listing-wrapper:last-child {
-    padding-right: 2vh;
+    padding-right: 20px;
 }
 .list-title {
-    margin: -9vh 0 3.2vh;
-    font-size: 4vh;
+    margin: -90px 0 32px;
+    font-size: 40px;
     font-weight: 700;
     color: rgb(255, 255, 255);
     text-align: center;
     text-transform: uppercase;
 }
 .listing-wrapper ul {
-    margin: 0 0 3.4vh;
+    margin: 0 0 34px;
     list-style: none;
 }
 .listing-wrapper ul li {
-    min-height:6.6vh;
+    min-height:66px;
     width: 100%;
     display: block;
-    padding: 1vh 1.5vh 1vh 2.4vh;
+    padding: 10px 15px 10px 24px;
     border-bottom: 4px solid rgb(140, 139, 139);
     border-top: 4px solid rgb(255, 255, 255);
     background: rgb(235,235,236);
@@ -148,7 +426,7 @@ header h1 {
     background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
     color: rgb(11, 11, 11);
-    font-size: 3.6vh;
+    font-size: 14px;
     font-weight: 700;
 }
 .listing-wrapper ul li:first-child {
@@ -164,6 +442,26 @@ header h1 {
 .listing-wrapper ul li > span {
     width: 70%;
 }
+@media(min-width:780px){
+    .listing-wrapper ul li{
+ font-size: 18px;
+}
+}
+@media(min-width:1024px){
+    .listing-wrapper ul li{
+ font-size: 24px;
+}
+}
+@media(min-width:1200px){
+    .listing-wrapper ul li{
+ font-size: 30px;
+}
+}
+@media(min-width:1530px){
+    .listing-wrapper ul li{
+ font-size: 36px;
+}
+}
 .status-group {
     width: 30% !important;
     float: right;
@@ -173,7 +471,7 @@ header h1 {
     margin: 0 5% 0 0; 
     padding: 8% 0;
     border: 4px solid rgb(178, 178, 178);
-    border-radius: 0.5vh;
+    border-radius: 5px;
     box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.3) inset, 0 5px 4px 0 rgba(255, 255, 255, 0.3);
     background-color: rgb(193, 193, 193);
 }
@@ -191,21 +489,21 @@ header h1 {
 .total-ongoing-status {
     display: flex;
     justify-content: center;
-    margin: 0 0 4vh;
+    margin: 0 0 40px;
 }
 .total-ongoing-status .counts {
-    height: 15vh;
-    width: 15vh;
+    height: 150px;
+    width: 150px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 1.5vh 0 0;
+    margin: 0 15px 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
 }
 .totals {
     position: relative;
-    margin: 0 0 3vh;
+    margin: 0 0 30px;
     padding: 2% 0 3%;
 }
 .totals:before,
@@ -218,36 +516,36 @@ header h1 {
 }
 .totals::before {
     background-color: rgb(11, 11, 11);
-    right: -1.2vh;
+    right: -120px;
 }
 .totals::after {
     background-color: rgb(41, 41, 41);
-    right: -1.4vh;
+    right: -140px;
 }
 .listing-wrapper:last-child .totals:before,
 .listing-wrapper:last-child .totals:after {
     display: none;
 }
 .total-ongoing-status .counts span {
-    width: 11vh;
-    height: 11vh;
+    width: 110px;
+    height: 110px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
     font-family: 'Fjalla One', sans-serif;
-    font-size: 7vh;
+    font-size: 70px;
 }
 .total-count {
-    border: 0.6vw solid rgb(27, 153, 246);
+    border: 11px solid rgb(27, 153, 246);
 }
 .total-complete-count {
-    border: 0.6vw solid rgb(238, 110, 10);
+    border: 11px solid rgb(238, 110, 10);
 }
 .total-count-pending-count {
     margin: 0 !important;
-    border: 0.6vw solid rgb(208, 44, 39);
+    border: 11px solid rgb(208, 44, 39);
 }
 .progress {
     width: 32vh;
@@ -256,7 +554,7 @@ header h1 {
     background-color: rgb(255, 255, 255);
     border-radius: 25px;
     overflow: hidden;
-}
+}/*removed portion*/
 .progress span {
     width: 80%;
     height: 100%;
@@ -270,11 +568,11 @@ header h1 {
     font-family: "Fjalla One",sans-serif;
     font-size: 2.4vh;
     text-align: right;
-}
+} /*removed portion*/
 /*===================== End Planned Offline Goals & Planned Set Goals Default =====================*/
 
 /*===================== Start Rolling 30 Days =====================*/
-#monthly-goals {
+/*#monthly-goals {
     display: none;
     padding: 0 0 3%;
     background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
@@ -462,7 +760,7 @@ header h1 {
 .connector.bottom {
     top: 100%;
     bottom: auto;
-}
+}*/ /*not for the engineer snapshot yet*/
 /*===================== End Rolling 30 Days =====================*/
 
 /*===================== Start Flip Animation =====================*/
@@ -488,7 +786,7 @@ header h1 {
     top: 0;
     left: 0;
     margin: 0;
-    padding: 1vh 1.5vh 1vh 2.4vh;
+    padding: 10px 15px 10px 24px;
     backface-visibility: hidden;
     transition: 400ms ease;
 }
@@ -498,18 +796,18 @@ header h1 {
 }
 /*===================== End Flip Animation =====================*/
 
-/*project-sheet-detail*/
-/*project-sheet-detail*/
+/*engineer project-sheet-detail*/
+/*engineer project-sheet-detail*/
 .main-wrapper {
-  background-image: url("../img/project-sheet-detail-images/table-bg.jpg");
-  background-size: cover;
-  height: 100%;
-  margin: 0 auto;
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-  padding:0;
-}
+    height: 100%;
+    width: 100%;
+    position: relative;
+    padding:0;
+    margin: 0 auto;
+    background-image: url("../img/project-sheet-detail-images/table-bg.jpg");
+    background-size: cover;
+    overflow: hidden;
+} /*for the background*/
 @media(min-width:768px){
 .main-wrapper{
     height:100%;
@@ -519,8 +817,7 @@ header h1 {
     padding:0 90px 0 100px;
     background-image:url('../img/project-sheet-detail-images/table-bg.jpg');
     background-size: cover;
-  
-} /*the background of er section*/
+} /*the background of er for larger view section*/
 }
 .back-button{
     width:50px;
@@ -543,48 +840,42 @@ header h1 {
 @media(max-width:550px){
     .back-button {
     height: 30px;
-  position: absolute;
-  right: 14px;
-  top: 9px;
-  width: 30px;
-}
-}
-
+    position: absolute;
+    right: 14px;
+    top: 9px;
+    width: 30px;
+    }
+} /*for the unmanaged button in smaller views*/
 @media(max-width:569px){ 
- .overlay{
-
-height:900px;
-position:absolute;
-}
+     .overlay{
+    height:900px;
+    position:absolute;
+    }
 }
 .button-wrapper{
       margin: 80px 0 10px 0;
 }
 .btn-details {
-     height: 50px;
-     position: relative;
+    height: 50px;
+    position: relative;
     display: inline-block;
-     margin:0 0 20px 0;
-      padding: 6px 31px;
-  background-color: transparent;
- 
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  border: medium none;
-  color: rgb(255, 255, 255);
-  
-  font-family: "Rajdhani";
-  font-size: 24px;
-  font-weight: 700;
-  
-  text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
-  text-transform: uppercase;
-  z-index: 999;
-
-  cursor:pointer;
-}
+    margin:0 0 20px 0;
+    padding: 6px 31px;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    border: medium none;
+    color: rgb(255, 255, 255);
+    font-family: "Rajdhani";
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
+    text-transform: uppercase;
+    z-index: 999;
+    cursor:pointer;
+    }
 .project-no-search{
- position: relative;
+    position: relative;
 }
 @media(max-width:1023px){
 .btn-details {
@@ -599,11 +890,9 @@ position:absolute;
       padding: 6px 31px;
     }
 }
-    
 @media(min-width:570px){
 .button-wrapper {
      margin: 156px 22px 20px 0;
-
 }/*for the tab like buttons in the engineer process page
 */
 }
@@ -616,9 +905,9 @@ position:absolute;
     position: absolute;
     right: -27px;
     bottom: 48%;
-    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
     display: block;
-}/*for border*/
+    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    }/*for border*/
 .home:hover,
 .home.active {
     background-image:url('../img/project-sheet-detail-images/home-hover.png');
@@ -633,9 +922,9 @@ position:absolute;
     position: absolute;
     right: -27px;
     bottom: 48%;
-    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
     display: block;
-}/*for border*/
+    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    }/*for border*/
 .variant-option:hover,
 .variant-option.active {
     background-image:url('../img/project-sheet-detail-images/Variant-option-hover.png');
@@ -654,9 +943,9 @@ background-image:url('../img/project-sheet-detail-images/CBOM-hover.png');
     position: absolute;
     bottom: 50%;
     right: -27px;
-    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
     display: block;
-}/*for border*/
+    border-bottom: 3px solid rgba(250, 250, 250, 0.4);
+    }/*for border*/
 
 .pick-list{
 background-image:url('../img/project-sheet-detail-images/pick-list.png');
@@ -713,7 +1002,6 @@ table.gradient {
   color: rgb(255, 255, 255);
   font-family: "Rajdhani";
   text-transform: uppercase;
-
   font-size: 14px;
   font-weight:500;
   text-shadow: 3.536px 3.536px 1px rgba(0, 0, 0, 0.3);
@@ -727,25 +1015,24 @@ table thead {
 } /*for removing default white color */
  table.table thead tr th {
   position: relative;
-  border-bottom-width: 0;
   padding: 20px 18px;
   text-align: left;
   vertical-align: middle;
   font-size:14px;
+  border-bottom-width: 0;
     border-left:1px solid rgba(250,250,250,0.2);
-
 } /*for the header table*/
 table.table thead tr th:first-child {
    border-left:none;
 }
 table.table thead tr th::after {
-  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
   content: "";
   height: 100%;
   position: absolute;
   right: -1px;
   top: 0;
   width: 1px;
+  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
 }
 table.table thead tr th:last-child::after {
     display: none;
@@ -757,8 +1044,8 @@ table.table thead tr th:last-child::after {
 } /*for the scrolling table*/
 
 table.table2{
-     border-collapse:collapse;
     width: 100%;
+    border-collapse:collapse;
 } /*for collapsing the row spaces*/
 .table2 tbody {
      max-height: 100%;
@@ -766,12 +1053,12 @@ table.table2{
     overflow-y: scroll;
 } /*for the tbody of the table to srcoll*/
 .table2 tr {
+  width: 100%;
   border-bottom-color: currentcolor;
   border-bottom-width: medium;
   border-collapse: separate;
   border-spacing: 20px;
-  width: 100%;
- /*   height: 97px;*/
+   /*   height: 97px;*/
 }/*for the row portion of the table and border
 */
 
@@ -812,22 +1099,23 @@ table tbody {
     
 /*for the text on td*/
 .table2 table.table tbody tr td{
+    position: relative;
     padding: 20px 20px 20px 10px;
   text-align: left;
     border-left:1px solid rgba(250,250,250,0.2);
-    position: relative;
- }
+     }
 .table2 table.table tbody tr td:first-child{
     border-left: 0 none;
   }
 .table2 table.table tbody tr td::after {
-  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+ 
   content: "";
   height: 94%;
+    width: 1px;
   position: absolute;
   right: -1px;
   top: 0;
-  width: 1px;
+   box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
 }
 .table2 table.table tbody tr td:last-child::after {
    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
@@ -1095,66 +1383,6 @@ font-family: "Rajdhani";
     cursor: pointer;
 }
 
-.main-btn{
-    width: 196px;
-      height: 46px;
-   position: relative;
-    top:0;
-    left:40%;
-    padding: 0;
-    margin:0 auto;
-    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
-    background-size: 100% 100%;
-    text-align:center;
-    font-family: "Rajdhani";
-    color: rgb(255, 255, 255);
-    text-transform: uppercase;
-  font-size: 18px;
-  font-weight: 700;
-background-color: transparent;
-border:transparent;
-cursor:pointer;
-}
-.scan-btn{
-    width: 196px;
-      height: 46px;
-   position: relative;
-    top:0;
-    left:40%;
-    padding: 20px 20px 10px 20px;
-    margin:0 auto;
-    background-image:  url("../img/project-sheet-detail-images/blue-top.png");
-    background-size: 100% 100%;
-    text-align:center;
-    font-family: "Rajdhani";
-    color: rgb(255, 255, 255);
-    text-transform: uppercase;
-  font-size: 18px;
-  font-weight: 700;
-background-color: transparent;
-border:transparent;
-}
-.main-btn-img{
-
-    height: 20px;
-    width: 20px;
-    position: absolute;
-    top:1.5%;
-    left:42%;
-    margin:0 auto;
-    padding:0;
-    background-image: url('../img/project-sheet-detail-images/search-icon.png');
-    background-size:100%;
-    
-    background-repeat: no-repeat;
-    background-color:transparent;
-    border:transparent;
-    color:transparent;
-    border-radius:0 4px 4px 0;
- 
-    }
-
-
 
 .option1.table,.option1 table.dataTable {
   border: medium none;
@@ -1169,18 +1397,18 @@ border:transparent;
 }
 .project-status {
     border: 2px solid rgb(47, 82, 143);
-    border-radius: 0.4vh;
+    border-radius: 4px;
     display: block;
-    font-size: 1.8vh;
+    font-size: 18px;
     font-weight: 600;
-    margin: 0 auto 1vh;
-    padding: 0.4vh;
+    margin: 0 auto 10px;
+    padding: 4px;
     text-align: center;
     text-transform: uppercase;
-    width: 15vh;
+    width: 150px;
 }
-.full-shadow-blue {
-    box-shadow: 0 0 1.5vh 9px rgb(35, 129, 187) inset,0 0 6px 0 rgba(0,0,0,.3);
+/*.full-shadow-blue {
+    box-shadow: 0 0 1.5vh 9px rgb(0, 129, 187) inset,0 0 6px 0 rgba(0,0,0,.3);
 }
 .mini-shadow-blue {
     box-shadow: 0 0 10px 0px rgb(35, 129, 187) inset, 0 0 6px 0 rgba(0, 0, 0, 0.3);
@@ -1191,7 +1419,7 @@ border:transparent;
 .full-shadow-red {
     box-shadow: 0 0 1.5vh 9px rgb(255,0,0) inset,0 0 6px 0 rgba(0,0,0,.3);
 }
-
+*/ /*for the shadow part in monthly goals not needed yet*/
 .status-group {
     width: 30% !important;
     float: right;
@@ -1201,7 +1429,7 @@ border:transparent;
     margin: 0 5% 0 0; 
     padding: 8% 0;
     border: 4px solid rgb(178, 178, 178);
-    border-radius: 0.5vh;
+    border-radius: 5px;
     box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.3) inset, 0 5px 4px 0 rgba(255, 255, 255, 0.3);
     background-color: rgb(193, 193, 193);
 }
@@ -1219,21 +1447,21 @@ border:transparent;
 .total-ongoing-status {
     display: flex;
     justify-content: center;
-    margin: 0 0 4vh;
+    margin: 0 0 40px;
 }
 .total-ongoing-status .counts {
-    height: 15vh;
-    width: 15vh;
+    height: 150px;
+    width: 150px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 1.5vh 0 0;
+    margin: 0 15px 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
 }
 .totals {
     background-color: rgb(0, 0, 0);
-    margin: 0 0 3vh;
+    margin: 0 0 30px;
     padding: 2% 2% 3%;
     position: relative;
 }
@@ -1247,26 +1475,26 @@ border:transparent;
 }
 .totals::before {
     background-color: rgb(11, 11, 11);
-    right: -1.2vh;
+    right: -12px;
 }
 .totals::after {
     background-color: rgb(41, 41, 41);
-    right: -1.4vh;
+    right: -14px;
 }
 .total-title {
   color: rgb(255, 255, 255);
   display: block;
-  font-size: 3vh;
+  font-size: 30px;
   font-weight: 600;
-  margin: 0 0 1vh;
+  margin: 0 0 10px;
   text-align: center;
 }
 .variance-behind {
-    border: 0.65vw solid red;
+    border: 11px solid red;
 }
 .variance-ahead {
-    border: 0.65vw solid green;
-}
+    border: 11px solid green;
+}/* added for the part of status */
 /*@media(min-width:569px){
     
  .overlay{
@@ -1274,3 +1502,19 @@ border:transparent;
 position:fixed;
 }
 }*/
+
+/*offline buttons*/
+.grad1{
+    background: rgb(220,170,1);
+background: -moz-linear-gradient(top, rgb(220,170,1) 0%, rgb(238,167,13) 50%, rgb(202,126,23) 100%);
+background: -webkit-linear-gradient(top, rgb(220,170,1) 0%,rgb(238,167,13) 50%,rgb(202,126,23) 100%);
+background: linear-gradient(to bottom, rgb(220,170,1) 0%,rgb(238,167,13) 50%,rgb(202,126,23) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#dcaa01', endColorstr='#ca7e17',GradientType=0 );
+}
+.grad2{
+    background: rgb(202,126,23);
+background: -moz-linear-gradient(top, rgb(202,126,23) 0%, rgb(238,167,13) 50%, rgb(220,170,1) 100%);
+background: -webkit-linear-gradient(top, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+background: linear-gradient(to bottom, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', endColorstr='#dcaa01',GradientType=0 );
+}
