@@ -1084,6 +1084,7 @@
     <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Content\fonts\texgyreheros-regular-webfont.svg" />
     <Content Include="Content\fonts\texgyreheroscn-regular-webfont.svg" />
+    <Content Include="Content\img\bg-monthly-goals.jpg" />
     <Content Include="Content\img\clark-100-years.png" />
     <Content Include="Content\img\favicon.ico" />
     <Content Include="Content\img\icon-forklift.png" />
