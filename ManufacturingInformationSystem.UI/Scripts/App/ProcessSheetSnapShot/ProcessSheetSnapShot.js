@@ -1110,7 +1110,7 @@
                     if (getParameterByName("pause") == "1") {
                         
                     } else {
-                        initOfflineGoalAnimation();
+                        //initOfflineGoalAnimation();
                     }
                     return;
                 }
