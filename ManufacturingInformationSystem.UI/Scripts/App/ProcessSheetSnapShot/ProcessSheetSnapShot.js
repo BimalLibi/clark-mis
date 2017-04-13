@@ -12,7 +12,7 @@
         return decodeURIComponent(results[2].replace(/\+/g, " "));
     }
 
-    var SCREEN_PAUSE_DURATION = 3000,
+    var SCREEN_PAUSE_DURATION = 8000,
     PAGE_TRANSITION_DURATION = 2000,
     PROJECT_ITEM_ANIMATION_DURATION = 100,
     PERCENTAGE_ANIMATION_DURATION = 3000;
@@ -1160,23 +1160,31 @@
 
             function runOfflineGoalAnimation() {
                 renderOfflineGoalsElement();
-                if (pageIndexOffline > totalPages) {
+                //if (pageIndexOffline > totalPages) {
                     if (getParameterByName("pause") == "2") {
                     } else {
-                        initMonthGoalAnimation();
+                        $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
+                            properties: {
+                                opacity: 1
+                            },
+                            options: {
+                                delay: SCREEN_PAUSE_DURATION,
+                                complete: initMonthGoalAnimation
+                            }
+                        });
                     }
-                    return;
-                }
-                $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
-                    properties: {
-                        opacity: 1
-                    },
-                    options: {
-                        delay: SCREEN_PAUSE_DURATION,
-                        complete: runOfflineGoalAnimation
-                    }
-                });
-                pageIndexOffline++;
+                    //return;
+                //}
+                //$("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
+                //    properties: {
+                //        opacity: 1
+                //    },
+                //    options: {
+                //        delay: SCREEN_PAUSE_DURATION,
+                //        complete: runOfflineGoalAnimation
+                //    }
+                //});
+                //pageIndexOffline++;
             }
 
             function runMonthGoalAnimation() {
