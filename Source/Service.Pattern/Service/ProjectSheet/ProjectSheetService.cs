@@ -924,123 +924,127 @@ namespace Service.Pattern.Service
 
                     foreach (var item in _list)
                     {
-                        //if (item.ProjectNumber == "208165")
+                        //if (item.ProjectNumber == "208280")
                         //{
-                            var _projectSheet = new ProjectSheet();
-                            if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
+                        var _projectSheet = new ProjectSheet();
+                        if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
+                        {
+                            sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
+                            //add this item to log
+                        }
+                        else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
+                        {
+                            sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
+                            //add this item to log
+                        }
+                        else
+                        {
+                            _projectNumber = item.ProjectNumber;
+
+
+                            _projectSheet.Id = Guid.NewGuid();
+                            _projectSheet.TruckModelId = _truckModel.FirstOrDefault(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()).Id;
+                            _projectSheet.SequenceNumber = item.SequenceNumber;
+                            _projectSheet.ProjectNumber = item.ProjectNumber;
+                            _projectSheet.SerialNumber = item.SerialNumber;
+                            if (item.ProductionCompleteDate != DateTime.MinValue)
                             {
-                                sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
-                                //add this item to log
+                                _projectSheet.ProjectCloseDate = item.ProductionCompleteDate;
                             }
-                            else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
+                            if (item.ProjectCloseDate != DateTime.MinValue)
                             {
-                                sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
-                                //add this item to log
+                                _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
+                            }
+                            if (item.PromiseDate != DateTime.MinValue)
+                            {
+                                _projectSheet.PromiseDate = item.PromiseDate;
+                            }
+                            if (!string.IsNullOrEmpty(item.SOLDFS))
+                            {
+                                _projectSheet.SOLDFS = item.SOLDFS.Trim();
+                            }
+                            else { _projectSheet.SOLDFS = string.Empty; }
+                            _projectSheet.EstimatedCost = item.EstimatedCost;
+                            _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
+
+                            if (!string.IsNullOrEmpty(item.JobCard))
+                            {
+                                if (_jobcardRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
+                                {
+                                    _projectSheet.JobCardId = _jobcardRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
+                                }
+                            }
+                            _projectSheet.Notes = item.Notes;
+                            _projectSheet.MFGNotes = item.MFGNotes;
+                            if (item.PlannedSetDate != DateTime.MinValue)
+                            {
+                                _projectSheet.PlannedSetDate = item.PlannedSetDate;
+                            }
+                            if (item.PlannedOfflineDate != DateTime.MinValue)
+                            {
+                                _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
+                            }
+                            if (item.ActualSetDate != DateTime.MinValue)
+                            {
+                                _projectSheet.ActualSetDate = item.ActualSetDate;
+                            }
+                            if (item.ActualOfflineDate != DateTime.MinValue)
+                            {
+                                _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
+                            }
+                            _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
+                            _projectSheet.CreatedDate = DateTime.Now;
+
+
+
+                            ProjectSheetSchedule entity = new ProjectSheetSchedule();
+                            var currentStage = string.Empty;
+                            if (_projectSheet.ProjectCloseDate != null)
+                            {
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
+                                entity.IsDisplayed = false;
+                                currentStage = "Closed Station";
+                            }
+                            else if (_projectSheet.ActualOfflineDate != null)
+                            {
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Offline Station");
+                                entity.IsDisplayed = true;
+                                currentStage = "Offline Station";
+                            }
+                            else if (_projectSheet.ActualSetDate != null)
+                            {
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Set Station");
+                                entity.IsDisplayed = true;
+                                currentStage = "Set Station";
                             }
                             else
                             {
-                                _projectNumber = item.ProjectNumber;
+                                _projectSheet.CurrentStationId = null;
+                                entity.IsDisplayed = false;
+                            }
+                            _projectSheetRepository.Insert(_projectSheet);
 
+                            //Now Import part is finish
 
-                                _projectSheet.Id = Guid.NewGuid();
-                                _projectSheet.TruckModelId = _truckModel.FirstOrDefault(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()).Id;
-                                _projectSheet.SequenceNumber = item.SequenceNumber;
-                                _projectSheet.ProjectNumber = item.ProjectNumber;
-                                _projectSheet.SerialNumber = item.SerialNumber;
-                                if (item.ProductionCompleteDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.ProjectCloseDate = item.ProductionCompleteDate;
-                                }
-                                if (item.ProjectCloseDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
-                                }
-                                if (item.PromiseDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.PromiseDate = item.PromiseDate;
-                                }
-                                _projectSheet.SOLDFS = item.SOLDFS.Trim() ?? string.Empty;
-                                _projectSheet.EstimatedCost = item.EstimatedCost;
-                                _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
+                            //1. Schedule Project
+                            entity.ScheduledDate = _projectSheet.PlannedSetDate.HasValue ? _projectSheet.PlannedSetDate.Value : DateTime.Now;
+                            entity.ProjectSheetId = _projectSheet.Id;
+                            this.ScheduleProject(entity);
 
-                                if (!string.IsNullOrEmpty(item.JobCard.Trim()))
-                                {
-                                    if (_jobcardRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
-                                    {
-                                        _projectSheet.JobCardId = _jobcardRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
-                                    }
-                                }
-                                _projectSheet.Notes = item.Notes;
-                                _projectSheet.MFGNotes = item.MFGNotes;
-                                if (item.PlannedSetDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.PlannedSetDate = item.PlannedSetDate;
-                                }
-                                if (item.PlannedOfflineDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
-                                }
-                                if (item.ActualSetDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.ActualSetDate = item.ActualSetDate;
-                                }
-                                if (item.ActualOfflineDate != DateTime.MinValue)
-                                {
-                                    _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
-                                }
-                                _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
-                                _projectSheet.CreatedDate = DateTime.Now;
-
-
-
-                                ProjectSheetSchedule entity = new ProjectSheetSchedule();
-                                var currentStage = string.Empty;
-                                if (_projectSheet.ProjectCloseDate != null)
-                                {
-                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
-                                    entity.IsDisplayed = false;
-                                    currentStage = "Closed Station";
-                                }
-                                else if (_projectSheet.ActualOfflineDate != null)
-                                {
-                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Offline Station");
-                                    entity.IsDisplayed = true;
-                                    currentStage = "Offline Station";
-                                }
-                                else if (_projectSheet.ActualSetDate != null)
-                                {
-                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Set Station");
-                                    entity.IsDisplayed = true;
-                                    currentStage = "Set Station";
-                                }
-                                else
-                                {
-                                    _projectSheet.CurrentStationId = null;
-                                    entity.IsDisplayed = false;
-                                }
-                                _projectSheetRepository.Insert(_projectSheet);
-
-                                //Now Import part is finish
-
-                                //1. Schedule Project
-                                entity.ScheduledDate = _projectSheet.PlannedSetDate.HasValue ? _projectSheet.PlannedSetDate.Value : DateTime.Now;
-                                entity.ProjectSheetId = _projectSheet.Id;
-                                this.ScheduleProject(entity);
-
-                                if (_projectSheet.CurrentStationId != null)
-                                {
-                                    //2.Scan project
-                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, _projectSheet.CurrentStationId.Value, _projectSheet.PlannedSetDate.Value);
-                                }
-                                if (!_unitOfWork.Commit())
-                                {
-                                    sb.Append(String.Format("Unable to migrate projectNumber: ", item.ProjectNumber));
-                                }
+                            if (_projectSheet.CurrentStationId != null)
+                            {
+                                //2.Scan project
+                                this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, _projectSheet.CurrentStationId.Value, _projectSheet.PlannedSetDate.Value);
+                            }
+                            if (!_unitOfWork.Commit())
+                            {
+                                sb.Append(String.Format("Unable to migrate projectNumber: ", item.ProjectNumber));
                             }
                         }
-                    //}
-
+                    }
                 }
+
+                //}
                 if (sb.Length > 0)
                 {
                     System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", sb.ToString());
