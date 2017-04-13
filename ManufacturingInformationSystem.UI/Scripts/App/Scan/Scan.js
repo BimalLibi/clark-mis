@@ -136,6 +136,7 @@ window.app.Scan = (function ($) {
         }
     },
     pageIdleInterval = function () {
+    
         clearTimeout(typingScreeningTimer);
         typingScreeningTimer= setTimeout(function () {
             $(document).find("#stepH1").show();

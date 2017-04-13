@@ -154,6 +154,47 @@
                 }
             });
 
+            $(document).ready(function () {
+                $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
+                if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
+                    $('#sidebar-menu>ul li').removeClass('active')
+                    $('#dashboard').closest('li').addClass('active')
+                }
+                else
+                    if (window.location.href.indexOf('UserManagement').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#usermanagement').closest('li').addClass('active')
+                    }
+                    else if (window.location.href.indexOf('Truck').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#truck').closest('li').addClass('active')
+
+                    }
+                    else if (window.location.href.indexOf('Station').toString().toLowerCase() != -1 ) {
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#stationMgmt').closest('li').addClass('active')
+
+                    }
+
+              else  if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
+                    $('#sidebar-menu>ul li').removeClass('active')
+                    $('#importProcess').addClass('active')
+
+                }
+
+              else  if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
+                    $('#sidebar-menu>ul li').removeClass('active')
+                    $('#projectSheet').addClass('active')
+
+                }
+
+              else  if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
+
+                    $('#sidebar-menu>ul li').removeClass('active')
+                    $('#changePassword').closest('li').addClass('active')
+                }
+
+
             $(document).on('click', '.request-Passcode', function (e) {
                 e.preventDefault();
                 $.ajax({

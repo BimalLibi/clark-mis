@@ -37,11 +37,11 @@
 header {
     width: 100%;
     position: relative;
-    padding: 1.5vh 9vh 10vh;
+    padding: 1.5vh 9vh 9vh;
     background-color: rgba(0, 0, 0, 0.1);
 }
 .logo {
-    width: 26vh;
+    width: 29vh;
     display: inline-block;
     vertical-align: middle;
 }
@@ -67,11 +67,14 @@ header h1 {
     margin: 1.2% 0 0;
     float: right;
 }
+#monthly-goals .right-content {
+    margin: 3.2% 0 0;
+}
 .date,
 .time {
     display: block;
     font-family: 'Roboto', sans-serif;
-    font-size: 3vh;
+    font-size: 3.5vh;
     font-weight: bold;
     color: rgb(255, 255, 255);
 }
@@ -194,7 +197,7 @@ header h1 {
 }
 .list-title {
     margin: -9vh 0 5.2vh;
-    font-size: 4vh;
+    font-size: 5vh;
     font-weight: 700;
     color: rgb(255, 255, 255);
     text-align: center;
@@ -238,7 +241,7 @@ header h1 {
 .sequence-number {
     display: inline-block;
     margin: 0 2vh 0 0;
-    color: #064a69;
+    color: #0b87bf;
 }
 .status-group {
     width: 30% !important;
@@ -254,20 +257,23 @@ header h1 {
     background-color: rgb(193, 193, 193);
 }
 .status-group .status-green {
-    border-color: rgb(100, 109, 11);
+    border-color: rgb(84, 134, 0);
     box-shadow: none;
-    background-color: rgb(195, 214, 0);
+    background-color: rgb(158, 243, 15);
 }
 .status-group .status-red {
     background-color: rgb(233, 37, 37);
 }
 .status-group .status-orange {
-    background-color: rgb(238, 110, 10);
+    background-color: rgb(255, 158, 82);
 }
 .total-ongoing-status {
     display: flex;
     justify-content: center;
     margin: 0;
+}
+.project-status-wrapper {
+    padding-left: 1.5vh;
 }
 .total-ongoing-status .counts {
     height: 15vh;
@@ -275,7 +281,7 @@ header h1 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 1.5vh 0 0;
+    margin: 0 auto 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
 }
@@ -302,7 +308,7 @@ header h1 {
     right: -1.4vh;
 }
 .total-title {
-  color: rgb(255, 255, 255);
+  color: rgb(0, 178, 255);
   display: block;
   font-size: 3vh;
   font-weight: 600;
@@ -310,10 +316,11 @@ header h1 {
   text-align: center;
 }
 .project-status {
-    border: 2px solid rgb(47, 82, 143);
+    border: 1px solid #fff;
     border-radius: 0.4vh;
     display: block;
-    font-size: 1.8vh;
+    background-color: #0e6686;
+    font-size: 2.3vh;
     font-weight: 600;
     margin: 0 auto 1vh;
     padding: 0.4vh;
@@ -398,17 +405,22 @@ header h1 {
     display: none;
     position: relative;
     padding: 0 0 3%;
-    background-image: url("../img/Rolling30Days/bg-30day-rolling.jpg");
+    background-image: url("../img/bg-monthly-goals.jpg");
+    background-size: cover;
     z-index: 1;
     overflow: hidden;
 }
 #monthly-goals header {
+    padding: 1.5vh 9vh 5.6vh;
     background-color: transparent;
+}
+#monthly-goals .logo {
+    margin: 3.5vh 0 0;
 }
 .multi-header {
     display: inline-block;
     position: absolute;
-    top: 40%;
+    top: 50%;
     left: 50%;
     padding: 0 2%;
     text-align: center;
@@ -420,21 +432,20 @@ header h1 {
     transform: translate(-50%, -50%);
 }
 #monthly-goals h1 {
-    position: relative;
-    top: auto;
-    left: auto;
-    padding: 0;
-    color: rgb(216, 216, 216);
-    font-size: 4vh;
-    -webkit-transform: translate(0 , 0);
-    -ms-transform: translate(0 , 0);
-    -o-transform: translate(0 , 0);
-    -moz-transform: translate(0 , 0);
-    transform: translate(0 , 0);
+  color: rgb(216, 216, 216);
+  font-size: 5vh;
+  left: auto;
+  padding: 0;
+  position: relative;
+  top: auto;
+  transform: translate(0px, 0px);
+  font-family: arial;
+  font-weight: bold;
+  margin: 0 0 1vh;
 }
 #monthly-goals .head-title {
     display: block;
-    margin: 0.5vh 0 0;
+    /*margin: 0.5vh 0 0;*/
     padding: 1vh;
     border: 1px solid rgb(0, 0, 0);
     background: rgb(12,13,13);
@@ -443,12 +454,15 @@ header h1 {
     background: linear-gradient(to bottom, rgb(12,13,13) 0%,rgb(23,23,24) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#0c0d0d', endColorstr='#171718',GradientType=0 );
     color: rgb(171, 244, 255);
-    font-size: 4vh;
+    font-family: arial;
+    font-size: 5vh;
     font-weight: 600;
     text-transform: uppercase;
 }
+
 .table-monthly-goals {
   width: 100%;
+  font-family: arial;
 }
 .table-monthly-goals thead {
     background: rgb(37,37,39);
@@ -466,6 +480,7 @@ header h1 {
     padding: 2vh;
     font-size: 5vh;
     text-align: center;
+    line-height: 7vh;
 }
 .table-monthly-goals thead tr th:first-child {
     text-align: right;
@@ -486,8 +501,8 @@ header h1 {
     box-shadow: none;
 }
 .table-monthly-goals tbody tr td {
-    padding: 2vh;
-    font-size: 5vh;
+    padding: 2.7vh 2vh;
+    font-size: 4vh;
     font-weight: 600;
     vertical-align: middle;
     text-align: center;
@@ -496,14 +511,14 @@ header h1 {
     text-align: right;
 }
 .table-monthly-goals tr td span {
-    width: 10vh;
-    height: 10vh;
+    width: 14.6vh;
+    height: 14.6vh;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto;
     border-radius: 50%;
-    font-size: 5vh;
+    font-size: 7vh;
 }
 .table-monthly-goals tr td:last-child span {
     font-size: 4vh;

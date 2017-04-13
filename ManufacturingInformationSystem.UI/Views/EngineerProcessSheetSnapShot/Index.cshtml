@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewBag.Title = "Goals";
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
     bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
@@ -34,9 +34,10 @@
         </div>
     </header>
 
-    <div class="planned-buttons">
-        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details" />
-    </div>
+
+        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details 
+        planned-buttons grad1 arrow " ><div class="grad2"> </div></input>
+    
 
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
@@ -113,6 +114,7 @@
                         <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
                     </div>
                 </div>*@
+                
             <div class="totals">
                 <span class="total-title">SET STATUS</span>
                 <div class="total-ongoing-status">
@@ -203,7 +205,8 @@
     </header>
 
     <div>
-        <input type="button" id="changeStation" current-station="planned-offline-goals" value="Planned Set" />
+        <input type="button" id="changeStation" current-station="planned-offline-goals" class="main-btn-details 
+        planned-buttons grad1 arrow " value="Planned Set" /><div class="grad2"></div>
     </div>
 
     <div class="clearfix hero-section">
@@ -368,7 +371,7 @@
     <div class="main-wrapper">
         <div class="container">
             <div class="header-gradient"><span id="projectSheetData"></span></div>
-            <button class="btn-details support-files" type="button">Support Files</button>
+            
             <div class="clearfix hero-section detail-page ">
                 <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
             </div>
@@ -379,7 +382,7 @@
                 <button class="btn-details variant-option " type="button">Variant Option</button>
                 <button class="btn-details cbom" type="button">CBOM</button>
                 <button class="btn-details pick-list" type="button">Pick List</button>
-                  
+                <button class="btn-details support-files" type="button">Support Files</button>
               
             </div>
             <div class="table-detail">
