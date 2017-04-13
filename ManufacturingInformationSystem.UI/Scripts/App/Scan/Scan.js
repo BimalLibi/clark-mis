@@ -6,8 +6,8 @@ if (!window.app) {
 window.app.Scan = (function ($) {
     var typingTimer;                //timer identifier
     var typingScreeningTimer;
-    var doneTypingInterval = 200;  //time in ms, 2 second for example
-    var screeningInterval = 30000;
+    var doneTypingInterval = 200000;  //time in ms, 2 second for example
+    var screeningInterval = 30000000;
     var $input = $('#projectBarcode');
     var steps = 'projectNumber';
 

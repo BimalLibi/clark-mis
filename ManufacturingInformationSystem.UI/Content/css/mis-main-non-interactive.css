@@ -238,6 +238,24 @@ header h1 {
 .listing-wrapper ul li > span {
     width: 70%;
 }
+.listing-wrapper-totals {
+    width: 33.33%;
+    padding: 0 1vh 0;
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: contain;
+    float: left;
+}
+.listing-wrapper-totals:first-child {
+    padding-left: 2vh;
+}
+.listing-wrapper-totals:last-child {
+    padding-right: 2vh;
+}
+.listing-wrapper-totals:last-child .totals:before,
+.listing-wrapper-totals:last-child .totals:after {
+    display: none;
+}
 .sequence-number {
     display: inline-block;
     margin: 0 2vh 0 0;
@@ -477,10 +495,12 @@ header h1 {
 }
 
 .table-monthly-goals thead tr th {
+    height: 14vh;
     padding: 3vh 2vh 3vh 6vh;
     font-size: 3.6vh;
     text-align: center;
     line-height: 4vh;
+    vertical-align: middle;
 }
 .table-monthly-goals thead tr th:first-child {
     text-align: right;
@@ -489,7 +509,7 @@ header h1 {
     border-width: 1px 0 1px 2px;
     border-color: #393939 transparent #000 #393939;
     border-style: solid;
-    box-shadow: 0 2px 10px 0 rgb(30, 41, 59);
+    box-shadow: inset 0 0.6vh 1vh 0 rgb(30, 41, 59);
     background: rgb(36,36,36);
     background: -moz-linear-gradient(top, rgb(36,36,36) 0%, rgb(34,34,34) 100%);
     background: -webkit-linear-gradient(top, rgb(36,36,36) 0%,rgb(34,34,34) 100%);
@@ -497,7 +517,7 @@ header h1 {
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#242424', endColorstr='#222222',GradientType=0 );
     color: rgb(171, 244, 255);
 }
-.table-monthly-goals tbody tr:last-child {
+.table-monthly-goals tbody tr:first-child {
     box-shadow: none;
 }
 .table-monthly-goals tbody tr td {

@@ -12,7 +12,7 @@
         return decodeURIComponent(results[2].replace(/\+/g, " "));
     }
 
-    var SCREEN_PAUSE_DURATION = 8000,
+    var SCREEN_PAUSE_DURATION = 3000,
     PAGE_TRANSITION_DURATION = 2000,
     PROJECT_ITEM_ANIMATION_DURATION = 100,
     PERCENTAGE_ANIMATION_DURATION = 3000;
@@ -56,13 +56,13 @@
     }
 
     var color="status-orange"
-    $(document).on('click', '#test', function (e) {
+    $(document).on('fire', function (e) {
         e.preventDefault();
         if (color == "status-orange") {
             color = "status-red";
         }
 
-        alert('a');
+        //alert('a');
         var objForTest = {
             classLine: "hvline",
             currentStation: "Offline Station",
@@ -79,6 +79,8 @@
         };
 
         setGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+        offlineGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+        console.log(offlineGoals);
     });
     
 
@@ -579,16 +581,6 @@
                     this.achievedGoals.class3line.remaining = this.achievedGoals.class3line.total - this.achievedGoals.class3line.achieved;
                     this.achievedGoals.class3line.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "class3line"; }).length);
                     this.achievedGoals.class3line.actual = CalulateAchievedGoals("class3line", station);
-
-                },
-                hvlineAchievedPercent: function (newValue, oldValue) {
-                    animateGoalPercent(newValue, oldValue, this, "animatedhvlineAchievedPercent", 500);
-                },
-                lvlineAchievedPercent: function (newValue, oldValue) {
-                    animateGoalPercent(newValue, oldValue, this, "animatedlvlineAchievedPercent", 500);
-                },
-                class3lineAchievedPercent: function (newValue, oldValue) {
-                    animateGoalPercent(newValue, oldValue, this, "animatedclass3lineAchievedPercent", 500);
                 }
             }
         });
@@ -861,10 +853,18 @@
             var offlineClass3LineTotalsApp = createVueInstance("#offline-class3line-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
 
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
+            var setGoalsApp = createVueInstance("#planned-set-goals-projects", setGoals, "Set Station");
             initializeLineDataSource(setGoalsApp, pageSize);
-            // var achievedGoals = CalulateAchievedGoals("hvline", "Set Station");
 
+            var setHvLineTotalsApp = createVueInstance("#set-hvline-totals", setGoals, "Set Station");
+            initializeLineDataSource(setHvLineTotalsApp, pageSize);
+
+            var setLvLineTotalsApp = createVueInstance("#set-lvline-totals", setGoals, "Set Station");
+            initializeLineDataSource(setLvLineTotalsApp, pageSize);
+
+            var setClass3LineTotalsApp = createVueInstance("#set-class3line-totals", setGoals, "Set Station");
+            initializeLineDataSource(setClass3LineTotalsApp, pageSize);
+            
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
                 data: {
@@ -1191,6 +1191,11 @@
 
             function initSetGoalAnimation() {
                 initializeLineDataSource(setGoalsApp, pageSize);
+
+                initializeLineDataSource(setHvLineTotalsApp, pageSize);
+                initializeLineDataSource(setLvLineTotalsApp, pageSize);
+                initializeLineDataSource(setClass3LineTotalsApp, pageSize);
+
                 pageIndex = 1;
 
                 $("#monthly-goals").velocity("transition.bounceRightOut", {
@@ -1199,10 +1204,7 @@
                         resetMonthGoalAnimation();
                         $("#planned-set-goals").velocity("transition.bounceLeftIn", {
                             duration: PAGE_TRANSITION_DURATION,
-                            complete: function () {
-                                animateGoalPercent(setGoalsApp.hvlineAchievedPercent, 0, setGoalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(setGoalsApp.lvlineAchievedPercent, 0, setGoalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(setGoalsApp.class3lineAchievedPercent, 0, setGoalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                            complete: function () {                                
                                 runSetGoalAnimation();
                             }
                         });
@@ -1227,18 +1229,7 @@
                             "translateY": "-29vh"
                         }, {
                             duration: PAGE_TRANSITION_DURATION,
-                            complete: function () {
-                                animateGoalPercent(offlineHvLineTotalsApp.hvlineAchievedPercent, 0, offlineHvLineTotalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineHvLineTotalsApp.lvlineAchievedPercent, 0, offlineHvLineTotalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineHvLineTotalsApp.class3lineAchievedPercent, 0, offlineHvLineTotalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-
-                                animateGoalPercent(offlineLvLineTotalsApp.hvlineAchievedPercent, 0, offlineLvLineTotalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineLvLineTotalsApp.lvlineAchievedPercent, 0, offlineLvLineTotalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineLvLineTotalsApp.class3lineAchievedPercent, 0, offlineLvLineTotalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-
-                                animateGoalPercent(offlineClass3LineTotalsApp.hvlineAchievedPercent, 0, offlineClass3LineTotalsApp, "animatedhvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineClass3LineTotalsApp.lvlineAchievedPercent, 0, offlineClass3LineTotalsApp, "animatedlvlineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
-                                animateGoalPercent(offlineClass3LineTotalsApp.class3lineAchievedPercent, 0, offlineClass3LineTotalsApp, "animatedclass3lineAchievedPercent", PERCENTAGE_ANIMATION_DURATION);
+                            complete: function () {                               
                                 runOfflineGoalAnimation();
                             }
                         });
@@ -1265,10 +1256,28 @@
 
             function resetSetGoalAnimation() {
                 initializeLineDataSource(setGoalsApp, pageSize);
+
+                initializeLineDataSource(setHvLineTotalsApp, pageSize);
+                initializeLineDataSource(setLvLineTotalsApp, pageSize);
+                initializeLineDataSource(setClass3LineTotalsApp, pageSize);
+
                 $("#planned-set-goals div.card").velocity({ rotateX: 0 });
+
                 setGoalsApp.animatedhvlineAchievedPercent = 0;
                 setGoalsApp.animatedlvlineAchievedPercent = 0;
                 setGoalsApp.animatedclass3lineAchievedPercent = 0;
+
+                setHvLineTotalsApp.animatedhvlineAchievedPercent = 0;
+                setHvLineTotalsApp.animatedlvlineAchievedPercent = 0;
+                setHvLineTotalsApp.animatedclass3lineAchievedPercent = 0;
+
+                setLvLineTotalsApp.animatedhvlineAchievedPercent = 0;
+                setLvLineTotalsApp.animatedlvlineAchievedPercent = 0;
+                setLvLineTotalsApp.animatedclass3lineAchievedPercent = 0;
+
+                setClass3LineTotalsApp.animatedhvlineAchievedPercent = 0;
+                setClass3LineTotalsApp.animatedlvlineAchievedPercent = 0;
+                setClass3LineTotalsApp.animatedclass3lineAchievedPercent = 0;
             }
 
             function resetOfflineGoalAnimation() {

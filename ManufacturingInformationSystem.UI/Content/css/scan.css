@@ -7,6 +7,10 @@ body {
 #header {
     padding: 40px 0;
 }
+input:focus {
+    border: none;
+    box-shadow: none;
+}
 .logo-main {
     width: 150px;
     display: inline-block;
@@ -55,14 +59,19 @@ label {
 }
 #step3 input {
   background-color: rgb(119, 119, 119);
-  border: medium none;
+  border: 1px solid #4d4d4d;
+  border-right: none;
+  border-bottom: none;
   border-radius: 0;
+  box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
   width: 100%;
   color: #fff;
 }
-input:focus {
-    border: none;
-    box-shadow: none !important;
+#step3 input:focus {
+    border: 1px solid #4d4d4d;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
 }
 
 #step1,
@@ -344,3 +353,6 @@ table tbody {
 .scanned-station .detail-value {
   color: #ffffff;
   }
+.dialpad .dials {
+    margin: -1px 0 0 0;
+}
