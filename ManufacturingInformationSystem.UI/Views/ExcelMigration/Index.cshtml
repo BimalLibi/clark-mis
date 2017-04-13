@@ -1,0 +1,50 @@
+﻿@{
+    ViewBag.Title = "Import Data";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row">
+    <div class="col-sm-12">
+        <input type="button" id="btnMigrate" class="btn btn-success" value="Import Data" />
+    </div>
+</div>
+
+
+@section Scripts{
+    <script>
+        $(document).on('click', '#btnMigrate', function (e) {
+            e.preventDefault();
+            $.ajax({
+                type: "GET",
+                url: "/ExcelMigration/IniateMigration"
+            }).done(function (response) {
+                if (response.success) {
+                    successBox(response.message);
+                } else {
+                    errorBox(response.message);
+                }
+            }).fail(function (error) {
+                errorBox(error.message);
+            });
+        })
+
+
+
+        var errorBox = function (message) {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        },
+       successBox = function (message) {
+           $('#success-box .mb-content').empty();
+           $('#success-box .mb-content').html(message);
+           $('#success-box').addClass('open');
+       },
+       warningBox = function (message) {
+           $('#warning-box .mb-content').empty();
+           $('#warning-box .mb-content').html(message);
+           $('#warning-box').addClass('open');
+
+           $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+       };
+    </script>
+}
