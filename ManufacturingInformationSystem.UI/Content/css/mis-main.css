@@ -35,7 +35,7 @@ body {
 header {
     width: 100%;
     position: relative;
-    padding: 52px 10px 72px;
+    padding: 30px 10px 72px;
     background-color: rgba(0, 0, 0, 0.1);
 }
  .logo {
@@ -85,7 +85,7 @@ header h1 {
 @media(min-width:768px){
 header {
     position: relative;
-    padding: 52px 66px 72px;
+    padding: 30px 66px 72px;
     }
     .logo {
     width: 120px;
@@ -120,7 +120,7 @@ header {
 } /*for responsive view for 1024 and plus view*/
 @media(min-width:1336px){
 header {
-       padding: 52px 66px 90px;
+       padding: 30px 66px 90px;
     }
     .logo {
     width: 140px;
@@ -130,13 +130,13 @@ header {
     vertical-align: middle;
 }
    header h1 {
-    font-size: 56px;
+    font-size: 40px;
     font-weight: 700;
    }
 }/*for responsive view for 1366 and plus view*/
 @media(min-width:1530px){
 header {
-       padding: 52px 240px 120px 66px ;
+       padding: 30px 240px 100px 66px ;
     }
     .logo {
     width: 163px;
@@ -254,6 +254,11 @@ border:transparent;
   width: 98px;
 }
 } /*for the search and scan buttons*/
+.arrow{
+     background-image:url('../img/project-sheet-detail-images/arrow.png');
+    background-size:20%;
+    background-repeat: no-repeat;
+}
 .planned-buttons{
      height: 50px;
     width:100px;
@@ -321,7 +326,7 @@ background: -webkit-linear-gradient(top, rgb(220,170,1) 0%,rgb(238,167,13) 50%,r
 background: linear-gradient(to bottom, rgb(220,170,1) 0%,rgb(238,167,13) 50%,rgb(202,126,23) 100%);
 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#dcaa01', endColorstr='#ca7e17',GradientType=0 );
 }
-
+@media(min-width:1366px){
 .grad2{
     position: absolute;
      right: 150px;
@@ -331,7 +336,8 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#dcaa01', end
       padding:10px 5px;
       border: 1px solid #f6b905;
     border-radius: 50%;
-       background-color: rgb(202,126,23);
+   
+    background-color: rgb(202,126,23);
 background: -moz-linear-gradient(top, rgb(202,126,23) 0%, rgb(238,167,13) 50%, rgb(220,170,1) 100%);
 background: -webkit-linear-gradient(top, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
 background: linear-gradient(to bottom, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
@@ -341,7 +347,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', end
     height:100%;
     width:100%;
 }
-
+}
 @media(min-width:1530px){
 .grad2{
     position: absolute;
@@ -387,13 +393,20 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', end
 
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
-    width: 33.33%;
+    width: 100%;
+    margin:40px 0 0 0;
     padding: 35px 10px 0;
     background-image: url("../img/PlannedOfflineGoals/list-bg.svg");
     background-position: left top;
     background-repeat: no-repeat;
     background-size: contain;
     float: left;
+}
+@media(min-width:768px){
+    .listing-wrapper {
+width: 33.33%;
+margin:0 auto 10px;
+}
 }
 .listing-wrapper:first-child {
     padding-left: 20px;
@@ -492,14 +505,42 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', end
     margin: 0 0 40px;
 }
 .total-ongoing-status .counts {
-    height: 150px;
-    width: 150px;
+    height: 60px;
+    width: 60px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 15px 0 0;
+    margin: 0 10px 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
+}
+@media(min-width:768px){
+    .total-ongoing-status .counts {
+    height: 60px;
+    width: 60px;
+    margin: 0 10px 0 0;
+}
+}
+@media(min-width:1024px){
+    .total-ongoing-status .counts {
+    height: 90px;
+    width: 90px;
+    margin: 0 10px 0 0;
+}
+}
+@media(min-width:1336px){
+    .total-ongoing-status .counts {
+    height: 130px;
+    width: 130px;
+    margin: 0 10px 0 0;
+}
+}
+@media(min-width:1530px){
+    .total-ongoing-status .counts {
+    height: 150px;
+    width: 150px;
+    margin: 0 15px 0 0;
+}
 }
 .totals {
     position: relative;
@@ -535,7 +576,39 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', end
     border-radius: 50%;
     box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
     font-family: 'Fjalla One', sans-serif;
-    font-size: 70px;
+    font-size: 40px;
+}
+@media(min-width:320px){
+    .total-ongoing-status .counts span {
+    width: 50px;
+    height: 50px;
+}
+}
+@media(min-width:768px){
+    .total-ongoing-status .counts span {
+   font-size: 40px;
+}
+}
+@media(min-width:1024px){
+    .total-ongoing-status .counts span {
+    width: 50px;
+    height: 50px;
+   font-size: 50px;
+}
+}
+@media(min-width:1366px){
+    .total-ongoing-status .counts span {
+    width:80px;
+    height: 80px;
+
+}
+}
+@media(min-width:1530px){
+    .total-ongoing-status .counts span {
+    width: 110px;
+    height: 110px;
+
+}
 }
 .total-count {
     border: 11px solid rgb(27, 153, 246);
@@ -954,7 +1027,7 @@ background-image:url('../img/project-sheet-detail-images/pick-list.png');
 .pick-list.active{
 background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 }/*hover of the tab image for the button*/
-/*.pick-list::after{
+.pick-list::after{
     content:'';
     width: 27px;
     position: absolute;
@@ -962,7 +1035,7 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
     right: -27px;
     border-bottom:3px solid rgba(250,250,250,0.4);
     display: block;
-}*/
+}
 .support-files{
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
   margin:10px 0 0 0;
@@ -1399,13 +1472,34 @@ font-family: "Rajdhani";
     border: 2px solid rgb(47, 82, 143);
     border-radius: 4px;
     display: block;
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 600;
-    margin: 0 auto 10px;
+    margin: 0 auto 4px;
     padding: 4px;
     text-align: center;
     text-transform: uppercase;
-    width: 150px;
+    width: 80px;
+}
+@media(min-width:768px){
+    .project-status {
+        font-size:14px;
+ width: 80px;
+}
+}
+@media(min-width:1024px){
+    .project-status {
+ width: 90px;
+}
+}
+@media(min-width:1336px){
+    .project-status {
+ width: 100px;
+}
+}
+@media(min-width:1530px){
+    .project-status {
+ width: 150px;
+}
 }
 /*.full-shadow-blue {
     box-shadow: 0 0 1.5vh 9px rgb(0, 129, 187) inset,0 0 6px 0 rgba(0,0,0,.3);
@@ -1444,7 +1538,7 @@ font-family: "Rajdhani";
 .status-group .status-orange {
     background-color: rgb(238, 110, 10);
 }
-.total-ongoing-status {
+/*.total-ongoing-status {
     display: flex;
     justify-content: center;
     margin: 0 0 40px;
@@ -1458,7 +1552,7 @@ font-family: "Rajdhani";
     margin: 0 15px 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
-}
+}*/
 .totals {
     background-color: rgb(0, 0, 0);
     margin: 0 0 30px;

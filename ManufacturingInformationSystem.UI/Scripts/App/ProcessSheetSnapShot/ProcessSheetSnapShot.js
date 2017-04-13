@@ -12,9 +12,9 @@
         return decodeURIComponent(results[2].replace(/\+/g, " "));
     }
 
-    var SCREEN_PAUSE_DURATION = 5000,
+    var SCREEN_PAUSE_DURATION = 8000,
     PAGE_TRANSITION_DURATION = 2000,
-    PROJECT_ITEM_ANIMATION_DURATION = 300,
+    PROJECT_ITEM_ANIMATION_DURATION = 100,
     PERCENTAGE_ANIMATION_DURATION = 3000;
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
@@ -850,8 +850,7 @@
         var totalPagesOffline = 1;
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
-            initializeLineDataSource(setGoalsApp, pageSize);
+           
 
             var offlineHvLineTotalsApp = createVueInstance("#offline-hvline-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
@@ -862,7 +861,8 @@
             var offlineClass3LineTotalsApp = createVueInstance("#offline-class3line-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
 
-
+            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
+            initializeLineDataSource(setGoalsApp, pageSize);
             // var achievedGoals = CalulateAchievedGoals("hvline", "Set Station");
 
             var monthGoalsApp = new Vue({
