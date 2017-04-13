@@ -924,7 +924,7 @@ namespace Service.Pattern.Service
 
                     foreach (var item in _list)
                     {
-                        //if (item.ProjectNumber == "208215")
+                        //if (item.ProjectNumber == "208165")
                         //{
                             var _projectSheet = new ProjectSheet();
                             if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
@@ -947,9 +947,18 @@ namespace Service.Pattern.Service
                                 _projectSheet.SequenceNumber = item.SequenceNumber;
                                 _projectSheet.ProjectNumber = item.ProjectNumber;
                                 _projectSheet.SerialNumber = item.SerialNumber;
-                                _projectSheet.ProductionCompleteDate = item.ProductionCompleteDate;
-                                _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
-                                _projectSheet.PromiseDate = item.PromiseDate;
+                                if (item.ProductionCompleteDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.ProjectCloseDate = item.ProductionCompleteDate;
+                                }
+                                if (item.ProjectCloseDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
+                                }
+                                if (item.PromiseDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.PromiseDate = item.PromiseDate;
+                                }
                                 _projectSheet.SOLDFS = item.SOLDFS.Trim() ?? string.Empty;
                                 _projectSheet.EstimatedCost = item.EstimatedCost;
                                 _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
@@ -963,10 +972,22 @@ namespace Service.Pattern.Service
                                 }
                                 _projectSheet.Notes = item.Notes;
                                 _projectSheet.MFGNotes = item.MFGNotes;
-                                _projectSheet.PlannedSetDate = item.PlannedSetDate;
-                                _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
-                                _projectSheet.ActualSetDate = item.ActualSetDate;
-                                _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
+                                if (item.PlannedSetDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.PlannedSetDate = item.PlannedSetDate;
+                                }
+                                if (item.PlannedOfflineDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
+                                }
+                                if (item.ActualSetDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.ActualSetDate = item.ActualSetDate;
+                                }
+                                if (item.ActualOfflineDate != DateTime.MinValue)
+                                {
+                                    _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
+                                }
                                 _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
                                 _projectSheet.CreatedDate = DateTime.Now;
 
@@ -1028,7 +1049,7 @@ namespace Service.Pattern.Service
             }
             catch (DbEntityValidationException e)
             {
-                var _msg=new StringBuilder();
+                var _msg = new StringBuilder();
 
                 //foreach (var eve in e.EntityValidationErrors)
                 //{

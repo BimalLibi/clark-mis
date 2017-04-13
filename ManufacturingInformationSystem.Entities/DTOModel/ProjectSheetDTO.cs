@@ -42,7 +42,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? ProjectCloseDate { get; set; }
 
         [ExcelColumn("PROMISE DATE")]
-        public DateTime PromiseDate { get; set; }
+        public DateTime? PromiseDate { get; set; }
 
         [ExcelColumn("MODEL")]
         public string Model { get; set; }

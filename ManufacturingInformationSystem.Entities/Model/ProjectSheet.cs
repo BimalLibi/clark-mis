@@ -36,8 +36,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? ProductionCompleteDate { get; set; }
         public DateTime? ProjectCloseDate { get; set; }
 
-        [Required]
-        public DateTime PromiseDate { get; set; }
+        //[Required]
+        public DateTime? PromiseDate { get; set; }
 
         [Required(ErrorMessage="Truck model is required")]
         [ForeignKey("TruckModel")]
