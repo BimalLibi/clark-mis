@@ -15,6 +15,7 @@ using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using LinqToExcel;
+using System.Data.Entity.Validation;
 
 namespace Service.Pattern.Service
 {
@@ -33,6 +34,9 @@ namespace Service.Pattern.Service
         private readonly IProductionOrdersStatusRepository _productionOrderStatusRepo;
         private readonly IJobCardRepository _jobcardRepo;
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetSnapShotRepo;
+        private readonly IStationRepository _stationRepo;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
+        private readonly IScanStatusRepository _scanStatusRepo;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -45,20 +49,26 @@ namespace Service.Pattern.Service
             IProjectSheetScheduleRepository projectSheetScheduleRepository,
             IProductionOrdersStatusRepository productionOrderStatusRepo,
             IJobCardRepository jobcardRepo,
-            IProjectSheetStationScanSnapShotRepository projectSheetSnapShotRepo
+            IProjectSheetStationScanSnapShotRepository projectSheetSnapShotRepo,
+            IStationRepository stationRepo,
+            IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
+            IScanStatusRepository scanStatusRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             this._projectSheetRepository = projectSheetRepository;
             this._storeProcedureRepository = storeProcedureRepository;
-            _truckModelRepo = truckModelRepo;
+            this._truckModelRepo = truckModelRepo;
             this._projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
             this._processStageRepo = processStageRepo;
             this._projectSheetScheduleRepository = projectSheetScheduleRepository;
             this._productionOrderStatusRepo = productionOrderStatusRepo;
             this._jobcardRepo = jobcardRepo;
             this._projectSheetSnapShotRepo = projectSheetSnapShotRepo;
+            this._stationRepo = stationRepo;
+            this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
+            this._scanStatusRepo = scanStatusRepo;
         }
 
         #endregion
@@ -880,7 +890,8 @@ namespace Service.Pattern.Service
 
         public bool ImportProjectSheetDataFromExcel()
         {
-            var ok = false;
+            var ok = true;
+            var _projectNumber = string.Empty;
             try
             {
                 var today = DateTime.Now;
@@ -899,87 +910,254 @@ namespace Service.Pattern.Service
                 }
                 var excelFile = new ExcelQueryFactory(pathToExcel);
                 List<ProjectSheetDTO> _listDTO = new List<ProjectSheetDTO>();
+                var sb = new StringBuilder();
                 foreach (var sheetName in sheetNameArr)
                 {
                     var _list = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
-                                 where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
+                                 //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
                                  select a).ToList().Where(x => !existingProjects.Contains(x.ProjectNumber));
-                    _listDTO.Concat(_list).ToList();
-                }
 
-                var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
-                //var data = tMXECX.ToList();
-                var sb = new StringBuilder();
-                foreach (var item in _listDTO)
-                {
-                    var _projectSheet = new ProjectSheet();
+                    //var aaa = _list.Where(x => x.ProjectNumber == "208215");
 
+                    //_listDTO.Concat(_list).ToList();
+                    var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
 
-                    if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
+                    foreach (var item in _list)
                     {
-                        sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
-                        //add this item to log
-                    }
-                    else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
-                    {
-                        sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
-                        //add this item to log
-                    }
-                    else
-                    {
-                        _projectSheet.Id = Guid.NewGuid();
-                        _projectSheet.TruckModelId = _truckModel.FirstOrDefault(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()).Id;
-                        _projectSheet.SequenceNumber = item.SequenceNumber;
-                        _projectSheet.ProjectNumber = item.ProjectNumber;
-                        _projectSheet.SerialNumber = item.SerialNumber;
-                        _projectSheet.ProductionCompleteDate = item.ProductionCompleteDate;
-                        _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
-                        _projectSheet.PromiseDate = item.PromiseDate;
-                        _projectSheet.SOLDFS = item.SOLDFS.Trim() ?? string.Empty;
-                        _projectSheet.EstimatedCost = item.EstimatedCost;
-                        _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
-
-                        if (!string.IsNullOrEmpty(item.JobCard.Trim()))
-                        {
-                            if (_jobcardRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
+                        //if (item.ProjectNumber == "208215")
+                        //{
+                            var _projectSheet = new ProjectSheet();
+                            if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
                             {
-                                _projectSheet.JobCardId = _jobcardRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
+                                sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
+                                //add this item to log
+                            }
+                            else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
+                            {
+                                sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
+                                //add this item to log
+                            }
+                            else
+                            {
+                                _projectNumber = item.ProjectNumber;
+
+
+                                _projectSheet.Id = Guid.NewGuid();
+                                _projectSheet.TruckModelId = _truckModel.FirstOrDefault(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()).Id;
+                                _projectSheet.SequenceNumber = item.SequenceNumber;
+                                _projectSheet.ProjectNumber = item.ProjectNumber;
+                                _projectSheet.SerialNumber = item.SerialNumber;
+                                _projectSheet.ProductionCompleteDate = item.ProductionCompleteDate;
+                                _projectSheet.ProjectCloseDate = item.ProjectCloseDate;
+                                _projectSheet.PromiseDate = item.PromiseDate;
+                                _projectSheet.SOLDFS = item.SOLDFS.Trim() ?? string.Empty;
+                                _projectSheet.EstimatedCost = item.EstimatedCost;
+                                _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
+
+                                if (!string.IsNullOrEmpty(item.JobCard.Trim()))
+                                {
+                                    if (_jobcardRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
+                                    {
+                                        _projectSheet.JobCardId = _jobcardRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
+                                    }
+                                }
+                                _projectSheet.Notes = item.Notes;
+                                _projectSheet.MFGNotes = item.MFGNotes;
+                                _projectSheet.PlannedSetDate = item.PlannedSetDate;
+                                _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
+                                _projectSheet.ActualSetDate = item.ActualSetDate;
+                                _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
+                                _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
+                                _projectSheet.CreatedDate = DateTime.Now;
+
+
+
+                                ProjectSheetSchedule entity = new ProjectSheetSchedule();
+                                var currentStage = string.Empty;
+                                if (_projectSheet.ProjectCloseDate != null)
+                                {
+                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
+                                    entity.IsDisplayed = false;
+                                    currentStage = "Closed Station";
+                                }
+                                else if (_projectSheet.ActualOfflineDate != null)
+                                {
+                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Offline Station");
+                                    entity.IsDisplayed = true;
+                                    currentStage = "Offline Station";
+                                }
+                                else if (_projectSheet.ActualSetDate != null)
+                                {
+                                    _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Set Station");
+                                    entity.IsDisplayed = true;
+                                    currentStage = "Set Station";
+                                }
+                                else
+                                {
+                                    _projectSheet.CurrentStationId = null;
+                                    entity.IsDisplayed = false;
+                                }
+                                _projectSheetRepository.Insert(_projectSheet);
+
+                                //Now Import part is finish
+
+                                //1. Schedule Project
+                                entity.ScheduledDate = _projectSheet.PlannedSetDate.HasValue ? _projectSheet.PlannedSetDate.Value : DateTime.Now;
+                                entity.ProjectSheetId = _projectSheet.Id;
+                                this.ScheduleProject(entity);
+
+                                if (_projectSheet.CurrentStationId != null)
+                                {
+                                    //2.Scan project
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, _projectSheet.CurrentStationId.Value, _projectSheet.PlannedSetDate.Value);
+                                }
+                                if (!_unitOfWork.Commit())
+                                {
+                                    sb.Append(String.Format("Unable to migrate projectNumber: ", item.ProjectNumber));
+                                }
                             }
                         }
-                        _projectSheet.Notes = item.Notes;
-                        _projectSheet.MFGNotes = item.MFGNotes;
-                        _projectSheet.PlannedSetDate = item.PlannedSetDate;
-                        _projectSheet.PlannedOfflineDate = item.PlannedOfflineDate;
-                        _projectSheet.ActualSetDate = item.ActualSetDate;
-                        _projectSheet.ActualOfflineDate = item.ActualOfflineDate;
-                        _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
-                        _projectSheet.CreatedDate = DateTime.Now;
-                        //_projectSheet.CurrentStationId=
-
-                        _projectSheetRepository.Insert(_projectSheet);
-                        ok = _unitOfWork.Commit();
-                    }
+                    //}
 
                 }
-
                 if (sb.Length > 0)
                 {
                     System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", sb.ToString());
-
                 }
                 return ok;
             }
+            catch (DbEntityValidationException e)
+            {
+                var _msg=new StringBuilder();
+
+                //foreach (var eve in e.EntityValidationErrors)
+                //{
+
+                //    foreach (var ve in eve.ValidationErrors)
+                //    {
+                //        var aaaa = ve.ErrorMessage;
+                //        _msg.Append(ve.ErrorMessage);
+                //    }
+                //}
+                System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "projectNumber :" + _projectNumber + "|" + _msg.ToString());
+                return false;
+            }
+
             catch (Exception ex)
             {
-                System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "projectNumber :" + _projectNumber + "|" + ex.ToString());
 
                 //add log
                 return false;
             }
         }
 
+        private Guid GetCurrentStationId(string sheetName, string currentStage)
+        {
+            var assemblyLine = string.Empty;
+            var currentStationName = string.Empty;
 
+            if (sheetName == "TMX ECX")
+            {
+                assemblyLine = "HV Line";
+                if (currentStage == "Closed Station")
+                {
+                    currentStationName = "HV-Completed";
+                }
+                else if (currentStage == "Offline Station")
+                {
+                    currentStationName = "HV-OfflineStation";
+                }
+                else if (currentStage == "Set Station")
+                {
+                    currentStationName = "HV-SetStation";
+                }
+                return _stationRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == currentStationName).Id;
+            }
+            else if (sheetName == "LV Line")
+            {
+                assemblyLine = "LV Line";
+                if (currentStage == "Closed Station")
+                {
+                    currentStationName = "LV-Completed";
+                }
+                else if (currentStage == "Offline Station")
+                {
+                    currentStationName = "LV-OfflineStation";
+                }
+                else if (currentStage == "Set Station")
+                {
+                    currentStationName = "LV-SetStation";
+                }
+                return _stationRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == currentStationName).Id;
+            }
+            else
+            {
+                assemblyLine = "CL3 Line";
+                if (currentStage == "Closed Station")
+                {
+                    currentStationName = "CL3-Completed";
+                }
+                else if (currentStage == "Offline Station")
+                {
+                    currentStationName = "CL3-OfflineStation";
+                }
+                else if (currentStage == "Set Station")
+                {
+                    currentStationName = "CL3-SetStation";
+                }
+                return _stationRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == currentStationName).Id;
 
+            }
+        }
+
+        private void ScheduleProject(ProjectSheetSchedule entity)
+        {
+
+            entity.Id = Guid.NewGuid();
+            entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+            entity.CreatedDate = DateTime.Now;
+            entity.ModifiedBy = _authenticationHelper.LoggedInUserID;
+            entity.ModifiedDate = DateTime.Now;
+
+            _projectSheetScheduleRepository.Insert(entity);
+
+        }
+
+        private void SaveScanLog(Guid projectId, string processingStage, Guid userId, Guid stationId, DateTime scannedDate)
+        {
+            var objProjectSheetStationScanLog = new ProjectSheetStationScanLog();
+            objProjectSheetStationScanLog.Id = Guid.NewGuid();
+            objProjectSheetStationScanLog.ProjectSheetId = projectId;
+            objProjectSheetStationScanLog.StationId = stationId;
+            objProjectSheetStationScanLog.ScannedById = userId;
+            objProjectSheetStationScanLog.ScannedDate = scannedDate;
+            _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
+
+            var allStages = _processStageRepo.TableAsNoTracking.OrderBy(x => x.SequenceNumber).ToList();
+            foreach (var item in allStages)
+            {
+
+                var entity = new ProjectSheetStationScanSnapShot();
+                entity.CreatedBy = userId;
+                entity.CreatedDate = DateTime.Now;
+                entity.Id = Guid.NewGuid();
+                entity.ProcessingStageId = item.Id;
+                entity.ProjectSheetStationScanLogId = objProjectSheetStationScanLog.Id;
+                entity.SequenceNumber = item.SequenceNumber;
+                if (item.Name == processingStage)
+                {
+                    entity.ScanStatusId = _scanStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "InProcess").Id;
+                    _projectSheetStationScanSnapShotRepo.Insert(entity);
+                    break;
+                }
+                else
+                {
+                    entity.ScanStatusId = _scanStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Resolved").Id;
+                    _projectSheetStationScanSnapShotRepo.Insert(entity);
+                }
+            }
+        }
 
         #endregion
 

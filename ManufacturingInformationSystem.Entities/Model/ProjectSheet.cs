@@ -64,10 +64,10 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         public virtual JobCard JobCard { get; set; }
 
-        [StringLength(50)]
+        //[StringLength(50)]
         public string Notes { get; set; }
 
-        [StringLength(50)]
+        //[StringLength(50)]
         public string MFGNotes { get; set; }
 
         [StringLength(50)]
