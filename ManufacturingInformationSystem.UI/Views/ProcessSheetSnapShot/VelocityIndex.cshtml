@@ -30,219 +30,229 @@
     </header>
 
     <div class="clearfix hero-section">
-        <div class="listing-wrapper">
-            <button type="button" id="test">Test</button><h2 class="list-title">High Volume Line</h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            <div class="totals" id="set-hvline-totals">
-                <span class="total-title">SET STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.hvline.total}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.hvline.runrate}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.hvline.actual}}</span>
-                        </div>
-                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.hvline.actual}}</span>
-                        </div>
-                    </div>
+        <div>
+            <div class="listing-wrapper">
+                <h2 class="list-title">High Volume Line</h2>
+                <div class="list-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>SET</span><!--
+                        --><span>OFF</span><!--
+                        --><span>INSP</span><!--
+                        --><span>COMP</span>
+                    </span>
                 </div>
+                <ul class="lists flip-animate">
+                    <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
+                        <div class="card" style="transform: rotateX(0deg)">
+                            <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
+                        </div>
+                    </li>
+                </ul>
             </div>
-            <div class="totals offline-totals" id="offline-hvline-totals">
-                <span class="total-title">OFFLINE STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.hvline.total}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.hvline.runrate}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="hvlineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.hvline.actual}}</span>
-                        </div>
-                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.hvline.actual}}</span>
-                        </div>
-                    </div>
+            <div class="listing-wrapper">
+                <h2 class="list-title">Low Volume Line</h2>
+                <div class="list-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>SET</span><!--
+                        --><span>OFF</span><!--
+                        --><span>INSP</span><!--
+                        --><span>COMP</span>
+                    </span>
                 </div>
+                <ul class="lists flip-animate">
+                    <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
+                        <div class="card" style="transform: rotateX(0deg)">
+                            <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
+                        </div>
+                    </li>
+                </ul>                
+            </div>
+            <div class="listing-wrapper">
+                <h2 class="list-title">Class 3 Line</h2>
+                <div class="list-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>SET</span><!--
+                        --><span>OFF</span><!--
+                        --><span>INSP</span><!--
+                        --><span>COMP</span>
+                    </span>
+                </div>
+                <ul class="lists flip-animate">
+                    <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
+                        <div class="card" style="transform: rotateX(0deg)">
+                            <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
+                        </div>
+                    </li>
+                </ul>                
             </div>
         </div>
-        <div class="listing-wrapper">
-            <h2 class="list-title">Low Volume Line</h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.lvlineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            <div class="totals" id="set-lvline-totals">
-                <span class="total-title">SET STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.lvline.total}}</span>
+        <div>
+            <div class="listing-wrapper">
+                <div class="totals" id="set-hvline-totals">
+                    <span class="total-title">SET STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count">
+                                <span>{{achievedGoals.hvline.total}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.hvline.runrate}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="hvlineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.hvline.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.hvline.actual}}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.lvline.runrate}}</span>
+                </div>
+                <div class="totals offline-totals" id="offline-hvline-totals">
+                    <span class="total-title">OFFLINE STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count  ">
+                                <span>{{achievedGoals.hvline.total}}</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="lvlineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.hvline.runrate}}</span>
+                            </div>
                         </div>
-                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="hvlineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.hvline.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.hvline.actual}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="totals offline-totals" id="offline-lvline-totals">
-                <span class="total-title">OFFLINE STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.lvline.total}}</span>
+            <div class="listing-wrapper">
+                <div class="totals" id="set-lvline-totals">
+                    <span class="total-title">SET STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count  ">
+                                <span>{{achievedGoals.lvline.total}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.lvline.runrate}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="lvlineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.lvline.runrate}}</span>
+                </div>
+                <div class="totals offline-totals" id="offline-lvline-totals">
+                    <span class="total-title">OFFLINE STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count  ">
+                                <span>{{achievedGoals.lvline.total}}</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="lvlineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.lvline.runrate}}</span>
+                            </div>
                         </div>
-                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="lvlineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="listing-wrapper">
-            <h2 class="list-title">Class 3 Line</h2>
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>SET</span><!--
-                    --><span>OFF</span><!--
-                    --><span>INSP</span><!--
-                    --><span>COMP</span>
-                </span>
-            </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in organize(plannedGoals.class3lineDataSource, 'index')">
-                    <div class="card" style="transform: rotateX(0deg)">
-                        <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
-                    </div>
-                </li>
-            </ul>
-            <div class="totals" id="set-class3line-totals">
-                <span class="total-title">SET STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.class3line.total}}</span>
+            <div class="listing-wrapper">
+                <div class="totals" id="set-class3line-totals">
+                    <span class="total-title">SET STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count  ">
+                                <span>{{achievedGoals.class3line.total}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.class3line.runrate}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="class3lineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.class3line.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.class3line.actual}}</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.class3line.runrate}}</span>
+                </div>
+                <div class="totals offline-totals" id="offline-class3line-totals">
+                    <span class="total-title">OFFLINE STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count  ">
+                                <span>{{achievedGoals.class3line.total}}</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="class3lineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count  ">
+                                <span>{{achievedGoals.class3line.runrate}}</span>
+                            </div>
                         </div>
-                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="class3lineVariance<100" class="counts variance-behind  ">
+                                <span>{{achievedGoals.class3line.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
+                                <span>{{achievedGoals.class3line.actual}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="totals offline-totals" id="offline-class3line-totals">
-                <span class="total-title">OFFLINE STATUS</span>
-                <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count  ">
-                            <span>{{achievedGoals.class3line.total}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count  ">
-                            <span>{{achievedGoals.class3line.runrate}}</span>
-                        </div>
-                    </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="class3lineVariance<100" class="counts variance-behind  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
-                        </div>
-                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead  ">
-                            <span>{{achievedGoals.class3line.actual}}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </div>        
     </div>
 </div>
 <div id="monthly-goals">
