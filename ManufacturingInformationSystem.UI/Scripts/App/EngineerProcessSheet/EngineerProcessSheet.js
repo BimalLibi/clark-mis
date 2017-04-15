@@ -143,7 +143,11 @@ window.app.engineerProjectSheet = (function ($) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
             
-                $('#scrollbar').slimScroll();
+            //    $('#scrollbar').slimScroll();
+            //$(window).on("resize ", function () {
+                var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
+                $('.tbl-header').css({ 'padding-right': scrollWidth });
+            //}).resize();
             
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";

@@ -15,7 +15,7 @@
     var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateString() : string.Empty;
     var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty;
 
-    var promiseDate = Model.PromiseDate != null ? Model.PromiseDate.ToApplicationDateString() : string.Empty;
+    var promiseDate = Model.PromiseDate.HasValue ? Model.PromiseDate.Value.ToApplicationDateString() : string.Empty;
     var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.Value.ToApplicationDateString() : string.Empty;
     var isPlannedDateEditable = ViewBag.IsPlannedDateEditable;
 

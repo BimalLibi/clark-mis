@@ -454,11 +454,16 @@
         timeValue: moment().format("hh:mm:ss A"),
         currentMonth: moment().format("MMMM").toUpperCase()
     };
-
+    var todayDay = dateValueObject.dateValue;
     setInterval(function () {
         dateValueObject.dateValue = moment().format("MMM DD, YYYY").toUpperCase();
         dateValueObject.timeValue = moment().format("hh:mm:ss A");
         dateValueObject.currentMonth = moment().format("MMMM").toUpperCase();
+        if (todayDay != dateValueObject.dateValue) {
+            location.reload();
+        } else {
+            todayDay = dateValueObject.dateValue;
+        }
     }, 1000);
 
     Vue.component('project-stations', {
@@ -842,7 +847,9 @@
         var totalPagesOffline = 1;
 
         loadAllGoals().then(function () {
-           
+            new Vue({
+                el: "#planned-set-goals-clock"
+            });
 
             var offlineHvLineTotalsApp = createVueInstance("#offline-hvline-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
