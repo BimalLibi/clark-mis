@@ -934,7 +934,7 @@ namespace Service.Pattern.Service
                         }
                         else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
                         {
-                            sb.Append(String.Format("Production Order Status : {0} not found. \n", item.ProductionOrdersStatus));
+                            sb.Append(String.Format("{1}:Production Order Status : {0} not found. \n", item.ProductionOrdersStatus, item.ProjectNumber));
                             //add this item to log
                         }
                         else
@@ -1132,6 +1132,10 @@ namespace Service.Pattern.Service
                 {
                     currentStationName = "HV-Complete";
                 }
+                else if (currentStage == "QA Station")
+                {
+                    currentStationName = "HV-QAStation";
+                }
                 else if (currentStage == "Offline Station")
                 {
                     currentStationName = "HV-OfflineStation";
@@ -1153,6 +1157,10 @@ namespace Service.Pattern.Service
                 {
                     currentStationName = "LV-Complete";
                 }
+                else if (currentStage == "QA Station")
+                {
+                    currentStationName = "LV-QAStation";
+                }
                 else if (currentStage == "Offline Station")
                 {
                     currentStationName = "LV-OfflineStation";
@@ -1173,6 +1181,10 @@ namespace Service.Pattern.Service
                 else if (currentStage == "Completion Station")
                 {
                     currentStationName = "CL3-Complete";
+                }
+                else if (currentStage == "QA Station")
+                {
+                    currentStationName = "CL3-QAStation";
                 }
                 else if (currentStage == "Offline Station")
                 {
