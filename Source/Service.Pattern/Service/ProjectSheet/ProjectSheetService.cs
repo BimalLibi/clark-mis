@@ -1128,6 +1128,10 @@ namespace Service.Pattern.Service
                 {
                     currentStationName = "HV-Completed";
                 }
+                else if (currentStage == "Completion Station")
+                {
+                    currentStationName = "HV-Complete";
+                }
                 else if (currentStage == "Offline Station")
                 {
                     currentStationName = "HV-OfflineStation";
@@ -1145,6 +1149,10 @@ namespace Service.Pattern.Service
                 {
                     currentStationName = "LV-Completed";
                 }
+                else if (currentStage == "Completion Station")
+                {
+                    currentStationName = "LV-Complete";
+                }
                 else if (currentStage == "Offline Station")
                 {
                     currentStationName = "LV-OfflineStation";
@@ -1161,6 +1169,10 @@ namespace Service.Pattern.Service
                 if (currentStage == "Closed Station")
                 {
                     currentStationName = "CL3-Completed";
+                }
+                else if (currentStage == "Completion Station")
+                {
+                    currentStationName = "CL3-Complete";
                 }
                 else if (currentStage == "Offline Station")
                 {
