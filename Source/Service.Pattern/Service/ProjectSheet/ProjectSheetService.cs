@@ -921,7 +921,8 @@ namespace Service.Pattern.Service
 
                     //_listDTO.Concat(_list).ToList();
                     var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
-
+                    var productionOrderStatuses = this._productionOrderStatusRepo.TableAsNoTracking.ToList();
+                    var _jobcards = this._jobcardRepo.TableAsNoTracking.ToList();
                     foreach (var item in _list)
                     {
                         //if (item.ProjectNumber == "208280")
@@ -929,12 +930,12 @@ namespace Service.Pattern.Service
                         var _projectSheet = new ProjectSheet();
                         if (!_truckModel.Any(x => x.Name.Trim().ToLower() == item.Model.Trim().ToLower()))
                         {
-                            sb.Append(String.Format("Truck Model : {0} not found. \n", item.Model));
+                            sb.AppendLine(String.Format("{1}: Truck Model : {0} not found. \n", item.Model, item.ProjectNumber));
                             //add this item to log
                         }
-                        else if (!_productionOrderStatusRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
+                        else if (!string.IsNullOrWhiteSpace(item.ProductionOrdersStatus) && !productionOrderStatuses.Any(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()))
                         {
-                            sb.Append(String.Format("{1}:Production Order Status : {0} not found. \n", item.ProductionOrdersStatus, item.ProjectNumber));
+                            sb.AppendLine(String.Format("{1}:Production Order Status : {0} not found. \n", item.ProductionOrdersStatus, item.ProjectNumber));
                             //add this item to log
                         }
                         else
@@ -965,13 +966,15 @@ namespace Service.Pattern.Service
                             }
                             else { _projectSheet.SOLDFS = string.Empty; }
                             _projectSheet.EstimatedCost = item.EstimatedCost;
-                            _projectSheet.ProductionOrdersStatusId = _productionOrderStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
-
+                            if (!string.IsNullOrWhiteSpace(item.ProductionOrdersStatus))
+                            {
+                                _projectSheet.ProductionOrdersStatusId = productionOrderStatuses.FirstOrDefault(x => x.Name.ToLower() == item.ProductionOrdersStatus.ToLower().Trim()).Id;
+                            }
                             if (!string.IsNullOrEmpty(item.JobCard))
                             {
-                                if (_jobcardRepo.TableAsNoTracking.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
+                                if (_jobcards.Any(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()))
                                 {
-                                    _projectSheet.JobCardId = _jobcardRepo.TableAsNoTracking.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
+                                    _projectSheet.JobCardId = _jobcards.FirstOrDefault(x => x.Name.ToLower() == item.JobCard.Trim().ToLower()).Id;
                                 }
                             }
                             _projectSheet.Notes = item.Notes;
