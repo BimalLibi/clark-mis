@@ -25,7 +25,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
-        public ActionResult IniateMigration()
+        public ActionResult InitiateMigration()
         {
             try
             {

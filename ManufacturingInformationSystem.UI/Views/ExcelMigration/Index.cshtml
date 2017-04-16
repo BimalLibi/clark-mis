@@ -15,7 +15,7 @@
             e.preventDefault();
             $.ajax({
                 type: "GET",
-                url: "/ExcelMigration/IniateMigration"
+                url: "/ExcelMigration/InitiateMigration"
             }).done(function (response) {
                 if (response.success) {
                     successBox(response.message);

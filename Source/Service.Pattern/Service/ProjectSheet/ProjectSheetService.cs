@@ -949,7 +949,7 @@ namespace Service.Pattern.Service
                             _projectSheet.SerialNumber = item.SerialNumber;
                             if (item.ProductionCompleteDate != DateTime.MinValue)
                             {
-                                _projectSheet.ProjectCloseDate = item.ProductionCompleteDate;
+                                _projectSheet.ProductionCompleteDate = item.ProductionCompleteDate;
                             }
                             if (item.ProjectCloseDate != DateTime.MinValue)
                             {
@@ -995,24 +995,36 @@ namespace Service.Pattern.Service
                             _projectSheet.CreatedBy = _authenticationHelper.LoggedInUserID;
                             _projectSheet.CreatedDate = DateTime.Now;
 
-
-
                             ProjectSheetSchedule entity = new ProjectSheetSchedule();
                             var currentStage = string.Empty;
                             if (_projectSheet.ProjectCloseDate != null)
                             {
-                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
+                                _projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                                _projectSheet.CurrentStationDate = _projectSheet.ProjectCloseDate.Value;
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");                                
                                 entity.IsDisplayed = false;
                                 currentStage = "Closed Station";
                             }
+                            else if (_projectSheet.ProductionCompleteDate != null)
+                            {
+                                _projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                                _projectSheet.CurrentStationDate = _projectSheet.ProductionCompleteDate.Value;
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Completion Station");
+                                entity.IsDisplayed = true;
+                                currentStage = "Completion Station";
+                            }
                             else if (_projectSheet.ActualOfflineDate != null)
                             {
+                                _projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                                _projectSheet.CurrentStationDate = _projectSheet.ActualOfflineDate.Value;
                                 _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Offline Station");
                                 entity.IsDisplayed = true;
                                 currentStage = "Offline Station";
                             }
                             else if (_projectSheet.ActualSetDate != null)
                             {
+                                _projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                                _projectSheet.CurrentStationDate = _projectSheet.ActualSetDate.Value;
                                 _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Set Station");
                                 entity.IsDisplayed = true;
                                 currentStage = "Set Station";
@@ -1033,8 +1045,35 @@ namespace Service.Pattern.Service
 
                             if (_projectSheet.CurrentStationId != null)
                             {
-                                //2.Scan project
-                                this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, _projectSheet.CurrentStationId.Value, _projectSheet.PlannedSetDate.Value);
+                                //2.Scan project                                
+                                if (_projectSheet.ActualSetDate != null)
+                                {
+                                    var CurrentStationId = this.GetCurrentStationId(sheetName, "Set Station");
+                                    currentStage = "Set Station";
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ActualSetDate.Value);
+                                }
+                                if (_projectSheet.ActualOfflineDate != null)
+                                {
+                                    var CurrentStationId = this.GetCurrentStationId(sheetName, "Offline Station");
+                                    currentStage = "Offline Station";
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ActualOfflineDate.Value);
+                                }
+                                if (_projectSheet.ProductionCompleteDate != null)
+                                {
+                                    var CurrentStationId = this.GetCurrentStationId(sheetName, "QA Station");
+                                    currentStage = "QA Station";
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ProductionCompleteDate.Value.AddDays(-1));
+
+                                    CurrentStationId = this.GetCurrentStationId(sheetName, "Completion Station");
+                                    currentStage = "Completion Station";
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ProductionCompleteDate.Value);
+                                }
+                                if (_projectSheet.ProjectCloseDate != null)
+                                {
+                                    var CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
+                                    currentStage = "Closed Station";
+                                    this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ProjectCloseDate.Value);
+                                }                                
                             }
                             if (!_unitOfWork.Commit())
                             {
@@ -1162,7 +1201,6 @@ namespace Service.Pattern.Service
             var allStages = _processStageRepo.TableAsNoTracking.OrderBy(x => x.SequenceNumber).ToList();
             foreach (var item in allStages)
             {
-
                 var entity = new ProjectSheetStationScanSnapShot();
                 entity.CreatedBy = userId;
                 entity.CreatedDate = DateTime.Now;
@@ -1170,7 +1208,7 @@ namespace Service.Pattern.Service
                 entity.ProcessingStageId = item.Id;
                 entity.ProjectSheetStationScanLogId = objProjectSheetStationScanLog.Id;
                 entity.SequenceNumber = item.SequenceNumber;
-                if (item.Name == processingStage)
+                if (item.Name == processingStage && processingStage != "Closed Station")
                 {
                     entity.ScanStatusId = _scanStatusRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "InProcess").Id;
                     _projectSheetStationScanSnapShotRepo.Insert(entity);
