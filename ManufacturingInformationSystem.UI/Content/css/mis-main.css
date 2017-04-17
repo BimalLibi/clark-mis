@@ -1679,21 +1679,64 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', end
 }
 
 /* =============== Start Variant Option =============== */
-
 .variant-option-seq-no {
-    width: 12% !important;
+    width: 8% !important;
 }
 .variant-option-product-feature {
-    width: 19% !important;
+    width: 16%% !important;
 }
 .variant-option-description {
-    width: 30% !important;
+    width: 27% !important;
 }
-
 .variant-option-option {
     width: 10% !important;
 }
-
 .variant-option-option-description {
-    width: 29% !important;
+    width: 39% !important;
+}
+
+/* =============== Start CBOM =============== */
+.cbom-position {
+    width: 10% !important;
+}
+.cbom-item {
+    width: 10% !important;
+}
+.cbom-description{
+    width: 50% !important;
+}
+.cbom-revision {
+    width: 8% !important;
+}
+.cbom-category {
+    width: 8% !important;
+}
+.cbom-qty {
+    width: 7% !important;
+}
+.cbom-unit {
+    width: 7% !important;
+}
+
+/* =============== Start Pick List =============== */
+.picklist-warehouse{
+    width: 18% !important;
+}
+.picklist-production-order{
+    width: 18% !important;
+}
+.picklist-operation {
+    width: 18% !important;
+}
+.picklist-item {
+    width: 18% !important;
+}
+.picklist-unit {
+    width: 5% !important;
+}
+.picklist-description {
+    width: 18% !important;
+}
+.picklist-quantity {
+    width: 5% !important;
 }
