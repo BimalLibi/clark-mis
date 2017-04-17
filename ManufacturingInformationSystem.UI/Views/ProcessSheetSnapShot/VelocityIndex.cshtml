@@ -284,24 +284,24 @@
                     <td><span class="full-shadow-blue">{{productionGoalHV}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanHV}}</span></td>
                     <td><span class="dashed-border">{{MTDActualHV}}</span></td>
-                    <td v-if="VarianceToPlanHV>=100"><span class="full-shadow-green">{{VarianceToPlanHV}}</span></td>
-                    <td v-if="VarianceToPlanHV<100"><span class="full-shadow-red">{{VarianceToPlanHV}}</span></td>
+                    <td v-if="VarianceToPlanHV>=100"><span class="full-shadow-green">{{VarianceToPlanHV}}%</span></td>
+                    <td v-if="VarianceToPlanHV<100"><span class="full-shadow-red">{{VarianceToPlanHV}}%</span></td>
                 </tr>
                 <tr>
                     <td>LOW VOLUME</td>
                     <td><span class="full-shadow-blue">{{productionGoalLV}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanLV}}</span></td>
                     <td><span class="dashed-border">{{MTDActualLV}}</span></td>
-                    <td v-if="VarianceToPlanLV>=100"><span class="full-shadow-green">{{VarianceToPlanLV}}</span></td>
-                    <td v-if="VarianceToPlanLV<100"><span class="full-shadow-red">{{VarianceToPlanLV}}</span></td>
+                    <td v-if="VarianceToPlanLV>=100"><span class="full-shadow-green">{{VarianceToPlanLV}}%</span></td>
+                    <td v-if="VarianceToPlanLV<100"><span class="full-shadow-red">{{VarianceToPlanLV}}%</span></td>
                 </tr>
                 <tr>
                     <td>CLASS 3</td>
                     <td><span class="full-shadow-blue">{{productionGoalclass3}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanclass3}}</span></td>
                     <td><span class="dashed-border">{{MTDActualclass3}}</span></td>
-                    <td v-if="VarianceToPlanclass3>=100"><span class="full-shadow-green">{{VarianceToPlanclass3}}</span></td>
-                    <td v-if="VarianceToPlanclass3<100"><span class="full-shadow-red">{{VarianceToPlanclass3}}</span></td>
+                    <td v-if="VarianceToPlanclass3>=100"><span class="full-shadow-green">{{VarianceToPlanclass3}}%</span></td>
+                    <td v-if="VarianceToPlanclass3<100"><span class="full-shadow-red">{{VarianceToPlanclass3}}%</span></td>
 
                 </tr>
             </tbody>

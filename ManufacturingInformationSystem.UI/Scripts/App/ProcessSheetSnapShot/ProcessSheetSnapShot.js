@@ -1241,11 +1241,14 @@
                 //    complete: function () {
                 //resetSetGoalAnimation();
                         $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
-                            "translateY": "-29vh"
+                            "translateY": "-30.5vh"
                         }, {
                             duration: PAGE_TRANSITION_DURATION,
                             complete: function () {                               
                                 runOfflineGoalAnimation();
+                                $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
+                                    "opacity": 0
+                                });
                             }
                         });
                 //    }
@@ -1299,6 +1302,11 @@
                 $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
                     "translateY":"0vh"
                 });
+
+                $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
+                    "opacity" : 1
+                });
+
                 initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
                 initializeLineDataSource(offlineLvLineTotalsApp, pageSize);
                 initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
