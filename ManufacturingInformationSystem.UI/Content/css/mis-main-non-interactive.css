@@ -182,7 +182,7 @@ header h1 {
 }
 .listing-wrapper {
     width: 33.33%;
-    padding: 3.5vh 1vh 0;
+    padding: 3vh 1vh 0;
     background-image: url("../img/PlannedOfflineGoals/list-bg.svg");
     background-position: left top;
     background-repeat: no-repeat;
@@ -204,7 +204,7 @@ header h1 {
     text-transform: uppercase;
 }
 .listing-wrapper ul {
-    margin: 0 0 2.4vh;
+    margin: 0 0 2vh;
     list-style: none;
 }
 .listing-wrapper ul li .card {
@@ -257,9 +257,11 @@ header h1 {
     display: none;
 }
 .sequence-number {
+    width: 3.4vh;
     display: inline-block;
     margin: 0 2vh 0 0;
     color: #0b87bf;
+    text-align: center;
 }
 .status-group {
     width: 30% !important;
@@ -319,19 +321,22 @@ header h1 {
 }
 .totals::before {
     background-color: rgb(11, 11, 11);
-    right: -1.2vh;
+    right: -1vh;
 }
 .totals::after {
     background-color: rgb(41, 41, 41);
-    right: -1.4vh;
+    right: -1.2vh;
 }
 .total-title {
   color: rgb(0, 178, 255);
   display: block;
-  font-size: 3vh;
+  font-size: 4.5vh;
   font-weight: 600;
   margin: 0 0 1vh;
   text-align: center;
+}
+.offline-totals {
+    background-color: rgb(18, 19, 18);
 }
 .project-status {
     border: 1px solid #fff;
@@ -451,7 +456,7 @@ header h1 {
 }
 #monthly-goals h1 {
   color: rgb(216, 216, 216);
-  font-size: 5vh;
+  font-size: 6.5vh;
   left: auto;
   padding: 0;
   position: relative;
@@ -462,8 +467,9 @@ header h1 {
   margin: 0 0 1vh;
 }
 #monthly-goals .head-title {
+    width: 50vh;
     display: block;
-    /*margin: 0.5vh 0 0;*/
+    margin: 0 auto;
     padding: 1vh;
     border: 1px solid rgb(0, 0, 0);
     background: rgb(12,13,13);
@@ -541,7 +547,7 @@ header h1 {
     font-size: 7.5vh;
 }
 .table-monthly-goals tr td:last-child span {
-    font-size: 3.8vh;
+    font-size: 4.5vh;
 }
 .full-shadow-blue {
     box-shadow: 0 0 1.5vh 9px rgb(35, 129, 187) inset,0 0 6px 0 rgba(0,0,0,.3);
