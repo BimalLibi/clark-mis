@@ -6,18 +6,18 @@
 <input type="button" id="refreshVariantOption" value="Refresh" style="display:none;" />
 <div class="wrapper1">
     <figure class="division1">
-        <img src="\content\img\project-sheet-detail-images\clark-monster-vehicle.png">
+        <img src="">
     </figure><!--
     --><div class="division2">
         <div class="tbl-header">
             <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer gradient option1" role="grid" aria-describedby="datatable_info">
                 <thead>
                     <tr>
-                        <th>Seq. No.</th>
-                        <th>Product Feature</th>
-                        <th>Description</th>
-                        <th>Option</th>
-                        <th>Option Description</th>
+                        <th class="variant-option-seq-no">Seq#</th>
+                        <th class="variant-option-product-feature">Prod. Feature</th>
+                        <th class="variant-option-description">Description</th>
+                        <th class="variant-option-option">Option</th>
+                        <th class="variant-option-option-description">Option Description</th>
                     </tr>
                 </thead>
             </table>
@@ -31,11 +31,11 @@
                            foreach (var item in Model)
                            {
                     <tr>
-                        <td>@item.SequenceNumber</td>
-                        <td>@item.ProductFeature</td>
-                        <td>@item.Description</td>
-                        <td>@item.Option</td>
-                        <td>@item.OptionDescription</td>
+                        <td class="variant-option-seq-no">@item.SequenceNumber</td>
+                        <td class="variant-option-product-feature">@item.ProductFeature</td>
+                        <td class="variant-option-description">@item.Description</td>
+                        <td class="variant-option-option">@item.Option</td>
+                        <td class="variant-option-option-description">@item.OptionDescription</td>
                     </tr>
                     <tr class="transparent-part"></tr>
                            }

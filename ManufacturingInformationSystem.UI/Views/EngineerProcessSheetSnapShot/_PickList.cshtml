@@ -9,13 +9,13 @@
             <table cellpadding="0" cellspacing="0" border="0" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient option3" role="grid" aria-describedby="datatable_info">
                 <thead>
                     <tr>
-                        <th>Warehouse</th>
-                        <th>Production Order</th>
-                        <th>Operation</th>
-                        <th>Item</th>
-                        <th>Unit</th>
-                        <th>Description</th>
-                        <th>QTY</th>
+                        <th class="picklist-warehouse">Warehouse</th>
+                        <th class="picklist-production-order">Production Order</th>
+                        <th class="picklist-operation">Operation</th>
+                        <th class="picklist-item">Item</th>
+                        <th class="picklist-unit">Unit</th>
+                        <th class="picklist-description">Description</th>
+                        <th class="picklist-quantity">QTY</th> 
                     </tr>
                 </thead>
             </table>
@@ -28,13 +28,13 @@
                         foreach (var item in Model)
                         {
                             <tr>
-                                <td>@item.Warehouse</td>
-                                <td>@item.ProductionOrder</td>
-                                <td>@item.Operation</td>
-                                <td>@item.Item</td>
-                                <td>@item.Unit</td>
-                                <td>@item.Description</td>
-                                <td>@item.Quantity</td>
+                                <td class="picklist-warehouse">@item.Warehouse</td>
+                                <td class="picklist-production-order">@item.ProductionOrder</td>
+                                <td class="picklist-operation">@item.Operation</td>
+                                <td class="picklist-item">@item.Item</td>
+                                <td class="picklist-unit">@item.Unit</td>
+                                <td class="picklist-description">@item.Description</td>
+                                <td class="picklist-quantity">@item.Quantity</td>
                             </tr>
                             <tr class="transparent-part"></tr>
                         }

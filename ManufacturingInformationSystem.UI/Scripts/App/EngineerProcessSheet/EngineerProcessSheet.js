@@ -94,7 +94,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
-            $(this).addClass('active');
+            $(this).addClass('active');            
         } else if (detailOption == "Home") {
             url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectSheetId;
             $(this).parent().find('.variant-option').removeClass("active");
@@ -125,7 +125,15 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).addClass('active');
         }
 
-        fnGetData(url, projectSheetId);
+        fnGetData(url, projectSheetId).done(function() {
+            if (detailOption == "Variant Option") {
+                $.ajax({
+                    url: "/EngineerProcessSheetSnapShot/GetTruckImage?projectNumber=" + projectSheetId
+                }).done(function(response) {
+                    $(".division1 img").attr("src", response);
+                });
+            }
+        });
     },
     fnChangeStation = function (e) {
         e.preventDefault();
@@ -139,7 +147,7 @@ window.app.engineerProjectSheet = (function ($) {
         }
     },
     fnGetData = function (url, projectSheetId) {
-        $.get(url, { projectSheetId: projectSheetId }, function (response) {
+        return $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
             
@@ -157,7 +165,7 @@ window.app.engineerProjectSheet = (function ($) {
                 cancelButtonClass: 'btn-secondary waves-effect',
                 confirmButtonClass: 'btn-danger waves-effect waves-light'
             });
-            return false;
+            //return false;
         });
     },
     fnSearch = function (e) {

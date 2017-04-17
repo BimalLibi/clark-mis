@@ -9,13 +9,13 @@
             <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer gradient option2 table-variantOption" role="grid" aria-describedby="datatable_info">
                 <thead>
                     <tr>
-                        <th>Position</th>
-                        <th>Item</th>
-                        <th>Description</th>
-                        <th>Revision</th>
-                        <th>Category</th>
-                        <th>QTY</th>
-                        <th>Unit</th>
+                        <th class="cbom-position">Position</th>
+                        <th class="cbom-item">Item</th>
+                        <th class="cbom-description">Description</th>
+                        <th class="cbom-revision">Revision</th>
+                        <th class="cbom-category">Category</th>
+                        <th class="cbom-qty">QTY</th>
+                        <th class="cbom-unit">Unit</th>
                     </tr>
                 </thead>
             </table>
@@ -28,13 +28,13 @@
                         foreach (var item in Model)
                         {
                             <tr>
-                                <td>@item.Position</td>
-                                <td>@item.Item</td>
-                                <td>@item.Description</td>
-                                <td>@item.Revision</td>
-                                <td>@item.Category</td>
-                                <td>@item.Quantity</td>
-                                <td>@item.Unit</td>
+                                <td class="cbom-position">@item.Position</td>
+                                <td class="cbom-item">@item.Item</td>
+                                <td class="cbom-description">@item.Description</td>
+                                <td class="cbom-revision">@item.Revision</td>
+                                <td class="cbom-category">@item.Category</td>
+                                <td class="cbom-qty">@item.Quantity</td>
+                                <td class="cbom-unit">@item.Unit</td>
                             </tr>
                             <tr class="transparent-part"></tr>
                         }

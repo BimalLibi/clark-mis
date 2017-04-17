@@ -68,14 +68,18 @@ td{
     @if (isScanRedirectionAvailable)
     {
         <div class="search-btn-wrapper flat-border">
-            <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
-            <div class="main-btn-img"></div>
+            <a id="searchbtn" class="main-btn-details  main-btn">
+            <span class="main-btn-img"></span>
+            <span>Search</span>
+            </a>
         </div>
         <a href="/Scan" class="scan-btn">Scan Project</a>
     } else {
         <div class="search-btn-wrapper">
-            <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
-            <div class="main-btn-img"></div>
+            <a id="searchbtn" class="main-btn-details  main-btn">
+            <span class="main-btn-img"></span>
+            <span>Search</span>
+            </a>
         </div>
     }
 </div>
@@ -101,6 +105,15 @@ td{
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <h2 class="list-title">High Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
                     <project-item v-bind:projectitem="item"></project-item>
@@ -152,6 +165,15 @@ td{
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Low Volume Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
                     <project-item v-bind:projectitem="item"></project-item>
@@ -203,6 +225,15 @@ td{
         </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
+            </div>
             <ul class="lists flip-animate">
                 <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
                     <project-item v-bind:projectitem="item"></project-item>
@@ -273,6 +304,15 @@ td{
         <div class="clearfix hero-section">
             <div class="listing-wrapper">
                 <h2 class="list-title">High Volume Line</h2>
+                <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span><!--
+                    --><span>OFF</span><!--
+                    --><span>INSP</span><!--
+                    --><span>COMP</span>
+                </span>
+            </div>
                 <ul class="lists flip-animate">
                     <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
                         <project-item v-bind:projectitem="item"></project-item>
@@ -323,6 +363,15 @@ td{
             </div>
             <div class="listing-wrapper">
                 <h2 class="list-title">Low Volume Line</h2>
+                <div class="list-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>SET</span><!--
+                        --><span>OFF</span><!--
+                        --><span>INSP</span><!--
+                        --><span>COMP</span>
+                    </span>
+                </div>
                 <ul class="lists flip-animate">
                     <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
                         <project-item v-bind:projectitem="item"></project-item>
@@ -373,6 +422,15 @@ td{
             </div>
             <div class="listing-wrapper">
                 <h2 class="list-title">Class 3 Line</h2>
+                <div class="list-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>SET</span><!--
+                        --><span>OFF</span><!--
+                        --><span>INSP</span><!--
+                        --><span>COMP</span>
+                    </span>
+                </div>
                 <ul class="lists flip-animate">
                     <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
                         <project-item v-bind:projectitem="item"></project-item>

@@ -114,6 +114,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_Detail", _projectSheet);
         }
 
+        [HttpGet]
+        public string GetTruckImage(string projectNumber)
+        {
+            var projectSheet = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectNumber).FirstOrDefault();
+            return "http://clarkmhc.com/clarkservice/Configurator/images/Product_Shots/" + this.GetImageFileName(projectSheet.TruckModel.TruckFamilyName);
+        }
+
         public ActionResult ScanLogsAndComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
@@ -289,5 +296,111 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return View("_SearchData", data);
         }
-	}
+
+        private string GetImageFileName(string TruckFamily)
+        {
+            string filename = "";
+
+            switch (TruckFamily)
+            {
+                case "C15/18/20s": { filename = "C15.jpg"; }
+                    break;
+
+                case "C15C/18C/20sC": { filename = "C15_C.jpg"; }
+                    break;
+
+                case "C20/25/30/35": { filename = "C25.jpg"; }
+                    break;
+
+                case "C20/25/30/32C": { filename = "C25C.jpg"; }
+                    break;
+
+                case "C40/55S": { filename = "C40.jpg"; }
+                    break;
+
+                case "C60/70/75/80": { filename = "C60.jpg"; }
+                    break;
+
+                case "CGC 40/50/55": { filename = "CGC4050.jpg"; }
+                    break;
+
+                case "CGC 60/70": { filename = "CGC6070.jpg"; }
+                    break;
+
+                case "CMP 40/45/50S": { filename = "CMP4050"; }
+                    break;
+
+                case "CMP 50/75s": { filename = "CMP5070.jpg"; }
+                    break;
+
+                case "CQ 20/25/30": { filename = "CQ2030.jpg"; }
+                    break;
+
+                case "CS 15/20": { filename = "CS1520.jpg"; }
+                    break;
+
+                case "CSM 7/10/15": { filename = "CSM715.jpg"; }
+                    break;
+
+                case "CSP15": { filename = "CSP15.jpg"; }
+                    break;
+
+                case "CST 10/15/20": { filename = "CST1020.jpg"; }
+                    break;
+
+                /* needs image
+        case  "CTX40/70": {filename="CST1020.jpg";}
+        break;
+                 */
+
+                case "ECX": { filename = "ECX30.jpg"; }
+                    break;
+
+                case "ESX": { filename = "ESX.jpg"; }
+                    break;
+
+                case "EWP 30": { filename = "EWP30.jpg"; }
+                    break;
+
+                case "EWP 45": { filename = "EWP45.jpg"; }
+                    break;
+
+                case "GEX 20/25/30S/30/32": { filename = "GEX.jpg"; }
+                    break;
+                /* needs image
+        
+                       case  "GEX16/18/20s": {filename="GEX.jpg";}
+                       break;
+                 * 
+                 * case  "GTX16/18/20S": {filename="GEX.jpg";}
+                       break;
+                 * case  "HWX 30/40": {filename="GEX.jpg";}
+                       break;
+                 * 
+                       case  "PWX 30/40": {filename="OSX.jpg";}
+                       break;
+               */
+
+                case "NPR 17/20/22/15D": { filename = "NPR.jpg"; }
+                    break;
+
+                case "NSR 22/25": { filename = "NSR.jpg"; }
+                    break;
+
+                case "OSX15": { filename = "OSX.jpg"; }
+                    break;
+
+                case "TMX": { filename = "TMX.jpg"; }
+                    break;
+
+
+                default:
+                    filename = "NotAvailable.jpg";
+                    break;
+            }//end switch
+
+            return filename;
+
+        }//end string getImageFileName(string TruckCategory)
+    }
 }

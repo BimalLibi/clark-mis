@@ -120,10 +120,10 @@ header {
 } /*for responsive view for 1024 and plus view*/
 @media(min-width:1336px){
 header {
-       padding: 70px 66px 90px;
+       padding: 30px 66px 90px;
     }
     .logo {
-    width: 140px;
+    width: 200px;
     height:auto;
     display: inline-block;
     margin: 1% 0 0;
@@ -158,12 +158,15 @@ header {
 
 } /*for the responsive heading logo and time in large screen*/
 
-
+.overlay {
+    z-index: 101;
+}
 .header-btn-wrapper {
     position: absolute;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 100;
 }
 
 .search-btn-wrapper {
@@ -181,7 +184,8 @@ header {
 .main-btn{
     width: 196px;
     height: 46px;
-    padding: 0 40px;
+    display: inline-block;
+    padding: 15px 55px;
     color: rgb(255, 255, 255);
     font-family: "Rajdhani";
     font-size: 18px;
@@ -199,11 +203,11 @@ header {
 }
 .flat-border .main-btn {
     width: 186px;
-    padding: 0 25px 0 40px;
+    padding: 15px 25px 15px 55px;
     border-radius: 0 0 0 40px;
 }
 .flat-border .main-btn-img {
-    left: 50px;
+    left: 70px;
 }
 
 .scan-btn{
@@ -233,7 +237,7 @@ header {
     width: 20px;
     position: absolute;
     top: 50%;
-    left: 40px;
+    left: 50px;
     margin: 0 auto;
     padding: 0;
     background-image: url('../img/project-sheet-detail-images/search-icon.png');
@@ -318,7 +322,7 @@ header {
 @media(min-width:768px){
     .planned-buttons {
         height: 50px;
-        width: 250px;
+        width: 220px;
         padding: 0 0 0 44px;
         font-size:18px;
     }
@@ -406,7 +410,34 @@ header {
     background-size: cover;
 }
 /*===================== End Planned Set Goals =====================*/
-
+/*===================== Start Planned Offline Goals & Planned Set Goals headers =====================*/
+.list-header {
+    padding: 10px 15px 10px 24px;
+    background: rgb(76,76,76);
+    background: -moz-linear-gradient(top, rgb(76,76,76) 0%, rgb(19,19,19) 100%);
+    background: -webkit-linear-gradient(top, rgb(76,76,76) 0%,rgb(19,19,19) 100%);
+    background: linear-gradient(to bottom, rgb(76,76,76) 0%,rgb(19,19,19) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#4c4c4c', endColorstr='#131313',GradientType=0 );
+    color: rgb(195, 214, 0);
+    font-size: 14px;
+    font-weight: 600;
+}
+.seq-head {
+    margin: 0 20px 0 0;
+}
+.status-head {
+    width: 30%;
+    float: right;
+}
+.status-head span {
+    width: 20%;
+    display: inline-block;
+    margin: 0 5% 0 0;
+    text-align: center;
+}
+.status-head span:last-child {
+    margin: 0;
+}
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
     width: 100%;
@@ -441,11 +472,11 @@ margin:0 auto 10px;
 .listing-wrapper ul {
     margin: 0 0 34px;
     list-style: none;
-    height: 330px;
+    height: 250px;
     overflow: auto;
 }
 .listing-wrapper ul li {
-    min-height:66px;
+    min-height: 50px;
     width: 100%;
     display: block;
     padding: 10px 15px 10px 24px;
@@ -493,6 +524,13 @@ margin:0 auto 10px;
  font-size: 36px;
 }
 }
+.sequence-number {
+    width: 34px;
+    display: inline-block;
+    margin: 0 20px 0 0;
+    color: #0b87bf;
+    text-align: center;
+}
 .status-group {
     width: 30% !important;
     float: right;
@@ -509,13 +547,13 @@ margin:0 auto 10px;
 .status-group .status-green {
     border-color: rgb(100, 109, 11);
     box-shadow: none;
-    background-color: rgb(195, 214, 0);
+    background-color: rgb(158, 243, 15);
 }
 .status-group .status-red {
     background-color: rgb(233, 37, 37);
 }
 .status-group .status-orange {
-    background-color: rgb(238, 110, 10);
+    background-color: rgb(255, 158, 82);
 }
 .total-ongoing-status {
     display: flex;
@@ -523,12 +561,12 @@ margin:0 auto 10px;
     margin: 0 0 40px;
 }
 .total-ongoing-status .counts {
-    height: 60px;
-    width: 60px;
+    height: 110px;
+    width: 110px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 10px 0 0;
+    margin: 10px 0 0 0;
     border-radius: 50%;
     background-color: rgb(255, 255, 255);
 }
@@ -536,30 +574,21 @@ margin:0 auto 10px;
     .total-ongoing-status .counts {
     height: 60px;
     width: 60px;
-    margin: 0 10px 0 0;
 }
 }
 @media(min-width:1024px){
     .total-ongoing-status .counts {
     height: 90px;
     width: 90px;
-    margin: 0 10px 0 0;
 }
 }
 @media(min-width:1336px){
     .total-ongoing-status .counts {
-    height: 130px;
-    width: 130px;
-    margin: 0 10px 0 0;
+    height: 110px;
+    width: 110px;
 }
 }
-@media(min-width:1530px){
-    .total-ongoing-status .counts {
-    height: 150px;
-    width: 150px;
-    margin: 0 15px 0 0;
-}
-}
+
 .totals {
     position: relative;
     margin: 0 0 30px;
@@ -629,10 +658,10 @@ margin:0 auto 10px;
 }
 }
 .total-count {
-    border: 11px solid rgb(27, 153, 246);
+    border: 6px solid rgb(27, 153, 246);
 }
 .total-complete-count {
-    border: 11px solid rgb(238, 110, 10);
+    border: 6px solid #FFB400;;
 }
 .total-count-pending-count {
     margin: 0 !important;
@@ -887,6 +916,14 @@ margin:0 auto 10px;
 }
 /*===================== End Flip Animation =====================*/
 
+#ProjectSheetForm .fixed-height {
+    height: 360px;
+    overflow-y: auto;
+}
+.comment-section.fixed-height {
+    height: 360px;
+    overflow-y: auto;
+}
 /*engineer project-sheet-detail*/
 /*engineer project-sheet-detail*/
 .main-wrapper {
@@ -1483,11 +1520,16 @@ font-family: "Rajdhani";
 .scan-table{
     color:#000000;
 }
+
+.project-status-wrapper {
+    margin: 0 10px 0 0;
+}
+
 .project-status {
     color: rgb(255, 255, 255);
 }
 .project-status {
-    border: 2px solid rgb(47, 82, 143);
+    border: 1px solid #fff;
     border-radius: 4px;
     display: block;
     font-size: 14px;
@@ -1497,6 +1539,7 @@ font-family: "Rajdhani";
     text-align: center;
     text-transform: uppercase;
     width: 80px;
+    background-color: #0e6686;
 }
 @media(min-width:768px){
     .project-status {
@@ -1548,13 +1591,13 @@ font-family: "Rajdhani";
 .status-group .status-green {
     border-color: rgb(100, 109, 11);
     box-shadow: none;
-    background-color: rgb(195, 214, 0);
+    background-color: rgb(158, 243, 15);
 }
 .status-group .status-red {
     background-color: rgb(233, 37, 37);
 }
 .status-group .status-orange {
-    background-color: rgb(238, 110, 10);
+    background-color: rgb(255, 158, 82);
 }
 /*.total-ongoing-status {
     display: flex;
@@ -1574,9 +1617,13 @@ font-family: "Rajdhani";
 .totals {
     background-color: rgb(0, 0, 0);
     margin: 0 0 30px;
-    padding: 2% 2% 3%;
+    padding: 5% 2% 3%;
     position: relative;
 }
+#planned-offline-goals .totals {
+    background-color: rgb(18, 19, 18);
+}
+
 .totals:before,
 .totals:after {
     width: 4px;
@@ -1594,7 +1641,7 @@ font-family: "Rajdhani";
     right: -14px;
 }
 .total-title {
-  color: rgb(255, 255, 255);
+  color: rgb(0, 178, 255);
   display: block;
   font-size: 30px;
   font-weight: 600;
@@ -1602,10 +1649,10 @@ font-family: "Rajdhani";
   text-align: center;
 }
 .variance-behind {
-    border: 11px solid red;
+    border: 6px solid red;
 }
 .variance-ahead {
-    border: 11px solid green;
+    border: 6px solid #4DC500;
 }/* added for the part of status */
 /*@media(min-width:569px){
     
@@ -1629,4 +1676,24 @@ background: -moz-linear-gradient(top, rgb(202,126,23) 0%, rgb(238,167,13) 50%, r
 background: -webkit-linear-gradient(top, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
 background: linear-gradient(to bottom, rgb(202,126,23) 0%,rgb(238,167,13) 50%,rgb(220,170,1) 100%);
 filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ca7e17', endColorstr='#dcaa01',GradientType=0 );
+}
+
+/* =============== Start Variant Option =============== */
+
+.variant-option-seq-no {
+    width: 12% !important;
+}
+.variant-option-product-feature {
+    width: 19% !important;
+}
+.variant-option-description {
+    width: 30% !important;
+}
+
+.variant-option-option {
+    width: 10% !important;
+}
+
+.variant-option-option-description {
+    width: 29% !important;
 }
