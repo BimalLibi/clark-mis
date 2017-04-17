@@ -207,12 +207,12 @@ label {
 }
 
 #step3 h2 {
-  text-align: right;
+  text-align: center;
   margin: 0 0 10px;
 }
 
 #step3 label {
-  text-align: right;
+  text-align: center;
 }
 
 @media (min-width: 768px) {
