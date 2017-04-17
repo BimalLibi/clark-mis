@@ -238,7 +238,7 @@ window.app.projectSheet = (function ($) {
             setTimeout(function () {
                 var commentWrapHeight = $('.form-details').height() - 75;
                 $('.comment-lists-wrapper').slimScroll({
-                    height: commentWrapHeight + 'px',
+                    height: '500px',
                     alwaysVisible: true
                 });
             }, 500);

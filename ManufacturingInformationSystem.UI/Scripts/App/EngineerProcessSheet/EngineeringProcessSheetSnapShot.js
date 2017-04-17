@@ -26,9 +26,10 @@
                         configs = configsResp[0].data;
                         processStages = processStageResp[0].data;
 
-                        $('.list-container').slimScroll({
-                            height: '250px'
-                        });
+                        //$('.list-container').slimScroll({
+                        //    height: '250px',
+                        //    alwaysVisible: true
+                        //});
                     });
     }
 
