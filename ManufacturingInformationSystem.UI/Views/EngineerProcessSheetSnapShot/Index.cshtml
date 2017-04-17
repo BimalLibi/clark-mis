@@ -61,6 +61,11 @@ td{
 ::-webkit-scrollbar-thumb {
     -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3); 
 }
+
+    .list-container {
+        height: 250px;
+        overflow: auto;
+    }
     </style>
 }
 
@@ -114,11 +119,13 @@ td{
                     --><span>COMP</span>
                 </span>
             </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
-                    <project-item v-bind:projectitem="item"></project-item>
-                </li>
-            </ul>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
             @*<div class="totals">
                     <div class="total-ongoing-status">
                         <div class="counts total-count">
@@ -174,55 +181,57 @@ td{
                     --><span>COMP</span>
                 </span>
             </div>
-            <ul class="lists flip-animate">
-                <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
-                    <project-item v-bind:projectitem="item"></project-item>
-                </li>
-            </ul>
-            @*<div class="totals">
-                    <div class="total-ongoing-status">
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.lvline.total}}</span>
-                        </div>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.lvline.achieved}}</span>
-                        </div>
-                        <div class="counts total-count-pending-count">
-                            <span>{{achievedGoals.lvline.remaining}}</span>
-                        </div>
-                    </div>
-                    <div class="progress">
-                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
-                    </div>
-                </div>*@
-                
-            <div class="totals">
-                <span class="total-title">SET STATUS</span>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+                </div>
+                @*<div class="totals">
                 <div class="total-ongoing-status">
-                    <div class="project-status-wrapper">
-                        <span class="project-status">Goals</span>
-                        <div class="counts total-count">
-                            <span>{{achievedGoals.lvline.total}}</span>
-                        </div>
+                    <div class="counts total-count">
+                        <span>{{achievedGoals.lvline.total}}</span>
                     </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Run Rate</span>
-                        <div class="counts total-complete-count">
-                            <span>{{achievedGoals.lvline.runrate}}</span>
-                        </div>
+                    <div class="counts total-complete-count">
+                        <span>{{achievedGoals.lvline.achieved}}</span>
                     </div>
-                    <div class="project-status-wrapper">
-                        <span class="project-status goals">Actual</span>
-                        <div v-if="lvlineVariance<100" class="counts variance-behind">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                    <div class="counts total-count-pending-count">
+                        <span>{{achievedGoals.lvline.remaining}}</span>
+                    </div>
+                </div>
+                <div class="progress">
+                    <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
+                </div>
+            </div>*@
+
+                <div class="totals">
+                    <span class="total-title">SET STATUS</span>
+                    <div class="total-ongoing-status">
+                        <div class="project-status-wrapper">
+                            <span class="project-status">Goals</span>
+                            <div class="counts total-count">
+                                <span>{{achievedGoals.lvline.total}}</span>
+                            </div>
                         </div>
-                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
-                            <span>{{achievedGoals.lvline.actual}}</span>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Run Rate</span>
+                            <div class="counts total-complete-count">
+                                <span>{{achievedGoals.lvline.runrate}}</span>
+                            </div>
+                        </div>
+                        <div class="project-status-wrapper">
+                            <span class="project-status goals">Actual</span>
+                            <div v-if="lvlineVariance<100" class="counts variance-behind">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
+                            <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
+                                <span>{{achievedGoals.lvline.actual}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         <div class="listing-wrapper">
             <h2 class="list-title">Class 3 Line</h2>
             <div class="list-header">

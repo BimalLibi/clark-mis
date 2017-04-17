@@ -132,7 +132,7 @@ window.app.engineerProjectSheet = (function ($) {
                 }).done(function(response) {
                     $(".division1 img").attr("src", response);
                 });
-            }
+            }                  
         });
     },
     fnChangeStation = function (e) {
@@ -149,12 +149,13 @@ window.app.engineerProjectSheet = (function ($) {
     fnGetData = function (url, projectSheetId) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
-            $(document).find('div .table-detail').html(response);
+            $(document).find('div .table-detail').html(response);            
             
-            //    $('#scrollbar').slimScroll();
+            $('#ProjectSheetForm .fixed-height, .comment-section .fixed-height').slimScroll();
+            $('div .table-detail .tbl-content').slimScroll();
             //$(window).on("resize ", function () {
-                var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
-                $('.tbl-header').css({ 'padding-right': scrollWidth });
+                //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
+                //$('.tbl-header').css({ 'padding-right': scrollWidth });
             //}).resize();
             
         }).fail(function (err) {

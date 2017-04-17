@@ -613,8 +613,17 @@ namespace Service.Pattern.Service
         public bool IsInProblematicState(Guid projectId, Guid currentStage)
         {
             var ok = false;
-            var _scanlogId = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(sl => sl.ProjectSheetId == projectId).OrderByDescending(a => a.ScannedDate).FirstOrDefault().Id;
+            var _scanlog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(sl => sl.ProjectSheetId == projectId).OrderByDescending(a => a.ScannedDate).FirstOrDefault();
+            if (_scanlog == null)
+            {
+                return ok;
+            }
+            var _scanlogId = _scanlog.Id;
             var _currentStatus = _projectSheetSnapShotRepo.TableAsNoTracking.Where(ss => ss.ProjectSheetStationScanLogId == _scanlogId && ss.ProcessingStageId == currentStage).FirstOrDefault();
+            if (_currentStatus == null)
+            {
+                return ok;
+            }
             if (_currentStatus.ScanStatus.Name == "Problem")
             {
                 ok = true;
