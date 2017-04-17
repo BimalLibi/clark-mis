@@ -64,12 +64,17 @@ td{
     </style>
 }
 
-<input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn"><div class="main-btn-img"></div></input>
+<div class="header-btn-wrapper">
+    <div class="search-btn-wrapper">
+        <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
+        <div class="main-btn-img"></div>
+    </div>
 
-@if (isScanRedirectionAvailable)
-{
-    <a href="/Scan" class="scan-btn">Scan Project</a>
-}
+    @if (isScanRedirectionAvailable)
+    {
+        <a href="/Scan" class="scan-btn">Scan Project</a>
+    }
+</div>
 
 
 <div id="planned-set-goals">
@@ -81,9 +86,13 @@ td{
         </div>
     </header>
 
-
+    <div class="planned-offline-btn-wrapper">
         <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details 
-        planned-buttons grad1 arrow " ><div class="grad2"> </div></input>
+        planned-buttons grad1" >
+        <span class="grad2">
+            <span class="arrow"></span>
+        </span>
+    </div>
     
 
     <div class="clearfix hero-section">
