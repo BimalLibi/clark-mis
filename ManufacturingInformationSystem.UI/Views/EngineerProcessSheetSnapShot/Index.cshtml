@@ -64,15 +64,19 @@ td{
     </style>
 }
 
-<div class="header-btn-wrapper">
-    <div class="search-btn-wrapper">
-        <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
-        <div class="main-btn-img"></div>
-    </div>
-
+<div class="header-btn-wrapper">   
     @if (isScanRedirectionAvailable)
     {
+        <div class="search-btn-wrapper flat-border">
+            <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
+            <div class="main-btn-img"></div>
+        </div>
         <a href="/Scan" class="scan-btn">Scan Project</a>
+    } else {
+        <div class="search-btn-wrapper">
+            <input type="button" id="searchbtn" value="Search" class="main-btn-details  main-btn">
+            <div class="main-btn-img"></div>
+        </div>
     }
 </div>
 
@@ -80,18 +84,17 @@ td{
 <div id="planned-set-goals">
     <header class="clearfix">
         <img class="logo" src="~/Content/img/clark-100-years.png" />
-        <h1 class="head-title">Daily Production Status</h1>
-        <div class="right-content">
-            <clock></clock>
-        </div>
+        <h1 class="head-title">Daily Production Status</h1>        
     </header>
 
     <div class="planned-offline-btn-wrapper">
-        <input type="button" id="changeStation" current-station="planned-set-goals" value="Planned Offline" class="main-btn-details 
-        planned-buttons grad1" >
+        <a id="changeStation" current-station="planned-set-goals" class="main-btn-details 
+        planned-buttons grad1">
         <span class="grad2">
             <span class="arrow"></span>
         </span>
+        <span>Planned Offline</span>
+        </a>
     </div>
     
 
@@ -253,16 +256,17 @@ td{
 
 <div id="planned-offline-goals">
     <header class="clearfix">
-        <img class="logo" src="~/Content/img/logo-large.png" />
-        <h1 class="head-title">Planned <span class="text-white">Offline</span> Goals</h1>
-        <div class="right-content">
-            <clock></clock>
-        </div>
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        <h1 class="head-title">Daily Production Status</h1>        
     </header>
-
-    <div>
-        <input type="button" id="changeStation" current-station="planned-offline-goals" class="main-btn-details 
-        planned-buttons grad1 arrow " value="Planned Set" /><div class="grad2"></div>
+    <div class="planned-offline-btn-wrapper">
+        <a id="changeStation" current-station="planned-offline-goals" class="main-btn-details 
+        planned-buttons grad1">
+        <span class="grad2">
+            <span class="arrow"></span>
+        </span>
+        <span>Planned Set</span>
+        </a>
     </div>
 
     <div class="clearfix hero-section">
