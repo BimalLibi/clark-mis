@@ -154,7 +154,9 @@ window.app.engineerProjectSheet = (function ($) {
             $('#ProjectSheetForm .fixed-height, .comment-section .fixed-height').slimScroll({
                 height: '360px'
             });
-            $('div .table-detail .tbl-content').slimScroll();
+            $('div .table-detail .tbl-content').slimScroll({
+                height: '360px'
+            });
             //$(window).on("resize ", function () {
                 //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
                 //$('.tbl-header').css({ 'padding-right': scrollWidth });
