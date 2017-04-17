@@ -23,7 +23,7 @@
                             foreach (var val in Model)
                             {
                         <tr class="directoryFileList-data" data-url="@val.FileUrl">
-                            <td><a href="@Url.Content(val.FileUrl)" target="_blank">@val.FileName</a></td>
+                            <td><a href="#" target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')">@val.FileName</a></td>
                         </tr>
                             }
                         }
