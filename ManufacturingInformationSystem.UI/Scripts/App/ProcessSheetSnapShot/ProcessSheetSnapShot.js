@@ -1175,7 +1175,7 @@
                                 opacity: 1
                             },
                             options: {
-                                delay: SCREEN_PAUSE_DURATION,
+                                delay: SCREEN_PAUSE_DURATION * Math.max(totalPages, 1),
                                 complete: initMonthGoalAnimation
                             }
                         });
