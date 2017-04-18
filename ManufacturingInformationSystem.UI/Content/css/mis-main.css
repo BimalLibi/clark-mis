@@ -658,6 +658,12 @@ header h1 {
         width: 120px;
     }
 }
+@media(min-width:1336px){
+    .total-ongoing-status .counts {
+        height: 110px;
+        width: 110px;
+    }
+}
 
 @media(min-width: 1530px) {
     .total-ongoing-status .counts {
@@ -1683,6 +1689,23 @@ figure.division1 {
     /*.project-status-wrapper {
         margin: 0 10px 0 0;
     }*/
+}
+@media (min-width: 1366px) {
+    .project-status {
+        width: 100px;
+    }
+
+    .project-status-wrapper {
+        margin: 0 50px 0 0;
+    }
+
+    .project-status-wrapper:last-child {
+        margin: 0;
+    }
+
+    .project-status-wrapper {
+        margin: 0 10px 0 0;
+    }
 }
 @media(min-width:1530px){
     .project-status {
