@@ -1113,7 +1113,7 @@
 
             function runSetGoalAnimation() {
                 renderSetGoalsElement();
-                if (pageIndex > totalPages) {
+                if (pageIndex > totalPages / 2) {
                     if (getParameterByName("pause") == "1") {
                         
                     } else {
@@ -1167,7 +1167,8 @@
 
             function runOfflineGoalAnimation() {
                 renderOfflineGoalsElement();
-                //if (pageIndexOffline > totalPages) {
+                renderSetGoalsElement();
+                if (pageIndex == parseInt(totalPages / 2) + 1) {
                     if (getParameterByName("pause") == "2") {
                     } else {
                         $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
@@ -1175,23 +1176,56 @@
                                 opacity: 1
                             },
                             options: {
-                                delay: SCREEN_PAUSE_DURATION * Math.max(totalPages, 1),
+                                delay: SCREEN_PAUSE_DURATION * Math.max(parseInt(totalPages / 2), 1),
                                 complete: initMonthGoalAnimation
                             }
                         });
                     }
-                    //return;
-                //}
-                //$("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
-                //    properties: {
-                //        opacity: 1
-                //    },
-                //    options: {
-                //        delay: SCREEN_PAUSE_DURATION,
-                //        complete: runOfflineGoalAnimation
-                //    }
-                //});
-                //pageIndexOffline++;
+                }
+                if (pageIndex <= totalPages) {
+                    setTimeout(function () {
+                        var setGoalAnimationSequence = [];
+
+                        $("#planned-set-goals .listing-wrapper").each(function (index, val) {
+                            var lineSequence = [];
+                            $(val).find("ul>li>div.card").each(function (ii, vv) {
+                                if ($(vv).find("input[type=hidden][value=1]").val() == 1) {
+                                    $(vv).find("input[type=hidden][value=1]").val(0);
+                                    lineSequence.push({ elements: vv, properties: { rotateX: "+=180" }, options: { duration: PROJECT_ITEM_ANIMATION_DURATION } });
+                                }
+                            });
+
+                            setGoalAnimationSequence.push({
+                                sequence: lineSequence,
+                                itemCount: lineSequence.length
+                            });
+                        });
+
+                        var sortedSetGoalAnimationSequence = setGoalAnimationSequence.sortBy("itemCount", 0);
+                        if (sortedSetGoalAnimationSequence.length > 0 && sortedSetGoalAnimationSequence[0].itemCount > 0) {
+                            //sortedSetGoalAnimationSequence[0].sequence[sortedSetGoalAnimationSequence[0].sequence.length - 1].options.complete = runSetGoalAnimation;
+                            sortedSetGoalAnimationSequence[0].sequence.push(
+                                { elements: $("#planned-set-goals"), properties: { opacity: 1 }, options: { delay: SCREEN_PAUSE_DURATION, complete: runOfflineGoalAnimation } }
+                            );
+                            $(setGoalAnimationSequence).each(function (index, val) {
+                                if (val.sequence.length > 0) {
+                                    $.Velocity.RunSequence(val.sequence);
+                                }
+                            });
+                        } else {
+                            $("#planned-set-goals").velocity({
+                                properties: {
+                                    opacity: 1
+                                },
+                                options: {
+                                    delay: SCREEN_PAUSE_DURATION,
+                                    complete: runOfflineGoalAnimation
+                                }
+                            });
+                        }
+                    });
+                    pageIndex++;
+                }
             }
 
             function runMonthGoalAnimation() {
