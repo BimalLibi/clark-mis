@@ -270,6 +270,7 @@ window.app.engineerProjectSheet = (function ($) {
         //$(currentStateId).hide();
 
         $(document).find('div .table-detail').html('');
+
         //$('#detail-planned-goals').show();
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();

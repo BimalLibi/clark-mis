@@ -1106,19 +1106,18 @@ namespace Service.Pattern.Service
             {
                 var _msg = new StringBuilder();
 
-                //foreach (var eve in e.EntityValidationErrors)
-                //{
+                foreach (var eve in e.EntityValidationErrors)
+                {
 
-                //    foreach (var ve in eve.ValidationErrors)
-                //    {
-                //        var aaaa = ve.ErrorMessage;
-                //        _msg.Append(ve.ErrorMessage);
-                //    }
-                //}
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        var aaaa = ve.ErrorMessage;
+                        _msg.Append(ve.ErrorMessage);
+                    }
+                }
                 System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "projectNumber :" + _projectNumber + "|" + _msg.ToString());
                 return false;
             }
-
             catch (Exception ex)
             {
                 System.IO.File.WriteAllText(HttpContext.Current.Server.MapPath("~") + "\\logs\\" + "ExcelMigrate_" + DateTime.Now.Ticks + ".txt", "projectNumber :" + _projectNumber + "|" + ex.ToString());
@@ -1158,7 +1157,7 @@ namespace Service.Pattern.Service
                 }
                 return _stationRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == currentStationName).Id;
             }
-            else if (sheetName == "LV Line")
+            else if (sheetName == "ESX NPX")
             {
                 assemblyLine = "LV Line";
                 if (currentStage == "Closed Station")
