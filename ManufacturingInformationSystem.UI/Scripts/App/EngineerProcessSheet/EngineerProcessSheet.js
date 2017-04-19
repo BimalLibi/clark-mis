@@ -152,10 +152,12 @@ window.app.engineerProjectSheet = (function ($) {
             $(document).find('div .table-detail').html(response);            
             
             $('#ProjectSheetForm .fixed-height, .comment-section .fixed-height').slimScroll({
-                height: '360px'
+                height: '360px',
+                alwaysVisible: true
             });
             $('div .table-detail .tbl-content').slimScroll({
-                height: '360px'
+                height: '360px',
+                alwaysVisible: true
             });
             //$(window).on("resize ", function () {
                 //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();

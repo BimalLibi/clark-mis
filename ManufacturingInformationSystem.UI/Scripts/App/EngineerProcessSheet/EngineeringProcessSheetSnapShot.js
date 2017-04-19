@@ -27,7 +27,8 @@
                         processStages = processStageResp[0].data;
                         setTimeout(function () {                        
                             $('.list-container').slimScroll({
-                                height: '275px'
+                                height: '275px',
+                                alwaysVisible: true
                             });
                         })
                     });
