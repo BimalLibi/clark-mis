@@ -505,11 +505,20 @@ header h1 {
 .status-head span {
     width: 20%;
     display: inline-block;
-    margin: 0 5% 0 0;
+    /*margin: 0 5% 0 0;*/
+    margin: 0 2% 0 0;
     text-align: center;
 }
 .status-head span:last-child {
     margin: 0;
+}
+@media (max-width: 479px) {
+    .list-header {
+        font-size: 9px;
+    }
+    .seq-head {
+        margin: 0 35px 0 0;
+    }
 }
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .listing-wrapper {
@@ -531,6 +540,10 @@ header h1 {
 
 .listing-wrapper:first-child {
     padding-left: 20px;
+}
+.listing-wrapper:nth-child(2) {
+    padding-left: 15px;
+    padding-right: 15px;
 }
 .listing-wrapper:last-child {
     padding-right: 20px;
@@ -677,34 +690,19 @@ header h1 {
     margin: 0 0 30px;
     padding: 2% 0 3%;
 }
-.totals:before,
-.totals:after {
-    width: 4px;
-    height: 100%;
-    content: "";
-    position: absolute;
-    top:0;
-}
-.totals::before {
-    background-color: rgb(11, 11, 11);
-    right: -120px;
-}
-.totals::after {
-    background-color: rgb(41, 41, 41);
-    right: -140px;
-}
+
 .listing-wrapper:last-child .totals:before,
 .listing-wrapper:last-child .totals:after {
     display: none;
 }
 .total-ongoing-status .counts span {
-    width: 110px;
-    height: 110px;
+    width: 80px;
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    box-shadow: -5px 5px 5px -5px rgba(0, 0, 0, 0.3);
+    box-shadow: -7px 7px 17px -5px rgba(0, 0, 0, 0.7);
     font-family: 'Fjalla One', sans-serif;
     font-size: 40px;
 }
@@ -741,6 +739,23 @@ header h1 {
     .total-ongoing-status .counts span {
         width:80px;
         height: 80px;
+    }
+
+    .totals:before,
+    .totals:after {
+        width: 4px;
+        height: 100%;
+        content: "";
+        position: absolute;
+        top:0;
+    }
+    .totals::before {
+        background-color: rgb(11, 11, 11);
+        right: -120px;
+    }
+    .totals::after {
+        background-color: rgb(41, 41, 41);
+        right: -140px;
     }
 }
 @media(min-width:1530px){
@@ -1034,8 +1049,12 @@ header h1 {
     margin: 0 auto;
     background-image: url("../img/project-sheet-detail-images/table-bg.jpg");
     background-size: cover;
-    overflow: hidden;
+    overflow-y: auto;
 } /*for the background*/
+
+#detail-planned-goals .main-wrapper .container {
+    padding: 0 20px 20px;
+}
 @media(min-width:768px){
     /*.main-wrapper{
         height:100%;
@@ -1234,7 +1253,7 @@ background-image:url('../img/project-sheet-detail-images/pick-list-hover.png');
 }/*for the gap and the border radius for the header part*/
 table.gradient {
     border-collapse:collapse;
-    width: 950px;
+    /*width: 950px;*/
 }/*for the table part header*/
 
 .gradient th {
@@ -1365,10 +1384,16 @@ table tbody {
 .table2 table.table tbody tr td:last-child::after {
    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
 }
-@media(max-width:767px){
+
+@media(max-width: 1365px) {
     table.gradient {
-        width: 950px;
+        width: 1000px;
     }
+    table.table thead tr th {
+        font-size: 12px;
+    }
+}
+@media(max-width:767px){
     .table2{
         height: 100%;
         /*width:300px;*/
@@ -1412,7 +1437,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fe8339', end
   width:100%;
   height:100%;
   display: inline-block;
-  padding:20px 0 0 0;
+  padding:20px;
   background-color: #eeeeee;
   border-radius: 5px;
   
@@ -1434,12 +1459,15 @@ figure.division1 {
     vertical-align: middle;
 }
 .division2{
+    width: 100%;
     height: 100%;
-    width:74%;
     display: inline-block;
     vertical-align: top;
 }
 @media (max-width: 992px) {
+    .division1{
+        padding: 0 0 15px 0;
+    }
     .division2{
         width: 100%;
         overflow-x: auto;
@@ -1449,13 +1477,23 @@ figure.division1 {
     .wrapper1 {
         margin:20px 0 0 0;
     }
-}
-@media(min-width:768px){
-    .division1{
+
+    figure.division1 {
+        width: 25%;
         display: inline-block;
-        width: 20%;
-        margin:150px 0 0 1px;
+        /*margin: 150px 0 0 1px;*/
+        padding: 0 15px 15px 0;
     }
+    .division2{
+        width: 74%;
+    }
+@media(min-width:768px){
+    /*.division1{
+        width: 25%;
+        display: inline-block;
+        margin: 150px 0 0 1px;
+        padding: 0 15px 15px 0;
+    }*/
     /*.division2{
         padding:20px 0 20px 0;
     }*/

@@ -8,47 +8,50 @@
     <figure class="division1">
         <img src="">
     </figure><!--
-    --><div class="division2">
-        <div class="tbl-header">
-            <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer gradient option1" role="grid" aria-describedby="datatable_info">
-                <thead>
-                    <tr>
-                        <th class="variant-option-seq-no">Seq#</th>
-                        <th class="variant-option-product-feature">Prod. Feature</th>
-                        <th class="variant-option-description">Description</th>
-                        <th class="variant-option-option">Option</th>
-                        <th class="variant-option-option-description">Option Description</th>
-                    </tr>
-                </thead>
-            </table>
-        </div>
-        <!--  </div> -->
-        <div class="table2 tbl-content">
-            <table cellpadding="0" cellspacing="0" border="0" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
-                <tbody id="scrollbar">
-                    @if (Model.Count > 0)
-                       {
-                           foreach (var item in Model)
+ --><div class="division2">
+        <div class="tbl-header-wrapper">
+            <div class="tbl-header">
+                <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer gradient option1" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th class="variant-option-seq-no">Seq#</th>
+                            <th class="variant-option-product-feature">Prod. Feature</th>
+                            <th class="variant-option-description">Description</th>
+                            <th class="variant-option-option">Option</th>
+                            <th class="variant-option-option-description">Option Description</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+            <!--  </div> -->
+            <div class="table2 tbl-content">
+                <table cellpadding="0" cellspacing="0" border="0" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
+                    <tbody id="scrollbar">
+                        @if (Model.Count > 0)
                            {
-                    <tr>
-                        <td class="variant-option-seq-no">@item.SequenceNumber</td>
-                        <td class="variant-option-product-feature">@item.ProductFeature</td>
-                        <td class="variant-option-description">@item.Description</td>
-                        <td class="variant-option-option">@item.Option</td>
-                        <td class="variant-option-option-description">@item.OptionDescription</td>
-                    </tr>
-                    <tr class="transparent-part"></tr>
+                               foreach (var item in Model)
+                               {
+                        <tr>
+                            <td class="variant-option-seq-no">@item.SequenceNumber</td>
+                            <td class="variant-option-product-feature">@item.ProductFeature</td>
+                            <td class="variant-option-description">@item.Description</td>
+                            <td class="variant-option-option">@item.Option</td>
+                            <td class="variant-option-option-description">@item.OptionDescription</td>
+                        </tr>
+                        <tr class="transparent-part"></tr>
+                               }
                            }
-                       }
-                       else
-                       {
-                    <tr>
-                        <td colspan="5">No records found.</td>
-                    </tr>
-                    <tr class="transparent-part"></tr>
-                       }
-                </tbody>
-            </table>
+                           else
+                           {
+                        <tr>
+                            <td colspan="5">No records found.</td>
+                        </tr>
+                        <tr class="transparent-part"></tr>
+                           }
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>

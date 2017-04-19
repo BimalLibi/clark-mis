@@ -51,6 +51,26 @@ window.app.engineerProjectSheet = (function ($) {
                 fnGetSearchData();
             }
         });
+
+        $(window).resize(function(){
+            console.log('resize');
+            var windowWidth=$(window).width();
+
+        if(windowWidth>=1024){
+            $('#detail-planned-goals').find('table.gradient').css('width',(windowWidth-40)+'px');
+        }
+
+
+
+
+            $('.tbl-content').slimScroll({destroy: true});
+            var headerWidth=$('#detail-planned-goals').find('.tbl-header > table').width();
+            $('div .table-detail .tbl-content').slimScroll({
+                width: headerWidth + 'px', //'950px',
+                height: '360px',
+                alwaysVisible: false
+            });
+        });
     },
     ajaxLoader = function () {
         if ($('#loadingDiv').length == 0) {
@@ -152,13 +172,25 @@ window.app.engineerProjectSheet = (function ($) {
             $(document).find('div .table-detail').html(response);            
             
             $('#ProjectSheetForm .fixed-height, .comment-section .fixed-height').slimScroll({
+                width: '100%',
                 height: '360px',
                 alwaysVisible: true
             });
-            $('div .table-detail .tbl-content').slimScroll({
-                height: '360px',
-                alwaysVisible: true
+            
+
+            $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
+                width: '100%',
+                axis: 'x'
             });
+
+            setTimeout(function () {
+                var headerWidth=$('#detail-planned-goals').find('.tbl-header > table').width();
+                $('div .table-detail .tbl-content').slimScroll({
+                    width: headerWidth + 'px', //'950px',
+                    height: '360px',
+                    alwaysVisible: false
+                });
+            }, 500);
             //$(window).on("resize ", function () {
                 //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
                 //$('.tbl-header').css({ 'padding-right': scrollWidth });
