@@ -443,7 +443,8 @@ header h1 {
         font-size: 17px;
     }
 
-    #planned-set-goals .planned-buttons {
+    #planned-set-goals .planned-buttons,
+    #planned-offline-goals .planned-buttons {
         width: 160px;
     }
 }
