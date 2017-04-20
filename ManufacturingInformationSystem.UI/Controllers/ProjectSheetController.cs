@@ -179,11 +179,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //var sortDirection = Request["sSortDir_0"];
             if (sortDirection == "asc")
             {
-                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x=>x.SequenceNumber).AsQueryable();
             }
             else
             {
-                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
+                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
             }
 
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
@@ -229,8 +229,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Edit(Guid Id)
         {
-            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().ToList(), "Id", "Caption");
-            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().Where(x=>x.IsActive==true).ToList(), "Id", "Caption");
+            ViewBag.StationList = new SelectList(this._stationService.GetAllStation().Where(x => x.IsActive == true).ToList(), "Id", "Caption");
             ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
             ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
             List<dynamic> SoldFs = new List<dynamic>();

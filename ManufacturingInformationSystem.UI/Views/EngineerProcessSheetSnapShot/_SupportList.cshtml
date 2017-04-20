@@ -23,14 +23,16 @@
                             foreach (var val in Model)
                             {
                         <tr class="directoryFileList-data" data-url="@val.FileUrl">
-                            <td><a  target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')">@val.FileName</a></td>
+                            <td class="td-pdf-link">
+                                <a target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> @val.FileName</a>
+                            </td>
                         </tr>
                             }
                         }
                         else
                         {
                         <tr>
-                            <td>No records found</td>
+                            <td class="no-records">No records found</td>
                         </tr>
                         }
                 </tbody>
