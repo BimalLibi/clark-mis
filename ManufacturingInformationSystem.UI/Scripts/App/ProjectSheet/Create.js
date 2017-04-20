@@ -91,38 +91,74 @@ window.app.ProjectSheetCreate = (function ($) {
         if (!numberOfDaysToAdd) {
             return;
         }
+        var addedDays = numberOfDaysToAdd;
         var plannedOfflineDate = new Date(selectedPlannedDate);
-        plannedOfflineDate.setDate(plannedOfflineDate.getDate() + parseInt(numberOfDaysToAdd));
+
+       /* plannedOfflineDate.setDate(plannedOfflineDate.getDate() + parseInt(numberOfDaysToAdd));
         if (plannedOfflineDate.getDay() == 6) {
             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+            addedDays += 1;
         };
         if (plannedOfflineDate.getDay() == 0) {
             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+            addedDays += 1;
+        }*/
+
+        for (var i = 1; i <= parseInt(numberOfDaysToAdd);i++){
+            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+            if (isThisDayHoliday(plannedOfflineDate)) {
+                plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+            }
+
+            if (plannedOfflineDate.getDay() == 6) {
+                plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+                addedDays += 1;
+            };
+            if (plannedOfflineDate.getDay() == 0) {
+                plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+                addedDays += 1;
+            }
         }
+
+
+
         var month = (plannedOfflineDate.getMonth() + 1) < 10 ? "0" + (plannedOfflineDate.getMonth() + 1) : plannedOfflineDate.getMonth() + 1;
         var day = plannedOfflineDate.getDate() < 10 ? "0" + plannedOfflineDate.getDate() : plannedOfflineDate.getDate();
         var year = plannedOfflineDate.getFullYear();
         var offlineDate = month + "/" + day + "/" + year;
 
-        $.each(arrHolidayDate[0], function (i, v) {
-            //console.log(offlineDate);
-            if (v == offlineDate) {
-                //console.log(v);
-                if (plannedOfflineDate.getDate() + 1 == 1) {
-                    day = 1;
-                    if (plannedOfflineDate.getMonth() + 2 == 1) {
-                        month = 1;
-                        year += 1;
-                    }
-                } else {
-                    day += 1;
-                }
-            }
+        //var _dd = parseInt(day);
+        //$.each(arrHolidayDate[0], function (i, v) {
+        //    if (v == offlineDate) {
+        //        if (plannedOfflineDate.getDate() + 1 == 1) {
+        //            _dd = 1;
+        //            if (plannedOfflineDate.getMonth() + 2 == 1) {
+        //                month = 1;
+        //                year += 1;
+        //            }
+        //        } else {
+        //            _dd += 1;
+        //        }
+        //    }
             
+        //});
+
+        //var newPlannedOfflineDate = new Date(month + "/" + _dd + "/" + year);
+        
+        $('#PlannedOfflineDate').datepicker("setDate", plannedOfflineDate);
+        //$('#PlannedOfflineDate').val();
+
+    },
+    isThisDayHoliday = function (date) {
+        var yes = false;
+        $.each(arrHolidayDate[0], function (index, holiday) {
+            var _hDay = new Date(holiday);
+            if (_hDay-date==0) {
+                yes = true;
+                return false;
+            }
         });
-
-        $('#PlannedOfflineDate').val(month + "/" + day + "/" + year);
-
+        return yes;
     },
     validatePlannedDate = function () {
         var plannedSetDate = new Date($('#PlannedSetDate').val());

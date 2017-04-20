@@ -372,7 +372,8 @@ header h1 {
     border: 0.6vw solid rgb(27, 153, 246);
 }
 .total-complete-count {
-    border: .6vw solid #FFB400;
+    /*border: .6vw solid #FFB400;*/
+    border: .6vw inset #59aff1;
 }
 .variance-ahead {
     border: .6vw solid #4DC500;
@@ -563,6 +564,12 @@ header h1 {
 }
 .dashed-border {
   background-image: url("../img/icon-dashed-border.svg");
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+.dashed-border-red {
+  background-image: url("../img/icon-dashed-border-red.svg");
   background-repeat: no-repeat;
   background-size: 100% auto;
 }

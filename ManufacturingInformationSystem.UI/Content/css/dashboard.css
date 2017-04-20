@@ -26,10 +26,23 @@
     font-size: 18px;
 }
 
-.dashboard-img {
+/*.dashboard-img {
     width: 500px;
-}
+}*/
 
 .widget .widget-big-int {
     padding: 12px;
+}
+
+.dashboard-heading {
+    padding-left: 30px;
+    /*font-family: "fjalla";*/
+}
+.dashboard-heading h4 {
+    color: #454642;
+    font-size: 40px;
+    border-bottom: 4px solid #d8d8d8;
+    border-left: 10px solid #c9d849;
+    padding-left: 15px;
+    padding-bottom: 8px;
 }

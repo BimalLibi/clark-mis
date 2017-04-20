@@ -139,19 +139,23 @@
                     }
                 },
                 hvlineGoals: function () {
-                    return this.goals.filter(function (el) {
+                   var arr= this.goals.filter(function (el) {
                         return el["classLine"] == "hvline";
                     });
+                   arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1));
+                   return arr;
                 },
                 lvlineGoals: function () {
-                    return this.goals.filter(function (el) {
+                    var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "lvline";
                     });
+                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1));
                 },
                 class3lineGoals: function () {
-                    return this.goals.filter(function (el) {
+                    var arr= this.goals.filter(function (el) {
                         return el["classLine"] == "class3line";
                     });
+                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1));
                 },
                 hvlineVariance: function () {
                     return parseInt(this.achievedGoals.hvline.actual * 100 / this.achievedGoals.hvline.runrate);
@@ -200,7 +204,51 @@
 
         return app;
     }
-
+    function AddDummyDataToArr(arr) {
+        if (arr.length < 4) {
+            var maxDummyData = 4 - arr.length;
+            for (var i = 0; i < maxDummyData ; i++) {
+                arr.push({
+                    name: "",
+                    classLine: "",
+                    projectNumber: "",
+                    model: '',
+                    currentStation: "",
+                    sequenceNumber: '',
+                    index: Math.floor(i / 2),
+                    plannedDate: '',
+                    needsAnimation: 0,
+                    stations: [
+                        {
+                            name: 'Set Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 1
+                        },
+                        {
+                            name: 'Offline Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 2
+                        },
+                        {
+                            name: 'QA Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 3
+                        },
+                        {
+                            name: 'Completion Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 4
+                        }
+                    ]
+                })
+            }
+        }
+        return arr;
+    }
     function animateGoalPercent(newValue, oldValue, vm, animatedProperty, animationDuration) {
         var animationFrame;
         function animate(time) {

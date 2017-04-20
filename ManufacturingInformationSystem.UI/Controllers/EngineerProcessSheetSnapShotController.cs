@@ -49,6 +49,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //
         // GET: /EngineerProcessSheetSnapShot/
         public static List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
+
+        [Route("EPS")]
+        [Route("EngineerProcessSheetSnapShot")]
+        [Route("EngineerProcessSheetSnapShot/index")]
         public ActionResult Index(string pageName)
         {
             var isScanPageButtonAvailable = false;
