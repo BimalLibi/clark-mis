@@ -103,7 +103,7 @@ window.app.ProjectSheetCreate = (function ($) {
         var day = plannedOfflineDate.getDate() < 10 ? "0" + plannedOfflineDate.getDate() : plannedOfflineDate.getDate();
         var year = plannedOfflineDate.getFullYear();
         var offlineDate = month + "/" + day + "/" + year;
-
+        
         $.each(arrHolidayDate[0], function (i, v) {
             //console.log(offlineDate);
             if (v == offlineDate) {
@@ -115,7 +115,10 @@ window.app.ProjectSheetCreate = (function ($) {
                         year += 1;
                     }
                 } else {
-                    day += 1;
+                    day = parseInt(day) + 1;
+                    if (day < 10) {
+                        day = "0" + day;
+                    }
                 }
             }
             

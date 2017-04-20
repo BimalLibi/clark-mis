@@ -312,8 +312,8 @@
     $(function () {
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
-            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals, "Offline Station");
+            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1), "Set Station");
+            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1), "Offline Station");
 
             $("#planned-set-goals").velocity("transition.fadeIn", {
                 duration: PAGE_TRANSITION_DURATION
