@@ -1527,6 +1527,7 @@ table tbody {
 
 .td-pdf-link {
     padding: 20px !important;
+    border-radius: 5px !important;
 }
 
 .td-pdf-link a i {
