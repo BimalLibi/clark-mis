@@ -617,39 +617,46 @@ header h1 {
     list-style: none;
 }
 
-    .listing-wrapper ul li {
-        min-height: 50px;
-        width: 100%;
-        display: block;
-        padding: 10px 15px 10px 24px;
-        border-bottom: 4px solid rgb(140, 139, 139);
-        border-top: 4px solid rgb(255, 255, 255);
-        background: rgb(235,235,236);
-        background: -moz-linear-gradient(top, rgb(235,235,236) 0%, rgb(176,176,177) 100%);
-        background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
-        background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
-        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
-        color: rgb(11, 11, 11);
-        font-size: 14px;
-        font-weight: 700;
+.listing-wrapper ul li {
+    min-height: 50px;
+    width: 100%;
+    display: block;
+    padding: 10px 15px 10px 24px;
+    border-bottom: 4px solid rgb(140, 139, 139);
+    border-top: 4px solid rgb(255, 255, 255);
+    background: rgb(235,235,236);
+    background: -moz-linear-gradient(top, rgb(235,235,236) 0%, rgb(176,176,177) 100%);
+    background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+    background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
+    color: rgb(11, 11, 11);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.listing-wrapper ul li:first-child {
+    border-top: none;
+}
+
+.listing-wrapper ul li:last-child {
+    border-bottom: none;
+}
+
+.listing-wrapper ul li span {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 20px;
+}
+
+.listing-wrapper ul li > span {
+    width: 70%;
+}
+
+@media (min-width: 768px) {
+    .listing-wrapper ul li span {
+        line-height: 40px;
     }
-
-        .listing-wrapper ul li:first-child {
-            border-top: none;
-        }
-
-        .listing-wrapper ul li:last-child {
-            border-bottom: none;
-        }
-
-        .listing-wrapper ul li span {
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .listing-wrapper ul li > span {
-            width: 70%;
-        }
+}
 
 @media(min-width:780px) {
     /*.listing-wrapper ul li{

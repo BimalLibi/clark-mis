@@ -59,20 +59,20 @@ window.app.engineerProjectSheet = (function ($) {
             if (windowWidth >= 1024) {
                 $('#detail-planned-goals').find('table.gradient').css('width', (windowWidth - 40) + 'px');
             }
-            $('.tbl-content').slimScroll({ destroy: true });
-            var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
-            $('div .table-detail .tbl-content').slimScroll({
-                width: headerWidth + 'px', //'950px',
-                height: '360px',
-                alwaysVisible: false
-            });
+            
+           // var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
 
-            /* $('#ProjectSheetForm .fixed-height,.comment-lists-wrapper').slimScroll({ destroy: true });
-             $('#ProjectSheetForm .fixed-height,.comment-lists-wrapper').slimScroll({
-                 width: '100%',
-                 height:'360px',
-                 alwaysVisible: true
-             });*/
+            $('.tbl-content').slimScroll({ destroy: true });
+            $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({ destroy: true });
+            $('#ProjectSheetForm .fixed-height').slimScroll({ destroy: true });
+            $('.comment-lists-wrapper').slimScroll({destroy: true});
+
+            //$('div .table-detail .tbl-content').slimScroll({
+            //    width: headerWidth + 'px', //'950px',
+            //    height: '360px',
+            //    alwaysVisible: false
+            //});
+            fnSlimScroll();
         });
     },
     ajaxLoader = function () {
@@ -216,6 +216,7 @@ window.app.engineerProjectSheet = (function ($) {
 
         var distance = (elementOffset - scrollTop);
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
+        console.log(tableHeight);
 
         //horizontal scroll
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
@@ -226,9 +227,11 @@ window.app.engineerProjectSheet = (function ($) {
 
         setTimeout(function () {
             var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
+
+            var _height = $(window).width() <= 768 ? 360 : tableHeight;
             $('div .table-detail .tbl-content').slimScroll({
                 width: headerWidth + 'px', //'950px',
-                height: tableHeight + 'px',
+                height: _height + 'px',
                 alwaysVisible: false
             });
         }, 500);
