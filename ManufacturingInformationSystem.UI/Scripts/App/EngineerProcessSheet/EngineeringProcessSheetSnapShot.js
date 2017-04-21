@@ -9,6 +9,25 @@
     var configs = {};
     var processStages = [];
 
+
+
+    $(window).resize(function () {
+        console.log('resize');
+        var windowWidth = $(window).width();
+        $('.list-container').slimScroll({ destroy: true });
+
+        var _height = '275px';
+        if (windowWidth >= 1920) {
+            _height = "420px"
+        }
+        setTimeout(function () {
+            $('.list-container').slimScroll({
+                width: '100%',
+                height: _height,
+                alwaysVisible: true
+            });
+        })
+    });
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
@@ -25,10 +44,16 @@
 
                         configs = configsResp[0].data;
                         processStages = processStageResp[0].data;
+
+                        var windowWidth = $(window).width();
+                        var _height = '275px';
+                        if (windowWidth >= 1920) {
+                            _height="420px"
+                        }
                         setTimeout(function () {                        
                             $('.list-container').slimScroll({
                                 width: '100%',
-                                height: '275px',
+                                height: _height,
                                 alwaysVisible: true
                             });
                         })
@@ -203,8 +228,9 @@
         return app;
     }
     function AddDummyDataToArr(arr) {
+        var pageSize = 6;
         if (arr.length < 4) {
-            var maxDummyData = 4 - arr.length;
+            var maxDummyData = pageSize - arr.length;
             for (var i = 0; i < maxDummyData ; i++) {
                 arr.push({
                     name: "",

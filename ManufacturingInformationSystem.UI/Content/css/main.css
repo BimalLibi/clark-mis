@@ -202,6 +202,11 @@ table.table tbody tr:nth-of-type(2n+1) {
         background-color: rgb(245, 245, 245);
     }
 
+#table-list-role tbody tr,
+#table-list tbody tr {
+        height: auto;
+    }
+
     table.table thead tr th,
     table.table tbody tr td {
         border-color: #aaa;

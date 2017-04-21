@@ -855,7 +855,7 @@ header h1 {
 }
 
 .total-complete-count {
-    border: 8px inset #59aff1;
+    border: 15px inset #59aff1;
 }
 
 .total-count-pending-count {
@@ -1128,7 +1128,7 @@ header h1 {
 }
 
 .comment-section.fixed-height {
-    height: 360px;
+    /*height: 360px;*/
     overflow-y: auto;
 }
 /*engineer project-sheet-detail*/
@@ -1532,6 +1532,7 @@ table tbody {
 
 .td-pdf-link a i {
     margin: 0 5px 0 0;
+    color: rgb(255, 0, 0);
 }
 
 .td-pdf-link a:hover {

@@ -66,6 +66,13 @@ window.app.engineerProjectSheet = (function ($) {
                 height: '360px',
                 alwaysVisible: false
             });
+
+            /* $('#ProjectSheetForm .fixed-height,.comment-lists-wrapper').slimScroll({ destroy: true });
+             $('#ProjectSheetForm .fixed-height,.comment-lists-wrapper').slimScroll({
+                 width: '100%',
+                 height:'360px',
+                 alwaysVisible: true
+             });*/
         });
     },
     ajaxLoader = function () {
@@ -166,42 +173,8 @@ window.app.engineerProjectSheet = (function ($) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
-
-            $('#ProjectSheetForm .fixed-height, #ProjectSheetForm .comment-section .fixed-height').slimScroll({
-                width: '100%',
-                height: '360px',
-                alwaysVisible: true
-            });
-
-            //$('.comment-lists-wrapper').slimScroll(
-            //    {
-            //        height: '360px',
-            //        alwaysVisible: true,
-            //        width: '100%',
-            //    });
-
-
-            //horizontal scroll
-            var tableHeight = $(window).height() - ($('.button-wrapper').height() + $('.tbl-header').height() + $(".header-gradient").height() + 30);
-            $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
-                width: '100%',
-                axis: 'x',
-                height: tableHeight + 'px',
-            });
-
-            setTimeout(function () {
-                var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
-                $('div .table-detail .tbl-content').slimScroll({
-                    width: headerWidth + 'px', //'950px',
-                    height: tableHeight + 'px',
-                    alwaysVisible: false
-                });
-            }, 500);
-            //$(window).on("resize ", function () {
-            //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
-            //$('.tbl-header').css({ 'padding-right': scrollWidth });
-            //}).resize();
-
+            fnSlimScroll();
+            
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -212,6 +185,53 @@ window.app.engineerProjectSheet = (function ($) {
             });
             //return false;
         });
+    },
+    fnSlimScroll = function () {
+        var scrollTop = $(window).scrollTop();
+        var elementOffset = 0;
+
+        //for variant option tab
+        if ($('.tbl-header').length > 0) {
+            elementOffset = $('.tbl-header').offset().top;
+        }
+
+        //for home tab
+        var rightSectionHeight = 0;
+        var leftSectionHeight = 0
+        if ($(document).find('.button-wrapper .home').hasClass('active')) {
+
+            leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
+            $('#ProjectSheetForm .fixed-height').slimScroll({
+                width: '100%',
+                height: leftSectionHeight + 'px',
+                alwaysVisible: true
+            });
+
+            $('.comment-section').css({ height: leftSectionHeight });
+            $('.comment-lists-wrapper').slimScroll({
+                width: '100%',
+                alwaysVisible: true
+            });
+        }
+
+        var distance = (elementOffset - scrollTop);
+        var tableHeight = $(window).height() - distance - $('.tbl-header').height();
+
+        //horizontal scroll
+        $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
+            width: '100%',
+            axis: 'x',
+            height: tableHeight + 'px',
+        });
+
+        setTimeout(function () {
+            var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
+            $('div .table-detail .tbl-content').slimScroll({
+                width: headerWidth + 'px', //'950px',
+                height: tableHeight + 'px',
+                alwaysVisible: false
+            });
+        }, 500);
     },
     fnSearch = function (e) {
         e.preventDefault();

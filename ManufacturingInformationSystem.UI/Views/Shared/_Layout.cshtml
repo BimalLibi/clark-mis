@@ -254,8 +254,8 @@
     @RenderSection("scripts", required: false)
 
     <script>
-
         $(document).ready(function () {
+            
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
             if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
@@ -294,17 +294,6 @@
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#changePassword').closest('li').addClass('active')
             }
-
-
-            //$body = $("body");
-            //$(document).on({
-            //    ajaxStart: function () {
-            //        $body.addClass("loading");
-            //    },
-            //    ajaxStop: function () {
-            //        $body.removeClass("loading");
-            //    }
-            //});
 
             $(document).on('click', '.request-Passcode', function (e) {
                 e.preventDefault();

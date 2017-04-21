@@ -373,7 +373,7 @@ header h1 {
 }
 .total-complete-count {
     /*border: .6vw solid #FFB400;*/
-    border: .6vw inset #59aff1;
+    border: 1vw inset #59aff1;
 }
 .variance-ahead {
     border: .6vw solid #4DC500;
