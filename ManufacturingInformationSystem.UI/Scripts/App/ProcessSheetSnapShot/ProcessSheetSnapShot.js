@@ -13,8 +13,8 @@
     }
 
     var SCREEN_PAUSE_DURATION = 8000,
-    PAGE_TRANSITION_DURATION = 2000,
-    PROJECT_ITEM_ANIMATION_DURATION = 100,
+    PAGE_TRANSITION_DURATION = 5000,
+    PROJECT_ITEM_ANIMATION_DURATION = 300,
     PERCENTAGE_ANIMATION_DURATION = 3000;
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
@@ -1247,11 +1247,11 @@
 
                 pageIndex = 1;
 
-                $("#monthly-goals").velocity("transition.bounceRightOut", {
+                $("#monthly-goals").velocity("transition.slideRightBigOut", {
                     duration: PAGE_TRANSITION_DURATION,
                     complete: function () {
                         resetMonthGoalAnimation();
-                        $("#planned-set-goals").velocity("transition.bounceLeftIn", {
+                        $("#planned-set-goals").velocity("transition.slideLeftBigIn", {
                             duration: PAGE_TRANSITION_DURATION,
                             complete: function () {                                
                                 runSetGoalAnimation();
@@ -1261,7 +1261,7 @@
                 });
                 
 
-                animationSetGoalsBackground();
+                //animationSetGoalsBackground();
             }
 
             function initOfflineGoalAnimation() {
@@ -1277,6 +1277,7 @@
                         $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
                             "translateY": "-30.5vh"
                         }, {
+                            easing: "easeOutQuint",
                             duration: PAGE_TRANSITION_DURATION,
                             complete: function () {                               
                                 runOfflineGoalAnimation();
@@ -1290,12 +1291,12 @@
             }
 
             function initMonthGoalAnimation() {
-                $("#planned-set-goals").velocity("transition.bounceLeftOut", {
+                $("#planned-set-goals").velocity("transition.slideLeftBigOut", {
                     duration: PAGE_TRANSITION_DURATION,
                     complete: function () {
                         resetSetGoalAnimation();
                         resetOfflineGoalAnimation();
-                        $("#monthly-goals").velocity("transition.bounceRightIn", {
+                        $("#monthly-goals").velocity("transition.slideRightBigIn", {
                             duration: PAGE_TRANSITION_DURATION,
                             complete: function () {
                                 runMonthGoalAnimation();
@@ -1373,12 +1374,12 @@
                     position = { x: -40};
                     target = $("#planned-set-goals .bg-wrapper");
                     tween = new TWEEN.Tween(position)
-                        .to({ x: 40 }, 5000)
-                        //.delay(10000)
+                        .to({ x: 40 }, 30000)
+                        .delay(10000)
                         .easing(TWEEN.Easing.Elastic.InOut)
                         .onUpdate(update);
                     tweenBack = new TWEEN.Tween(position)
-                        .to({ x: -40 }, 5000)
+                        .to({ x: -40 }, 30000)
                         .easing(TWEEN.Easing.Elastic.InOut)
                         .onUpdate(update);
                     tween.chain(tweenBack);

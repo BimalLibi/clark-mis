@@ -110,12 +110,12 @@ window.app.ProjectSheetCreate = (function ($) {
                 plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
             }
 
-            if (plannedOfflineDate.getDay() == 6) {
-                plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+        if (plannedOfflineDate.getDay() == 6) {
+            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
                 addedDays += 1;
-            };
-            if (plannedOfflineDate.getDay() == 0) {
-                plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+        };
+        if (plannedOfflineDate.getDay() == 0) {
+            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
                 addedDays += 1;
             }
         }
@@ -142,9 +142,9 @@ window.app.ProjectSheetCreate = (function ($) {
         //    }
             
         //});
-
+            
         //var newPlannedOfflineDate = new Date(month + "/" + _dd + "/" + year);
-        
+
         $('#PlannedOfflineDate').datepicker("setDate", plannedOfflineDate);
         //$('#PlannedOfflineDate').val();
 
