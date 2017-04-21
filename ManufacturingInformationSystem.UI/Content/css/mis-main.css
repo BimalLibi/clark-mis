@@ -645,7 +645,7 @@ header h1 {
 .listing-wrapper ul li span {
     display: inline-block;
     vertical-align: middle;
-    line-height: 20px;
+    /*line-height: 20px;*/
 }
 
 .listing-wrapper ul li > span {
@@ -654,7 +654,7 @@ header h1 {
 
 @media (min-width: 768px) {
     .listing-wrapper ul li span {
-        line-height: 40px;
+        /*line-height: 40px;*/
     }
 }
 
