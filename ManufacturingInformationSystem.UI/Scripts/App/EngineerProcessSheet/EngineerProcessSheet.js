@@ -52,15 +52,15 @@ window.app.engineerProjectSheet = (function ($) {
             }
         });
 
-        $(window).resize(function(){
+        $(window).resize(function () {
             console.log('resize');
-            var windowWidth=$(window).width();
+            var windowWidth = $(window).width();
 
-        if(windowWidth>=1024){
-            $('#detail-planned-goals').find('table.gradient').css('width',(windowWidth-40)+'px');
-        }
-            $('.tbl-content').slimScroll({destroy: true});
-            var headerWidth=$('#detail-planned-goals').find('.tbl-header > table').width();
+            if (windowWidth >= 1024) {
+                $('#detail-planned-goals').find('table.gradient').css('width', (windowWidth - 40) + 'px');
+            }
+            $('.tbl-content').slimScroll({ destroy: true });
+            var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
             $('div .table-detail .tbl-content').slimScroll({
                 width: headerWidth + 'px', //'950px',
                 height: '360px',
@@ -110,7 +110,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
-            $(this).addClass('active');            
+            $(this).addClass('active');
         } else if (detailOption == "Home") {
             url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectSheetId;
             $(this).parent().find('.variant-option').removeClass("active");
@@ -141,14 +141,14 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).addClass('active');
         }
 
-        fnGetData(url, projectSheetId).done(function() {
+        fnGetData(url, projectSheetId).done(function () {
             if (detailOption == "Variant Option") {
                 $.ajax({
                     url: "/EngineerProcessSheetSnapShot/GetTruckImage?projectNumber=" + projectSheetId
-                }).done(function(response) {
+                }).done(function (response) {
                     $(".division1 img").attr("src", response);
                 });
-            }                  
+            }
         });
     },
     fnChangeStation = function (e) {
@@ -165,8 +165,8 @@ window.app.engineerProjectSheet = (function ($) {
     fnGetData = function (url, projectSheetId) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
-            $(document).find('div .table-detail').html(response);            
-            
+            $(document).find('div .table-detail').html(response);
+
             $('#ProjectSheetForm .fixed-height, #ProjectSheetForm .comment-section .fixed-height').slimScroll({
                 width: '100%',
                 height: '360px',
@@ -179,10 +179,10 @@ window.app.engineerProjectSheet = (function ($) {
             //        alwaysVisible: true,
             //        width: '100%',
             //    });
-            
+
 
             //horizontal scroll
-            var tableHeight = $(window).height() -( $('.button-wrapper').height() + $('.tbl-header').height() + $(".header-gradient").height() +30);
+            var tableHeight = $(window).height() - ($('.button-wrapper').height() + $('.tbl-header').height() + $(".header-gradient").height() + 30);
             $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
                 width: '100%',
                 axis: 'x',
@@ -198,10 +198,10 @@ window.app.engineerProjectSheet = (function ($) {
                 });
             }, 500);
             //$(window).on("resize ", function () {
-                //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
-                //$('.tbl-header').css({ 'padding-right': scrollWidth });
+            //var scrollWidth = $('.tbl-content').width() - $('.tbl-content table').width();
+            //$('.tbl-header').css({ 'padding-right': scrollWidth });
             //}).resize();
-            
+
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -237,7 +237,7 @@ window.app.engineerProjectSheet = (function ($) {
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
         $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
             $('#detail-planned-goals').find('#projectSheetData').html('');
-            $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" +projectNumber);
+            $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" + projectNumber);
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -301,6 +301,8 @@ window.app.engineerProjectSheet = (function ($) {
             overlay = document.querySelector('#search-planned-goals');
         }
 
+        $('html, body').removeClass('noScroll');
+
     },
     fnDetail = function (e) {
         e.preventDefault();
@@ -318,6 +320,7 @@ window.app.engineerProjectSheet = (function ($) {
         //$('#detail-planned-goals').show();
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
+        $('html, body').addClass('noScroll');
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
         $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
             $('#detail-planned-goals').find('#projectSheetData').html('');

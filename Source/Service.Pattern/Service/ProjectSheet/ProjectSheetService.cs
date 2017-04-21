@@ -920,15 +920,26 @@ namespace Service.Pattern.Service
                 var excelFile = new ExcelQueryFactory(pathToExcel);
                 List<ProjectSheetDTO> _listDTO = new List<ProjectSheetDTO>();
                 var sb = new StringBuilder();
+
+                var toDate = System.Configuration.ConfigurationManager.AppSettings["ExcelMigrateToDate"].ToString();
+                
                 foreach (var sheetName in sheetNameArr)
                 {
-                    var _list = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
+                    IEnumerable<ProjectSheetDTO> _list = null;
+                    if (!string.IsNullOrEmpty(toDate))
+                    {
+                        var _date = Convert.ToDateTime(toDate);
+                        _list = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
+                                 where a.PlannedSetDate <= _date
+                                 select a).ToList().Where(x => !existingProjects.Contains(x.ProjectNumber));
+                    }
+                    else
+                    {
+                        _list = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
                                  //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
                                  select a).ToList().Where(x => !existingProjects.Contains(x.ProjectNumber));
+                    }
 
-                    //var aaa = _list.Where(x => x.ProjectNumber == "208215");
-
-                    //_listDTO.Concat(_list).ToList();
                     var _truckModel = _truckModelRepo.TableAsNoTracking.Select(x => new { x.Id, x.Name }).ToList();
                     var productionOrderStatuses = this._productionOrderStatusRepo.TableAsNoTracking.ToList();
                     var _jobcards = this._jobcardRepo.TableAsNoTracking.ToList();
