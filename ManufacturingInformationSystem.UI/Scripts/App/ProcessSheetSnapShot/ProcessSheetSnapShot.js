@@ -1113,7 +1113,7 @@
 
             function runSetGoalAnimation() {
                 renderSetGoalsElement();
-                if (pageIndex > totalPages / 2) {
+                if (pageIndex > Math.ceil(totalPages / 2)) {
                     if (getParameterByName("pause") == "1") {
                         
                     } else {
@@ -1168,7 +1168,7 @@
             function runOfflineGoalAnimation() {
                 renderOfflineGoalsElement();
                 renderSetGoalsElement();
-                if (pageIndex == parseInt(totalPages / 2) + 1) {
+                if (pageIndex == Math.ceil(totalPages / 2) + 1) {
                     if (getParameterByName("pause") == "2") {
                     } else {
                         $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
@@ -1176,7 +1176,7 @@
                                 opacity: 1
                             },
                             options: {
-                                delay: SCREEN_PAUSE_DURATION * Math.max(parseInt(totalPages / 2), 1),
+                                delay: SCREEN_PAUSE_DURATION * Math.max(Math.ceil(totalPages / 2), 1),
                                 complete: initMonthGoalAnimation
                             }
                         });
