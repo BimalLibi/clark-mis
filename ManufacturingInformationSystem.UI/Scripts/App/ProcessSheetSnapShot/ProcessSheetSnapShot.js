@@ -1113,7 +1113,7 @@
 
             function runSetGoalAnimation() {
                 renderSetGoalsElement();
-                if (pageIndex > totalPages / 2) {
+                if (pageIndex > Math.ceil(totalPages / 2)) {
                     if (getParameterByName("pause") == "1") {
                         
                     } else {
@@ -1168,7 +1168,7 @@
             function runOfflineGoalAnimation() {
                 renderOfflineGoalsElement();
                 renderSetGoalsElement();
-                if (pageIndex == parseInt(totalPages / 2) + 1) {
+                if (pageIndex == Math.ceil(totalPages / 2) + 1) {
                     if (getParameterByName("pause") == "2") {
                     } else {
                         $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
@@ -1176,7 +1176,7 @@
                                 opacity: 1
                             },
                             options: {
-                                delay: SCREEN_PAUSE_DURATION * Math.max(parseInt(totalPages / 2), 1),
+                                delay: SCREEN_PAUSE_DURATION * Math.max(Math.ceil(totalPages / 2), 1),
                                 complete: initMonthGoalAnimation
                             }
                         });
@@ -1253,7 +1253,8 @@
                         resetMonthGoalAnimation();
                         $("#planned-set-goals").velocity("transition.slideLeftBigIn", {
                             duration: PAGE_TRANSITION_DURATION,
-                            complete: function () {                                
+                            complete: function () {
+                                animationGoalsBackground("set");
                                 runSetGoalAnimation();
                             }
                         });
@@ -1279,7 +1280,8 @@
                         }, {
                             easing: "easeOutQuint",
                             duration: PAGE_TRANSITION_DURATION,
-                            complete: function () {                               
+                            complete: function () {
+                                animationGoalsBackground("offline");
                                 runOfflineGoalAnimation();
                                 $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
                                     "opacity": 0
@@ -1364,27 +1366,33 @@
             }
 
 
-            function animationSetGoalsBackground() {
+            function animationGoalsBackground(goalType) {
                 var position;
                 var target;
                 var tween, tweenBack;
                 init();
                 animate();
                 function init() {
-                    position = { x: -40};
+                    
                     target = $("#planned-set-goals .bg-wrapper");
-                    tween = new TWEEN.Tween(position)
-                        .to({ x: 40 }, 30000)
-                        .delay(10000)
-                        .easing(TWEEN.Easing.Elastic.InOut)
-                        .onUpdate(update);
-                    tweenBack = new TWEEN.Tween(position)
-                        .to({ x: -40 }, 30000)
-                        .easing(TWEEN.Easing.Elastic.InOut)
-                        .onUpdate(update);
-                    tween.chain(tweenBack);
-                    tweenBack.chain(tween);
-                    tween.start();
+                    if (goalType == "set") {
+                        position = { x: -40 };
+                        tween = new TWEEN.Tween(position)
+                            .to({ x: 80 }, SCREEN_PAUSE_DURATION)
+                            //.delay(10000)
+                            .easing(TWEEN.Easing.Elastic.InOut)
+                            .onUpdate(update);
+                        tween.start();
+                    }
+
+                    if (goalType == "offline") {
+                        position = { x: 80 };
+                        tweenBack = new TWEEN.Tween(position)
+                            .to({ x: -40 }, SCREEN_PAUSE_DURATION)
+                            .easing(TWEEN.Easing.Elastic.InOut)
+                            .onUpdate(update);
+                        tweenBack.start();
+                    }                    
                 }
                 function animate(time) {
                     requestAnimationFrame(animate);
