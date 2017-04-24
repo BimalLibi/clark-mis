@@ -963,8 +963,7 @@ body.page-container-boxed .page-container {
   background: #3fbae4;
 }
 .x-navigation .informer.informer-warning {
-  /*background: #fea223;*/
-  background: #fff;
+  background: #fea223;
 }
 .x-navigation .informer.informer-danger {
   background: #b64645;

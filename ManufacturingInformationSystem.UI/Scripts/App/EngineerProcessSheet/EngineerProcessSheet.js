@@ -216,7 +216,7 @@ window.app.engineerProjectSheet = (function ($) {
 
         var distance = (elementOffset - scrollTop);
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
-        console.log(tableHeight);
+        //console.log(tableHeight);
 
         //horizontal scroll
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
@@ -251,12 +251,17 @@ window.app.engineerProjectSheet = (function ($) {
 
         //$(currentStateId).hide();
 
+        if (projectNumber == undefined || !projectNumber) {
+            return;
+        }
+
         $(document).find('div .table-detail').html('');
         //$('#detail-planned-goals').show();
         $('#search-planned-goals').removeClass("open");
         $('#search-planned-goals').addClass("close");
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
+        $('html, body').addClass('noScroll');
         $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
         $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
             $('#detail-planned-goals').find('#projectSheetData').html('');

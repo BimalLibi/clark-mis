@@ -724,11 +724,17 @@ tbody {
 }
 /* ========================== End View Detail ========================== */
 
- .highlight{
-        background-color:red !important;
-        color:black;
-    }
+.highlight{
+    background-color:red !important;
+    color:black;
+}
 
-    .highlight td {
-        background: none !important;
-    }
+.highlight td {
+    background: none !important;
+}
+
+/* ======================== Start Sidebar Interactive UI Link ======================== */
+.x-navigation .informer.informer-warning {
+    background: rgb(255, 255, 255);
+}
+/* ======================== End Sidebar Interactive UI Link ======================== */
