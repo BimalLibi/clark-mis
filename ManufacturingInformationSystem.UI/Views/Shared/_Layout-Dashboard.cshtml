@@ -143,7 +143,10 @@
     <script>
 
         $(document).ready(function () {
-            $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
+            setTimeout(function(){
+                $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
+            },300)
+            
             $body = $("body");
             $(document).on({
                 ajaxStart: function () {
