@@ -1366,43 +1366,53 @@
             }
 
 
-            function animationGoalsBackground(goalType) {
-                var position;
-                var target;
-                var tween, tweenBack;
-                init();
-                animate();
-                function init() {
+            //function animationGoalsBackground(goalType) {
+            //    var position;
+            //    var target;
+            //    var tween, tweenBack;
+            //    init();
+            //    animate();
+            //    function init() {
                     
-                    target = $("#planned-set-goals .bg-wrapper");
-                    if (goalType == "set") {
-                        position = { x: -40 };
-                        tween = new TWEEN.Tween(position)
-                            .to({ x: 80 }, SCREEN_PAUSE_DURATION)
-                            //.delay(10000)
-                            .easing(TWEEN.Easing.Elastic.InOut)
-                            .onUpdate(update);
-                        tween.start();
-                    }
+            //        target = $("#planned-set-goals .bg-wrapper");
+            //        if (goalType == "set") {
+            //            position = { x: -40 };
+            //            tween = new TWEEN.Tween(position)
+            //                .to({ x: 80 }, SCREEN_PAUSE_DURATION)
+            //                //.delay(10000)
+            //                .easing(TWEEN.Easing.Elastic.InOut)
+            //                .onUpdate(update);
+            //            tween.start();
+            //        }
 
-                    if (goalType == "offline") {
-                        position = { x: 80 };
-                        tweenBack = new TWEEN.Tween(position)
-                            .to({ x: -40 }, SCREEN_PAUSE_DURATION)
-                            .easing(TWEEN.Easing.Elastic.InOut)
-                            .onUpdate(update);
-                        tweenBack.start();
-                    }                    
+            //        if (goalType == "offline") {
+            //            position = { x: 80 };
+            //            tweenBack = new TWEEN.Tween(position)
+            //                .to({ x: -40 }, SCREEN_PAUSE_DURATION)
+            //                .easing(TWEEN.Easing.Elastic.InOut)
+            //                .onUpdate(update);
+            //            tweenBack.start();
+            //        }                    
+            //    }
+            //    function animate(time) {
+            //        requestAnimationFrame(animate);
+            //        TWEEN.update(time);
+            //    }
+            //    function update() {
+            //        target.css("transform", "translateX(" + position.x + "vw)");
+            //    }
+            //}
+
+            function animationGoalsBackground(goalType) {
+                var target = $("#planned-set-goals .bg-wrapper");
+                if (goalType == "set") {
+                    target.addClass("animate");
                 }
-                function animate(time) {
-                    requestAnimationFrame(animate);
-                    TWEEN.update(time);
-                }
-                function update() {
-                    target.css("transform", "translateX(" + position.x + "vw)");
+
+                if (goalType == "offline") {
+                    target.removeClass("animate");
                 }
             }
-
             initSetGoalAnimation();
 
 
