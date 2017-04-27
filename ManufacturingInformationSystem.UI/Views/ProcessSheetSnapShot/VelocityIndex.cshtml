@@ -3,7 +3,17 @@
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
 }
 @section css {
-    <link href="~/Content/css/mis-main-non-interactive.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main-non-interactive.css" rel="stylesheet" />   
+    <style>
+        .bg-wrapper {
+            transition: 8s ease-in-out;
+            transform: translateX(-40vw);
+        }
+        .bg-wrapper.animate {
+            transition: 8s ease-in-out;
+            transform: translateX(80vw);
+        }
+    </style>
 }
 @*<a>here</a>*@
 @*<div>
