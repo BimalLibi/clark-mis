@@ -188,14 +188,20 @@ namespace Service.Pattern.Service
                             _notImportedProject.Add(item.ProjectNumber);
                         }
                     }
+                    else
+                    {
+                        _notImportedProject.Add(string.Format("Truck Model : {0} not found for the project : {1}",item.TruckModel,item.ProjectNumber));
+                    }
                 }
 
                 if (_notImportedProject.Count > 0)
                 {
+                    result.Output = false;
                     result.Message = string.Format("Unable to import the following projects: {0}", string.Join(",", _notImportedProject));
                 }
                 else
                 {
+                    result.Output = true;
                     result.Message = "Projectsheet successfully imported";
                 }
 

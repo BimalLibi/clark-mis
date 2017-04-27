@@ -63,26 +63,32 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '#table-list .dropdown-toggle', function () {
             var tableH = $('#table-list').offset().top + $('#table-list').height();
             var lengthOftable = $('#table-list tbody tr').length;
-            if (lengthOftable == 1) {
+            var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
+            if (popupHeight > tableH) {
                 $(this).next('.dropdown-menu').css({
                     bottom: 'auto',
                     top: '100%',
                     position: 'relative'
                 });
-            } else {
-                var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
-                if (popupHeight > tableH) {
+
+                /*if(lengthOftable == 1) {
+                    $(this).next('.dropdown-menu').css({
+                        bottom: 'auto',
+                        top: '100%',
+                        position: 'relative'
+                    });
+                }else{
                     $(this).next('.dropdown-menu').css({
                         bottom: '100%',
                         top: 'auto'
                     });
-                }
+                }*/
             }
         });
-        $(document).on('change', '#table-list .scheduleProject', scheduleProject);
-        $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
-        $(document).on('click', '#table-list .btnSync', fnSync);
-    },
+    $(document).on('change', '#table-list .scheduleProject', scheduleProject);
+    $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
+    $(document).on('click', '#table-list .btnSync', fnSync);
+},
 
     initUI = function () {
         $(document).find(".date").datepicker({
@@ -483,15 +489,19 @@ window.app.projectSheet = (function ($) {
                     "aTargets": [21]
                 }
             ],
+            //"lengthMenu": [1,2,3,4,10, 25, 50],
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
+                
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
             },
             "initComplete": function () {
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
+                
+            
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
@@ -581,6 +591,12 @@ window.app.projectSheet = (function ($) {
         //console.log(commentReason);
         //return;
 
+        if (!comments) {
+            errorBox("The Comment section is required.");
+            return;
+        }
+
+
         $.post('/ProjectSheet/AddComment', { projectScanLogId: projectSheetStationScanLogId, comment: comments, reason: commentReason }, function (response) {
             isSuccess = response.success;
             if (response.success) {
@@ -592,7 +608,7 @@ window.app.projectSheet = (function ($) {
 
                 //refreshGrid();
             } else {
-                errorBox(message);
+                errorBox(response.message);
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
@@ -672,42 +688,42 @@ window.app.projectSheet = (function ($) {
 
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
-    transEndEventNames = {
-        'WebkitTransition': 'webkitTransitionEnd',
-        'MozTransition': 'transitionend',
-        'OTransition': 'oTransitionEnd',
-        'msTransition': 'MSTransitionEnd',
-        'transition': 'transitionend'
-    },
-    overlay = document.querySelector('#detail-projectSheet'),
-    transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
-    support = { transitions: Modernizr.csstransitions };
+transEndEventNames = {
+    'WebkitTransition': 'webkitTransitionEnd',
+    'MozTransition': 'transitionend',
+    'OTransition': 'oTransitionEnd',
+    'msTransition': 'MSTransitionEnd',
+    'transition': 'transitionend'
+},
+overlay = document.querySelector('#detail-projectSheet'),
+transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
+support = { transitions: Modernizr.csstransitions };
 
-    function toggleOverlay() {
-        if (classie.has(overlay, 'open')) {
-            classie.remove(overlay, 'open');
-            classie.add(overlay, 'close');
-            var onEndTransitionFn = function (ev) {
-                if (support.transitions) {
-                    if (ev.propertyName !== 'visibility') return;
-                    this.removeEventListener(transEndEventName, onEndTransitionFn);
-                }
-                classie.remove(overlay, 'close');
-            };
+function toggleOverlay() {
+    if (classie.has(overlay, 'open')) {
+        classie.remove(overlay, 'open');
+        classie.add(overlay, 'close');
+        var onEndTransitionFn = function (ev) {
             if (support.transitions) {
-                overlay.addEventListener(transEndEventName, onEndTransitionFn);
+                if (ev.propertyName !== 'visibility') return;
+                this.removeEventListener(transEndEventName, onEndTransitionFn);
             }
-            else {
-                onEndTransitionFn();
-            }
+            classie.remove(overlay, 'close');
+        };
+        if (support.transitions) {
+            overlay.addEventListener(transEndEventName, onEndTransitionFn);
         }
-        else if (!classie.has(overlay, 'close')) {
-            classie.add(overlay, 'open');
+        else {
+            onEndTransitionFn();
         }
     }
-    return {
-        onDocumentReady: onDocumentReady,
-    };
+    else if (!classie.has(overlay, 'close')) {
+        classie.add(overlay, 'open');
+    }
+}
+return {
+    onDocumentReady: onDocumentReady,
+};
 }(jQuery));
 
 jQuery(app.projectSheet.onDocumentReady);

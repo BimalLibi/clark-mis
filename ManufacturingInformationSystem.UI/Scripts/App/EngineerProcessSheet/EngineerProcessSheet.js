@@ -209,6 +209,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             $('.comment-section').css({ height: leftSectionHeight });
             $('.comment-lists-wrapper').slimScroll({
+                //color: '#ffffff',
                 width: '100%',
                 alwaysVisible: true
             });
@@ -230,6 +231,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             var _height = $(window).width() <= 768 ? 360 : tableHeight;
             $('div .table-detail .tbl-content').slimScroll({
+                //color: '#ffffff',
                 width: headerWidth + 'px', //'950px',
                 height: _height + 'px',
                 alwaysVisible: false

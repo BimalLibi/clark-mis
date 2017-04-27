@@ -98,6 +98,7 @@ window.app.ImportProject = (function ($) {
             dataType: "json"
         }).done(function (response) {
             if (response.success) {
+                $('.select-all').prop('checked', false);
                 selectedRowIndex = [];
                 successBox(response.message);
                 //refreshGrid();

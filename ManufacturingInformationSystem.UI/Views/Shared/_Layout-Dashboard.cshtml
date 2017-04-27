@@ -33,9 +33,9 @@
 
         <!-- START PAGE SIDEBAR -->
         <div class="page-sidebar">
-           @{
-               Html.RenderPartial("_MenuPartial");
-        }
+            @{
+                Html.RenderPartial("_MenuPartial");
+            }
         </div>
         <!-- END PAGE SIDEBAR -->
         <!-- PAGE CONTENT -->
@@ -146,7 +146,7 @@
             setTimeout(function(){
                 $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
             },300)
-            
+
             $body = $("body");
             $(document).on({
                 ajaxStart: function () {
@@ -179,54 +179,54 @@
 
                     }
 
-              else  if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
-                    $('#sidebar-menu>ul li').removeClass('active')
-                    $('#importProcess').addClass('active')
+                    else  if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#importProcess').addClass('active')
 
-                }
+                    }
 
-              else  if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
-                    $('#sidebar-menu>ul li').removeClass('active')
-                    $('#projectSheet').addClass('active')
+                    else  if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#projectSheet').addClass('active')
 
-                }
+                    }
 
-              else  if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
+                    else  if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
 
-                    $('#sidebar-menu>ul li').removeClass('active')
-                    $('#changePassword').closest('li').addClass('active')
-                }
+                        $('#sidebar-menu>ul li').removeClass('active')
+                        $('#changePassword').closest('li').addClass('active')
+                    }
 
 
-            $(document).on('click', '.request-Passcode', function (e) {
-                e.preventDefault();
-                $.ajax({
-                    type: "POST",
-                    url: '/UserManagement/RequestPassCode',
-                    dataType: 'json'
-                }).done(function (response) {
-                    var title = response.success == true ? "Success" : "Error";
-                    message = response.message;
-                    buttonClass = response.success == true ? "btn-success" : "btn-danger";
-                    swal({
-                        text: message,
-                        showCancelButton: false,
-                        confirmButtonClass: buttonClass,
-                        confirmButtonText: 'Ok',
-                        closeOnConfirm: response
+                $(document).on('click', '.request-Passcode', function (e) {
+                    e.preventDefault();
+                    $.ajax({
+                        type: "POST",
+                        url: '/UserManagement/RequestPassCode',
+                        dataType: 'json'
+                    }).done(function (response) {
+                        var title = response.success == true ? "Success" : "Error";
+                        message = response.message;
+                        buttonClass = response.success == true ? "btn-success" : "btn-danger";
+                        swal({
+                            text: message,
+                            showCancelButton: false,
+                            confirmButtonClass: buttonClass,
+                            confirmButtonText: 'Ok',
+                            closeOnConfirm: response
+                        });
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        swal({
+                            text: message,
+                            showCancelButton: true,
+                            cancelButtonClass: 'btn-secondary waves-effect',
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
+                        return false;
                     });
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    swal({
-                        text: message,
-                        showCancelButton: true,
-                        cancelButtonClass: 'btn-secondary waves-effect',
-                        confirmButtonClass: 'btn-danger waves-effect waves-light'
-                    });
-                    return false;
                 });
             });
-        });
     </script>
 </body>
 
