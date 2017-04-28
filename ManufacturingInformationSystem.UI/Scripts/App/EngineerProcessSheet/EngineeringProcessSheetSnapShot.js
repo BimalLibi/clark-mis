@@ -53,6 +53,33 @@
         }
     });
 
+    var color="status-orange"
+    $(document).on('click','#test', function (e) {
+        e.preventDefault();
+        if (color == "status-orange") {
+            color = "status-red";
+        }
+
+        //alert('a');
+        var objForTest = {
+            classLine: "lvline",
+            currentStation: "Completion Station",
+            model: "ESX20",
+            name: "lvline",
+            plannedDate: "2017-04-03T00:00:00",
+            projectNumber: "241239",
+            sequenceNumber: 50,
+            stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "Resolved" },
+                { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
+                { color: "status-red", name: "QA Station", orderNumber: 300, status: "NoAction" },
+                { color: "status-red", name: "Completion Station", orderNumber: 400, status: "NoAction" }
+            ]
+        };
+
+        setGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+        offlineGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+       
+    });
 
     $(window).resize(function () {
         console.log('resize');

@@ -334,6 +334,7 @@ header h1 {
     border-bottom: 4px solid #ffffff;
     border-radius: 50px 0 0 50px;
     font-size: 13px;
+    font-weight: 700;
     color: #ffffff;
     text-transform: uppercase;
     cursor: pointer;
@@ -493,7 +494,6 @@ header h1 {
         height: 70px;
         padding: 22px 15px 0 44px;
         font-size: 18px;
-        font-weight: 700;
     }
 
     #planned-set-goals .planned-buttons {
@@ -1205,11 +1205,11 @@ header h1 {
     }*/
 }
 
-@media(min-width: 1366px) {
+/*@media(min-width: 1366px) {
     .back-button {
         right: 90px;
     }
-}
+}*/
 
 .button-wrapper {
     margin: 80px 0 10px 0;

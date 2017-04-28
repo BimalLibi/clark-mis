@@ -59,19 +59,12 @@ window.app.engineerProjectSheet = (function ($) {
             if (windowWidth >= 1024) {
                 $('#detail-planned-goals').find('table.gradient').css('width', (windowWidth - 40) + 'px');
             }
-            
-           // var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
 
             $('.tbl-content').slimScroll({ destroy: true });
             $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({ destroy: true });
             $('#ProjectSheetForm .fixed-height').slimScroll({ destroy: true });
             $('.comment-lists-wrapper').slimScroll({destroy: true});
 
-            //$('div .table-detail .tbl-content').slimScroll({
-            //    width: headerWidth + 'px', //'950px',
-            //    height: '360px',
-            //    alwaysVisible: false
-            //});
             fnSlimScroll();
         });
     },
@@ -217,9 +210,7 @@ window.app.engineerProjectSheet = (function ($) {
 
         var distance = (elementOffset - scrollTop);
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
-        //console.log(tableHeight);
 
-        //horizontal scroll
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
             width: '100%',
             axis: 'x',
@@ -228,7 +219,9 @@ window.app.engineerProjectSheet = (function ($) {
 
         setTimeout(function () {
             var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
-
+            if ($('.button-wrapper .variant-option').hasClass('active')) {
+                tableHeight = tableHeight - 20;
+            }
             var _height = $(window).width() <= 768 ? 360 : tableHeight;
             $('div .table-detail .tbl-content').slimScroll({
                 //color: '#ffffff',
