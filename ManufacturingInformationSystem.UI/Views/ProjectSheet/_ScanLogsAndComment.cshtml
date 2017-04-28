@@ -35,9 +35,9 @@
                     <div class="scanLog-AddComments">
                         @if (item.IsReasonVisible)
                         {
-                            @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
+                            @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
                         }
-                        <textarea id="comment"></textarea>
+                        <textarea id="comment" placeholder="Comment"></textarea>
                         <input type="button" id="submitComment" data-logid="@item.Id" class="btn-success" value="Submit" />
                     </div>
                 </div>

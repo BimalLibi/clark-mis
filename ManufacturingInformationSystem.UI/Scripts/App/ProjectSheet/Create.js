@@ -245,11 +245,11 @@ window.app.ProjectSheetCreate = (function ($) {
         $('#success-box').addClass('open');
     },
     warningBox = function (message) {
-        $('#warning-box .mb-content').empty();
-        $('#warning-box .mb-content').html(message);
-        $('#warning-box').addClass('open');
+        $('#warning-box-2 .mb-content').empty();
+        $('#warning-box-2 .mb-content').html(message);
+        $('#warning-box-2').addClass('open');
 
-        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
     return {
         onDocumentReady: onDocumentReady,

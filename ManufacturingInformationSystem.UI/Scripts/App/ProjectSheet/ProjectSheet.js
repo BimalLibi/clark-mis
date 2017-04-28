@@ -60,17 +60,16 @@ window.app.projectSheet = (function ($) {
                 fnSearch();
             }
         });
-        $(document).on('click', '#table-list .dropdown-toggle', function () {
+    $(document).on('click', '#table-list .dropdown-toggle', function () {
+            var tdWidthBefore = $('#table-list tbody tr td:eq(0)').width();
             var tableH = $('#table-list').offset().top + $('#table-list').height();
             var lengthOftable = $('#table-list tbody tr').length;
             var popupHeight = $(this).next('.dropdown-menu').offset().top + $(this).next('.dropdown-menu').height();
             if (popupHeight > tableH) {
                 $(this).next('.dropdown-menu').css({
-                    bottom: 'auto',
-                    top: '100%',
-                    position: 'relative'
+                    bottom: '100%',
+                    top: 'auto'
                 });
-
                 /*if(lengthOftable == 1) {
                     $(this).next('.dropdown-menu').css({
                         bottom: 'auto',
@@ -113,6 +112,7 @@ window.app.projectSheet = (function ($) {
         //refreshGrid(params);
 
         fnSearch();
+       
     },
     fnExportToXLS = function (e) {
         e.preventDefault();
@@ -152,11 +152,13 @@ window.app.projectSheet = (function ($) {
             }, 500);
 
             $(document).find('div #commentReason').each(function (index, value) {
-                $(this).select2({
-                    placeholder: "Select Reasons",
-                    width: "100%",
-                    DropdownAdapter: "AttachContainer"
-                });
+                //$(this).select2({
+                //    placeholder: "Select Reasons",
+                //    width: "100%",
+                //    DropdownAdapter: "AttachContainer"
+                //});
+                $(this).attr("data-placeholder", "Select Reasons");
+                $(this).data("placeholder", "Select Reasons").chosen({width:"100%"});
             });
         }).fail(function (err) {
             var message = "Please refresh the page to reload the data.";
@@ -249,20 +251,14 @@ window.app.projectSheet = (function ($) {
                 });
             }, 500);
 
-
-            //$.each('div #commentReason', function (index, value) {
-            //    $(this).select2({
-            //        placeholder: "Select Reasons",
-            //        width: "100%"
-            //    });
-            //});
-
             $(document).find('div #commentReason').each(function (index, value) {
-                $(this).select2({
-                    placeholder: "Select Reasons",
-                    width: "100%",
-                    DropdownAdapter: "AttachContainer"
-                });
+                //$(this).select2({
+                //    placeholder: "Select Reasons",
+                //    width: "100%",
+                //    DropdownAdapter: "AttachContainer"
+                //});
+                $(this).attr("data-placeholder", "Select Reasons");
+                $(this).data("placeholder", "Select Reasons").chosen({width:"100%"});
             });
 
             $('.page-sidebar').hide();
@@ -301,7 +297,7 @@ window.app.projectSheet = (function ($) {
             "destroy": true,
             //"responsive": false,
             "bServerSide": true,
-            "scrollX": true,
+            //"scrollX": true,
             "bFilter": false,
             'ajax': {
                 "url": "/ProjectSheet/GetAllProjectSheets",
@@ -313,6 +309,7 @@ window.app.projectSheet = (function ($) {
 
                 {
                     "mData": 'Id',
+                    //"width":'250px',
                     "aTargets": [0],
                     "bSortable": false,
                     "bSearchable": false,
@@ -500,6 +497,7 @@ window.app.projectSheet = (function ($) {
             },
             "initComplete": function () {
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
+                $('.dataTable').wrap('<div class="dataTables_scroll" />');
                 
             
             },
@@ -682,11 +680,11 @@ window.app.projectSheet = (function ($) {
         $('#success-box').addClass('open');
     },
     warningBox = function (message) {
-        $('#warning-box .mb-content').empty();
-        $('#warning-box .mb-content').html(message);
-        $('#warning-box').addClass('open');
+        $('#warning-box-2 .mb-content').empty();
+        $('#warning-box-2 .mb-content').html(message);
+        $('#warning-box-2').addClass('open');
 
-        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+       // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
 transEndEventNames = {
     'WebkitTransition': 'webkitTransitionEnd',

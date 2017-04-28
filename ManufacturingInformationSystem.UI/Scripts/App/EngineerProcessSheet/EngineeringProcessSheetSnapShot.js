@@ -9,6 +9,49 @@
     var configs = {};
     var processStages = [];
 
+    var ticker = $.connection.messageNotification;
+    $.extend(ticker.client, {
+        broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
+            console.log("broadcast interative");
+            setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
+            offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+
+            //monthGoals = loadMonthGoals(mthOfflineGoals);
+        }//
+        ,
+        broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
+            console.log("broadcast unscheduled interative");
+            if (stationName == "Set Station") {
+                setGoals.removeByProperty('projectNumber', projectNumber);
+            }
+            if (stationName == "Offline Station") {
+                offlineGoals.removeByProperty('projectNumber', projectNumber);
+            }
+            //monthGoals = loadMonthGoals(mthOfflineGoals);
+        }
+    });
+    $.connection.hub.start({ transport: ['webSockets'] });
+
+    var tryingToReconnect = false;
+
+    $.connection.hub.reconnecting(function () {
+        tryingToReconnect = true;
+    });
+
+    $.connection.hub.reconnected(function () {
+        tryingToReconnect = false;
+        loadAllGoals();
+    });
+
+    $.connection.hub.disconnected(function () {
+        if (tryingToReconnect) {
+            //notifyUserOfDisconnect(); // Your function to notify user.
+            console.log("disconnected interactive");
+            setTimeout(function () {
+                reconnect();
+            }, 10000);
+        }
+    });
 
 
     $(window).resize(function () {
@@ -23,6 +66,7 @@
         setTimeout(function () {
             $('.list-container').slimScroll({
                 width: '100%',
+                //color: '#ffffff',
                 height: _height,
                 alwaysVisible: true
             });
@@ -53,6 +97,7 @@
                         setTimeout(function () {                        
                             $('.list-container').slimScroll({
                                 width: '100%',
+                                //color: '#ffffff',
                                 height: _height,
                                 alwaysVisible: true
                             });
