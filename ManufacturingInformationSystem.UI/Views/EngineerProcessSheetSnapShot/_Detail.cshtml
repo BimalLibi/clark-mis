@@ -28,8 +28,7 @@
     var productionOrdersStatus = Model.ProductionOrdersStatus != null ? Model.ProductionOrdersStatus.Name : string.Empty;
     var jobCard = Model.JobCard != null ? Model.JobCard.Name : string.Empty;
     var currentStation = Model.CurrentStation != null ? Model.CurrentStation.Name : string.Empty;
-    var truckModel = Model.TruckModel != null ? Model.TruckModel.Name : string.Empty;
-
+    var truckModel = Model.TruckModel != null ? string.Format("{0} ({1})", Model.TruckModel.Caption, Model.TruckModel.TruckModelCategory.Caption) : string.Empty;
 }
 <div class="row table-group">
     <div class="col-xs-12 col-sm-12">
