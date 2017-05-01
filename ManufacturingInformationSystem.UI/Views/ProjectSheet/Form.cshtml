@@ -20,6 +20,7 @@
     var plannedSetDate = Model.PlannedSetDate != null ? Model.PlannedSetDate.Value.ToApplicationDateString() : string.Empty;
     var plannedOfflineDate = Model.PlannedOfflineDate != null ? Model.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty;
     var currentStationName = Model.CurrentStation != null ? Model.CurrentStation.Caption : string.Empty;
+    var truckModelName = string.Format("{0} ({1})", Model.TruckModel.Caption,Model.TruckModel.TruckModelCategory.Caption);
 
 }
 @section breadCrumb{
@@ -177,7 +178,7 @@
                                 @Html.LabelFor(model => model.TruckModelId, "Truck Model", new { @class = "" })
                                 @*@Html.DropDownListFor(q => q.TruckModelId, _truckModelList, "--Select Truck Model--", new { @class = "form-control type-dropdown", @required = "required", @id = "TruckModel", @readonly = "readonly" })*@
                                 @*@Html.TextBoxFor(model => model.TruckModel.Caption, new { @class = "form-control ", @id = "TruckModel", @readonly = "readonly" })*@
-                                <input class="form-control valid" data-val="true" data-val-length="The field Caption must be a string with a maximum length of 20." data-val-length-max="20" data-val-required="The Truck model field is required." readonly="readonly" type="text" value="@Model.TruckModel.Name">
+                                <input class="form-control valid" data-val="true" data-val-length="The field Caption must be a string with a maximum length of 20." data-val-length-max="20" data-val-required="The Truck model field is required." readonly="readonly" type="text" value="@truckModelName">
                                 @Html.HiddenFor(model => model.TruckModelId)
                                 @Html.ValidationMessageFor(model => model.TruckModelId, "", new { @class = "text-danger" })
                             </div>

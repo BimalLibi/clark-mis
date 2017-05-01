@@ -63,8 +63,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
         {
+            var _truckModel = this._truckModelService.GetAllTruckModel().Where(x => x.IsActive == true).ToList().Select(x => new
+            {
+                x.Id,
+                Caption = string.Format("{0} ({1})", x.Caption, x.TruckModelCategory.Caption)
+            }).ToList();
             ViewBag.DateTypeList = new SelectList(this.GetDateTypeList(), "Key", "Value");
-            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().Where(x => x.IsActive == true).ToList(), "Id", "Caption");
+            ViewBag.TruckModelList = new SelectList(_truckModel, "Id", "Caption");
             ViewBag.TruckModelCategory = this._truckModelCategoryService.GetAllCategory().Where(x => x.IsActive == true).ToList();
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().ToList(), "Id", "Caption");
             return View();

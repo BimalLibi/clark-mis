@@ -69,7 +69,7 @@
             model: "ECX25",
             name: "hvline",
             plannedDate: "/Date(1490638500000)/",
-            projectNumber: "208302",
+            projectNumber: "208303",
             sequenceNumber: 15,
             stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "NoAction" },
                 { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },

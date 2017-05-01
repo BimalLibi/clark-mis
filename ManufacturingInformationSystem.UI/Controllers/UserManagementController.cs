@@ -50,7 +50,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "UserManagement")]
         public JsonResult GetAllUsers(jQueryDataTableParamModel param)
         {
-            var users = this._userManagementService.GetAllUser().AsQueryable();
+            var users = this._userManagementService.GetAllUser().Where(x=>x.UserName != "admin").AsQueryable();
             IQueryable<UserManagementDTO> filteredUserList;
             if (!string.IsNullOrEmpty(param.sSearch))
             {

@@ -88,7 +88,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _projectSheetService.GetPlannedSetGoals();
+                var result = _projectSheetService.GetPlannedSetGoals().Select(x=> new 
+                             {
+                                 name = x.name,
+                                 classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                 model = x.model,
+                                 sequenceNumber = x.sequenceNumber,
+                                 plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                                 currentStation = x.currentStation,
+                                 projectNumber = x.projectNumber,
+                                 stations =x.stations
+                             }).ToList();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }
@@ -102,7 +112,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _projectSheetService.GetPlannedOfflineGoals();
+                var result = _projectSheetService.GetPlannedOfflineGoals().Select(x => new
+                {
+                    name = x.name,
+                    classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                    model = x.model,
+                    sequenceNumber = x.sequenceNumber,
+                    plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                    currentStation = x.currentStation,
+                    projectNumber = x.projectNumber,
+                    stations = x.stations
+                }).ToList();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }

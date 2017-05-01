@@ -5,6 +5,7 @@ using System.Threading;
 using Microsoft.AspNet.SignalR.Hubs;
 using Microsoft.AspNet.SignalR;
 using ManufacturingInformationSystem.Entities.Model;
+using System.Linq;
 
 namespace ManufacturingInformationSystem.UI.HubCollection
 {
@@ -32,7 +33,30 @@ namespace ManufacturingInformationSystem.UI.HubCollection
 
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
-            Clients.All.broadcastStationChangeEvent(setGoals,offlineGoals,mthOfflineGoals);
+            var _setGoals = setGoals.Select(x=> new 
+                             {
+                                 name = x.name,
+                                 classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                 model = x.model,
+                                 sequenceNumber = x.sequenceNumber,
+                                 plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                                 currentStation = x.currentStation,
+                                 projectNumber = x.projectNumber,
+                                 stations =x.stations
+                             }).ToList();
+            var _offlineGoals=offlineGoals.Select(x=> new 
+                             {
+                                 name = x.name,
+                                 classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                                 model = x.model,
+                                 sequenceNumber = x.sequenceNumber,
+                                 plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                                 currentStation = x.currentStation,
+                                 projectNumber = x.projectNumber,
+                                 stations =x.stations
+                             }).ToList();
+
+            Clients.All.broadcastStationChangeEvent(_setGoals, _offlineGoals, mthOfflineGoals);
         }
 
         public void broadcastProjectUnScheduled(string stationName, string projectNumber, List<MonthlyProjectGoals> mthOfflineGoals)

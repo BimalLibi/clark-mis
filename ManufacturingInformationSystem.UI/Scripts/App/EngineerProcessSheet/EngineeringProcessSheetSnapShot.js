@@ -8,6 +8,13 @@
     var offlineGoals = [];//; loadOfflineGoals();
     var configs = {};
     var processStages = [];
+    var pageSize = 6;
+    var pageIndex = 1;
+    var totalPages = 1;
+
+    var pageIndexOffline = 1;
+    var totalPagesOffline = 1;
+    var setGoalsApp, offlineGoalsApp;
 
     var ticker = $.connection.messageNotification;
     $.extend(ticker.client, {
@@ -17,6 +24,8 @@
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
             //monthGoals = loadMonthGoals(mthOfflineGoals);
+            renderSetGoalsElement();
+            renderOfflineGoalsElement();
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
@@ -53,31 +62,44 @@
         }
     });
 
+    function reconnect() {
+        // Start the connection
+        $.connection.hub.start({ transport: ['webSockets'] })
+            .then(function () {
+                loadAllGoals();
+            });
+    }
+
     var color="status-orange"
     $(document).on('click','#test', function (e) {
         e.preventDefault();
         if (color == "status-orange") {
             color = "status-red";
+        } else {
+            color = "status-orange"
         }
 
         //alert('a');
         var objForTest = {
-            classLine: "lvline",
-            currentStation: "Completion Station",
-            model: "ESX20",
-            name: "lvline",
-            plannedDate: "2017-04-03T00:00:00",
-            projectNumber: "241239",
-            sequenceNumber: 50,
-            stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "Resolved" },
+            classLine: "class3line",
+            currentStation:"Completion Station",
+            model: "HWX30",
+            name: "class3line",
+            plannedDate: "05/22/2017",
+            projectNumber: "137003",
+            sequenceNumber: 5,
+            stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "NoAction" },
                 { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
-                { color: "status-red", name: "QA Station", orderNumber: 300, status: "NoAction" },
-                { color: "status-red", name: "Completion Station", orderNumber: 400, status: "NoAction" }
+                { color: "", name: "QA Station", orderNumber: 300, status: "NoAction" },
+                { color: "", name: "Completion Station", orderNumber: 400, status: "NoAction" }
             ]
         };
 
         setGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
         offlineGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
+
+        renderSetGoalsElement();
+        renderOfflineGoalsElement();
        
     });
 
@@ -99,6 +121,21 @@
             });
         })
     });
+
+    //$(document).on('click', '#changeStation',function (e) {
+    //    e.preventDefault();
+    //    var id = '#' + $(this).attr('current-station');
+    //    if ($(this).attr('current-station') == "planned-offline-goals") {
+    //        $(id).hide();
+    //        $('#planned-set-goals').show();
+    //    } else {
+    //        $(id).hide();
+    //        $('#planned-offline-goals').show();
+    //    }
+
+        
+    //});
+
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
@@ -183,6 +220,11 @@
         var app = new Vue({
             el: el,
             data: {
+                plannedGoals: {
+                    hvlineDataSource: [],
+                    lvlineDataSource: [],
+                    class3lineDataSource: []
+                },
                 goals: goalsSource,
                 achievedGoals: {
                     hvline: {
@@ -453,12 +495,250 @@
         return achievedGoals;
     }
 
+    function renderSetGoalsElement() {
+        var startIndex = pageSize * (pageIndex - 1);
+        var endIndex = startIndex + pageSize - 1;
+        var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
+        totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
+
+        if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
+            totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
+        }
+
+        if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPages) {
+            totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
+        }
+
+        if (totalPages % pageSize == 0) {
+            totalPages = totalPages / pageSize;
+        } else {
+            totalPages = parseInt(totalPages / pageSize) + 1;
+        }
+
+        var setGoalsLineWise = [];
+        setGoalsLineWise.push({
+            lineName: "hvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+
+        setGoalsLineWise.push({
+            lineName: "lvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+
+        setGoalsLineWise.push({
+            lineName: "class3line",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+
+
+        $(setGoalsLineWise).each(function (index, val) {
+            if (val.items.length > 0) {
+                //$("#set-goal ." + val.lineName + " ul").empty();
+                var linePropertyName = val.lineName + "DataSource";
+                var iLength = val.items.length;
+                var pageEvenOrOdd = (pageIndex + 1) % 2;
+                for (var j = 0; j < iLength; j++) {
+                    var i = 0;
+                    if (pageEvenOrOdd != 0) {
+                        i = j * 2;
+                    } else {
+                        i = j * 2 + 1;
+                    }
+                    setGoalsApp.plannedGoals[linePropertyName][i].name = val.items[j].name;
+                    setGoalsApp.plannedGoals[linePropertyName][i].classLine = val.items[j].classLine;
+                    setGoalsApp.plannedGoals[linePropertyName][i].projectNumber = val.items[j].projectNumber;
+                    setGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
+                    setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
+                    setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                    setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
+                    setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
+                    setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
+                    setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
+                    setGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
+                }
+            }
+            //$(val.items).each(function (ii, vv) {
+            //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
+            //})
+        });
+    }
+    function renderOfflineGoalsElement() {
+        var startIndex = pageSize * (pageIndexOffline - 1);
+        var endIndex = startIndex + pageSize - 1;
+        var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
+        totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
+
+        if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
+            totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length;
+        }
+
+        if (setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length > totalPagesOffline) {
+            totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).length;
+        }
+
+        if (totalPagesOffline % pageSize == 0) {
+            totalPagesOffline = totalPagesOffline / pageSize;
+        } else {
+            totalPagesOffline = parseInt(totalPagesOffline / pageSize) + 1;
+        }
+
+        var setGoalsLineWise = [];
+        setGoalsLineWise.push({
+            lineName: "hvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+
+        setGoalsLineWise.push({
+            lineName: "lvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+
+        setGoalsLineWise.push({
+            lineName: "class3line",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+                return i >= startIndex && i <= endIndex;
+            })
+        });
+    }
+    function initializeLineDataSource(setGoalsApp, pageSize) {
+        setGoalsApp.plannedGoals.hvlineDataSource = [];
+        setGoalsApp.plannedGoals.lvlineDataSource = [];
+        setGoalsApp.plannedGoals.class3lineDataSource = [];
+        for (var i = 0; i < pageSize * 2; i++) {
+            setGoalsApp.plannedGoals.hvlineDataSource.push({
+                name: "",
+                classLine: "",
+                projectNumber: "",
+                model: '',
+                sequenceNumber: '',
+                index: Math.floor(i / 2),
+                plannedDate: '',
+                needsAnimation: 0,
+                stations: [
+                    {
+                        name: 'Set Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 1
+                    },
+                    {
+                        name: 'Offline Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 2
+                    },
+                    {
+                        name: 'QA Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 3
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 4
+                    }
+                ]
+            });
+
+            setGoalsApp.plannedGoals.lvlineDataSource.push({
+                name: "",
+                classLine: "",
+                projectNumber: "",
+                model: '',
+                sequenceNumber: '',
+                index: Math.floor(i / 2),
+                plannedDate: '',
+                needsAnimation: 0,
+                stations: [
+                    {
+                        name: 'Set Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 1
+                    },
+                    {
+                        name: 'Offline Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 2
+                    },
+                    {
+                        name: 'QA Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 3
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 4
+                    }
+                ]
+            });
+
+            setGoalsApp.plannedGoals.class3lineDataSource.push({
+                name: "",
+                classLine: "",
+                projectNumber: "",
+                model: '',
+                sequenceNumber: '',
+                index: Math.floor(i / 2),
+                plannedDate: '',
+                needsAnimation: 0,
+                stations: [
+                    {
+                        name: 'Set Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 1
+                    },
+                    {
+                        name: 'Offline Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 2
+                    },
+                    {
+                        name: 'QA Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 3
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 4
+                    }
+                ]
+            });
+        }
+    }
+
     $(function () {
 
         loadAllGoals().then(function () {
-            var setGoalsApp = createVueInstance("#planned-set-goals", setGoals, "Set Station");
-            var offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals, "Offline Station");
+            setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1), "Set Station");
+            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1), "Offline Station");
 
+
+            initializeLineDataSource(setGoalsApp, pageSize);
+            initializeLineDataSource(offlineGoalsApp, pageSize);
+            
             $("#planned-set-goals").velocity("transition.fadeIn", {
                 duration: PAGE_TRANSITION_DURATION
             });
