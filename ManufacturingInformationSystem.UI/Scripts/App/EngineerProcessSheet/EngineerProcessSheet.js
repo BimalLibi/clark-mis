@@ -203,6 +203,7 @@ window.app.engineerProjectSheet = (function ($) {
             $('.comment-section').css({ height: leftSectionHeight });
             $('.comment-lists-wrapper').slimScroll({
                 //color: '#ffffff',
+                height: (leftSectionHeight-77)+'px',
                 width: '100%',
                 alwaysVisible: true
             });

@@ -34,11 +34,11 @@ window.app.userManagement = (function ($) {
     validatePasscode = function () {
         $("#passCode").rules("add", {
             required: true,
-            minlength: parseInt($("#passcodeLength").val()),
+            //minlength: parseInt($("#passcodeLength").val()),
             regx: /^\d+$/,
             messages: {
                 required: "Required field",
-                minlength: jQuery.validator.format("Passcode should be of {0} digits")
+               // minlength: jQuery.validator.format("Passcode should be of {0} digits")
             }
         });
 
