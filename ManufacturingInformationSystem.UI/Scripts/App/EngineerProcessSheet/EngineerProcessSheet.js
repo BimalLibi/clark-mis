@@ -195,6 +195,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
             $('#ProjectSheetForm .fixed-height').slimScroll({
+                size:'14px',
                 width: '100%',
                 height: leftSectionHeight + 'px',
                 alwaysVisible: true
@@ -202,7 +203,8 @@ window.app.engineerProjectSheet = (function ($) {
 
             $('.comment-section').css({ height: leftSectionHeight });
             $('.comment-lists-wrapper').slimScroll({
-                //color: '#ffffff',
+                size: '14px',
+                color: '#ffffff',
                 height: (leftSectionHeight-77)+'px',
                 width: '100%',
                 alwaysVisible: true
@@ -213,22 +215,26 @@ window.app.engineerProjectSheet = (function ($) {
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
 
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
+            size: '14px',
             width: '100%',
             axis: 'x',
             height: tableHeight + 'px',
+            alwaysVisible: true
         });
+
 
         setTimeout(function () {
             var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
             if ($('.button-wrapper .variant-option').hasClass('active')) {
                 tableHeight = tableHeight - 20;
             }
-            var _height = $(window).width() <= 768 ? 360 : tableHeight;
+            var _height = $(window).width() <= 768 ? tableHeight - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
+                size: '14px',
                 //color: '#ffffff',
                 width: headerWidth + 'px', //'950px',
                 height: _height + 'px',
-                alwaysVisible: false
+                alwaysVisible: true
             });
         }, 500);
     },

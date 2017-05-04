@@ -89,6 +89,7 @@ namespace Service.Pattern.Service
             objUserDTO.FirstName = query.FirstName;
             objUserDTO.LastName = query.LastName;
             objUserDTO.Email = query.Email;
+            objUserDTO.UserName = query.UserName;
             objUserDTO.IsActive = query.IsActive;
             var userRoleIds = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == id).Select(q => q.RoleId).ToList();
 
@@ -102,6 +103,7 @@ namespace Service.Pattern.Service
             query.FirstName = model.FirstName;
             query.LastName = model.LastName;
             query.IsActive = model.IsActive;
+
 
             //var userRoleQuery = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == model.Id).FirstOrDefault();
             ApplicationUserRole objApplicationUserRole = null;
@@ -149,7 +151,11 @@ namespace Service.Pattern.Service
             objApplicationUser.FirstName = model.FirstName;
             objApplicationUser.LastName = model.LastName;
             objApplicationUser.UserName = model.Email;
-            objApplicationUser.Email = model.Email;
+            if (!string.IsNullOrEmpty(model.Email))
+            {
+                objApplicationUser.Email = model.Email.ToLower();
+            }
+            objApplicationUser.UserName = model.UserName;
             objApplicationUser.EmailConfirmed = false;
             objApplicationUser.PasswordHash = password;
             objApplicationUser.SecurityStamp = Guid.NewGuid().ToString();
@@ -197,7 +203,7 @@ namespace Service.Pattern.Service
                     .ToList();
             return list;
         }
-        public bool checkEmailExist(string email)
+        public bool checkEmailExist(string email,Guid userId)
         {
             var isAvailable = true;
             if (email != "")
@@ -205,6 +211,38 @@ namespace Service.Pattern.Service
                 var query = (from ar in _applicationUserRepository.GetAllQueryable()
                              where ar.Email == email
                              select ar).FirstOrDefault();
+
+                if (userId != Guid.Empty)
+                {
+                    query = (from ar in _applicationUserRepository.GetAllQueryable()
+                             where ar.Email == email && ar.Id != userId
+                             select ar).FirstOrDefault();
+                }
+
+                if (query == null)
+                {
+                    isAvailable = false;
+                }
+            }
+            return isAvailable;
+        }
+
+
+        public bool checkUserName(string userName,Guid userId)
+        {
+            var isAvailable = true;
+            if (userName != "")
+            {
+                var query = (from ar in _applicationUserRepository.GetAllQueryable()
+                             where ar.UserName == userName
+                             select ar).FirstOrDefault();
+
+                if(userId!=Guid.Empty)
+                {
+                    query = (from ar in _applicationUserRepository.GetAllQueryable()
+                             where ar.UserName == userName && ar.Id !=userId
+                             select ar).FirstOrDefault();
+                }
 
                 if (query == null)
                 {

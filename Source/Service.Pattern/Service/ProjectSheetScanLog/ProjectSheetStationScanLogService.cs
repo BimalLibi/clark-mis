@@ -72,7 +72,7 @@ namespace Service.Pattern.Service
                 objProjectSheet.Station = item.Station.Name;
                 objProjectSheet.ScannedById = item.ScannedById;
                 objProjectSheet.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
-                objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy");
+                objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy hh:mm:ss tt");
 
                 var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheet.Id).FirstOrDefault();
 

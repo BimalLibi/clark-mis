@@ -26,6 +26,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<string> DealerCodes { get; set; }
         public List<int> PartCodes { get; set; }
         public string Email { get; set; }
+        public string UserName { get; set; }
         public Guid RoleId { get; set; }
         public List<Guid> RoleIds { get; set; } 
         //public Guid TypeId { get; set; }

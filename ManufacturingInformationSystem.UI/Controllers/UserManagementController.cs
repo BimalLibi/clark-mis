@@ -50,7 +50,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "UserManagement")]
         public JsonResult GetAllUsers(jQueryDataTableParamModel param)
         {
-            var users = this._userManagementService.GetAllUser().Where(x=>x.UserName != "admin").AsQueryable();
+            var users = this._userManagementService.GetAllUser().Where(x => x.UserName != "admin").AsQueryable();
             IQueryable<UserManagementDTO> filteredUserList;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
@@ -137,49 +137,76 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new { success = false, message = "Select Atleast one role" }, JsonRequestBehavior.AllowGet);
                 }
+                if (model.UserName.Any(x => Char.IsWhiteSpace(x)))
+                {
+                    message = "spaces are not allowed in username";
+                    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                }
+
                 if (model.Id == Guid.Empty)
                 {
-                    var email = this._userManagementService.checkEmailExist(model.Email);
-                    if (!email)
+
+                    if (this._userManagementService.checkUserName(model.UserName,Guid.Empty))
                     {
-                        //Create Module
-                        var password = "CLARK#100";
-                        if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
+                        message = "username already taken";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                    if (!string.IsNullOrEmpty(model.Email))
+                    {
+                        var email = this._userManagementService.checkEmailExist(model.Email,Guid.Empty);
+                        if (email)
                         {
-                            password = this.RandomPassword();
-                        }
-                        //var password = this.RandomPassword();
-
-                        query = this._userManagementService.CreateUser(model, Crypto.HashPassword(password));
-
-                        if (!query)
-                        {
-                            message = "Error occurred while saving data.";
+                            message = "Entered email is already in use. Please select another email.";
                             return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
                         }
-                        else
-                        {
-                            //send email
-                            var emailInfoDTO = new EmailTemplateDTO()
-                            {
-                                Password = password,
-                                UserName = model.Email,
-                                FirstName = model.FirstName
-                            };
-                            var body = UserManagementController.RenderRazorViewToString(this, "EmailTemplate", emailInfoDTO);
-                            _sendEmailService.SendEmailWhenUserCreated(model.Email, body);
+                    }
 
-                            message = "User Successfully Saved.";
-                        }
+                    //Create Module
+                    var password = "CLARK#100";
+                    if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
+                    {
+                        password = this.RandomPassword();
+                    }
+                    //var password = this.RandomPassword();
+
+                    query = this._userManagementService.CreateUser(model, Crypto.HashPassword(password));
+
+                    if (!query)
+                    {
+                        message = "Error occurred while saving data.";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
                     }
                     else
                     {
-                        message = "Entered email is already in use. Please select another email.";
-                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                        //send email
+                        var emailInfoDTO = new EmailTemplateDTO()
+                        {
+                            Password = password,
+                            UserName = model.UserName,
+                            FirstName = model.FirstName
+                        };
+                        var body = UserManagementController.RenderRazorViewToString(this, "EmailTemplate", emailInfoDTO);
+                        _sendEmailService.SendEmailWhenUserCreated(model.Email, body);
+
+                        message = "User Successfully Saved.";
                     }
                 }
                 else
                 {
+                    if (this._userManagementService.checkUserName(model.UserName,model.Id))
+                    {
+                        message = "username already taken";
+                        return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                    }
+                    if (!string.IsNullOrEmpty(model.Email))
+                    {
+                        var email = this._userManagementService.checkEmailExist(model.Email,model.Id);
+                        if (email)
+                        {
+                            message = "Entered email is already in use. Please select another email.";
+                            return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
                     //Edit Module
                     query = this._userManagementService.EditUser(model);
 
@@ -285,7 +312,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     //{
                     //    this.GeneratePassCode(id);
                     //}
-                    
+
                     var passcodeExist = _userManagementService.GetAllUser().Where(q => q.Passcode == passcode && q.Id != id).ToList();
                     if (passcodeExist.Count > 0)
                     {

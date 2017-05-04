@@ -53,15 +53,23 @@
                             </div>
                         </div>
 
+        
                         <div class="col-xs-12 col-sm-3 col-md-4">
                             <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="text" class="form-control" id="Email" name="Email" value="@Model.Email" required disabled />
-                                @Html.ValidationMessageFor(q => q.Email, "", htmlAttributes: new { @class = "text-danger" })
+                                <label for="email">User Name</label><span class="text-danger">(* must not contains white space)</span>
+                                <input type="text" class="form-control " id="userName" style="text-transform:lowercase" name="UserName" value="@Model.UserName" required disabled />
+                                @Html.ValidationMessageFor(q => q.UserName, "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="text" class="form-control" id="Email" style="text-transform:lowercase" name="Email" value="@Model.Email" required/>
+                                @Html.ValidationMessageFor(q => q.Email, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
 
                         <div class="col-xs-12 col-sm-3 col-md-4">
                             <div class="form-group">

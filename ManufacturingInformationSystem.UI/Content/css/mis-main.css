@@ -2172,3 +2172,8 @@ position:fixed;
     width: 10% !important;
 }
 /*}*/
+
+
+.slimScrollBarY {
+    opacity: 0.8 !important;
+}

@@ -1,4 +1,5 @@
 ﻿@using ManufacturingInformationSystem.Entities.DTOModel;
+@using ManufacturingInformationSystem.UI.Utility;
 @{
     Layout = "";
     var _scanLogsAndComment = (IEnumerable<ProjectSheetStationScanLogDTO>)ViewBag.ScanLogsAndComment;
@@ -17,11 +18,11 @@
                     @foreach (var data in item.Comment.OrderBy(c=>c.CommentDate))
                     {
                         var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
-
+                        var _date = Convert.ToDateTime(data.CommentDate).ToApplicationDateTimetring();
                         <div class="comment-lists">
                             <div class="form-group clearfix @alignmentClass">
                                 <span><i class="fa fa-user"></i>@data.CommentByUser</span>
-                                <span class="date-time"><i class="fa fa-calendar"></i>@data.CommentDate</span>
+                                <span class="date-time"><i class="fa fa-calendar">@_date</i></span>
                                 <p>@data.Comment</p>
                                 @foreach (var val in data.Reason)
                                 {
@@ -62,6 +63,7 @@
                     }
                 }*@
         </div>
+        
 
     }
 </div>

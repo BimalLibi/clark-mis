@@ -133,7 +133,8 @@ window.app.userCreate = (function ($) {
             LastName: $("#LastName").val(),
             Email: $("#Email").val(),
             RoleIds: $("#roles").val(),
-            IsActive: isActive
+            IsActive: isActive,
+            UserName:$('#userName').val()
         };
         $.ajax({
             type: 'POST',
@@ -184,7 +185,8 @@ window.app.userCreate = (function ($) {
             LastName: $("#LastName").val(),
             Email: $("#Email").val(),
             RoleIds: $("#roles").val(),
-            IsActive: isActive
+            IsActive: isActive,
+            UserName: $('#userName').val()
         };
 
         $.ajax({
@@ -220,11 +222,11 @@ window.app.userCreate = (function ($) {
             $('#success-box .mb-content').html(message);
             $('#success-box').addClass('open');
         } else if (type.toLowerCase() == "warning") {
-            $('#warning-box .mb-content').empty();
-            $('#warning-box .mb-content').html(message);
-            $('#warning-box').addClass('open');
+            $('#warning-box-2 .mb-content').empty();
+            $('#warning-box-2 .mb-content').html(message);
+            $('#warning-box-2').addClass('open');
 
-            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
         }
     };
     return {

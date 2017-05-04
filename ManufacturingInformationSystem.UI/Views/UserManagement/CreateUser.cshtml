@@ -40,14 +40,20 @@
                         </div>
                         <div class="col-xs-12 col-sm-3 col-md-4">
                             <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="text" class="form-control" id="Email" name="Email" value="" required />
-                                @Html.ValidationMessageFor(q => q.Email, "", htmlAttributes: new { @class = "text-danger" })
+                                <label for="email">User Name</label><span class="text-danger">(* must not contains white space)</span>
+                                <input type="text" class="form-control " id="userName" style="text-transform:lowercase" name="UserName" value="" required />
+                                @Html.ValidationMessageFor(q => q.UserName, "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
                     </div>
                     <div class="row">
-
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="text" class="form-control" id="Email" name="Email" value="" />
+                                @Html.ValidationMessageFor(q => q.Email, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
                         <div class="col-xs-12 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <label for="roles">Role</label>

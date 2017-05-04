@@ -114,6 +114,7 @@
         }
         setTimeout(function () {
             $('.list-container').slimScroll({
+                size: '14px',
                 width: '100%',
                 //color: '#ffffff',
                 height: _height,
@@ -160,6 +161,7 @@
                         }
                         setTimeout(function () {                        
                             $('.list-container').slimScroll({
+                                size: '14px',
                                 width: '100%',
                                 //color: '#ffffff',
                                 height: _height,

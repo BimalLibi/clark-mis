@@ -738,3 +738,9 @@ tbody {
     background: rgb(255, 255, 255);
 }
 /* ======================== End Sidebar Interactive UI Link ======================== */
+
+/* ======================== Start Calendar ======================== */
+.datepicker tbody tr {
+    height: 20px;
+}
+/* ======================== Start Calendar ======================== */
