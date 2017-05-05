@@ -11,6 +11,7 @@
     slimScroll: function(options) {
 
       var defaults = {
+        disableTouch: false,
 
         // axis to apply scrollbars x(X) / y(Y) / both
         axis: 'y',
@@ -429,18 +430,26 @@
           me.parent().append(railY);
 
           if(o.railDraggable){
-            barY.on("mousedown", function(e) {
+              barY.on("mousedown touchstart", function (e) {
               isDragg = true;
               t = parseFloat(barY.css('top'));
-              pageY = e.pageY;
+              if (e.originalEvent && e.originalEvent.changedTouches && e.originalEvent.changedTouches.length == 1) {
+                  pageY = e.originalEvent.changedTouches[0].pageY;
+              } else {
+                  pageY = e.pageY;
+              }
 
-              $doc.on("mousemove.slimscrollY", function(e){
-                currTop = t + e.pageY - pageY;
+              $doc.on("mousemove.slimscrollY touchmove.slimscrollY", function (e) {
+                  if (e.originalEvent && e.originalEvent.changedTouches && e.originalEvent.changedTouches.length == 1) {
+                      currTop = t + e.originalEvent.changedTouches[0].pageY - pageY;
+                  } else {
+                      currTop = t + e.pageY - pageY;
+                  }
                 barY.css('top', currTop);
                 scrollContent(0, 0, barY.position().top);// scroll content
               });
 
-              $doc.on("mouseup.slimscrollY", function(e) {
+              $doc.on("mouseup.slimscrollY touchend.slimscrollY", function (e) {
                 isDragg = false;
                 hideBarY();
                 $doc.unbind('.slimscrollY');
@@ -518,34 +527,32 @@
           hideBarX();
           hideBarY();
         });
+        if (!o.disableTouch) {
+            // support for mobile
+            me.on('touchstart', function (e, b) {
+                if (e.originalEvent.touches.length) {
+                    // record where touch started
+                    touchDifX = e.originalEvent.touches[0].pageX;
+                    touchDifY = e.originalEvent.touches[0].pageY;
+                }
+            });
 
-        // support for mobile
-        me.on('touchstart', function(e,b){
-          if (e.originalEvent.touches.length)
-          {
-            // record where touch started
-            touchDifX = e.originalEvent.touches[0].pageX;
-            touchDifY = e.originalEvent.touches[0].pageY;
-          }
-        });
-
-        me.on('touchmove', function(e){
-          // prevent scrolling the page if necessary
-          if(!releaseScroll)
-          {
-  		      e.originalEvent.preventDefault();
-		      }
-          if (e.originalEvent.touches.length)
-          {
-            // see how far user swiped
-            var diffX = (touchDifX - e.originalEvent.touches[0].pageX) / o.touchScrollStep;
-            var diffY = (touchDifY - e.originalEvent.touches[0].pageY) / o.touchScrollStep;
-            // scroll content
-            scrollContent(diffX, diffY, true);
-            touchDifX = e.originalEvent.touches[0].pageX;
-            touchDifY = e.originalEvent.touches[0].pageY;
-          }
-        });
+            me.on('touchmove', function (e) {
+                // prevent scrolling the page if necessary
+                if (!releaseScroll) {
+                    e.originalEvent.preventDefault();
+                }
+                if (e.originalEvent.touches.length) {
+                    // see how far user swiped
+                    var diffX = (touchDifX - e.originalEvent.touches[0].pageX) / o.touchScrollStep;
+                    var diffY = (touchDifY - e.originalEvent.touches[0].pageY) / o.touchScrollStep;
+                    // scroll content
+                    scrollContent(diffX, diffY, true);
+                    touchDifX = e.originalEvent.touches[0].pageX;
+                    touchDifY = e.originalEvent.touches[0].pageY;
+                }
+            });
+        }
 
 
         // attach scroll events

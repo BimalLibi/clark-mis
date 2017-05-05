@@ -7,6 +7,7 @@ if (!window.app) {
 
 window.app.engineerProjectSheet = (function ($) {
     var overlay;
+    var touchScrollStep = 1;
     var onDocumentReady = function () {
         ajaxLoader();
 
@@ -198,7 +199,8 @@ window.app.engineerProjectSheet = (function ($) {
                 size:'14px',
                 width: '100%',
                 height: leftSectionHeight + 'px',
-                alwaysVisible: true
+                alwaysVisible: true,
+                touchScrollStep: touchScrollStep
             });
 
             $('.comment-section').css({ height: leftSectionHeight });
@@ -207,7 +209,8 @@ window.app.engineerProjectSheet = (function ($) {
                 color: '#ffffff',
                 height: (leftSectionHeight-77)+'px',
                 width: '100%',
-                alwaysVisible: true
+                alwaysVisible: true,
+                touchScrollStep: touchScrollStep
             });
         }
 
@@ -219,7 +222,8 @@ window.app.engineerProjectSheet = (function ($) {
             width: '100%',
             axis: 'x',
             height: tableHeight + 'px',
-            alwaysVisible: true
+            alwaysVisible: true,
+            touchScrollStep: touchScrollStep
         });
 
 
@@ -234,7 +238,9 @@ window.app.engineerProjectSheet = (function ($) {
                 //color: '#ffffff',
                 width: headerWidth + 'px', //'950px',
                 height: _height + 'px',
-                alwaysVisible: true
+                alwaysVisible: true,
+                //railVisible: true,
+                touchScrollStep: touchScrollStep
             });
         }, 500);
     },

@@ -1,5 +1,6 @@
 ﻿"use strict";
 (function () {
+    var touchScrollStep = 1;
     var SCREEN_PAUSE_DURATION = 5000,
     PAGE_TRANSITION_DURATION = 2000,
     PROJECT_ITEM_ANIMATION_DURATION = 300,
@@ -118,7 +119,8 @@
                 width: '100%',
                 //color: '#ffffff',
                 height: _height,
-                alwaysVisible: true
+                alwaysVisible: true,
+                touchScrollStep: touchScrollStep
             });
         })
     });
@@ -165,7 +167,8 @@
                                 width: '100%',
                                 //color: '#ffffff',
                                 height: _height,
-                                alwaysVisible: true
+                                alwaysVisible: true,
+                                touchScrollStep: touchScrollStep
                             });
                         })
                     });
