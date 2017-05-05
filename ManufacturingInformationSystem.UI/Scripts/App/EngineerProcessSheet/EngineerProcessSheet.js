@@ -217,11 +217,12 @@ window.app.engineerProjectSheet = (function ($) {
         var distance = (elementOffset - scrollTop);
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
 
+        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70;//to fixed scroll going down issue
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
             size: '14px',
             width: '100%',
             axis: 'x',
-            height: tableHeight + 'px',
+            height: _horiheight + 'px',
             alwaysVisible: true,
             touchScrollStep: touchScrollStep
         });
@@ -232,7 +233,7 @@ window.app.engineerProjectSheet = (function ($) {
             if ($('.button-wrapper .variant-option').hasClass('active')) {
                 tableHeight = tableHeight - 20;
             }
-            var _height = $(window).width() <= 768 ? tableHeight - 70 : tableHeight - 70;//to fixed scroll going down issue
+            var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
                 size: '14px',
                 //color: '#ffffff',
