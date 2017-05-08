@@ -2200,4 +2200,9 @@ position:fixed;
     border-radius: 30px;
     width: 60px;
     color: #fff;
+    cursor: pointer;
+}
+
+td.td-pdf-link{
+    padding: 13px 20px 13px 20px !important;
 }

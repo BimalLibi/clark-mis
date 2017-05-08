@@ -12,7 +12,7 @@ window.app.engineerProjectSheet = (function ($) {
     var currentPage = 1;
     var $currentPage = $('#current-page');
     var totalArticles = 0;
-    var articleLimit = 15;
+    var articleLimit = 13;
     var totalPages = 0;
     var touchScrollStep = 1;
     var onDocumentReady = function () {
@@ -187,9 +187,10 @@ window.app.engineerProjectSheet = (function ($) {
     },
     fnGetData = function (url, projectSheetId, page) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
+            currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
-            if (getParameterByName("pagename") == "scan") {
+            if (getParameterByName("pageName") == "scan") {
                 if (page != undefined && page != "Home") {
                     $(".pagination-Popup").show();
                     totalArticles = $("#ModelCount").val();
@@ -219,17 +220,22 @@ window.app.engineerProjectSheet = (function ($) {
             //return false;
         });
     },
-    changePage = function() {
+    changePage = function () {
         //$articles.hide();
         $("#scrollbar tr").each(function () {
-            if($(this).hasClass('articles'))
-            {
+            //if($(this).hasClass('articles'))
+            //{
                 $(this).hide();
-            }
+            //}
         })
         $currentPage.html(currentPage);
         for (var i = 1; i <= articleLimit; i++) {
             $(($(document).find(".articles")[currentPage * articleLimit - i])).show();
+            $(($(document).find(".articles")[currentPage * articleLimit - i])).next().show();
+        }
+
+        if ($("#scrollbar tr").length == 2) {
+            $("#scrollbar tr").show();
         }
     }
     fnSlimScroll = function () {
