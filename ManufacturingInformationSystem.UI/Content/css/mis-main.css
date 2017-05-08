@@ -2191,3 +2191,13 @@ position:fixed;
     margin: 0 5px;
     cursor:pointer;
 }
+
+.button-wrapper .pagination-Popup .prev button,
+.button-wrapper .pagination-Popup .next button {
+    padding: 5px;
+    border: 2px solid #fff;
+    background-color: #777;
+    border-radius: 30px;
+    width: 60px;
+    color: #fff;
+}

@@ -199,6 +199,10 @@ window.app.engineerProjectSheet = (function ($) {
                     changePage();
                 }
             }
+            else
+            {
+                $(".pagination-Popup").hide();
+            }
             fnSlimScroll();
             
         }).fail(function (err) {
