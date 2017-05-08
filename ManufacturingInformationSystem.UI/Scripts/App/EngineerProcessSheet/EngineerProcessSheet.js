@@ -234,7 +234,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(($(document).find(".articles")[currentPage * articleLimit - i])).next().show();
         }
 
-        if ($("#scrollbar tr").length == 2) {
+        if ($("#scrollbar tr").length <= 2) {
             $("#scrollbar tr").show();
         }
     }
