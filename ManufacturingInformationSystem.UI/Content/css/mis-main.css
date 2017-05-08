@@ -2177,3 +2177,17 @@ position:fixed;
 .slimScrollBarY {
     opacity: 0.8 !important;
 }
+
+.button-wrapper .pagination-Popup {
+    display: flex;
+    position: absolute;
+    right: 50px;
+    top: 100px;
+}
+
+.button-wrapper .pagination-Popup .prev,
+.button-wrapper .pagination-Popup .next {
+    display: inline-block;
+    margin: 0 5px;
+    cursor:pointer;
+}

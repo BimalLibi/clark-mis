@@ -22,7 +22,7 @@
                         {
                             foreach (var val in Model)
                             {
-                        <tr class="directoryFileList-data" data-url="@val.FileUrl">
+                        <tr class="directoryFileList-data articles" data-url="@val.FileUrl">
                             <td class="td-pdf-link">
                                 <a target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> @val.FileName</a>
                             </td>
@@ -37,6 +37,7 @@
                         }
                 </tbody>
             </table>
+            <input type="hidden" id="ModelCount" value="@Model.Count" />
         </div>
     </div>
 </div>

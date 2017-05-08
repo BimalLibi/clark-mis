@@ -27,7 +27,7 @@
                     {
                         foreach (var item in Model)
                         {
-                            <tr>
+                            <tr class="articles">
                                 <td class="picklist-warehouse">@item.Warehouse</td>
                                 <td class="picklist-production-order">@item.ProductionOrder</td>
                                 <td class="picklist-operation">@item.Operation</td>
@@ -48,6 +48,7 @@
                     }
                 </tbody>
             </table>
+            <input type="hidden" id="ModelCount" value="@Model.Count" />
         </div>
     </div>
 </div>
