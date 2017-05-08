@@ -198,6 +198,9 @@ window.app.engineerProjectSheet = (function ($) {
                     totalPages = (hasRemainder > 0) ? (totalPages + 1) : totalPages;
                     changePage();
                 }
+                else {
+                    $(".pagination-Popup").hide();
+                }
             }
             else
             {
