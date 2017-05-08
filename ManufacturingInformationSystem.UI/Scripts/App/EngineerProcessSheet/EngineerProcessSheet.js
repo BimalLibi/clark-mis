@@ -167,6 +167,14 @@ window.app.engineerProjectSheet = (function ($) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
+
+            $(function () {
+                $(".tblPagination").pagination({
+                    items: 20,
+                    itemsOnPage: 5,
+                    cssStyle: 'light-theme'
+                });
+            });
             fnSlimScroll();
             
         }).fail(function (err) {
@@ -196,7 +204,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
             $('#ProjectSheetForm .fixed-height').slimScroll({
-                size:'14px',
+                size:'24px',
                 width: '100%',
                 height: leftSectionHeight + 'px',
                 alwaysVisible: true,
@@ -205,7 +213,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             $('.comment-section').css({ height: leftSectionHeight });
             $('.comment-lists-wrapper').slimScroll({
-                size: '14px',
+                size: '24px',
                 color: '#ffffff',
                 height: (leftSectionHeight-77)+'px',
                 width: '100%',
@@ -235,7 +243,7 @@ window.app.engineerProjectSheet = (function ($) {
             }
             var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
-                size: '14px',
+                size: '24px',
                 //color: '#ffffff',
                 width: headerWidth + 'px', //'950px',
                 height: _height + 'px',
