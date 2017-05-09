@@ -192,6 +192,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(document).find('div .table-detail').html(response);
             if (getParameterByName("pageName") == "scan") {
                 if (page != undefined && page != "Home") {
+                    currentPage = 1;
                     $(".pagination-Popup").show();
                     totalArticles = $("#ModelCount").val();
                     var hasRemainder = (totalArticles % articleLimit);
