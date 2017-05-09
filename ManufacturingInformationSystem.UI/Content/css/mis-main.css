@@ -2188,17 +2188,17 @@ position:fixed;
 .button-wrapper .pagination-Popup .prev,
 .button-wrapper .pagination-Popup .next {
     display: inline-block;
-    margin: 0 5px;
+    margin: 0 20px;
     cursor:pointer;
 }
 
 .button-wrapper .pagination-Popup .prev button,
 .button-wrapper .pagination-Popup .next button {
-    padding: 5px;
+    padding: 10px;
     border: 2px solid #fff;
     background-color: #777;
     border-radius: 30px;
-    width: 60px;
+    width: 100px;
     color: #fff;
     cursor: pointer;
 }
