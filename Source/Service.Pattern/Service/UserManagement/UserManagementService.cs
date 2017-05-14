@@ -103,6 +103,7 @@ namespace Service.Pattern.Service
             query.FirstName = model.FirstName;
             query.LastName = model.LastName;
             query.IsActive = model.IsActive;
+            query.Email = model.Email;
 
 
             //var userRoleQuery = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == model.Id).FirstOrDefault();
