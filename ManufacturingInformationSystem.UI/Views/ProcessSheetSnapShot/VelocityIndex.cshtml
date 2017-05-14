@@ -42,7 +42,7 @@
     <div class="clearfix hero-section">
         <div id="planned-set-goals-projects">
             <div class="listing-wrapper">
-                <h2 class="list-title">High Volume Line</h2>
+                <h2 class="list-title">Assembly Line 1</h2>
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -61,7 +61,7 @@
                 </ul>
             </div>
             <div class="listing-wrapper">
-                <h2 class="list-title">Low Volume Line</h2>
+                <h2 class="list-title">Assembly Line 2</h2>
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -80,7 +80,7 @@
                 </ul>                
             </div>
             <div class="listing-wrapper">
-                <h2 class="list-title">Class 3 Line</h2>
+                <h2 class="list-title">Assembly Line 3</h2>
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -290,7 +290,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>HIGH VOLUME</td>
+                    <td>ASSEMBLY LINE 1</td>
                     <td><span class="full-shadow-blue">{{productionGoalHV}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanHV}}</span></td>
 
@@ -301,7 +301,7 @@
                     <td v-if="VarianceToPlanHV<100"><span class="full-shadow-red">{{VarianceToPlanHV}}%</span></td>
                 </tr>
                 <tr>
-                    <td>LOW VOLUME</td>
+                    <td>ASSEMBLY LINE 2</td>
                     <td><span class="full-shadow-blue">{{productionGoalLV}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanLV}}</span></td>
                     <td v-if="MTDActualLV>=MTDPlanLV"><span class="dashed-border">{{MTDActualLV}}</span></td>
@@ -311,7 +311,7 @@
                     <td v-if="VarianceToPlanLV<100"><span class="full-shadow-red">{{VarianceToPlanLV}}%</span></td>
                 </tr>
                 <tr>
-                    <td>CLASS 3</td>
+                    <td>ASSEMBLY LINE 3</td>
                     <td><span class="full-shadow-blue">{{productionGoalclass3}}</span></td>
                     <td><span class="mini-shadow-blue">{{MTDPlanclass3}}</span></td>
 
