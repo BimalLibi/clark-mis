@@ -1154,11 +1154,11 @@ namespace Service.Pattern.Service
                 assemblyLine = "HV Line";
                 if (currentStage == "Closed Station")
                 {
-                    currentStationName = "HV-Completed";
+                    currentStationName = "HV-Closed";
                 }
                 else if (currentStage == "Completion Station")
                 {
-                    currentStationName = "HV-Complete";
+                    currentStationName = "HV-Completion";
                 }
                 else if (currentStage == "QA Station")
                 {
@@ -1179,11 +1179,11 @@ namespace Service.Pattern.Service
                 assemblyLine = "LV Line";
                 if (currentStage == "Closed Station")
                 {
-                    currentStationName = "LV-Completed";
+                    currentStationName = "LV-Closed";
                 }
                 else if (currentStage == "Completion Station")
                 {
-                    currentStationName = "LV-Complete";
+                    currentStationName = "LV-Completion";
                 }
                 else if (currentStage == "QA Station")
                 {
@@ -1204,11 +1204,11 @@ namespace Service.Pattern.Service
                 assemblyLine = "CL3 Line";
                 if (currentStage == "Closed Station")
                 {
-                    currentStationName = "CL3-Completed";
+                    currentStationName = "CL3-Closed";
                 }
                 else if (currentStage == "Completion Station")
                 {
-                    currentStationName = "CL3-Complete";
+                    currentStationName = "CL3-Completion";
                 }
                 else if (currentStage == "QA Station")
                 {
