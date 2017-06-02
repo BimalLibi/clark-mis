@@ -31,6 +31,7 @@
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
             monthGoals = loadMonthGoals(mthOfflineGoals);
+            LogBroadCast("project scanned", "Non-Interactive UI", JSON.stringify({ plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
@@ -42,10 +43,10 @@
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
             monthGoals = loadMonthGoals(mthOfflineGoals);
+            LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI",projectNumber);
         }
     });
     $.connection.hub.start({ transport: ['webSockets'] });
-
 
     function reconnect() {
         // Start the connection
@@ -82,6 +83,14 @@
         offlineGoals.mergeUniqueByProperty([objForTest], 'projectNumber');
         console.log(offlineGoals);
     });
+
+    function LogBroadCast(from, type,projectNumber) {
+        $.ajax({
+            type: "POST",
+            url: "/LogBroadCast/AddLog",
+            data: { from: from, type: type,project:projectNumber }
+        });
+    }
     
 
     var loadAllGoals = function () {

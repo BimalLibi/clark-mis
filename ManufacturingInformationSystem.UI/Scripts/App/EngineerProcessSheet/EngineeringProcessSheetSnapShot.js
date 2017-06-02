@@ -27,6 +27,8 @@
             //monthGoals = loadMonthGoals(mthOfflineGoals);
             renderSetGoalsElement();
             renderOfflineGoalsElement();
+
+            LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
@@ -37,6 +39,8 @@
             if (stationName == "Offline Station") {
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
+
+            LogBroadCast("project scheduled/unscheduled", "Interactive UI");
             //monthGoals = loadMonthGoals(mthOfflineGoals);
         }
     });
@@ -103,6 +107,14 @@
         renderOfflineGoalsElement();
        
     });
+
+    function LogBroadCast(from, type,projectNumber) {
+        $.ajax({
+            type: "POST",
+            url: "/LogBroadCast/AddLog",
+            data: { from: from, type: type, project: projectNumber }
+        });
+    }
 
     $(window).resize(function () {
         console.log('resize');

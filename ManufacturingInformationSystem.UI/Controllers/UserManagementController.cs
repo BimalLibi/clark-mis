@@ -342,7 +342,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "The query cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
 

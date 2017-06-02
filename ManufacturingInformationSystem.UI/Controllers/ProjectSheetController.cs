@@ -18,6 +18,7 @@ using System.Configuration;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml;
+using System.Globalization;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -968,6 +969,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     stylePart.Stylesheet = CreateStylesheet();
                     stylePart.Stylesheet.Save();
 
+
+                    // Setting up columns for Custom Width
+                    Columns columns = new Columns(
+                        new Column
+                            {
+                                Min = 4,//column start index
+                                Max = 4,//column end index
+                                Width = 25,
+                                CustomWidth = true
+                            },
+                            new Column
+                            {
+                                Min = 5,//column start index
+                                Max = 11,//column end index
+                                Width = 20,
+                                CustomWidth = true
+                            });
+
+                    worksheetPart.Worksheet.AppendChild(columns);
+
                     Sheets sheets = workbookPart.Workbook.AppendChild(new Sheets());
                     Sheet sheet = new Sheet()
                     {
@@ -1026,7 +1047,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             //rowIndex++;
                             row.Append(
                  ConstructCell("", CellValues.String),
-                 ConstructCell(x.SequenceNumber.ToString(), CellValues.String),
+                 ConstructCell(x.SequenceNumber.ToString(), CellValues.Number),
                  ConstructCell(x.ProjectNumber, CellValues.Number),
                  ConstructCell(x.SerialNumber, CellValues.Number),
                  ConstructCell(x.PlannedSetDate, CellValues.Date),
@@ -1068,35 +1089,110 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private Stylesheet CreateStylesheet()
         {
             var StyleSheet = new Stylesheet();
+
             StyleSheet.NumberingFormats = new NumberingFormats();
             var numberingFormats = StyleSheet.NumberingFormats;
 
             //start : custom date format
             string dateFormatCode = "dd/mm/yyyy";
             var dateFormat = new NumberingFormat
-                        {
-                            NumberFormatId = UInt32Value.FromUInt32(164),//deafault upto 163 so any custom should start from 164
-                            FormatCode = StringValue.FromString(dateFormatCode)
-                        };
+            {
+                NumberFormatId = UInt32Value.FromUInt32(164),//deafault upto 163 so any custom should start from 164
+                FormatCode = StringValue.FromString(dateFormatCode)
+            };
             numberingFormats.AppendChild(dateFormat);
             numberingFormats.Count = Convert.ToUInt32(numberingFormats.Count());
 
-            //end custom format
+            // Create "fonts" node.
+            var Fonts = new Fonts();
+            Fonts.Append(new Font()
+            {
+                FontName = new FontName() { Val = "Calibri" },
+                FontSize = new FontSize() { Val = 11 },
+                FontFamilyNumbering = new FontFamilyNumbering() { Val = 2 },
+            });
 
+            Fonts.Count = (uint)Fonts.ChildElements.Count;
+
+            // Create "fills" node.
+            var Fills = new Fills();
+            Fills.Append(new Fill()
+            {
+                PatternFill = new PatternFill() { PatternType = PatternValues.None }
+            });
+            Fills.Append(new Fill()
+            {
+                PatternFill = new PatternFill() { PatternType = PatternValues.Gray125 }
+            });
+
+            Fills.Count = (uint)Fills.ChildElements.Count;
+
+            // Create "borders" node.
+            var Borders = new Borders();
+            Borders.Append(new Border()
+            {
+                LeftBorder = new LeftBorder(),
+                RightBorder = new RightBorder(),
+                TopBorder = new TopBorder(),
+                BottomBorder = new BottomBorder(),
+                DiagonalBorder = new DiagonalBorder()
+            });
+
+            Borders.Count = (uint)Borders.ChildElements.Count;
+
+            // Create "cellStyleXfs" node.
+            var CellStyleFormats = new CellStyleFormats();
+            CellStyleFormats.Append(new CellFormat()
+            {
+            });
+
+            CellStyleFormats.Count = (uint)CellStyleFormats.ChildElements.Count;
+
+            // Create "cellXfs" node.
             var CellFormats = new CellFormats();
             CellFormats.Append(new CellFormat()
             {
                 BorderId = 0,
                 FillId = 0,
                 FontId = 0,
-                NumberFormatId = 164,
+                NumberFormatId = 164, /*see //social.msdn.microsoft.com/Forums/office/en-US/e27aaf16-b900-4654-8210-83c5774a179c/xlsx-numfmtid-predefined-id-14-doesnt-match?forum=oxmlsdk */
                 FormatId = 0,
                 ApplyNumberFormat = true
             });
 
             CellFormats.Count = (uint)CellFormats.ChildElements.Count;
-            StyleSheet.Append(CellFormats);
-            return StyleSheet;
+
+            // Create "cellStyles" node.
+            var CellStyles = new CellStyles();
+            CellStyles.Append(new CellStyle()
+            {
+                Name = "Normal",
+                FormatId = 0,
+                BuiltinId = 0
+            });
+            CellStyles.Count = (uint)CellStyles.ChildElements.Count;
+            CellFormats cellFormats = new CellFormats(
+                   new CellFormat()
+                   {
+                       FontId = 0,
+                       BorderId = 0,
+                       FillId = 0,
+                   }, // default
+                   new CellFormat()
+                   {
+                       BorderId = 0,
+                       FillId = 0,
+                       FontId = 0,
+                       NumberFormatId = 14,
+                       FormatId = 0,
+                       ApplyNumberFormat = true
+                   }
+               );
+
+            Stylesheet styleSheet = new Stylesheet(Fonts, Fills, Borders, cellFormats);
+            return styleSheet;
+
+            //return StyleSheet;
         }
         private void Merge(string filesource)
         {
@@ -1190,22 +1286,38 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (dataType == CellValues.Date)
             {
-                //if (!string.IsNullOrEmpty(value))
-                //{
-                //    var a = Convert.ToDateTime(value);
+              /*  if (!string.IsNullOrEmpty(value))
+                {
+                    return new Cell()
+                    {
+                        CellValue = new CellValue(DateTime.Parse(value).ToString("s")),
+                        DataType = new EnumValue<CellValues>(CellValues.Date),
+                        StyleIndex = 1
+                    };
+                }
+                else
+                {
+                    return new Cell()
+                    {
+                        CellValue = new CellValue(""),
+                        DataType = new EnumValue<CellValues>(CellValues.String),
+                        StyleIndex = 0
+                    };
+                }*/
 
-                //}
                 return new Cell()
                 {
-                    CellValue = new CellValue(!string.IsNullOrEmpty(value) ? Convert.ToDateTime(value).ToOADate().ToString() : value),
+                    CellValue = new CellValue(!string.IsNullOrEmpty(value) ? DateTime.Parse(value).ToString("s") : value),
                     DataType = new EnumValue<CellValues>(CellValues.Date),
-                    StyleIndex = 0
+                    StyleIndex = 1
                 };
+                
             }
             return new Cell()
             {
                 CellValue = new CellValue(value),
-                DataType = new EnumValue<CellValues>(dataType)
+                DataType = new EnumValue<CellValues>(dataType),
+                StyleIndex=0
             };
         }
 
