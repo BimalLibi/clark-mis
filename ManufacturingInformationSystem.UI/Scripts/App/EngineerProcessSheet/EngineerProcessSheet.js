@@ -7,6 +7,13 @@ if (!window.app) {
 
 window.app.engineerProjectSheet = (function ($) {
     var overlay;
+    var data = [];
+    var $articles = $('.articles');
+    var currentPage = 1;
+    var $currentPage = $('#current-page');
+    var totalArticles = 0;
+    var articleLimit = 13;
+    var totalPages = 0;
     var touchScrollStep = 1;
     var onDocumentReady = function () {
         ajaxLoader();
@@ -14,6 +21,7 @@ window.app.engineerProjectSheet = (function ($) {
         initEvent();
     },
     initEvent = function () {
+        $(".pagination-Popup").hide();
         $(document).on('click', '.lists li', fnDetail);
         $(document).on('click', '.search-lists li', fnGetSearchDetail);
         $(document).on('click', '#changeStation', fnChangeStation);
@@ -25,25 +33,40 @@ window.app.engineerProjectSheet = (function ($) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
-            fnGetData(url, projectSheetId);
+            fnGetData(url, projectSheetId, "Pick List");
         });
         $(document).on('click', '#refreshCBOM', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
-            fnGetData(url, projectSheetId);
+            fnGetData(url, projectSheetId, "CBOM");
         });
         $(document).on('click', '#refreshVariantOption', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
-            fnGetData(url, projectSheetId);
+            fnGetData(url, projectSheetId, "Variant Option");
         });
         $(document).on('click', '#refreshSupportList', function (e) {
             e.preventDefault();
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
-            fnGetData(url, projectSheetId);
+            fnGetData(url, projectSheetId, "Support Files");
+        });
+
+        $('.next').on('click', function () {
+            currentPage++;
+            if (currentPage > totalPages) {
+                currentPage = 1;
+            }
+            changePage();
+        });
+        $('.prev').on('click', function () {
+            currentPage--;
+            if (currentPage < 1) {
+                currentPage = totalPages;
+            }
+            changePage();
         });
 
         $(document).keypress(function (e) {
@@ -54,7 +77,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $(window).resize(function () {
-            console.log('resize');
             var windowWidth = $(window).width();
 
             if (windowWidth >= 1024) {
@@ -142,7 +164,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).addClass('active');
         }
 
-        fnGetData(url, projectSheetId).done(function () {
+        fnGetData(url, projectSheetId, detailOption).done(function () {
             if (detailOption == "Variant Option") {
                 $.ajax({
                     url: "/EngineerProcessSheetSnapShot/GetTruckImage?projectNumber=" + projectSheetId
@@ -163,10 +185,29 @@ window.app.engineerProjectSheet = (function ($) {
             $('#planned-offline-goals').show();
         }
     },
-    fnGetData = function (url, projectSheetId) {
+    fnGetData = function (url, projectSheetId, page) {
         return $.get(url, { projectSheetId: projectSheetId }, function (response) {
+            currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
+            if (getParameterByName("pageName") == "scan") {
+                if (page != undefined && page != "Home") {
+                    currentPage = 1;
+                    $(".pagination-Popup").show();
+                    totalArticles = $("#ModelCount").val();
+                    var hasRemainder = (totalArticles % articleLimit);
+                    totalPages = parseInt(totalArticles / articleLimit);
+                    totalPages = (hasRemainder > 0) ? (totalPages + 1) : totalPages;
+                    changePage();
+                }
+                else {
+                    $(".pagination-Popup").hide();
+                }
+            }
+            else
+            {
+                $(".pagination-Popup").hide();
+            }
             fnSlimScroll();
             
         }).fail(function (err) {
@@ -180,6 +221,24 @@ window.app.engineerProjectSheet = (function ($) {
             //return false;
         });
     },
+    changePage = function () {
+        //$articles.hide();
+        $("#scrollbar tr").each(function () {
+            //if($(this).hasClass('articles'))
+            //{
+                $(this).hide();
+            //}
+        })
+        $currentPage.html(currentPage);
+        for (var i = 1; i <= articleLimit; i++) {
+            $(($(document).find(".articles")[currentPage * articleLimit - i])).show();
+            $(($(document).find(".articles")[currentPage * articleLimit - i])).next().show();
+        }
+
+        if ($("#scrollbar tr").length <= 2) {
+            $("#scrollbar tr").show();
+        }
+    }
     fnSlimScroll = function () {
         var scrollTop = $(window).scrollTop();
         var elementOffset = 0;
@@ -196,7 +255,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
             $('#ProjectSheetForm .fixed-height').slimScroll({
-                size:'14px',
+                size:'24px',
                 width: '100%',
                 height: leftSectionHeight + 'px',
                 alwaysVisible: true,
@@ -205,7 +264,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             $('.comment-section').css({ height: leftSectionHeight });
             $('.comment-lists-wrapper').slimScroll({
-                size: '14px',
+                size: '24px',
                 color: '#ffffff',
                 height: (leftSectionHeight-77)+'px',
                 width: '100%',
@@ -235,7 +294,7 @@ window.app.engineerProjectSheet = (function ($) {
             }
             var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
-                size: '14px',
+                size: '24px',
                 //color: '#ffffff',
                 width: headerWidth + 'px', //'950px',
                 height: _height + 'px',
@@ -394,7 +453,17 @@ window.app.engineerProjectSheet = (function ($) {
     },
     transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
     support = { transitions: Modernizr.csstransitions };
-
+    function getParameterByName(name, url) {
+        if (!url) {
+            url = window.location.href;
+        }
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
     function toggleOverlay() {
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
