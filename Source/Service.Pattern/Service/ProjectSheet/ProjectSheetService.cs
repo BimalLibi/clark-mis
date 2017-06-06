@@ -580,9 +580,14 @@ namespace Service.Pattern.Service
                                  into joined
                              from j in joined.DefaultIfEmpty()
                              where
-                             pss.IsDisplayed == true ||
-                            (j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
-                            && j.Station.ProcessingStageId == _lastStage.Id)
+                             (pss.IsDisplayed == true 
+                             && j.ProjectSheet.ActualSetDate == null
+                             )
+                             ||
+                             (DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
+                             &&
+                              j.Station.ProcessingStageId == _lastStage.Id
+                             )
                              select new ProjectGoals()
                              {
                                  name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
@@ -667,10 +672,13 @@ namespace Service.Pattern.Service
                                  into joined
                              from j in joined.DefaultIfEmpty()
                              where
-                                 pss.IsDisplayed == true
-                                 ||
-                            (j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
-                            && j.Station.ProcessingStageId == _lastStage.Id)
+                                 (pss.IsDisplayed == true 
+                             && j.ProjectSheet.ActualSetDate == null)
+                             ||
+                              (DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
+                                && j.Station.ProcessingStageId == _lastStage.Id)
+                            //(j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
+                            //&& j.Station.ProcessingStageId == _lastStage.Id)
                              select new ProjectGoals()
                              {
                                  name = pss.ProjectSheet.TruckModel.TruckModelCategory.Name,
