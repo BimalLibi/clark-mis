@@ -513,7 +513,7 @@
                     }
                 } else {
                     if(el.actualSetDate == null) {
-
+                        totalGoals++;
                     } else if (el.isDisplayed && el.actualSetDate != null) {
                         if (el.actualSetDate == getFormattedDate(new Date())) {
                             totalGoals++;
