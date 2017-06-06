@@ -250,24 +250,24 @@
                 goals: goalsSource,
                 achievedGoals: {
                     hvline: {
-                        total: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length,
+                        total: CalculateTotalGoals("hvline", station),
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length,
                         remaining: goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length,
-                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "hvline"; }).length),
+                        runrate: CalculateRunRate(CalculateTotalGoals("hvline", station)),
                         actual: CalulateAchievedGoals("hvline", station),
                     },
                     lvline: {
-                        total: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length,
+                        total: CalculateTotalGoals("lvline", station),
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length,
                         remaining: goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length,
-                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "lvline"; }).length),
+                        runrate: CalculateRunRate(CalculateTotalGoals("lvline", station)),
                         actual: CalulateAchievedGoals("lvline", station),
                     },
                     class3line: {
-                        total: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length,
+                        total: CalculateTotalGoals("class3line", station),
                         achieved: goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
                         remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
-                        runrate: CalculateRunRate(goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length),
+                        runrate: CalculateRunRate(CalculateTotalGoals("class3line", station)),
                         actual: CalulateAchievedGoals("class3line", station),
                     }
                 },
@@ -331,22 +331,22 @@
             },
             watch: {
                 goals: function (val) {
-                    this.achievedGoals.hvline.total = val.filter(function (el) { return el["classLine"] === "hvline"; }).length;
+                    this.achievedGoals.hvline.total = CalculateTotalGoals("hvline", station);
                     this.achievedGoals.hvline.achieved = val.filter(function (el) { return el["classLine"] === "hvline" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.hvline.remaining = this.achievedGoals.hvline.total - this.achievedGoals.hvline.achieved;
-                    this.achievedGoals.hvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "hvline"; }).length);
+                    this.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     this.achievedGoals.hvline.actual = CalulateAchievedGoals("hvline", station);
 
-                    this.achievedGoals.lvline.total = val.filter(function (el) { return el["classLine"] === "lvline"; }).length;
+                    this.achievedGoals.lvline.total = CalculateTotalGoals("lvline", station);
                     this.achievedGoals.lvline.achieved = val.filter(function (el) { return el["classLine"] === "lvline" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.lvline.remaining = this.achievedGoals.lvline.total - this.achievedGoals.lvline.achieved;
-                    this.achievedGoals.lvline.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "lvline"; }).length);
+                    this.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
                     this.achievedGoals.lvline.actual = CalulateAchievedGoals("lvline", station);
 
-                    this.achievedGoals.class3line.total = val.filter(function (el) { return el["classLine"] === "class3line"; }).length;
+                    this.achievedGoals.class3line.total = CalculateTotalGoals("class3line", station);
                     this.achievedGoals.class3line.achieved = val.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length
                     this.achievedGoals.class3line.remaining = this.achievedGoals.class3line.total - this.achievedGoals.class3line.achieved;
-                    this.achievedGoals.class3line.runrate = CalculateRunRate(val.filter(function (el) { return el["classLine"] === "class3line"; }).length);
+                    this.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
                     this.achievedGoals.class3line.actual = CalulateAchievedGoals("class3line", station);
                 },
                 hvlineAchievedPercent: function (newValue, oldValue) {
@@ -478,6 +478,62 @@
 
     };
 
+    function CalculateTotalGoals(assemblyline, station) {
+        var totalGoals = 0;
+        var setStationSeqNumber = 0;
+        processStages.filter(function (el) {
+            return el.Name == "Set Station";
+        })[0].SequenceNumber;//
+
+        var arr = [];
+        if (station == "Set Station") {
+
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Set Station";
+            })[0].SequenceNumber;//
+
+            arr = setGoals;
+        }
+        else if (station == "Offline Station") {
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Offline Station";
+            })[0].SequenceNumber;//
+            arr = offlineGoals;
+        }
+
+        arr.filter(function (el) {
+            if (el["classLine"] === assemblyline) {
+                if(station == "Set Station"){
+                    if(el.actualSetDate == null) {
+                        totalGoals++;
+                    } else if (el.isDisplayed && el.actualSetDate != null) {
+                        if (el.actualSetDate == getFormattedDate(new Date())) {
+                            totalGoals++;
+                        }
+                    }
+                } else {
+                    if(el.actualSetDate == null) {
+
+                    } else if (el.isDisplayed && el.actualSetDate != null) {
+                        if (el.actualSetDate == getFormattedDate(new Date())) {
+                            totalGoals++;
+                        }
+                    }
+                }
+                /*var currentStation = processStages.filter(function (i) {
+                    if (i.Name == el["currentStation"]) {
+                        var currentStationSeqNumber = i.SequenceNumber;
+                        if (currentStationSeqNumber >= setStationSeqNumber) {
+                            //if(el.)
+                            achievedGoals++;
+                        }
+
+                    }
+                });*/
+            }
+        });
+        return totalGoals;
+    }
     function CalulateAchievedGoals(assemblyline, station) {
         var achievedGoals = 0;
         var setStationSeqNumber = 0;
