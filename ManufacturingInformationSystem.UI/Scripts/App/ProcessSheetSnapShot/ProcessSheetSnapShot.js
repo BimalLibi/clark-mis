@@ -43,7 +43,7 @@
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
             monthGoals = loadMonthGoals(mthOfflineGoals);
-            LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI",projectNumber);
+            LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI", projectNumber);
         }
     });
     $.connection.hub.start({ transport: ['webSockets'] });
@@ -56,7 +56,7 @@
             });
     }
 
-    var color="status-orange"
+    var color = "status-orange"
     $(document).on('fire', function (e) {
         e.preventDefault();
         if (color == "status-orange") {
@@ -84,14 +84,14 @@
         console.log(offlineGoals);
     });
 
-    function LogBroadCast(from, type,projectNumber) {
+    function LogBroadCast(from, type, projectNumber) {
         $.ajax({
             type: "POST",
             url: "/LogBroadCast/AddLog",
-            data: { from: from, type: type,project:projectNumber }
+            data: { from: from, type: type, project: projectNumber }
         });
     }
-    
+
 
     var loadAllGoals = function () {
         return $.when(
@@ -756,16 +756,16 @@
 
     function CalculateRunRate(dailyGoals) {//all time are in hours
         var dailyHours = configs.DailyHours;
-        var minPerTruck = parseFloat(dailyHours/dailyGoals);
+        var minPerTruck = parseFloat(dailyHours / dailyGoals);
         var shiftStartTime = configs.ShiftStartTime;
         var shiftEndTime = parseFloat(shiftStartTime) + parseFloat(dailyHours) + parseFloat(configs.LunchPeriod);
 
         var today = new Date();
 
-        var min = today.getMinutes()/60;
+        var min = today.getMinutes() / 60;
         var sec = today.getSeconds() / (60 * 60);
         var currentTime = today.getHours() + min + sec;
-        
+
         var lunchHours = configs.LunchPeriod;
         var allowLunchHours = parseFloat(currentTime) > parseFloat(configs.AllowLunchPeriodHrs) ? lunchHours : 0;
         if (currentTime > shiftEndTime) {
@@ -781,14 +781,14 @@
     function CalulateAchievedGoals(assemblyline, station) {
         var achievedGoals = 0;
         var setStationSeqNumber = 0;
-            processStages.filter(function (el) {
+        processStages.filter(function (el) {
             return el.Name == "Set Station";
         })[0].SequenceNumber;//
 
         var arr = [];
         if (station == "Set Station") {
 
-            setStationSeqNumber =processStages.filter(function (el) {
+            setStationSeqNumber = processStages.filter(function (el) {
                 return el.Name == "Set Station";
             })[0].SequenceNumber;//
 
@@ -831,6 +831,44 @@
         return achievedGoals;
     }
 
+    function CalulateTargetGoals(assemblyline, station) {
+        var targetGoals = 0;
+        var setStationSeqNumber = 0;
+        processStages.filter(function (el) {
+            return el.Name == "Set Station";
+        })[0].SequenceNumber;//
+
+        var arr = [];
+        if (station == "Set Station") {
+
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Set Station";
+            })[0].SequenceNumber;//
+
+            arr = setGoals;
+        }
+        else if (station == "Offline Station") {
+            setStationSeqNumber = processStages.filter(function (el) {
+                return el.Name == "Offline Station";
+            })[0].SequenceNumber;//
+            arr = offlineGoals;
+        }
+
+        arr.filter(function (el) {
+            if (el["classLine"] === assemblyline) {
+                if (el.isDisplayed) {
+                    if (el.actualSetDate != null) {
+                        if (el.actualSetDate == getFormattedDate(new Date())) {
+                            targetGoals++;
+                        }
+                    } else {
+                        targetGoals++;
+                    }
+                }
+            }
+        });
+        return targetGoals;
+    }
 
     function getFormattedDate(date) {
         var year = date.getFullYear();
@@ -907,7 +945,7 @@
 
             var setClass3LineTotalsApp = createVueInstance("#set-class3line-totals", setGoals, "Set Station");
             initializeLineDataSource(setClass3LineTotalsApp, pageSize);
-            
+
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
                 data: {
@@ -1021,7 +1059,7 @@
                         })[0].VarianceToPlan;
                     }
                 }
-            });            
+            });
 
 
             function renderSetGoalsElement() {
@@ -1151,7 +1189,7 @@
                 renderSetGoalsElement();
                 if (pageIndex > Math.ceil(totalPages / 2)) {
                     if (getParameterByName("pause") == "1") {
-                        
+
                     } else {
                         initOfflineGoalAnimation();
                     }
@@ -1296,7 +1334,7 @@
                         });
                     }
                 });
-                
+
 
                 //animationSetGoalsBackground();
             }
@@ -1311,19 +1349,19 @@
                 //    duration: PAGE_TRANSITION_DURATION,
                 //    complete: function () {
                 //resetSetGoalAnimation();
-                        $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
-                            "translateY": "-30.5vh"
-                        }, {
-                            easing: "easeOutQuint",
-                            duration: PAGE_TRANSITION_DURATION,
-                            complete: function () {
-                                animationGoalsBackground("offline");
-                                runOfflineGoalAnimation();
-                                $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
-                                    "opacity": 0
-                                });
-                            }
+                $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
+                    "translateY": "-30.5vh"
+                }, {
+                    easing: "easeOutQuint",
+                    duration: PAGE_TRANSITION_DURATION,
+                    complete: function () {
+                        animationGoalsBackground("offline");
+                        runOfflineGoalAnimation();
+                        $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
+                            "opacity": 0
                         });
+                    }
+                });
                 //    }
                 //});
             }
@@ -1341,7 +1379,7 @@
                             }
                         });
                     }
-                });                
+                });
             }
 
 
@@ -1373,17 +1411,17 @@
 
             function resetOfflineGoalAnimation() {
                 $("#offline-hvline-totals,#offline-lvline-totals,#offline-class3line-totals").velocity({
-                    "translateY":"0vh"
+                    "translateY": "0vh"
                 });
 
                 $("#set-hvline-totals,#set-lvline-totals,#set-class3line-totals").velocity({
-                    "opacity" : 1
+                    "opacity": 1
                 });
 
                 initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
                 initializeLineDataSource(offlineLvLineTotalsApp, pageSize);
                 initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
-                
+
                 offlineHvLineTotalsApp.animatedhvlineAchievedPercent = 0;
                 offlineHvLineTotalsApp.animatedlvlineAchievedPercent = 0;
                 offlineHvLineTotalsApp.animatedclass3lineAchievedPercent = 0;
@@ -1409,7 +1447,7 @@
             //    init();
             //    animate();
             //    function init() {
-                    
+
             //        target = $("#planned-set-goals .bg-wrapper");
             //        if (goalType == "set") {
             //            position = { x: -40 };
