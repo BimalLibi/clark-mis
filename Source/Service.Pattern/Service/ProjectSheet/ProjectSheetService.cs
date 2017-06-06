@@ -584,9 +584,9 @@ namespace Service.Pattern.Service
                              && j.ProjectSheet.ActualSetDate == null
                              )
                              ||
-                             (DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
-                             &&
-                              j.Station.ProcessingStageId == _lastStage.Id
+                             (pss.IsDisplayed == true && DbFunctions.TruncateTime(j.ProjectSheet.ActualSetDate) == DbFunctions.TruncateTime(DateTime.Now)
+                            // &&
+                              //j.Station.ProcessingStageId == _lastStage.Id
                              )
                              select new ProjectGoals()
                              {
@@ -597,6 +597,9 @@ namespace Service.Pattern.Service
                                  plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate ?? null,
                                  currentStation = j.Station.ProcessingStage.Name,
                                  projectNumber = pss.ProjectSheet.ProjectNumber,
+                                 isDisplayed=pss.IsDisplayed,
+                                 actualSetDate=(DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
+                                 actualOfflineDate=(DateTime?)pss.ProjectSheet.ActualOfflineDate??null,
                                  stations =
                                  (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
                                  {
@@ -877,6 +880,9 @@ namespace Service.Pattern.Service
                              plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate ?? null,
                              currentStation = j.Station.ProcessingStage.Name,
                              projectNumber = pss.ProjectSheet.ProjectNumber,
+                             isDisplayed = pss.IsDisplayed,
+                             actualSetDate = (DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
+                             actualOfflineDate = (DateTime?)pss.ProjectSheet.ActualOfflineDate ?? null,
                              //pss.ProjectSheetId,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()

@@ -97,6 +97,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                  plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
                                  currentStation = x.currentStation,
                                  projectNumber = x.projectNumber,
+                                 isDisplayed = x.isDisplayed,
+                                 actualSetDate =x.actualSetDate!=null?x.actualSetDate.Value.ToString("MM/dd/yyyy"): null,
+                                 actualOfflineDate =x.actualOfflineDate!=null?x.actualOfflineDate.Value.ToString("MM/dd/yyyy"):null,
                                  stations =x.stations
                              }).ToList();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
@@ -121,6 +124,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
                     currentStation = x.currentStation,
                     projectNumber = x.projectNumber,
+                    isDisplayed = x.isDisplayed,
+                    actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                    actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                     stations = x.stations
                 }).ToList();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);

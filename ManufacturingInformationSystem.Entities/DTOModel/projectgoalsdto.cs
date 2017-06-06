@@ -19,6 +19,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? plannedDate { get; set; }
         public string currentStation { get; set; }
         public string projectNumber { get; set; }
+        public DateTime? actualSetDate { get; set; }
+        public DateTime? actualOfflineDate { get; set; }
+        public bool isDisplayed { get; set; }
 
         public IEnumerable<StationDTO> stations { get; set; }
     }

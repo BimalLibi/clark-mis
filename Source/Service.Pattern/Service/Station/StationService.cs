@@ -288,6 +288,9 @@ namespace Service.Pattern.Service
                                    plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
                                    currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
                                    projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                                   isDisplayed = true,
+                                   actualSetDate = (DateTime?)model.ActualSetDate?? null,
+                                   actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                                    //pss.ProjectSheetId,
                                    stations = _obj
                                };

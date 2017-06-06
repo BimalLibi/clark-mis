@@ -803,7 +803,7 @@
 
         arr.filter(function (el) {
             if (el["classLine"] === assemblyline) {
-                var currentStation = processStages.filter(function (i) {
+                /*var currentStation = processStages.filter(function (i) {
                     if (i.Name == el["currentStation"]) {
                         var currentStationSeqNumber = i.SequenceNumber;
                         if (currentStationSeqNumber >= setStationSeqNumber) {
@@ -811,10 +811,37 @@
                         }
 
                     }
-                });
+                });*/
+                if (station == "Set Station") {
+                    if (el.isDisplayed && el.actualSetDate != null) {
+
+                        if (el.actualSetDate == getFormattedDate(new Date())) {
+                            achievedGoals++;
+                        }
+                    }
+                } else {
+                    if (el.isDisplayed && el.actualOfflineDate != null) {
+                        if (el.actualOfflineDate == getFormattedDate(new Date())) {
+                            achievedGoals++;
+                        }
+                    }
+                }
             }
         });
         return achievedGoals;
+    }
+
+
+    function getFormattedDate(date) {
+        var year = date.getFullYear();
+
+        var month = (1 + date.getMonth()).toString();
+        month = month.length > 1 ? month : '0' + month;
+
+        var day = date.getDate().toString();
+        day = day.length > 1 ? day : '0' + day;
+
+        return month + '/' + day + '/' + year;
     }
 
     function getPlannedSetGoals() {
