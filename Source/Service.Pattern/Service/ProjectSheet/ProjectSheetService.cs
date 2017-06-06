@@ -678,8 +678,7 @@ namespace Service.Pattern.Service
                                  (pss.IsDisplayed == true 
                              && j.ProjectSheet.ActualSetDate == null)
                              ||
-                              (DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
-                                && j.Station.ProcessingStageId == _lastStage.Id)
+                           (pss.IsDisplayed == true && DbFunctions.TruncateTime(j.ProjectSheet.ActualSetDate) == DbFunctions.TruncateTime(DateTime.Now))
                             //(j.ScannedDate != null && DbFunctions.TruncateTime(j.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now)
                             //&& j.Station.ProcessingStageId == _lastStage.Id)
                              select new ProjectGoals()
