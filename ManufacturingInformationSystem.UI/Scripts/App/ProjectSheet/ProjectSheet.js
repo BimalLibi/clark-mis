@@ -60,6 +60,27 @@ window.app.projectSheet = (function ($) {
                 fnSearch();
             }
         });
+
+        $("#warning-box").find('.btn-Ok').on('click', function (e) {
+            e.preventDefault();
+            var entity = $('#warning-box').data('entity');
+            var previousValue = $('#warning-box').data('checked');
+            if (entity) {
+                fnSaveSchedule(entity,previousValue);
+            }
+        });
+
+        $("#warning-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            var previousValue = $('#warning-box').data('checked');
+            var entity = $('#warning-box').data('entity');
+            $('#table-list tbody .switch').find('input').each(function (index, elem) {
+                if ($(elem).attr('data-id') == entity.ProjectSheetId) {
+                    $(elem).prop('checked', previousValue);
+                    return false;
+                }
+            });
+        });
     $(document).on('click', '#table-list .dropdown-toggle', function () {
             var tdWidthBefore = $('#table-list tbody tr td:eq(0)').width();
             var tableH = $('#table-list').offset().top + $('#table-list').height();
@@ -641,7 +662,22 @@ window.app.projectSheet = (function ($) {
             IsDisplayed: currentValue
         }
         // model.push(obj);
-
+        fnCheckIfProjectClosed(projectId).done(function (response) {
+            if (response.success) {
+                warningBoxForSchedule("This project is already closed.Do you want to scheduled it Again ?");
+                $('#warning-box').data('entity', '');
+                $('#warning-box').data('entity', entity);
+                $('#warning-box').data('checked', previousValue);
+            } else {
+                 fnSaveSchedule(entity,previousValue);
+            }
+        }).fail(function (response) {
+            errorBox(response.message);
+            return
+        });
+        
+    },
+    fnSaveSchedule = function (entity,previousValue) {
         $.ajax({
             url: '/ProjectSheetSchedule/SaveSchedule',
             type: 'POST',
@@ -654,7 +690,13 @@ window.app.projectSheet = (function ($) {
                 successBox(message);
                 //refreshGrid();
             } else {
-                $this.prop('checked', previousValue);
+                $('#table-list tbody .switch').find('input').each(function (index, elem) {
+                    if ($(elem).attr('data-id') == entity.ProjectSheetId) {
+                        $(elem).prop('checked', previousValue);
+                        return false;
+                    }
+                });
+                
                 if (message.toLowerCase().indexOf("error") != -1) {
                     errorBox(message);
                 } else {
@@ -664,7 +706,6 @@ window.app.projectSheet = (function ($) {
             }
         }).fail(function (response) {
             errorBox("<p>" + response.message + "</p>");
-
         });
     },
     fnSync = function (e) {
@@ -684,6 +725,14 @@ window.app.projectSheet = (function ($) {
         })
 
     },
+    fnCheckIfProjectClosed = function (projectId) {
+        
+      return  $.ajax({
+            type: "GET",
+            url: "/ProjectSheet/CheckIfProjectClosed?projectId=" + projectId
+        });
+
+    },
     errorBox = function (message) {
         $('#error-box .mb-content').empty();
         $('#error-box .mb-content').html(message);
@@ -700,6 +749,13 @@ window.app.projectSheet = (function ($) {
         $('#warning-box-2').addClass('open');
 
        // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+    };
+    warningBoxForSchedule = function (message) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
 transEndEventNames = {
     'WebkitTransition': 'webkitTransitionEnd',

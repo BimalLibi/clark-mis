@@ -233,6 +233,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
+        [HttpGet]
+        public JsonResult CheckIfProjectClosed(Guid projectId)
+        {
+            try
+            {
+                if (_projectSheetService.IsProjectClosed(projectId))
+                {
+                    return Json(new { success = true},JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Edit(Guid Id)
         {
             ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().Where(x=>x.IsActive==true).ToList(), "Id", "Caption");

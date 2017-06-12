@@ -416,6 +416,12 @@ namespace Service.Pattern.Service
             }
         }
 
+        public bool IsProjectClosed(Guid projectId)
+        {
+            var status= _projectSheetRepository.TableAsNoTracking.Where(x => x.Id == projectId && x.CurrentStation.ProcessingStage.Name=="Closed Station").Any();
+            return status;
+        }
+
         #endregion
 
         #region SetGoals
