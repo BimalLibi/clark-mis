@@ -165,7 +165,7 @@
                             <div class="form-group">
                                 @Html.LabelFor(model => model.ProjectCloseDate, "Project Close Date")
                                 @*@Html.TextBoxFor(model => model.ProjectCloseDate, new { @class = "form-control datepicker", @id = "ProjectCloseDate" })*@
-                                <input type="text" value="@projectCloseDate" class="form-control" id="ProjectCloseDate" readonly="readonly" name="ProjectCloseDate">
+                                <input type="text" value="@projectCloseDate" class="form-control date" id="ProjectCloseDate" name="ProjectCloseDate">
                                 @Html.ValidationMessageFor(model => model.ProjectCloseDate, "", new { @class = "text-danger" })
                             </div>
                         </div>
