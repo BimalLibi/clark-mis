@@ -60,8 +60,16 @@ window.app.ProjectSheetCreate = (function ($) {
 
         $(document).on('click', '.btn-submit', fnSave);
         $(document).on('click', '.btnCancel', function () {
-            document.location.href = "/ProjectSheet";
+      
+            var page = getPageNumberOfPreviousPage();
+            var url = "/ProjectSheet";
+            if (page > 0) {
+                url = "/ProjectSheet?pageNumber=" + parseInt(page);
+            }
+            window.location = url;
         });
+
+
         $(document).on('change', '#PlannedSetDate', function (e) {
             e.preventDefault();
             var selectedPlannedDate = $(this).val();
@@ -69,10 +77,37 @@ window.app.ProjectSheetCreate = (function ($) {
         });
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
-            window.location.href = "/ProjectSheet/Index";
+            var page = getPageNumberOfPreviousPage();
+            var url = "/ProjectSheet";
+            if (page > 0) {
+                
+                url = "/ProjectSheet?pageNumber=" + parseInt(page);
+            }
+            window.location = url;
         });
 
     },
+    getPageNumberOfPreviousPage = function () {
+        var page = 0;
+        if (/[?&]pageNumber=/.test(location.search)) {
+            page =parseInt(getParameterByName("pageNumber"));
+        }
+
+        if (page == undefined || page == "") {
+            page = 0;
+        }
+        return page;
+    },
+    getParameterByName = function (name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+        results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    },
+            
     initUI = function () {
       
 

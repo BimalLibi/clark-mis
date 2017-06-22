@@ -11,6 +11,7 @@ window.app.projectSheet = (function ($) {
     var viewStationLogTable = $('#table-scanlog-list');
     var modalSetSequence = $('#SetSequenceModal');
     var detailModal = $('#detailModal');
+    var defaultPage = 0;
 
     var onDocumentReady = function () {
         initEvent();
@@ -325,6 +326,9 @@ window.app.projectSheet = (function ($) {
         $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
     },
     refreshGrid = function (obj) {
+        if (/[?&]pageNumber=/.test(location.search)) {
+            defaultPage = parseInt(getParameterByName("pageNumber"));
+        }
 
         var table = view.DataTable({
             "bProcessing": false,
@@ -335,6 +339,7 @@ window.app.projectSheet = (function ($) {
             "bServerSide": true,
             //"scrollX": true,
             "bFilter": false,
+            "displayStart": defaultPage,
             'ajax': {
                 "url": "/ProjectSheet/GetAllProjectSheets",
                 "type": "POST",
@@ -364,6 +369,7 @@ window.app.projectSheet = (function ($) {
                         dd += '<div class="dropdown-menu">'
                         dd += button;
                         dd += '</div></div>';
+
                         return dd;
                     }
                 },
@@ -573,8 +579,24 @@ window.app.projectSheet = (function ($) {
     },
     fnEdit = function (e) {
         e.preventDefault();
+
+        var params = {};
+
+        params.dateType = $('#dateType').val();
+        params.from = $('#fromDate').val();
+        params.to = $('#toDate').val();
+        params.projectNo = $('#ProjectNo').val();
+        params.currentStationIds = $("#station").val() != null ? $("#station").val().join(',') : null;
+        params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
+        params.keyword = $("#keyword").val();
+
+        var pageInfo =parseInt($('#table-list_paginate li.active a').text()); //view.DataTable().page.info().page;
+        
         var id = $(this).attr('data-Id');
         var url = "/ProjectSheet/Edit/" + id;
+        if (pageInfo > 0 && (params.dateType == "" || params.from == "" || params.to == "" || params.projectNo == "" || params.currentStationIds == "" || params.keyword=="" || params.truckModelIds == "")) {
+            url = url + "?pageNumber=" + parseInt(pageInfo);
+        }
         window.location.href = url;
     },
     fnConfirmDelete = function (e) {
@@ -732,6 +754,15 @@ window.app.projectSheet = (function ($) {
             url: "/ProjectSheet/CheckIfProjectClosed?projectId=" + projectId
         });
 
+    },
+    getParameterByName = function (name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+        results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
     },
     errorBox = function (message) {
         $('#error-box .mb-content').empty();
