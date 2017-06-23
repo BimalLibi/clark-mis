@@ -594,7 +594,7 @@ window.app.projectSheet = (function ($) {
         
         var id = $(this).attr('data-Id');
         var url = "/ProjectSheet/Edit/" + id;
-        if (pageInfo > 0 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword=="" && params.truckModelIds == null) {
+        if (pageInfo > 1 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword=="" && params.truckModelIds == null) {
             url = url + "?pageNumber=" + parseInt(pageInfo);
         }
         window.location.href = url;

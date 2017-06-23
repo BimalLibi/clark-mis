@@ -63,7 +63,7 @@ window.app.ProjectSheetCreate = (function ($) {
       
             var page = getPageNumberOfPreviousPage();
             var url = "/ProjectSheet";
-            if (page > 0) {
+            if (page > 1) {
                 url = "/ProjectSheet?pageNumber=" + parseInt(page);
             }
             window.location = url;
@@ -79,7 +79,7 @@ window.app.ProjectSheetCreate = (function ($) {
             e.preventDefault();
             var page = getPageNumberOfPreviousPage();
             var url = "/ProjectSheet";
-            if (page > 0) {
+            if (page > 1) {
                 
                 url = "/ProjectSheet?pageNumber=" + parseInt(page);
             }
@@ -88,13 +88,13 @@ window.app.ProjectSheetCreate = (function ($) {
 
     },
     getPageNumberOfPreviousPage = function () {
-        var page = 0;
+        var page = 1;
         if (/[?&]pageNumber=/.test(location.search)) {
             page =parseInt(getParameterByName("pageNumber"));
         }
 
         if (page == undefined || page == "") {
-            page = 0;
+            page = 1;
         }
         return page;
     },
