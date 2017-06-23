@@ -598,6 +598,12 @@ window.app.projectSheet = (function ($) {
             url = url + "?pageNumber=" + parseInt(pageInfo);
         }
         window.location.href = url;
+        /*var width = $(window).width();
+        var height = $(window).height() - 120;
+        var top = $(window).height() / 2;
+        var left = $(window).width() / 2;
+        var _options="scrollbars=yes,resizable=yes,top="+top+",left="+left+",width=" + width +",height="+height +"";
+        window.open(url, "", _options);*/
     },
     fnConfirmDelete = function (e) {
         e.preventDefault();
