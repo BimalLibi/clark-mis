@@ -597,13 +597,13 @@ window.app.projectSheet = (function ($) {
         if (pageInfo > 1 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword=="" && params.truckModelIds == null) {
             url = url + "?pageNumber=" + parseInt(pageInfo);
         }
-        window.location.href = url;
-        /*var width = $(window).width();
+        //window.location.href = url;
+        var width = $(window).width();
         var height = $(window).height() - 120;
         var top = $(window).height() / 2;
         var left = $(window).width() / 2;
         var _options="scrollbars=yes,resizable=yes,top="+top+",left="+left+",width=" + width +",height="+height +"";
-        window.open(url, "", _options);*/
+        window.open(url, "", _options);
     },
     fnConfirmDelete = function (e) {
         e.preventDefault();
