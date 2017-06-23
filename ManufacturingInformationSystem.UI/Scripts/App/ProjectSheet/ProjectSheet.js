@@ -355,7 +355,7 @@ window.app.projectSheet = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        var button = '<a class="dropdown-item btnTruckModelEdit" data-Id="' + data + '" title="Edit">Edit</a>';
+                        var button = '<a class="dropdown-item btnTruckModelEdit" href="/ProjectSheet/Edit/'+data +'" data-Id="' + data + '" title="Edit">Edit</a>';
                         button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a>';
                         button += '<a class=" dropdown-item btnSync" data-Id="' + data + '" title="sync project">Sync</a>';
 
