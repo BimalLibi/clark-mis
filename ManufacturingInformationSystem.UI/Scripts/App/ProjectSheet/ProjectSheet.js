@@ -327,9 +327,12 @@ window.app.projectSheet = (function ($) {
     },
     refreshGrid = function (obj) {
         if (/[?&]pageNumber=/.test(location.search)) {
-            defaultPage = parseInt(getParameterByName("pageNumber"));
+            if (parseInt(getParameterByName("pageNumber")) == 1) {
+                defaultPage = 0;
+            } else {
+                defaultPage = parseInt(getParameterByName("pageNumber")-1) * 10;
+            }
         }
-
         var table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
@@ -560,6 +563,8 @@ window.app.projectSheet = (function ($) {
             //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
             //}
         });
+
+        
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
             var regex = /\<(.*?)/;
