@@ -399,19 +399,19 @@ window.app.projectSheet = (function ($) {
                 {
                     "mData": 'SequenceNumber',
                     "aTargets": [2],
-                    "bSortable": false,
+                    "bSortable": true,
                     "bSearchable": false
                 },
                 {
                     "mData": 'ProjectNumber',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [3]
                 },
                 {
                     "mData": 'SerialNumber',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [4]
                 },
                  {
@@ -423,55 +423,55 @@ window.app.projectSheet = (function ($) {
                 {
                     "mData": 'ActualSetDate',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [6]
                 },
                  {
                      "mData": 'PlannedOfflineDate',
                      "aTargets": [7],
-                     "bSortable": false,
+                     "bSortable": true,
                      "bSearchable": false
                  },
                 {
                     "mData": 'ActualOfflineDate',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [8]
                 },
                 {
                     "mData": 'ProductionCompleteDate',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [9]
                 },
                  {
                      "mData": 'ProjectCloseDate',
                      "bSearchable": false,
-                     "bSortable": false,
+                     "bSortable": true,
                      "aTargets": [10]
                  },
                 {
                     "mData": 'PromiseDate',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [11]
                 },
                  {
                      "mData": 'TruckModel',
                      "bSearchable": false,
-                     "bSortable": false,
+                     "bSortable": true,
                      "aTargets": [12]
                  },
                 {
                     "mData": 'SOLDFS',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [13]
                 },
                  {
                      "mData": 'EstimatedCost',
                      "bSearchable": false,
-                     "bSortable": false,
+                     "bSortable": true,
                      "aTargets": [14],
                      "mRender": function (data, type, full) {
                          var dd = "";
@@ -491,43 +491,43 @@ window.app.projectSheet = (function ($) {
                 {
                     "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [15]
                 },
                 {
                     "mData": 'JobCard',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [16]
                 },
                 {
                     "mData": 'BarcodeNumber',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [17]
                 },
                 {
                     "mData": 'CurrentStation',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [18]
                 },
                 {
                     "mData": 'CurrentStationDate',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [19]
                 },
                 {
                     "mData": 'Notes',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [20]
                 },
                 {
                     "mData": 'MFGNotes',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [21]
                 }
             ],

@@ -107,25 +107,62 @@ window.app.Scan = (function ($) {
         } else if (steps == 'stationBarcode') {
             var stationBarcode = $('#stationBarcode').val();
             var projectNumber = $('#projectBarcode').val();
+
+
+
             $.get('/Scan/CheckAppropriateBarCode', { barCode: stationBarcode, projectNumber: projectNumber }, function (response) {
                 if (response.success) {
                     //$('.scanned-station').find('.detail-value').text("");
                     //$('.scanned-station').find('.detail-value').text(response.stationName);
-                    $("#table-list tbody").append('<tr><div class="detail"><td><span class="label">Current Station:</span></td><td><span class="detail-value">' + response.stationName + '</span></td></div></tr><tr class="transparent-part"></tr>');
-                    $(document).find("#stepH1").hide();
-                    $(document).find("#stepH2").hide();
-                    $(document).find("#stepH3").show();
 
-                    $(document).find('div [id="step1"]').hide();
-                    $(document).find('div [id="step2"]').hide();
-                    $(document).find('div [id="step3"]').show();
-                    $input = $('#projectNumber');
-                    steps = 'projectNumber';
-                    $(document).trigger("attachKeyDownEvent");
-                    initUI();
-                    $('.number').focus();
 
-                    pageIdleInterval();
+                    $.ajax({
+                        type: "Get",
+                        url: "/Scan/CheckIfScanAtSameStation",
+                        data: { stationBarcode: stationBarcode, projectBarcode: projectNumber }
+                    }).done(function (response) {
+                        if (response.success) {
+                            $("#table-list tbody").append('<tr><div class="detail"><td><span class="label">Current Station:</span></td><td><span class="detail-value">' + response.stationName + '</span></td></div></tr><tr class="transparent-part"></tr>');
+                            $(document).find("#stepH1").hide();
+                            $(document).find("#stepH2").hide();
+                            $(document).find("#stepH3").show();
+
+                            $(document).find('div [id="step1"]').hide();
+                            $(document).find('div [id="step2"]').hide();
+                            $(document).find('div [id="step3"]').show();
+                            $input = $('#projectNumber');
+                            steps = 'projectNumber';
+                            $(document).trigger("attachKeyDownEvent");
+                            initUI();
+                            $('.number').focus();
+
+                            pageIdleInterval();
+                        } else {
+                            var _assembleyLine = stationBarcode.split('-')[0];
+                            var message = "You cannot scan this project at " + _assembleyLine.toUpperCase() + " Line station.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                            //var message = "You cannot scan this project this project at this station.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                            clearTimeout(typingScreeningTimer);
+                            swal({
+                                html: message,
+                                timer: 9000,
+                                showConfirmButton: false
+                            });
+                            pageIdleInterval();
+
+                            return;
+                        }
+                    }).fail(function (response) {
+                        var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                        clearTimeout(typingScreeningTimer);
+                        swal({
+                            html: message,
+                            timer: 9000,
+                            showConfirmButton: false
+                        });
+                        pageIdleInterval();
+                    });
+
+              
                 } else {
                     var message = "Station Barcode doesn't exist.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     clearTimeout(typingScreeningTimer);
@@ -148,6 +185,7 @@ window.app.Scan = (function ($) {
             });
         }
     },
+
     pageIdleInterval = function () {
 
         clearTimeout(typingScreeningTimer);

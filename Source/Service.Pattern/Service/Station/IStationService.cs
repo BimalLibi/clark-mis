@@ -19,5 +19,7 @@ namespace Service.Pattern.Service
         ValidationDTO Edit(Station entity);
         ValidationDTO Create(Station entity);
         ValidationDTO Delete(Guid id);
+
+        bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
     }
 }

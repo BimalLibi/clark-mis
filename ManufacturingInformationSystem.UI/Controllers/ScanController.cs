@@ -103,6 +103,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult CheckIfScanAtSameStation(string stationBarcode, string projectBarcode)
+        {
+            var result = _stationService.checkIfScanAtSameStation(projectBarcode, stationBarcode);
+            return Json(new { success = result }, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPost]
         public JsonResult SubmitScan(string barCode, string projectNumber, string passCode)
         {

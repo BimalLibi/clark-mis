@@ -178,20 +178,273 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
 
-            Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
-                sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
-                );
-
-            //var sortDirection = Request["sSortDir_0"];
-            if (sortDirection == "asc")
+            if (sortColumnIndex == 2)//sequence number
             {
-                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x=>x.SequenceNumber).AsQueryable();
-            }
-            else
-            {
-                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
+                Expression<Func<ProjectSheet,int>> orderingFunction = (c =>c.SequenceNumber);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
             }
 
+            else if (sortColumnIndex == 3)//ProjectNumber
+            {
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.ProjectNumber);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+
+            else if (sortColumnIndex == 4)//SerialNumber
+            {
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.SerialNumber);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+
+            else if (sortColumnIndex == 6)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ActualSetDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 7)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.PlannedOfflineDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 8)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ActualOfflineDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 9)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ProductionCompleteDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 10)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ProjectCloseDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 11)
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.PromiseDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 12)
+            {
+                Expression<Func<ProjectSheet, TruckModel>> orderingFunction = (c => c.TruckModel);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 13)
+            {
+                Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.SOLDFS);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 14)
+            {
+                Expression<Func<ProjectSheet, decimal>> orderingFunction = (c => c.EstimatedCost);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 15)
+            {
+                Expression<Func<ProjectSheet, ProductionOrdersStatus>> orderingFunction = (c => c.ProductionOrdersStatus);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 16)
+            {
+                Expression<Func<ProjectSheet, JobCard>> orderingFunction = (c => c.JobCard);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 17)
+            {
+                Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.BarcodeNumber);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 18)
+            {
+                Expression<Func<ProjectSheet, Station>> orderingFunction = (c => c.CurrentStation);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 19)
+            {
+                Expression<Func<ProjectSheet,DateTime?>> orderingFunction = (c => c.CurrentStationDate);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 20)
+            {
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.Notes);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else if (sortColumnIndex == 21)
+            {
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.MFGNotes);
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
+                }
+            }
+            else //planned set Date default
+            {
+
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
+                    sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
+                    );
+                if (sortDirection == "asc")
+                {
+                   // filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x => x.ActualSetDate ?? DateTime.MinValue);
+                }
+                else
+                {
+                   // filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenByDescending(x => x.ActualSetDate ?? DateTime.MinValue);
+
+                }
+            }
+
+            
+           /* else
+            {
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
+                    sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
+                    );
+
+                //var sortDirection = Request["sSortDir_0"];
+                if (sortDirection == "asc")
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
+                }
+                else
+                {
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
+                }
+            }*/
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
             var result = displayedProjectSheetList.Select(c => new

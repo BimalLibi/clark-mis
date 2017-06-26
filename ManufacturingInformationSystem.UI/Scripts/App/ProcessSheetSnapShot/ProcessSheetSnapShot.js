@@ -1083,7 +1083,7 @@
             function renderSetGoalsElement() {
                 var startIndex = pageSize * (pageIndex - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
+                var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1, parseInt);//.sortBy('plannedDate', 1);
                 totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
@@ -1158,7 +1158,7 @@
             function renderOfflineGoalsElement() {
                 var startIndex = pageSize * (pageIndexOffline - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1).sortBy('plannedDate', 1);
+                var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1, parseInt);//.sortBy('plannedDate', 1);
                 totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {

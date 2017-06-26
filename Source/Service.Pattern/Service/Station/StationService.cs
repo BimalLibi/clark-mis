@@ -80,6 +80,26 @@ namespace Service.Pattern.Service
             return exist;
         }
 
+        public bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode)
+        {
+            try
+            {
+                var ok=true;
+                var _projectAssemblyLine = projectBarcode.Split('-')[0].ToLower();
+                var _station = stationBarcode.Split('-')[0].ToLower();
+
+               if(_projectAssemblyLine != _station){
+                   ok=false;
+               }
+
+               return ok;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
         public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
         {
             //bool exist = false;
