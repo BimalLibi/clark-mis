@@ -302,20 +302,20 @@
                    var arr= this.goals.filter(function (el) {
                         return el["classLine"] == "hvline";
                     });
-                   arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 1, parseInt));//.sortBy('plannedDate', 1));
+                   arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                    return arr;
                 },
                 lvlineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "lvline";
                     });
-                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 1, parseInt));//.sortBy('plannedDate', 1));
+                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                 },
                 class3lineGoals: function () {
                     var arr= this.goals.filter(function (el) {
                         return el["classLine"] == "class3line";
                     });
-                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 1, parseInt));//.sortBy('plannedDate', 1));
+                    return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                 },
                 hvlineVariance: function () {
                     return parseInt(this.achievedGoals.hvline.actual * 100 / this.achievedGoals.hvline.runrate);
@@ -334,7 +334,7 @@
                     console.log(this.achieviedGoals)
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
-                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
+                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));                   
 
                     return;
                 }
@@ -613,7 +613,7 @@
     function renderSetGoalsElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
-        var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1,parseInt);//.sortBy('plannedDate', 1);
+        var setGoalsLocal = setGoals.sortBy('sequenceNumber', 0,parseInt);//.sortBy('plannedDate', 1);
         totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
         if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
@@ -687,7 +687,7 @@
     function renderOfflineGoalsElement() {
         var startIndex = pageSize * (pageIndexOffline - 1);
         var endIndex = startIndex + pageSize - 1;
-        var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1, parseInt);//.sortBy('plannedDate', 1);
+        var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 0, parseInt);//.sortBy('plannedDate', 1);
         totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
         if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
@@ -848,8 +848,8 @@
     $(function () {
 
         loadAllGoals().then(function () {
-            setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 1, parseInt), "Set Station");
-            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 1, parseInt), "Offline Station");
+            setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station");
+            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station");
 
 
             initializeLineDataSource(setGoalsApp, pageSize);

@@ -574,7 +574,16 @@
                 }
             },
             methods: {
-                organize: organize
+                organize: organize,
+                refreshRunRate: function (_obj) {
+             
+                    console.log(this.achieviedGoals)
+                    _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
+                    _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
+                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
+
+                    return;
+                }
             },
             watch: {
                 goals: function (val) {
@@ -963,6 +972,16 @@
 
             var setClass3LineTotalsApp = createVueInstance("#set-class3line-totals", setGoals, "Set Station");
             initializeLineDataSource(setClass3LineTotalsApp, pageSize);
+
+            setInterval(function () {
+                offlineHvLineTotalsApp.$options.methods.refreshRunRate(offlineHvLineTotalsApp);
+                offlineLvLineTotalsApp.$options.methods.refreshRunRate(offlineLvLineTotalsApp);
+                offlineClass3LineTotalsApp.$options.methods.refreshRunRate(offlineClass3LineTotalsApp);
+
+                setHvLineTotalsApp.$options.methods.refreshRunRate(setHvLineTotalsApp);
+                setLvLineTotalsApp.$options.methods.refreshRunRate(setLvLineTotalsApp);
+                setClass3LineTotalsApp.$options.methods.refreshRunRate(setClass3LineTotalsApp);
+            }, _intervalTime);
             
             var monthGoalsApp = new Vue({
                 el: "#monthly-goals",
@@ -1083,7 +1102,7 @@
             function renderSetGoalsElement() {
                 var startIndex = pageSize * (pageIndex - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = setGoals.sortBy('sequenceNumber', 1, parseInt);//.sortBy('plannedDate', 1);
+                var setGoalsLocal = setGoals.sortBy('sequenceNumber', 0, parseInt);//.sortBy('plannedDate', 1);
                 totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
@@ -1158,7 +1177,7 @@
             function renderOfflineGoalsElement() {
                 var startIndex = pageSize * (pageIndexOffline - 1);
                 var endIndex = startIndex + pageSize - 1;
-                var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 1, parseInt);//.sortBy('plannedDate', 1);
+                var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 0, parseInt);//.sortBy('plannedDate', 1);
                 totalPagesOffline = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
                 if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPagesOffline) {
