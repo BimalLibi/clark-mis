@@ -415,15 +415,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
                     sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
                     );
+                
                 if (sortDirection == "asc")
                 {
                    // filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
-                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x => x.ActualSetDate ?? DateTime.MinValue);
+                    //filteredProjectSheetList = filteredProjectSheetList.OrderBy(x=>x.PlannedSetDate !=null).ThenBy(x => x.ActualSetDate ?? DateTime.MinValue);
+
+                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.ActualSetDate ?? DateTime.MinValue)
+                                                                      .ThenBy(x => x.PlannedSetDate == null)
+                                                                      .ThenBy(x => x.PlannedSetDate);
                 }
                 else
                 {
                    // filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
-                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenByDescending(x => x.ActualSetDate ?? DateTime.MinValue);
+                   // filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenByDescending(x => x.ActualSetDate ?? DateTime.MinValue);
+
+
+                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.ActualSetDate ?? DateTime.MaxValue)
+                                                                       .ThenByDescending(x => x.PlannedSetDate == null)
+                                                                       .ThenByDescending(x => x.PlannedSetDate);
+                                                                       
 
                 }
             }
