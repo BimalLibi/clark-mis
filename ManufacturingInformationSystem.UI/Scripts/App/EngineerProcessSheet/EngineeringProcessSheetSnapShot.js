@@ -239,6 +239,38 @@
         }
     });
 
+   /* function refreshAt(hours, minutes, seconds) {
+        var now = new Date();
+        var then = new Date();
+        if (now.getHours() < 12) {
+            if (now.getHours() > hours ||
+               (now.getHours() == hours && now.getMinutes() > minutes) ||
+                now.getHours() == hours && now.getMinutes() == minutes && now.getSeconds() >= seconds) {
+                then.setDate(now.getDate() + 1);
+            }
+            then.setHours(hours);
+            then.setMinutes(minutes);
+            then.setSeconds(seconds);
+
+            var timeout = (then.getTime() - now.getTime());
+            setTimeout(function () {
+                window.location.reload(true);
+            }, timeout);
+        }
+    }
+
+    refreshAt(1, 0, 0);
+    refreshAt(6, 0, 0);*/
+
+    setInterval(function () {
+        var now = new Date();
+        if (now.getHours() < 12) {
+            if ((now.getHours() == 6 && now.getMinutes() == 0 && now.getSeconds() == 0) || (now.getHours() == 1 && now.getMinutes() == 0 && now.getSeconds() == 0)) {
+                window.location.reload(true);
+            }
+        }
+    }, 1000);
+
     function createVueInstance(el, goalsSource,station) {
         var app = new Vue({
             el: el,
@@ -330,12 +362,11 @@
             methods: {
                 organize: organize,
                 refreshRunRate: function (_obj) {
-             
-                    console.log(this.achieviedGoals)
+                        
+                    console.log(_obj)
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
-                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));                   
-
+                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));                  
                     return;
                 }
             },
