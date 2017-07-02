@@ -19,6 +19,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml;
 using System.Globalization;
+using ManufacturingInformationSystem.UI.HubCollection;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -34,6 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProcessingStageService _processStageService;
         private readonly ITruckModelCategoryService _truckModelCategoryService;
+        private MessageNotification notificationService;
 
         public ProjectSheetController(IAuthenticationHelper authenticationHelper,
             IProjectSheetService projectSheetService,
@@ -55,6 +57,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _projectSheetScheduleService = projectSheetScheduleService;
             _processStageService = processStageService;
             _truckModelCategoryService = truckModelCategoryService;
+            this.notificationService = MessageNotification.Instance;
         }
 
         #region ProjectSheet
@@ -604,12 +607,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (sequence == 0)
             {
-                var isProjectSet = _projectSheetService.GetById(id).ActualSetDate;
+                var _project = _projectSheetService.GetById(id);
+                var isProjectSet = _project.ActualSetDate;
                 if (isProjectSet == null)
                 {
                     var obj = _projectSheetService.SetSequenceOrder(id, sequence);
                     if (obj)
                     {
+                        //, processStageId);
+                       // result.Data = data.ProjectNumber;
+                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                        notificationService.broadcastProjectUnScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals);
+                        notificationService.broadcastProjectUnScheduled("Offline Station",_project.ProjectNumber, monthlyOfflineGoals);
                         return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
                     }
                     else
@@ -619,7 +628,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                    return Json(new { success = false, message = "Cannot reset sequence number.Project already scanned at Set Station" }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, message = "Cannot reset sequence number. Project already scanned at different station" }, JsonRequestBehavior.AllowGet);
                 }
                 //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
