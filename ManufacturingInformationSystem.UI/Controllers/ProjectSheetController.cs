@@ -604,7 +604,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (sequence == 0)
             {
-                return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+                var isProjectSet = _projectSheetService.GetById(id).ActualSetDate;
+                if (isProjectSet == null)
+                {
+                    var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                    if (obj)
+                    {
+                        return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                    }       
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Cannot reset sequence number.Project already scanned at Set Station" }, JsonRequestBehavior.AllowGet);
+                }
+                //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
             }
 
             var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();

@@ -92,6 +92,15 @@ namespace Service.Pattern.Service
 
                 _projectSheetRepository.Update(objProjectSheet);
 
+                if (sequenceOrder == 0)
+                {
+                    var _projectSchedules = _projectSheetScheduleRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == id);
+                    _projectSchedules.IsDisplayed = false;
+                    _projectSchedules.ModifiedBy = loggedInUser;
+                    _projectSchedules.ModifiedDate = DateTime.Now;
+                    _projectSheetScheduleRepository.Update(_projectSchedules);
+                }
+
                 exist = _unitOfWork.Commit();
 
                 return exist;
@@ -190,7 +199,7 @@ namespace Service.Pattern.Service
                     }
                     else
                     {
-                        _notImportedProject.Add(string.Format("Truck Model : {0} not found for the project : {1}",item.TruckModel,item.ProjectNumber));
+                        _notImportedProject.Add(string.Format("Truck Model : {0} not found for the project : {1}", item.TruckModel, item.ProjectNumber));
                     }
                 }
 
@@ -418,7 +427,7 @@ namespace Service.Pattern.Service
 
         public bool IsProjectClosed(Guid projectId)
         {
-            var status= _projectSheetRepository.TableAsNoTracking.Where(x => x.Id == projectId && x.CurrentStation.ProcessingStage.Name=="Closed Station").Any();
+            var status = _projectSheetRepository.TableAsNoTracking.Where(x => x.Id == projectId && x.CurrentStation.ProcessingStage.Name == "Closed Station").Any();
             return status;
         }
 
@@ -564,8 +573,8 @@ namespace Service.Pattern.Service
             try
             {
                 var _allStage = _processStageRepo.TableAsNoTracking;
-                var setStationId = _allStage.FirstOrDefault(x => x.Name == "Set Station").Id;
-                var setStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Set Station").SequenceNumber;
+               // var setStationId = _allStage.FirstOrDefault(x => x.Name == "Set Station").Id;
+               // var setStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Set Station").SequenceNumber;
                 var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _allStage.Where(x => x.Name != "Closed Station")
                          select new StationDTO()
@@ -598,9 +607,9 @@ namespace Service.Pattern.Service
                                  plannedDate = (DateTime?)pss.ProjectSheet.PlannedSetDate ?? null,
                                  currentStation = j.Station.ProcessingStage.Name,
                                  projectNumber = pss.ProjectSheet.ProjectNumber,
-                                 isDisplayed=pss.IsDisplayed,
-                                 actualSetDate=(DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
-                                 actualOfflineDate=(DateTime?)pss.ProjectSheet.ActualOfflineDate??null,
+                                 isDisplayed = pss.IsDisplayed,
+                                 actualSetDate = (DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
+                                 actualOfflineDate = (DateTime?)pss.ProjectSheet.ActualOfflineDate ?? null,
                                  stations =
                                  (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
                                  {
@@ -653,8 +662,8 @@ namespace Service.Pattern.Service
             try
             {
                 var _allStage = _processStageRepo.TableAsNoTracking;
-                var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
-                var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
+               // var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
+              //  var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
                 var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Closed Station")
 
@@ -738,12 +747,12 @@ namespace Service.Pattern.Service
 
 
             data.Add(new MonthlyProjectGoals()
-                {
-                    className = "class3line",
-                    planned = 0,
-                    completed = 0,
-                    left = 0
-                }
+            {
+                className = "class3line",
+                planned = 0,
+                completed = 0,
+                left = 0
+            }
             );
 
             var lastProcessingStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
@@ -943,7 +952,7 @@ namespace Service.Pattern.Service
                 var sb = new StringBuilder();
 
                 var toDate = System.Configuration.ConfigurationManager.AppSettings["ExcelMigrateToDate"].ToString();
-                
+
                 foreach (var sheetName in sheetNameArr)
                 {
                     IEnumerable<ProjectSheetDTO> _list = null;
@@ -1045,7 +1054,7 @@ namespace Service.Pattern.Service
                             {
                                 _projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
                                 _projectSheet.CurrentStationDate = _projectSheet.ProjectCloseDate.Value;
-                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");                                
+                                _projectSheet.CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
                                 entity.IsDisplayed = false;
                                 currentStage = "Closed Station";
                             }
@@ -1117,7 +1126,7 @@ namespace Service.Pattern.Service
                                     var CurrentStationId = this.GetCurrentStationId(sheetName, "Closed Station");
                                     currentStage = "Closed Station";
                                     this.SaveScanLog(_projectSheet.Id, currentStage, _authenticationHelper.LoggedInUserID, CurrentStationId, _projectSheet.ProjectCloseDate.Value);
-                                }                                
+                                }
                             }
                             if (!_unitOfWork.Commit())
                             {

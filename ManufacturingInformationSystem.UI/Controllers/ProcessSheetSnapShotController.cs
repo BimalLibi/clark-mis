@@ -1,4 +1,5 @@
-﻿using Repository.Pattern.Infrastructure.Core;
+﻿using Newtonsoft.Json;
+using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
@@ -107,6 +108,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
+
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "PlannedSetGoalsException-" + DateTime.Now.Ticks + ".txt",ex.ToString());
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -134,6 +138,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "PlannedOfflineGoalsException-" + DateTime.Now.Ticks + ".txt", ex.ToString());
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -162,6 +168,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
              catch (Exception ex)
             {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "PlannedOfflineGoalsException-" + DateTime.Now.Ticks + ".txt", ex.ToString());
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
