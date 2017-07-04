@@ -265,7 +265,7 @@
     setInterval(function () {
         var now = new Date();
         if (now.getHours() < 12) {
-            if ((now.getHours() == 6 && now.getMinutes() == 0 && now.getSeconds() == 0) || (now.getHours() == 1 && now.getMinutes() == 0 && now.getSeconds() == 0)) {
+            if ((now.getHours() == 1 && now.getMinutes() == 0 && now.getSeconds() == 0) || (now.getHours() == 2 && now.getMinutes() == 35 && now.getSeconds() == 0)) {
                 window.location.reload(true);
             }
         }
