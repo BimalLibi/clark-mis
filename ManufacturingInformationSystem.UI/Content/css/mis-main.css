@@ -618,40 +618,40 @@ header h1 {
     list-style: none;
 }
 
-.listing-wrapper ul li {
-    min-height: 50px;
-    width: 100%;
-    display: block;
-    padding: 10px 15px 10px 24px;
-    border-bottom: 4px solid rgb(140, 139, 139);
-    border-top: 4px solid rgb(255, 255, 255);
-    background: rgb(235,235,236);
-    background: -moz-linear-gradient(top, rgb(235,235,236) 0%, rgb(176,176,177) 100%);
-    background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
-    background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
-    color: rgb(11, 11, 11);
-    font-size: 14px;
-    font-weight: 700;
-}
+    .listing-wrapper ul li {
+        min-height: 50px;
+        width: 100%;
+        display: block;
+        padding: 10px 15px 10px 24px;
+        border-bottom: 4px solid rgb(140, 139, 139);
+        border-top: 4px solid rgb(255, 255, 255);
+        background: rgb(235,235,236);
+        background: -moz-linear-gradient(top, rgb(235,235,236) 0%, rgb(176,176,177) 100%);
+        background: -webkit-linear-gradient(top, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+        background: linear-gradient(to bottom, rgb(235,235,236) 0%,rgb(176,176,177) 100%);
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ebebec', endColorstr='#b0b0b1',GradientType=0 );
+        color: rgb(11, 11, 11);
+        font-size: 14px;
+        font-weight: 700;
+    }
 
-.listing-wrapper ul li:first-child {
-    border-top: none;
-}
+        .listing-wrapper ul li:first-child {
+            border-top: none;
+        }
 
-.listing-wrapper ul li:last-child {
-    border-bottom: none;
-}
+        .listing-wrapper ul li:last-child {
+            border-bottom: none;
+        }
 
-.listing-wrapper ul li span {
-    display: inline-block;
-    vertical-align: middle;
-    /*line-height: 20px;*/
-}
+        .listing-wrapper ul li span {
+            display: inline-block;
+            vertical-align: middle;
+            /*line-height: 20px;*/
+        }
 
-.listing-wrapper ul li > span {
-    width: 70%;
-}
+        .listing-wrapper ul li > span {
+            width: 70%;
+        }
 
 @media (min-width: 768px) {
     .listing-wrapper ul li span {
@@ -1484,9 +1484,9 @@ table.table2 {
         border-radius: 0 5px 5px 0;
     }
 
-.table2 td.no-records {
-    border-radius: 5px;
-}
+    .table2 td.no-records {
+        border-radius: 5px;
+    }
 /*for radius*/
 .table2 #table-list-role thead,
 #table-list thead,
@@ -1507,46 +1507,46 @@ table tbody {
 
 
 
-/*for the text on td*/
-.table2 table.table tbody tr td {
-    position: relative;
-    padding: 13px 20px 13px 20px;
-    text-align: left;
-    border-left: 1px solid rgba(250,250,250,0.2);
-}
+    /*for the text on td*/
+    .table2 table.table tbody tr td {
+        position: relative;
+        padding: 13px 20px 13px 20px;
+        text-align: left;
+        border-left: 1px solid rgba(250,250,250,0.2);
+    }
 
-.table2 table.table tbody tr td:first-child {
-    border-left: 0 none;
-}
+        .table2 table.table tbody tr td:first-child {
+            border-left: 0 none;
+        }
 
-.table2 table.table tbody tr td::after {
-    content: "";
-    height: 94%;
-    width: 1px;
-    position: absolute;
-    right: -1px;
-    top: 0;
-    box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
-}
+        .table2 table.table tbody tr td::after {
+            content: "";
+            height: 94%;
+            width: 1px;
+            position: absolute;
+            right: -1px;
+            top: 0;
+            box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+        }
 
-.table2 table.table tbody tr td:last-child::after {
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
-}
+        .table2 table.table tbody tr td:last-child::after {
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+        }
 
 .td-pdf-link {
     padding: 20px !important;
     border-radius: 5px !important;
 }
 
-.td-pdf-link a i {
-    margin: 0 5px 0 0;
-    color: rgb(255, 0, 0);
-}
+    .td-pdf-link a i {
+        margin: 0 5px 0 0;
+        color: rgb(255, 0, 0);
+    }
 
-.td-pdf-link a:hover {
-    color: rgb(36, 154, 223);
-    cursor: pointer;
-}
+    .td-pdf-link a:hover {
+        color: rgb(36, 154, 223);
+        cursor: pointer;
+    }
 
 @media(max-width: 1365px) {
     table.gradient {
@@ -2185,24 +2185,160 @@ position:fixed;
     top: 100px;
 }
 
-.button-wrapper .pagination-Popup .prev,
-.button-wrapper .pagination-Popup .next {
-    display: inline-block;
-    margin: 0 20px;
-    cursor:pointer;
+    .button-wrapper .pagination-Popup .prev,
+    .button-wrapper .pagination-Popup .next {
+        display: inline-block;
+        margin: 0 20px;
+        cursor: pointer;
+    }
+
+        .button-wrapper .pagination-Popup .prev button,
+        .button-wrapper .pagination-Popup .next button {
+            padding: 10px;
+            border: 2px solid #fff;
+            background-color: #777;
+            border-radius: 30px;
+            width: 100px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+td.td-pdf-link {
+    padding: 13px 20px 13px 20px !important;
 }
 
-.button-wrapper .pagination-Popup .prev button,
-.button-wrapper .pagination-Popup .next button {
-    padding: 10px;
-    border: 2px solid #fff;
-    background-color: #777;
-    border-radius: 30px;
-    width: 100px;
-    color: #fff;
+
+/* =============== Start Keypad in Search page =============== */
+.dialpad .number {
+    position: relative;
+    z-index: 2;
+    padding: 15px 20px;
+    color: #4d4d4d;
+    font-weight: 300;
+    font-size: 40px;
+    background: #fff;
+    height: 78px;
+}
+
+.dialpad .dials {
+    margin: -1px 0 0 -1px;
+    background: #1d1918;
     cursor: pointer;
 }
 
-td.td-pdf-link{
-    padding: 13px 20px 13px 20px !important;
+    .dialpad .dials .digits {
+        float: left;
+        width: 33.33%;
+    }
+
+        .dialpad .dials .digits p {
+            font-weight: 600;
+            padding: 15px 25px;
+            border-top: 1px solid #4d4d4d;
+            border-right: 1px solid #000;
+            border-bottom: 1px solid #000;
+            border-left: 1px solid #4d4d4d;
+        }
+
+.compact .dials .digits p {
+    padding: 25px 15px;
 }
+
+    .compact .dials .digits p strong {
+        font-size: 30px;
+    }
+
+.dialpad .dials .digits p strong {
+    font-size: 50px;
+    margin-right: 8px;
+    color: #fff;
+}
+
+.compact .dials .digits p sup {
+    text-transform: uppercase;
+    color: #c1c1c1;
+}
+
+.compact .dials .pad-action {
+    background: #093;
+}
+/* ---------------------------------------------------- */
+
+.content-box .form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(85, 85, 85);
+    color: rgb(242, 242, 242);
+    font-size: 45px;
+    text-align: right;
+    padding: 10px 20px;
+    height: 120px;
+}
+
+#step3 input {
+    background-color: rgb(119, 119, 119);
+    border: 1px solid #4d4d4d;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
+    width: 100%;
+    color: #fff;
+}
+
+.compact .dials .digits p {
+    text-align: center;
+    padding: 15px 5px;
+}
+
+.keypad-wrapper {
+    width: 200px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.dialpad .number {
+    height: 50px;
+    font-size: 20px;
+}
+
+.dialpad .dials {
+    margin: -1px 0 0 0;
+}
+
+.dialpad li.digits {
+    background-color: #222;
+}
+
+.compact .dials .digits p strong {
+    font-size: 18px;
+    margin-right: 0;
+}
+
+.compact .dials .digits p sup {
+    font-size: 12px;
+}
+
+.compact .dials .digits p strong i {
+    display: block;
+    margin: 0 0 10px;
+}
+
+@media(min-width: 1024px) {
+    .search-wrapper {
+        width: 960px;
+        margin: 100px auto 0;
+    }
+    .project-search-wrap {
+        width: 75%;
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .number-pad-wrapper {
+        width: 20%;
+        display: inline-block;
+        padding: 0 0 0 4.4%;
+        vertical-align: top;
+    }
+}
+/* =============== End Keypad in Search page =============== */
