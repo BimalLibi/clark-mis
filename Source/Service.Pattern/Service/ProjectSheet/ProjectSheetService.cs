@@ -95,10 +95,13 @@ namespace Service.Pattern.Service
                 if (sequenceOrder == 0)
                 {
                     var _projectSchedules = _projectSheetScheduleRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == id);
-                    _projectSchedules.IsDisplayed = false;
-                    _projectSchedules.ModifiedBy = loggedInUser;
-                    _projectSchedules.ModifiedDate = DateTime.Now;
-                    _projectSheetScheduleRepository.Update(_projectSchedules);
+                    if (_projectSchedules != null)
+                    {
+                        _projectSchedules.IsDisplayed = false;
+                        _projectSchedules.ModifiedBy = loggedInUser;
+                        _projectSchedules.ModifiedDate = DateTime.Now;
+                        _projectSheetScheduleRepository.Update(_projectSchedules);
+                    }
                 }
 
                 exist = _unitOfWork.Commit();
