@@ -23,5 +23,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false });
             }
         }
+
+        public JsonResult AddRefreshLog(string type,string timeout)
+        {
+            try
+            {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "BrowserRefreshLog-" + DateTime.Now.Ticks + ".txt",JsonConvert.SerializeObject(new {type=type,refreshtime=DateTime.Now,timeout=timeout}) );
+                return Json(new { success = true });
+            }
+            catch (Exception e)
+            {
+                return Json(new { success = false });
+            }
+        }
 	}
 }
