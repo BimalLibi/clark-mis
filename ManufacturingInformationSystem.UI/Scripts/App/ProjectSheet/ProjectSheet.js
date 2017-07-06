@@ -557,7 +557,7 @@ window.app.projectSheet = (function ($) {
                     $(nRow).removeClass('highlight');
                 }
             },
-            "order": [[5, 'desc']]//,
+            "order": [[5, 'asc']]//,
             //"createdRow": function (row, data, index) {
             //    var pageInfo = table.page.info();
             //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
@@ -602,13 +602,7 @@ window.app.projectSheet = (function ($) {
         if (pageInfo > 1 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword=="" && params.truckModelIds == null) {
             url = url + "?pageNumber=" + parseInt(pageInfo);
         }
-        //window.location.href = url;
-        var width = $(window).width();
-        var height = $(window).height() - 120;
-        var top = $(window).height() / 2;
-        var left = $(window).width() / 2;
-        var _options="scrollbars=yes,resizable=yes,top="+top+",left="+left+",width=" + width +",height="+height +"";
-        window.open(url, "", _options);
+        window.location.href = url;
     },
     fnConfirmDelete = function (e) {
         e.preventDefault();
