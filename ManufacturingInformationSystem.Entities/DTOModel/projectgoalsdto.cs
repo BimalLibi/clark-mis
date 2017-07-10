@@ -12,10 +12,13 @@ namespace ManufacturingInformationSystem.Entities.Model
 {
     public class ProjectGoals
     {
+        public Guid projectSheetId { get; set; }
         public string name { get; set; }
         public string classLine { get; set; }
         public string model { get; set; }
         public int sequenceNumber { get; set; }
+        public DateTime? plannedOfflineDate { get; set; }
+        public DateTime? plannedSetDate { get; set; }
         public DateTime? plannedDate { get; set; }
         public string currentStation { get; set; }
         public string projectNumber { get; set; }
@@ -23,7 +26,36 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? actualOfflineDate { get; set; }
         public bool isDisplayed { get; set; }
 
+        public string processStageName{get;set;}
+	    public string status{get;set;}
+	    public string color{get;set;}
+        public int orderNumber { get; set; }
+
         public IEnumerable<StationDTO> stations { get; set; }
+    }
+
+    public class ProjectSetOfflineGoals
+    {
+        public Guid projectSheetId { get; set; }
+        public string name { get; set; }
+        public string classLine { get; set; }
+        public string model { get; set; }
+        public int sequenceNumber { get; set; }
+        public string plannedOfflineDate { get; set; }
+        public string plannedSetDate { get; set; }
+        public string plannedDate { get; set; }
+        public string currentStation { get; set; }
+        public string projectNumber { get; set; }
+        public string actualSetDate { get; set; }
+        public string actualOfflineDate { get; set; }
+        public bool isDisplayed { get; set; }
+
+        public string processStageName { get; set; }
+        public string status { get; set; }
+        public string color { get; set; }
+        public int orderNumber { get; set; }
+
+        public List<StationDTO> stations { get; set; }
     }
 
     public class ProjectGoalsDTO

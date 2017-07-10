@@ -249,5 +249,21 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+
+        public List<ProjectGoals> GetProjectSetAndOfflineGoals()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "Sp_GetPlannedSetAndOfflineDate";
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProjectGoals>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
     }
 }
