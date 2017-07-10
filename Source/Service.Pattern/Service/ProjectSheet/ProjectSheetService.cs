@@ -569,16 +569,15 @@ namespace Service.Pattern.Service
         //}
 
         #endregion
-        public List<ProjectGoals> GetPlannedSetGoals()
+        public List<ProjectSetOfflineGoals> GetPlannedSetGoals()
         {
             //Daily goals achieved is determined by
             //if currentstaion sequence number >=0 set station seqnumber then goal is achieved
             try
             {
+
                 var _allStage = _processStageRepo.TableAsNoTracking;
-               // var setStationId = _allStage.FirstOrDefault(x => x.Name == "Set Station").Id;
-               // var setStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Set Station").SequenceNumber;
-                var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+               // var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _allStage.Where(x => x.Name != "Closed Station")
                          select new StationDTO()
                          {
@@ -586,9 +585,40 @@ namespace Service.Pattern.Service
                              status = "NoAction",
                              color = "",
                              orderNumber = x.SequenceNumber
-                         });
+                         }).ToList();
 
-                var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
+                    .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
+                    {
+                        name = x.FirstOrDefault().name,
+                        classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                        model = x.FirstOrDefault().model,
+                        sequenceNumber = x.FirstOrDefault().sequenceNumber,
+                        plannedDate = x.FirstOrDefault().plannedSetDate.Value.ToString("MM/dd/yyyy") ?? null,
+                        currentStation = x.FirstOrDefault().currentStation,
+                        projectNumber = x.FirstOrDefault().projectNumber,
+                        isDisplayed = x.FirstOrDefault().isDisplayed,
+                        actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                        actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                        stations = (x.Where(y => y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
+                        {
+                            name = st.processStageName,
+                            status = st.status,
+                            color = st.color,
+                            orderNumber = st.orderNumber
+                        }).Concat(
+                                     (from a in c
+                                      where !(x.Select(st => st.processStageName))
+                                       .Contains(a.name)
+                                      select a)
+                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
+                    }).ToList();
+
+
+
+
+
+                /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
                                  (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
                                   group pssL by pssL.ProjectSheetId
@@ -628,6 +658,7 @@ namespace Service.Pattern.Service
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station")
                              }).ToList();
 
+                //var _qq = query.Count();*/
 
                 return query;
             }
@@ -658,7 +689,7 @@ namespace Service.Pattern.Service
             return ok;
         }
 
-        public List<ProjectGoals> GetPlannedOfflineGoals()
+        public List<ProjectSetOfflineGoals> GetPlannedOfflineGoals()
         {
             //Daily goals achieved is determined by
             //if currentstaion sequence number >=0 set offline seqnumber then goal is achieved
@@ -667,7 +698,7 @@ namespace Service.Pattern.Service
                 var _allStage = _processStageRepo.TableAsNoTracking;
                // var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
               //  var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
-                var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                //var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Closed Station")
 
                          select new StationDTO()
@@ -676,9 +707,36 @@ namespace Service.Pattern.Service
                              status = "NoAction",
                              color = "",
                              orderNumber = x.SequenceNumber
-                         });
+                         }).ToList();
 
-                var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
+                    .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
+                    {
+                        name = x.FirstOrDefault().name,
+                        classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                        model = x.FirstOrDefault().model,
+                        sequenceNumber = x.FirstOrDefault().sequenceNumber,
+                        plannedDate = x.FirstOrDefault().plannedOfflineDate.Value.ToString("MM/dd/yyyy") ?? null,
+                        currentStation = x.FirstOrDefault().currentStation,
+                        projectNumber = x.FirstOrDefault().projectNumber,
+                        isDisplayed = x.FirstOrDefault().isDisplayed,
+                        actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                        actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                        stations = (x.Where(y=>y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
+                        {
+                            name = st.processStageName,
+                            status = st.status,
+                            color = st.color,
+                            orderNumber = st.orderNumber
+                        }).Concat(
+                                     (from a in c
+                                      where !(x.Select(st => st.processStageName))
+                                       .Contains(a.name)
+                                      select a)
+                                 )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
+                    }).ToList();
+
+                /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
                                  (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
                                   group pssL by pssL.ProjectSheetId
@@ -718,7 +776,7 @@ namespace Service.Pattern.Service
                                        .Contains(a.name)
                                       select a)
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station")
-                             }).ToList();
+                             }).ToList();*/
                 return query;
             }
             catch (Exception ex)

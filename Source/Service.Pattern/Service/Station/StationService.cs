@@ -299,7 +299,7 @@ namespace Service.Pattern.Service
                                          .Contains(a.name)
                                         select a)
                                    ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
-                    var _goals = new ProjectGoals()
+                    var _goalsSet = new ProjectGoals()
                                {
                                    name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
                                    classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
@@ -315,14 +315,30 @@ namespace Service.Pattern.Service
                                    stations = _obj
                                };
 
+                    var _goalsOffline = new ProjectGoals()
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedOfflineDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
+
 
                     //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                     //{
-                    _plannedSetGoals.Add(_goals);
+                    _plannedSetGoals.Add(_goalsSet);
                     //}
                     //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
                     //{
-                    _plannedOfflineGoals.Add(_goals);
+                    _plannedOfflineGoals.Add(_goalsOffline);
                     //_plannedGoals.Add(_goals);
 
                     //}

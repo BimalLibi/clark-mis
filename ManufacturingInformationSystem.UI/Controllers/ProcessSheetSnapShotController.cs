@@ -89,7 +89,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _projectSheetService.GetPlannedSetGoals().Select(x=> new 
+                var result = _projectSheetService.GetPlannedSetGoals();
+                /*.Select(x=> new 
                              {
                                  name = x.name,
                                  classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
@@ -102,7 +103,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                  actualSetDate =x.actualSetDate!=null?x.actualSetDate.Value.ToString("MM/dd/yyyy"): null,
                                  actualOfflineDate =x.actualOfflineDate!=null?x.actualOfflineDate.Value.ToString("MM/dd/yyyy"):null,
                                  stations =x.stations
-                             }).ToList();
+                             }).ToList();*/
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }
@@ -119,7 +120,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _projectSheetService.GetPlannedOfflineGoals().Select(x => new
+                var result = _projectSheetService.GetPlannedOfflineGoals();
+                /*.Select(x => new
                 {
                     name = x.name,
                     classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
@@ -132,7 +134,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                     actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                     stations = x.stations
-                }).ToList();
+                }).ToList();*/
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
 
             }
