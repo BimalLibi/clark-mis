@@ -12,6 +12,7 @@ window.app.projectSheet = (function ($) {
     var modalSetSequence = $('#SetSequenceModal');
     var detailModal = $('#detailModal');
     var defaultPage = 0;
+    var table;
 
     var onDocumentReady = function () {
         initEvent();
@@ -48,7 +49,8 @@ window.app.projectSheet = (function ($) {
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
             if (!$('#success-box').hasClass('scanLogAndComment-success')) {
-                fnSearch();
+                //fnSearch();
+                table.ajax.reload(null, false);
             } else {
                 $(this).removeClass('scanLogAndComment-success');
                 fnGetScanLogsAndComment();
@@ -333,7 +335,7 @@ window.app.projectSheet = (function ($) {
                 defaultPage = parseInt(getParameterByName("pageNumber")-1) * 10;
             }
         }
-        var table = view.DataTable({
+        table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
@@ -762,9 +764,9 @@ window.app.projectSheet = (function ($) {
     },
     getParameterByName = function (name, url) {
         if (!url) url = window.location.href;
-        name = name.replace(/[\[\]]/g, "\\$&");
+        name = name.toLowerCase().replace(/[\[\]]/g, "\\$&");
         var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-        results = regex.exec(url);
+        results = regex.exec(url.toLowerCase());
         if (!results) return null;
         if (!results[2]) return '';
         return decodeURIComponent(results[2].replace(/\+/g, " "));
