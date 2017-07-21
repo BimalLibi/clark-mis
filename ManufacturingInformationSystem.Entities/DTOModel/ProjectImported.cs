@@ -16,6 +16,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string TruckModel { get; set; }
         public DateTime PlannedStartDate { get; set; }
         public string SRNumber { get; set; }
+
+        public string SerialNumber { get; set; }
         public DateTime PlannedFinishedDate { get; set; }
         public int? SalesOrder { get; set; }
         public  DateTime PromiseDate { get; set; }

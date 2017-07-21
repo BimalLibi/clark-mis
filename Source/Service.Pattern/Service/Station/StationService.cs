@@ -129,6 +129,15 @@ namespace Service.Pattern.Service
                 {
                     model.ActualOfflineDate = DateTime.Now;
                 }
+                else if (processingStage == "Completion Station")
+                {
+                    model.ProductionCompleteDate = DateTime.Now;
+                }
+                else if (processingStage == "Closed Station")
+                {
+                    model.ProjectCloseDate = DateTime.Now;
+                }
+
                 model.CurrentStationId = stationId;
                 model.CurrentStationDate = DateTime.Now;
                 model.ModifiedDate = DateTime.Now;

@@ -761,6 +761,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult DeleteProject(Guid ProjectId)
+        {
+            var _delproject = _projectSheetService.Delete(ProjectId);
+            if (_delproject.Output)
+            {
+                var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                notificationService.broadcastProjectUnScheduled("Set Station", _delproject.Data, monthlyOfflineGoals);
+                notificationService.broadcastProjectUnScheduled("Offline Station", _delproject.Data, monthlyOfflineGoals);
+            }
+            return Json(new {success=_delproject.Output,message=_delproject.Message }, JsonRequestBehavior.AllowGet);
+        }
+
 
         #region Details
 
@@ -1124,6 +1138,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _projectSheetService.CreateProjectSheet(model);
+
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

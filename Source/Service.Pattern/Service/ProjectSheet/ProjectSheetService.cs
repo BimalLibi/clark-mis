@@ -271,6 +271,11 @@ namespace Service.Pattern.Service
                 projectSheetFromMISDB.EstimatedCost = Math.Round(Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString()), 2);
                 projectSheetFromMISDB.SOLDFS = projectSheetFromBAANDB.SOLD_FS;
 
+                if (!string.IsNullOrWhiteSpace(projectSheetFromBAANDB.SerialNumber))
+                {
+                    projectSheetFromMISDB.SerialNumber = projectSheetFromBAANDB.SerialNumber;
+                }
+
                 projectSheetFromMISDB.ModifiedDate = DateTime.Now;
                 projectSheetFromMISDB.ModifiedBy = _authenticationHelper.LoggedInUserID;
                 _projectSheetRepository.Update(projectSheetFromMISDB);
@@ -414,10 +419,39 @@ namespace Service.Pattern.Service
         public ValidationDTO Delete(Guid id)
         {
             var ok = new ValidationDTO();
+           
             try
             {
-                _projectSheetRepository.Delete(id);
-                ok.Output = _unitOfWork.Commit();
+                var _projectNumber = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == id).ProjectNumber;
+                if (!hasProjectScannedAlready(id))
+                {
+                        var projectSheetSchedule = _projectSheetScheduleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == id).ToList();
+                        if (projectSheetSchedule.Any())
+                        {
+                            foreach(var item in projectSheetSchedule){
+                                _projectSheetScheduleRepository.Delete(item.Id);
+                            }
+                        }
+                        _projectSheetRepository.Delete(id);
+                        var __ = _unitOfWork.Commit();
+                        if (__)
+                        {
+                            ok.Output = __;
+                            ok.Message = string.Format("Project : {0} deleted successfully.", _projectNumber);
+                        }
+                        else
+                        {
+                            ok.Output = __;
+                            ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station", _projectNumber);
+                        }
+                    
+                }
+                else
+                {
+                    ok.Message =string.Format("Project {0} cannot be deleted.Project already scanned at different station",_projectNumber);
+                    ok.Output = false;                
+                }
+                ok.Data = _projectNumber;
                 return ok;
             }
             catch (Exception ex)
@@ -426,6 +460,17 @@ namespace Service.Pattern.Service
                 ok.Message = ex.Message;
                 return ok;
             }
+        }
+
+        private bool hasProjectScannedAlready(Guid projectSheetId)
+        {
+            var scanned=false;
+            var _projectSheetScanLog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId);
+            if (_projectSheetScanLog.Any())
+            {
+                scanned = true;
+            }
+            return scanned;
         }
 
         public bool IsProjectClosed(Guid projectId)

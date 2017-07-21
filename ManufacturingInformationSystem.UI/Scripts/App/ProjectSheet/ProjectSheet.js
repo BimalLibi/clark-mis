@@ -12,6 +12,7 @@ window.app.projectSheet = (function ($) {
     var modalSetSequence = $('#SetSequenceModal');
     var detailModal = $('#detailModal');
     var defaultPage = 0;
+    var table;
 
     var onDocumentReady = function () {
         initEvent();
@@ -22,7 +23,7 @@ window.app.projectSheet = (function ($) {
         $(document).on('click', '#reset', fnReset);
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
-        $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '#table-list .btnDel', fnConfirmDelete);
         $(document).on('click', '#back', fnBack);
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
@@ -48,7 +49,8 @@ window.app.projectSheet = (function ($) {
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
             if (!$('#success-box').hasClass('scanLogAndComment-success')) {
-                fnSearch();
+                table.ajax.reload(null, false);
+                //fnSearch();
             } else {
                 $(this).removeClass('scanLogAndComment-success');
                 fnGetScanLogsAndComment();
@@ -69,6 +71,12 @@ window.app.projectSheet = (function ($) {
             if (entity) {
                 fnSaveSchedule(entity,previousValue);
             }
+        });
+
+        $(document).on('click', '#warning-box-del .btn-Ok', function (e) {
+            e.preventDefault();
+            var projectId = $(this).attr('data-id');
+            fnDelete(projectId);
         });
 
         $("#warning-box").find(".mb-control-close").on('click', function (e) {
@@ -109,6 +117,7 @@ window.app.projectSheet = (function ($) {
     $(document).on('change', '#table-list .scheduleProject', scheduleProject);
     $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
     $(document).on('click', '#table-list .btnSync', fnSync);
+
 },
 
     initUI = function () {
@@ -333,7 +342,7 @@ window.app.projectSheet = (function ($) {
                 defaultPage = parseInt(getParameterByName("pageNumber")-1) * 10;
             }
         }
-        var table = view.DataTable({
+         table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
@@ -361,6 +370,7 @@ window.app.projectSheet = (function ($) {
                         var button = '<a class="dropdown-item btnTruckModelEdit" href="/ProjectSheet/Edit/'+data +'" data-Id="' + data + '" title="Edit">Edit</a>';
                         button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a>';
                         button += '<a class=" dropdown-item btnSync" data-Id="' + data + '" title="sync project">Sync</a>';
+                        button += '<a class=" dropdown-item btnDel" data-Id="' + data + '" title="delete project">Delete</a>';
 
                         if (full.PlannedSetDate != "" && full.PlannedOfflineDate != "" && full.ProcessingStageName != "Completion Station") {
                             button += '<a class=" dropdown-item btnSetSequence" data-Id="' + data + '" sequence-number = "' + full.SequenceNumber + '" title="Set Sequence">Set Sequence</a> ';
@@ -608,35 +618,27 @@ window.app.projectSheet = (function ($) {
         e.preventDefault();
         var id = $(this).attr("data-Id");
         var param = { id: id };
-        var message = '<p>Are you sure you want to delete this item?</p>';
-        warningBox(message, param);
+        var message = '<p>Are you sure you want to delete this project?</p>';
+        warningBoxForDelete(message, id);
     },
-    fnDelete = function (id) {
-        var url = '/TruckModel/Delete';
+    fnDelete = function (projectId) {
+        var url = "/ProjectSheet/DeleteProject?projectId=" + projectId;
         $.ajax({
             type: 'POST',
-            url: '/TruckModel/Delete?Id=' + id,
+            url: url,
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
-            message = response.message;
-
-            buttonClass = response.success == true ? "btn-success" : "btn-danger";
-            swal({
-                text: message,
-                showCancelButton: false,
-                confirmButtonClass: buttonClass,
-                confirmButtonText: 'Ok',
-                closeOnConfirm: response
-            }).then(function (isConfirm) {
-                if (response.success) {
-                    //window.location.href = "/TruckModel/Index";
-                    successBox(response.message);
-                    //refreshGrid();
-                }
-            });
+            $('#warning-box-del').removeClass('open');
+            if (response.success) {
+                successBox(response.message);
+            } else {
+                errorBox(response.message);
+            }
+            
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
+            $('#warning-box-del').removeClass('open');
             errorBox(err.message);
             return false;
         });
@@ -784,7 +786,7 @@ window.app.projectSheet = (function ($) {
         $('#warning-box-2 .mb-content').html(message);
         $('#warning-box-2').addClass('open');
 
-       // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        $('#warning-box .btn-Ok').attr("data-id", projectId);
     };
     warningBoxForSchedule = function (message) {
         $('#warning-box .mb-content').empty();
@@ -792,6 +794,13 @@ window.app.projectSheet = (function ($) {
         $('#warning-box').addClass('open');
 
         // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+    };
+    warningBoxForDelete = function (message,projectId) {
+        $('#warning-box-del .mb-content').empty();
+        $('#warning-box-del .mb-content').html(message);
+        $('#warning-box-del').addClass('open');
+
+        $('#warning-box-del .btn-Ok').attr("data-id", projectId);
     };
 transEndEventNames = {
     'WebkitTransition': 'webkitTransitionEnd',
