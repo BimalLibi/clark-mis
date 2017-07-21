@@ -342,7 +342,7 @@ window.app.projectSheet = (function ($) {
                 defaultPage = parseInt(getParameterByName("pageNumber")-1) * 10;
             }
         }
-         table = view.DataTable({
+        table = view.DataTable({
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
@@ -630,11 +630,11 @@ window.app.projectSheet = (function ($) {
             dataType: "json"
         }).done(function (response) {
             $('#warning-box-del').removeClass('open');
-            if (response.success) {
-                successBox(response.message);
+                if (response.success) {
+                    successBox(response.message);
             } else {
                 errorBox(response.message);
-            }
+                }
             
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
@@ -764,9 +764,9 @@ window.app.projectSheet = (function ($) {
     },
     getParameterByName = function (name, url) {
         if (!url) url = window.location.href;
-        name = name.replace(/[\[\]]/g, "\\$&");
+        name = name.toLowerCase().replace(/[\[\]]/g, "\\$&");
         var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-        results = regex.exec(url);
+        results = regex.exec(url.toLowerCase());
         if (!results) return null;
         if (!results[2]) return '';
         return decodeURIComponent(results[2].replace(/\+/g, " "));

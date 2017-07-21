@@ -330,7 +330,7 @@
         var numberOfDaysToAdd = $('#configNumberOfDays').val();
 
     </script>
-    <script src="~/Scripts/App/ProjectSheet/Create.js?v=1"></script>
+    <script src="~/Scripts/App/ProjectSheet/Create.js?v=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
 }
 
 
