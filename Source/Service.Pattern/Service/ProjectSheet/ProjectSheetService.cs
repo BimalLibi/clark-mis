@@ -442,13 +442,13 @@ namespace Service.Pattern.Service
                         else
                         {
                             ok.Output = __;
-                            ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station", _projectNumber);
+                            ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station.", _projectNumber);
                         }
                     
                 }
                 else
                 {
-                    ok.Message =string.Format("Project {0} cannot be deleted.Project already scanned at different station",_projectNumber);
+                    ok.Message =string.Format("Project {0} cannot be deleted.Project already scanned at different station.",_projectNumber);
                     ok.Output = false;                
                 }
                 ok.Data = _projectNumber;
