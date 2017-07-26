@@ -182,5 +182,70 @@ namespace Service.Pattern.Service
                 message = "Email is not defined.";
             }
         }
+
+        public void SenEmailWhenImportFails(string body, string subject)
+        {
+            var mail = new MailMessage();
+            var client = new SmtpClient();
+            string message = "";
+            var mailTo = ConfigurationManager.AppSettings["DefaultEmail"];
+            int smtpPort = Convert.ToInt32(ConfigurationManager.AppSettings["SMTPPort"]);
+            if (!string.IsNullOrEmpty(mailTo))
+            {
+                try
+                {
+                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
+                    {
+                        mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                        mail.To.Add(mailTo);
+                        mail.Subject = subject;
+                        mail.Body = body;
+                        mail.IsBodyHtml = true;
+                        client.Port = smtpPort;
+                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        var credential = new NetworkCredential
+                        {
+                            UserName = ConfigurationManager.AppSettings["MailUsername"],
+                            Password = ConfigurationManager.AppSettings["MailPassword"]
+                        };
+
+                        client.UseDefaultCredentials = false;
+                        client.EnableSsl = true;
+                        client.Credentials = credential;
+                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                    }
+                    else
+                    {
+                        mailTo = ConfigurationManager.AppSettings["EmailRecipient"];
+                        mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                        mail.To.Add(mailTo);
+                        mail.Subject = subject;
+                        mail.Body = body;
+                        mail.IsBodyHtml = true;
+                        client.Port = smtpPort;
+                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        var credential = new NetworkCredential
+                        {
+                            UserName = ConfigurationManager.AppSettings["MailUsername"],
+                            Password = ConfigurationManager.AppSettings["MailPassword"]
+                        };
+                        client.UseDefaultCredentials = false;
+                        client.EnableSsl = true;
+                        client.Credentials = credential;
+                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                    }
+
+                    client.Send(mail);
+                }
+                catch (Exception ex)
+                {
+                    message = ex.Message;
+                }
+            }
+            else
+            {
+                message = "Email is not defined.";
+            }
+        }
     }
 }

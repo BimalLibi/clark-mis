@@ -152,6 +152,14 @@
     <Compile Include="Migrations\201704131038045_makepromisedateNullabel.Designer.cs">
       <DependentUpon>201704131038045_makepromisedateNullabel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201707240459557_Add New Table MISImport.cs" />
+    <Compile Include="Migrations\201707240459557_Add New Table MISImport.Designer.cs">
+      <DependentUpon>201707240459557_Add New Table MISImport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707240542253_rename Table MISImport.cs" />
+    <Compile Include="Migrations\201707240542253_rename Table MISImport.Designer.cs">
+      <DependentUpon>201707240542253_rename Table MISImport.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -243,6 +251,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201704131038045_makepromisedateNullabel.resx">
       <DependentUpon>201704131038045_makepromisedateNullabel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707240459557_Add New Table MISImport.resx">
+      <DependentUpon>201707240459557_Add New Table MISImport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707240542253_rename Table MISImport.resx">
+      <DependentUpon>201707240542253_rename Table MISImport.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -74,6 +74,7 @@
             </a>
         </li>
     }
+    
     <li>
         <a href="/EngineerProcessSheetSnapshot" target="_blank" class="w waves-effect parentMenu">
             <span class="fa fa-tablet"></span><span class="xn-text"> Interactive UI </span>
@@ -90,6 +91,15 @@
             <span class="fa fa-question"></span><span class="xn-text"> User Manual</span>
         </a>
     </li>
+
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SyncLocalMISImportFromBAAN"))
+    {
+        <li class="has_sub" id="projectSheet">
+            <a href="/ProjectSheet/SyncFromBAAN" class="w waves-effect parentMenu">
+                <span class="fa fa-refresh"></span><span class="xn-text"> Sync From BAAN </span>
+            </a>
+        </li>
+    }
 
 
 </ul>

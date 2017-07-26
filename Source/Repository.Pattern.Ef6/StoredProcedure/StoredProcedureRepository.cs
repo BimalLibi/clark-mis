@@ -225,6 +225,36 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
+        public List<MISImportDTO> ImportProjectFromBAAN(List<string> projectNumberList)
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "Sp_ImportProjectFromBAAN";
+
+            var parameters = new List<SqlParameter>();
+
+            DataTable _projectNumberList = new DataTable() { Columns = { "StringValue" } };
+
+            if (projectNumberList != null && projectNumberList.Count > 0)
+            {
+                projectNumberList.ForEach(value => _projectNumberList.Rows.Add(value));
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "projectNumberList",
+                    Value = _projectNumberList
+                });
+            }
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<MISImportDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
         public ProjectImported GetProjectByProjectNumberFromBAAN(string projectNumber)
         {
 

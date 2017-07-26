@@ -83,6 +83,7 @@
   <ItemGroup>
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
+    <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProjectGoalsDTO.cs" />
     <Compile Include="DTOModel\EngineerProjectSheetDTO.cs" />
     <Compile Include="DTOModel\ProjectImported.cs" />
@@ -101,6 +102,7 @@
     <Compile Include="Model\JobCard.cs" />
     <Compile Include="Model\ProductionOrdersStatus.cs" />
     <Compile Include="Model\ECRStatus.cs" />
+    <Compile Include="Model\MISImport.cs" />
     <Compile Include="Model\ProjectSheet.cs" />
     <Compile Include="Model\ProjectSheetScanLogComment.cs">
       <SubType>Code</SubType>

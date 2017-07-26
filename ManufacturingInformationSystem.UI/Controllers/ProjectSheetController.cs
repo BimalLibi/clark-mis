@@ -36,6 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProcessingStageService _processStageService;
         private readonly ITruckModelCategoryService _truckModelCategoryService;
         private MessageNotification notificationService;
+        private readonly ISendEmailService _emailService;
 
         public ProjectSheetController(IAuthenticationHelper authenticationHelper,
             IProjectSheetService projectSheetService,
@@ -45,7 +46,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProjectSheetStationScanLogService projectSheetStationScanLogService,
             IProjectSheetScheduleService projectSheetScheduleService,
             IProcessingStageService processStageService,
-            ITruckModelCategoryService truckModelCategoryService
+            ITruckModelCategoryService truckModelCategoryService,
+            ISendEmailService emailService
 )
         {
             _authenticationHelper = authenticationHelper;
@@ -58,6 +60,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _processStageService = processStageService;
             _truckModelCategoryService = truckModelCategoryService;
             this.notificationService = MessageNotification.Instance;
+            this._emailService = emailService;
         }
 
         #region ProjectSheet
@@ -776,6 +779,37 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
 
+        [CustomAuthorize(Module = "SyncLocalMISImportFromBAAN")]
+        public ActionResult SyncFromBAAN()
+        {
+            return View();
+        }
+
+        [CustomAuthorize(Module = "SyncLocalMISImportFromBAAN")]
+        public JsonResult SyncMISImportTable()
+        {
+            var _result = _projectSheetService.ImportProjectFromBAAN();
+
+            if (!_result.Output)
+            {
+                var emailTemplate = new EmailTemplate();
+                //send mail logic
+                string mailBody = "";
+
+                mailBody += "<p>Hi,</p>";
+                mailBody += "<p>" + _result.Message + "</p><br>";
+
+                mailBody += "<p>Thank you,</p>";
+                mailBody += "<p>Webmaster</p>";
+
+                var subject = "Project Import Failures";
+                _emailService.SenEmailWhenImportFails(mailBody, subject);
+            }
+            return Json(new { success = _result.Output, message = _result.Message }, JsonRequestBehavior.AllowGet);
+
+        }
+
+
         #region Details
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -1075,27 +1109,95 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
+        //[CustomAuthorize(Module = "ProjectSheetManagement")]
+        //public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param, DateTime? fromDate = null, DateTime? toDate = null)
+        //{
+        //    if (fromDate.HasValue && toDate.HasValue)
+        //    {
+        //        if (fromDate.Value > toDate.Value)
+        //        {
+        //            return Json(new
+        //{
+        //    param.sEcho,
+        //    iTotalRecords = 0,
+        //    iTotalDisplayRecords = 0,
+        //    aaData = new { },
+        //}, JsonRequestBehavior.AllowGet);
+        //        }
+        //    }
+        //    var totalCount = 0;
+        //    var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength, fromDate, toDate).AsQueryable();
+        //    IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
+        //    var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
+        //    Expression<Func<ProjectImported, DateTime>> orderingFunction = (c =>
+        //        sortColumnIndex == 1 ? c.PlannedStartDate : c.PlannedStartDate
+        //        );
+
+        //    var sortDirection = Request["sSortDir_0"];
+
+        //    if (sortDirection == "asc")
+        //    {
+        //        filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+        //    }
+        //    else
+        //    {
+        //        filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
+        //    }
+
+        //    var result = projectSheet.ToList().Select(c => new
+        //    {
+        //        c.ProjectNumber,
+        //        SRNumber = c.SRNumber.ToString(),
+        //        PlannedStartDate = (c.PlannedStartDate != null || c.PlannedStartDate != DateTime.MinValue) ? c.PlannedStartDate.ToApplicationDateString() : string.Empty,
+        //        PlannedFinishedDate = (c.PlannedFinishedDate != null || c.PlannedFinishedDate != DateTime.MinValue) ? c.PlannedFinishedDate.ToApplicationDateString() : string.Empty,
+        //        PromiseDate = (c.PromiseDate != null || c.PromiseDate != DateTime.MinValue) ? c.PromiseDate.ToApplicationDateString() : string.Empty,
+        //        TruckModel = c.TruckModel,
+        //        c.SalesOrder,
+        //        CostPrice = c.CostPrice,
+        //        SOLD_FS=c.SOLD_FS
+        //    });
+        //    return Json(new
+        //    {
+        //        param.sEcho,
+        //        iTotalRecords = totalCount,
+        //        iTotalDisplayRecords = totalCount,
+        //        aaData = result,
+        //    }, JsonRequestBehavior.AllowGet);
+        //}
+
         [CustomAuthorize(Module = "ProjectSheetManagement")]
-        public ActionResult GetAllProjectsFromBAAN(jQueryDataTableParamModel param, DateTime? fromDate = null, DateTime? toDate = null)
+        public ActionResult GetAllProjectsFromMISImport(jQueryDataTableParamModel param, DateTime? fromDate = null, DateTime? toDate = null)
         {
             if (fromDate.HasValue && toDate.HasValue)
             {
                 if (fromDate.Value > toDate.Value)
                 {
                     return Json(new
-        {
-            param.sEcho,
-            iTotalRecords = 0,
-            iTotalDisplayRecords = 0,
-            aaData = new { },
-        }, JsonRequestBehavior.AllowGet);
+                    {
+                        param.sEcho,
+                        iTotalRecords = 0,
+                        iTotalDisplayRecords = 0,
+                        aaData = new { },
+                    }, JsonRequestBehavior.AllowGet);
                 }
             }
-            var totalCount = 0;
-            var projectSheet = this._projectSheetService.GetProjectFromBAAN(out totalCount, param.iDisplayStart, param.iDisplayLength, fromDate, toDate).AsQueryable();
-            IQueryable<ProjectImported> filteredProjectSheetList = projectSheet;
+
+            var projectSheet =_projectSheetService.GetProjectsFromMISImport();
+            IQueryable<MISImport> filteredProjectSheetList = projectSheet;
+
+            if (fromDate != null)
+            {
+                filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedStartDate) >= DbFunctions.TruncateTime(fromDate.Value));
+            }
+
+            if (toDate != null)
+            {
+                filteredProjectSheetList = projectSheet.Where(x => DbFunctions.TruncateTime(x.PlannedStartDate) <= DbFunctions.TruncateTime(toDate.Value));
+            }
+
+
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
-            Expression<Func<ProjectImported, DateTime>> orderingFunction = (c =>
+            Expression<Func<MISImport, DateTime>> orderingFunction = (c =>
                 sortColumnIndex == 1 ? c.PlannedStartDate : c.PlannedStartDate
                 );
 
@@ -1103,14 +1205,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (sortDirection == "asc")
             {
-                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).AsQueryable();
+                filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
             }
             else
             {
-                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).AsQueryable();
+                filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
             }
+            var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
-            var result = projectSheet.ToList().Select(c => new
+            var result = _projectSheetService.SyncMISImportProject(displayedProjectSheetList).Select(c => new
             {
                 c.ProjectNumber,
                 SRNumber = c.SRNumber.ToString(),
@@ -1120,13 +1223,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 TruckModel = c.TruckModel,
                 c.SalesOrder,
                 CostPrice = c.CostPrice,
-                SOLD_FS=c.SOLD_FS
+                SOLD_FS = c.SOLD_FS
             });
             return Json(new
             {
                 param.sEcho,
-                iTotalRecords = totalCount,
-                iTotalDisplayRecords = totalCount,
+                iTotalRecords = projectSheet.Count(),
+                iTotalDisplayRecords = filteredProjectSheetList.Count(),
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
         }

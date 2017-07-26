@@ -10,18 +10,18 @@
     var _jobCard = (IEnumerable<SelectListItem>)ViewBag.JobCard;
     var _soldfs = (IEnumerable<SelectListItem>)ViewBag.SoldFs;
 
-    var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateString() : string.Empty;
-    var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty;
+    var actualSetDate = Model.ActualSetDate.HasValue ? Model.ActualSetDate.Value.ToApplicationDateTimetring() : string.Empty;
+    var actuualOfflineDate = Model.ActualOfflineDate.HasValue ? Model.ActualOfflineDate.Value.ToApplicationDateTimetring() : string.Empty;
 
     var promiseDate = Model.PromiseDate.HasValue ? Model.PromiseDate.Value.ToApplicationDateString() : string.Empty;
-    var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.Value.ToApplicationDateString() : string.Empty;
+    var currentStationDate = Model.CurrentStationDate != null ? Model.CurrentStationDate.Value.ToApplicationDateTimetring() : string.Empty;
     var isPlannedDateEditable = ViewBag.IsPlannedDateEditable;
 
     var plannedSetDate = Model.PlannedSetDate != null ? Model.PlannedSetDate.Value.ToApplicationDateString() : string.Empty;
     var plannedOfflineDate = Model.PlannedOfflineDate != null ? Model.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty;
 
-    var projectCloseDate = Model.ProjectCloseDate != null ? Model.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty;
-    var productionCompleteDate = Model.ProductionCompleteDate != null ? Model.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty;
+    var projectCloseDate = Model.ProjectCloseDate != null ? Model.ProjectCloseDate.Value.ToApplicationDateTimetring() : string.Empty;
+    var productionCompleteDate = Model.ProductionCompleteDate != null ? Model.ProductionCompleteDate.Value.ToApplicationDateTimetring() : string.Empty;
     
     var currentStationName = Model.CurrentStation != null ? Model.CurrentStation.Caption : string.Empty;
     var truckModelName = string.Format("{0} ({1})", Model.TruckModel.Caption,Model.TruckModel.TruckModelCategory.Caption);
@@ -157,7 +157,7 @@
                             <div class="form-group">
                                 @Html.LabelFor(model => model.ProductionCompleteDate, "Production Complete Date")
                                 @*@Html.TextBoxFor(model => model.ProductionCompleteDate, new { @class = "form-control datepicker", @id = "ProductionCompleteDate" })*@
-                                <input class="form-control date" data-val="true" data-val-date="The field ProductionCompleteDate must be a date." id="ProductionCompleteDate" name="ProductionCompleteDate" type="text" value="@productionCompleteDate ">
+                                <input class="form-control" data-val="true" data-val-date="The field ProductionCompleteDate must be a date." id="ProductionCompleteDate" name="ProductionCompleteDate" type="text" value="@productionCompleteDate " readonly>
                                 @Html.ValidationMessageFor(model => model.ProductionCompleteDate, "", new { @class = "text-danger" })
                             </div>
                         </div>
@@ -165,7 +165,7 @@
                             <div class="form-group">
                                 @Html.LabelFor(model => model.ProjectCloseDate, "Project Close Date")
                                 @*@Html.TextBoxFor(model => model.ProjectCloseDate, new { @class = "form-control datepicker", @id = "ProjectCloseDate" })*@
-                                <input type="text" value="@projectCloseDate" class="form-control date" id="ProjectCloseDate" name="ProjectCloseDate">
+                                <input type="text" value="@projectCloseDate" class="form-control " id="ProjectCloseDate" name="ProjectCloseDate" readonly>
                                 @Html.ValidationMessageFor(model => model.ProjectCloseDate, "", new { @class = "text-danger" })
                             </div>
                         </div>

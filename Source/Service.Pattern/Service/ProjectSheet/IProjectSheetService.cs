@@ -34,6 +34,13 @@ namespace Service.Pattern.Service
         bool IsInProblematicState(Guid projectId, Guid currentStage);
         bool ImportProjectSheetDataFromExcel();
         ValidationDTO SyncProjectSheet(Guid projectId);
+
+        ValidationDTO ImportProjectFromBAAN();
+        IQueryable<MISImport> GetProjectsFromMISImport();
+        List<MISImport> SyncMISImportProject(List<MISImport> _data);
+
+        //ImportTimeStampAndDateFromLogAndComments
+        ValidationDTO ImportTimeStampAndDateFromLogs();
         
     }
 }
