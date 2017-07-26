@@ -37,6 +37,7 @@ namespace Service.Pattern.Service
         private readonly IStationRepository _stationRepo;
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
         private readonly IScanStatusRepository _scanStatusRepo;
+        private readonly IMISImportRepository _misImportRepo;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -52,7 +53,8 @@ namespace Service.Pattern.Service
             IProjectSheetStationScanSnapShotRepository projectSheetSnapShotRepo,
             IStationRepository stationRepo,
             IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
-            IScanStatusRepository scanStatusRepo
+            IScanStatusRepository scanStatusRepo,
+            IMISImportRepository _misImportRepo
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -69,6 +71,7 @@ namespace Service.Pattern.Service
             this._stationRepo = stationRepo;
             this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
             this._scanStatusRepo = scanStatusRepo;
+            this._misImportRepo = _misImportRepo;
         }
 
         #endregion
@@ -253,6 +256,19 @@ namespace Service.Pattern.Service
             return Projects;
         }
 
+        /// <summary>
+        /// previousel project are directly imported from baan but now is imported from MISImporttable
+        /// </summary>
+        /// <returns></returns>
+        public IQueryable<MISImport> GetProjectsFromMISImport()
+        {
+
+         
+            List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
+            var _data = _misImportRepo.TableAsNoTracking.Where(x => !_importedProjects.Contains(x.ProjectNumber));
+            return _data;
+        }
+
         public ValidationDTO SyncProjectSheet(Guid projectId)
         {
             var result = new ValidationDTO();
@@ -295,6 +311,34 @@ namespace Service.Pattern.Service
                 result.Output = false;
                 return result;
             }
+        }
+
+        public List<MISImport> SyncMISImportProject(List<MISImport> _data)
+        {
+            var result = new List<MISImport>();
+            foreach (var item in _data)
+            {
+                var projectSheetFromBAANDB = _storeProcedureRepository.GetProjectByProjectNumberFromBAAN(item.ProjectNumber);
+                if (projectSheetFromBAANDB != null)
+                {
+                    item.PromiseDate = projectSheetFromBAANDB.PromiseDate;
+                    item.CostPrice = Math.Round(Double.Parse(projectSheetFromBAANDB.CostPrice.ToString()), 2);
+                    item.SOLD_FS = projectSheetFromBAANDB.SOLD_FS;
+
+                    if (!string.IsNullOrWhiteSpace(projectSheetFromBAANDB.SerialNumber))
+                    {
+                        item.SRNumber = projectSheetFromBAANDB.SerialNumber;
+                    }
+                }
+                
+                item.ModifiedDate = DateTime.Now;
+                item.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                _misImportRepo.Update(item);
+                result.Add(item);
+            }
+            _unitOfWork.Commit();
+
+            return result;
         }
 
         public ValidationDTO Edit(ProjectSheet entity)
@@ -1403,6 +1447,153 @@ namespace Service.Pattern.Service
                 }
             }
         }
+
+        #endregion
+
+        #region ImportProjectToLocal
+
+        public ValidationDTO ImportProjectFromBAAN()
+        {
+            List<string> _notImportedProject = new List<string>();
+            List<string> _importedProjects = _misImportRepo.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
+            var projectList = _storeProcedureRepository.ImportProjectFromBAAN(_importedProjects);
+            var result = new ValidationDTO();
+            try
+            {               
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
+                foreach (var item in projectList)
+                {
+                    var _project = new MISImport();
+                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower());
+                    if (_truckModelId.Any())
+                    {
+                        _project.Id = Guid.NewGuid();
+                        _project.ProjectNumber = item.ProjectNumber;
+                        _project.TruckModel = item.TruckModel;
+                        _project.PlannedStartDate = item.PlannedStartDate;
+                        _project.PlannedFinishedDate = item.PlannedFinishedDate;
+                        _project.PromiseDate = item.PromiseDate;
+                        _project.CostPrice = item.CostPrice;
+                        _project.SalesOrder = item.SalesOrder;
+                        _project.SRNumber = item.SRNumber;
+                        _project.SOLD_FS = item.SOLD_FS;
+
+                        _project.CreatedBy = loggedInUser;
+                        _project.CreatedDate = DateTime.Now;
+                        _project.ModifiedBy = loggedInUser;
+                        _project.ModifiedDate = DateTime.Now;
+
+                        _misImportRepo.Insert(_project);
+
+                        result.Output = _unitOfWork.Commit();
+                        if (!result.Output)
+                        {
+                            _notImportedProject.Add(item.ProjectNumber+"<br>");
+                        }
+                    }
+                    else
+                    {
+                        _notImportedProject.Add(string.Format("Truck Model : {0} not found for the project : {1} <br>", item.TruckModel, item.ProjectNumber));
+                    }
+                }
+
+                
+                if (_notImportedProject.Count > 0)
+                {
+                    result.Output = false;
+                    result.Message = string.Format("Unable to import the following projects:<br> {0}", string.Join("", _notImportedProject));
+                }
+                else
+                {
+                    result.Output = true;
+                    result.Message = "Projectsheet successfully imported";
+                }
+
+                return result;
+            }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                foreach (var eve in ex.EntityValidationErrors)
+                {
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        var a = ve.PropertyName;
+                        var b = ve.ErrorMessage;
+                    }
+                }
+                // _unitOfWork.Rollback();
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+
+           // return Projects;
+        }
+
+        #endregion
+
+        #region ImportTimeStamAndDateFromLogs
+
+        public ValidationDTO ImportTimeStampAndDateFromLogs()
+        {
+            var obj = new ValidationDTO();
+            List<string> notUpdated = new List<string>();
+            try
+            {
+                var projectSheetScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().GroupBy(x => x.ProjectSheetId).ToList();
+                foreach (var logs in projectSheetScanLog)
+                {
+                    var update = false;
+                    var entityToUpdate = logs.FirstOrDefault().ProjectSheet;
+                    if (logs.Where(x => x.Station.ProcessingStage.Name == "Completion Station").Any())
+                    {
+                        update = true;
+                        entityToUpdate.ProductionCompleteDate = logs.OrderByDescending(x=>x.ScannedDate).FirstOrDefault(x => x.Station.ProcessingStage.Name == "Completion Station").ScannedDate;
+                    }
+                    if (logs.Where(x => x.Station.ProcessingStage.Name == "Closed Station").Any())
+                    {
+                        update = true;
+                        entityToUpdate.ProjectCloseDate = logs.OrderByDescending(x => x.ScannedDate).FirstOrDefault(x => x.Station.ProcessingStage.Name == "Closed Station").ScannedDate;
+                    }
+                    if (update)
+                    {
+                        _projectSheetRepository.Update(entityToUpdate);
+                        if (!_unitOfWork.Commit())
+                        {
+                            obj.Output = false;
+                            notUpdated.Add(entityToUpdate.ProjectNumber);
+                        }
+                        else
+                        {
+                            obj.Output = true;
+                        }
+                    }
+                }
+                if (obj.Output == false)
+                {
+                    obj.Message = string.Format("Unable to update following projects:{0}", string.Join(",", notUpdated));
+                }
+                else
+                {
+                    obj.Output = true;
+                    obj.Message = "Project updated successfully.";
+                }
+            }
+            catch (Exception ex)
+            {
+                obj.Output = false;
+                obj.Message = ex.ToString();
+            }
+            return obj;
+        }
+
+
 
         #endregion
 

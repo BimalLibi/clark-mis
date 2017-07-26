@@ -128,7 +128,7 @@ window.app.ImportProject = (function ($) {
             "bServerSide": true,
             "scrollX": true,
             "bFilter": false,
-            "sAjaxSource": "/ProjectSheet/GetAllProjectsFromBAAN?fromDate="+from+"&toDate="+to,
+            "sAjaxSource": "/ProjectSheet/GetAllProjectsFromMISImport?fromDate=" + from + "&toDate=" + to,
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {

@@ -21,5 +21,6 @@ namespace Repository.Pattern.Repositories
         List<CBOMDTO> GetCBOMByProjectSheet(string projectSheetNumber);
         List<PickListDTO> GetPickListByProjectSheet(string projectSheetNumber);
         List<ProjectGoals> GetProjectSetAndOfflineGoals();
+        List<MISImportDTO> ImportProjectFromBAAN(List<string> projectNumberList);
     }
 }

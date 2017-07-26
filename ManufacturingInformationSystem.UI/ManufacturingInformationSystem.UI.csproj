@@ -205,7 +205,9 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\EngineerProcessSheetSnapShotController.cs" />
+    <Compile Include="Controllers\ExcelMigrationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LogBroadCastController.cs" />
     <Compile Include="Controllers\ProcessSheetSnapShotController.cs" />
     <Compile Include="Controllers\ProjectSheetController.cs" />
     <Compile Include="Controllers\ProjectSheetScheduleController.cs" />
@@ -1085,10 +1087,14 @@
     <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Content\fonts\texgyreheros-regular-webfont.svg" />
     <Content Include="Content\fonts\texgyreheroscn-regular-webfont.svg" />
+    <Content Include="Content\img\bg-monthly-goals.jpg" />
     <Content Include="Content\img\bg-scan.jpg" />
     <Content Include="Content\img\c-25-2017.png" />
     <Content Include="Content\img\clark-100-years.png" />
     <Content Include="Content\img\clark-logos.png" />
+    <Content Include="Content\img\dashboard-banner.jpg" />
+    <Content Include="Content\img\LoginSliderImage\banner-2.jpg" />
+    <Content Include="Content\img\_dashboard-banner.jpg" />
     <Content Include="Content\img\dashboard-icons\close-ECR-change-order-hover.svg" />
     <Content Include="Content\img\dashboard-icons\close-ECR-change-order.svg" />
     <Content Include="Content\img\dashboard-icons\ECR-change-order-hover.svg" />
@@ -1102,6 +1108,7 @@
     <Content Include="Content\img\favicon.ico" />
     <Content Include="Content\img\icon-change-password-active.svg" />
     <Content Include="Content\img\icon-change-password.svg" />
+    <Content Include="Content\img\icon-dashed-border-red.svg" />
     <Content Include="Content\img\icon-dashed-border.svg" />
     <Content Include="Content\img\icon-ECR-type-hover.svg" />
     <Content Include="Content\img\icon-ECR-type.svg" />
@@ -1116,13 +1123,12 @@
     <Content Include="Content\img\list-border.png" />
     <Content Include="Content\img\loader.gif" />
     <Content Include="Content\img\LoginSliderImage\banner-1.jpg" />
-    <Content Include="Content\img\LoginSliderImage\banner-2.jpg" />
+    <Content Include="Content\img\LoginSliderImage\_banner-2.jpg" />
     <Content Include="Content\img\LoginSliderImage\banner-3.jpg" />
     <Content Include="Content\img\LoginSliderImage\banner-4.jpg" />
     <Content Include="Content\img\LoginSliderImage\icon-mail.png" />
     <Content Include="Content\img\LoginSliderImage\icon-password.png" />
     <Content Include="Content\img\LoginSliderImage\icon-user.png" />
-    <Content Include="Content\img\LoginSliderImage\login-logo-.png" />
     <Content Include="Content\img\LoginSliderImage\login-logo.png" />
     <Content Include="Content\img\logo-large.png" />
     <Content Include="Content\img\logo-small.png" />
@@ -1198,12 +1204,13 @@
     <Content Include="Scripts\App\Common\imageUpload.js" />
     <Content Include="Scripts\App\EngineerProcessSheet\EngineeringProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\EngineerProcessSheet\EngineerProcessSheet.js" />
+    <Content Include="Scripts\App\EngineerProcessSheet\main.js" />
     <Content Include="Scripts\App\ProcessSheetSnapShot\ProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\ProjectSheetSchedule\ProjectSheetSchedule.js" />
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
-    <Content Include="Scripts\App\SignalR\SignalR.MessageNotification.js" />
+    <Content Include="Scripts\jQuery-slimScroll-master\SignalR\SignalR.MessageNotification.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />
     <Content Include="Scripts\App\ProjectSheet\Create.js" />
@@ -1320,6 +1327,14 @@
     <Content Include="Content\fonts\Roboto-Regular.ttf" />
     <Content Include="Content\fonts\Roboto-Regular.woff" />
     <Content Include="Content\fonts\Roboto-Regular.woff2" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen-sprite%402x.png" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen-sprite.png" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.css" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.jquery.js" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.jquery.min.js" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.min.css" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.proto.js" />
+    <Content Include="Scripts\chosen_v1.7.0\chosen.proto.min.js" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.eot" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.ttf" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.woff" />
@@ -1373,6 +1388,8 @@
     <Content Include="Scripts\jQuery-slimScroll-1.3.8\examples\style.css" />
     <Content Include="Scripts\jQuery-slimScroll-1.3.8\jquery.slimscroll.js" />
     <Content Include="Scripts\jQuery-slimScroll-1.3.8\jquery.slimscroll.min.js" />
+    <Content Include="Scripts\jQuery-slimScroll-master\jquery.slimscroll.js" />
+    <Content Include="Scripts\jQuery-slimScroll-master\jquery.slimscroll.min.js" />
     <Content Include="Scripts\jquery.animateNumber.min.js" />
     <Content Include="Scripts\jquery.fancybox-buttons.js" />
     <Content Include="Scripts\jquery.fancybox-media.js" />
@@ -2273,6 +2290,9 @@
     <Content Include="Views\Home\EmailUserPasswordToAllTemplate.cshtml" />
     <Content Include="Scripts\js\plugins\jquery\jquery-2.1.1.min.map" />
     <Content Include="Scripts\js\plugins\tableexport\simple_html_dom.php" />
+    <Content Include="Views\ExcelMigration\Index.cshtml" />
+    <Content Include="Views\Home\ImportTimesStampAndDate.cshtml" />
+    <Content Include="Views\ProjectSheet\SyncFromBAAN.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2288,6 +2308,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="assets\plugins\jquery.steps\build\" />
     <Folder Include="Scripts\AppUser\" />
+    <Folder Include="Views\LogBroadCast\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

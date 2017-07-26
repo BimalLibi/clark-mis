@@ -65,12 +65,9 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<ProjectSheetScanLogComment> ProjectSheetScanLogComment { get; set; }
         public DbSet<ProjectSheetScanLogCommentReason> ProjectSheetScanLogCommentReason { get; set; }
         public DbSet<ProjectSheetSchedule> ProjectSheetSchedule { get; set; }
-
         public DbSet<ProjectSheetStationScanSnapShot> ProjectSheetStationScanSnapShot { get; set; }
         public DbSet<ScanStatus> ScanStatus { get; set; }
         public DbSet<ApplicationConfig> ConfigurationNumberOfDays { get; set; }
-
-
-        //public System.Data.Entity.DbSet<Repository.Identity.ApplicationUser> ApplicationUsers { get; set; }
+        public DbSet<MISImport> MISImport { get; set; }
     }
 }

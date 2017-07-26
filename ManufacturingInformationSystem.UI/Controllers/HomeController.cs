@@ -28,14 +28,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private ApplicationUserManager _userManager;
         private readonly IUserManagementService _userManagementService;
         private readonly ISendEmailService _sendEmailService;
+        private readonly IProjectSheetService _projectSheetService;
 
         public HomeController(IAuthenticationHelper authenthicationHelper,
             IUserManagementService userManagementService,
-            ISendEmailService sendEmailService)
+            ISendEmailService sendEmailService,
+            IProjectSheetService projectSheetService)
         {
             this._authenticationHelper = authenthicationHelper;
             this._userManagementService = userManagementService;
             this._sendEmailService = sendEmailService;
+            this._projectSheetService = projectSheetService;
         }
 
         public HomeController(
@@ -53,6 +56,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             private set
             {
+
                 _userManager = value;
             }
         }
@@ -102,6 +106,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
             return RedirectToAction("Index");
+        }
+
+        #endregion
+
+        #region ImportTimestampAndDate
+
+        public ActionResult ImportTimesStampAndDate()
+        {
+            return View();
+        }
+
+        public JsonResult UpdateTimesStampAndDate()
+        {
+            var result = _projectSheetService.ImportTimeStampAndDateFromLogs();
+            return Json(new { success = result.Output,message=result.Message }, JsonRequestBehavior.AllowGet);
         }
 
         #endregion
