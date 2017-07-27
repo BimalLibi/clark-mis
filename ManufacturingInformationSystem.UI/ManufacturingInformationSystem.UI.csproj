@@ -1093,8 +1093,6 @@
     <Content Include="Content\img\clark-100-years.png" />
     <Content Include="Content\img\clark-logos.png" />
     <Content Include="Content\img\dashboard-banner.jpg" />
-    <Content Include="Content\img\LoginSliderImage\banner-2.jpg" />
-    <Content Include="Content\img\_dashboard-banner.jpg" />
     <Content Include="Content\img\dashboard-icons\close-ECR-change-order-hover.svg" />
     <Content Include="Content\img\dashboard-icons\close-ECR-change-order.svg" />
     <Content Include="Content\img\dashboard-icons\ECR-change-order-hover.svg" />
@@ -1123,7 +1121,7 @@
     <Content Include="Content\img\list-border.png" />
     <Content Include="Content\img\loader.gif" />
     <Content Include="Content\img\LoginSliderImage\banner-1.jpg" />
-    <Content Include="Content\img\LoginSliderImage\_banner-2.jpg" />
+    <Content Include="Content\img\LoginSliderImage\banner-2.jpg" />
     <Content Include="Content\img\LoginSliderImage\banner-3.jpg" />
     <Content Include="Content\img\LoginSliderImage\banner-4.jpg" />
     <Content Include="Content\img\LoginSliderImage\icon-mail.png" />
@@ -1150,6 +1148,7 @@
     <Content Include="Content\img\PlannedSetGoals\highlight-4.png" />
     <Content Include="Content\img\PlannedSetGoals\highlight-5.png" />
     <Content Include="Content\img\PlannedSetGoals\highlight-6.png" />
+    <Content Include="Content\img\project-sheet-detail-images\arrow.png" />
     <Content Include="Content\img\project-sheet-detail-images\back.png" />
     <Content Include="Content\img\project-sheet-detail-images\blue-top.png" />
     <Content Include="Content\img\project-sheet-detail-images\CBOM-hover.png" />
@@ -1180,6 +1179,7 @@
     <Content Include="Content\img\Rolling30Days\highlight-4.png" />
     <Content Include="Content\img\Rolling30Days\highlight-5.png" />
     <Content Include="Content\img\Rolling30Days\highlight-6.png" />
+    <Content Include="Content\img\_dashboard-banner.jpg" />
     <Content Include="Content\jquery.fancybox-buttons.css" />
     <Content Include="Content\jquery.fancybox-thumbs.css" />
     <Content Include="Content\jquery.fancybox.css" />
@@ -1187,6 +1187,7 @@
     <Content Include="Content\normalize.css" />
     <Content Include="Content\PagedList.css" />
     <Content Include="Content\print.css" />
+    <Content Include="Content\simplePagination.css" />
     <Content Include="Content\sweetalert.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
@@ -1210,7 +1211,7 @@
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
-    <Content Include="Scripts\jQuery-slimScroll-master\SignalR\SignalR.MessageNotification.js" />
+    <Content Include="Scripts\App\SignalR\SignalR.MessageNotification.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />
     <Content Include="Scripts\App\ProjectSheet\Create.js" />
@@ -1401,6 +1402,7 @@
     <Content Include="Scripts\jquery.mousewheel-3.0.6.pack.js" />
     <Content Include="Scripts\jquery.signalR-2.2.1.js" />
     <Content Include="Scripts\jquery.signalR-2.2.1.min.js" />
+    <Content Include="Scripts\jquery.simplePagination.js" />
     <Content Include="Scripts\jquery.slimscroll.js" />
     <Content Include="Scripts\jquery.slimscroll.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
@@ -2291,8 +2293,6 @@
     <Content Include="Scripts\js\plugins\jquery\jquery-2.1.1.min.map" />
     <Content Include="Scripts\js\plugins\tableexport\simple_html_dom.php" />
     <Content Include="Views\ExcelMigration\Index.cshtml" />
-    <Content Include="Views\Home\ImportTimesStampAndDate.cshtml" />
-    <Content Include="Views\ProjectSheet\SyncFromBAAN.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2307,8 +2307,8 @@
     <Folder Include="admin-asset\js\plugins\fileinput\fileinput\" />
     <Folder Include="App_Data\" />
     <Folder Include="assets\plugins\jquery.steps\build\" />
+    <Folder Include="logs\" />
     <Folder Include="Scripts\AppUser\" />
-    <Folder Include="Views\LogBroadCast\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
