@@ -28,8 +28,11 @@
             //monthGoals = loadMonthGoals(mthOfflineGoals);
             renderSetGoalsElement();
             renderOfflineGoalsElement();
+            var browserName = getBrowserName();
 
-            LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+            //From            "Type"            "project"
+            LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+            //LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
@@ -41,7 +44,9 @@
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
 
-            LogBroadCast("project scheduled/unscheduled", "Interactive UI");
+            var browserName = getBrowserName();
+            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
+            //LogBroadCast("project scheduled/unscheduled", "Interactive UI");
             //monthGoals = loadMonthGoals(mthOfflineGoals);
         }
     });
@@ -51,14 +56,20 @@
 
     $.connection.hub.reconnecting(function () {
         tryingToReconnect = true;
+        localStorage.setItem("connection-status", "reconnecting");
     });
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
         loadAllGoals();
+        setGoalsApp.$options.methods.refreshRunRate(setGoalsApp);
+        offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
+        var browserName = getBrowserName();
+        LogBroadCast(localStorage.getItem("connection-status"), "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
 
     $.connection.hub.disconnected(function () {
+        localStorage.setItem("connection-status", "disconnected");
         if (tryingToReconnect) {
             //notifyUserOfDisconnect(); // Your function to notify user.
             console.log("disconnected interactive");
@@ -73,8 +84,33 @@
         $.connection.hub.start({ transport: ['webSockets'] })
             .then(function () {
                 loadAllGoals();
+                setGoalsApp.$options.methods.refreshRunRate(setGoalsApp);
+                offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
             });
     }
+
+    function getBrowserName() {
+        if ((navigator.userAgent.indexOf("Opera") || navigator.userAgent.indexOf('OPR')) != -1) {
+            return "Opera";
+        }
+        else if (navigator.userAgent.indexOf("Chrome") != -1) {
+            return "Chrome";
+        }
+        else if (navigator.userAgent.indexOf("Safari") != -1) {
+            return "Safari";
+        }
+        else if (navigator.userAgent.indexOf("Firefox") != -1) {
+            return "Firefox";
+        }
+        else if ((navigator.userAgent.indexOf("MSIE") != -1) || (!!document.documentMode == true)) //IF IE > 10
+        {
+            return 'IE';
+        }
+        else {
+            return 'unknown';
+        }
+    }
+
 
     var color="status-orange"
     $(document).on('click','#test', function (e) {
@@ -276,7 +312,7 @@
                         url: '/LogBroadCast/AddRefreshLog',
                         data: { type: "interactive ui", timeout: timeOut }
                     });
-                }, timeout
+                }, timeOut
                 )
 
             }

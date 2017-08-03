@@ -80,8 +80,10 @@ window.app.ImportProject = (function ($) {
     },
     fnImportProject = function (e) {
         e.preventDefault();
+        $('.btn-import').attr('disabled', '');
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
+            $('.btn-import').removeAttr('disabled');
             warningBox("<p>Please select atleast one project to import.</p>")
             return;
         }
@@ -97,6 +99,7 @@ window.app.ImportProject = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
+            $('.btn-import').removeAttr('disabled');
             if (response.success) {
                 $('.select-all').prop('checked', false);
                 selectedRowIndex = [];
@@ -106,6 +109,7 @@ window.app.ImportProject = (function ($) {
                 errorBox(response.message);
             }
         }).fail(function (response) {
+            $('.btn-import').removeAttr('disabled');
             errorBox(response.message);
         });
     },

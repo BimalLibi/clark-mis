@@ -21,6 +21,8 @@
     var monthGoals = {};//; loadMonthGoals();
     var configs = {};
     var processStages = [];
+    var offlineHvLineTotalsApp, offlineLvLineTotalsApp, offlineClass3LineTotalsApp, setGoalsApp, setHvLineTotalsApp, setLvLineTotalsApp, setClass3LineTotalsApp;
+
     //start:SignalR 
 
     var ticker = $.connection.messageNotification;
@@ -31,6 +33,8 @@
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
             monthGoals = loadMonthGoals(mthOfflineGoals);
+            var browserName = getBrowserName();
+            LogBroadCast("project scanned", "Non-Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
            // LogBroadCast("project scanned", "Non-Interactive UI", JSON.stringify({ plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         }//
         ,
@@ -43,6 +47,8 @@
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
             monthGoals = loadMonthGoals(mthOfflineGoals);
+            var browserName = getBrowserName();
+            LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI",JSON.stringify({machineName:machineName,browserName:browserName,projectNumber:projectNumber}));
            // LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI",projectNumber);
         }
     });
@@ -53,6 +59,7 @@
         $.connection.hub.start({ transport: ['webSockets'] })
             .then(function () {
                 loadAllGoals();
+                _refresRunRate();
             });
     }
 
@@ -126,15 +133,20 @@
 
     $.connection.hub.reconnecting(function () {
         tryingToReconnect = true;
+        localStorage.setItem("connection-status", "reconnecting");
     });
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
         //call all Three goals related to fucntion
         loadAllGoals();
+        _refresRunRate();
+        LogBroadCast(localStorage.getItem("connection-status"), "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName }));
+
     });
 
     $.connection.hub.disconnected(function () {
+        localStorage.setItem("connection-status", "disconnected");
         if (tryingToReconnect) {
             //notifyUserOfDisconnect(); // Your function to notify user.
             console.log("disconnected");
@@ -143,6 +155,29 @@
             }, 10000);
         }
     });
+
+
+    function getBrowserName() {
+        if ((navigator.userAgent.indexOf("Opera") || navigator.userAgent.indexOf('OPR')) != -1) {
+            return "Opera";
+        }
+        else if (navigator.userAgent.indexOf("Chrome") != -1) {
+            return "Chrome";
+        }
+        else if (navigator.userAgent.indexOf("Safari") != -1) {
+            return "Safari";
+        }
+        else if (navigator.userAgent.indexOf("Firefox") != -1) {
+            return "Firefox";
+        }
+        else if ((navigator.userAgent.indexOf("MSIE") != -1) || (!!document.documentMode == true)) //IF IE > 10
+        {
+            return 'IE';
+        }
+        else {
+            return 'unknown';
+        }
+    }
 
 
     //End:SignalR
@@ -190,7 +225,7 @@
                         url: '/LogBroadCast/AddRefreshLog',
                         data: { type: "non interactive ui", timeout: timeOut }
                     });
-                }, timeout
+                }, timeOut
                 )
 
             }
@@ -998,25 +1033,25 @@
                 el: "#planned-set-goals-clock"
             });
 
-            var offlineHvLineTotalsApp = createVueInstance("#offline-hvline-totals", offlineGoals, "Offline Station");
+            offlineHvLineTotalsApp = createVueInstance("#offline-hvline-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineHvLineTotalsApp, pageSize);
 
-            var offlineLvLineTotalsApp = createVueInstance("#offline-lvline-totals", offlineGoals, "Offline Station");
+            offlineLvLineTotalsApp = createVueInstance("#offline-lvline-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineLvLineTotalsApp, pageSize);
 
-            var offlineClass3LineTotalsApp = createVueInstance("#offline-class3line-totals", offlineGoals, "Offline Station");
+            offlineClass3LineTotalsApp = createVueInstance("#offline-class3line-totals", offlineGoals, "Offline Station");
             initializeLineDataSource(offlineClass3LineTotalsApp, pageSize);
 
-            var setGoalsApp = createVueInstance("#planned-set-goals-projects", setGoals, "Set Station");
+            setGoalsApp = createVueInstance("#planned-set-goals-projects", setGoals, "Set Station");
             initializeLineDataSource(setGoalsApp, pageSize);
 
-            var setHvLineTotalsApp = createVueInstance("#set-hvline-totals", setGoals, "Set Station");
+            setHvLineTotalsApp = createVueInstance("#set-hvline-totals", setGoals, "Set Station");
             initializeLineDataSource(setHvLineTotalsApp, pageSize);
 
-            var setLvLineTotalsApp = createVueInstance("#set-lvline-totals", setGoals, "Set Station");
+            setLvLineTotalsApp = createVueInstance("#set-lvline-totals", setGoals, "Set Station");
             initializeLineDataSource(setLvLineTotalsApp, pageSize);
 
-            var setClass3LineTotalsApp = createVueInstance("#set-class3line-totals", setGoals, "Set Station");
+            setClass3LineTotalsApp = createVueInstance("#set-class3line-totals", setGoals, "Set Station");
             initializeLineDataSource(setClass3LineTotalsApp, pageSize);
 
             setInterval(function () {
@@ -1142,7 +1177,17 @@
                         })[0].VarianceToPlan;
                     }
                 }
-            });            
+            });
+
+            function _refresRunRate() {
+                offlineHvLineTotalsApp.$options.methods.refreshRunRate(offlineHvLineTotalsApp);
+                offlineLvLineTotalsApp.$options.methods.refreshRunRate(offlineLvLineTotalsApp);
+                offlineClass3LineTotalsApp.$options.methods.refreshRunRate(offlineClass3LineTotalsApp);
+
+                setHvLineTotalsApp.$options.methods.refreshRunRate(setHvLineTotalsApp);
+                setLvLineTotalsApp.$options.methods.refreshRunRate(setLvLineTotalsApp);
+                setClass3LineTotalsApp.$options.methods.refreshRunRate(setClass3LineTotalsApp);
+            }
 
 
             function renderSetGoalsElement() {

@@ -358,6 +358,11 @@
     <script src="~/Scripts/App/Common/array.js"></script>
 <script>
     var _intervalTime = 3 * 60 * 1000//'@System.Configuration.ConfigurationManager.AppSettings["epsIntervalTime"]';
+    $.getJSON("http://jsonip.com/?callback=?", function (data) {
+
+    }).then(function (resp) {
+        machineName = resp.ip;
+    });
     console.log(_intervalTime)
 </script>
 

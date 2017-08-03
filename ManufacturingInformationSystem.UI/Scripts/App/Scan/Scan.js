@@ -212,68 +212,75 @@ window.app.Scan = (function ($) {
             }
         }, screeningInterval);
     },
-    submitScan = function () {
-        var stationBarcode = $('#stationBarcode').val();
-        var projectNumber = $('#projectBarcode').val();
-        var passCode = $('.number').val();
+   submitScan = function (e) {
+       var stationBarcode = $('#stationBarcode').val();
+       var projectNumber = $('#projectBarcode').val();
+       var passCode = $('.number').val();
+       var $this = $(this);
+       $(document).off('click', '.pad-action');
+       if (stationBarcode == "" && projectNumber == "" && passCode == "") {
+           $(document).on('click', '.pad-action', submitScan);
+           return;
+       }
+       $.post('/Scan/SubmitScan', { barCode: stationBarcode, projectNumber: projectNumber, passCode: passCode }, function (response) {
 
-        if (stationBarcode == "" && projectNumber == "" && passCode == "") {
-            return;
-        }
+           if (response.success) {
+               message = "Record has been successfully saved";
 
-        $.post('/Scan/SubmitScan', { barCode: stationBarcode, projectNumber: projectNumber, passCode: passCode }, function (response) {
-            if (response.success) {
-                message = "Record has been successfully saved";
+               buttonClass = "btn-success";
+               swal({
+                   text: message,
+                   showCancelButton: false,
+                   confirmButtonClass: buttonClass,
+                   confirmButtonText: 'Ok',
+                   closeOnConfirm: response
+               }).then(function (isConfirm) {
+                   if (response.success) {
+                       $(document).find("#stepH1").show();
+                       $(document).find("#stepH2").hide();
+                       $(document).find("#stepH3").hide();
 
-                buttonClass = "btn-success";
-                swal({
-                    text: message,
-                    showCancelButton: false,
-                    confirmButtonClass: buttonClass,
-                    confirmButtonText: 'Ok',
-                    closeOnConfirm: response
-                }).then(function (isConfirm) {
-                    if (response.success) {
-                        $(document).find("#stepH1").show();
-                        $(document).find("#stepH2").hide();
-                        $(document).find("#stepH3").hide();
+                       $(document).find('div [id="step1"]').show();
+                       $(document).find('div [id="step2"]').hide();
+                       $(document).find('div [id="step3"]').hide();
+                       $('#projectBarcode').val("");
+                       $('#stationBarcode').val("");
+                       $('.number').val("");
+                       $input = $('#projectNumber');
+                       steps = 'projectNumber';
+                       $(document).trigger("detachKeyDownEvent");
+                       initUI();
+                       window.location.href = returnUrl;
+                   }
+               });
 
-                        $(document).find('div [id="step1"]').show();
-                        $(document).find('div [id="step2"]').hide();
-                        $(document).find('div [id="step3"]').hide();
-                        $('#projectBarcode').val("");
-                        $('#stationBarcode').val("");
-                        $('.number').val("");
-                        $input = $('#projectNumber');
-                        steps = 'projectNumber';
-                        $(document).trigger("detachKeyDownEvent");
-                        initUI();
-                        window.location.href = returnUrl;                        
-                    }
-                });
-            } else {
-                response.message += "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
 
-                clearTimeout(typingScreeningTimer);
-                swal({
-                    html: response.message,
-                    timer: 9000,
-                    showConfirmButton: false
-                });
-                pageIdleInterval();
-            }
-        }).fail(function (err) {
-            var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+           } else {
+               response.message += "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
 
-            clearTimeout(typingScreeningTimer);
-            swal({
-                html: message,
-                timer: 9000,
-                showConfirmButton: false
-            });
-            pageIdleInterval();
-        });
-    };
+               clearTimeout(typingScreeningTimer);
+               swal({
+                   html: response.message,
+                   timer: 9000,
+                   showConfirmButton: false
+               });
+               pageIdleInterval();
+           }
+
+           $(document).on('click', '.pad-action', submitScan);
+       }).fail(function (err) {
+           $(document).on('click', '.pad-action', submitScan);
+           var message = "Error occurred. Query cannot be processed.<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+
+           clearTimeout(typingScreeningTimer);
+           swal({
+               html: message,
+               timer: 9000,
+               showConfirmButton: false
+           });
+           pageIdleInterval();
+       });
+   };
     return {
         onDocumentReady: onDocumentReady,
         pageIdleInterval: pageIdleInterval,

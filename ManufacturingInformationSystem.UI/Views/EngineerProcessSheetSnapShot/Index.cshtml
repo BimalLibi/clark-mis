@@ -665,6 +665,12 @@
 
     <script>
         var _intervalTime = 3 * 60 * 1000//'@System.Configuration.ConfigurationManager.AppSettings["epsIntervalTime"]';
+        var machineName = '';//'@string.Join(",",Dns.GetHostEntry(Dns.GetHostName()).AddressList.Where(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork))';
+        $.getJSON("http://jsonip.com/?callback=?", function (data) {
+
+        }).then(function (resp) {
+            machineName = resp.ip;
+        });
     </script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>

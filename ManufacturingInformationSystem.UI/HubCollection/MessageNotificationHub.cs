@@ -6,7 +6,7 @@ using Microsoft.AspNet.SignalR;
 
 namespace ManufacturingInformationSystem.UI.HubCollection
 {
-    [Authorize]
+    //[Authorize]
     [HubName("messageNotification")]
     public class MessageNotificationHub : Hub
     {
