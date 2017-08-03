@@ -50,7 +50,8 @@
             //monthGoals = loadMonthGoals(mthOfflineGoals);
         }
     });
-    $.connection.hub.start({ transport: ['webSockets'] });
+    $.connection.hub.logging = true;
+    $.connection.hub.start();
 
     var tryingToReconnect = false;
 
@@ -81,7 +82,8 @@
 
     function reconnect() {
         // Start the connection
-        $.connection.hub.start({ transport: ['webSockets'] })
+        $.connection.hub.logging = true;
+        $.connection.hub.start()
             .then(function () {
                 loadAllGoals();
                 setGoalsApp.$options.methods.refreshRunRate(setGoalsApp);

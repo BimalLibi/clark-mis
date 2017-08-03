@@ -52,11 +52,13 @@
            // LogBroadCast("project scheduled/unscheduled", "Non-Interactive UI",projectNumber);
         }
     });
-    $.connection.hub.start({ transport: ['webSockets'] });
+    $.connection.hub.logging = true;
+    $.connection.hub.start();
 
     function reconnect() {
         // Start the connection
-        $.connection.hub.start({ transport: ['webSockets'] })
+        $.connection.hub.logging = true;
+        $.connection.hub.start()
             .then(function () {
                 loadAllGoals();
                 _refresRunRate();
@@ -137,6 +139,7 @@
     });
 
     $.connection.hub.reconnected(function () {
+        $.connection.hub.logging=true;
         tryingToReconnect = false;
         //call all Three goals related to fucntion
         loadAllGoals();
