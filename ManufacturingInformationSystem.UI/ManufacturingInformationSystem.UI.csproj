@@ -1199,6 +1199,7 @@
     <Content Include="HubCollection\SignalR.StockTicker.js" />
     <Content Include="HubCollection\StockTicker.css" />
     <Content Include="HubCollection\StockTicker.html" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\array.js" />
