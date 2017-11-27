@@ -88,6 +88,7 @@
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IApplicationUserTypeRepository.cs" />
     <Compile Include="Repositories\IECRTypeRepository.cs" />
+    <Compile Include="Repositories\IMISImportRepository .cs" />
     <Compile Include="Repositories\IReasonRepository.cs" />
     <Compile Include="Repositories\IProjectSheetScanLogCommentRepository.cs" />
     <Compile Include="Repositories\IProjectSheetScanLogCommentReasonRepository.cs" />
