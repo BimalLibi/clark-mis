@@ -69,5 +69,9 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<ScanStatus> ScanStatus { get; set; }
         public DbSet<ApplicationConfig> ConfigurationNumberOfDays { get; set; }
         public DbSet<MISImport> MISImport { get; set; }
+        public DbSet<AndOnCategory> AndOnCategory { get; set; }
+        public DbSet<AndOnLocation> AndOnLocation { get; set; }
+  
+
     }
 }
