@@ -46,7 +46,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual ApplicationUser ModifiedByUser { get; set; }
 
         [ForeignKey("AndOnLocation")]
-        public Guid AndOnLocationId { get; set; }
+        public Guid? AndOnLocationId { get; set; }
         public virtual AndOnLocation AndOnLocation { get; set; }
 
         [Required]

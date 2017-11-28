@@ -72,7 +72,7 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<AndOnCategory> AndOnCategory { get; set; }
         public DbSet<AndOnLocation> AndOnLocation { get; set; }
         public DbSet<AndOnColor> AndOnColor { get; set; }
-        public DbSet<AndOnCellProviders> AndOnCellProviders { get; set; }
+        public DbSet<UserNotificationMatrix> UserNotificationMatrix { get; set; }
 
     }
 }
