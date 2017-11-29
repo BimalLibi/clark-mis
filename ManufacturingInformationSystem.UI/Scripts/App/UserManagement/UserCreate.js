@@ -228,8 +228,8 @@ window.app.userCreate = (function ($) {
         var locationVal = form.find('#andonlocation option:selected').text();  
         var index = $('#user-notification-list tbody tr').length;
         var nextIndex = index + 1;
+       
         if (categoryVal != "--Select-" && colorVal != "--Select-" && locationVal != "--Select-") {
-
             $('#user-notification-list').append(
                 "<tr><td>" + nextIndex + "</td><td data-id='" + category + "'>" + categoryVal + "</td><td data-id='" + color + "'>" + colorVal + "</td><td data-id='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
             );
