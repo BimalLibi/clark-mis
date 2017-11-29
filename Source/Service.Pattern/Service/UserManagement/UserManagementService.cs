@@ -98,6 +98,9 @@ namespace Service.Pattern.Service
 
             objUserDTO.RoleIds = userRoleIds;
 
+
+            objUserDTO.UserNotificationMatrixList = this._userNotificationMatrixRepository.TableAsNoTracking.Where(q => q.UserId == id).ToList();
+
             return objUserDTO;
         }
         public bool EditUser(UserDTO model)
@@ -166,9 +169,9 @@ namespace Service.Pattern.Service
                 matrixItem.CreatedDate = DateTime.Now;
                 matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
                 matrixItem.ModifiedDate = DateTime.Now;
-                matrixItem.AndOnCategoryId = notification.CategoryId;
-                matrixItem.AndOnColorId = notification.ColorId;
-                matrixItem.AndOnLocationId = notification.LineId;
+                matrixItem.AndOnCategoryId = notification.AndOnCategoryId;
+                matrixItem.AndOnColorId = notification.AndOnColorId;
+                matrixItem.AndOnLocationId = notification.AndOnLocationId;
                 _userNotificationMatrixRepository.Insert(matrixItem);
             }
             //this._dealerRegistrationRepository.Update(dealerRegistrationQuery);
@@ -222,9 +225,9 @@ namespace Service.Pattern.Service
                 matrixItem.CreatedDate = DateTime.Now;
                 matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
                 matrixItem.ModifiedDate = DateTime.Now;
-                matrixItem.AndOnCategoryId = notification.CategoryId;
-                matrixItem.AndOnColorId = notification.ColorId;
-                matrixItem.AndOnLocationId = notification.LineId;
+                matrixItem.AndOnCategoryId = notification.AndOnCategoryId;
+                matrixItem.AndOnColorId = notification.AndOnColorId;
+                matrixItem.AndOnLocationId = notification.AndOnLocationId;
                 _userNotificationMatrixRepository.Insert(matrixItem);
             }
 

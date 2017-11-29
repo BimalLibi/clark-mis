@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ManufacturingInformationSystem.Entities.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -34,18 +35,11 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string CellPhone { get; set; }
         public Guid? CellPhoneProvider { get; set; }
 
-        public List<UserNotificationMatrixDTO> UserNotificationMatrixList { get; set; }
+        public List<UserNotificationMatrix> UserNotificationMatrixList { get; set; }
         public UserDTO()
         {
-            this.UserNotificationMatrixList = new List<UserNotificationMatrixDTO>();
+            this.UserNotificationMatrixList = new List<UserNotificationMatrix>();
         }
-    }
-
-    public class UserNotificationMatrixDTO
-    {
-        public Guid CategoryId { get; set; }
-        public Guid ColorId { get; set; }
-        public Guid LineId { get; set; }
     }
 
     public class UserTypeDTO
