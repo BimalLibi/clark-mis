@@ -28,9 +28,7 @@ namespace Repository.Identity
         public string PassCode { get; set; }
 
         public bool IsActive { get; set; }
-
-        [MaxLength(50)]
-        public string  AndOnCellProviders { get; set; }
+        public Guid?  CellProviders { get; set; }
 
         [NotMapped]
         public ObjectState ObjectState

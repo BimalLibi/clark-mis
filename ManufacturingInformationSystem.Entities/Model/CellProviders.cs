@@ -9,8 +9,8 @@ using System.Threading.Tasks;
 
 namespace ManufacturingInformationSystem.Entities.Model
 {
-    [Table("AndOnCellProviders")]
-    public class AndOnCellProviders : IObjectState
+    [Table("CellProviders")]
+    public class CellProviders : IObjectState
     {
         public Guid Id { get; set; }
         [Required]
@@ -22,6 +22,9 @@ namespace ManufacturingInformationSystem.Entities.Model
      
         [MaxLength(200)]
         public string ExtraSetting { get; set; }
+        [MaxLength(200)]
+        public string ProviderSetting { get; set; }
+        public bool IsActive { get; set; }
         [NotMapped]
         public ObjectState ObjectState
         {

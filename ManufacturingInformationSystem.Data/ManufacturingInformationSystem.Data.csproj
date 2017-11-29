@@ -164,6 +164,10 @@
     <Compile Include="Migrations\201711290539500_station table created.Designer.cs">
       <DependentUpon>201711290539500_station table created.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201711290902204_updated.cs" />
+    <Compile Include="Migrations\201711290902204_updated.Designer.cs">
+      <DependentUpon>201711290902204_updated.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -264,6 +268,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201711290539500_station table created.resx">
       <DependentUpon>201711290539500_station table created.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201711290902204_updated.resx">
+      <DependentUpon>201711290902204_updated.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

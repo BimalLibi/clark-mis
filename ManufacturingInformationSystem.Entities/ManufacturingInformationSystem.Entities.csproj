@@ -82,6 +82,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
+    <Compile Include="DTOModel\AndOnCategoryDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProjectGoalsDTO.cs" />
@@ -93,12 +94,17 @@
     <Compile Include="DTOModel\ResetPasswordDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
+    <Compile Include="Model\CellProviders.cs" />
+    <Compile Include="Model\AndOnColor.cs" />
+    <Compile Include="Model\AndOnLocation.cs" />
+    <Compile Include="Model\AndOnStation.cs" />
     <Compile Include="Model\ApplicationUserType.cs" />
     <Compile Include="Model\BaseEntity\BaseEntity.cs" />
     <Compile Include="Model\ApplicationUserModule.cs" />
     <Compile Include="Model\ApplicationModule.cs" />
     <Compile Include="Model\ApplicationRoleModule.cs" />
     <Compile Include="Model\BlacklistPasscode.cs" />
+    <Compile Include="Model\AndOnCategory.cs" />
     <Compile Include="Model\JobCard.cs" />
     <Compile Include="Model\ProductionOrdersStatus.cs" />
     <Compile Include="Model\ECRStatus.cs" />
@@ -124,6 +130,7 @@
     <Compile Include="Model\Station.cs" />
     <Compile Include="Model\TruckModel.cs" />
     <Compile Include="Model\ProcessingStage.cs" />
+    <Compile Include="Model\UserNotificationMatrix.cs" />
     <Compile Include="Model\UserType.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
