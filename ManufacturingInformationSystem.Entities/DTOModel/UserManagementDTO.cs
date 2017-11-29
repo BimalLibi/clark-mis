@@ -31,6 +31,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<Guid> RoleIds { get; set; } 
         //public Guid TypeId { get; set; }
         public bool IsActive { get; set; }
+        public string CellPhone { get; set; }
+        public string CellPhoneProvider { get; set; }
     }
 
     public class UserTypeDTO
