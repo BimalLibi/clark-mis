@@ -75,7 +75,7 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<UserNotificationMatrix> UserNotificationMatrix { get; set; }
         public DbSet<AndOnStation> AndOnStation { get; set; }
 
-        public DbSet<CellProviders> CellProviders { get; set; }
+        public DbSet<CellProvider> CellProvider { get; set; }
 
     }
 }

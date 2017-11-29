@@ -168,6 +168,10 @@
     <Compile Include="Migrations\201711290902204_updated.Designer.cs">
       <DependentUpon>201711290902204_updated.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201711291127129_Cell phone provider table updated.cs" />
+    <Compile Include="Migrations\201711291127129_Cell phone provider table updated.Designer.cs">
+      <DependentUpon>201711291127129_Cell phone provider table updated.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -271,6 +275,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201711290902204_updated.resx">
       <DependentUpon>201711290902204_updated.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201711291127129_Cell phone provider table updated.resx">
+      <DependentUpon>201711291127129_Cell phone provider table updated.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
