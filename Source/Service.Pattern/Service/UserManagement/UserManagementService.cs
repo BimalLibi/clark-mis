@@ -25,6 +25,7 @@ namespace Service.Pattern.Service
         private readonly IUserTypeRepository _userTypeRepository;
         private readonly IRoleManagementService _roleManagementService;
         private readonly IApplicationUserTypeRepository _applicationUserTypeRepository;
+        private readonly IUserNotificationMatrixRepository _userNotificationMatrixRepository;
 
         public UserManagementService(
             IUnitOfWorkAsync unitOfWork,
@@ -36,7 +37,8 @@ namespace Service.Pattern.Service
             IAuthenticationHelper authenticationHelper,
             IUserTypeRepository userTypeRepository,
             IRoleManagementService roleManagementService,
-            IApplicationUserTypeRepository applicationUserTypeRepository
+            IApplicationUserTypeRepository applicationUserTypeRepository,
+            IUserNotificationMatrixRepository userNotificationMatrixRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -49,6 +51,7 @@ namespace Service.Pattern.Service
             this._userTypeRepository = userTypeRepository;
             this._roleManagementService = roleManagementService;
             this._applicationUserTypeRepository = applicationUserTypeRepository;
+            this._userNotificationMatrixRepository = userNotificationMatrixRepository;
         }
         public List<UserManagementDTO> GetAllUser()
         {
@@ -104,6 +107,8 @@ namespace Service.Pattern.Service
             query.LastName = model.LastName;
             query.IsActive = model.IsActive;
             query.Email = model.Email;
+            query.CellProviders = model.CellPhoneProvider;
+            query.PhoneNumber = model.CellPhone;
 
 
             //var userRoleQuery = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == model.Id).FirstOrDefault();
@@ -141,6 +146,31 @@ namespace Service.Pattern.Service
                     this._applicationUserRoleRepository.Insert(objApplicationUserRole);
                 }
             }
+
+            var userNotificationList =
+               this._userNotificationMatrixRepository.GetAllQueryable()
+                   .Where(q => q.UserId == model.Id)
+                   .ToList();
+
+            foreach (var notification in userNotificationList)//Delete all the userRole
+            {
+                _userNotificationMatrixRepository.Delete(notification);
+            }
+
+            foreach (var notification in model.UserNotificationMatrixList)
+            {
+                UserNotificationMatrix matrixItem = new UserNotificationMatrix();
+                matrixItem.Id = Guid.NewGuid();
+                matrixItem.UserId = query.Id;
+                matrixItem.CreatedById = _authenticationHelper.LoggedInUserID;
+                matrixItem.CreatedDate = DateTime.Now;
+                matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
+                matrixItem.ModifiedDate = DateTime.Now;
+                matrixItem.AndOnCategoryId = notification.CategoryId;
+                matrixItem.AndOnColorId = notification.ColorId;
+                matrixItem.AndOnLocationId = notification.LineId;
+                _userNotificationMatrixRepository.Insert(matrixItem);
+            }
             //this._dealerRegistrationRepository.Update(dealerRegistrationQuery);
             //this._applicationRoleRepository.Update(query);
             return this._unitOfWork.Commit();
@@ -165,6 +195,8 @@ namespace Service.Pattern.Service
             objApplicationUser.IsActive = model.IsActive;
             objApplicationUser.LockoutEnabled = true;
             objApplicationUser.AccessFailedCount = 0;
+            objApplicationUser.PhoneNumber = model.CellPhone;
+            objApplicationUser.CellProviders = model.CellPhoneProvider;
 
             //ApplicationUserRole objApplicationUserRole = new ApplicationUserRole();
             //objApplicationUserRole.RoleId = model.RoleId;
@@ -179,6 +211,21 @@ namespace Service.Pattern.Service
                 objApplicationUserRole.UserId = objApplicationUser.Id;
 
                 this._applicationUserRoleRepository.Insert(objApplicationUserRole);
+            }
+
+            foreach(var notification in model.UserNotificationMatrixList)
+            {
+                UserNotificationMatrix matrixItem = new UserNotificationMatrix();
+                matrixItem.Id = Guid.NewGuid();
+                matrixItem.UserId = objApplicationUser.Id;
+                matrixItem.CreatedById = _authenticationHelper.LoggedInUserID;
+                matrixItem.CreatedDate = DateTime.Now;
+                matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
+                matrixItem.ModifiedDate = DateTime.Now;
+                matrixItem.AndOnCategoryId = notification.CategoryId;
+                matrixItem.AndOnColorId = notification.ColorId;
+                matrixItem.AndOnLocationId = notification.LineId;
+                _userNotificationMatrixRepository.Insert(matrixItem);
             }
 
             return this._unitOfWork.Commit();

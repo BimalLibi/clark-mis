@@ -32,7 +32,20 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         //public Guid TypeId { get; set; }
         public bool IsActive { get; set; }
         public string CellPhone { get; set; }
-        public string CellPhoneProvider { get; set; }
+        public Guid? CellPhoneProvider { get; set; }
+
+        public List<UserNotificationMatrixDTO> UserNotificationMatrixList { get; set; }
+        public UserDTO()
+        {
+            this.UserNotificationMatrixList = new List<UserNotificationMatrixDTO>();
+        }
+    }
+
+    public class UserNotificationMatrixDTO
+    {
+        public Guid CategoryId { get; set; }
+        public Guid ColorId { get; set; }
+        public Guid LineId { get; set; }
     }
 
     public class UserTypeDTO
