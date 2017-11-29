@@ -86,6 +86,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="Repositories\IAndOnCategoryRepository.cs" />
+    <Compile Include="Repositories\IAndOnColorRepository.cs" />
+    <Compile Include="Repositories\IAndOnLocationRepository.cs" />
     <Compile Include="Repositories\IApplicationUserTypeRepository.cs" />
     <Compile Include="Repositories\IECRTypeRepository.cs" />
     <Compile Include="Repositories\IMISImportRepository .cs" />

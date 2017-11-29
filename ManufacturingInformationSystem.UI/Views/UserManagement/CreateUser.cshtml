@@ -1,8 +1,13 @@
 ﻿@model ManufacturingInformationSystem.Entities.DTOModel.UserDTO
+
+
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Create User";
     var allRoles = (IEnumerable<SelectListItem>)ViewBag.userRoles;
+    var allCategories = (IEnumerable<SelectListItem>)ViewBag.Category;
+    var allColor = (IEnumerable<SelectListItem>)ViewBag.Color;
+    var allLocation = (IEnumerable<SelectListItem>)ViewBag.Location;
     //var alluserTypes = (IEnumerable<SelectListItem>)ViewBag.userType;
 }
 @section breadCrumb{
@@ -69,6 +74,47 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="cellphone">Cell Phone</label>
+                                <input type="text" class="form-control" id="CellPhone" name="CellPhone" value="" required />
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="cellphone">Cellphone Service Provider</label>
+                                @Html.DropDownListFor(x => x.CellPhoneProvider, new List<SelectListItem>
+                                {
+                                    new SelectListItem() {Text = "Exemplo1", Value="Exemplo1"},
+                                    new SelectListItem() {Text = "Exemplo2", Value="Exemplo2"},
+                                    new SelectListItem() {Text = "Exemplo3", Value="Exemplo3"}
+                                })
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                @Html.DropDownList("Category", allCategories, "--Select-", htmlAttributes: new { @class = "form-control", @name = "category", @id = "andoncategory"})
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="color">Color</label>
+                                @Html.DropDownList("Color", allColor, "--Select-", htmlAttributes: new { @class = "form-control", @name = "Name", @id = "andoncolor" })
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                @Html.DropDownList("Location", allLocation, "--Select-", htmlAttributes: new { @class = "form-control", @name = "location", @id = "andonlocation" })
+                            </div>
+                        </div>
+                        <button onclick="addNewRow">Add To Table</button>
+                    </div>
                     @*<div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12 text-right">
                             <div class="newsEventsbtnwrap">
@@ -95,6 +141,9 @@
         </form>
     </div>
 </div>
+
+
+
 
 @section scripts{
 

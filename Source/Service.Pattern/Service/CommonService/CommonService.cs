@@ -30,6 +30,9 @@ namespace Service.Pattern
         private readonly IJobCardRepository _jobCardRepo;
         private readonly IReasonRepository _reasonRepo;
         private readonly IApplicationConfigRepository _applicationConfig;
+        private readonly IAndOnCategoryRepository _andOnCategoryRepository;
+        private readonly IAndOnColorRepository _andOnColorRepository;
+        private readonly IAndOnLocationRepository _andOnLocationRepository;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -39,7 +42,10 @@ namespace Service.Pattern
             IProductionOrdersStatusRepository prodOSRepo,
             IJobCardRepository jobCardRepo,
             IReasonRepository reasonRepo,
-            IApplicationConfigRepository applicationConfig
+            IApplicationConfigRepository applicationConfig,
+            IAndOnCategoryRepository andOnCategoryRepository,
+            IAndOnColorRepository andOnColorRepository,
+            IAndOnLocationRepository andOnLocationRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -52,6 +58,9 @@ namespace Service.Pattern
             this._jobCardRepo = jobCardRepo;
             this._reasonRepo = reasonRepo;
             this._applicationConfig = applicationConfig;
+            this._andOnCategoryRepository = andOnCategoryRepository;
+            this._andOnColorRepository = andOnColorRepository;
+            this._andOnLocationRepository = andOnLocationRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -138,6 +147,20 @@ namespace Service.Pattern
                 return result;
             }
         }
-        
+
+        public IQueryable<AndOnCategory> GetAllAndOnCategories()
+        {
+            return _andOnCategoryRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.Name);
+        }
+        public IQueryable<AndOnColor> GetAllAndOnColor()
+        {
+
+            return this._andOnColorRepository.TableAsNoTracking;
+        }
+        public IQueryable<AndOnLocation> GetAllAndOnLocation()
+        {
+            return _andOnLocationRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.AndOnLines);
+        }
+
     }
 }

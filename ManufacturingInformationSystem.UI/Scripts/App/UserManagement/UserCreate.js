@@ -134,7 +134,12 @@ window.app.userCreate = (function ($) {
             Email: $("#Email").val(),
             RoleIds: $("#roles").val(),
             IsActive: isActive,
-            UserName:$('#userName').val()
+            UserName: $('#userName').val(),
+            //UserName: $('#CellPhone').val(),
+            ////UserName: $('#userName').val(),
+            //UserName: $('#andoncategory').val(),
+            //UserName: $('#andoncolor').val(),
+            //UserName: $('#andonlocation').val()
         };
         $.ajax({
             type: 'POST',
@@ -210,8 +215,24 @@ window.app.userCreate = (function ($) {
             var message = "Error occurred. Query cannot be processed.";
             notification(message, "error");
             return false;
-        });
+        }); 
     },
+   
+    addNewRow = function () {
+        var value = $(this).val();
+        var form = $("#UserCreateForm");
+        var category = form.find('#andoncategory').val();
+        var color = form.find('#andoncolor').val();
+        var location = form.find('#andonlocation').val();
+        var index = $('#product-discount-table tbody tr').length;
+        var nextIndex = index + 1;
+       
+            $('#product-discount-table').append(
+                "<tr><td>" + nextIndex + "</td><td class='min-amount'>" + category + "</td><td class='max-amount'>" + color + "</td><td class='discount-amount'>" + location + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
+            );
+       
+        sortTable();
+    };
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {
             $('#error-box .mb-content').empty();

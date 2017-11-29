@@ -25,17 +25,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ISendEmailService _sendEmailService;
         private readonly IRoleManagementService _roleManagementService;
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
+        private readonly ICommonService _commonService;
         public UserManagementController(IAuthenticationHelper authenticationHelper,
             IUserManagementService userManagementService,
             ISendEmailService sendEmailService,
             IRoleManagementService roleManagementService,
-            IBlacklistPasscodeService blacklistPasscodeService)
+            IBlacklistPasscodeService blacklistPasscodeService,
+            ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
             _userManagementService = userManagementService;
             _sendEmailService = sendEmailService;
             _roleManagementService = roleManagementService;
             _blacklistPasscodeService = blacklistPasscodeService;
+            _commonService = commonService;
         }
         //
         // GET: /UserManagement/
@@ -107,6 +110,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             UserDTO objUserDTO = new UserDTO();
             //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
+            ViewBag.Category = new SelectList(this._commonService.GetAllAndOnCategories(), "Id", "Category");
+            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "Color");
+            ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "Location");
+
             return View(objUserDTO);
         }
 
@@ -117,6 +124,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var query = this._userManagementService.GetUserInfoById(id);
             //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
+            ViewBag.Category = new SelectList(this._commonService.GetAllAndOnCategories(), "Id", "Category");
+            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "Color");
+            ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "Location");
+
             return View(query);
         }
 
