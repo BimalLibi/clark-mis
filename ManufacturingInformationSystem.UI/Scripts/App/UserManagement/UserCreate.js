@@ -115,13 +115,11 @@ window.app.userCreate = (function ($) {
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
 
         var validEmail = true;
-        if (regex.test($("#Email").val())==false)
-        {
+        if (regex.test($("#Email").val()) == false) {
             validEmail = false;
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
-                if($(this).attr("data-valmsg-for") == "Email")
-                {
+                if ($(this).attr("data-valmsg-for") == "Email") {
                     $(this).html("<span for='Email'>Please enter a valid email.</span>");
                 }
                 return;
@@ -137,7 +135,7 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val(),
-           
+
         };
         $.ajax({
             type: 'POST',
@@ -190,7 +188,7 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val()
-           
+
 
         };
 
@@ -208,31 +206,45 @@ window.app.userCreate = (function ($) {
 
             message = response.message;
             $('#loadingDiv').hide();
-            
+
             buttonClass = response.success == true ? "btn-success" : "btn-danger";
             notification(message, title);
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             notification(message, "error");
             return false;
-        }); 
+        });
     },
     addNewRow = function (e) {
         e.preventDefault();
+        var isValid = true;
         var form = $("#UserCreateForm");
         var category = form.find('#andoncategory').val();
         var color = form.find('#andoncolor').val();
         var location = form.find('#andonlocation').val();
         var categoryVal = form.find('#andoncategory option:selected').text();
         var colorVal = form.find('#andoncolor option:selected').text();
-        var locationVal = form.find('#andonlocation option:selected').text();  
+        var locationVal = form.find('#andonlocation option:selected').text();
         var index = $('#user-notification-list tbody tr').length;
         var nextIndex = index + 1;
-       
+
         if (categoryVal != "--Select-" && colorVal != "--Select-" && locationVal != "--Select-") {
-            $('#user-notification-list').append(
-                "<tr><td>" + nextIndex + "</td><td data-id='" + category + "'>" + categoryVal + "</td><td data-id='" + color + "'>" + colorVal + "</td><td data-id='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
-            );
+            $("#user-notification-list > tbody  > tr").each(function (i, v) {
+                var existingCategory = $(v).find(".category").attr("data-categoryid");
+                var existingColor = $(v).find(".color").attr("data-colorid");
+                var existingLine = $(v).find(".line").attr("data-locationid");
+
+                if (existingCategory == category && existingColor == color && existingLine == location) {
+                    alert("Duplicate");
+                    isvalid = false;
+                    return;
+                }
+            })
+            if (isValid) {
+                $('#user-notification-list').append(
+                  "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
+              );
+            }
         }
         else {
             notification("Validation Error!", "danger", "fa fa-ban");
