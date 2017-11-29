@@ -34,6 +34,8 @@ window.app.userCreate = (function ($) {
             e.preventDefault();
             window.location.href = "/UserManagement/Index";
         });
+
+        $(document).on('click', '#btn-addtotable', addNewRow);
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
@@ -135,11 +137,7 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val(),
-            //UserName: $('#CellPhone').val(),
-            ////UserName: $('#userName').val(),
-            //UserName: $('#andoncategory').val(),
-            //UserName: $('#andoncolor').val(),
-            //UserName: $('#andonlocation').val()
+           
         };
         $.ajax({
             type: 'POST',
@@ -192,6 +190,8 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val()
+           
+
         };
 
         $.ajax({
@@ -217,21 +217,26 @@ window.app.userCreate = (function ($) {
             return false;
         }); 
     },
-   
-    addNewRow = function () {
-        var value = $(this).val();
+    addNewRow = function (e) {
+        e.preventDefault();
         var form = $("#UserCreateForm");
         var category = form.find('#andoncategory').val();
         var color = form.find('#andoncolor').val();
         var location = form.find('#andonlocation').val();
-        var index = $('#product-discount-table tbody tr').length;
+        var categoryVal = form.find('#andoncategory option:selected').text();
+        var colorVal = form.find('#andoncolor option:selected').text();
+        var locationVal = form.find('#andonlocation option:selected').text();  
+        var index = $('#user-notification-list tbody tr').length;
         var nextIndex = index + 1;
-       
-            $('#product-discount-table').append(
-                "<tr><td>" + nextIndex + "</td><td class='min-amount'>" + category + "</td><td class='max-amount'>" + color + "</td><td class='discount-amount'>" + location + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
+        if (categoryVal != "--Select-" && colorVal != "--Select-" && locationVal != "--Select-") {
+
+            $('#user-notification-list').append(
+                "<tr><td>" + nextIndex + "</td><td data-id='" + category + "'>" + categoryVal + "</td><td data-id='" + color + "'>" + colorVal + "</td><td data-id='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
             );
-       
-        sortTable();
+        }
+        else {
+            notification("Validation Error!", "danger", "fa fa-ban");
+        }
     };
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {
