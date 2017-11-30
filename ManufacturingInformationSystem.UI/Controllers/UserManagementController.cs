@@ -155,6 +155,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
                 }
 
+                if(model.UserNotificationMatrixList.Count() > model.UserNotificationMatrixList.Select(q => new { q.AndOnCategoryId, q.AndOnColorId, q.AndOnLocationId }).Distinct().Count())
+                {
+                    message = "duplicate entries for user notification matrix, please check the entries";
+                    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                }
+
                 if (model.Id == Guid.Empty)
                 {
 
