@@ -8,6 +8,7 @@
     var allCategories = (IEnumerable<SelectListItem>)ViewBag.Category;
     var allColor = (IEnumerable<SelectListItem>)ViewBag.Color;
     var allLocation = (IEnumerable<SelectListItem>)ViewBag.Location;
+    var allCellProvider = (IEnumerable<SelectListItem>)ViewBag.CellProvider;
     //var alluserTypes = (IEnumerable<SelectListItem>)ViewBag.userType;
 }
 @section breadCrumb{
@@ -79,20 +80,21 @@
                             <div class="form-group">
                                 <label for="cellphone">Cell Phone</label>
                                 <input type="text" class="form-control" id="CellPhone" name="CellPhone" value="" required />
+                                @Html.ValidationMessageFor(q => q.CellPhone, "", htmlAttributes: new { @class = "text-danger" }, type = "phone")
+                            
                             </div>
                         </div>
                         <div class="col-xs-6 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <label for="cellphone">Cellphone Service Provider</label>
-                                @Html.DropDownListFor(x => x.CellPhoneProvider, new List<SelectListItem>
-                                {
-                                    new SelectListItem() {Text = "Exemplo1", Value="Exemplo1"},
-                                    new SelectListItem() {Text = "Exemplo2", Value="Exemplo2"},
-                                    new SelectListItem() {Text = "Exemplo3", Value="Exemplo3"}
-                                })
+                                @Html.DropDownList("CellProvider", allCellProvider, "--Select-", htmlAttributes: new { @class = "form-control", @name = "CellProvider", @id = "CellProvider" })
+                              
+                                @Html.ValidationMessageFor(q => q.CellPhoneProvider, "", htmlAttributes: new { @class = "text-danger" })
+                               
+
                             </div>
                         </div>
-
+                            
                     </div>
                     <div class="row">
                         <div class="col-xs-4 col-sm-3 col-md-4">
@@ -116,7 +118,7 @@
                                 @Html.ValidationMessage("andonlocation", "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
-                        <button id="btn-addtotable" class="btn btn-custom">Add To Table</button>
+                        <button id="btn-addtotable" class="btn btn-custom defaultVal">Add To Table</button>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">

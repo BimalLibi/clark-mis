@@ -138,6 +138,8 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val(),
+            CellPhone: $('#CellPhone').val(),
+            CellPhoneProvider: $('#Cellprovider').val(),
             UserNotificationMatrixList: []
         };
 
@@ -237,6 +239,7 @@ window.app.userCreate = (function ($) {
             return false;
         });
     },
+
     addNewRow = function (e) {
         e.preventDefault();
         var form = $("#UserCreateForm");
@@ -264,16 +267,23 @@ window.app.userCreate = (function ($) {
                 notification("Duplicate entry not allowed", "Error");
             }
             else
-            {
+            { 
                 $('#user-notification-list').append(
                   "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
-              );
+                );
+               
             }
         }
         else {
+           
+            
             notification("Validation Error!", "danger", "fa fa-ban");
         }
+        $("#andoncolor").val('');
+        $("#andonlocation").val('');
+        $("#andoncategory").val('');
     },
+   
     deleteRow = function (e) {
         e.preventDefault();
         $(this).parent().parent().remove();
