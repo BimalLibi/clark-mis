@@ -35,7 +35,10 @@ window.app.userCreate = (function ($) {
             window.location.href = "/UserManagement/Index";
         });
 
+        $(document).off('click', '#btn-addtotable');
         $(document).on('click', '#btn-addtotable', addNewRow);
+        $(document).on('click', '#user-notification-list .delete', deleteRow);
+        
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
@@ -197,10 +200,19 @@ window.app.userCreate = (function ($) {
             Email: $("#Email").val(),
             RoleIds: $("#roles").val(),
             IsActive: isActive,
-            UserName: $('#userName').val()
-
-
+            UserName: $('#userName').val(),
+            CellPhone: "",
+            CellPhoneProvider: "",
+            UserNotificationMatrixList: []
         };
+        $("#user-notification-list > tbody  > tr").each(function (i, v) {
+            var notificationModel = {
+                AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
+                AndOnLocationId: $(v).find(".line").attr("data-locationid"),
+                AndOnColorId: $(v).find(".color").attr("data-colorid")
+            };
+            model.UserNotificationMatrixList.push(notificationModel);
+        });
 
         $.ajax({
             type: 'POST',
@@ -227,7 +239,6 @@ window.app.userCreate = (function ($) {
     },
     addNewRow = function (e) {
         e.preventDefault();
-        var isValid = true;
         var form = $("#UserCreateForm");
         var category = form.find('#andoncategory').val();
         var color = form.find('#andoncolor').val();
@@ -239,18 +250,21 @@ window.app.userCreate = (function ($) {
         var nextIndex = index + 1;
 
         if (categoryVal != "--Select-" && colorVal != "--Select-" && locationVal != "--Select-") {
+            var isDuplicate = false;
             $("#user-notification-list > tbody  > tr").each(function (i, v) {
                 var existingCategory = $(v).find(".category").attr("data-categoryid");
                 var existingColor = $(v).find(".color").attr("data-colorid");
                 var existingLine = $(v).find(".line").attr("data-locationid");
 
                 if (existingCategory == category && existingColor == color && existingLine == location) {
-                    alert("Duplicate");
-                    isvalid = false;
-                    return;
+                    isDuplicate = true;
                 }
-            })
-            if (isValid) {
+            });
+            if (isDuplicate) {
+                notification("Duplicate entry not allowed", "Error");
+            }
+            else
+            {
                 $('#user-notification-list').append(
                   "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
               );
@@ -259,7 +273,24 @@ window.app.userCreate = (function ($) {
         else {
             notification("Validation Error!", "danger", "fa fa-ban");
         }
-    };
+    },
+    deleteRow = function (e) {
+        e.preventDefault();
+        $(this).parent().parent().remove();
+    },
+    validationForDuplicateEntry = function (category, color, location) {
+        $("#user-notification-list > tbody  > tr").each(function (i, v) {
+            var existingCategory = $(v).find(".category").attr("data-categoryid");
+            var existingColor = $(v).find(".color").attr("data-colorid");
+            var existingLine = $(v).find(".line").attr("data-locationid");
+
+            if (existingCategory == category && existingColor == color && existingLine == location) {
+                return false;
+            }
+        });
+
+        return true;
+    },
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {
             $('#error-box .mb-content').empty();
