@@ -118,6 +118,7 @@ window.app.userCreate = (function ($) {
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
         var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         var validEmail = true;
+       
         if (regex.test($("#Email").val()) == false) {
             validEmail = false;
             $(".field-validation-valid").each(function () {
@@ -155,6 +156,8 @@ window.app.userCreate = (function ($) {
         if (!validEmail) {
             return;
         }
+      
+
         var model = {
             FirstName: $("#FirstName").val(),
             LastName: $("#LastName").val(),
