@@ -94,6 +94,8 @@ namespace Service.Pattern.Service
             objUserDTO.Email = query.Email;
             objUserDTO.UserName = query.UserName;
             objUserDTO.IsActive = query.IsActive;
+            objUserDTO.CellPhone = query.PhoneNumber;
+            objUserDTO.CellPhoneProvider = query.CellProviders;
             var userRoleIds = this._applicationUserRoleRepository.GetAllQueryable().Where(q => q.UserId == id).Select(q => q.RoleId).ToList();
 
             objUserDTO.RoleIds = userRoleIds;

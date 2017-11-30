@@ -166,7 +166,7 @@ window.app.userCreate = (function ($) {
             IsActive: isActive,
             UserName: $('#userName').val(),
             CellPhone: $('#CellPhone').val(),
-            CellPhoneProvider: $('#Cellprovider').val(),
+            CellPhoneProvider: $('#CellPhoneProvider').val(),
             UserNotificationMatrixList: []
         };
 
@@ -212,7 +212,7 @@ window.app.userCreate = (function ($) {
         }
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-
+        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         if (!regex.test($("#Email").val())) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -245,8 +245,8 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val(),
-            CellPhone: "",
-            CellPhoneProvider: "",
+            CellPhone: $('#CellPhone').val(),
+            CellPhoneProvider: $('#CellPhoneProvider').val(),
             UserNotificationMatrixList: []
         };
         $("#user-notification-list > tbody  > tr").each(function (i, v) {
