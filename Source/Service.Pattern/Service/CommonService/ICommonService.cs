@@ -21,5 +21,6 @@ namespace Service.Pattern.Service
         IQueryable<AndOnCategory> GetAllAndOnCategories();
         IQueryable<AndOnColor> GetAllAndOnColor();
         IQueryable<AndOnLocation> GetAllAndOnLocation();
+        IQueryable<CellProvider> GetAllCellProvider();
     }
 }

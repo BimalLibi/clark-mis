@@ -33,6 +33,7 @@ namespace Service.Pattern
         private readonly IAndOnCategoryRepository _andOnCategoryRepository;
         private readonly IAndOnColorRepository _andOnColorRepository;
         private readonly IAndOnLocationRepository _andOnLocationRepository;
+        private readonly ICellProviderRepository _cellProviderRepository;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -45,7 +46,8 @@ namespace Service.Pattern
             IApplicationConfigRepository applicationConfig,
             IAndOnCategoryRepository andOnCategoryRepository,
             IAndOnColorRepository andOnColorRepository,
-            IAndOnLocationRepository andOnLocationRepository
+            IAndOnLocationRepository andOnLocationRepository,
+             ICellProviderRepository cellProviderRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -61,6 +63,7 @@ namespace Service.Pattern
             this._andOnCategoryRepository = andOnCategoryRepository;
             this._andOnColorRepository = andOnColorRepository;
             this._andOnLocationRepository = andOnLocationRepository;
+            this._cellProviderRepository = cellProviderRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -160,6 +163,10 @@ namespace Service.Pattern
         public IQueryable<AndOnLocation> GetAllAndOnLocation()
         {
             return _andOnLocationRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.AndOnLines);
+        }
+        public IQueryable<CellProvider> GetAllCellProvider()
+        {
+            return _cellProviderRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.CellphoneProviderName);
         }
 
     }
