@@ -112,7 +112,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
             ViewBag.Category = new SelectList(this._commonService.GetAllAndOnCategories(), "Id", "Category");
             ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "Caption");
-            ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "Name");
+            ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "AndOnLines");
             ViewBag.CellProvider = new SelectList(this._commonService.GetAllCellProvider(), "Id", "CellphoneProviderName");
 
             return View(objUserDTO);

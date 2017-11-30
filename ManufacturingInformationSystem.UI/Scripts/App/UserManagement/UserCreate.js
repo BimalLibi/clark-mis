@@ -116,8 +116,32 @@ window.app.userCreate = (function ($) {
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-
+        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         var validEmail = true;
+        if (regex.test($("#Email").val()) == false) {
+            validEmail = false;
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "Email") {
+                    $(this).html("<span for='Email'>Please enter a valid email.</span>");
+                }
+                return;
+            })
+        }
+        var validPhone = true;
+        if (regexForPhone.test($("#CellPhone").val()) == false) {
+            validPhone = false;
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "CellPhone") {
+                    $(this).html("<span for='CellPhone'>Please enter a valid phone number.</span>");
+                }
+                return;
+            })
+        }
+        if (!validPhone) {
+            return;
+        }
         if (regex.test($("#Email").val()) == false) {
             validEmail = false;
             $(".field-validation-valid").each(function () {
@@ -195,6 +219,21 @@ window.app.userCreate = (function ($) {
                 return;
             })
         }
+        var validPhone = true;
+        if (regexForPhone.test($("#CellPhone").val()) == false) {
+            validPhone = false;
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "CellPhone") {
+                    $(this).html("<span for='CellPhone'>Please enter a valid phone number.</span>");
+                }
+                return;
+            })
+        }
+        if (!validPhone) {
+            return;
+        }
+
         var model = {
             Id: $('#applicationUser-id').attr('data-userid'),
             FirstName: $("#FirstName").val(),

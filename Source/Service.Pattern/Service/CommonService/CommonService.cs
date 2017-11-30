@@ -153,7 +153,7 @@ namespace Service.Pattern
 
         public IQueryable<AndOnCategory> GetAllAndOnCategories()
         {
-            return _andOnCategoryRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.Name);
+            return _andOnCategoryRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.Category);
         }
         public IQueryable<AndOnColor> GetAllAndOnColor()
         {
