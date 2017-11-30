@@ -10,17 +10,17 @@ using System.Threading.Tasks;
 
 namespace ManufacturingInformationSystem.Entities.Model
 {
-    [Table("AndOnColor")]
-    public class AndOnColor : IObjectState
+    [Table("AndOnIssueLevel")]
+    public class AndOnIssueLevel : IObjectState
     {
         public Guid Id { get; set; }
-        [Required]
         [MaxLength(50)]
-        public string Name { get; set; }
-        [Required]
+        public string IssueLevelName { get; set; }
+        [MaxLength(200)]
+        public string IssueLevelDescription { get; set; }
+        public int IssueLevelOrder { get; set; }
         [MaxLength(50)]
-        public string Caption { get; set; }
-
+        public string Color { get; set; }
         [ForeignKey("CreatedBy")]
         public Guid CreatedById { get; set; }
         public virtual ApplicationUser CreatedBy { get; set; }

@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Ef6.Repositories
 {
-    public class AndOnColorRepository : Repository<AndOnColor>, IAndOnColorRepository
+    public class AndOnIssueLevelRepository : Repository<AndOnIssueLevel>, IAndOnIssueLevelRepository
     {
-        public AndOnColorRepository(IDataContextAsync context, IUnitOfWorkAsync unitOfWork)
+        public AndOnIssueLevelRepository(IDataContextAsync context, IUnitOfWorkAsync unitOfWork)
             : base(context, unitOfWork)
         {
 

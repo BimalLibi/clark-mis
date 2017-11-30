@@ -174,7 +174,7 @@ window.app.userCreate = (function ($) {
             var notificationModel = {
                 AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
                 AndOnLocationId: $(v).find(".line").attr("data-locationid"),
-                AndOnColorId: $(v).find(".color").attr("data-colorid")
+                AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
@@ -253,7 +253,7 @@ window.app.userCreate = (function ($) {
             var notificationModel = {
                 AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
                 AndOnLocationId: $(v).find(".line").attr("data-locationid"),
-                AndOnColorId: $(v).find(".color").attr("data-colorid")
+                AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });

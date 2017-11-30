@@ -19,7 +19,7 @@ namespace Service.Pattern.Service
         List<string> GetHolidayList();
         ValidationDTO UpdateConfigNumberOfDays(int day);
         IQueryable<AndOnCategory> GetAllAndOnCategories();
-        IQueryable<AndOnColor> GetAllAndOnColor();
+        IQueryable<AndOnIssueLevel> GetAllAndOnColor();
         IQueryable<AndOnLocation> GetAllAndOnLocation();
         IQueryable<CellProvider> GetAllCellProvider();
     }

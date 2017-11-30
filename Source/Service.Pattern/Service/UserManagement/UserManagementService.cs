@@ -172,7 +172,7 @@ namespace Service.Pattern.Service
                 matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
                 matrixItem.ModifiedDate = DateTime.Now;
                 matrixItem.AndOnCategoryId = notification.AndOnCategoryId;
-                matrixItem.AndOnColorId = notification.AndOnColorId;
+                matrixItem.AndOnIssueLevelId = notification.AndOnIssueLevelId;
                 matrixItem.AndOnLocationId = notification.AndOnLocationId;
                 _userNotificationMatrixRepository.Insert(matrixItem);
             }
@@ -228,7 +228,7 @@ namespace Service.Pattern.Service
                 matrixItem.ModifiedById = _authenticationHelper.LoggedInUserID;
                 matrixItem.ModifiedDate = DateTime.Now;
                 matrixItem.AndOnCategoryId = notification.AndOnCategoryId;
-                matrixItem.AndOnColorId = notification.AndOnColorId;
+                matrixItem.AndOnIssueLevelId = notification.AndOnIssueLevelId;
                 matrixItem.AndOnLocationId = notification.AndOnLocationId;
                 _userNotificationMatrixRepository.Insert(matrixItem);
             }

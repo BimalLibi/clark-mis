@@ -71,7 +71,7 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<MISImport> MISImport { get; set; }
         public DbSet<AndOnCategory> AndOnCategory { get; set; }
         public DbSet<AndOnLocation> AndOnLocation { get; set; }
-        public DbSet<AndOnColor> AndOnColor { get; set; }
+        public DbSet<AndOnIssueLevel> AndOnIssueLevel { get; set; }
         public DbSet<UserNotificationMatrix> UserNotificationMatrix { get; set; }
         public DbSet<AndOnStation> AndOnStation { get; set; }
 

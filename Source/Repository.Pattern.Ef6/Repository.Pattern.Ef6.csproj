@@ -81,7 +81,7 @@
     <Compile Include="Repositories\CellProviderRepository.cs" />
     <Compile Include="Repositories\UserNotificationMatrixRepository.cs" />
     <Compile Include="Repositories\AndOnCategoryRepository.cs" />
-    <Compile Include="Repositories\AndOnColorRepository.cs" />
+    <Compile Include="Repositories\AndOnIssueLevelRepository.cs" />
     <Compile Include="Repositories\AndOnLocationRepository.cs" />
     <Compile Include="Repositories\ApplicationRoleModuleRepository.cs" />
     <Compile Include="Repositories\ApplicationUserTypeRepository.cs" />

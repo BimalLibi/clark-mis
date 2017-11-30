@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Repositories
 {
-    public interface IAndOnColorRepository : IRepositoryAsync<AndOnColor>
+    public interface IAndOnIssueLevelRepository : IRepositoryAsync<AndOnIssueLevel>
     {
 
     }

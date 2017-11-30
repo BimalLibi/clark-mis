@@ -176,6 +176,10 @@
     <Compile Include="Migrations\201711300406190_Createdby and created date added to andon tables.Designer.cs">
       <DependentUpon>201711300406190_Createdby and created date added to andon tables.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201711301202352_Color table changed to issue level.cs" />
+    <Compile Include="Migrations\201711301202352_Color table changed to issue level.Designer.cs">
+      <DependentUpon>201711301202352_Color table changed to issue level.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -285,6 +289,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201711300406190_Createdby and created date added to andon tables.resx">
       <DependentUpon>201711300406190_Createdby and created date added to andon tables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201711301202352_Color table changed to issue level.resx">
+      <DependentUpon>201711301202352_Color table changed to issue level.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -29,10 +29,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid AndOnLocationId { get; set; }
         public virtual AndOnLocation AndOnLocation { get; set; }
 
-        [ForeignKey("AndOnColor")]
-        public Guid AndOnColorId { get; set; }
+        [ForeignKey("AndOnIssueLevel")]
+        public Guid AndOnIssueLevelId { get; set; }
 
-        public virtual AndOnColor AndOnColor { get; set; }
+        public virtual AndOnIssueLevel AndOnIssueLevel { get; set; }
 
         public virtual ApplicationUser User { get; set; }
         public virtual ApplicationUser CreatedBy { get; set; }

@@ -31,7 +31,7 @@ namespace Service.Pattern
         private readonly IReasonRepository _reasonRepo;
         private readonly IApplicationConfigRepository _applicationConfig;
         private readonly IAndOnCategoryRepository _andOnCategoryRepository;
-        private readonly IAndOnColorRepository _andOnColorRepository;
+        private readonly IAndOnIssueLevelRepository _andOnColorRepository;
         private readonly IAndOnLocationRepository _andOnLocationRepository;
         private readonly ICellProviderRepository _cellProviderRepository;
         public CommonService(IApplicationUserRepository applicationUserRepository,
@@ -45,7 +45,7 @@ namespace Service.Pattern
             IReasonRepository reasonRepo,
             IApplicationConfigRepository applicationConfig,
             IAndOnCategoryRepository andOnCategoryRepository,
-            IAndOnColorRepository andOnColorRepository,
+            IAndOnIssueLevelRepository andOnColorRepository,
             IAndOnLocationRepository andOnLocationRepository,
              ICellProviderRepository cellProviderRepository
             )
@@ -155,10 +155,9 @@ namespace Service.Pattern
         {
             return _andOnCategoryRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.Category);
         }
-        public IQueryable<AndOnColor> GetAllAndOnColor()
+        public IQueryable<AndOnIssueLevel> GetAllAndOnColor()
         {
-
-            return this._andOnColorRepository.TableAsNoTracking;
+            return this._andOnColorRepository.TableAsNoTracking.OrderBy(q =>q.IssueLevelOrder);
         }
         public IQueryable<AndOnLocation> GetAllAndOnLocation()
         {

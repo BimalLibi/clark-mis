@@ -111,7 +111,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
             ViewBag.Category = new SelectList(this._commonService.GetAllAndOnCategories(), "Id", "Category");
-            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "Caption");
+            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "IssueLevelName");
             ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "AndOnLines");
             ViewBag.CellProvider = new SelectList(this._commonService.GetAllCellProvider(), "Id", "CellphoneProviderName");
 
@@ -126,7 +126,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //ViewBag.userType = new SelectList(this._userManagementService.GetUserTypes(), "Id", "Name");
             ViewBag.userRoles = new SelectList(this._userManagementService.GetApplicationRoles(), "Id", "Name");
             ViewBag.Category = new SelectList(this._commonService.GetAllAndOnCategories(), "Id", "Category");
-            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "Caption");
+            ViewBag.Color = new SelectList(this._commonService.GetAllAndOnColor(), "Id", "IssueLevelName");
             ViewBag.Location = new SelectList(this._commonService.GetAllAndOnLocation(), "Id", "AndOnLines");
             ViewBag.CellProvider = new SelectList(this._commonService.GetAllCellProvider(), "Id", "CellphoneProviderName");
             return View(query);
@@ -155,7 +155,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
                 }
 
-                if(model.UserNotificationMatrixList.Count() > model.UserNotificationMatrixList.Select(q => new { q.AndOnCategoryId, q.AndOnColorId, q.AndOnLocationId }).Distinct().Count())
+                if(model.UserNotificationMatrixList.Count() > model.UserNotificationMatrixList.Select(q => new { q.AndOnCategoryId, q.AndOnIssueLevelId, q.AndOnLocationId }).Distinct().Count())
                 {
                     message = "duplicate entries for user notification matrix, please check the entries";
                     return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
