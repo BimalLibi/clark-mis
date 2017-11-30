@@ -1214,7 +1214,6 @@
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
-    <Content Include="Scripts\App\SignalR\SignalR.MessageNotification.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />
     <Content Include="Scripts\App\ProjectSheet\Create.js" />
@@ -2314,6 +2313,7 @@
     <Folder Include="assets\plugins\jquery.steps\build\" />
     <Folder Include="logs\" />
     <Folder Include="Scripts\AppUser\" />
+    <Folder Include="Scripts\App\SignalR\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
