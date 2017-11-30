@@ -146,6 +146,7 @@ window.app.userCreate = (function ($) {
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
+
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
