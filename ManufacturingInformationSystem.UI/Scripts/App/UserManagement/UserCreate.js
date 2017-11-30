@@ -116,8 +116,9 @@ window.app.userCreate = (function ($) {
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-
+      
         var validEmail = true;
+       
         if (regex.test($("#Email").val()) == false) {
             validEmail = false;
             $(".field-validation-valid").each(function () {
@@ -131,6 +132,8 @@ window.app.userCreate = (function ($) {
         if (!validEmail) {
             return;
         }
+      
+
         var model = {
             FirstName: $("#FirstName").val(),
             LastName: $("#LastName").val(),
