@@ -135,8 +135,17 @@ window.app.userCreate = (function ($) {
             RoleIds: $("#roles").val(),
             IsActive: isActive,
             UserName: $('#userName').val(),
-
+            UserNotificationMatrixList: []
         };
+
+        $("#user-notification-list > tbody  > tr").each(function (i, v) {
+            var notificationModel = {
+                AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
+                AndOnLocationId: $(v).find(".line").attr("data-locationid"),
+                AndOnColorId: $(v).find(".color").attr("data-colorid")
+            };
+            model.UserNotificationMatrixList.push(notificationModel);
+        });
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
