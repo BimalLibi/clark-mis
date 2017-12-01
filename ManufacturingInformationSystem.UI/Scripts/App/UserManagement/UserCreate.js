@@ -7,6 +7,7 @@ if (!window.app) {
 
 window.app.userCreate = (function ($) {
     var message = "";
+    var _isDirty = false;
     var messageFunc = function () { return message; };
     var onDocumentReady = function () {
         initEvent();
@@ -22,7 +23,22 @@ window.app.userCreate = (function ($) {
         if (selectedRoles != "" && selectedRoles != undefined) {
             $("#roles").val(selectedRoles.split(',')).trigger('change');
         }
+
+        $("input[type='text']").change(function () {
+            _isDirty = true;
+        });
+
+        $("select").change(function () {
+            _isDirty = true;
+        });
+        window.onbeforeunload = confirmExit;
+        
     },
+    confirmExit = function() {
+        if (_isDirty) {
+            return "Do you wish to discard the changes?";
+        }
+    }
     initUI = function () {
         $(document).on('click', '#btn_Save', fnCreateUser);
         $(document).on('click', '#btn_Cancel', function () {
@@ -30,6 +46,8 @@ window.app.userCreate = (function ($) {
         });
         $(document).on('click', '#btn_Update', fnEditUser);
         $(document).on('blur', "#Email", fnEmailValidator);
+        $(document).on('blur', "#CellPhone", fnCellPhoneValidator);
+        
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             e.preventDefault();
             window.location.href = "/UserManagement/Index";
@@ -53,6 +71,19 @@ window.app.userCreate = (function ($) {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
                 if ($(this).attr("data-valmsg-for") == "Email") {
                     $(this).html("<span for='Email'>Please enter a valid email.</span>");
+                }
+                return;
+            })
+        }
+    },
+    fnCellPhoneValidator = function () {
+        var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        console.log(regex.test($("#CellPhone").val()));
+        if (regex.test($("#CellPhone").val()) == false) {
+            $(".field-validation-valid").each(function () {
+                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                if ($(this).attr("data-valmsg-for") == "CellPhone") {
+                    $(this).html("<span for='CellPhone'>Please enter a valid phone number.</span>");
                 }
                 return;
             })
@@ -108,7 +139,6 @@ window.app.userCreate = (function ($) {
     fnCreateUser = function (e) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
-
         var form = $("#UserCreateForm");
         if (!form.valid()) {
             return;
@@ -178,7 +208,7 @@ window.app.userCreate = (function ($) {
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
-
+        _isDirty = false;
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
@@ -257,7 +287,7 @@ window.app.userCreate = (function ($) {
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
-
+        _isDirty = false;
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
@@ -294,7 +324,7 @@ window.app.userCreate = (function ($) {
         var index = $('#user-notification-list tbody tr').length;
         var nextIndex = index + 1;
 
-        if (categoryVal != "--Select-" && colorVal != "--Select-" && locationVal != "--Select-") {
+        if (category != "" && color != "" && location != "") {
             var isDuplicate = false;
             $("#user-notification-list > tbody  > tr").each(function (i, v) {
                 var existingCategory = $(v).find(".category").attr("data-categoryid");
@@ -313,17 +343,15 @@ window.app.userCreate = (function ($) {
                 $('#user-notification-list').append(
                   "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td class='text-center'>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
                 );
-               
             }
+
+            $("#andoncolor").val('');
+            $("#andonlocation").val('');
+            $("#andoncategory").val('');
         }
         else {
-           
-            
-            notification("Validation Error!", "danger", "fa fa-ban");
+            notification("Please select category, issue level and line", "error");
         }
-        $("#andoncolor").val('');
-        $("#andonlocation").val('');
-        $("#andoncategory").val('');
     },
    
     deleteRow = function (e) {
@@ -342,6 +370,13 @@ window.app.userCreate = (function ($) {
         });
 
         return true;
+    },
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     },
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {
