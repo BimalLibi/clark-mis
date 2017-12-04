@@ -214,6 +214,7 @@
     <Compile Include="Controllers\ProjectSheetController.cs" />
     <Compile Include="Controllers\ProjectSheetScheduleController.cs" />
     <Compile Include="Controllers\ScanController.cs" />
+    <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
@@ -1203,6 +1204,7 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
+    <Content Include="Scripts\App\AndOn\andonlocationmap.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\array.js" />
     <Content Include="Scripts\App\Common\imageUpload.js" />
@@ -2297,6 +2299,7 @@
     <Content Include="Views\ExcelMigration\Index.cshtml" />
     <Content Include="Views\Home\ImportTimesStampAndDate.cshtml" />
     <Content Include="Views\ProjectSheet\SyncFromBAAN.cshtml" />
+    <Content Include="Views\AndOn\AndOnLocationMap.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2370,11 +2373,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>40572</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:40572/</IISUrl>
+          <IISUrl>http://localhost:40573/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
