@@ -93,6 +93,8 @@
     <Compile Include="DTOModel\ResetPasswordDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
+    <Compile Include="Model\AndOnEvent.cs" />
+    <Compile Include="Model\AndOnStationStatus.cs" />
     <Compile Include="Model\CellProviders.cs" />
     <Compile Include="Model\AndOnColor.cs" />
     <Compile Include="Model\AndOnLocation.cs" />

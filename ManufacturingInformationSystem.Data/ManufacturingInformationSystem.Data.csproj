@@ -180,6 +180,10 @@
     <Compile Include="Migrations\201711301202352_Color table changed to issue level.Designer.cs">
       <DependentUpon>201711301202352_Color table changed to issue level.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712040616341_Andon Stationn status tabled created.cs" />
+    <Compile Include="Migrations\201712040616341_Andon Stationn status tabled created.Designer.cs">
+      <DependentUpon>201712040616341_Andon Stationn status tabled created.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -292,6 +296,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201711301202352_Color table changed to issue level.resx">
       <DependentUpon>201711301202352_Color table changed to issue level.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712040616341_Andon Stationn status tabled created.resx">
+      <DependentUpon>201712040616341_Andon Stationn status tabled created.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
