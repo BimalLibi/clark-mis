@@ -78,6 +78,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
+    <Compile Include="Repositories\AndOnStationStatusRepository.cs" />
     <Compile Include="Repositories\CellProviderRepository.cs" />
     <Compile Include="Repositories\UserNotificationMatrixRepository.cs" />
     <Compile Include="Repositories\AndOnCategoryRepository.cs" />
