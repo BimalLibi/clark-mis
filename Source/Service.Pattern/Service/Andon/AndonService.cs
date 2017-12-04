@@ -26,22 +26,21 @@ namespace Service.Pattern.Service
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
-  
+
 
 
         public AndOnService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IAndOnStationRepository andOnStationRepository,
-            IAndOnStationStatusRepository andOnStationStatusRepository,
-     
+            IAndOnStationStatusRepository andOnStationStatusRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             _andOnStationRepository = andOnStationRepository;
             _andOnStationStatusRepository = andOnStationStatusRepository;
-     
+
         }
 
         #endregion
@@ -49,47 +48,47 @@ namespace Service.Pattern.Service
         #region Sation
         public IQueryable<AndOnDTO> GetAllAndOnStation()
         {
-            IQueryable<AndOnStation> andOnStation=_andOnStationRepository.GetAllQueryable();
-            IQueryable<AndOnStationStatus> andOnStationStatus=_andOnStationStatusRepository.GetAllQueryable();
-            IQueryable<AndOnDTO> test = andOnStation.GroupJoin(andOnStationStatus, a =>  a.Id ,
-                    b =>  b.AndOnStationId,
+            IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
+            IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
+            IQueryable<AndOnDTO> test = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
+                    b => b.AndOnStationId,
                     (a, b) => new AndOnDTO()
-                    { 
-                        AndOnLocation=a.AndOnLocation,
-                        AndOnLocationId=a.AndOnLocationId,
-                        Code=a.Code,
-                        CreatedBy=a.CreatedBy,
-                        CreatedById=a.CreatedById,
-                        CreatedDate=a.CreatedDate,
-                        Id=a.Id,
-                        IsActive=a.IsActive,
-                        ModifiedBy=a.ModifiedBy,
-                        ModifiedById=a.ModifiedById,
-                        ModifiedDate=a.ModifiedDate,
-                        Name=a.Name,
-                       
-                        AndOnIssueLevel=b.Select(s=>s.AndOnIssueLevel).FirstOrDefault(),
-                        AndOnIssueLevelId=b.Select(s=>s.AndOnIssueLevelId).FirstOrDefault(),
+                    {
+                        AndOnLocation = a.AndOnLocation,
+                        AndOnLocationId = a.AndOnLocationId,
+                        Code = a.Code,
+                        CreatedBy = a.CreatedBy,
+                        CreatedById = a.CreatedById,
+                        CreatedDate = a.CreatedDate,
+                        Id = a.Id,
+                        IsActive = a.IsActive,
+                        ModifiedBy = a.ModifiedBy,
+                        ModifiedById = a.ModifiedById,
+                        ModifiedDate = a.ModifiedDate,
+                        Name = a.Name,
 
-                        AndOnStationId=b.Select(s=>s.AndOnStationId).FirstOrDefault(),
+                        AndOnIssueLevel = b.Select(s => s.AndOnIssueLevel).FirstOrDefault(),
+                        AndOnIssueLevelId = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
 
-                        CreatedBy_ForStatus=b.Select(s=>s.CreatedBy).FirstOrDefault(),
+                        AndOnStationId = b.Select(s => s.AndOnStationId).FirstOrDefault(),
 
-                        CreatedById_ForStatus=b.Select(s=>s.CreatedById).FirstOrDefault(),
-                        CreatedDate_ForStatus=b.Select(s=>s.CreatedDate).FirstOrDefault(),
-                        IssueStartTime=b.Select(s=>s.IssueStartTime).FirstOrDefault(),
-                        ModifiedBy_ForStatus=b.Select(s=>s.ModifiedBy).FirstOrDefault(),
-                        ModifiedById_ForStatus=b.Select(s=>s.ModifiedById).FirstOrDefault(),
-                        ModifiedDate_ForStatus=b.Select(s=>s.ModifiedDate).FirstOrDefault()
-                   
+                        CreatedBy_ForStatus = b.Select(s => s.CreatedBy).FirstOrDefault(),
+
+                        CreatedById_ForStatus = b.Select(s => s.CreatedById).FirstOrDefault(),
+                        CreatedDate_ForStatus = b.Select(s => s.CreatedDate).FirstOrDefault(),
+                        IssueStartTime = b.Select(s => s.IssueStartTime).FirstOrDefault(),
+                        ModifiedBy_ForStatus = b.Select(s => s.ModifiedBy).FirstOrDefault(),
+                        ModifiedById_ForStatus = b.Select(s => s.ModifiedById).FirstOrDefault(),
+                        ModifiedDate_ForStatus = b.Select(s => s.ModifiedDate).FirstOrDefault()
+
                     });
 
             return test;
-           
-            
+
+
         }
 
-       
+
 
         #endregion
 

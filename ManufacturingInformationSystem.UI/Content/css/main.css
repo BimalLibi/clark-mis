@@ -238,7 +238,7 @@ tbody td .btn {
     /*min-width: 80px;*/
     text-align: left;
 }
-.btn.close i {
+.btn.delete i {
     margin-right: 0px !important;
 }
 .dataTables_length {
