@@ -118,26 +118,38 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">
+                    <h3 class="mgbottom0">User Notification Matrix</h3>
+                </div>
+                <div class="panel-body">
                     <div class="row">
                         <div class="col-xs-4 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <label for="category">Category</label>
-                                @Html.DropDownList("Category", allCategories, "--Select--", htmlAttributes: new { @class = "form-control", @name = "category", @id = "andoncategory" })
+                                @Html.DropDownList("andoncategory", allCategories, "--Select--", htmlAttributes: new { @class = "form-control", @name = "category", @id = "andoncategory" })
+                                @Html.ValidationMessage("andoncategory", "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
                         <div class="col-xs-4 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <label for="color">Issue Level</label>
-                                @Html.DropDownList("Caption", allColor, "--Select--", htmlAttributes: new { @class = "form-control", @name = "color", @id = "andoncolor" })
+                                @Html.DropDownList("andoncolor", allColor, "--Select--", htmlAttributes: new { @class = "form-control", @name = "color", @id = "andoncolor" })
+                                @Html.ValidationMessage("andoncolor", "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
                         <div class="col-xs-4 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <label for="location">Location</label>
-                                @Html.DropDownList("Location", allLocation, "--Select--", htmlAttributes: new { @class = "form-control", @name = "Name", @id = "andonlocation" })
+                                @Html.DropDownList("andonlocation", allLocation, "--Select--", htmlAttributes: new { @class = "form-control", @name = "location", @id = "andonlocation" })
+                                @Html.ValidationMessage("andonlocation", "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
-                        <button class="btn btn-custom" id="btn-addtotable">Add To Matrix</button>
+                        <div class="col-xs-12">
+                            <button id="btn-addtotable" class="btn btn-custom defaultVal mgbottom15">Add to Matrix</button>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">
@@ -163,7 +175,7 @@
                                                 <td class="category" data-categoryid="@item.AndOnCategoryId">@item.AndOnCategory.Category</td>
                                                 <td class="color" data-colorid="@item.AndOnIssueLevelId">@item.AndOnIssueLevel.IssueLevelName</td>
                                                 <td class="line" data-locationid="@item.AndOnLocationId">@item.AndOnLocation.AndOnLines</td>
-                                                <td class="text-center"><button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button></td>
+                                                <td><button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button></td>
                                             </tr>
                                         }
                                     }

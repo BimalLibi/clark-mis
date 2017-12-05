@@ -1320,7 +1320,7 @@ bottom: auto;
     overflow-y: auto;
 }
 /*for the background*/
-#detail-planned-goals .main-wrapper .container, .location-wrapper .container {
+#detail-planned-goals .main-wrapper .container {
     padding: 0 20px 20px;
 }
 
@@ -2544,48 +2544,242 @@ td.td-pdf-link {
 }
 
 /* =============== End Keypad in Search page =============== */
-
+.location-wrapper .container {
+    padding: 0 20px;
+        height: 100%;
+}
+.location-content {
+    padding: 10px 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
 .location-row {
-    margin-left: -15px;
-    margin-right: -15px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
 }
-.col-2, .col-4, .col-6, .col-8 {
-    float: left;
+.single-volume {
+    min-width: 190px;
 }
-.col-2 {
-    width: 20%;
+.volume-high {
+    padding: 0 20px;
 }
-.col-4 {
-    width: 40%;
+.low-volume {
+    padding: 0 20px;
 }
-.col-6 {
-    width: 50%;
+.empty-align {
+    min-width: 290px;
 }
-.col-8 {
-    width: 60%;
+.left-align {
+    position: relative;
+    right: -40px;
+}
+.volume-btn-wrap {
+    width: 300px;
+}
+.btn-volume {
+    width: 100px;
+  height: 100px;
+  margin: 60px auto;
+  border-radius: 50%;
+  background: #b25244;
+  background: linear-gradient(#b25244, #5e1912);
+  position: relative;
+  cursor: pointer;
+  padding: 20px;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.13),
+    0 5px 8px rgba(0,0,0,0.5),
+    0 10px 10px 4px rgba(0,0,0,0.3);
+}
+
+.btn-volume:after {
+    content: ""; 
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: -20px;
+  bottom: -20px;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 1px 2px rgba(0,0,0,0.3),
+    0 0 10px rgba(0,0,0,0.15);
+  
+}
+
+/*.btn-volume:before {
+    content: ""; 
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -10px;
+  bottom: -10px;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 10px 10px rgba(0,0,0,0.13); 
+  -webkit-filter:blur(1px);
+  filter: blur(1px); 
+}
+*/
+.btn-volume .inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#8a2c20, #9e4235);
+  display: block;
+  box-shadow:
+    0 -2px 5px rgba(255,255,255,0.05),
+    0 2px 5px rgba(255,255,255,0.1);
+}
+
+.inner:after {
+    position: absolute;
+  width: 50px;
+  height: 50px;
+  background: white;
+  background: linear-gradient(#eaeceb, #8d8d8d);
+  left: 50%;
+  top: 50%;
+  content: "";
+  border-radius: inherit;
+  margin: -25px 0 0 -25px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+} 
+
+.inner:before {
+    position: absolute;
+  content: "";
+  width: 40px;
+  height: 40px;
+  left: 50%;
+  top: 50%;
+  border-radius: inherit;
+  background: inherit;
+  margin: -20px 0 0 -20px;
+  z-index: 2;
+  box-shadow: inset 0 3px 5px rgba(0,0,0,0.3), 0 1px 2px rgba(255,255,255,1);
+}
+
+.inner span {
+    display: block;
+  width: 20px;
+  height: 20px;
+  background: #8f3327;
+  position: absolute;
+  left: 50%;
+  margin-left: -10px;
+  top: 25px;
+  z-index: 3;
+  position: relative;
+}
+
+.inner span:before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 25px;
+  background: linear-gradient(#fff, #cbcbcd);
+  border-radius: 10px;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+  left: 50%;
+  margin-left: -3px;
+}
+.ribbon {
+    position: absolute;
+    z-index: 1;
+    /* overflow: hidden; */
+    font-size: 16px;
+    padding: 6px 10px;
+    font-weight: 400;
+    bottom: 10px;
+    background-color: #1a9c84;
+    max-width: 80px;
+}
+.ribbon.ribbon-left {
+    left: -14px;
+}
+.ribbon.ribbon-right {
+    right: -14px;
+}
+.ribbon::before, .ribbon::after {
+    content: "";
+    position: absolute;
+}
+.ribbon-left::before {
+    left: 0px;
+    bottom: 100%;
+    z-index: -1;
+    border-left: 4px solid transparent;
+    border-right: 4px solid #167d6a;
+    border-bottom: 4px solid #167d6a;
+    border-top: 4px solid transparent;
+}
+.ribbon-left::after {
+    left: 0px;
+    top: 100%;
+    z-index: -1;
+    border-left: 4px solid transparent;
+    border-top: 4px solid #167d6a;
+    border-right: 4px solid #167d6a;
+    border-bottom: 4px solid transparent;
+}
+.ribbon-right::before {
+    right: 0px;
+    bottom: 100%;
+    z-index: -1;
+    border-left: 4px solid #167d6a;
+    border-bottom: 4px solid #167d6a;
+    border-right: 4px solid transparent;
+    border-top: 4px solid transparent;
+}
+.ribbon-right::after {
+    right: 0px;
+    top: 100%;
+    z-index: -1;
+    border-left: 4px solid #167d6a;
+    border-top: 4px solid #167d6a;
+    border-right: 4px solid transparent;
+    border-bottom: 4px solid transparent;
 }
 .grid-wrap {
-    border: 10px solid rgba(255, 255, 255, 0.7);
+    border: 6px solid rgba(255, 255, 255, 0.7);
     background-color: rgba(0, 0, 0, 0.7);
     border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 190px;
+    color: #fff;
+    text-align: center;
+    padding: 0 15px;
+    position: relative;
 }
 .grid-title {
-    background-color: #e0e0e0;
-    padding: 10px;
+    padding: 5px 35px;
     text-align: center;
     text-transform: uppercase;
     font-weight: 700;
-    max-width: 80%;
     margin: 0 auto;
     border-radius: 0px 0px 10px 10px;
+    color: #000;
+    display: inline-block;
+        background: #e0e0e0; /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(#e2e2e2, #afafaf); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(#e2e2e2, #afafaf); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(#e2e2e2, #afafaf); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(#e2e2e2, #afafaf); /* Standard syntax */
 }
 .grid-circle {
-    width: 180px;
-    height: 180px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
-    border: 10px solid #fff;
+    border: 6px solid #fff;
     display: block;
-    margin: 20px auto;
+    margin: 10px auto;
     position: relative;
 }
 .grid-circle strong {
@@ -2594,14 +2788,16 @@ td.td-pdf-link {
     top: 50%;
     transform: translate(-50%, -50%);
     font-weight: 700;
-    font-size: 26px;
+    font-size: 18px;
 }
 .grid-footer .col-left, .grid-footer .col-right {
-    width: 45%;
+    width: 48%;
     background-color: #e0e0e0;
-    padding: 10px;
+    padding: 5px;
     text-align: center;
-    font-weight: 700;
+    font-weight: 600;
+    font-size: 14px;
+    color: #000;
 }
 .grid-footer .col-left {
     float: left;
@@ -2612,10 +2808,27 @@ td.td-pdf-link {
     border-radius: 10px 0px 0px 0px;
 }
 .gradient-yellow {
-        background: #f8b800; /* For browsers that do not support gradients */
+    background: #f8b800; /* For browsers that do not support gradients */
     background: -webkit-radial-gradient(#ffda87, #f8b800); /* For Safari 5.1 to 6.0 */
     background: -o-radial-gradient(#ffda87, #f8b800); /* For Opera 11.1 to 12.0 */
     background: -moz-radial-gradient(#ffda87, #f8b800); /* For Firefox 3.6 to 15 */
     background: radial-gradient(#ffda87, #f8b800); /* Standard syntax */
+    color: #000;
+}
+.gradient-red {
+        background: #b02323; /* For browsers that do not support gradients */
+    background: -webkit-radial-gradient(#e89d9d, #b02323); /* For Safari 5.1 to 6.0 */
+    background: -o-radial-gradient(#e89d9d, #b02323); /* For Opera 11.1 to 12.0 */
+    background: -moz-radial-gradient(#e89d9d, #b02323); /* For Firefox 3.6 to 15 */
+    background: radial-gradient(#e89d9d, #b02323); /* Standard syntax */
+    color: #000;
+}
+
+.gradient-green {
+        background: #287203; /* For browsers that do not support gradients */
+    background: -webkit-radial-gradient(#539c2e, #287203); /* For Safari 5.1 to 6.0 */
+    background: -o-radial-gradient(#539c2e, #287203); /* For Opera 11.1 to 12.0 */
+    background: -moz-radial-gradient(#539c2e, #287203); /* For Firefox 3.6 to 15 */
+    background: radial-gradient(#539c2e, #287203); /* Standard syntax */
     color: #000;
 }

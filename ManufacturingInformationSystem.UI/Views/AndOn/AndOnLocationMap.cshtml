@@ -1,31 +1,141 @@
 ﻿@{
-    Layout = null;
+Layout = null;
 }
 <div class="location-wrapper">
 	<div class="container">
-		<div class="header-gradient"><span>Location Map</span></div>
 		<div class="clearfix hero-section detail-page ">
-                <input type="button" id="back" value="Back" data-url="first-page" state-for="#undefined" class="back-button">
-            </div>
-            <div class="location-row clearfix">
-            	<div class="col-2">
-            		<div class="grid-wrap">
-            			<div class="grid-title">
-            				<span>Weld</span>
-            			</div>
-            			<div class="grid-circle gradient-yellow">
-            				<strong>78:50 <br> EQUIP</strong>
-            			</div>
-            			<div class="grid-footer clearfix">
-            				<div class="col-left">
-            					<span>Left Content</span>
-            				</div>
-            				<div class="col-right">
-            					<span>Right Content</span>
-            				</div>
-            			</div>
-            		</div>
-            	</div>
-            </div>
+			<input type="button" id="back" value="Back" data-url="first-page" state-for="#undefined" class="back-button">
+		</div>
+		<!-- location content start -->
+		<div class="location-content">
+			<!-- location row start -->
+			<div class="location-row clearfix">
+				<div class="volume-btn-wrap">
+					<button class="btn-volume">
+					<span class="inner">
+						<span class="start">Start</span>
+						<span class="end hidden">End</span>
+						</span>
+					</button>
+				</div>
+				<div class="single-volume">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>Paint</span>
+						</div>
+						<div class="grid-circle gradient-yellow">
+							<strong>78:50 <br> EQUIP</strong>
+						</div>
+					</div>
+				</div>
+				<div class="empty-align"></div>
+				<div class="single-volume">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>Weld</span>
+						</div>
+						<div class="grid-circle gradient-yellow">
+						</div>
+							<div class="ribbon ribbon-left">
+								<span>12345</span>
+							</div>
+							<div class="ribbon ribbon-right">
+								<span>12345</span>
+							</div>
+					</div>
+				</div>
+			</div>
+			<!-- location row end -->
+			<!-- location row start -->
+			<div class="location-row clearfix">
+				<div class="single-volume left-align">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>Class 3</span>
+						</div>
+						<div class="grid-circle gradient-yellow">
+						</div>
+					</div>
+				</div>
+				<div class="col-6">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>Low Volume</span>
+						</div>
+						<div class="location-row clearfix">
+							<div class="low-volume">
+								<div class="grid-circle gradient-red"></div>
+								<p>LV1</p>
+							</div>
+							<div class="low-volume">
+								<div class="grid-circle gradient-green"></div>
+								<p>LV2</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="empty-align"></div>
+				<div class="single-volume">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>Mod</span>
+						</div>
+						<div class="grid-circle gradient-yellow">
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- location row end -->
+			<!-- location row start -->
+			<div class="location-row clearfix">
+				<div class="col-8">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>High Volume</span>
+						</div>
+						<div class="location-row clearfix">
+							<div class="volume-high">
+								<div class="grid-circle gradient-green"></div>
+								<p>HV1</p>
+							</div>
+							<div class="volume-high">
+								<div class="grid-circle gradient-green"></div>
+								<p>HV1</p>
+							</div>
+							<div class="volume-high">
+								<div class="grid-circle gradient-green"></div>
+								<p>HV1</p>
+							</div>
+							<div class="volume-high">
+								<div class="grid-circle gradient-green"></div>
+								<p>HV1</p>
+							</div>
+							<div class="volume-high">
+								<div class="grid-circle gradient-green"></div>
+								<p>HV1</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="single-volume">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>QA</span>
+						</div>
+						<div class="grid-circle gradient-green"></div>
+					</div>
+				</div>
+				<div class="single-volume">
+					<div class="grid-wrap">
+						<div class="grid-title">
+							<span>T/U Paint</span>
+						</div>
+						<div class="grid-circle gradient-green"></div>
+					</div>
+				</div>
+			</div>
+			<!-- location row end -->
+		</div>
+		<!-- location content end -->
 	</div>
 </div>

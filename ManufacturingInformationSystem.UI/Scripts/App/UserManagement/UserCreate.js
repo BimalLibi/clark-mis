@@ -7,7 +7,18 @@ if (!window.app) {
 
 window.app.userCreate = (function ($) {
     var message = "";
-    var _isDirty = false;
+    var defaultModal =  {
+        FirstName: '',
+        LastName: '',
+        Email: '',
+        RoleIds: '',
+        IsActive: '',
+        UserName: '',
+        CellPhone: '',
+        CellPhoneProvider: '',
+        UserNotificationMatrixList: []
+    };
+
     var messageFunc = function () { return message; };
     var onDocumentReady = function () {
         initEvent();
@@ -24,18 +35,12 @@ window.app.userCreate = (function ($) {
             $("#roles").val(selectedRoles.split(',')).trigger('change');
         }
 
-        $("input[type='text']").change(function () {
-            _isDirty = true;
-        });
-
-        $("select").change(function () {
-            _isDirty = true;
-        });
         window.onbeforeunload = confirmExit;
         
     },
-    confirmExit = function() {
-        if (_isDirty) {
+    confirmExit = function () {
+        var _isDirty = fnIsAnytingChangedInForm();
+        if (!_isDirty) {
             return "Do you wish to discard the changes?";
         }
     }
@@ -56,12 +61,34 @@ window.app.userCreate = (function ($) {
         $(document).off('click', '#btn-addtotable');
         $(document).on('click', '#btn-addtotable', addNewRow);
         $(document).on('click', '#user-notification-list .delete', deleteRow);
-        
+        fnUpdateInitialModalValues();
+
+        console.log(defaultModal);
     },
     initValidation = function (frmDialog) {
         var form = frmDialog.find('div.modal-body').find("form");
         form.removeData('validator');
         form.removeData('unobtrusiveValidation');
+    },
+    fnUpdateInitialModalValues = function () {
+        defaultModal.FirstName = $("#FirstName").val();
+        defaultModal.LastName= $("#LastName").val();
+        defaultModal.Email= $("#Email").val();
+        defaultModal.RoleIds= $("#roles").val();
+        defaultModal.IsActive = $('#IsActive').prop('checked');
+        defaultModal.UserName= $('#userName').val();
+        defaultModal.CellPhone= $('#CellPhone').val();
+        defaultModal.CellPhoneProvider= $('#CellPhoneProvider').val();
+        defaultModal.UserNotificationMatrixList = [];
+
+        $("#user-notification-list > tbody  > tr").each(function (i, v) {
+            var notificationModel = {
+                AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
+                AndOnLocationId: $(v).find(".line").attr("data-locationid"),
+                AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
+            };
+            defaultModal.UserNotificationMatrixList.push(notificationModel);
+        });
     },
     fnEmailValidator = function () {
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
@@ -78,7 +105,6 @@ window.app.userCreate = (function ($) {
     },
     fnCellPhoneValidator = function () {
         var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
-        console.log(regex.test($("#CellPhone").val()));
         if (regex.test($("#CellPhone").val()) == false) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -353,7 +379,30 @@ window.app.userCreate = (function ($) {
             notification("Please select category, issue level and line", "error");
         }
     },
-   
+    fnIsAnytingChangedInForm = function () {
+        var model = {
+            FirstName: $("#FirstName").val(),
+            LastName: $("#LastName").val(),
+            Email: $("#Email").val(),
+            RoleIds: $("#roles").val(),
+            IsActive: $('#IsActive').prop('checked'),
+            UserName: $('#userName').val(),
+            CellPhone: $('#CellPhone').val(),
+            CellPhoneProvider: $('#CellPhoneProvider').val(),
+            UserNotificationMatrixList: []
+        };
+
+        $("#user-notification-list > tbody  > tr").each(function (i, v) {
+            var notificationModel = {
+                AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
+                AndOnLocationId: $(v).find(".line").attr("data-locationid"),
+                AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
+            };
+            model.UserNotificationMatrixList.push(notificationModel);
+        });
+
+        return (JSON.stringify(model) === JSON.stringify(defaultModal));
+    },
     deleteRow = function (e) {
         e.preventDefault();
         $(this).parent().parent().remove();
