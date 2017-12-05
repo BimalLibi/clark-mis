@@ -23,10 +23,6 @@
     <div class="col-md-12">
         <form id="UserCreateForm" class="">
             <div class="panel panel-default">
-
-                <div class="panel-heading">
-                    @*<h3 class="panel-title"><strong>ADD</strong></h3>*@
-                </div>
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-xs-12 col-sm-3 col-md-4">
@@ -96,6 +92,13 @@
                         </div>
                             
                     </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading text-center">
+                    <h3 class="mgbottom0">User Notification Matrics</h3>
+                </div>
+                <div class="panel-body">
                     <div class="row">
                         <div class="col-xs-4 col-sm-3 col-md-4">
                             <div class="form-group">
@@ -118,7 +121,9 @@
                                 @Html.ValidationMessage("andonlocation", "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
-                        <button id="btn-addtotable" class="btn btn-custom defaultVal">Add To Table</button>
+                        <div class="col-xs-12">
+                        <button id="btn-addtotable" class="btn btn-custom defaultVal mgbottom15">Add To Matrics</button>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6">
