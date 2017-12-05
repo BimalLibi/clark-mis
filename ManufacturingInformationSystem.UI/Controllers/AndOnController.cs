@@ -73,7 +73,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public ActionResult GetCategoryAndColor()
         {
-            return View();
+            return View("AndOnIssueLevelChangeView");
         }
-	}
+
+        public ActionResult AndOnLocationMap()
+        {
+            return View("");
+        }
+    }
 }

@@ -13,13 +13,13 @@ window.app.andonlocationmap = (function ($) {
     },
     initEvent = function () {
         $(document).on('click', '.andon-btn', fnGetLocaionMap);
-        $(document).on('click', '.andonTest-btn', fnGetCategoryNColor);
+        $(document).on('click', '.grid-circle', fnGetCategoryNColor);
     },
     initUI = function () {
     },
     fnGetLocaionMap = function () {
         overlay = document.querySelector('#andOnLocationMap');
-        $.get('/AndOn/GetLocationMap', function (response) {
+        $.get('/AndOn/AndOnLocationMap', function (response) {
             $('#andOnLocationMap').html('');
             $('#andOnLocationMap').html(response);
         }).fail(function (err) {

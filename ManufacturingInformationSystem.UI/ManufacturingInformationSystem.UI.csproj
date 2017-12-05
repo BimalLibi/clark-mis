@@ -2302,6 +2302,7 @@
     <Content Include="Views\Home\ImportTimesStampAndDate.cshtml" />
     <Content Include="Views\ProjectSheet\SyncFromBAAN.cshtml" />
     <Content Include="Views\AndOn\AndOnLocationMap.cshtml" />
+    <Content Include="Views\AndOn\AndOnIssueLevelChangeView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
