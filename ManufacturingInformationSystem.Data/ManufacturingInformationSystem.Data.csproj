@@ -184,6 +184,10 @@
     <Compile Include="Migrations\201712040616341_Andon Stationn status tabled created.Designer.cs">
       <DependentUpon>201712040616341_Andon Stationn status tabled created.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712051107595_Event table updated.cs" />
+    <Compile Include="Migrations\201712051107595_Event table updated.Designer.cs">
+      <DependentUpon>201712051107595_Event table updated.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -299,6 +303,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712040616341_Andon Stationn status tabled created.resx">
       <DependentUpon>201712040616341_Andon Stationn status tabled created.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712051107595_Event table updated.resx">
+      <DependentUpon>201712051107595_Event table updated.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

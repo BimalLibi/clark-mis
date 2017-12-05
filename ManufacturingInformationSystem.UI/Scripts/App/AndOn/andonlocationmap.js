@@ -14,6 +14,8 @@ window.app.andonlocationmap = (function ($) {
     initEvent = function () {
         $(document).on('click', '.andon-btn', fnGetLocaionMap);
         $(document).on('click', '.grid-circle', fnGetCategoryNColor);
+        $(document).on('click', '#locationmap-back', fnBack);
+        
     },
     initUI = function () {
     },
@@ -36,21 +38,17 @@ window.app.andonlocationmap = (function ($) {
     },
 
     fnGetCategoryNColor = function () {
-        overlay = document.querySelector('#andOnPopUp');
+        //overlay = document.querySelector('#andOnPopUp');
         $.get('/AndOn/GetCategoryAndColor', function (response) {
             $('#andOnPopUp').html('');
             $('#andOnPopUp').html(response);
+
+            $('#andOnPopUp').css("display","block");
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
-        toggleOverlay();
+        //toggleOverlay();
     },
     toggleOverlay = function() {
         if (classie.has(overlay, 'open')) {
@@ -73,6 +71,11 @@ window.app.andonlocationmap = (function ($) {
         else if (!classie.has(overlay, 'close')) {
             classie.add(overlay, 'open');
         }
+    },
+    fnBack = function (e) {
+        e.preventDefault();
+        $('#andOnLocationMap').removeClass("open");
+
     },
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {

@@ -2548,6 +2548,7 @@ td.td-pdf-link {
 }
 
 /* =============== End Keypad in Search page =============== */
+/* =============== Start Location map page css =============== */
 .location-wrapper .container {
     padding: 0 20px;
     height: 100%;
@@ -2606,10 +2607,12 @@ td.td-pdf-link {
     background: #7c8804;
     background: linear-gradient(#c3d600, #7c8804);
 }
+
 .btn-volume.active {
     background: #b25244;
     background: linear-gradient(#b25244, #5e1912);
 }
+
 .btn-volume:after {
     content: "";
     position: absolute;
@@ -2621,6 +2624,7 @@ td.td-pdf-link {
     border-radius: inherit;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 0, 0, 0.15);
 }
+
 .btn-volume .inner {
     position: relative;
     width: 100%;
@@ -2630,9 +2634,11 @@ td.td-pdf-link {
     display: block;
     box-shadow: 0 -2px 5px rgba(255, 255, 255, 0.05), 0 2px 5px rgba(255, 255, 255, 0.1);
 }
+
 .btn-volume.active .inner {
     background: linear-gradient(#8a2c20, #9e4235);
 }
+
 .btn-volume .inner span {
     color: #fff;
     line-height: 66px;
@@ -2640,15 +2646,19 @@ td.td-pdf-link {
     font-weight: 300;
     text-transform: uppercase;
 }
+
 .btn-volume .end {
     display: none;
 }
+
 .btn-volume.active .start {
     display: none;
 }
+
 .btn-volume.active .end {
     display: block;
 }
+
 .ribbon {
     position: absolute;
     z-index: 1;    /* overflow: hidden; */
@@ -2806,76 +2816,169 @@ td.td-pdf-link {
     background: radial-gradient(#539c2e, #287203); /* Standard syntax */
     color: #000;
 }
-@media (min-width: 1330px) {
-.volume-btn-wrap {
-    width: 300px;
+
+@media (min-width:1330px) {
+    .volume-btn-wrap {
+        width: 300px;
+    }
+
 }
-}
+
 @media (min-width:1330px) and (max-width:1460px) {
     .left-align {
         right: 0px;
     }
+
     .empty-align {
         width: 400px;
     }
+
 }
-@media (max-width: 1330px) {
+
+@media (max-width:1330px) {
     .left-align {
         right: 0px;
     }
+
     .grid-wrap {
         padding: 0px;
         border-width: 3px;
         min-height: 170px;
     }
+
     .volume-high {
         padding: 0 10px;
     }
+
     .grid-circle {
         width: 70px;
         height: 70px;
         border-width: 3px;
     }
+
     .grid-circle strong {
         font-size: 15px;
     }
+
     .single-volume {
-    min-width: 130px;
+        min-width: 130px;
+    }
+
+    .grid-title {
+        padding: 5px 10px;
+    }
+
+    .empty-align {
+        min-width: 180px;
+    }
+
+    .volume-btn-wrap {
+        min-width: 220px;
+    }
+
 }
-.grid-title {
-    padding: 5px 10px;
-}
-.empty-align {
-    min-width: 180px;
-}
-.volume-btn-wrap {
-    min-width: 220px;
-}
-}
-@media (max-width: 992px) {
+
+@media (max-width:992px) {
     .volume-high {
         padding: 0 5px;
     }
+
     .grid-circle {
         width: 55px;
         height: 55px;
     }
+
     .single-volume {
-    min-width: 90px;
+        min-width: 90px;
+    }
+
+    .grid-wrap {
+        min-height: 150px;
+    }
+
+    .ribbon {
+        padding: 5px;
+    }
+
+    .ribbon.ribbon-left {
+        left: -11px;
+    }
+
+    .ribbon.ribbon-right {
+        right: -11px;
+    }
+
+    .empty-align {
+        min-width: 70px;
+    }
+
 }
-.grid-wrap {
-    min-height: 150px;
+/* =============== End Location map page css =============== */
+/* The Modal (background) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.85);
 }
-.ribbon {
-    padding: 5px;
+
+/* Modal Content/Box */
+.content-modal {
+    background-color: #fefefe;
+    margin: 20px auto;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 3px;
 }
-.ribbon.ribbon-left {
-    left: -11px;
+
+/* The Close Button */
+/*.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
 }
-.ribbon.ribbon-right {
-    right: -11px;
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}*/
+.content-modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    opacity: 0.5;
+  transition: all 0.6 ease;cursor: pointer;
 }
-.empty-align {
-    min-width: 70px;
+.content-modal-close:hover {
+  opacity: 1;
+  transition: all 0.6 ease;
 }
+.content-modal-close:before, .content-modal-close:after {
+  position: absolute;
+  left: 15px;
+  content: ' ';
+  height: 30px;
+  width: 2px;
+  background-color: #333;
+}
+.content-modal-close:before {
+  transform: rotate(45deg);
+}
+.content-modal-close:after {
+  transform: rotate(-45deg);
 }

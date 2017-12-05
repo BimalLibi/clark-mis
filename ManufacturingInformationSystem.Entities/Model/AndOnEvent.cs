@@ -31,6 +31,13 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         public bool IsResolvedOnSameDay { get; set; }
 
+        public bool IsResolved { get; set; }
+
+        [ForeignKey("AndOnStation")]
+        public Guid AndOnStationId { get; set; }
+
+        public virtual AndOnStation AndOnStation { get; set; }
+
         [ForeignKey("CreatedBy")]
         public Guid CreatedById { get; set; }
         public virtual ApplicationUser CreatedBy { get; set; }
