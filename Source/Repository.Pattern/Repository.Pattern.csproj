@@ -86,6 +86,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="Repositories\IAndOnStationRepository.cs" />
     <Compile Include="Repositories\ICellProviderRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />
     <Compile Include="Repositories\IAndOnCategoryRepository.cs" />
