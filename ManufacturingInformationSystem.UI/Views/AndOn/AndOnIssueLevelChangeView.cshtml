@@ -1,55 +1,55 @@
 ﻿@{
-Layout = null;
+    Layout = null;
     var category = ViewBag.category as List<ManufacturingInformationSystem.Entities.Model.AndOnCategory>;
     var issueLevel = ViewBag.color as List<ManufacturingInformationSystem.Entities.Model.AndOnIssueLevel>;
 }
 <!-- The Modal -->
 <div id="issueModal" class="content-modal">
-	<span class="content-modal-close"></span>
-	<form id="frm-ChangeIssueLevel">
-		<h4 class="form-label">Select Category</h4>
-		<div class="form-select clearfix">
+    <span class="content-modal-close"></span>
+    <form id="frm-ChangeIssueLevel">
+        <h4 class="form-label">Select Category</h4>
+        <div class="form-select clearfix">
             @foreach (var item in category)
             {
-			<div class="form-col-3">
-				<span>@item.Category</span>
-			</div>
+                <div class="form-col-3">
+                    <button data-id="@item.Id" class="category-list">@item.Category</button>
+                </div>
             }
-		</div>
-		<h4 class="form-label">Select Color</h4>
-		<div class="form-radios clearfix">
+        </div>
+        <h4 class="form-label">Select Color</h4>
+        <div class="form-radios clearfix">
             @foreach (var item in issueLevel)
             {
-			<div>
-				<input type="radio" id="color-1" name="color" value="color-1" checked>
-				<label for="color-1">
-					<span class="gradient-@item.Color.ToLower()">
-						<img src="/content/img/icon-check.svg" alt="Checked Icon" />
-					</span>
-				</label>
-			</div>
+                <div>
+                    <input type="radio" id="@item.Id" name="color" class="issue-level">
+                    <label for="@item.Id">
+                        <span class="gradient-@item.Color.ToLower()">
+                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
+                        </span>
+                    </label>
+                </div>
             }
-			@*<div>
-				<input type="radio" id="color-2" name="color" value="color-2">
-				<label for="color-2">
-					<span class="gradient-green">
-						<img src="/content/img/icon-check.svg" alt="Checked Icon" />
-					</span>
-				</label>
-			</div>
-			
-			<div>
-				<input type="radio" id="color-3" name="color" value="color-3">
-				<label for="color-3">
-					<span class="gradient-red">
-						<img src="/content/img/icon-check.svg" alt="Checked Icon" />
-					</span>
-				</label>
-			</div>*@
-		</div>
-		<h4 class="form-label">Comment Here</h4>
-		<textarea placeholder="Comment Here" rows="3" class="form-styled"></textarea>
-		<button class="btn-confirm">Confirm</button>
-		<button class="btn-cancel">Cancel</button>
-	</form>
+            @*<div>
+                    <input type="radio" id="color-2" name="color" value="color-2">
+                    <label for="color-2">
+                        <span class="gradient-green">
+                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
+                        </span>
+                    </label>
+                </div>
+
+                <div>
+                    <input type="radio" id="color-3" name="color" value="color-3">
+                    <label for="color-3">
+                        <span class="gradient-red">
+                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
+                        </span>
+                    </label>
+                </div>*@
+        </div>
+        <h4 class="form-label">Comment Here</h4>
+        <textarea id="comment" placeholder="Comment Here" rows="3" class="form-styled"></textarea>
+        <button class="btn-confirm">Confirm</button>
+        <button class="btn-cancel">Cancel</button>
+    </form>
 </div>

@@ -7,6 +7,9 @@ if (!window.app) {
 
 window.app.andonlocationmap = (function ($) {
     var overlay;
+
+    var selectedCategory = "";
+    var selectedIssueLevel = "";
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -15,9 +18,34 @@ window.app.andonlocationmap = (function ($) {
         $(document).on('click', '.andon-btn', fnGetLocaionMap);
         $(document).on('click', '.grid-circle', fnGetCategoryNColor);
         $(document).on('click', '#locationmap-back', fnBack);
-        
+        $(document).on('click', '.category-list', fnSelectCategory);
+        $(document).on('click', '.issue-level', fnSelectIssueLevel);
+        $(document).on('click', '.btn-confirm', fnConfirmReport);
     },
     initUI = function () {
+    },
+    fnSelectIssueLevel = function (e) {
+        e.preventDefault();
+        $(".issue-level").each(function (i, v) {
+            $(v).removeClass("selected");
+        });
+        selectedIssueLevel = $(this).attr("id");
+        $(this).addClass("selected");
+    },
+    fnSelectCategory = function (e) {
+        e.preventDefault();
+        $(".category-list").each(function (i, v) {
+            $(v).removeClass("selected");
+        });
+
+        selectedCategory = $(this).attr("data-id");
+        $(this).addClass("selected");
+    },
+    fnConfirmReport = function (e) {
+        e.preventDefault();
+        fnReportProblem();
+        //notification("Are you sure?", "warning");
+        
     },
     fnGetLocaionMap = function () {
         overlay = document.querySelector('#andOnLocationMap');
@@ -49,6 +77,24 @@ window.app.andonlocationmap = (function ($) {
             return false;
         });
         //toggleOverlay();
+    },
+    fnReportProblem = function () {
+        var model = {
+            AndOnStationId: '9A33B763-3D4A-4F9D-9DE9-BE0888C23AAF',
+            IssueLevelId: selectedIssueLevel,
+            Comment: $("#frm-ChangeIssueLevel").find("#comment").val(),
+            Category: selectedCategory
+        };
+
+        console.log(model);
+        $.ajax({
+            type: 'POST',
+            url: '/AndOn/ReportAndOnIssue',
+            data: JSON.stringify({ model: model }),
+            contentType: "application/json;charset=utf-8"
+        }).done(function (response) {
+            //$(".division1 img").attr("src", response);
+        });
     },
     toggleOverlay = function() {
         if (classie.has(overlay, 'open')) {
@@ -91,7 +137,7 @@ window.app.andonlocationmap = (function ($) {
             $('#warning-box .mb-content').html(message);
             $('#warning-box').addClass('open');
 
-            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            $('#warning-box .btn-Ok');
         }
     };
     return {

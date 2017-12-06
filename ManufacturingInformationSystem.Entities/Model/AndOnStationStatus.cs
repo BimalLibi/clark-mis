@@ -22,6 +22,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual AndOnIssueLevel AndOnIssueLevel { get; set; }
 
         public DateTime IssueStartTime { get; set; }
+        [ForeignKey("AndOnCategory")]
+        public Guid? AndOnCategoryId { get; set; }
+
+        public virtual AndOnCategory AndOnCategory { get; set; }
 
         [ForeignKey("CreatedBy")]
         public Guid? CreatedById { get; set; }

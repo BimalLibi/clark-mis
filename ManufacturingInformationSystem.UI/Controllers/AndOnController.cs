@@ -62,7 +62,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.ReportAndOnIssue(model);
 
-            return Json(new { }, JsonRequestBehavior.AllowGet);
+            return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
     }
 }

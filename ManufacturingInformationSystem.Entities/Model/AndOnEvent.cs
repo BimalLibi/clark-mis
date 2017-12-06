@@ -27,11 +27,11 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual AndOnCategory AndOnCategory { get; set; }
 
         public DateTime IssueStartTime { get; set; }
-        public DateTime IssueEndTime { get; set; }
+        public DateTime? IssueEndTime { get; set; }
 
-        public bool IsResolvedOnSameDay { get; set; }
+        public bool? IsResolvedOnSameDay { get; set; }
 
-        public bool IsResolved { get; set; }
+        public bool? IsResolved { get; set; }
 
         [ForeignKey("AndOnStation")]
         public Guid AndOnStationId { get; set; }

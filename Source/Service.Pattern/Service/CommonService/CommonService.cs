@@ -180,12 +180,22 @@ namespace Service.Pattern
         public ValidationDTO ReportAndOnIssue(AndOnIssueLevelDTO model)
         {
             var result = new ValidationDTO();
+            result.Output = true;
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if(andOnEvent == null)
             {
-
+                var newEvent = new AndOnEvent();
+                newEvent.Id = Guid.NewGuid();
+                newEvent.IssueStartTime = DateTime.Now;
+                newEvent.AndOnCategoryId = model.Category;
+                newEvent.AndOnIssueLevelId = model.IssueLevelId;
+                newEvent.AndOnStationId = model.AndOnStationId;
+                newEvent.CreatedDate = DateTime.Now;
+                newEvent.ModifiedDate = DateTime.Now;
+                _andOnEventRepository.Insert(newEvent);
+                _unitOfWork.Commit();
             }
             else
             {
@@ -201,11 +211,11 @@ namespace Service.Pattern
                     andOnEvent.IssueEndTime = DateTime.Now;
                     andOnEvent.IsResolved = true;
                     andOnEvent.AndOnCategoryId = model.Category;
-                    
                 }
                 else
                 {
                     andOnEvent.AndOnIssueLevelId = model.IssueLevelId;
+                    andOnEvent.AndOnCategoryId = model.Category;
                     andOnEvent.ModifiedDate = DateTime.Now;
                 }
             }
@@ -232,7 +242,6 @@ namespace Service.Pattern
                 _andOnStationStatusRepository.Insert(andOnStationStatusNew);
                 _unitOfWork.Commit();
             }
-
 
             return result;
         }
