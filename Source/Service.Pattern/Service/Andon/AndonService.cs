@@ -27,7 +27,8 @@ namespace Service.Pattern.Service
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
         private readonly IAndOnColorRepository _andOnColorRepository;
-        //private readonly IAddON_andOnStationStatusRepository;
+        private readonly IAndOnEventRepository _andOnEventRepository;
+      
 
 
 
@@ -36,7 +37,8 @@ namespace Service.Pattern.Service
             IAuthenticationHelper authenticationHelper,
             IAndOnStationRepository andOnStationRepository,
             IAndOnStationStatusRepository andOnStationStatusRepository,
-            IAndOnColorRepository andOnColorRepository
+            IAndOnColorRepository andOnColorRepository,
+            IAndOnEventRepository andOnEventRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -44,61 +46,111 @@ namespace Service.Pattern.Service
             _andOnStationRepository = andOnStationRepository;
             _andOnStationStatusRepository = andOnStationStatusRepository;
             _andOnColorRepository = andOnColorRepository;
+            _andOnEventRepository = andOnEventRepository;
 
         }
 
         #endregion
 
         #region Sation
-        public IQueryable<AndOnDTO> GetAllAndOnStation()
+        public List<LocationMapDTO> GetAllAndOnStation()
         {
             var color = _andOnColorRepository.GetAllQueryable().Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             var colorId = color.Id;
             IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
-            IQueryable<AndOnDTO> test = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
+            var stationList = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
                     b => b.AndOnStationId,
                     (a, b) => new AndOnDTO()
                     {
                         AndOnLocation = a.AndOnLocation,
                         AndOnLocationId = a.AndOnLocationId,
-                       
-                        Code = a.Code,
-                        CreatedBy = a.CreatedBy,
-                        CreatedById = a.CreatedById,
-                        CreatedDate = a.CreatedDate,
-                        Id = a.Id,
-                        IsActive = a.IsActive,
-                        ModifiedBy = a.ModifiedBy,
-                        ModifiedById = a.ModifiedById,
-                        ModifiedDate = a.ModifiedDate,
-                        Name = a.Name,
-
+                        Code = a.Code,                                              
                         AndOnIssueLevel = b.Select(s => s.AndOnIssueLevel).FirstOrDefault(),
-                       
+                        
                         AndOnIssueLevelId = (b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() != Guid.Empty) ? b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() : colorId,
                     
                         AndOnStationId = b.Select(s => s.AndOnStationId).FirstOrDefault(),
+                        IssueStartTime=b.Select(s=>s.IssueStartTime).FirstOrDefault()
+                    
+                    }).ToList();
 
-                        CreatedBy_ForStatus = b.Select(s => s.CreatedBy).FirstOrDefault(),
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true).Select(s => new
+            {
+                AndOnLocationId = s.AndOnStation.AndOnLocationId,
+                AndOnLocation = s.AndOnStation.AndOnLocation,
+                IssuedStartTime = Time(s.IssueStartTime.ToString("HH:mm:ss")),
+                IssuedEndTime = Time(s.IssueEndTime.ToString("HH:mm:ss")),
+                IsResolved = s.IsResolved,
+                Statiion = s.AndOnStationId,
+                Stat = s.AndOnStation
 
-                        CreatedById_ForStatus = b.Select(s => s.CreatedById).FirstOrDefault(),
-                        CreatedDate_ForStatus = b.Select(s => s.CreatedDate).FirstOrDefault(),
-                        IssueStartTime = b.Select(s => s.IssueStartTime).FirstOrDefault(),
-                        ModifiedBy_ForStatus = b.Select(s => s.ModifiedBy).FirstOrDefault(),
-                        ModifiedById_ForStatus = b.Select(s => s.ModifiedById).FirstOrDefault(),
-                        ModifiedDate_ForStatus = b.Select(s => s.ModifiedDate).FirstOrDefault()
 
-                    });
+            });
+            var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
+            var locationList = eventList.GroupBy(L => new { L.AndOnLocationId, L.AndOnLocation }).Select(g => new
+            {
+                AndOnLocationId = g.Key.AndOnLocationId,
+                AndOnLocation = g.Key.AndOnLocation,
+                IssueResolved = g.Count(s => s.IsResolved),
+                TotalTime = TimeFormat(g.Sum(s => s.IssuedEndTime - s.IssuedStartTime)),
 
-            return test;
+
+            });
+
+
+
+            List<LocationMapDTO> locationMapList = new List<LocationMapDTO>();
+            foreach(var lL in locationList)
+            {
+                var data = new LocationMapDTO();
+                data.LocationId = lL.AndOnLocationId;
+                data.Station = stationList.Where(q => q.AndOnLocationId == lL.AndOnLocationId).ToList();
+                data.Duration = lL.TotalTime;
+                data.FullCycleCount = lL.IssueResolved.ToString();
+                locationMapList.Add(data);
+           
+            }
+
+
+            return locationMapList;
 
 
         }
 
 
+ 
+        public Int64 Time(string Time)
+        {
+            TimeSpan ts = TimeSpan.Parse(Time);
+            double totalMillisecon = ts.TotalMilliseconds;
 
+            Int64 startTimeMillisecond = Convert.ToInt64(totalMillisecon);
+
+
+            return startTimeMillisecond;
+
+
+        }
+        public string TimeFormat(Int64 timeelapsed)
+        {
+
+            var seconds = timeelapsed / 1000;
+       
+            var hours = Convert.ToInt64(seconds / 3600); 
+            seconds = seconds % 3600; 
+        
+            var minutes = Convert.ToInt64(seconds / 60); 
+            
+            seconds = seconds % 60;
+
+
+            return hours.ToString() + ':' + minutes + ':' + seconds;
+
+
+        }
         #endregion
 
     }
+   
 }
