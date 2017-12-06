@@ -1107,6 +1107,7 @@
     <Content Include="Content\img\dashboard-icons\Engineering-change-request-hover.svg" />
     <Content Include="Content\img\dashboard-icons\Engineering-change-request.svg" />
     <Content Include="Content\img\favicon.ico" />
+    <Content Include="Content\img\icon-bulb.png" />
     <Content Include="Content\img\icon-change-password-active.svg" />
     <Content Include="Content\img\icon-change-password.svg" />
     <Content Include="Content\img\icon-dashed-border-red.svg" />
@@ -1158,6 +1159,7 @@
     <Content Include="Content\img\project-sheet-detail-images\CBOM.png" />
     <Content Include="Content\img\project-sheet-detail-images\clark-monster-vehicle.png" />
     <Content Include="Content\img\project-sheet-detail-images\home-hover.png" />
+    <Content Include="Content\img\project-sheet-detail-images\location-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list.png" />
     <Content Include="Content\img\project-sheet-detail-images\search-icon.png" />
