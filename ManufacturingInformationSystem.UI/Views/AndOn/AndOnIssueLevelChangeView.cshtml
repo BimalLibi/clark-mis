@@ -1,24 +1,35 @@
 ﻿@{
 Layout = null;
+    var category = ViewBag.category as List<ManufacturingInformationSystem.Entities.Model.AndOnCategory>;
+    var issueLevel = ViewBag.color as List<ManufacturingInformationSystem.Entities.Model.AndOnIssueLevel>;
 }
 <!-- The Modal -->
 <div id="issueModal" class="content-modal">
 	<span class="content-modal-close"></span>
-	<form>
-		<div class="form-select">
-			<h4 class="form-label">Select Category</h4>
+	<form id="frm-ChangeIssueLevel">
+		<h4 class="form-label">Select Category</h4>
+		<div class="form-select clearfix">
+            @foreach (var item in category)
+            {
+			<div class="form-col-3">
+				<span>@item.Category</span>
+			</div>
+            }
 		</div>
-		<div class="form-radios">
-			<h4 class="form-label">Select Color</h4>
+		<h4 class="form-label">Select Color</h4>
+		<div class="form-radios clearfix">
+            @foreach (var item in issueLevel)
+            {
 			<div>
 				<input type="radio" id="color-1" name="color" value="color-1" checked>
 				<label for="color-1">
-					<span class="gradient-yellow">
+					<span class="gradient-@item.Color.ToLower()">
 						<img src="/content/img/icon-check.svg" alt="Checked Icon" />
 					</span>
 				</label>
 			</div>
-			<div>
+            }
+			@*<div>
 				<input type="radio" id="color-2" name="color" value="color-2">
 				<label for="color-2">
 					<span class="gradient-green">
@@ -34,8 +45,11 @@ Layout = null;
 						<img src="/content/img/icon-check.svg" alt="Checked Icon" />
 					</span>
 				</label>
-			</div>
+			</div>*@
 		</div>
+		<h4 class="form-label">Comment Here</h4>
 		<textarea placeholder="Comment Here" rows="3" class="form-styled"></textarea>
+		<button class="btn-confirm">Confirm</button>
+		<button class="btn-cancel">Cancel</button>
 	</form>
 </div>

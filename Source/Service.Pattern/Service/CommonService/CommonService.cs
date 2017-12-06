@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Data.Entity.Core.Objects;
 using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Linq;
@@ -34,6 +35,10 @@ namespace Service.Pattern
         private readonly IAndOnIssueLevelRepository _andOnColorRepository;
         private readonly IAndOnLocationRepository _andOnLocationRepository;
         private readonly ICellProviderRepository _cellProviderRepository;
+
+        private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
+        private readonly IAndOnEventRepository _andOnEventRepository;
+
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -47,7 +52,9 @@ namespace Service.Pattern
             IAndOnCategoryRepository andOnCategoryRepository,
             IAndOnIssueLevelRepository andOnColorRepository,
             IAndOnLocationRepository andOnLocationRepository,
-             ICellProviderRepository cellProviderRepository
+             ICellProviderRepository cellProviderRepository,
+             IAndOnStationStatusRepository andOnStationStatusRepository,
+             IAndOnEventRepository andOnEventRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -64,6 +71,8 @@ namespace Service.Pattern
             this._andOnColorRepository = andOnColorRepository;
             this._andOnLocationRepository = andOnLocationRepository;
             this._cellProviderRepository = cellProviderRepository;
+            this._andOnStationStatusRepository = andOnStationStatusRepository;
+            this._andOnEventRepository = andOnEventRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -168,5 +177,64 @@ namespace Service.Pattern
             return _cellProviderRepository.TableAsNoTracking.Where(q => q.IsActive == true).OrderBy(q => q.CellphoneProviderName);
         }
 
+        public ValidationDTO ReportAndOnIssue(AndOnIssueLevelDTO model)
+        {
+            var result = new ValidationDTO();
+            var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
+            var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
+            var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            if(andOnEvent == null)
+            {
+
+            }
+            else
+            {
+                if(model.IssueLevelId == issuelevel.Id)
+                {
+                    if(model.Category == null || model.Category == Guid.Empty)
+                    {
+                        result.Output = false;
+                        result.Message = "Please enter Category before closing the issue";
+                        return result;
+                    }
+
+                    andOnEvent.IssueEndTime = DateTime.Now;
+                    andOnEvent.IsResolved = true;
+                    andOnEvent.AndOnCategoryId = model.Category;
+                    
+                }
+                else
+                {
+                    andOnEvent.AndOnIssueLevelId = model.IssueLevelId;
+                    andOnEvent.ModifiedDate = DateTime.Now;
+                }
+            }
+
+            if(andOnStationStatus.Any())
+            {
+                var status = andOnStationStatus.FirstOrDefault();
+                status.AndOnIssueLevelId = model.IssueLevelId;
+                status.IssueStartTime = DateTime.Now;
+                status.ModifiedDate = DateTime.Now;
+
+                _andOnStationStatusRepository.Update(status);
+                _unitOfWork.Commit();
+            }
+            else
+            {
+                var andOnStationStatusNew = new AndOnStationStatus();
+                andOnStationStatusNew.AndOnIssueLevelId = model.IssueLevelId;
+                andOnStationStatusNew.AndOnStationId = model.AndOnStationId;
+                andOnStationStatusNew.IssueStartTime = DateTime.Now;
+                andOnStationStatusNew.CreatedDate = DateTime.Now;
+                andOnStationStatusNew.ModifiedDate = DateTime.Now;
+
+                _andOnStationStatusRepository.Insert(andOnStationStatusNew);
+                _unitOfWork.Commit();
+            }
+
+
+            return result;
+        }
     }
 }

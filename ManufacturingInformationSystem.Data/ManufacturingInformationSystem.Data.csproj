@@ -188,6 +188,10 @@
     <Compile Include="Migrations\201712051107595_Event table updated.Designer.cs">
       <DependentUpon>201712051107595_Event table updated.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712060602455_Created By made nullble.cs" />
+    <Compile Include="Migrations\201712060602455_Created By made nullble.Designer.cs">
+      <DependentUpon>201712060602455_Created By made nullble.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -306,6 +310,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712051107595_Event table updated.resx">
       <DependentUpon>201712051107595_Event table updated.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712060602455_Created By made nullble.resx">
+      <DependentUpon>201712060602455_Created By made nullble.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -22,5 +22,7 @@ namespace Service.Pattern.Service
         IQueryable<AndOnIssueLevel> GetAllAndOnColor();
         IQueryable<AndOnLocation> GetAllAndOnLocation();
         IQueryable<CellProvider> GetAllCellProvider();
+
+        ValidationDTO ReportAndOnIssue(AndOnIssueLevelDTO model);
     }
 }
