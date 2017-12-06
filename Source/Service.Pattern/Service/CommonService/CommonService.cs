@@ -226,6 +226,7 @@ namespace Service.Pattern
                 status.AndOnIssueLevelId = model.IssueLevelId;
                 status.IssueStartTime = DateTime.Now;
                 status.ModifiedDate = DateTime.Now;
+                status.AndOnCategoryId = model.Category;
 
                 _andOnStationStatusRepository.Update(status);
                 _unitOfWork.Commit();
@@ -238,6 +239,7 @@ namespace Service.Pattern
                 andOnStationStatusNew.IssueStartTime = DateTime.Now;
                 andOnStationStatusNew.CreatedDate = DateTime.Now;
                 andOnStationStatusNew.ModifiedDate = DateTime.Now;
+                andOnStationStatusNew.AndOnCategoryId = model.Category;
 
                 _andOnStationStatusRepository.Insert(andOnStationStatusNew);
                 _unitOfWork.Commit();

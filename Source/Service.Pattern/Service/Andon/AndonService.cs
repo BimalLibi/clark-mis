@@ -80,7 +80,7 @@ namespace Service.Pattern.Service
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
                 IssuedStartTime = Time(s.IssueStartTime.ToString("HH:mm:ss")),
-                IssuedEndTime = Time(s.IssueEndTime.ToString("HH:mm:ss")),
+                IssuedEndTime = Time(s.IssueEndTime.Value.ToString("HH:mm:ss")),
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
                 Stat = s.AndOnStation
@@ -92,7 +92,7 @@ namespace Service.Pattern.Service
             {
                 AndOnLocationId = g.Key.AndOnLocationId,
                 AndOnLocation = g.Key.AndOnLocation,
-                IssueResolved = g.Count(s => s.IsResolved),
+                IssueResolved = g.Count(s => s.IsResolved.Value),
                 TotalTime = TimeFormat(g.Sum(s => s.IssuedEndTime - s.IssuedStartTime)),
 
 
