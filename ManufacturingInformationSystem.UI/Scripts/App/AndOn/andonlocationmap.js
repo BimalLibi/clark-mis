@@ -13,6 +13,7 @@ window.app.andonlocationmap = (function ($) {
     },
     initEvent = function () {
         $(document).on('click', '.andon-btn', fnGetLocaionMap);
+        $(document).on('click', '.andonTest-btn', fnGetCategoryNColor);
     },
     initUI = function () {
     },
@@ -23,12 +24,30 @@ window.app.andonlocationmap = (function ($) {
             $('#andOnLocationMap').html(response);
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
+            return false;
+        });
+        toggleOverlay();
+    },
+
+    fnGetCategoryNColor = function () {
+        overlay = document.querySelector('#andOnPopUp');
+        $.get('/AndOn/GetCategoryAndColor', function (response) {
+            $('#andOnPopUp').html('');
+            $('#andOnPopUp').html(response);
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            //swal({
+            //    text: message,
+            //    showCancelButton: true,
+            //    cancelButtonClass: 'btn-secondary waves-effect',
+            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
+            //});
             return false;
         });
         toggleOverlay();

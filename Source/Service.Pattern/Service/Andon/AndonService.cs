@@ -26,6 +26,8 @@ namespace Service.Pattern.Service
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
+        private readonly IAndOnColorRepository _andOnColorRepository;
+        //private readonly IAddON_andOnStationStatusRepository;
 
 
 
@@ -33,13 +35,15 @@ namespace Service.Pattern.Service
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IAndOnStationRepository andOnStationRepository,
-            IAndOnStationStatusRepository andOnStationStatusRepository
+            IAndOnStationStatusRepository andOnStationStatusRepository,
+            IAndOnColorRepository andOnColorRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
             _andOnStationRepository = andOnStationRepository;
             _andOnStationStatusRepository = andOnStationStatusRepository;
+            _andOnColorRepository = andOnColorRepository;
 
         }
 
@@ -48,6 +52,8 @@ namespace Service.Pattern.Service
         #region Sation
         public IQueryable<AndOnDTO> GetAllAndOnStation()
         {
+            var color = _andOnColorRepository.GetAllQueryable().Where(s => s.IssueLevelName == "Green").FirstOrDefault();
+            var colorId = color.Id;
             IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
             IQueryable<AndOnDTO> test = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
@@ -56,6 +62,7 @@ namespace Service.Pattern.Service
                     {
                         AndOnLocation = a.AndOnLocation,
                         AndOnLocationId = a.AndOnLocationId,
+                       
                         Code = a.Code,
                         CreatedBy = a.CreatedBy,
                         CreatedById = a.CreatedById,
@@ -68,8 +75,9 @@ namespace Service.Pattern.Service
                         Name = a.Name,
 
                         AndOnIssueLevel = b.Select(s => s.AndOnIssueLevel).FirstOrDefault(),
-                        AndOnIssueLevelId = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
-
+                       
+                        AndOnIssueLevelId = (b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() != Guid.Empty) ? b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() : colorId,
+                    
                         AndOnStationId = b.Select(s => s.AndOnStationId).FirstOrDefault(),
 
                         CreatedBy_ForStatus = b.Select(s => s.CreatedBy).FirstOrDefault(),
