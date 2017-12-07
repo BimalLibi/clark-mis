@@ -98,7 +98,7 @@ namespace Service.Pattern.Service
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
                 Stat = s.AndOnStation,
-                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value)
+                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
             });
             //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
             var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation.Name }).Select(g => new LocationListDTO
@@ -144,8 +144,8 @@ namespace Service.Pattern.Service
         public string TimeFormat(Int64 timeelapsed)
         {
 
-            var seconds = timeelapsed / 1000;
-       
+            var seconds = timeelapsed;
+
             var hours = Convert.ToInt64(seconds / 3600); 
             seconds = seconds % 3600; 
         

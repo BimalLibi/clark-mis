@@ -210,7 +210,7 @@
                         </div>
                         <station-item v-for="stationitem in location.qa.Station">
                             <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
-                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                                <strong v-if="stationitem.IssueLevel!='Green'"><br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
                         <div v-if="location.qa.FullCycleCount!='0'">
