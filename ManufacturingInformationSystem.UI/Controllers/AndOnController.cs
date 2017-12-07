@@ -6,6 +6,7 @@ using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web;
@@ -18,12 +19,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IAndOnService _andOnService;
+        private readonly ICommonService _commonService;
+
 
         public AndOnController(IAuthenticationHelper authenticationHelper,
-            IAndOnService andOnService)
+            IAndOnService andOnService, ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
             _andOnService = andOnService;
+            _commonService = commonService;
         }
 
 
@@ -32,36 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
         {
             var station = this._andOnService.GetAllAndOnStation().ToList();
-            //IQueryable<Station> filteredStation;
            
-            //var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
-
-            //Expression<Func<Station, string>> orderingFunction = (c =>
-            //    sortColumnIndex == 1 ? c.Name : c.Name
-            //    );
-
-            //var sortDirection = Request["sSortDir_0"];
-
-            //if (sortDirection == "asc")
-            //{
-            //    filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
-            //}
-            //else
-            //{
-            //    filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
-            //}
-
-            //var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
-
-            //var result = displayedTruckModelList.Select(c => new
-            //{
-            //    Id = c.Id,
-            //    Name = c.Name,
-            //    Caption = c.Caption,
-            //    IsActive = c.IsActive,
-            //    Barcode = c.BarCode,
-            //    MainStation = c.ProcessingStage.Caption
-            //});
             return Json(new
             {
                 param.sEcho,
@@ -73,7 +48,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public ActionResult GetCategoryAndColor()
         {
+            
+            ViewBag.color = _commonService.GetAllAndOnColor().ToList();
+            ViewBag.category = _commonService.GetAllAndOnCategories().ToList();
+           
             return View("AndOnIssueLevelChangeView");
+            //return View("AndOnIssueLevelChangeView");
         }
 
         public ActionResult AndOnLocationMap()
