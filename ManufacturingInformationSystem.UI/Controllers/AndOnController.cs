@@ -30,9 +30,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _commonService = commonService;
         }
 
-
-
-
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
         {
             var station = this._andOnService.GetAllAndOnStation().ToList();
@@ -59,6 +56,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult AndOnLocationMap()
         {
             return View("");
+        }
+
+        public JsonResult ReportAndOnIssue(AndOnIssueLevelDTO model)
+        {
+            var result = _commonService.ReportAndOnIssue(model);
+
+            return Json(new { }, JsonRequestBehavior.AllowGet);
         }
     }
 }
