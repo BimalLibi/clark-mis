@@ -12,16 +12,9 @@ namespace Service.Pattern.Service
 {
     public interface IAndOnService
     {
-        IQueryable<AndOnDTO> GetAllAndOnStation();
-        //IQueryable<AndOnStationStatus> GetAllAndOnStationStatus();
-
-        //bool CheckBarCodeExist(string barCode, string barcodeNumber);
-        //ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId);
-        //Station GetById(Guid id);
-        //ValidationDTO Edit(Station entity);
-        //ValidationDTO Create(Station entity);
-        //ValidationDTO Delete(Guid id);
-
-        //bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
+        List<LocationMapDTO> GetAllAndOnStation();
+        //Int64 Time(string Time);
+        //string TimeFormat(Int64 timeelapsed);
+      
     }
 }
