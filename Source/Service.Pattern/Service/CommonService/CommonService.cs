@@ -195,7 +195,7 @@ namespace Service.Pattern
                 newEvent.CreatedDate = DateTime.Now;
                 newEvent.ModifiedDate = DateTime.Now;
                 _andOnEventRepository.Insert(newEvent);
-                _unitOfWork.Commit();
+                //_unitOfWork.Commit();
             }
             else
             {
@@ -211,12 +211,15 @@ namespace Service.Pattern
                     andOnEvent.IssueEndTime = DateTime.Now;
                     andOnEvent.IsResolved = true;
                     andOnEvent.AndOnCategoryId = model.Category;
+                    _andOnEventRepository.Update(andOnEvent);
+
                 }
                 else
                 {
                     andOnEvent.AndOnIssueLevelId = model.IssueLevelId;
                     andOnEvent.AndOnCategoryId = model.Category;
                     andOnEvent.ModifiedDate = DateTime.Now;
+                    _andOnEventRepository.Update(andOnEvent);
                 }
             }
 
@@ -229,11 +232,12 @@ namespace Service.Pattern
                 status.AndOnCategoryId = model.Category;
 
                 _andOnStationStatusRepository.Update(status);
-                _unitOfWork.Commit();
+                //_unitOfWork.Commit();
             }
             else
             {
                 var andOnStationStatusNew = new AndOnStationStatus();
+                andOnStationStatusNew.Id = Guid.NewGuid();
                 andOnStationStatusNew.AndOnIssueLevelId = model.IssueLevelId;
                 andOnStationStatusNew.AndOnStationId = model.AndOnStationId;
                 andOnStationStatusNew.IssueStartTime = DateTime.Now;
@@ -242,9 +246,10 @@ namespace Service.Pattern
                 andOnStationStatusNew.AndOnCategoryId = model.Category;
 
                 _andOnStationStatusRepository.Insert(andOnStationStatusNew);
-                _unitOfWork.Commit();
+                //_unitOfWork.Commit();
             }
 
+            _unitOfWork.Commit();
             return result;
         }
     }

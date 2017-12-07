@@ -15,6 +15,7 @@ using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using Newtonsoft.Json;
+using System.Data.Entity.Core.Objects;
 
 namespace Service.Pattern.Service
 {
@@ -28,7 +29,7 @@ namespace Service.Pattern.Service
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
         private readonly IAndOnColorRepository _andOnColorRepository;
         private readonly IAndOnEventRepository _andOnEventRepository;
-      
+        private readonly IAndOnLocationRepository _andOnLocationRepository;
 
 
 
@@ -38,7 +39,8 @@ namespace Service.Pattern.Service
             IAndOnStationRepository andOnStationRepository,
             IAndOnStationStatusRepository andOnStationStatusRepository,
             IAndOnColorRepository andOnColorRepository,
-            IAndOnEventRepository andOnEventRepository
+            IAndOnEventRepository andOnEventRepository,
+            IAndOnLocationRepository andOnLocationRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -47,7 +49,7 @@ namespace Service.Pattern.Service
             _andOnStationStatusRepository = andOnStationStatusRepository;
             _andOnColorRepository = andOnColorRepository;
             _andOnEventRepository = andOnEventRepository;
-
+            _andOnLocationRepository = andOnLocationRepository;
         }
 
         #endregion
@@ -56,66 +58,73 @@ namespace Service.Pattern.Service
         public List<LocationMapDTO> GetAllAndOnStation()
         {
             var color = _andOnColorRepository.GetAllQueryable().Where(s => s.IssueLevelName == "Green").FirstOrDefault();
-            var colorId = color.Id;
-            IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
-            IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
-            var stationList = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
-                    b => b.AndOnStationId,
-                    (a, b) => new AndOnDTO()
-                    {
-                        AndOnLocation = a.AndOnLocation,
-                        AndOnLocationId = a.AndOnLocationId,
-                        Code = a.Code,                                              
-                        AndOnIssueLevel = b.Select(s => s.AndOnIssueLevel).FirstOrDefault(),
-                        
-                        AndOnIssueLevelId = (b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() != Guid.Empty) ? b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() : colorId,
-                    
-                        AndOnStationId = b.Select(s => s.AndOnStationId).FirstOrDefault(),
-                        IssueStartTime=b.Select(s=>s.IssueStartTime).FirstOrDefault()
-                    
-                    }).ToList();
+            //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
+            //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
 
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true).Select(s => new
+            var stationList = (from q in _andOnStationRepository.GetAllQueryable()
+                         join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
+                          into a
+                         from b in a.DefaultIfEmpty()
+                         select new AndOnDTO() {
+                             StationCode = q.Code,
+                             AndOnStationId = q.Id,
+                             AndOnIssueLevelId = (b == null) ? color.Id : b.AndOnIssueLevelId,
+                             IssueLevel = (b == null) ? color.IssueLevelName :  b.AndOnIssueLevel.IssueLevelName,
+                             Color = (b == null) ? "gradient-" + color.IssueLevelName.ToLower() : "gradient-" + b.AndOnIssueLevel.IssueLevelName.ToLower(),
+                             AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
+                             IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
+                             AndOnLocationId = q.AndOnLocationId,
+                             IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime
+                        }).ToList();
+            //var stationList = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
+            //        b => b.AndOnStationId,
+            //        (a, b) => new AndOnDTO()
+            //        {
+            //            AndOnLocationId = a.AndOnLocationId,
+            //            StationCode = a.Code,
+            //            IssueCategory = b.Select(s => s.AndOnCategoryId).FirstOrDefault() == null ? string.Empty : b.Select(s => s.AndOnCategory.Category).FirstOrDefault(),
+            //            AndOnCategoryId = b.Select(s => s.AndOnCategoryId).FirstOrDefault(),
+            //            AndOnIssueLevelId = (b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() != Guid.Empty) ? b.Select(s => s.AndOnIssueLevelId).FirstOrDefault() : colorId,
+            //            AndOnStationId = a.Id,
+            //            IssueStartTime=b.Select(s=>s.IssueStartTime).FirstOrDefault()
+            //        }).ToList();
+
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
-                IssuedStartTime = Time(s.IssueStartTime.ToString("HH:mm:ss")),
-                IssuedEndTime = Time(s.IssueEndTime.Value.ToString("HH:mm:ss")),
+                IssuedStartTime = s.IssueStartTime,
+                IssuedEndTime = s.IssueEndTime.Value,
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
-                Stat = s.AndOnStation
-
-
+                Stat = s.AndOnStation,
+                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value)
             });
-            var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
-            var locationList = eventList.GroupBy(L => new { L.AndOnLocationId, L.AndOnLocation }).Select(g => new
+            //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
+            var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation.Name }).Select(g => new LocationListDTO
             {
-                AndOnLocationId = g.Key.AndOnLocationId,
-                AndOnLocation = g.Key.AndOnLocation,
-                IssueResolved = g.Count(s => s.IsResolved.Value),
-                TotalTime = TimeFormat(g.Sum(s => s.IssuedEndTime - s.IssuedStartTime)),
+                LocationId = g.Key.LocationId,
+                LocationName = g.Key.LocationName,
+                Count = g.Count(),
+                Duration = g.Sum(q => q.Duration ?? 0),
+        }).ToList();
 
 
-            });
-
-
-
+            var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
             List<LocationMapDTO> locationMapList = new List<LocationMapDTO>();
-            foreach(var lL in locationList)
+            foreach (var lL in locations)
             {
+                var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
                 var data = new LocationMapDTO();
-                data.LocationId = lL.AndOnLocationId;
-                data.Station = stationList.Where(q => q.AndOnLocationId == lL.AndOnLocationId).ToList();
-                data.Duration = lL.TotalTime;
-                data.FullCycleCount = lL.IssueResolved.ToString();
+                data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
+                data.LocationId = lL.Id;
+                data.LocationName = lL.Name;
+                data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
+                data.FullCycleCount = eventLocation == null ? string.Empty : eventLocation.Count.ToString();
                 locationMapList.Add(data);
-           
             }
 
-
             return locationMapList;
-
-
         }
 
 

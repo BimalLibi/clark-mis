@@ -1,141 +1,250 @@
 ﻿@{
-Layout = null;
+    Layout = null;
 }
-<div class="location-wrapper">
-	<div class="container">
-		<div class="clearfix hero-section detail-page ">
-			<input type="button" id="locationmap-back" value="Back" data-url="first-page" state-for="#undefined" class="back-button">
-		</div>
-		<!-- location content start -->
-		<div class="location-content">
-			<!-- location row start -->
-			<div class="location-row clearfix">
-				<div class="volume-btn-wrap">
-					<button class="btn-volume">
-					<span class="inner">
-						<span class="start">Start</span>
-						<span class="end">End</span>
-						</span>
-					</button>
-				</div>
-				<div class="single-volume">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>Paint</span>
-						</div>
-						<div class="grid-circle gradient-yellow">
-							<strong>78:50 <br> EQUIP</strong>
-						</div>
-					</div>
-				</div>
-				<div class="empty-align"></div>
-				<div class="single-volume">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>Weld</span>
-						</div>
-						<div class="grid-circle gradient-yellow">
-						</div>
-							<div class="ribbon ribbon-left">
-								<span>12345</span>
-							</div>
-							<div class="ribbon ribbon-right">
-								<span>12345</span>
-							</div>
-					</div>
-				</div>
-			</div>
-			<!-- location row end -->
-			<!-- location row start -->
-			<div class="location-row clearfix">
-				<div class="single-volume left-align">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>Class 3</span>
-						</div>
-						<div class="grid-circle gradient-yellow">
-						</div>
-					</div>
-				</div>
-				<div class="col-6">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>Low Volume</span>
-						</div>
-						<div class="location-row clearfix">
-							<div class="low-volume">
-								<div class="grid-circle gradient-red"></div>
-								<p>LV1</p>
-							</div>
-							<div class="low-volume">
-								<div class="grid-circle gradient-green"></div>
-								<p>LV2</p>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="empty-align"></div>
-				<div class="single-volume">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>Mod</span>
-						</div>
-						<div class="grid-circle gradient-yellow">
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- location row end -->
-			<!-- location row start -->
-			<div class="location-row clearfix">
-				<div class="col-8">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>High Volume</span>
-						</div>
-						<div class="location-row clearfix">
-							<div class="volume-high">
-								<div class="grid-circle gradient-green"></div>
-								<p>HV1</p>
-							</div>
-							<div class="volume-high">
-								<div class="grid-circle gradient-green"></div>
-								<p>HV1</p>
-							</div>
-							<div class="volume-high">
-								<div class="grid-circle gradient-green"></div>
-								<p>HV1</p>
-							</div>
-							<div class="volume-high">
-								<div class="grid-circle gradient-green"></div>
-								<p>HV1</p>
-							</div>
-							<div class="volume-high">
-								<div class="grid-circle gradient-green"></div>
-								<p>HV1</p>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="single-volume">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>QA</span>
-						</div>
-						<div class="grid-circle gradient-green"></div>
-					</div>
-				</div>
-				<div class="single-volume">
-					<div class="grid-wrap">
-						<div class="grid-title">
-							<span>T/U Paint</span>
-						</div>
-						<div class="grid-circle gradient-green"></div>
-					</div>
-				</div>
-			</div>
-			<!-- location row end -->
-		</div>
-		<!-- location content end -->
-	</div>
+<div class="location-wrapper" id="app">
+    <div class="container">
+        <div class="clearfix hero-section detail-page ">
+            <input type="button" id="locationmap-back" value="Back" data-url="first-page" state-for="#undefined" class="back-button">
+        </div>
+        <!-- location content start -->
+        <div class="location-content">
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="volume-btn-wrap">
+                    <button class="btn-volume">
+                        <span class="inner">
+                            <span class="start">Start</span>
+                            <span class="end">End</span>
+                        </span>
+                    </button>
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Paint</span>
+                        </div>
+                        <station-item v-for="stationitem in location.paint.Station">
+                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-if="location.paint.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.paint.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.paint.Duration}}</span>
+                            </div>
+                        </div>
+                        @*<div class="grid-circle gradient-yellow">
+                                <strong>78:50 <br> EQUIP</strong>
+                            </div>*@
+                    </div>
+                </div>
+                <div class="empty-align"></div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Weld</span>
+                        </div>
+                        <station-item v-for="stationitem in location.weld.Station">
+                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-if="location.weld.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.weld.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.weld.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="single-volume left-align">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Class 3</span>
+                        </div>
+                        <station-item v-for="stationitem in location.cl3.Station">
+                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-if="location.cl3.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.cl3.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.cl3.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Low Volume</span>
+                        </div>
+                        <div class="location-row clearfix">
+                            <station-item v-for="stationitem in location.lv.Station">
+                                <div class="low-volume">
+                                    <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                        <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                                    </div>
+                                    <p>{{stationitem.StationCode}}</p>
+                                </div>
+                            </station-item>
+                            <div v-if="location.lv.FullCycleCount!='0'">
+                                <div class="ribbon ribbon-left">
+                                    <span>{{location.lv.FullCycleCount}}</span>
+                                </div>
+                                <div class="ribbon ribbon-right">
+                                    <span>{{location.lv.Duration}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="empty-align"></div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Mod</span>
+                        </div>
+                        <station-item v-for="stationitem in location.mod.Station">
+                            <div class="grid-circle"  v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-if="location.mod.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.mod.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.mod.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="col-8">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>High Volume</span>
+                        </div>
+                        <div class="location-row clearfix" id="timer">
+                            <station-item v-for="stationitem in location.hv.Station">
+                                <div class="volume-high">
+                                    <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                        <strong v-if="stationitem.IssueLevel!='Green'">
+                                            <br> {{stationitem.IssueCategory}}
+                                        </strong>
+                                    </div>
+                                    <p>{{stationitem.StationCode}}</p>
+                                </div>
+                            </station-item>
+                            <div v-if="location.hv.FullCycleCount!='0'">
+                                <div class="ribbon ribbon-left">
+                                    <span>{{location.hv.FullCycleCount}}</span>
+                                </div>
+                                <div class="ribbon ribbon-right">
+                                    <span>{{location.hv.Duration}}</span>
+                                </div>
+                            </div>
+                            @*<div class="volume-high">
+                                    <div class="grid-circle gradient-green"></div>
+                                    <p>HV1</p>
+                                </div>
+                                <div class="volume-high">
+                                    <div class="grid-circle gradient-green"></div>
+                                    <p>HV1</p>
+                                </div>
+                                <div class="volume-high">
+                                    <div class="grid-circle gradient-green"></div>
+                                    <p>HV1</p>
+                                </div>
+                                <div class="volume-high">
+                                    <div class="grid-circle gradient-green"></div>
+                                    <p>HV1</p>
+                                </div>
+                                <div class="volume-high">
+                                    <div class="grid-circle gradient-green"></div>
+                                    <p>HV1</p>
+                                </div>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>T/U Paint</span>
+                        </div>
+                        <station-item v-for="stationitem in location.tupaint.Station">
+                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-show="location.tupaint.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.tupaint.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.tupaint.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>QA</span>
+                        </div>
+                        <station-item v-for="stationitem in location.qa.Station">
+                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId">
+                                <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
+                            </div>
+                        </station-item>
+                        <div v-if="location.qa.FullCycleCount!='0'">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.qa.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.qa.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+        </div>
+        <!-- location content end -->
+    </div>
 </div>
+
+@*<template id="countdown-template">
+        <div class="block">
+            <p class="digit">{{ days | two_digits }}</p>
+            <p class="text">Days</p>
+        </div>
+        <div class="block">
+            <p class="digit">{{ hours | two_digits }}</p>
+            <p class="text">Hours</p>
+        </div>
+        <div class="block">
+            <p class="digit">{{ minutes | two_digits }}</p>
+            <p class="text">Minutes</p>
+        </div>
+        <div class="block">
+            <p class="digit">{{ seconds | two_digits }}</p>
+            <p class="text">Seconds</p>
+        </div>
+    </template>*@

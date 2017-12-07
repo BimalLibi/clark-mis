@@ -7,7 +7,7 @@ if (!window.app) {
 
 window.app.andonlocationmap = (function ($) {
     var overlay;
-
+    var locationData = [];
     var selectedCategory = "";
     var selectedIssueLevel = "";
     var onDocumentReady = function () {
@@ -15,14 +15,29 @@ window.app.andonlocationmap = (function ($) {
         initUI();
     },
     initEvent = function () {
-        $(document).on('click', '.andon-btn', fnGetLocaionMap);
+        $(document).on('click', '.andon-btn', fnShowLocationMapToPopup);
         $(document).on('click', '.grid-circle', fnGetCategoryNColor);
         $(document).on('click', '#locationmap-back', fnBack);
         $(document).on('click', '.category-list', fnSelectCategory);
         $(document).on('click', '.issue-level', fnSelectIssueLevel);
         $(document).on('click', '.btn-confirm', fnConfirmReport);
+        $(document).on('click', "#frm-ChangeIssueLevel .btn-cancel", fnClosePopup);
+        $(document).on('click', "#frm-ChangeIssueLevel .content-modal-close", fnClosePopup);
+        
     },
     initUI = function () {
+        fnGetLocaionMap();
+        loadLocationMapData();
+        setTimeout(function () {
+        
+        }, 3000);
+    },
+    fnClosePopup = function (e) {
+        if (e != undefined)
+        {
+            e.preventDefault();
+        }
+        $('#andOnPopUp').css("display", "none");
     },
     fnSelectIssueLevel = function (e) {
         e.preventDefault();
@@ -45,10 +60,88 @@ window.app.andonlocationmap = (function ($) {
         e.preventDefault();
         fnReportProblem();
         //notification("Are you sure?", "warning");
+
+    },
+    loadLocationMapData = function () {
         
+        $.ajax({
+            type: 'GET',
+            url: '/AndOn/GetLocationMap'
+        }).done(function (response) {
+            locationData = response.aaData;
+            console.log(locationData);
+            var app = new Vue({
+                el: '#app',
+                data: {
+                    message: 'Hello Vue!',
+                    location: {
+                        hv: locationData.filter(function (el) { return el.LocationName == 'hv'; })[0],
+                        lv: locationData.filter(function (el) { return el.LocationName == 'lv'; })[0],
+                        cl3: locationData.filter(function (el) { return el.LocationName == 'cl3'; })[0],
+                        paint: locationData.filter(function (el) { return el.LocationName == 'paint'; })[0],
+                        weld: locationData.filter(function (el) { return el.LocationName == 'weld'; })[0],
+                        qa: locationData.filter(function (el) { return el.LocationName == 'qa'; })[0],
+                        tupaint: locationData.filter(function (el) { return el.LocationName == 'T/UPaint'; })[0],
+                        mod: locationData.filter(function (el) { return el.LocationName == 'mod'; })[0],
+                    }
+                }
+            })
+            Vue.component('station-item', {
+                props: ['stationitem'],
+                template: '<div class="low-volume"><div v-bind:class="grid-circle gradient-{{stationitem.Color}}"></div><p>{{stationitem.Code}}</p></div>'
+            });
+
+            //Vue.component('Countdown', {
+            //    template: '#countdown-template',
+            //    props: {
+            //        date: {
+            //            type: Number,
+            //            coerce: str => Math.trunc(Date.parse(str) / 1000)
+            //        }
+            //    },
+            //    data() {
+            //        return {
+            //            now: Math.trunc((new Date()).getTime() / 1000)
+            //        }
+            //    },
+            //    ready() {
+            //        window.setInterval(() => {
+            //            this.now = Math.trunc((new Date()).getTime() / 1000);
+            //        }, 1000);
+            //    },
+            //    computed: {
+            //        seconds() {
+            //            return (this.date - this.now) % 60;
+            //        },
+            //        minutes() {
+            //            return Math.trunc((this.date - this.now) / 60) % 60;
+            //        },
+            //        hours() {
+            //            return Math.trunc((this.date - this.now) / 60 / 60) % 24;
+            //        },
+            //        days() {
+            //            return Math.trunc((this.date - this.now) / 60 / 60 / 24);
+            //        }
+            //    }
+            //})
+
+            //new Vue({
+            //    el: '#timer',
+            //})
+
+            //Vue.filter('two_digits', function (value) {
+            //    if (value.toString().length <= 1) {
+            //        return "0" + value.toString();
+            //    }
+            //    return value.toString();
+            //});
+        });
+    },
+    fnShowLocationMapToPopup = function (e) {
+        overlay = document.querySelector('#andOnLocationMap');
+        toggleOverlay();
     },
     fnGetLocaionMap = function () {
-        overlay = document.querySelector('#andOnLocationMap');
         $.get('/AndOn/AndOnLocationMap', function (response) {
             $('#andOnLocationMap').html('');
             $('#andOnLocationMap').html(response);
@@ -62,16 +155,16 @@ window.app.andonlocationmap = (function ($) {
             //});
             return false;
         });
-        toggleOverlay();
     },
 
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
+        var selectedStationId = $(this).attr("data-id");
         $.get('/AndOn/GetCategoryAndColor', function (response) {
             $('#andOnPopUp').html('');
             $('#andOnPopUp').html(response);
-
-            $('#andOnPopUp').css("display","block");
+            $("#andOnPopUp #SelectedStation").val(selectedStationId);
+            $('#andOnPopUp').css("display", "block");
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             return false;
@@ -80,7 +173,7 @@ window.app.andonlocationmap = (function ($) {
     },
     fnReportProblem = function () {
         var model = {
-            AndOnStationId: '9A33B763-3D4A-4F9D-9DE9-BE0888C23AAF',
+            AndOnStationId: $("#SelectedStation").val(),
             IssueLevelId: selectedIssueLevel,
             Comment: $("#frm-ChangeIssueLevel").find("#comment").val(),
             Category: selectedCategory
@@ -93,10 +186,18 @@ window.app.andonlocationmap = (function ($) {
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
+            if (response.Output) {
+                $('#andOnPopUp').css("display", "none");
+            }
+            else
+            {
+                alert(response.Message);
+                notification(response.Message, "error");
+            }
             //$(".division1 img").attr("src", response);
         });
     },
-    toggleOverlay = function() {
+    toggleOverlay = function () {
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
             classie.add(overlay, 'close');
@@ -140,6 +241,7 @@ window.app.andonlocationmap = (function ($) {
             $('#warning-box .btn-Ok');
         }
     };
+
     return {
         onDocumentReady: onDocumentReady,
     };

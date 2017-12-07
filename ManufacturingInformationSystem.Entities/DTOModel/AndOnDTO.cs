@@ -9,24 +9,16 @@ using System.Threading.Tasks;
 namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class AndOnDTO
-    {
-        public Guid Id { get; set; }
-       
-        public string Name { get; set; }
-       
-        public string Code { get; set; }
-       
+    {  
+        public string StationCode { get; set; }
+        public string IssueLevel { get; set; }
+        public string Color { get; set; }
         public Guid AndOnLocationId { get; set; }
-        public AndOnLocation AndOnLocation { get; set; }
         public DateTime IssueStartTime { get; set; }
         public Guid AndOnStationId { get; set; }
-        public virtual AndOnStation AndOnStation { get; set; }
-       
         public Guid AndOnIssueLevelId { get; set; }
-        public virtual AndOnIssueLevel AndOnIssueLevel { get; set; }
-
- 
-       
+        public Guid? AndOnCategoryId { get; set; }
+        public string IssueCategory { get; set; }
     }
 
     public class LocationMapDTO
@@ -36,5 +28,13 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string FullCycleCount { get; set; }
         public string Duration { get; set; }
         public List<AndOnDTO> Station { get; set; }
+    }
+
+    public class LocationListDTO
+    {
+        public Guid LocationId { get; set; }
+        public string LocationName { get; set; }
+        public int Count { get; set; }
+        public int Duration { get; set; }
     }
 }

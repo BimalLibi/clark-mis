@@ -7,6 +7,7 @@
 <div id="issueModal" class="content-modal">
     <span class="content-modal-close"></span>
     <form id="frm-ChangeIssueLevel">
+        @Html.Hidden("SelectedStation","")
         <h4 class="form-label">Select Category</h4>
         <div class="form-select clearfix">
             @foreach (var item in category)
