@@ -56,6 +56,17 @@ window.app.andonlocationmap = (function ($) {
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
             if (response.Output) {
+                if (response.Output)
+                {
+                    if(isStartShift)
+                    {
+                        $(this).addClass("active");
+                    }
+                    else
+                    {
+                        $(this).removeClass("active")
+                    }
+                }
                 location.reload();
             }
             else {
