@@ -123,12 +123,43 @@ namespace Service.Pattern.Service
                 data.FullCycleCount = eventLocation == null ? string.Empty : eventLocation.Count.ToString();
                 locationMapList.Add(data);
             }
-
+           
             return locationMapList;
         }
 
+        public List<LatestColorCodeDTO> GetColorCodeForBlink()
+        {
 
- 
+            var bylatestDate = _andOnEventRepository.GetAllQueryable().GroupBy(L => new { AndOnStationId = L.AndOnStationId }).Select(g => new
+            {
+                StationId = g.Key.AndOnStationId,
+                IssueStartedDate = g.Max(s => s.IssueStartTime)
+            }).ToList();
+
+            var latestcolorbyStation = bylatestDate.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.IssueStartedDate, b => b.IssueStartTime, (a, b) => new
+            {
+                IssueStDate = a.IssueStartedDate, 
+                LocationId = b.Select(s => s.AndOnStation.AndOnLocationId).FirstOrDefault()
+
+
+            }).GroupBy(L => new { LocationId = L.LocationId }).Select(g => new
+            {
+                locationId=g.Key.LocationId,
+                issueStartedDate = g.Max(s => s.IssueStDate)
+            }).ToList();
+
+            var latestColorbyLocation = latestcolorbyStation.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.issueStartedDate, b => b.IssueStartTime, (a, b) => new LatestColorCodeDTO
+            {
+                IssueStDate = a.issueStartedDate,
+                LocationId = a.locationId,
+                Color = b.Select(s => s.AndOnIssueLevel.Color).FirstOrDefault(),
+                ColorCode = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
+                Location = b.Select(s => s.AndOnStation.AndOnLocation.Name).FirstOrDefault(),
+            }).ToList();
+
+            return latestColorbyLocation;
+        }
+
         public Int64 Time(string Time)
         {
             TimeSpan ts = TimeSpan.Parse(Time);
@@ -146,11 +177,11 @@ namespace Service.Pattern.Service
 
             var seconds = timeelapsed;
 
-            var hours = Convert.ToInt64(seconds / 3600); 
-            seconds = seconds % 3600; 
-        
-            var minutes = Convert.ToInt64(seconds / 60); 
-            
+            var hours = Convert.ToInt64(seconds / 3600);
+            seconds = seconds % 3600;
+
+            var minutes = Convert.ToInt64(seconds / 60);
+
             seconds = seconds % 60;
 
 

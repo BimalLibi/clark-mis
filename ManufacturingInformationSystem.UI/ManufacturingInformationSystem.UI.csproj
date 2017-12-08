@@ -1346,6 +1346,7 @@
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.ttf" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.woff" />
     <None Include="Properties\PublishProfiles\ClarkMIS_Prod.pubxml" />
+    <None Include="Properties\PublishProfiles\CMIS_PhaseIII_Branch_Dev.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\FullscreenOverlayStyles\css\demo.css" />
     <Content Include="Scripts\FullscreenOverlayStyles\css\normalize.css" />
