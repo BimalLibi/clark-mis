@@ -78,6 +78,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
+    <Compile Include="Repositories\MISShiftEventRepository.cs" />
     <Compile Include="Repositories\AndOnEventRepository.cs" />
     <Compile Include="Repositories\AndOnColorRepository.cs" />
     <Compile Include="Repositories\AndOnStationStatusRepository.cs" />

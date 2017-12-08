@@ -196,6 +196,14 @@
     <Compile Include="Migrations\201712060834279_Andon status table upadted.Designer.cs">
       <DependentUpon>201712060834279_Andon status table upadted.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712080835591_MIS Shift time tabled added.cs" />
+    <Compile Include="Migrations\201712080835591_MIS Shift time tabled added.Designer.cs">
+      <DependentUpon>201712080835591_MIS Shift time tabled added.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712081031190_MIS_Shift event table end date made nullable.cs" />
+    <Compile Include="Migrations\201712081031190_MIS_Shift event table end date made nullable.Designer.cs">
+      <DependentUpon>201712081031190_MIS_Shift event table end date made nullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -320,6 +328,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712060834279_Andon status table upadted.resx">
       <DependentUpon>201712060834279_Andon status table upadted.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712080835591_MIS Shift time tabled added.resx">
+      <DependentUpon>201712080835591_MIS Shift time tabled added.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712081031190_MIS_Shift event table end date made nullable.resx">
+      <DependentUpon>201712081031190_MIS_Shift event table end date made nullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

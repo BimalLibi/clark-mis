@@ -1,5 +1,7 @@
-﻿@{
+﻿@model bool
+@{
     Layout = null;
+    var classStartEndShift = Model == true ? "btn-volume" : "btn-volume active";
 }
 <div class="location-wrapper" id="app">
     <div class="container">
@@ -11,7 +13,7 @@
             <!-- location row start -->
             <div class="location-row clearfix">
                 <div class="volume-btn-wrap">
-                    <button class="btn-volume">
+                    <button class="@classStartEndShift btn-StartEnd-Shift">
                         <span class="inner">
                             <span class="start">Start</span>
                             <span class="end">End</span>

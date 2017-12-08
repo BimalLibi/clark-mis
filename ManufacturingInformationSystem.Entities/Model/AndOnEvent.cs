@@ -38,8 +38,8 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         public virtual AndOnStation AndOnStation { get; set; }
 
-        //[StringLength(500)]
-        //public string Comments { get; set; }
+        [StringLength(500)]
+        public string Comments { get; set; }
 
         [ForeignKey("CreatedBy")]
         public Guid? CreatedById { get; set; }
