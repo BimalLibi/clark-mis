@@ -58,8 +58,13 @@ window.app.andonlocationmap = (function ($) {
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
-        fnReportProblem();
-        //notification("Are you sure?", "warning");
+        notification("Are you sure?", "warning");
+        $('#btn-Ok').click()
+        {
+            console.log('save')
+            //fnReportProblem();
+        }
+        
 
     },
     loadLocationMapData = function () {
@@ -225,6 +230,7 @@ window.app.andonlocationmap = (function ($) {
 
     },
     notification = function (message, type) {
+        console.log('notification')
         if (type.toLowerCase() == "error") {
             $('#error-box .mb-content').empty();
             $('#error-box .mb-content').html(message);
@@ -237,8 +243,7 @@ window.app.andonlocationmap = (function ($) {
             $('#warning-box .mb-content').empty();
             $('#warning-box .mb-content').html(message);
             $('#warning-box').addClass('open');
-
-            $('#warning-box .btn-Ok');
+            $('#warning-box #btn-Ok');
         }
     };
 
