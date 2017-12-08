@@ -28,7 +28,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-if="location.paint.FullCycleCount!='0'">
+                        <div v-if="location.paint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.paint.FullCycleCount}}</span>
                             </div>
@@ -52,7 +52,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-if="location.weld.FullCycleCount!='0'">
+                        <div v-if="location.weld.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.weld.FullCycleCount}}</span>
                             </div>
@@ -76,7 +76,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-if="location.cl3.FullCycleCount!='0'">
+                        <div v-if="location.cl3.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.cl3.FullCycleCount}}</span>
                             </div>
@@ -100,7 +100,7 @@
                                     <p>{{stationitem.StationCode}}</p>
                                 </div>
                             </station-item>
-                            <div v-if="location.lv.FullCycleCount!='0'">
+                            <div v-if="location.lv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
                                     <span>{{location.lv.FullCycleCount}}</span>
                                 </div>
@@ -122,7 +122,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-if="location.mod.FullCycleCount!='0'">
+                        <div v-if="location.mod.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.mod.FullCycleCount}}</span>
                             </div>
@@ -152,7 +152,7 @@
                                     <p>{{stationitem.StationCode}}</p>
                                 </div>
                             </station-item>
-                            <div v-if="location.hv.FullCycleCount!='0'">
+                            <div v-if="location.hv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
                                     <span>{{location.hv.FullCycleCount}}</span>
                                 </div>
@@ -160,26 +160,6 @@
                                     <span>{{location.hv.Duration}}</span>
                                 </div>
                             </div>
-                            @*<div class="volume-high">
-                                    <div class="grid-circle gradient-green"></div>
-                                    <p>HV1</p>
-                                </div>
-                                <div class="volume-high">
-                                    <div class="grid-circle gradient-green"></div>
-                                    <p>HV1</p>
-                                </div>
-                                <div class="volume-high">
-                                    <div class="grid-circle gradient-green"></div>
-                                    <p>HV1</p>
-                                </div>
-                                <div class="volume-high">
-                                    <div class="grid-circle gradient-green"></div>
-                                    <p>HV1</p>
-                                </div>
-                                <div class="volume-high">
-                                    <div class="grid-circle gradient-green"></div>
-                                    <p>HV1</p>
-                                </div>*@
                         </div>
                     </div>
                 </div>
@@ -193,7 +173,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'">78:50 <br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-show="location.tupaint.FullCycleCount!='0'">
+                        <div v-if="location.tupaint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.tupaint.FullCycleCount}}</span>
                             </div>
@@ -213,7 +193,7 @@
                                 <strong v-if="stationitem.IssueLevel!='Green'"><br> {{stationitem.IssueCategory}}</strong>
                             </div>
                         </station-item>
-                        <div v-if="location.qa.FullCycleCount!='0'">
+                        <div v-if="location.qa.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.qa.FullCycleCount}}</span>
                             </div>

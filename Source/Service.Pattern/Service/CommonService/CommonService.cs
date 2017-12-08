@@ -199,6 +199,13 @@ namespace Service.Pattern
             }
             else
             {
+                if(andOnEvent.AndOnIssueLevelId == issuelevel.Id)
+                {
+                    result.Output = false;
+                    result.Message = "The station is already green";
+                    return result;
+                }
+
                 if(model.IssueLevelId == issuelevel.Id)
                 {
                     if(model.Category == null || model.Category == Guid.Empty)
