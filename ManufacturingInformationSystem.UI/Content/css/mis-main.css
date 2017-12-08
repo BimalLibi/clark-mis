@@ -2833,10 +2833,10 @@ td.td-pdf-link {
 
 .gradient-red {
     background: #b02323; /* For browsers that do not support gradients */
-    background: -webkit-radial-gradient(#e89d9d, #b02323); /* For Safari 5.1 to 6.0 */
-    background: -o-radial-gradient(#e89d9d, #b02323); /* For Opera 11.1 to 12.0 */
-    background: -moz-radial-gradient(#e89d9d, #b02323); /* For Firefox 3.6 to 15 */
-    background: radial-gradient(#e89d9d, #b02323); /* Standard syntax */
+    background: -webkit-radial-gradient(#ca5c5c, #b02323); /* For Safari 5.1 to 6.0 */
+    background: -o-radial-gradient(#ca5c5c, #b02323); /* For Opera 11.1 to 12.0 */
+    background: -moz-radial-gradient(#ca5c5c, #b02323); /* For Firefox 3.6 to 15 */
+    background: radial-gradient(#ca5c5c, #b02323); /* Standard syntax */
     color: #000;
 }
 
@@ -2848,17 +2848,25 @@ td.td-pdf-link {
     background: radial-gradient(#539c2e, #287203); /* Standard syntax */
     color: #000;
 }
+.gradient-blue {
+    background: #0e6686; /* For browsers that do not support gradients */
+    background: -webkit-radial-gradient(#158db9, #0e6686); /* For Safari 5.1 to 6.0 */
+    background: -o-radial-gradient(#158db9, #0e6686); /* For Opera 11.1 to 12.0 */
+    background: -moz-radial-gradient(#158db9, #0e6686); /* For Firefox 3.6 to 15 */
+    background: radial-gradient(#158db9, #0e6686); /* Standard syntax */
+    color: #000;
+}
 .bg-yellow {
-    background-color: #f8b800;
+    background-color: #f8b800 !important;
 }
 .bg-red {
-    background-color: #b02323;
+    background-color: #b02323 !important;
 }
 .bg-green {
-    background-color: #287203;
+    background-color: #287203 !important;
 }
 .bg-blue {
-    background-color: #0e6686;
+    background-color: #0e6686 !important;
 }
 @media (min-width:1330px) {
     .volume-btn-wrap {
@@ -3014,7 +3022,7 @@ td.td-pdf-link {
 .form-radios div, .form-col-3 {
   display: inline-block;
 }
-.category-list {
+/*.category-list {
         display: inline-block;
     padding: 6px 12px;
     margin-bottom: 0;
@@ -3036,11 +3044,37 @@ td.td-pdf-link {
         color: #333;
     background-color: #fff;
     border-color: #ccc;
+}*/
+.category-list {
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #ededed), color-stop(1, #dfdfdf));
+    background: -moz-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -webkit-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -o-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: -ms-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
+    background: linear-gradient(to bottom, #ededed 5%, #dfdfdf 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ededed', endColorstr='#dfdfdf',GradientType=0);
+    background-color: #ededed;
+    border-radius: 4px;
+    border: 1px solid #dcdcdc;
+    display: inline-block;
+    cursor: pointer;
+    color: #777777;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 8px 24px;
+    text-decoration: none;
+    text-shadow: 0px 1px 0px #ffffff;
+    -moz-box-shadow: inset 0px 1px 0px 0px #ffffff;
+    -webkit-box-shadow: inset 0px 1px 0px 0px #ffffff;
+    box-shadow: 0px 3px 1px 0px rgba(0, 0, 0, 0.15);
+    min-width: 100px;
+    margin-right: 10px;
 }
 .category-list.selected {
     background: linear-gradient(to bottom, rgb(89, 175, 241) 0%, rgb(35, 83, 119) 100%);
     background-color: transparent;
     color: #fff;
+    text-shadow: none;
 }
 .form-radios input[type="radio"] {
   display: none;
@@ -3051,19 +3085,23 @@ td.td-pdf-link {
   font-size: 14px;
 }
 .form-radios input[type="radio"] + label span {
-  display: inline-block;
-  width: 50px;
-  height: 50px;
-  margin: -1px 4px 0 0;
-  vertical-align: middle;
-  cursor: pointer;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33);
-  background-repeat: no-repeat;
-  background-position: center;
-  text-align: center;
-  line-height: 44px;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    margin: -1px 4px 0 0;
+    vertical-align: middle;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: center;
+    line-height: 44px;
+    overflow: hidden;
+    -webkit-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0,0,0,0.75);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -1px 4px 7px 0px rgba(0, 0, 0, 0.21);
 }
 .form-radios input[type="radio"] + label span img {
   opacity: 0;
@@ -3072,14 +3110,25 @@ td.td-pdf-link {
 .form-radios input[type="radio"]:checked + label span img {
   opacity: 1;
 }
+.issue-level.selected + label span:before {
+    background: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0));
+    background: -webkit-linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+    background: -moz-linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0));
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
 .form-label {
     font-size: 26px;
     font-weight: 600;
-    line-height: 1.3;
-    margin-bottom: 10px;
+    line-height: 1;
+    margin-bottom: 15px;
 }
 .form-radios, .form-select {
-    margin-bottom: 15px;
+    margin-bottom: 25px;
 }
 /*.form-select {
     margin-left: -15px;
@@ -3120,10 +3169,13 @@ textarea.form-styled {
     text-transform: uppercase;
     min-width: 120px;
     border-radius: 2px;
+    cursor: pointer;
 }
 .btn-confirm {
-    background-color: #1a9c84;
+    background-color: #4b6f0b;
+    background: linear-gradient(to bottom, #72b906 0%, #4b6f0b 100%);
 }
 .btn-cancel {
-    background-color: #c0392b;
+    background-color: #235377;
+    background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(89, 175, 241) 0%, rgb(35, 83, 119) 100%) repeat scroll 0 0;
 }

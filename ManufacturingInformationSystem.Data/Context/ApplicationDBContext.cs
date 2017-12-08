@@ -77,6 +77,6 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<CellProvider> CellProvider { get; set; }
         public DbSet<AndOnStationStatus> AndOnStationStatus { get; set; }
         public DbSet<AndOnEvent> AndOnEvent { get; set; }
-
+        public DbSet<MISShiftEvent> MISShiftEvent { get; set; }
     }
 }
