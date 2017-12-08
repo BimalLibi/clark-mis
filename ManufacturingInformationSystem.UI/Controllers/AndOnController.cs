@@ -14,7 +14,7 @@ using System.Web.Mvc;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
-    [Authorize]
+    //[Authorize]
     public class AndOnController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;
@@ -55,7 +55,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public ActionResult AndOnLocationMap()
         {
-            return View("");
+            return View(_commonService.IsStartShift());
         }
 
         public JsonResult ReportAndOnIssue(AndOnIssueLevelDTO model)
@@ -64,5 +64,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
+
+        public JsonResult StartEndShift(bool isStartShift)
+        {
+            var result = _commonService.StartEndShift(isStartShift);
+
+            return Json(new { result }, JsonRequestBehavior.AllowGet);
+        }
+
     }
 }

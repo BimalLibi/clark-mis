@@ -23,6 +23,7 @@ window.app.andonlocationmap = (function ($) {
         $(document).on('click', '.btn-confirm', fnConfirmReport);
         $(document).on('click', "#frm-ChangeIssueLevel .btn-cancel", fnClosePopup);
         $(document).on('click', "#frm-ChangeIssueLevel .content-modal-close", fnClosePopup);
+        $(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
         
     },
     initUI = function () {
@@ -38,6 +39,29 @@ window.app.andonlocationmap = (function ($) {
             e.preventDefault();
         }
         $('#andOnPopUp').css("display", "none");
+        $("#andOnLocationMap").removeClass("modal-blur");
+    },
+    fnStartEndShift = function (e) {
+        e.preventDefault();
+        var isStartShift = true;
+        if($(this).hasClass("active"))
+        {
+            isStartShift = false;
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: '/AndOn/StartEndShift',
+            data: JSON.stringify({ isStartShift: isStartShift }),
+            contentType: "application/json;charset=utf-8"
+        }).done(function (response) {
+            if (response.Output) {
+                location.reload();
+            }
+            else {
+                notification(response.Message, "error");
+            }
+        });
     },
     fnSelectIssueLevel = function (e) {
         e.preventDefault();
@@ -165,6 +189,7 @@ window.app.andonlocationmap = (function ($) {
             $('#andOnPopUp').html(response);
             $("#andOnPopUp #SelectedStation").val(selectedStationId);
             $('#andOnPopUp').css("display", "block");
+            $("#andOnLocationMap").addClass("modal-blur");
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             return false;
@@ -188,6 +213,7 @@ window.app.andonlocationmap = (function ($) {
         }).done(function (response) {
             if (response.Output) {
                 $('#andOnPopUp').css("display", "none");
+                $("#andOnLocationMap").removeClass("modal-blur");
             }
             else
             {
