@@ -93,12 +93,12 @@ window.app.andonlocationmap = (function ($) {
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
-        notification("Are you sure?", "warning");
-        $('#btn-Ok').click()
-        {
-            console.log('save')
-            //fnReportProblem();
-        }
+        //notification("Are you sure?", "warning");
+        //$('#btn-Ok').click()
+        //{
+        //    console.log('save')
+            fnReportProblem();
+        //}
         
 
     },
