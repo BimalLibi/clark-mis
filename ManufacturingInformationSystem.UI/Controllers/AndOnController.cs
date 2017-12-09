@@ -43,6 +43,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
+        public JsonResult GetColorForBlink(jQueryDataTableParamModel param)
+        {
+            var colorForBlink = this._andOnService.GetColorCodeForBlink().ToList();
+
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = colorForBlink.Count(),
+                iTotalDisplayRecords = colorForBlink.Count(),
+                aaData = colorForBlink.ToList(),
+            }, JsonRequestBehavior.AllowGet);
+        }
         public ActionResult GetCategoryAndColor()
         {
             

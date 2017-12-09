@@ -13,7 +13,7 @@ namespace Service.Pattern.Service
     public interface IAndOnService
     {
         List<LocationMapDTO> GetAllAndOnStation();
-        //Int64 Time(string Time);
+        List<LatestColorCodeDTO> GetColorCodeForBlink();
         //string TimeFormat(Int64 timeelapsed);
       
     }

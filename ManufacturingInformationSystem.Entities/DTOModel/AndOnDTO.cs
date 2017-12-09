@@ -37,4 +37,16 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Count { get; set; }
         public int Duration { get; set; }
     }
+
+    public class LatestColorCodeDTO
+    {
+        public Guid LocationId { get; set; }
+        public DateTime IssueStDate{ get; set; }
+        public string Color{ get; set; }
+
+        public Guid ColorCode{get;set;}
+        public string Location {get;set;}
+
+      
+    }
 }
