@@ -2965,6 +2965,12 @@ td.td-pdf-link {
 
 }
 /* =============== End Location map page css =============== */
+.modal-blur {
+    filter: blur(1px);
+}
+#andOnPopUp.modal {
+    background-color: rgba(62, 62, 62, 0.9);
+}
 /* The Modal (background) */
 .modal {
     display: none;
@@ -2980,9 +2986,9 @@ td.td-pdf-link {
 
 /* Modal Content/Box */
 .content-modal {
-    background-color: #fefefe;
+    background-color: #000;
     margin: 20px auto;
-    padding: 20px;
+    padding: 20px 20px;
     width: 100%;
     max-width: 600px;
     position: absolute;
@@ -2990,6 +2996,11 @@ td.td-pdf-link {
     top: 50%;
     transform: translate(-50%, -50%);
     border-radius: 3px;
+    box-shadow: 0 0 50px 2px rgba(33, 33, 33, 0.5);
+    color: #fff;
+    background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
+    background-size: cover;
+    background-position: center center;
 }
 
 .content-modal-close {
@@ -3006,12 +3017,12 @@ td.td-pdf-link {
   transition: all 0.6 ease;
 }
 .content-modal-close:before, .content-modal-close:after {
-  position: absolute;
-  left: 15px;
-  content: ' ';
-  height: 30px;
-  width: 2px;
-  background-color: #333;
+    position: absolute;
+    left: 15px;
+    content: ' ';
+    height: 30px;
+    width: 2px;
+    background-color: #e6e6e6;
 }
 .content-modal-close:before {
   transform: rotate(45deg);
@@ -3022,29 +3033,6 @@ td.td-pdf-link {
 .form-radios div, .form-col-3 {
   display: inline-block;
 }
-/*.category-list {
-        display: inline-block;
-    padding: 6px 12px;
-    margin-bottom: 0;
-    font-size: 14px;
-    font-weight: normal;
-    line-height: 1.428571429;
-    text-align: center;
-    white-space: nowrap;
-    vertical-align: middle;
-    cursor: pointer;
-    background-image: none;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    -o-user-select: none;
-    user-select: none;
-        color: #333;
-    background-color: #fff;
-    border-color: #ccc;
-}*/
 .category-list {
     background: -webkit-gradient(linear, left top, left bottom, color-stop(0.05, #ededed), color-stop(1, #dfdfdf));
     background: -moz-linear-gradient(top, #ededed 5%, #dfdfdf 100%);
@@ -3055,10 +3043,10 @@ td.td-pdf-link {
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ededed', endColorstr='#dfdfdf',GradientType=0);
     background-color: #ededed;
     border-radius: 4px;
-    border: 1px solid #dcdcdc;
+    border: none;
     display: inline-block;
     cursor: pointer;
-    color: #777777;
+    color: #4e4d4d;
     font-size: 15px;
     font-weight: bold;
     padding: 8px 24px;
@@ -3148,12 +3136,39 @@ td.td-pdf-link {
     float: right;
     padding: 0.9em 1.25em;
     width: 100%;
-    background-color: rgb(248, 248, 248);
+    background-color: rgba(53, 53, 53, 0.81);
     border: 1px solid #ddd;
     border-radius: 4px;
     color: #777;
     box-shadow: none;
     outline: none;
+    border: none;
+    resize: none;
+    color: #fff;
+}
+.form-styled input::-webkit-input-placeholder {
+    color: #fff !important;
+}
+.form-styled input:-moz-placeholder {
+    color: #fff !important;
+}
+.form-styled input::-moz-placeholder {
+    color: #fff !important;
+}
+.form-styled input:-ms-input-placeholder {
+    color: #fff !important;
+}
+textarea.form-styled::-webkit-input-placeholder {
+    color: #fff !important;
+}
+textarea.form-styled:-moz-placeholder {
+    color: #fff !important;
+}
+textarea.form-styled::-moz-placeholder {
+    color: #fff !important;
+}
+textarea.form-styled:-ms-input-placeholder {
+    color: #fff !important;
 }
 textarea.form-styled {
     min-height: 120px;
@@ -3168,7 +3183,7 @@ textarea.form-styled {
     font-size: 13px;
     text-transform: uppercase;
     min-width: 120px;
-    border-radius: 2px;
+    border-radius: 4px;
     cursor: pointer;
 }
 .btn-confirm {

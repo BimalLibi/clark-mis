@@ -24,5 +24,8 @@ namespace Service.Pattern.Service
         IQueryable<CellProvider> GetAllCellProvider();
 
         ValidationDTO ReportAndOnIssue(AndOnIssueLevelDTO model);
+
+        ValidationDTO StartEndShift(bool isStartShift);
+        bool IsStartShift();
     }
 }

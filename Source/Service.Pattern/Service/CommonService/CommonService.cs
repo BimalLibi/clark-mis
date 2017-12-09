@@ -38,6 +38,7 @@ namespace Service.Pattern
 
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
         private readonly IAndOnEventRepository _andOnEventRepository;
+        private readonly IMISShiftEventRepository _MISShiftEventRepository;
 
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
@@ -54,7 +55,8 @@ namespace Service.Pattern
             IAndOnLocationRepository andOnLocationRepository,
              ICellProviderRepository cellProviderRepository,
              IAndOnStationStatusRepository andOnStationStatusRepository,
-             IAndOnEventRepository andOnEventRepository
+             IAndOnEventRepository andOnEventRepository,
+             IMISShiftEventRepository MISShiftEventRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -63,7 +65,7 @@ namespace Service.Pattern
             this._applicationUserRepository = applicationUserRepository;
             this._truckModelRepository = truckModelRepository;
             this._userManagementService = userManagementService;
-            this._prodOSRepo=prodOSRepo;
+            this._prodOSRepo = prodOSRepo;
             this._jobCardRepo = jobCardRepo;
             this._reasonRepo = reasonRepo;
             this._applicationConfig = applicationConfig;
@@ -73,6 +75,7 @@ namespace Service.Pattern
             this._cellProviderRepository = cellProviderRepository;
             this._andOnStationStatusRepository = andOnStationStatusRepository;
             this._andOnEventRepository = andOnEventRepository;
+            this._MISShiftEventRepository = MISShiftEventRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -166,7 +169,7 @@ namespace Service.Pattern
         }
         public IQueryable<AndOnIssueLevel> GetAllAndOnColor()
         {
-            return this._andOnColorRepository.TableAsNoTracking.OrderBy(q =>q.IssueLevelOrder);
+            return this._andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder);
         }
         public IQueryable<AndOnLocation> GetAllAndOnLocation()
         {
@@ -184,7 +187,7 @@ namespace Service.Pattern
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
-            if(andOnEvent == null)
+            if (andOnEvent == null)
             {
                 var newEvent = new AndOnEvent();
                 newEvent.Id = Guid.NewGuid();
@@ -199,16 +202,16 @@ namespace Service.Pattern
             }
             else
             {
-                if(andOnEvent.AndOnIssueLevelId == issuelevel.Id)
+                if (andOnEvent.AndOnIssueLevelId == issuelevel.Id)
                 {
                     result.Output = false;
                     result.Message = "The station is already green";
                     return result;
                 }
 
-                if(model.IssueLevelId == issuelevel.Id)
+                if (model.IssueLevelId == issuelevel.Id)
                 {
-                    if(model.Category == null || model.Category == Guid.Empty)
+                    if (model.Category == null || model.Category == Guid.Empty)
                     {
                         result.Output = false;
                         result.Message = "Please enter Category before closing the issue";
@@ -230,7 +233,7 @@ namespace Service.Pattern
                 }
             }
 
-            if(andOnStationStatus.Any())
+            if (andOnStationStatus.Any())
             {
                 var status = andOnStationStatus.FirstOrDefault();
                 status.AndOnIssueLevelId = model.IssueLevelId;
@@ -258,6 +261,131 @@ namespace Service.Pattern
 
             _unitOfWork.Commit();
             return result;
+        }
+
+        public ValidationDTO StartEndShift(bool isStartShift)
+        {
+            var result = new ValidationDTO();
+            var isUpdated = false;
+            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
+            if (eventShift == null)
+            {
+                if (isStartShift)
+                {
+                    var startEventShift = new MISShiftEvent();
+                    startEventShift.Id = Guid.NewGuid();
+                    startEventShift.Date = DateTime.Now;
+                    startEventShift.StartDate = DateTime.Now;
+                    startEventShift.CreatedDate = DateTime.Now;
+                    startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                    _MISShiftEventRepository.Insert(startEventShift);
+                    isUpdated = true;
+                    var startPendingEvents = StartAllPendingEvents();
+                    isUpdated = isUpdated || startPendingEvents;
+                }
+                else
+                {
+                    result.Output = false;
+                    result.Message = "Shift has not been started yet";
+                    return result;
+                }
+            }
+            else
+            {
+                if (eventShift.StartDate != null)
+                {
+                    if (eventShift.EndDate == null)
+                    {
+                        eventShift.EndDate = DateTime.Now;
+                        eventShift.ModifiedDate = DateTime.Now;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var stopAllExistingEvents = StopAllExistingEvents();
+                        isUpdated = isUpdated || stopAllExistingEvents;
+                    }
+                    else
+                    {
+                        result.Output = false;
+                        result.Message = "Event shift has already been closed";
+                        return result;
+                    }
+                }
+                else
+                {
+                    eventShift.StartDate = DateTime.Now;
+                    _MISShiftEventRepository.Update(eventShift);
+                    var startPendingEvents = StartAllPendingEvents();
+                    isUpdated = isUpdated || startPendingEvents;
+                }
+            }
+
+            if (isUpdated)
+            {
+                result.Output = _unitOfWork.Commit();
+            }
+
+            return result;
+        }
+
+        public bool StartAllPendingEvents()
+        {
+            var result = new ValidationDTO();
+            result.Output = false;
+            var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
+                                    && (q.IsResolved == null || q.IsResolved == false) && q.IsResolvedOnSameDay == false).ToList();
+            foreach (var item in previousDaysEvent)
+            {
+                var newEvent = new AndOnEvent();
+                newEvent.Id = Guid.NewGuid();
+                newEvent.IssueStartTime = DateTime.Now;
+                newEvent.AndOnCategoryId = item.AndOnCategoryId;
+                newEvent.AndOnIssueLevelId = item.AndOnIssueLevelId;
+                newEvent.AndOnStationId = item.AndOnStationId;
+                newEvent.CreatedDate = DateTime.Now;
+                newEvent.ModifiedDate = DateTime.Now;
+                newEvent.ParentAndOnEventId = item.Id;
+                _andOnEventRepository.Insert(newEvent);
+            }
+
+            if (previousDaysEvent.Count() > 0)
+            {
+                result.Output = true;
+            }
+
+            return result.Output;
+        }
+        public bool StopAllExistingEvents()
+        {
+            var result = new ValidationDTO();
+            result.Output = false;
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now.AddDays(-1))
+                                        && q.IssueEndTime == null).ToList();
+            foreach (var item in todaysPendingEvent)
+            {
+                item.IssueEndTime = DateTime.Now;
+                item.IsResolved = false;
+                item.IsResolvedOnSameDay = false;
+                item.ModifiedDate = DateTime.Now;
+                _andOnEventRepository.Update(item);
+            }
+            if (todaysPendingEvent.Count() > 0)
+            {
+                result.Output = true;
+            }
+            return result.Output;
+        }
+
+        public bool IsStartShift()
+        {
+            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
+
+            if(eventShift == null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

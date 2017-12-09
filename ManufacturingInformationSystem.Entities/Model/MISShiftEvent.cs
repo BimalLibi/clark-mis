@@ -16,9 +16,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid Id { get; set; }
         public DateTime Date { get; set; }
         public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime? EndDate { get; set; }
         [ForeignKey("CreatedBy")]
-        public Guid CreatedById { get; set; }
+        public Guid? CreatedById { get; set; }
         public virtual ApplicationUser CreatedBy { get; set; }
         [ForeignKey("ModifiedBy")]
         public Guid? ModifiedById { get; set; }
