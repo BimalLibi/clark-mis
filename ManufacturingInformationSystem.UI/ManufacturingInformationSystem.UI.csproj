@@ -1093,6 +1093,8 @@
     <Content Include="Content\fonts\texgyreheroscn-regular-webfont.svg" />
     <Content Include="Content\img\bg-monthly-goals.jpg" />
     <Content Include="Content\img\bg-scan.jpg" />
+    <Content Include="Content\img\btn-off.png" />
+    <Content Include="Content\img\btn-on.png" />
     <Content Include="Content\img\c-25-2017.png" />
     <Content Include="Content\img\clark-100-years.png" />
     <Content Include="Content\img\clark-logos.png" />
