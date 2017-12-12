@@ -405,7 +405,11 @@ window.app.userCreate = (function ($) {
     },
     deleteRow = function (e) {
         e.preventDefault();
-        $(this).parent().parent().remove();
+        $('#cofirm-box').removeAttr('hidden');
+            $("#cofirm-box #notify-btn").click(function () {
+                $(this).parent().parent().remove();
+            });
+        
     },
     validationForDuplicateEntry = function (category, color, location) {
         $("#user-notification-list > tbody  > tr").each(function (i, v) {

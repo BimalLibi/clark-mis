@@ -22,6 +22,8 @@ namespace Service.Pattern
     public class CommonService : ICommonService
     {
         private readonly IApplicationUserRepository _applicationUserRepository;
+        private readonly IApplicationUserRoleRepository _applicationUserRoleRepository;
+        private readonly IApplicationRoleRepository _applicationRoleRepository;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IECRTypeRepository _ECRTypeRepository;
         private readonly IAuthenticationHelper _authenticationHelper;
@@ -39,7 +41,9 @@ namespace Service.Pattern
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
         private readonly IAndOnEventRepository _andOnEventRepository;
         private readonly IMISShiftEventRepository _MISShiftEventRepository;
-
+        private readonly IUserNotificationMatrixRepository _userNotificationMatrixRepository;
+        private readonly IAndOnStationRepository _andOnStationRepository;
+        private readonly ISendEmailService _sendEmailService;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -56,7 +60,12 @@ namespace Service.Pattern
              ICellProviderRepository cellProviderRepository,
              IAndOnStationStatusRepository andOnStationStatusRepository,
              IAndOnEventRepository andOnEventRepository,
-             IMISShiftEventRepository MISShiftEventRepository
+             IMISShiftEventRepository MISShiftEventRepository,
+             IApplicationUserRoleRepository applicationUserRoleRepository,
+             IApplicationRoleRepository applicationRoleRepository,
+             IUserNotificationMatrixRepository userNotificationMatrixRepository,
+             IAndOnStationRepository andOnStationRepository,
+             ISendEmailService sendEmailService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -76,6 +85,11 @@ namespace Service.Pattern
             this._andOnStationStatusRepository = andOnStationStatusRepository;
             this._andOnEventRepository = andOnEventRepository;
             this._MISShiftEventRepository = MISShiftEventRepository;
+            this._applicationUserRoleRepository = applicationUserRoleRepository;
+            this._applicationRoleRepository = applicationRoleRepository;
+            this._userNotificationMatrixRepository = userNotificationMatrixRepository;
+            this._andOnStationRepository = andOnStationRepository;
+            this._sendEmailService = sendEmailService;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -185,6 +199,8 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = true;
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
+            var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
+            var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if (andOnEvent == null)
@@ -197,6 +213,7 @@ namespace Service.Pattern
                 newEvent.AndOnStationId = model.AndOnStationId;
                 newEvent.CreatedDate = DateTime.Now;
                 newEvent.ModifiedDate = DateTime.Now;
+                newEvent.Comments = model.Comment;
                 _andOnEventRepository.Insert(newEvent);
                 //_unitOfWork.Commit();
             }
@@ -259,7 +276,59 @@ namespace Service.Pattern
                 //_unitOfWork.Commit();
             }
 
-            _unitOfWork.Commit();
+            result.Output = _unitOfWork.Commit();
+            if (result.Output)
+            {
+                var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
+                var notificationData = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                var category = string.Empty;
+                var subject = "Issue";
+                var body = string.Format("Station: {stationname} down. Andon level: {color}.", selectedStation, selectedIssueLevel);
+                if (model.Category != null)
+                {
+                    category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
+                    body += "Category: " + category;
+                }
+                _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+            }
+
+            return result;
+        }
+
+        public List<UserNotificationMatrixDTO> GetUserNotificationMatrix(Guid issueId, Guid? categoryId, Guid lineId)
+        {
+            var result = new List<UserNotificationMatrixDTO>();
+            //
+            if (lineId != Guid.Empty)
+            {
+                var cellLeadList = (from q in _applicationUserRepository.TableAsNoTracking
+                                    join ru in _applicationUserRoleRepository.TableAsNoTracking
+                                    on q.Id equals ru.UserId
+                                    join r in _applicationRoleRepository.TableAsNoTracking
+                                    on ru.RoleId equals r.Id
+                                    where r.Description == "celllead"
+                                    select new UserNotificationMatrixDTO
+                                    {
+                                        Email = q.Email,
+                                        Name = q.FirstName + " " + q.LastName,
+                                        UserId = q.Id
+                                    }).ToList();
+
+                var userNotificationMatrix = (from q in _userNotificationMatrixRepository.TableAsNoTracking
+                                              join u in _applicationUserRepository.TableAsNoTracking
+                                              on q.UserId equals u.Id
+                                              where q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId && (categoryId != null || q.AndOnCategoryId == categoryId)
+                                              && !(cellLeadList.Select(q => q.UserId).Contains(q.UserId))
+                                              select new UserNotificationMatrixDTO
+                                              {
+                                                  Email = u.Email,
+                                                  UserId = u.Id,
+                                                  Name = u.FirstName + " " + u.LastName
+                                              }).ToList();
+
+                result = cellLeadList.Concat(userNotificationMatrix).ToList().Concat(cellLeadList).ToList();
+            }
+
             return result;
         }
 
@@ -376,7 +445,7 @@ namespace Service.Pattern
                 _andOnEventRepository.Update(item);
 
                 var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
-                stationStatus.AndOnIssueLevelId = lowestIssue.Id;
+                stationStatus.AndOnIssueLevelId = item.AndOnIssueLevelId;
                 stationStatus.IssueStartTime = DateTime.Now;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
@@ -392,7 +461,7 @@ namespace Service.Pattern
         {
             var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
 
-            if(eventShift == null)
+            if (eventShift == null)
             {
                 return true;
             }

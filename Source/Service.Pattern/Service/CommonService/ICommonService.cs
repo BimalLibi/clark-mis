@@ -27,5 +27,6 @@ namespace Service.Pattern.Service
 
         ValidationDTO StartEndShift(bool isStartShift);
         bool IsStartShift();
+        List<UserNotificationMatrixDTO> GetUserNotificationMatrix(Guid issueId, Guid? categoryId, Guid lineId);
     }
 }

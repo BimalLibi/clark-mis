@@ -12,5 +12,6 @@ namespace Service.Pattern.Service
         void SendEmailWhenUserCreated(string email, string body);
         void SendEmailWhenECRSentToReview(string email, string body, string subject);
         void SenEmailWhenImportFails(string body, string subject);
+        void SendEmailWhenIssueEncoutered(string subject, string body, List<UserNotificationMatrixDTO> userList);
     }
 }

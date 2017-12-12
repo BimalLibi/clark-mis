@@ -21,7 +21,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAndOnService _andOnService;
         private readonly ICommonService _commonService;
 
-
         public AndOnController(IAuthenticationHelper authenticationHelper,
             IAndOnService andOnService, ICommonService commonService)
         {
@@ -73,6 +72,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ReportAndOnIssue(AndOnIssueLevelDTO model)
         {
             var result = _commonService.ReportAndOnIssue(model);
+            var notificationList = new List<UserNotificationMatrixDTO>();
+            if(result.Output)
+            {
+                notificationList = _commonService.GetUserNotificationMatrix(model.IssueLevelId, model.Category.Value, model.AndOnStationId);
+            }
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
