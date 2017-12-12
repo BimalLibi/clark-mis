@@ -7,6 +7,7 @@ if (!window.app) {
 
 window.app.userCreate = (function ($) {
     var message = "";
+    var isEditUpdate = false;
     var selectedrowId="";
     var defaultModal =  {
         FirstName: '',
@@ -42,7 +43,9 @@ window.app.userCreate = (function ($) {
     confirmExit = function () {
         var _isDirty = fnIsAnytingChangedInForm();
         if (!_isDirty) {
-            return "Do you wish to discard the changes?";
+            if (!isEditUpdate) {
+                return "Do you wish to discard the changes?";
+            }
         }
     }
     initUI = function () {
@@ -172,6 +175,7 @@ window.app.userCreate = (function ($) {
         if (!form.valid()) {
             return;
         }
+        isEditUpdate = true;
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
@@ -262,6 +266,8 @@ window.app.userCreate = (function ($) {
     },
     fnEditUser = function (e) {
         e.preventDefault();
+
+        isEditUpdate = true;
         jQuery.ajaxSettings.traditional = false;
 
         var form = $("#UserCreateForm");
@@ -316,7 +322,6 @@ window.app.userCreate = (function ($) {
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
-        _isDirty = false;
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',

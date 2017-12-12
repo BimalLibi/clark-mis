@@ -2718,13 +2718,14 @@ td.td-pdf-link {
 }
 */
 .btn-volume {
-    background-image: url('../img/btn-on.png');
+    background-image: url('../img/btn-off.png');
+    
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
 }
 .btn-volume.active {
-    background-image: url('../img/btn-off.png');
+    background-image: url('../img/btn-on.png');
 }
 .btn-volume .inner {
     position: absolute;
@@ -2735,6 +2736,9 @@ td.td-pdf-link {
     border-radius: 8px;
     font-size: 16px;
     padding: 3px;
+}
+.btn-volume.active .inner {
+    background-color: #504e50;
 }
 .btn-volume .inner span {
     color: #fff;
@@ -2756,6 +2760,7 @@ td.td-pdf-link {
 
 .btn-volume.active .end {
     display: block;
+    color: #b9b9b9;
 }
 
 .ribbon {
