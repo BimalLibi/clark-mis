@@ -186,10 +186,10 @@ window.app.andonlocationmap = (function ($) {
         }
         swal({
             text: "Are you sure?",
-
-            showCancelButton: false,
+            showCancelButton: true,
             confirmButtonClass: "btn-danger",
-            confirmButtonText: 'Ok'
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
         }).then(function (isConfirm) {
             if (isConfirm) {
                 $.ajax({
@@ -212,10 +212,8 @@ window.app.andonlocationmap = (function ($) {
                     }
                     else {
                         swal({
-
                             text: response.Message,
-
-                            showCancelButton: true,
+                            showCancelButton: false,
                             cancelButtonClass: 'btn-secondary waves-effect',
                             confirmButtonClass: 'btn-danger waves-effect waves-light'
                         });
@@ -245,9 +243,10 @@ window.app.andonlocationmap = (function ($) {
         e.preventDefault();
         swal({
             text: "Are you sure?",
-            showCancelButton: false,
+            showCancelButton: true,
             confirmButtonClass: "btn-danger",
-            confirmButtonText: 'Ok'
+            confirmButtonText: 'Yes',
+            cancelButtonText:'No'
         }).then(function (isConfirm) {
             if (isConfirm) {
                 fnReportProblem();

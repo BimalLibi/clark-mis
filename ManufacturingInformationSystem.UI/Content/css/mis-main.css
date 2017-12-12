@@ -3343,3 +3343,24 @@ textarea.form-styled {
     line-height: 1.3;
     margin-bottom: 15px;
 }
+.swal2-container.swal2-in {
+    background-color: rgba(0,0,0,.7);
+}
+.swal2-modal {
+    width: 300px !important;
+    padding: 40px 20px !important;
+}
+button.swal2-confirm.btn-danger.swal2-styled {
+    background: linear-gradient(to bottom, rgb(114, 185, 6) 0%, rgb(75, 111, 11) 100%);
+    font-family: "Rajdhani";
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+button.swal2-cancel {
+    background-color: #b02323 !important;
+    font-family: "Rajdhani";
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
