@@ -7,6 +7,7 @@ if (!window.app) {
 
 window.app.userCreate = (function ($) {
     var message = "";
+    var selectedrowId="";
     var defaultModal =  {
         FirstName: '',
         LastName: '',
@@ -50,6 +51,7 @@ window.app.userCreate = (function ($) {
             document.location.href = "/UserManagement";
         });
         $(document).on('click', '#btn_Update', fnEditUser);
+        $("#warning-box").find(".btn-Ok").on('click',fnupdaterow);
         $(document).on('blur', "#Email", fnEmailValidator);
         $(document).on('blur', "#CellPhone", fnCellPhoneValidator);
         
@@ -104,7 +106,8 @@ window.app.userCreate = (function ($) {
         }
     },
     fnCellPhoneValidator = function () {
-        var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regex = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/;
+        //var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         if (regex.test($("#CellPhone").val()) == false) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -172,7 +175,7 @@ window.app.userCreate = (function ($) {
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/; ///^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         var validEmail = true;
        
         if (regex.test($("#Email").val()) == false) {
@@ -268,7 +271,7 @@ window.app.userCreate = (function ($) {
         }
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/;// /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
         if (!regex.test($("#Email").val())) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -367,8 +370,9 @@ window.app.userCreate = (function ($) {
             else
             { 
                 $('#user-notification-list').append(
-                  "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
+                  "<tr id="+ nextIndex +"><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id="'+ nextIndex +'"><i class="fa fa-trash"></i>Delete</button>' + "</td></tr>"
                 );
+                notification("Add success", "addsuccess");
             }
 
             $("#andoncolor").val('');
@@ -405,12 +409,40 @@ window.app.userCreate = (function ($) {
     },
     deleteRow = function (e) {
         e.preventDefault();
+        selectedrowId = $(this).parent().parent().attr("id");
+        console.log(selectedrowId)
         $('#cofirm-box').removeAttr('hidden');
-            $("#cofirm-box #notify-btn").click(function () {
-                $(this).parent().parent().remove();
-            });
-        
+        warningBox("Are you Sure you want to delete?", "warning");
+        // $("#warning-box").find(".btn-Ok").on('click', function (e) {
+        //     e.preventDefault();
+        //     $('#warning-box').removeClass('open');
+        //     $("#user-notification-list #"+ id).remove();
+        //     $("#user-notification-list > tbody  > tr").each(function (i, v) {
+        //         $(this).children('td:first').html(i + 1);
+        //         $(v).attr("id", i + 1);
+        //     });
+        // });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            selectedrowId=0;
+            $('#warning-box').removeClass('open');
+        });
+                
     },
+
+    fnupdaterow=function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            $("#user-notification-list #"+ selectedrowId).remove();
+            $("#user-notification-list > tbody  > tr").each(function (i, v) {
+                $(this).children('td:first').html(i + 1);
+                $(v).attr("id", i + 1);
+            });
+            selectedrowId=0;
+            console.log(i);
+            console.log(selectedrowId)
+    },
+
+
     validationForDuplicateEntry = function (category, color, location) {
         $("#user-notification-list > tbody  > tr").each(function (i, v) {
             var existingCategory = $(v).find(".category").attr("data-categoryid");
@@ -444,6 +476,10 @@ window.app.userCreate = (function ($) {
             $('#warning-box-2 .mb-content').empty();
             $('#warning-box-2 .mb-content').html(message);
             $('#warning-box-2').addClass('open');
+        }   else if (type.toLowerCase() == "addsuccess") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
 
             //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
         }

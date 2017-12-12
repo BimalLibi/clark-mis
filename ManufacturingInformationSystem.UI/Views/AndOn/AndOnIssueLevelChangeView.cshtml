@@ -5,12 +5,12 @@
 }
 <!-- The Modal -->
 <div id="issueModal" class="content-modal">
-    <span class="content-modal-close"></span>
+    <span class="back-button"></span>
     <form id="frm-ChangeIssueLevel">
         @Html.Hidden("SelectedStation", "")
-        <div id="SelectedStationName"></div>
-        <h4 class="form-label">Select Category</h4>
-        <div class="form-select clearfix">
+        <h3 id="SelectedStationName" class="text-center"></h3>
+        <h4 class="form-label label-border">Select Category</h4>
+        <div class="form-select clearfix text-center">
             @foreach (var item in category)
             {
                 <div class="form-col-3">
@@ -18,14 +18,14 @@
                 </div>
             }
         </div>
-        <h4 class="form-label">Select Color</h4>
+        <h4 class="form-label label-border">Select Color</h4>
         <div class="form-radios clearfix text-center">
             @foreach (var item in issueLevel)
             {
                 <div>
                     <input type="radio" id="@item.Id" name="color" class="issue-level">
                     <label for="@item.Id">
-                        <span class="gradient-@item.Color.ToLower()">
+                        <span class="bg-@item.Color.ToLower()">
                             <img src="/content/img/icon-check.svg" alt="Checked Icon" />
                         </span>
                     </label>
@@ -34,7 +34,7 @@
             @*<div>
                     <input type="radio" id="color-2" name="color" value="color-2">
                     <label for="color-2">
-                        <span class="gradient-green">
+                        <span class="bg-green">
                             <img src="/content/img/icon-check.svg" alt="Checked Icon" />
                         </span>
                     </label>
@@ -43,7 +43,7 @@
                 <div>
                     <input type="radio" id="color-3" name="color" value="color-3">
                     <label for="color-3">
-                        <span class="gradient-red">
+                        <span class="bg-red">
                             <img src="/content/img/icon-check.svg" alt="Checked Icon" />
                         </span>
                     </label>
@@ -54,19 +54,19 @@
         <button class="btn-confirm">Confirm</button>
         <button class="btn-cancel">Cancel</button>
     </form>
+</div>
 
     <div class="message-box animated fadeIn" id="confirm-box" style="display:none;">
         <div class="mb-container">
             <div class="mb-middle">
                 <div class="mb-title"><span class="fa fa-warning"></span> Information</div>
                 <div class="mb-content">
-                <p>Message Here</p>
+                <p>Are you sure?</p>
                 </div>
                 <div class="mb-footer clearfix">
                     <button class="btn btn-confirm" id="btn-ok">Ok</button>
-                    <button class="btn btn-cancel mb-control-close">Close</button>
+                    <button class="btn btn-cancel mb-control-close" id="btn-close">Close</button>
                 </div>
             </div>
         </div>
     </div>
-</div>

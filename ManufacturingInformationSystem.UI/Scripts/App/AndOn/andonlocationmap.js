@@ -22,15 +22,17 @@ window.app.andonlocationmap = (function ($) {
         $(document).on('click', '.issue-level', fnSelectIssueLevel);
         $(document).on('click', '.btn-confirm', fnConfirmReport);
         $(document).on('click', "#frm-ChangeIssueLevel .btn-cancel", fnClosePopup);
-        $(document).on('click', "#frm-ChangeIssueLevel .content-modal-close", fnClosePopup);
+        $(document).on('click', "#issueModal .back-button", fnClosePopup);
         $(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
         $(document).on('click', "#andOnPopUp #comment", fnInitKeyboard);
+        $(document).on('click', "#btn-ok", fnReportProblem);
+
     },
     initUI = function () {
         fnGetLocaionMap();
         loadLocationMapData();
         setTimeout(function () {
-        
+
         }, 3000);
     },
     fnInitKeyboard = function () {
@@ -55,8 +57,8 @@ window.app.andonlocationmap = (function ($) {
             },
             position: {
                 of: null, // null = attach to input/textarea; use $(sel) to attach elsewhere
-                my: 'center top',
-                at: 'center top',
+                my: 'center bottom',
+                at: 'center bottom',
                 at2: 'center bottom' // used when "usePreview" is false
             },
 
@@ -168,43 +170,57 @@ window.app.andonlocationmap = (function ($) {
         });
     },
     fnClosePopup = function (e) {
-        if (e != undefined)
-        {
+        if (e != undefined) {
             e.preventDefault();
         }
         $('#andOnPopUp').css("display", "none");
         $("#andOnLocationMap").removeClass("modal-blur");
+        selectedIssueLevel = "";
+        selectedCategory = "";
     },
     fnStartEndShift = function (e) {
         e.preventDefault();
         var isStartShift = true;
-        if($(this).hasClass("active"))
-        {
+        if ($(this).hasClass("active")) {
             isStartShift = false;
         }
+        swal({
+            text: "Are you sure?",
 
-        $.ajax({
-            type: 'POST',
-            url: '/AndOn/StartEndShift',
-            data: JSON.stringify({ isStartShift: isStartShift }),
-            contentType: "application/json;charset=utf-8"
-        }).done(function (response) {
-            if (response.Output) {
-                if (response.Output)
-                {
-                    if(isStartShift)
-                    {
-                        $(this).addClass("active");
+            showCancelButton: false,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Ok'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/AndOn/StartEndShift',
+                    data: JSON.stringify({ isStartShift: isStartShift }),
+                    contentType: "application/json;charset=utf-8"
+                }).done(function (response1) {
+                    var response = response1.result;
+                    if (response.Output) {
+                        if (response.Output) {
+                            if (isStartShift) {
+                                $(this).addClass("active");
+                            }
+                            else {
+                                $(this).removeClass("active")
+                            }
+                        }
+                        location.reload();
                     }
-                    else
-                    {
-                        $(this).removeClass("active")
+                    else {
+                        swal({
+
+                            text: response.Message,
+
+                            showCancelButton: true,
+                            cancelButtonClass: 'btn-secondary waves-effect',
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
                     }
-                }
-                location.reload();
-            }
-            else {
-                notification(response.Message, "error");
+                });
             }
         });
     },
@@ -227,17 +243,19 @@ window.app.andonlocationmap = (function ($) {
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
-        //notification("Are you sure?", "warning");
-        //$('#btn-Ok').click()
-        //{
-        //    console.log('save')
-            fnReportProblem();
-        //}
-        
-
+        swal({
+            text: "Are you sure?",
+            showCancelButton: false,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Ok'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                fnReportProblem();
+            }
+        });
     },
     loadLocationMapData = function () {
-        
+
         $.ajax({
             type: 'GET',
             url: '/AndOn/GetLocationMap'
@@ -330,7 +348,6 @@ window.app.andonlocationmap = (function ($) {
             return false;
         });
     },
-
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
         var selectedStationId = $(this).attr("data-id");
@@ -355,22 +372,27 @@ window.app.andonlocationmap = (function ($) {
             Comment: $("#frm-ChangeIssueLevel").find("#comment").val(),
             Category: selectedCategory
         };
-
-        console.log(model);
         $.ajax({
             type: 'POST',
             url: '/AndOn/ReportAndOnIssue',
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
-            if (response.Output) {
+            console.log(response);
+            var result = response.result;
+            selectedIssueLevel = "";
+            selectedCategory = "";
+            if (result.Output) {
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
             }
-            else
-            {
-                alert(response.Message);
-                notification(response.Message, "error");
+            else {
+                swal({
+                    text: result.Message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
             }
             //$(".division1 img").attr("src", response);
         });

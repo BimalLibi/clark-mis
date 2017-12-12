@@ -198,6 +198,12 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = true;
+            if(model.IssueLevelId == Guid.Empty)
+            {
+                result.Output = false;
+                result.Message = "Issue level should be selected";
+                return result;
+            }
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
@@ -283,13 +289,14 @@ namespace Service.Pattern
                 var notificationData = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
                 var category = string.Empty;
                 var subject = "Issue";
-                var body = string.Format("Station: {stationname} down. Andon level: {color}.", selectedStation, selectedIssueLevel);
+                var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
                 if (model.Category != null)
                 {
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += "Category: " + category;
                 }
                 _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                _sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
@@ -314,11 +321,13 @@ namespace Service.Pattern
                                         UserId = q.Id
                                     }).ToList();
 
+                var cellLeadUserList = cellLeadList.Select(q => q.UserId).ToList();
+
                 var userNotificationMatrix = (from q in _userNotificationMatrixRepository.TableAsNoTracking
                                               join u in _applicationUserRepository.TableAsNoTracking
                                               on q.UserId equals u.Id
                                               where q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId && (categoryId != null || q.AndOnCategoryId == categoryId)
-                                              && !(cellLeadList.Select(q => q.UserId).Contains(q.UserId))
+                                              && !(cellLeadUserList.Contains(q.UserId))
                                               select new UserNotificationMatrixDTO
                                               {
                                                   Email = u.Email,
@@ -326,7 +335,7 @@ namespace Service.Pattern
                                                   Name = u.FirstName + " " + u.LastName
                                               }).ToList();
 
-                result = cellLeadList.Concat(userNotificationMatrix).ToList().Concat(cellLeadList).ToList();
+                result = cellLeadList.Concat(userNotificationMatrix).ToList();
             }
 
             return result;

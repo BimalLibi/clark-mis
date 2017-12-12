@@ -283,7 +283,7 @@ namespace Service.Pattern.Service
                     {
                         foreach (var item in userList)
                         {
-                            mailTo = item.Email;
+                            mailTo = "richa@amniltech.com";
                             mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
                             mail.To.Add(mailTo);
                             mail.Subject = subject;
@@ -302,7 +302,75 @@ namespace Service.Pattern.Service
                             client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                         }
 
-                        //client.Send(mail);
+                        client.Send(mail);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    message = ex.Message;
+                }
+            }
+            else
+            {
+                message = "Email is not defined.";
+            }
+        }
+
+        public void SendSMS(string subject, string body, List<UserNotificationMatrixDTO> userList)
+        {
+            var mail = new MailMessage();
+            var client = new SmtpClient();
+            string message = "";
+            var mailTo = ConfigurationManager.AppSettings["DefaultEmail"];
+            int smtpPort = Convert.ToInt32(ConfigurationManager.AppSettings["SMTPPort"]);
+            if (!string.IsNullOrEmpty(mailTo))
+            {
+                try
+                {
+                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
+                    {
+                        mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                        mail.To.Add(mailTo);
+                        mail.Subject = subject;
+                        mail.Body = body;
+                        mail.IsBodyHtml = true;
+                        client.Port = smtpPort;
+                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        var credential = new NetworkCredential
+                        {
+                            UserName = ConfigurationManager.AppSettings["MailUsername"],
+                            Password = ConfigurationManager.AppSettings["MailPassword"]
+                        };
+
+                        client.UseDefaultCredentials = false;
+                        client.EnableSsl = true;
+                        client.Credentials = credential;
+                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                    }
+                    else
+                    {
+                        foreach (var item in userList)
+                        {
+                            mailTo = "richa@amniltech.com";
+                            mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                            mail.To.Add(mailTo);
+                            mail.Subject = subject;
+                            mail.Body = body;
+                            mail.IsBodyHtml = true;
+                            client.Port = smtpPort;
+                            client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                            var credential = new NetworkCredential
+                            {
+                                UserName = ConfigurationManager.AppSettings["MailUsername"],
+                                Password = ConfigurationManager.AppSettings["MailPassword"]
+                            };
+                            client.UseDefaultCredentials = false;
+                            client.EnableSsl = true;
+                            client.Credentials = credential;
+                            client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                        }
+
+                        client.Send(mail);
                     }
                 }
                 catch (Exception ex)

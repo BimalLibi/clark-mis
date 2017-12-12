@@ -170,12 +170,12 @@
                                         foreach (var item in Model.UserNotificationMatrixList)
                                         {
                                             id = id + 1;
-                                            <tr>
+                                            <tr id="@id">
                                                 <td>@id</td>
                                                 <td class="category" data-categoryid="@item.AndOnCategoryId">@item.AndOnCategory.Category</td>
                                                 <td class="color" data-colorid="@item.AndOnIssueLevelId">@item.AndOnIssueLevel.IssueLevelName</td>
                                                 <td class="line" data-locationid="@item.AndOnLocationId">@item.AndOnLocation.AndOnLines</td>
-                                                <td><button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button></td>
+                                                <td><button class="btn btn-xs btn-secondary delete" data-id="@id"><i class="fa fa-trash"></i>Delete</button></td>
                                             </tr>
                                         }
                                     }
@@ -195,11 +195,8 @@
             </div>
         </form>
     </div>
-    <div class="cofirm-box" id="cofirm-box" hidden>
-<p>Are you sure?</p>
-<input type="button" id="notify-btn" name="ok">
 </div>
-</div>
+
 
 @section scripts{
     <script src="~/Scripts/App/UserManagement/UserCreate.js"></script>
