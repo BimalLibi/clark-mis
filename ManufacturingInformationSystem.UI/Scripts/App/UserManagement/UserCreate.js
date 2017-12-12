@@ -477,9 +477,9 @@ window.app.userCreate = (function ($) {
             $('#warning-box-2 .mb-content').html(message);
             $('#warning-box-2').addClass('open');
         }   else if (type.toLowerCase() == "addsuccess") {
-                $('#warning-box-2 .mb-content').empty();
-                $('#warning-box-2 .mb-content').html(message);
-                $('#warning-box-2').addClass('open');
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
 
             //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
         }
