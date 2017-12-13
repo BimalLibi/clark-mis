@@ -1,4 +1,5 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,11 +16,11 @@ namespace Service.Pattern.Service
     public class SendEmailService : ISendEmailService
     {
         private readonly IStoredProcedureRepository _storedProcedureRepository;
-        public SendEmailService(
-            IStoredProcedureRepository storedProcedureRepository
-            )
+        private readonly ICellProviderRepository _cellProviderRepository;
+        public SendEmailService(IStoredProcedureRepository storedProcedureRepository, ICellProviderRepository cellProviderRepository)
         {
             this._storedProcedureRepository = storedProcedureRepository;
+            _cellProviderRepository = cellProviderRepository;
         }
         
         public void SendEmailWhenUserCreated(string email, string body)
@@ -261,31 +262,37 @@ namespace Service.Pattern.Service
                 {
                     if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                     {
-                        mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                        mail.To.Add(mailTo);
-                        mail.Subject = subject;
-                        mail.Body = body;
-                        mail.IsBodyHtml = true;
-                        client.Port = smtpPort;
-                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                        var credential = new NetworkCredential
+                        foreach (var item in userList)
                         {
-                            UserName = ConfigurationManager.AppSettings["MailUsername"],
-                            Password = ConfigurationManager.AppSettings["MailPassword"]
-                        };
+                            mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                            mail.To.Add(item.Email);
+                            mail.Subject = subject;
+                            mail.Body = body;
+                            mail.IsBodyHtml = true;
+                            client.Port = smtpPort;
+                            client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                            var credential = new NetworkCredential
+                            {
+                                UserName = ConfigurationManager.AppSettings["MailUsername"],
+                                Password = ConfigurationManager.AppSettings["MailPassword"]
+                            };
 
-                        client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
-                        client.Credentials = credential;
-                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                            client.UseDefaultCredentials = false;
+                            client.EnableSsl = true;
+                            client.Credentials = credential;
+                            client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                        }
                     }
                     else
                     {
                         foreach (var item in userList)
                         {
-                            mailTo = "richa@amniltech.com";
+                            var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
                             mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                            mail.To.Add(mailTo);
+                            foreach (var mailRecepient in mailToList)
+                            {
+                                mail.To.Add(mailRecepient);
+                            }
                             mail.Subject = subject;
                             mail.Body = body;
                             mail.IsBodyHtml = true;
@@ -300,9 +307,8 @@ namespace Service.Pattern.Service
                             client.EnableSsl = true;
                             client.Credentials = credential;
                             client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                            client.Send(mail);
                         }
-
-                        client.Send(mail);
                     }
                 }
                 catch (Exception ex)
@@ -316,8 +322,13 @@ namespace Service.Pattern.Service
             }
         }
 
+        
+
         public void SendSMS(string subject, string body, List<UserNotificationMatrixDTO> userList)
         {
+            var users = userList.Where(q => q.CellphoneProvider != null && q.PhoneNumber != null).ToList();
+            var cellProviders = users.Select(q => q.CellphoneProvider).ToList();
+            var cellProviderList= _cellProviderRepository.TableAsNoTracking.Where(q => cellProviders.Contains(q.Id)).ToList();
             var mail = new MailMessage();
             var client = new SmtpClient();
             string message = "";
@@ -351,7 +362,7 @@ namespace Service.Pattern.Service
                     {
                         foreach (var item in userList)
                         {
-                            mailTo = "richa@amniltech.com";
+                            mailTo = item.PhoneNumber + cellProviderList.Where(q => q.Id == item.CellphoneProvider).Select(q => q.SMSDomain).FirstOrDefault();
                             mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
                             mail.To.Add(mailTo);
                             mail.Subject = subject;
@@ -368,9 +379,10 @@ namespace Service.Pattern.Service
                             client.EnableSsl = true;
                             client.Credentials = credential;
                             client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+
+                            client.Send(mail);
                         }
 
-                        client.Send(mail);
                     }
                 }
                 catch (Exception ex)

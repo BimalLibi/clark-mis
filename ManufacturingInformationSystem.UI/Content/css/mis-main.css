@@ -2796,8 +2796,8 @@ td.td-pdf-link {
     bottom: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-left: 4px solid #a72e2d;
-    border-top: 4px solid #a72e2d;
+    border-right: 4px solid #a72e2d;
+    border-bottom: 4px solid #952727;
     border-top: 4px solid transparent;
 }
 
@@ -2806,8 +2806,8 @@ td.td-pdf-link {
     top: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-left: 4px solid #a72e2d;
-    border-top: 4px solid #a72e2d;
+    border-top: 4px solid #952727;
+    border-right: 4px solid #a72e2d;
     border-bottom: 4px solid transparent;
 }
 
@@ -2816,7 +2816,7 @@ td.td-pdf-link {
     bottom: 100%;
     z-index: -1;
     border-left: 4px solid #a72e2d;
-    border-top: 4px solid #a72e2d;
+    border-bottom: 4px solid #952727;
     border-right: 4px solid transparent;
     border-top: 4px solid transparent;
 }
@@ -2826,7 +2826,7 @@ td.td-pdf-link {
     top: 100%;
     z-index: -1;
     border-left: 4px solid #a72e2d;
-    border-top: 4px solid #a72e2d;
+    border-top: 4px solid #952727;
     border-right: 4px solid transparent;
     border-bottom: 4px solid transparent;
 }
@@ -2835,7 +2835,6 @@ td.td-pdf-link {
     border: 6px solid rgba(255, 255, 255, 0.7);
     background-color: rgba(0, 0, 0, 0.7);
     border-radius: 10px;
-    margin-bottom: 20px;
     min-height: 190px;
     color: #fff;
     text-align: center;
@@ -3367,4 +3366,25 @@ button.swal2-cancel {
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 1px;
+}
+
+#comment_keyboard {
+    width: 600px;
+    top: calc(50% - 87px);
+    left: calc(50% - 8px);
+    background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+
+@media(min-width: 1400px) {
+    #comment_keyboard {
+        left: 50%;
+    }
 }

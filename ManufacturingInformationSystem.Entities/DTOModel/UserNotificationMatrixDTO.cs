@@ -10,7 +10,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public string Message { get; set; }
         public Guid UserId { get; set; }
-        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
+        public Guid? CellphoneProvider { get; set; }
         public string Name { get; set; }
+        public string Email { get; set; }
     }
 }

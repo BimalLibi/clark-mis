@@ -257,16 +257,15 @@ window.app.andonlocationmap = (function ($) {
         });
     },
     loadLocationMapData = function () {
-
         $.ajax({
             type: 'GET',
             url: '/AndOn/GetLocationMap'
         }).done(function (response) {
             locationData = response.aaData;
-            console.log(locationData);
-            var html = "<div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
+            var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
             html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
-            html += "</div>";
+            html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
+
             console.log(html);
 
             Vue.component('timer', {
@@ -275,6 +274,7 @@ window.app.andonlocationmap = (function ($) {
                 data: function () {
                     //var time = Timer;
                     //var test = props;
+                    console.log(this.timer);
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
                     console.log(time);
                     setInterval(function () {
@@ -287,14 +287,14 @@ window.app.andonlocationmap = (function ($) {
                         diff = diff - (m * 60);
                         var s = diff;
 
-                        dateValueObject.timeValue = h + " hours(h), " + m + " min(s), " + s + " second(s)";
+                        dateValueObject.timeValue = h + " :" + m + " :" + s;
                     }, 1000);
                     return dateValueObject;
                 }
             });
             Vue.component('station-item', {
                 props: ['stationitem'],
-                template: html 
+                template: html
             });
             var app = new Vue({
                 el: '#app',
@@ -317,6 +317,7 @@ window.app.andonlocationmap = (function ($) {
     fnShowLocationMapToPopup = function (e) {
         overlay = document.querySelector('#andOnLocationMap');
         toggleOverlay();
+        $('html, body').css('overflow', 'hidden');
     },
     fnGetLocaionMap = function () {
         $.get('/AndOn/AndOnLocationMap', function (response) {
