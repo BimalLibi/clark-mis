@@ -25,12 +25,7 @@
                         <div class="grid-title">
                             <span>Paint</span>
                         </div>
-                        <station-item v-for="stationitem in location.paint.Station">
-                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'">78:50</span>
-                                <span>{{stationitem.IssueCategory}}</span>
-                            </div>
-                        </station-item>
+                        <station-item v-for="item in location.paint.Station" v-bind:stationitem="item"></station-item>
                         <div v-if="location.paint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.paint.FullCycleCount}}</span>
@@ -39,9 +34,6 @@
                                 <span>{{location.paint.Duration}}</span>
                             </div>
                         </div>
-                        @*<div class="grid-circle gradient-yellow">
-                                <span>78:50</span> <span>EQUIP</span>
-                            </div>*@
                     </div>
                 </div>
                 <div class="empty-align"></div>
@@ -50,12 +42,7 @@
                         <div class="grid-title">
                             <span>Weld</span>
                         </div>
-                        <station-item v-for="stationitem in location.weld.Station">
-                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'">78:50 </span> 
-                                <span>{{stationitem.IssueCategory}}</span>
-                            </div>
-                        </station-item>
+                        <station-item v-for="stationitem in location.weld.Station" v-bind:stationitem="stationitem"></station-item>
                         <div v-if="location.weld.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.weld.FullCycleCount}}</span>
@@ -75,11 +62,7 @@
                         <div class="grid-title">
                             <span>Class 3</span>
                         </div>
-                        <station-item v-for="stationitem in location.cl3.Station">
-                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'">78:50</span> <span>{{stationitem.IssueCategory}}</span>
-                            </div>
-                        </station-item>
+                        <station-item v-for="stationitem in location.cl3.Station" v-bind:stationitem="stationitem"></station-item>
                         <div v-if="location.cl3.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.cl3.FullCycleCount}}</span>
@@ -96,15 +79,10 @@
                             <span>Low Volume</span>
                         </div>
                         <div class="location-row clearfix">
-                            <station-item v-for="stationitem in location.lv.Station">
-                                <div class="low-volume">
-                                    <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                        <span v-if="stationitem.IssueLevel!='Green'">78:50</span>
-                                        <span> {{stationitem.IssueCategory}}</span>
-                                    </div>
-                                    <p>{{stationitem.StationCode}}</p>
-                                </div>
-                            </station-item>
+                            <div class="low-volume">
+                                <station-item v-for="item in location.lv.Station" v-bind:stationitem="item">
+                                </station-item>
+                            </div>
                             <div v-if="location.lv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
                                     <span>{{location.lv.FullCycleCount}}</span>
@@ -122,12 +100,8 @@
                         <div class="grid-title">
                             <span>Mod</span>
                         </div>
-                        <station-item v-for="stationitem in location.mod.Station">
-                            <div class="grid-circle"  v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'">78:50 </span>
-                                <span>{{stationitem.IssueCategory}}</span>
-                            </div>
-                        </station-item>
+                        <station-item v-for="stationitem in location.mod.Station" v-bind:stationitem="stationitem"></station-item>
+
                         <div v-if="location.mod.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.mod.FullCycleCount}}</span>
@@ -148,17 +122,9 @@
                             <span>High Volume</span>
                         </div>
                         <div class="location-row clearfix" id="timer">
-                            <station-item v-for="stationitem in location.hv.Station">
-                                <div class="volume-high">
-                                    <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                        <span v-if="stationitem.IssueLevel!='Green'">
-                                            </span>
-                                            <span>{{stationitem.IssueCategory}}
-                                        </span>
-                                    </div>
-                                    <p>{{stationitem.StationCode}}</p>
-                                </div>
-                            </station-item>
+                            <div class="volume-high">
+                                <station-item v-for="stationitem in location.hv.Station" v-bind:stationitem="stationitem"></station-item>
+                            </div>
                             <div v-if="location.hv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
                                     <span>{{location.hv.FullCycleCount}}</span>
@@ -175,12 +141,8 @@
                         <div class="grid-title">
                             <span>T/U Paint</span>
                         </div>
-                        <station-item v-for="stationitem in location.tupaint.Station">
-                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'">78:50 </span>
-                                <span>{{stationitem.IssueCategory}}</span>
-                            </div>
-                        </station-item>
+                        <station-item v-for="stationitem in location.tupaint.Station" v-bind:stationitem="stationitem"></station-item>
+
                         <div v-if="location.tupaint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.tupaint.FullCycleCount}}</span>
@@ -196,12 +158,8 @@
                         <div class="grid-title">
                             <span>QA</span>
                         </div>
-                        <station-item v-for="stationitem in location.qa.Station">
-                            <div class="grid-circle" v-bind:class="stationitem.Color" v-bind:data-id="stationitem.AndOnStationId" v-bind:data-name="stationitem.StationCode">
-                                <span v-if="stationitem.IssueLevel!='Green'"></span>
-                                <strong>{{stationitem.IssueCategory}}</strong>
-                            </div>
-                        </station-item>
+                        <station-item v-for="stationitem in location.qa.Station" v-bind:stationitem="stationitem"></station-item>
+
                         <div v-if="location.qa.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
                                 <span>{{location.qa.FullCycleCount}}</span>
@@ -218,22 +176,3 @@
         <!-- location content end -->
     </div>
 </div>
-
-@*<template id="countdown-template">
-        <div class="block">
-            <p class="digit">{{ days | two_digits }}</p>
-            <p class="text">Days</p>
-        </div>
-        <div class="block">
-            <p class="digit">{{ hours | two_digits }}</p>
-            <p class="text">Hours</p>
-        </div>
-        <div class="block">
-            <p class="digit">{{ minutes | two_digits }}</p>
-            <p class="text">Minutes</p>
-        </div>
-        <div class="block">
-            <p class="digit">{{ seconds | two_digits }}</p>
-            <p class="text">Seconds</p>
-        </div>
-    </template>*@

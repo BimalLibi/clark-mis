@@ -2607,11 +2607,15 @@ td.td-pdf-link {
 }
 
 .volume-high {
-    padding: 0 20px;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
 }
 
 .low-volume {
-    padding: 0 20px;
+    padding: 0;
+    display: flex;
+    justify-content: space-around;
 }
 
 .empty-align {
@@ -2732,14 +2736,13 @@ td.td-pdf-link {
     left: 0;
     width: 100%;
     bottom: -45px;
-    background-color: #3b393b;
+    background:linear-gradient(to bottom, #45484d 0%,#000000 100%);
     border-radius: 8px;
     font-size: 16px;
     padding: 3px;
+    box-shadow: 0px 0px 0px 5px rgba(37, 36, 36, 0.75);
 }
-.btn-volume.active .inner {
-    background-color: #504e50;
-}
+
 .btn-volume .inner span {
     color: #fff;
     line-height: 28px;
@@ -2770,8 +2773,9 @@ td.td-pdf-link {
     padding: 6px 10px;
     font-weight: 400;
     bottom: 10px;
-    background-color: #043b65;
+    background:linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
     max-width: 80px;
+    letter-spacing: 2px;
 }
 
 .ribbon.ribbon-left {
@@ -2792,8 +2796,8 @@ td.td-pdf-link {
     bottom: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-right: 4px solid #043b65;
-    border-bottom: 4px solid #043b65;
+    border-left: 4px solid #a72e2d;
+    border-top: 4px solid #a72e2d;
     border-top: 4px solid transparent;
 }
 
@@ -2802,8 +2806,8 @@ td.td-pdf-link {
     top: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-top: 4px solid #043b65;
-    border-right: 4px solid #043b65;
+    border-left: 4px solid #a72e2d;
+    border-top: 4px solid #a72e2d;
     border-bottom: 4px solid transparent;
 }
 
@@ -2811,8 +2815,8 @@ td.td-pdf-link {
     right: 0px;
     bottom: 100%;
     z-index: -1;
-    border-left: 4px solid #043b65;
-    border-bottom: 4px solid #043b65;
+    border-left: 4px solid #a72e2d;
+    border-top: 4px solid #a72e2d;
     border-right: 4px solid transparent;
     border-top: 4px solid transparent;
 }
@@ -2821,8 +2825,8 @@ td.td-pdf-link {
     right: 0px;
     top: 100%;
     z-index: -1;
-    border-left: 4px solid #043b65;
-    border-top: 4px solid #043b65;
+    border-left: 4px solid #a72e2d;
+    border-top: 4px solid #a72e2d;
     border-right: 4px solid transparent;
     border-bottom: 4px solid transparent;
 }
@@ -2861,7 +2865,7 @@ td.td-pdf-link {
     border-radius: 50%;
     border: 6px solid #fff;
     display: block;
-    margin: 10px auto;
+    margin: 10px 20px;
     position: relative;
     display: flex;
     align-items: center;

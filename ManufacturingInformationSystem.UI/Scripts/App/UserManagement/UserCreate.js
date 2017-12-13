@@ -109,8 +109,7 @@ window.app.userCreate = (function ($) {
         }
     },
     fnCellPhoneValidator = function () {
-        var regex = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/;
-        //var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regex=/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         if (regex.test($("#CellPhone").val()) == false) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -179,7 +178,7 @@ window.app.userCreate = (function ($) {
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/; ///^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone =/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         var validEmail = true;
        
         if (regex.test($("#Email").val()) == false) {
@@ -277,7 +276,7 @@ window.app.userCreate = (function ($) {
         }
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/;// /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone = /\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         if (!regex.test($("#Email").val())) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -418,15 +417,6 @@ window.app.userCreate = (function ($) {
         console.log(selectedrowId)
         $('#cofirm-box').removeAttr('hidden');
         warningBox("Are you Sure you want to delete?", "warning");
-        // $("#warning-box").find(".btn-Ok").on('click', function (e) {
-        //     e.preventDefault();
-        //     $('#warning-box').removeClass('open');
-        //     $("#user-notification-list #"+ id).remove();
-        //     $("#user-notification-list > tbody  > tr").each(function (i, v) {
-        //         $(this).children('td:first').html(i + 1);
-        //         $(v).attr("id", i + 1);
-        //     });
-        // });
         $("#success-box").find(".mb-control-close").on('click', function (e) {
             selectedrowId=0;
             $('#warning-box').removeClass('open');
