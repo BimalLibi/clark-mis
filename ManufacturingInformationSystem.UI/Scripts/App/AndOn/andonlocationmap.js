@@ -10,11 +10,11 @@ window.app.andonlocationmap = (function ($) {
     var locationData = [];
     var selectedCategory = "";
     var selectedIssueLevel = "";
-    var dateValueObject = {
+    //var dateValueObject = {
 
-        timeValue: moment().format("hh:mm:ss A")
+    //    timeValue: moment().format("hh:mm:ss A")
 
-    };
+    //};
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -273,8 +273,12 @@ window.app.andonlocationmap = (function ($) {
                 props: ['timer'],
                 template:'<span class="date">{{timeValue}}</span>',
                 data: function () {
-                    //var time = Timer;item
-                    //var test = props;
+                    var dateValueObject = {
+
+                        timeValue: moment().format("hh:mm:ss A")
+
+                    };
+                   
                     console.log(timer);
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
                     
