@@ -20,6 +20,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid? AndOnCategoryId { get; set; }
         public string IssueCategory { get; set; }
         public bool ShowCategoryAndTimer { get; set; }
+        public bool ShowStationName { get; set; }
     }
 
     public class LocationMapDTO

@@ -81,6 +81,7 @@
                         <div class="location-row clearfix">
                             <div class="low-volume">
                                 <station-item v-for="item in location.lv.Station" v-bind:stationitem="item">
+                                    <p>{{item.StationCode}}</p>
                                 </station-item>
                             </div>
                             <div v-if="location.lv.FullCycleCount!=0">
@@ -122,9 +123,7 @@
                             <span>High Volume</span>
                         </div>
                         <div class="location-row clearfix" id="timer">
-                            <div class="volume-high">
                                 <station-item v-for="stationitem in location.hv.Station" v-bind:stationitem="stationitem"></station-item>
-                            </div>
                             <div v-if="location.hv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
                                     <span>{{location.hv.FullCycleCount}}</span>

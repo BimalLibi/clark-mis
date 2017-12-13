@@ -293,7 +293,7 @@ namespace Service.Pattern
                 if (model.Category != null)
                 {
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
-                    body += "Category: " + category;
+                    body += " Category: " + category;
                 }
                 _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
                 _sendEmailService.SendSMS(subject, body, notificationData);
@@ -316,9 +316,11 @@ namespace Service.Pattern
                                     where r.Description == "celllead"
                                     select new UserNotificationMatrixDTO
                                     {
-                                        Email = q.Email,
+                                        PhoneNumber = q.PhoneNumber,
+                                        CellphoneProvider=q.CellProviders,
                                         Name = q.FirstName + " " + q.LastName,
-                                        UserId = q.Id
+                                        UserId = q.Id,
+                                        Email = q.Email
                                     }).ToList();
 
                 var cellLeadUserList = cellLeadList.Select(q => q.UserId).ToList();
@@ -330,9 +332,11 @@ namespace Service.Pattern
                                               && !(cellLeadUserList.Contains(q.UserId))
                                               select new UserNotificationMatrixDTO
                                               {
-                                                  Email = u.Email,
+                                                  PhoneNumber = u.PhoneNumber,
+                                                  CellphoneProvider=u.CellProviders,
                                                   UserId = u.Id,
-                                                  Name = u.FirstName + " " + u.LastName
+                                                  Name = u.FirstName + " " + u.LastName,
+                                                  Email = u.Email
                                               }).ToList();
 
                 result = cellLeadList.Concat(userNotificationMatrix).ToList();

@@ -75,7 +75,8 @@ namespace Service.Pattern.Service
                              AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
                              IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
                              AndOnLocationId = q.AndOnLocationId,
-                             IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime
+                             IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
+                             ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
                         }).ToList();
             //var stationList = andOnStation.GroupJoin(andOnStationStatus, a => a.Id,
             //        b => b.AndOnStationId,

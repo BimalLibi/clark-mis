@@ -257,16 +257,15 @@ window.app.andonlocationmap = (function ($) {
         });
     },
     loadLocationMapData = function () {
-
         $.ajax({
             type: 'GET',
             url: '/AndOn/GetLocationMap'
         }).done(function (response) {
             locationData = response.aaData;
-            console.log(locationData);
-            var html = "<div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:data-id='stationitem.AndOnStationId' v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
-            html += "</div>";
+            var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
+            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
+            html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
+
             console.log(html);
 
             Vue.component('timer', {
@@ -325,6 +324,7 @@ window.app.andonlocationmap = (function ($) {
     fnShowLocationMapToPopup = function (e) {
         overlay = document.querySelector('#andOnLocationMap');
         toggleOverlay();
+        $('html, body').css('overflow', 'hidden');
     },
     fnGetLocaionMap = function () {
         $.get('/AndOn/AndOnLocationMap', function (response) {
