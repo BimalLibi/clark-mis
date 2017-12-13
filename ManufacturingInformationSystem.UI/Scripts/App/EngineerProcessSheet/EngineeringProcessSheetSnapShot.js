@@ -9,6 +9,7 @@
     var offlineGoals = [];//; loadOfflineGoals();
     var configs = {};
     var processStages = [];
+    var colorBlink = [];
     var pageSize = 6;
     var pageIndex = 1;
     var totalPages = 1;
@@ -195,8 +196,9 @@
                         getPlannedSetGoals(),
                         getPlannedOfflineGoals(),
                          GetAllProcessStage(),
-                         GetConfigurations()
-                    ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp) {
+                         GetConfigurations(),
+                         getColorForBlink()
+                    ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp,colorBlinkLoc) {
                         if (setGoalsResp[0].success) {
                             setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
                         }
@@ -206,7 +208,8 @@
 
                         configs = configsResp[0].data;
                         processStages = processStageResp[0].data;
-
+                        colorBlink = colorBlinkLoc[0].aaData;
+                        console.log(colorBlink);
                         var windowWidth = $(window).width();
                         var _height = '275px';
                         if (windowWidth >= 1920) {
@@ -387,6 +390,23 @@
                    arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                    return arr;
                 },
+
+                blink: function () {
+                    //var arr = this.colorBlink.filter(function (el) {
+                    //    return el["Location"] == "hv";
+                    //});
+                    var arr = colorBlink;
+                    //for(var i=0;i=colorBlink.length;i++)
+                    //{
+                    //    if(colorBlink[i].Location =='hv')
+                    //        {
+                    //        var arr = colorBlink[i];
+                    //        }
+                    //}
+
+                        arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
+                        return arr;
+                    },
                 lvlineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "lvline";
@@ -454,6 +474,12 @@
 
         return app;
     }
+    function getColorForBlink() {
+        return $.ajax({//Planned SET GOALS
+            type: "GET",
+            url: "/AndOn/GetColorForBlink"
+        });
+    };
     function AddDummyDataToArr(arr) {
         var pageSize = 6;
         if (arr.length < 4) {

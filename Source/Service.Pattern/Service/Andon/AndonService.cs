@@ -129,35 +129,58 @@ namespace Service.Pattern.Service
 
         public List<LatestColorCodeDTO> GetColorCodeForBlink()
         {
-
-            var bylatestDate = _andOnEventRepository.GetAllQueryable().GroupBy(L => new { AndOnStationId = L.AndOnStationId }).Select(g => new
+            var data = new List<LatestColorCodeDTO>();
+            var greenColorIssueLevel = _andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder).Select(q => q.Id).FirstOrDefault();
+            var locationData = _andOnLocationRepository.TableAsNoTracking.Where(q => q.Name == "hv" || q.Name == "lv" || q.Name == "cl3").ToList();
+            List<LatestColorCodeDTO> locationColor = new List<LatestColorCodeDTO>();
+            foreach(var line in locationData)
             {
-                StationId = g.Key.AndOnStationId,
-                IssueStartedDate = g.Max(s => s.IssueStartTime)
-            }).ToList();
+                var latestData = new LatestColorCodeDTO();
+                latestData.LocationId = line.Id;
+                latestData.Location= line.AndOnLines;
+                var stationList = _andOnStationRepository.GetAllQueryable().Where(q => q.AndOnLocationId == line.Id).Select(q => q.Id).ToList();
+                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId)  && q.IsResolved == null).OrderByDescending(s=>s.IssueStartTime).FirstOrDefault();
+                if(latestEvent == null)
+                {
+                    latestData.Color = "blinkGreen";
+                }
+                else
+                {
+                    latestData.Color = "blink" + latestEvent.AndOnIssueLevel.Color;
+                }
+                locationColor.Add(latestData);
 
-            var latestcolorbyStation = bylatestDate.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.IssueStartedDate, b => b.IssueStartTime, (a, b) => new
-            {
-                IssueStDate = a.IssueStartedDate, 
-                LocationId = b.Select(s => s.AndOnStation.AndOnLocationId).FirstOrDefault()
+            }
+            //var bylatestDate = _andOnEventRepository.GetAllQueryable().GroupBy(L => new { AndOnStationId = L.AndOnStationId }).Select(g => new
+            //{
+            //    StationId = g.Key.AndOnStationId,
+            //    IssueStartedDate = g.Max(s => s.IssueStartTime)
+            //}).ToList();
+
+            //var latestcolorbyStation = bylatestDate.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.IssueStartedDate, b => b.IssueStartTime, (a, b) => new
+            //{
+            //    IssueStDate = a.IssueStartedDate, 
+            //    LocationId = b.Select(s => s.AndOnStation.AndOnLocationId).FirstOrDefault()
 
 
-            }).GroupBy(L => new { LocationId = L.LocationId }).Select(g => new
-            {
-                locationId=g.Key.LocationId,
-                issueStartedDate = g.Max(s => s.IssueStDate)
-            }).ToList();
+            //}).GroupBy(L => new { LocationId = L.LocationId }).Select(g => new
+            //{
+            //    locationId=g.Key.LocationId,
+            //    issueStartedDate = g.Max(s => s.IssueStDate)
+            //}).ToList();
 
-            var latestColorbyLocation = latestcolorbyStation.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.issueStartedDate, b => b.IssueStartTime, (a, b) => new LatestColorCodeDTO
-            {
-                IssueStDate = a.issueStartedDate,
-                LocationId = a.locationId,
-                Color = b.Select(s => s.AndOnIssueLevel.Color).FirstOrDefault(),
-                ColorCode = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
-                Location = b.Select(s => s.AndOnStation.AndOnLocation.Name).FirstOrDefault(),
-            }).ToList();
+            //var latestColorbyLocation = latestcolorbyStation.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.issueStartedDate, b => b.IssueStartTime, (a, b) => new LatestColorCodeDTO
+            //{
+            //    IssueStDate = a.issueStartedDate,
+            //    LocationId = a.locationId,
+            //    Color = "blink"+b.Select(s => s.AndOnIssueLevel.Color).FirstOrDefault(),
+            //    ColorCode = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
+            //    Location = b.Select(s => s.AndOnStation.AndOnLocation.Name).FirstOrDefault(),
+            //}).ToList();
 
-            return latestColorbyLocation;
+
+
+            return locationColor;
         }
 
         public Int64 Time(string Time)

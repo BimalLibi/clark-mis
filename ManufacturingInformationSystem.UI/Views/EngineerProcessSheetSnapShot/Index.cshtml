@@ -118,7 +118,14 @@
 
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
-            <h2 class="list-title blinkRed">High Volume Line</h2>
+            <div v-for="item in blink">
+               
+                <div v-if="item.Location==='High Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+
+                </div>
+            </div>
+            @*<h2 class="list-title blinkYellow">High Volume Line</h2>*@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
@@ -186,7 +193,14 @@
             </div>
         </div>
         <div class="listing-wrapper">
-            <h2 class="list-title blinkGreen">Low Volume Line</h2>
+            <div v-for="item in blink">
+
+                <div v-if="item.Location==='Low Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
+
+                </div>
+            </div>
+            @*<h2 class="list-title blinkGreen">Low Volume Line</h2>*@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
@@ -253,8 +267,18 @@
                 </div>
             </div>
         </div>
+        
+       
         <div class="listing-wrapper">
-            <h2 class="list-title blinkYellow">Class 3 Line</h2>
+            <div v-for="item in blink">
+
+                <div v-if="item.Location==='Class 3'">
+                    <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
+
+                </div>
+              
+            </div>
+            @*<h2 class="list-title blinkYellow">Class 3 Line</h2>*@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
