@@ -265,7 +265,7 @@ window.app.andonlocationmap = (function ($) {
             locationData = response.aaData;
             console.log(locationData);
             var html = "<div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
+            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:data-id='stationitem.AndOnStationId' v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
             html += "</div>";
             console.log(html);
 
@@ -273,21 +273,25 @@ window.app.andonlocationmap = (function ($) {
                 props: ['timer'],
                 template:'<span class="date">{{timeValue}}</span>',
                 data: function () {
-                    //var time = Timer;
+                    //var time = Timer;item
                     //var test = props;
+                    console.log(timer);
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
-                    console.log(time);
+                    
                     setInterval(function () {
                         newDate = new Date();
+                      
                         newStamp = newDate.getTime();
-                        var diff = Math.round((newStamp - 45454545) / 1000);
+                        
+                        var diff = Math.round((newStamp - time) / 1000);
                         var h = Math.floor(diff / (60 * 60));
                         diff = diff - (h * 60 * 60);
                         var m = Math.floor(diff / (60));
                         diff = diff - (m * 60);
                         var s = diff;
 
-                        dateValueObject.timeValue = h + " hours(h), " + m + " min(s), " + s + " second(s)";
+                        dateValueObject.timeValue = h + ":" + m + " : " + s ;
+                        console.log(dateValueObject.timeValue);
                     }, 1000);
                     return dateValueObject;
                 }
