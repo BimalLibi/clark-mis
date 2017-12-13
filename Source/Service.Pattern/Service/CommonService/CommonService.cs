@@ -328,6 +328,7 @@ namespace Service.Pattern
 
         public bool StartAllPendingEvents()
         {
+            var lowestIssue = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var result = new ValidationDTO();
             result.Output = false;
             var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
@@ -338,12 +339,18 @@ namespace Service.Pattern
                 newEvent.Id = Guid.NewGuid();
                 newEvent.IssueStartTime = DateTime.Now;
                 newEvent.AndOnCategoryId = item.AndOnCategoryId;
-                newEvent.AndOnIssueLevelId = item.AndOnIssueLevelId;
+                newEvent.AndOnIssueLevelId = lowestIssue.Id;
                 newEvent.AndOnStationId = item.AndOnStationId;
                 newEvent.CreatedDate = DateTime.Now;
                 newEvent.ModifiedDate = DateTime.Now;
                 newEvent.ParentAndOnEventId = item.Id;
                 _andOnEventRepository.Insert(newEvent);
+
+                var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
+                stationStatus.AndOnIssueLevelId = newEvent.AndOnIssueLevelId;
+                stationStatus.IssueStartTime = DateTime.Now;
+                stationStatus.AndOnCategoryId = newEvent.AndOnCategoryId;
+                _andOnStationStatusRepository.Update(stationStatus);
             }
 
             if (previousDaysEvent.Count() > 0)
@@ -355,9 +362,10 @@ namespace Service.Pattern
         }
         public bool StopAllExistingEvents()
         {
+            var lowestIssue = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now.AddDays(-1))
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
@@ -366,6 +374,12 @@ namespace Service.Pattern
                 item.IsResolvedOnSameDay = false;
                 item.ModifiedDate = DateTime.Now;
                 _andOnEventRepository.Update(item);
+
+                var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
+                stationStatus.AndOnIssueLevelId = lowestIssue.Id;
+                stationStatus.IssueStartTime = DateTime.Now;
+                stationStatus.AndOnCategoryId = item.AndOnCategoryId;
+                _andOnStationStatusRepository.Update(stationStatus);
             }
             if (todaysPendingEvent.Count() > 0)
             {
@@ -384,7 +398,14 @@ namespace Service.Pattern
             }
             else
             {
-                return false;
+                if (eventShift.EndDate != null)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
         }
     }
