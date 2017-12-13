@@ -211,7 +211,6 @@ window.app.andonlocationmap = (function ($) {
                                 $(this).removeClass("active")
                             }
                         }
-                        location.reload();
                     }
                     else {
                         swal({
@@ -266,11 +265,9 @@ window.app.andonlocationmap = (function ($) {
             html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
 
-            console.log(html);
-
             Vue.component('timer', {
                 props: ['timer'],
-                template:'<span class="date">{{timeValue}}</span>',
+                template:'<span>{{timeValue}}</span>',
                 data: function () {
                     var dateValueObject = {
 
@@ -278,7 +275,6 @@ window.app.andonlocationmap = (function ($) {
 
                     };
                    
-                    console.log(timer);
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
                     
                     setInterval(function () {
@@ -293,8 +289,7 @@ window.app.andonlocationmap = (function ($) {
                         diff = diff - (m * 60);
                         var s = diff;
 
-                        dateValueObject.timeValue = h + ":" + m + " : " + s ;
-                        console.log(dateValueObject.timeValue);
+                        dateValueObject.timeValue = h + ":" + m + ":" + s ;
                     }, 1000);
                     return dateValueObject;
                 }
@@ -371,11 +366,10 @@ window.app.andonlocationmap = (function ($) {
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
-            console.log(response);
             var result = response.result;
-            selectedIssueLevel = "";
-            selectedCategory = "";
             if (result.Output) {
+                selectedIssueLevel = "";
+                selectedCategory = "";
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
             }
@@ -418,7 +412,6 @@ window.app.andonlocationmap = (function ($) {
 
     },
     notification = function (message, type) {
-        console.log('notification')
         if (type.toLowerCase() == "error") {
             $('#error-box .mb-content').empty();
             $('#error-box .mb-content').html(message);
