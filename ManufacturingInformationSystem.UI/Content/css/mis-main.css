@@ -2775,7 +2775,7 @@ td.td-pdf-link {
     bottom: 10px;
     background:linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
     max-width: 80px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 .ribbon.ribbon-left {
@@ -3370,7 +3370,8 @@ button.swal2-cancel {
 
 #comment_keyboard {
     width: 600px;
-    top: calc(50% - 87px);
+    top: auto;
+    bottom: 0;
     left: calc(50% - 8px);
     background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
     background-size: cover;
@@ -3386,5 +3387,6 @@ button.swal2-cancel {
 @media(min-width: 1400px) {
     #comment_keyboard {
         left: 50%;
+        top: calc(50% + 12px);
     }
 }
