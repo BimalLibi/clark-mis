@@ -374,11 +374,25 @@ window.app.andonlocationmap = (function ($) {
         //toggleOverlay();
     },
     fnReportProblem = function () {
+        var selectedIssue = "";
+        var selectedCat = "";
+        $(".issue-level").each(function (i, v) {
+            if($(v).hasClass("selected"))
+            {
+                selectedIssue = $(v).attr("id");
+            }
+        });
+
+        $(".category-list").each(function (i, v) {
+            if ($(v).hasClass("selected")) {
+                selectedCat = $(v).attr("data-id");
+            }
+        });
         var model = {
             AndOnStationId: $("#SelectedStation").val(),
-            IssueLevelId: selectedIssueLevel,
+            IssueLevelId: selectedIssue,
             Comment: $("#frm-ChangeIssueLevel").find("#comment").val(),
-            Category: selectedCategory
+            Category: selectedCat
         };
         $.ajax({
             type: 'POST',

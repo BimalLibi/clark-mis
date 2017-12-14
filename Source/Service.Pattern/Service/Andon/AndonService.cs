@@ -134,7 +134,7 @@ namespace Service.Pattern.Service
                 latestData.LocationId = line.Id;
                 latestData.Location = line.AndOnLines;
                 var stationList = _andOnStationRepository.GetAllQueryable().Where(q => q.AndOnLocationId == line.Id).Select(q => q.Id).ToList();
-                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && q.IsResolved == null).OrderByDescending(s => s.IssueStartTime).FirstOrDefault();
+                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && (q.IsResolved == null || q.IsResolved == false)).OrderByDescending(s => s.IssueStartTime).FirstOrDefault();
                 if (latestEvent == null || latestEvent.AndOnIssueLevel.Color == "Green")
                 {
                     latestData.Color = "";
@@ -214,7 +214,7 @@ namespace Service.Pattern.Service
         public AndOnDTO GetLatestStationStatus(Guid id)
         {
             var result = new AndOnDTO();
-            var data = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == id && q.IsResolved == false && q.IssueEndTime == null).OrderByDescending(q => q.IssueStartTime).FirstOrDefault();
+            var data = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == id && (q.IsResolved == false || q.IsResolved == null) && q.IssueEndTime == null).OrderByDescending(q => q.IssueStartTime).FirstOrDefault();
             if(data != null)
             {
                 result.AndOnCategoryId = data.AndOnCategoryId;

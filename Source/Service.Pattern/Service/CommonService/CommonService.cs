@@ -204,6 +204,13 @@ namespace Service.Pattern
                 result.Message = "Issue level should be selected";
                 return result;
             }
+            if(this.GetEndShiftTime() != null)
+            {
+                result.Output = false;
+                result.Message = "The shift has ended. Please start the shift to raise and issue";
+                return result;
+            }
+
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
@@ -250,6 +257,7 @@ namespace Service.Pattern
                 else
                 {
                     andOnEvent.AndOnIssueLevelId = model.IssueLevelId;
+                    andOnEvent.IssueEndTime = null;
                     andOnEvent.AndOnCategoryId = model.Category;
                     andOnEvent.ModifiedDate = DateTime.Now;
                     _andOnEventRepository.Update(andOnEvent);
@@ -295,8 +303,8 @@ namespace Service.Pattern
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += " Category: " + category;
                 }
-                _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
-                _sendEmailService.SendSMS(subject, body, notificationData);
+                //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                //_sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
@@ -497,7 +505,7 @@ namespace Service.Pattern
 
                 var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
                 stationStatus.AndOnIssueLevelId = item.AndOnIssueLevelId;
-                stationStatus.IssueStartTime = DateTime.Now;
+                //stationStatus.IssueStartTime = DateTime.Now;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
             }
@@ -526,6 +534,19 @@ namespace Service.Pattern
                 {
                     return false;
                 }
+            }
+        }
+
+        public DateTime? GetEndShiftTime()
+        {
+            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
+            if (eventShift == null)
+            {
+                return null;
+            }
+            else
+            {
+                return eventShift.EndDate;
             }
         }
     }
