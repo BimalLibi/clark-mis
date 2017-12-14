@@ -261,12 +261,13 @@ window.app.andonlocationmap = (function ($) {
             url: '/AndOn/GetLocationMap'
         }).done(function (response) {
             locationData = response.aaData;
+            console.log(locationData);
             var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
+            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
 
             Vue.component('timer', {
-                props: ['timer'],
+                props: ['timer', 'endshifttime'],
                 template:'<span>{{timeValue}}</span>',
                 data: function () {
                     var dateValueObject = {
@@ -276,26 +277,45 @@ window.app.andonlocationmap = (function ($) {
                     };
                    
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
-                    
-                    setInterval(function () {
-                        newDate = new Date();
-                      
-                        newStamp = newDate.getTime();
-                        
-                        var diff = Math.round((newStamp - time) / 1000);
+                    var endshifttime = this.endshifttime;
+                    if (endshifttime == undefined)
+                    {
+                        setInterval(function () {
+                            newDate = new Date();
+
+                            newStamp = newDate.getTime();
+
+                            var diff = Math.round((newStamp - time) / 1000);
+                            var h = Math.floor(diff / (60 * 60));
+                            diff = diff - (h * 60 * 60);
+                            var m = Math.floor(diff / (60));
+                            diff = diff - (m * 60);
+                            var s = diff;
+
+                            dateValueObject.timeValue = h + ":" + m + ":" + s;
+                        }, 1000);
+                    }
+                    else
+                    {
+                        var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
+                        console.log("Issue Time", time);
+                        console.log("End Time", endtimeStamp);
+                        var diff = Math.round((endtimeStamp - time) / 1000);
                         var h = Math.floor(diff / (60 * 60));
                         diff = diff - (h * 60 * 60);
                         var m = Math.floor(diff / (60));
                         diff = diff - (m * 60);
                         var s = diff;
 
-                        dateValueObject.timeValue = h + ":" + m + ":" + s ;
-                    }, 1000);
+                        dateValueObject.timeValue = h + ":" + m + ":" + s;
+                    }
+                    console.log(this.endshifttime);
+                    
                     return dateValueObject;
                 }
             });
             Vue.component('station-item', {
-                props: ['stationitem'],
+                props: ['stationitem', 'endshifttime'],
                 template: html 
             });
             var app = new Vue({
@@ -340,7 +360,7 @@ window.app.andonlocationmap = (function ($) {
         //overlay = document.querySelector('#andOnPopUp');
         var selectedStationId = $(this).attr("data-id");
         var selectedStationName = $(this).attr("data-name");
-        $.get('/AndOn/GetCategoryAndColor', function (response) {
+        $.get('/AndOn/GetCategoryAndColor/' + selectedStationId, function (response) {
             $('#andOnPopUp').html('');
             $('#andOnPopUp').html(response);
             $("#andOnPopUp #SelectedStation").val(selectedStationId);

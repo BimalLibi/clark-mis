@@ -180,7 +180,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
 
                     //Create Module
-                    var password = "CLARK#100";
+                    var password = System.Configuration.ConfigurationManager.AppSettings["UserInitialPassword"];
                     if (ConfigurationManager.AppSettings["IsProductionEnvironment"] == "1")
                     {
                         password = this.RandomPassword();
