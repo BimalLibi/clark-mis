@@ -303,8 +303,8 @@ namespace Service.Pattern
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += " Category: " + category;
                 }
-                //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
-                //_sendEmailService.SendSMS(subject, body, notificationData);
+                _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                _sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
