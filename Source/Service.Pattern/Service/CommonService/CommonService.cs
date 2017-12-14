@@ -198,13 +198,13 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = true;
-            if(model.IssueLevelId == Guid.Empty)
+            if (model.IssueLevelId == Guid.Empty)
             {
                 result.Output = false;
                 result.Message = "Issue level should be selected";
                 return result;
             }
-            if(this.GetEndShiftTime() != null)
+            if (this.GetEndShiftTime() != null)
             {
                 result.Output = false;
                 result.Message = "The shift has ended. Please start the shift to raise and issue";
@@ -251,6 +251,7 @@ namespace Service.Pattern
                     andOnEvent.IssueEndTime = DateTime.Now;
                     andOnEvent.IsResolved = true;
                     andOnEvent.AndOnCategoryId = model.Category;
+                    andOnEvent.Comments = model.Comment;
                     _andOnEventRepository.Update(andOnEvent);
 
                 }
@@ -260,6 +261,7 @@ namespace Service.Pattern
                     andOnEvent.IssueEndTime = null;
                     andOnEvent.AndOnCategoryId = model.Category;
                     andOnEvent.ModifiedDate = DateTime.Now;
+                    andOnEvent.Comments = model.Comment;
                     _andOnEventRepository.Update(andOnEvent);
                 }
             }
@@ -268,7 +270,8 @@ namespace Service.Pattern
             {
                 var status = andOnStationStatus.FirstOrDefault();
                 status.AndOnIssueLevelId = model.IssueLevelId;
-                //status.IssueStartTime = DateTime.Now;
+                status.IssueStartTime = DateTime.Now;
+
                 status.ModifiedDate = DateTime.Now;
                 status.AndOnCategoryId = model.Category;
 
@@ -303,8 +306,8 @@ namespace Service.Pattern
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += " Category: " + category;
                 }
-                _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
-                _sendEmailService.SendSMS(subject, body, notificationData);
+                //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                //_sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
@@ -325,7 +328,7 @@ namespace Service.Pattern
                                     select new UserNotificationMatrixDTO
                                     {
                                         PhoneNumber = q.PhoneNumber,
-                                        CellphoneProvider=q.CellProviders,
+                                        CellphoneProvider = q.CellProviders,
                                         Name = q.FirstName + " " + q.LastName,
                                         UserId = q.Id,
                                         Email = q.Email
@@ -336,12 +339,12 @@ namespace Service.Pattern
                 var userNotificationMatrix = (from q in _userNotificationMatrixRepository.TableAsNoTracking
                                               join u in _applicationUserRepository.TableAsNoTracking
                                               on q.UserId equals u.Id
-                                              where q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId && (categoryId != null || q.AndOnCategoryId == categoryId)
+                                              where (q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId) && (categoryId != null && q.AndOnCategoryId == categoryId)
                                               && !(cellLeadUserList.Contains(q.UserId))
                                               select new UserNotificationMatrixDTO
                                               {
                                                   PhoneNumber = u.PhoneNumber,
-                                                  CellphoneProvider=u.CellProviders,
+                                                  CellphoneProvider = u.CellProviders,
                                                   UserId = u.Id,
                                                   Name = u.FirstName + " " + u.LastName,
                                                   Email = u.Email
@@ -505,7 +508,7 @@ namespace Service.Pattern
 
                 var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
                 stationStatus.AndOnIssueLevelId = item.AndOnIssueLevelId;
-                //stationStatus.IssueStartTime = DateTime.Now;
+                stationStatus.IssueStartTime = DateTime.Now;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
             }

@@ -62,25 +62,66 @@ namespace Service.Pattern.Service
             var color = _andOnColorRepository.GetAllQueryable().Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
+            var station = (from q in _andOnStationRepository.GetAllQueryable()
+                           join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
+                            into a
+                           from b in a.DefaultIfEmpty()
+                           select new AndOnDTO()
+                           {
+                               StationCode = q.Code,
+                               AndOnStationId = q.Id,
+                               AndOnIssueLevelId = (b == null) ? color.Id : b.AndOnIssueLevelId,
+                               IssueLevel = (b == null) ? color.IssueLevelName : b.AndOnIssueLevel.IssueLevelName,
+                               ShowCategoryAndTimer = (b == null) ? false : (b.AndOnIssueLevel.IssueLevelName == "Green" ? false : true),
+                               Color = (b == null) ? "gradient-" + color.IssueLevelName.ToLower() : "gradient-" + b.AndOnIssueLevel.IssueLevelName.ToLower(),
+                               AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
+                               IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
+                               AndOnLocationId = q.AndOnLocationId,
+                               IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
+                               ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
+                           }).ToList();
+            var maxStationDate = _andOnEventRepository.GetAllQueryable().GroupBy(L => new { StationId = L.AndOnStationId }).Select(g => new
+            {
+                StationId = g.Key.StationId,
+                IssueDateMax = g.Max(s => s.IssueStartTime)
+            });
+            var stationList = station.GroupJoin(maxStationDate, a => a.AndOnStationId, b => b.StationId, (a, b) => new AndOnDTO()
+            {
+                StationCode = a.StationCode,
+                AndOnStationId = a.AndOnStationId,
+                AndOnIssueLevelId = a.AndOnIssueLevelId,
+                IssueLevel = a.IssueLevel,
+                ShowCategoryAndTimer = a.ShowCategoryAndTimer,
+                Color = a.Color,
+                AndOnCategoryId = a.AndOnCategoryId,
+                IssueCategory = a.IssueCategory,
+                AndOnLocationId = a.AndOnLocationId,
+                IssueStartTime = b.Select(s => s.IssueDateMax).FirstOrDefault() == null ? DateTime.Now : b.Select(s => s.IssueDateMax).FirstOrDefault(),
+                ShowStationName = a.ShowStationName
 
-            var stationList = (from q in _andOnStationRepository.GetAllQueryable()
-                         join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
-                          into a
-                         from b in a.DefaultIfEmpty()
-                               select new AndOnDTO()
-                               {
-                             StationCode = q.Code,
-                             AndOnStationId = q.Id,
-                             AndOnIssueLevelId = (b == null) ? color.Id : b.AndOnIssueLevelId,
-                                   IssueLevel = (b == null) ? color.IssueLevelName : b.AndOnIssueLevel.IssueLevelName,
-                             ShowCategoryAndTimer = (b == null) ? false : (b.AndOnIssueLevel.IssueLevelName == "Green" ? false : true),
-                             Color = (b == null) ? "gradient-" + color.IssueLevelName.ToLower() : "gradient-" + b.AndOnIssueLevel.IssueLevelName.ToLower(),
-                             AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
-                             IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
-                             AndOnLocationId = q.AndOnLocationId,
-                             IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
-                             ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
-                        }).ToList();
+            }).ToList();
+            //var stationList = (from q in _andOnStationRepository.GetAllQueryable()
+            //             join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
+            //              into a
+            //             from b in a.DefaultIfEmpty()
+            //                   select new AndOnDTO()
+            //                   {
+            //                 StationCode = q.Code,
+            //                 AndOnStationId = q.Id,
+            //                 AndOnIssueLevelId = (b == null) ? color.Id : b.AndOnIssueLevelId,
+            //                       IssueLevel = (b == null) ? color.IssueLevelName : b.AndOnIssueLevel.IssueLevelName,
+            //                 ShowCategoryAndTimer = (b == null) ? false : (b.AndOnIssueLevel.IssueLevelName == "Green" ? false : true),
+            //                 Color = (b == null) ? "gradient-" + color.IssueLevelName.ToLower() : "gradient-" + b.AndOnIssueLevel.IssueLevelName.ToLower(),
+            //                 AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
+            //                 IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
+            //                 AndOnLocationId = q.AndOnLocationId,
+            //                 IssueStartTime = b == null ? DateTime.MinValue : b.IssueStartTime,
+            //                 ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
+            //            }).ToList();
+            //foreach(var station in stationList)
+            //{
+            //    station.IssueStartTime = station.IssueStartTime == DateTime.MinValue ? DateTime.MinValue : this.GetLatestIssueStartTime(station.AndOnStationId);
+            //}
 
             var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
             {
@@ -210,7 +251,11 @@ namespace Service.Pattern.Service
         }
         #endregion
 
-
+        public DateTime GetLatestIssueStartTime(Guid id)
+        {
+            var data = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == id).OrderByDescending(q => q.IssueStartTime).Select(q => q.IssueStartTime).FirstOrDefault();
+            return data;
+        }
         public AndOnDTO GetLatestStationStatus(Guid id)
         {
             var result = new AndOnDTO();
