@@ -1,4 +1,5 @@
-﻿@{
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.AndOnDTO
+@{
     Layout = null;
     var category = ViewBag.category as List<ManufacturingInformationSystem.Entities.Model.AndOnCategory>;
     var issueLevel = ViewBag.color as List<ManufacturingInformationSystem.Entities.Model.AndOnIssueLevel>;
@@ -13,20 +14,21 @@
         <div class="form-select clearfix text-center">
             @foreach (var item in category)
             {
+                var classSelectedCategory = (item.Id == Model.AndOnCategoryId ? "selected" : "");
                 <div class="form-col-3">
-                    <button data-id="@item.Id" class="category-list">@item.Category</button>
+                    <button data-id="@item.Id" class="category-list @classSelectedCategory">@item.Category</button>
                 </div>
             }
         </div>
         <h4 class="form-label label-border">Select Color</h4>
         <div class="form-radios clearfix text-center">
             @foreach (var item in issueLevel)
-            {
+                    {
+                        var classSelectedIssueLevel = (item.Id == Model.AndOnIssueLevelId ? "selected" : "");
                 <div>
-                    <input type="radio" id="@item.Id" name="color" class="issue-level">
+                    <input type="radio" id="@item.Id" name="color" class="issue-level @classSelectedIssueLevel">
                     <label for="@item.Id">
                         <span class="bg-@item.Color.ToLower()">
-                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
                         </span>
                     </label>
                 </div>
@@ -50,7 +52,7 @@
                 </div>*@
         </div>
         <h4 class="form-label">Comment </h4>
-        <textarea id="comment" placeholder="Comment" rows="3" class="form-styled"></textarea>
+        <textarea id="comment" placeholder="Comment" rows="3" class="form-styled">@Model.Comment</textarea>
         <button class="btn-confirm">Confirm</button>
         <button class="btn-cancel">Cancel</button>
     </form>

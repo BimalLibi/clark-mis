@@ -54,13 +54,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 aaData = colorForBlink.ToList(),
             }, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult GetCategoryAndColor()
+        public ActionResult GetCategoryAndColor(Guid id)
         {
-            
+            var latestStatus = _andOnService.GetLatestStationStatus(id);
             ViewBag.color = _commonService.GetAllAndOnColor().ToList();
             ViewBag.category = _commonService.GetAllAndOnCategories().ToList();
            
-            return View("AndOnIssueLevelChangeView");
+            return View("AndOnIssueLevelChangeView", latestStatus);
             //return View("AndOnIssueLevelChangeView");
         }
 

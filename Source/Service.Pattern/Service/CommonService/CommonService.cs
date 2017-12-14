@@ -260,7 +260,7 @@ namespace Service.Pattern
             {
                 var status = andOnStationStatus.FirstOrDefault();
                 status.AndOnIssueLevelId = model.IssueLevelId;
-                status.IssueStartTime = DateTime.Now;
+                //status.IssueStartTime = DateTime.Now;
                 status.ModifiedDate = DateTime.Now;
                 status.AndOnCategoryId = model.Category;
 
