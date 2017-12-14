@@ -397,6 +397,7 @@ namespace Service.Pattern
                 {
                     if (eventShift.EndDate == null)
                     {
+                        isUpdated = true;
                         eventShift.EndDate = DateTime.Now;
                         eventShift.ModifiedDate = DateTime.Now;
                         _MISShiftEventRepository.Update(eventShift);
@@ -405,6 +406,7 @@ namespace Service.Pattern
                     }
                     else
                     {
+                        isUpdated = true;
                         eventShift.EndDate = null;
                         eventShift.ModifiedDate = null;
                         _MISShiftEventRepository.Update(eventShift);
@@ -414,6 +416,7 @@ namespace Service.Pattern
                 }
                 else
                 {
+                    isUpdated = true;
                     eventShift.StartDate = DateTime.Now;
                     _MISShiftEventRepository.Update(eventShift);
                     var startPendingEvents = StartAllPendingEvents();
