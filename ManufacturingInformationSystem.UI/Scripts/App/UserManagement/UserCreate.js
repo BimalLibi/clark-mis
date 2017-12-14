@@ -7,6 +7,8 @@ if (!window.app) {
 
 window.app.userCreate = (function ($) {
     var message = "";
+    var isEditUpdate = false;
+    var selectedrowId="";
     var defaultModal =  {
         FirstName: '',
         LastName: '',
@@ -41,7 +43,9 @@ window.app.userCreate = (function ($) {
     confirmExit = function () {
         var _isDirty = fnIsAnytingChangedInForm();
         if (!_isDirty) {
-            return "Do you wish to discard the changes?";
+            if (!isEditUpdate) {
+                return "Do you wish to discard the changes?";
+            }
         }
     }
     initUI = function () {
@@ -50,6 +54,7 @@ window.app.userCreate = (function ($) {
             document.location.href = "/UserManagement";
         });
         $(document).on('click', '#btn_Update', fnEditUser);
+        $("#warning-box").find(".btn-Ok").on('click',fnupdaterow);
         $(document).on('blur', "#Email", fnEmailValidator);
         $(document).on('blur', "#CellPhone", fnCellPhoneValidator);
         
@@ -104,7 +109,7 @@ window.app.userCreate = (function ($) {
         }
     },
     fnCellPhoneValidator = function () {
-        var regex = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regex=/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         if (regex.test($("#CellPhone").val()) == false) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -169,10 +174,11 @@ window.app.userCreate = (function ($) {
         if (!form.valid()) {
             return;
         }
+        isEditUpdate = true;
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone =/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         var validEmail = true;
        
         if (regex.test($("#Email").val()) == false) {
@@ -259,6 +265,8 @@ window.app.userCreate = (function ($) {
     },
     fnEditUser = function (e) {
         e.preventDefault();
+
+        isEditUpdate = true;
         jQuery.ajaxSettings.traditional = false;
 
         var form = $("#UserCreateForm");
@@ -268,7 +276,7 @@ window.app.userCreate = (function ($) {
         }
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /^(?!.*([\(\)\-\/]{2,}|\([^\)]+$|^[^\(]+\)|\([^\)]+\(|\s{2,}).*)\+?([\-\s\(\)\/]*\d){9,15}[\s\(\)]*$/;
+        var regexForPhone = /\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
         if (!regex.test($("#Email").val())) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -313,7 +321,6 @@ window.app.userCreate = (function ($) {
             };
             model.UserNotificationMatrixList.push(notificationModel);
         });
-        _isDirty = false;
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',
@@ -367,8 +374,9 @@ window.app.userCreate = (function ($) {
             else
             { 
                 $('#user-notification-list').append(
-                  "<tr><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id=""><i class="fa fa-times"></i></button>' + "</td></tr>"
+                  "<tr id="+ nextIndex +"><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id="'+ nextIndex +'"><i class="fa fa-trash"></i>Delete</button>' + "</td></tr>"
                 );
+                notification("Add success", "addsuccess");
             }
 
             $("#andoncolor").val('');
@@ -405,12 +413,31 @@ window.app.userCreate = (function ($) {
     },
     deleteRow = function (e) {
         e.preventDefault();
+        selectedrowId = $(this).parent().parent().attr("id");
+        console.log(selectedrowId)
         $('#cofirm-box').removeAttr('hidden');
-            $("#cofirm-box #notify-btn").click(function () {
-                $(this).parent().parent().remove();
-            });
-        
+        warningBox("Are you Sure you want to delete?", "warning");
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            selectedrowId=0;
+            $('#warning-box').removeClass('open');
+        });
+                
     },
+
+    fnupdaterow=function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            $("#user-notification-list #"+ selectedrowId).remove();
+            $("#user-notification-list > tbody  > tr").each(function (i, v) {
+                $(this).children('td:first').html(i + 1);
+                $(v).attr("id", i + 1);
+            });
+            selectedrowId=0;
+            console.log(i);
+            console.log(selectedrowId)
+    },
+
+
     validationForDuplicateEntry = function (category, color, location) {
         $("#user-notification-list > tbody  > tr").each(function (i, v) {
             var existingCategory = $(v).find(".category").attr("data-categoryid");
@@ -444,6 +471,10 @@ window.app.userCreate = (function ($) {
             $('#warning-box-2 .mb-content').empty();
             $('#warning-box-2 .mb-content').html(message);
             $('#warning-box-2').addClass('open');
+        }   else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
 
             //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
         }

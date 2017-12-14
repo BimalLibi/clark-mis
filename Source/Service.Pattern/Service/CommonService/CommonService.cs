@@ -198,6 +198,12 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = true;
+            if(model.IssueLevelId == Guid.Empty)
+            {
+                result.Output = false;
+                result.Message = "Issue level should be selected";
+                return result;
+            }
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
@@ -283,13 +289,14 @@ namespace Service.Pattern
                 var notificationData = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
                 var category = string.Empty;
                 var subject = "Issue";
-                var body = string.Format("Station: {stationname} down. Andon level: {color}.", selectedStation, selectedIssueLevel);
+                var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
                 if (model.Category != null)
                 {
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += "Category: " + category;
                 }
                 _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                _sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
@@ -314,11 +321,13 @@ namespace Service.Pattern
                                         UserId = q.Id
                                     }).ToList();
 
+                var cellLeadUserList = cellLeadList.Select(q => q.UserId).ToList();
+
                 var userNotificationMatrix = (from q in _userNotificationMatrixRepository.TableAsNoTracking
                                               join u in _applicationUserRepository.TableAsNoTracking
                                               on q.UserId equals u.Id
                                               where q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId && (categoryId != null || q.AndOnCategoryId == categoryId)
-                                              && !(cellLeadList.Select(a => a.UserId).Contains(q.UserId))
+                                              && !(cellLeadUserList.Contains(q.UserId))
                                               select new UserNotificationMatrixDTO
                                               {
                                                   Email = u.Email,
@@ -326,7 +335,7 @@ namespace Service.Pattern
                                                   Name = u.FirstName + " " + u.LastName
                                               }).ToList();
 
-                result = cellLeadList.Concat(userNotificationMatrix).ToList().Concat(cellLeadList).ToList();
+                result = cellLeadList.Concat(userNotificationMatrix).ToList();
             }
 
             return result;
@@ -354,9 +363,17 @@ namespace Service.Pattern
                 }
                 else
                 {
-                    result.Output = false;
-                    result.Message = "Shift has not been started yet";
-                    return result;
+                    var startEventShift = new MISShiftEvent();
+                    startEventShift.Id = Guid.NewGuid();
+                    startEventShift.Date = DateTime.Now;
+                    startEventShift.StartDate = DateTime.Now;
+                    startEventShift.EndDate = DateTime.Now;
+                    startEventShift.CreatedDate = DateTime.Now;
+                    startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                    _MISShiftEventRepository.Insert(startEventShift);
+                    isUpdated = true;
+                    var stopAllExistingEvents = StopAllExistingEvents();
+                    isUpdated = isUpdated || stopAllExistingEvents;
                 }
             }
             else
@@ -373,9 +390,11 @@ namespace Service.Pattern
                     }
                     else
                     {
-                        result.Output = false;
-                        result.Message = "Event shift has already been closed";
-                        return result;
+                        eventShift.EndDate = null;
+                        eventShift.ModifiedDate = null;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var startPendingEvents = StartTodaysClosedEvents();
+                        isUpdated = isUpdated || startPendingEvents;
                     }
                 }
                 else
@@ -393,6 +412,34 @@ namespace Service.Pattern
             }
 
             return result;
+        }
+
+        public bool StartTodaysClosedEvents()
+        {
+            var result = new ValidationDTO();
+            result.Output = false;
+            var todaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
+                                    && (q.IsResolved == null || q.IsResolved == false) && q.IsResolvedOnSameDay == false).ToList();
+            foreach (var item in todaysEvent)
+            {
+                item.IssueEndTime = null;
+                item.IsResolvedOnSameDay = null;
+                item.ModifiedDate = DateTime.Now;
+                _andOnEventRepository.Update(item);
+
+                var stationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == item.AndOnStationId).FirstOrDefault();
+                stationStatus.AndOnIssueLevelId = item.AndOnIssueLevelId;
+                stationStatus.IssueStartTime = item.IssueStartTime;
+                stationStatus.AndOnCategoryId = item.AndOnCategoryId;
+                _andOnStationStatusRepository.Update(stationStatus);
+            }
+
+            if (todaysEvent.Count() > 0)
+            {
+                result.Output = true;
+            }
+
+            return result.Output;
         }
 
         public bool StartAllPendingEvents()
@@ -463,7 +510,7 @@ namespace Service.Pattern
 
             if (eventShift == null)
             {
-                return true;
+                return false;
             }
             else
             {

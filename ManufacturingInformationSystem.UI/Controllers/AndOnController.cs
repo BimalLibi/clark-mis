@@ -72,11 +72,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ReportAndOnIssue(AndOnIssueLevelDTO model)
         {
             var result = _commonService.ReportAndOnIssue(model);
-            var notificationList = new List<UserNotificationMatrixDTO>();
-            if(result.Output)
-            {
-                notificationList = _commonService.GetUserNotificationMatrix(model.IssueLevelId, model.Category.Value, model.AndOnStationId);
-            }
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }

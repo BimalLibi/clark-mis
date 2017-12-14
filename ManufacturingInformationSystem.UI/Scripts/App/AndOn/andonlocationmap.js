@@ -10,6 +10,11 @@ window.app.andonlocationmap = (function ($) {
     var locationData = [];
     var selectedCategory = "";
     var selectedIssueLevel = "";
+    var dateValueObject = {
+
+        timeValue: moment().format("hh:mm:ss A")
+
+    };
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -22,15 +27,17 @@ window.app.andonlocationmap = (function ($) {
         $(document).on('click', '.issue-level', fnSelectIssueLevel);
         $(document).on('click', '.btn-confirm', fnConfirmReport);
         $(document).on('click', "#frm-ChangeIssueLevel .btn-cancel", fnClosePopup);
-        $(document).on('click', "#frm-ChangeIssueLevel .content-modal-close", fnClosePopup);
+        $(document).on('click', "#issueModal .back-button", fnClosePopup);
         $(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
         $(document).on('click', "#andOnPopUp #comment", fnInitKeyboard);
+        $(document).on('click', "#btn-ok", fnReportProblem);
+
     },
     initUI = function () {
         fnGetLocaionMap();
         loadLocationMapData();
         setTimeout(function () {
-        
+
         }, 3000);
     },
     fnInitKeyboard = function () {
@@ -55,8 +62,8 @@ window.app.andonlocationmap = (function ($) {
             },
             position: {
                 of: null, // null = attach to input/textarea; use $(sel) to attach elsewhere
-                my: 'center top',
-                at: 'center top',
+                my: 'center bottom',
+                at: 'center bottom',
                 at2: 'center bottom' // used when "usePreview" is false
             },
 
@@ -143,9 +150,7 @@ window.app.andonlocationmap = (function ($) {
             visible: function (e, keyboard, el) { },
             beforeClose: function (e, keyboard, el, accepted) { }
 
-        })
-            // activate the typing extension
-            .addTyping();
+        });
 
         /* Combos Regex -
         Normally you would change $.keyboard.comboRegex before initializing the keyboard because it stores the current regex, but for this demo I moved it to the bottom and thus you need to change the stored regex.
@@ -168,43 +173,55 @@ window.app.andonlocationmap = (function ($) {
         });
     },
     fnClosePopup = function (e) {
-        if (e != undefined)
-        {
+        if (e != undefined) {
             e.preventDefault();
         }
         $('#andOnPopUp').css("display", "none");
         $("#andOnLocationMap").removeClass("modal-blur");
+        selectedIssueLevel = "";
+        selectedCategory = "";
     },
     fnStartEndShift = function (e) {
         e.preventDefault();
         var isStartShift = true;
-        if($(this).hasClass("active"))
-        {
+        if ($(this).hasClass("active")) {
             isStartShift = false;
         }
-
-        $.ajax({
-            type: 'POST',
-            url: '/AndOn/StartEndShift',
-            data: JSON.stringify({ isStartShift: isStartShift }),
-            contentType: "application/json;charset=utf-8"
-        }).done(function (response) {
-            if (response.Output) {
-                if (response.Output)
-                {
-                    if(isStartShift)
-                    {
-                        $(this).addClass("active");
+        swal({
+            text: "Are you sure?",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/AndOn/StartEndShift',
+                    data: JSON.stringify({ isStartShift: isStartShift }),
+                    contentType: "application/json;charset=utf-8"
+                }).done(function (response1) {
+                    var response = response1.result;
+                    if (response.Output) {
+                        if (response.Output) {
+                            if (isStartShift) {
+                                $(this).addClass("active");
+                            }
+                            else {
+                                $(this).removeClass("active")
+                            }
+                        }
+                        location.reload();
                     }
-                    else
-                    {
-                        $(this).removeClass("active")
+                    else {
+                        swal({
+                            text: response.Message,
+                            showCancelButton: false,
+                            cancelButtonClass: 'btn-secondary waves-effect',
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
                     }
-                }
-                location.reload();
-            }
-            else {
-                notification(response.Message, "error");
+                });
             }
         });
     },
@@ -227,23 +244,58 @@ window.app.andonlocationmap = (function ($) {
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
-        //notification("Are you sure?", "warning");
-        //$('#btn-Ok').click()
-        //{
-        //    console.log('save')
-            fnReportProblem();
-        //}
-        
-
+        swal({
+            text: "Are you sure?",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Yes',
+            cancelButtonText:'No'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                fnReportProblem();
+            }
+        });
     },
     loadLocationMapData = function () {
-        
+
         $.ajax({
             type: 'GET',
             url: '/AndOn/GetLocationMap'
         }).done(function (response) {
             locationData = response.aaData;
             console.log(locationData);
+            var html = "<div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
+            html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
+            html += "</div>";
+            console.log(html);
+
+            Vue.component('timer', {
+                props: ['timer'],
+                template:'<span class="date">{{timeValue}}</span>',
+                data: function () {
+                    //var time = Timer;
+                    //var test = props;
+                    var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                    console.log(time);
+                    setInterval(function () {
+                        newDate = new Date();
+                        newStamp = newDate.getTime();
+                        var diff = Math.round((newStamp - 45454545) / 1000);
+                        var h = Math.floor(diff / (60 * 60));
+                        diff = diff - (h * 60 * 60);
+                        var m = Math.floor(diff / (60));
+                        diff = diff - (m * 60);
+                        var s = diff;
+
+                        dateValueObject.timeValue = h + " hours(h), " + m + " min(s), " + s + " second(s)";
+                    }, 1000);
+                    return dateValueObject;
+                }
+            });
+            Vue.component('station-item', {
+                props: ['stationitem'],
+                template: html 
+            });
             var app = new Vue({
                 el: '#app',
                 data: {
@@ -260,55 +312,6 @@ window.app.andonlocationmap = (function ($) {
                     }
                 }
             })
-            Vue.component('station-item', {
-                props: ['stationitem'],
-                template: '<div class="low-volume"><div v-bind:class="grid-circle gradient-{{stationitem.Color}}"></div><p>{{stationitem.Code}}</p></div>'
-            });
-
-            //Vue.component('Countdown', {
-            //    template: '#countdown-template',
-            //    props: {
-            //        date: {
-            //            type: Number,
-            //            coerce: str => Math.trunc(Date.parse(str) / 1000)
-            //        }
-            //    },
-            //    data() {
-            //        return {
-            //            now: Math.trunc((new Date()).getTime() / 1000)
-            //        }
-            //    },
-            //    ready() {
-            //        window.setInterval(() => {
-            //            this.now = Math.trunc((new Date()).getTime() / 1000);
-            //        }, 1000);
-            //    },
-            //    computed: {
-            //        seconds() {
-            //            return (this.date - this.now) % 60;
-            //        },
-            //        minutes() {
-            //            return Math.trunc((this.date - this.now) / 60) % 60;
-            //        },
-            //        hours() {
-            //            return Math.trunc((this.date - this.now) / 60 / 60) % 24;
-            //        },
-            //        days() {
-            //            return Math.trunc((this.date - this.now) / 60 / 60 / 24);
-            //        }
-            //    }
-            //})
-
-            //new Vue({
-            //    el: '#timer',
-            //})
-
-            //Vue.filter('two_digits', function (value) {
-            //    if (value.toString().length <= 1) {
-            //        return "0" + value.toString();
-            //    }
-            //    return value.toString();
-            //});
         });
     },
     fnShowLocationMapToPopup = function (e) {
@@ -330,7 +333,6 @@ window.app.andonlocationmap = (function ($) {
             return false;
         });
     },
-
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
         var selectedStationId = $(this).attr("data-id");
@@ -355,22 +357,27 @@ window.app.andonlocationmap = (function ($) {
             Comment: $("#frm-ChangeIssueLevel").find("#comment").val(),
             Category: selectedCategory
         };
-
-        console.log(model);
         $.ajax({
             type: 'POST',
             url: '/AndOn/ReportAndOnIssue',
             data: JSON.stringify({ model: model }),
             contentType: "application/json;charset=utf-8"
         }).done(function (response) {
-            if (response.Output) {
+            console.log(response);
+            var result = response.result;
+            selectedIssueLevel = "";
+            selectedCategory = "";
+            if (result.Output) {
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
             }
-            else
-            {
-                alert(response.Message);
-                notification(response.Message, "error");
+            else {
+                swal({
+                    text: result.Message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
             }
             //$(".division1 img").attr("src", response);
         });
