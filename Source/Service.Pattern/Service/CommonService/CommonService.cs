@@ -318,7 +318,7 @@ namespace Service.Pattern
                                               join u in _applicationUserRepository.TableAsNoTracking
                                               on q.UserId equals u.Id
                                               where q.AndOnIssueLevelId == issueId && q.AndOnLocationId == lineId && (categoryId != null || q.AndOnCategoryId == categoryId)
-                                              && !(cellLeadList.Select(q => q.UserId).Contains(q.UserId))
+                                              && !(cellLeadList.Select(a => a.UserId).Contains(q.UserId))
                                               select new UserNotificationMatrixDTO
                                               {
                                                   Email = u.Email,
