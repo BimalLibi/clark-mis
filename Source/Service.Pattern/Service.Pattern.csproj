@@ -99,6 +99,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CustomHelper.cs" />
+    <Compile Include="Service\AndonReport\AndonReportService.cs" />
+    <Compile Include="Service\AndonReport\IAndonReportService.cs" />
     <Compile Include="Service\CommonService\CommonService.cs" />
     <Compile Include="Service\CommonService\ICommonService.cs" />
     <Compile Include="Service\LookUp\ILookUpService.cs" />
