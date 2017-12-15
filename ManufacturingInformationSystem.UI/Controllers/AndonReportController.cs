@@ -35,13 +35,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetAllReportData(DateTime startDate, DateTime endDate)
+        public ActionResult GetAllReportData(DateTime startDate, DateTime endDate)
         {
             var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate);
-            return Json(new
-            {
-                aaData = result,
-            }, JsonRequestBehavior.AllowGet);
+            return View("Index",result);
         }
 
         //[HttpGet]
