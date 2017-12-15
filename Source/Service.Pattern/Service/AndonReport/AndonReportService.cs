@@ -33,7 +33,7 @@ namespace Service.Pattern.Service
         private readonly IMISShiftEventRepository _MISShiftEventRepository;
 
 
-        public AndOnReportService(
+        public AndonReportService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IAndOnStationRepository andOnStationRepository,
@@ -88,21 +88,20 @@ namespace Service.Pattern.Service
             }).ToList();
 
 
-            //var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-            //List<LocationMapDTO> locationMapList = new List<LocationMapDTO>();
+            var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
+            List<LocationReporttDTO> locationMapList = new List<LocationReporttDTO>();
             //var endShiftTime = this.GetEndShiftTime();
-            //foreach (var lL in locations)
-            //{
-            //    var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
-            //    var data = new LocationMapDTO();
-            //    data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
-            //    data.LocationId = lL.Id;
-            //    data.LocationName = lL.Name;
-            //    data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
-            //    data.FullCycleCount = eventLocation == null ? string.Empty : eventLocation.Count.ToString();
-            //    data.EndShiftTime = endShiftTime;
-            //    locationMapList.Add(data);
-            //}
+            foreach (var lL in locations)
+            {
+                var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
+                var data = new LocationReporttDTO();
+                //data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
+                data.LocationId = lL.Id;
+                data.LocationName = lL.Name;
+                //data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
+                //data.FullCycleCount = eventLocation == null ? string.Empty : eventLocation.Count.ToString();
+                locationMapList.Add(data);
+            }
 
             return locationList;
         }
