@@ -287,10 +287,22 @@ window.app.andonlocationmap = (function ($) {
 
                             var diff = Math.round((newStamp - time) / 1000);
                             var h = Math.floor(diff / (60 * 60));
+                            if (h < 10)
+                            {
+                                h = '0' + h;
+                            }
                             diff = diff - (h * 60 * 60);
                             var m = Math.floor(diff / (60));
+                            if (m < 10)
+                            {
+                                m = '0' + m;
+                            }
                             diff = diff - (m * 60);
                             var s = diff;
+                            if (s < 10)
+                            {
+                                s='0'+s
+                            }
 
                             dateValueObject.timeValue = h + ":" + m + ":" + s;
                         }, 1000);
@@ -302,10 +314,22 @@ window.app.andonlocationmap = (function ($) {
                         console.log("End Time", endtimeStamp);
                         var diff = Math.round((endtimeStamp - time) / 1000);
                         var h = Math.floor(diff / (60 * 60));
-                        diff = diff - (h * 60 * 60);
-                        var m = Math.floor(diff / (60));
-                        diff = diff - (m * 60);
-                        var s = diff;
+                            if (h < 10)
+                            {
+                                h = '0' + h;
+                            }
+                            diff = diff - (h * 60 * 60);
+                            var m = Math.floor(diff / (60));
+                            if (m < 10)
+                            {
+                                m = '0' + m;
+                            }
+                            diff = diff - (m * 60);
+                            var s = diff;
+                            if (s < 10)
+                            {
+                                s='0'+s
+                            }
 
                         dateValueObject.timeValue = h + ":" + m + ":" + s;
                     }
