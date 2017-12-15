@@ -12,6 +12,6 @@ namespace Service.Pattern.Service
 {
     public interface IAndonReportService
     {
-        List<LocationMapDTO> GetAllAndOnStationReport();
+        List<LocationReporttDTO> GetAllAndOnStationReport(DateTime startDate, DateTime endDate);
     }
 }

@@ -35,14 +35,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetAllReportData(jQueryDataTableParamModel param)
+        public JsonResult GetAllReportData(DateTime startDate, DateTime endDate)
         {
-            var result = _andOnReportService.GetAllAndOnStationReport();
+            var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate);
             return Json(new
             {
-                param.sEcho,
-                iTotalRecords = 1,
-                iTotalDisplayRecords = 1,
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
         }
