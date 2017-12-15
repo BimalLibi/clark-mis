@@ -237,15 +237,29 @@ namespace Service.Pattern.Service
 
             var seconds = timeelapsed;
 
-            var hours = Convert.ToInt64(seconds / 3600);
+            var hours = Convert.ToInt64(seconds / 3600).ToString();
+            if (hours.Length < 2)
+            {
+                hours = "0" + hours;
+            }
             seconds = seconds % 3600;
 
-            var minutes = Convert.ToInt64(seconds / 60);
+            var minutes = Convert.ToInt64(seconds / 60).ToString();
+            if(minutes.Length<2)
+            {
+                minutes = "0" + minutes;
+            }
 
             seconds = seconds % 60;
 
+            var nseconds = seconds.ToString();
+            if (nseconds.Length < 2)
+            {
+                nseconds = "0" + nseconds;
+            }
 
-            return hours.ToString() + ':' + minutes + ':' + seconds;
+
+            return hours + ':' + minutes + ':' + nseconds;
 
 
         }
