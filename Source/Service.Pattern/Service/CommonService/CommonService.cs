@@ -218,6 +218,13 @@ namespace Service.Pattern
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if (andOnEvent == null)
             {
+                if(model.IssueLevelId == issuelevel.Id)
+                {
+                    result.Output = false;
+                    result.Message = "Issue level green cannot recorded";
+                    return result;
+                }
+
                 var newEvent = new AndOnEvent();
                 newEvent.Id = Guid.NewGuid();
                 newEvent.IssueStartTime = DateTime.Now;
