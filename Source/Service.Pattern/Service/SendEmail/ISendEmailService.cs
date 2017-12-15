@@ -14,5 +14,7 @@ namespace Service.Pattern.Service
         void SenEmailWhenImportFails(string body, string subject);
         void SendEmailWhenIssueEncoutered(string subject, string body, List<UserNotificationMatrixDTO> userList);
         void SendSMS(string subject, string body, List<UserNotificationMatrixDTO> userList);
+
+        void SendEmail(string to, string subject, string message);
     }
 }

@@ -21,28 +21,41 @@ namespace ManufacturingInformationSystem.Console
             {
                 using (var container = Bootstrapper.container.BeginLifetimeScope())
                 {
-                    var _projectSheetService = Bootstrapper.Resolve<IProjectSheetService>();
-                    var importProject = _projectSheetService.ImportProjectFromBAAN();
-                    if (importProject.Output)
+                    if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "StartShift")
                     {
-                        System.Console.WriteLine("Complete Migration");
+                        var _commonService = Bootstrapper.Resolve<ICommonService>();
+                        _commonService.StartShiftSchedular();
+                    }
+                    else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "EndShift")
+                    {
+                        var _commonService = Bootstrapper.Resolve<ICommonService>();
+                        _commonService.EndShiftSchedular();
                     }
                     else
                     {
-                        var emailTemplate = new EmailTemplate();
-                        //send mail logic
-                        var _emailService = Bootstrapper.Resolve<ISendEmailService>();
-                        string mailBody = "";
+                        var _projectSheetService = Bootstrapper.Resolve<IProjectSheetService>();
+                        var importProject = _projectSheetService.ImportProjectFromBAAN();
+                        if (importProject.Output)
+                        {
+                            System.Console.WriteLine("Complete Migration");
+                        }
+                        else
+                        {
+                            var emailTemplate = new EmailTemplate();
+                            //send mail logic
+                            var _emailService = Bootstrapper.Resolve<ISendEmailService>();
+                            string mailBody = "";
 
-                        mailBody += "<p>Hi,</p>";
-                        mailBody += "<p>"+importProject.Message + "</p><br>";
+                            mailBody += "<p>Hi,</p>";
+                            mailBody += "<p>" + importProject.Message + "</p><br>";
 
-                        mailBody += "<p>Thank you,</p>";
-                        mailBody += "<p>Webmaster</p>";
+                            mailBody += "<p>Thank you,</p>";
+                            mailBody += "<p>Webmaster</p>";
 
-                        var subject="Project Import Failures";
-                        _emailService.SenEmailWhenImportFails(mailBody, subject);
-                        System.Console.WriteLine("Complete Migration");
+                            var subject = "Project Import Failures";
+                            _emailService.SenEmailWhenImportFails(mailBody, subject);
+                            System.Console.WriteLine("Complete Migration");
+                        }
                     }
                 }
             }
