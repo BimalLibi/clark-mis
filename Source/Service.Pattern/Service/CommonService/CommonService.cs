@@ -297,7 +297,7 @@ namespace Service.Pattern
             if (result.Output)
             {
                 var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
-                var notificationData = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                var userList = new List<UserNotificationMatrixDTO>();
                 var category = string.Empty;
                 var subject = "Issue";
                 var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
@@ -306,8 +306,32 @@ namespace Service.Pattern
                     category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
                     body += " Category: " + category;
                 }
-                _sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
-                _sendEmailService.SendSMS(subject, body, notificationData);
+
+                if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
+                {
+                    var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+                    foreach (var mailTo in mailToList)
+                    {
+                        var defaultUser = new UserNotificationMatrixDTO();
+                        defaultUser.Email = mailTo;
+                        userList.Add(defaultUser);
+                    }
+                }
+                else
+                {
+                    userList = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                }
+
+                //foreach(var item in employeeEmailList)
+                Parallel.ForEach(userList, item =>
+                {
+                    this._sendEmailService.SendEmail(
+                        to: item.Email,
+                        subject: subject,
+                        message: body);
+                });
+                //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
+                //_sendEmailService.SendSMS(subject, body, notificationData);
             }
 
             return result;
@@ -553,6 +577,36 @@ namespace Service.Pattern
             else
             {
                 return eventShift.EndDate;
+            }
+        }
+
+        public bool StartShiftSchedular()
+        {
+            var today = DateTime.Now.ToString("MM/dd/yyyy");
+            var holidayList = this.GetHolidayList();
+            if (!holidayList.Contains(today))
+            {
+                var data = StartEndShift(true);
+                return data.Output;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+        public bool EndShiftSchedular()
+        {
+            var today = DateTime.Now.ToString("MM/dd/yyyy");
+            var holidayList = this.GetHolidayList();
+            if (!holidayList.Contains(today))
+            {
+                var data = StartEndShift(false);
+                return data.Output;
+            }
+            else
+            {
+                return true;
             }
         }
     }
