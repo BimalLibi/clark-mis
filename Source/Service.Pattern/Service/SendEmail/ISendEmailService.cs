@@ -13,7 +13,7 @@ namespace Service.Pattern.Service
         void SendEmailWhenECRSentToReview(string email, string body, string subject);
         void SenEmailWhenImportFails(string body, string subject);
         void SendEmailWhenIssueEncoutered(string subject, string body, List<UserNotificationMatrixDTO> userList);
-        void SendSMS(string subject, string body, List<UserNotificationMatrixDTO> userList);
+        void SendSMS(string subject, string body, string phoneNumber, string cellProvider);
 
         void SendEmail(string to, string subject, string message);
     }

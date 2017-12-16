@@ -206,9 +206,19 @@ window.app.andonlocationmap = (function ($) {
                         if (response.Output) {
                             if (isStartShift) {
                                 $(this).addClass("active");
+                                swal({
+                                    text: "Shift started successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
                             }
                             else {
-                                $(this).removeClass("active")
+                                $(this).removeClass("active");
+                                swal({
+                                    text: "Shift ended successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
                             }
                         }
                     }
@@ -234,12 +244,24 @@ window.app.andonlocationmap = (function ($) {
     },
     fnSelectCategory = function (e) {
         e.preventDefault();
+        selectedCategory = $(this).attr("data-id");
         $(".category-list").each(function (i, v) {
-            $(v).removeClass("selected");
+            if ($(v).attr("data-id") == selectedCategory) {
+                if($(v).hasClass("selected"))
+                {
+                    $(v).removeClass("selected");
+                }
+                else
+                {
+                    $(v).addClass("selected");
+                }
+            }
+            else {
+                $(v).removeClass("selected");
+            }
         });
 
-        selectedCategory = $(this).attr("data-id");
-        $(this).addClass("selected");
+
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
@@ -248,7 +270,7 @@ window.app.andonlocationmap = (function ($) {
             showCancelButton: true,
             confirmButtonClass: "btn-danger",
             confirmButtonText: 'Yes',
-            cancelButtonText:'No'
+            cancelButtonText: 'No'
         }).then(function (isConfirm) {
             if (isConfirm) {
                 fnReportProblem();
@@ -268,18 +290,17 @@ window.app.andonlocationmap = (function ($) {
 
             Vue.component('timer', {
                 props: ['timer', 'endshifttime'],
-                template:'<span>{{timeValue}}</span>',
+                template: '<span>{{timeValue}}</span>',
                 data: function () {
                     var dateValueObject = {
 
                         timeValue: moment().format("hh:mm:ss A")
 
                     };
-                   
+
                     var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
                     var endshifttime = this.endshifttime;
-                    if (endshifttime == undefined)
-                    {
+                    if (endshifttime == undefined) {
                         setInterval(function () {
                             newDate = new Date();
 
@@ -287,60 +308,53 @@ window.app.andonlocationmap = (function ($) {
 
                             var diff = Math.round((newStamp - time) / 1000);
                             var h = Math.floor(diff / (60 * 60));
-                            if (h < 10)
-                            {
+                            if (h < 10) {
                                 h = '0' + h;
                             }
                             diff = diff - (h * 60 * 60);
                             var m = Math.floor(diff / (60));
-                            if (m < 10)
-                            {
+                            if (m < 10) {
                                 m = '0' + m;
                             }
                             diff = diff - (m * 60);
                             var s = diff;
-                            if (s < 10)
-                            {
-                                s='0'+s
+                            if (s < 10) {
+                                s = '0' + s
                             }
 
                             dateValueObject.timeValue = h + ":" + m + ":" + s;
                         }, 1000);
                     }
-                    else
-                    {
+                    else {
                         var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
                         console.log("Issue Time", time);
                         console.log("End Time", endtimeStamp);
                         var diff = Math.round((endtimeStamp - time) / 1000);
                         var h = Math.floor(diff / (60 * 60));
-                            if (h < 10)
-                            {
-                                h = '0' + h;
-                            }
-                            diff = diff - (h * 60 * 60);
-                            var m = Math.floor(diff / (60));
-                            if (m < 10)
-                            {
-                                m = '0' + m;
-                            }
-                            diff = diff - (m * 60);
-                            var s = diff;
-                            if (s < 10)
-                            {
-                                s='0'+s
-                            }
+                        if (h < 10) {
+                            h = '0' + h;
+                        }
+                        diff = diff - (h * 60 * 60);
+                        var m = Math.floor(diff / (60));
+                        if (m < 10) {
+                            m = '0' + m;
+                        }
+                        diff = diff - (m * 60);
+                        var s = diff;
+                        if (s < 10) {
+                            s = '0' + s
+                        }
 
                         dateValueObject.timeValue = h + ":" + m + ":" + s;
                     }
                     console.log(this.endshifttime);
-                    
+
                     return dateValueObject;
                 }
             });
             Vue.component('station-item', {
                 props: ['stationitem', 'endshifttime'],
-                template: html 
+                template: html
             });
             var app = new Vue({
                 el: '#app',
@@ -382,6 +396,7 @@ window.app.andonlocationmap = (function ($) {
     },
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
+        $('html, body').css('overflow', 'hidden');
         var selectedStationId = $(this).attr("data-id");
         var selectedStationName = $(this).attr("data-name");
         $.get('/AndOn/GetCategoryAndColor/' + selectedStationId, function (response) {
@@ -399,19 +414,33 @@ window.app.andonlocationmap = (function ($) {
     },
     fnReportProblem = function () {
         var selectedIssue = "";
+        var selectedIssueName = "";
         var selectedCat = "";
+        var selectedCatName = "";
         $(".issue-level").each(function (i, v) {
-            if($(v).hasClass("selected"))
-            {
+            if ($(v).hasClass("selected")) {
                 selectedIssue = $(v).attr("id");
+                selectedIssueName = $(v).attr("data-name");
             }
         });
 
         $(".category-list").each(function (i, v) {
             if ($(v).hasClass("selected")) {
                 selectedCat = $(v).attr("data-id");
+                selectedCatName = $(v).attr("data-name");
             }
         });
+
+        if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "")
+        {
+            $(".category-list").each(function (i, v) {
+                if($(v).attr("data-name") == "prod")
+                {
+                    $(v).addClass("selected");
+                    selectedCat = $(v).attr("data-id");
+                }
+            });
+        }
         var model = {
             AndOnStationId: $("#SelectedStation").val(),
             IssueLevelId: selectedIssue,
@@ -430,6 +459,11 @@ window.app.andonlocationmap = (function ($) {
                 selectedCategory = "";
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
+                swal({
+                    text: "Issue reported successfully",
+                    showCancelButton: false,
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
             }
             else {
                 swal({

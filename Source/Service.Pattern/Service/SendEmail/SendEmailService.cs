@@ -22,7 +22,7 @@ namespace Service.Pattern.Service
             this._storedProcedureRepository = storedProcedureRepository;
             _cellProviderRepository = cellProviderRepository;
         }
-        
+
         public void SendEmailWhenUserCreated(string email, string body)
         {
             var mail = new MailMessage();
@@ -40,7 +40,7 @@ namespace Service.Pattern.Service
                     {
                         mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
                         mail.To.Add(mailTo);
-                        foreach(var item in mailToCC)
+                        foreach (var item in mailToCC)
                         {
                             if (!string.IsNullOrWhiteSpace(item))
                             {
@@ -323,13 +323,10 @@ namespace Service.Pattern.Service
             }
         }
 
-        
 
-        public void SendSMS(string subject, string body, List<UserNotificationMatrixDTO> userList)
+
+        public void SendSMS(string subject, string body, string phoneNumber, string cellProvider)
         {
-            var users = userList.Where(q => q.CellphoneProvider != null && q.PhoneNumber != null).ToList();
-            var cellProviders = users.Select(q => q.CellphoneProvider).ToList();
-            var cellProviderList= _cellProviderRepository.TableAsNoTracking.Where(q => cellProviders.Contains(q.Id)).ToList();
             var sms = new MailMessage();
             var client = new SmtpClient();
             string message = "";
@@ -341,53 +338,46 @@ namespace Service.Pattern.Service
                 {
                     if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                     {
-                        foreach (var item in userList)
+                        smsTo = phoneNumber + cellProvider;
+                        sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                        sms.To.Add(smsTo);
+                        //sms.Subject = subject;
+                        sms.Body = body;
+                        sms.IsBodyHtml = true;
+                        client.Port = smtpPort;
+                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        var credential = new NetworkCredential
                         {
-                            smsTo = item.PhoneNumber + cellProviderList.Where(q => q.Id == item.CellphoneProvider).Select(q => q.SMSDomain).FirstOrDefault();
-                            sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                            sms.To.Add(smsTo);
-                            sms.Subject = subject;
-                            sms.Body = body;
-                            sms.IsBodyHtml = true;
-                            client.Port = smtpPort;
-                            client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                            var credential = new NetworkCredential
-                            {
-                                UserName = ConfigurationManager.AppSettings["MailUsername"],
-                                Password = ConfigurationManager.AppSettings["MailPassword"]
-                            };
+                            UserName = ConfigurationManager.AppSettings["MailUsername"],
+                            Password = ConfigurationManager.AppSettings["MailPassword"]
+                        };
 
-                            client.UseDefaultCredentials = false;
-                            client.EnableSsl = true;
-                            client.Credentials = credential;
-                            client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
-                        }
+                        client.UseDefaultCredentials = false;
+                        client.EnableSsl = true;
+                        client.Credentials = credential;
+                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
                     else
                     {
-                        foreach (var item in userList)
-                        {
-                            smsTo = item.PhoneNumber + cellProviderList.Where(q => q.Id == item.CellphoneProvider).Select(q => q.SMSDomain).FirstOrDefault();
-                            sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                            sms.To.Add(smsTo);
-                            sms.Subject = subject;
-                            sms.Body = body;
-                            sms.IsBodyHtml = true;
-                            //client.Port = smtpPort;
-                            //client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                            //var credential = new NetworkCredential
-                            //{
-                            //    UserName = ConfigurationManager.AppSettings["MailUsername"],
-                            //    Password = ConfigurationManager.AppSettings["MailPassword"]
-                            //};
-                            //client.UseDefaultCredentials = false;
-                            //client.EnableSsl = true;
-                            //client.Credentials = credential;
-                            //client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                        smsTo = phoneNumber + cellProvider;
+                        sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                        sms.To.Add(smsTo);
+                        //sms.Subject = subject;
+                        sms.Body = body;
+                        sms.IsBodyHtml = true;
+                        //client.Port = smtpPort;
+                        //client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        //var credential = new NetworkCredential
+                        //{
+                        //    UserName = ConfigurationManager.AppSettings["MailUsername"],
+                        //    Password = ConfigurationManager.AppSettings["MailPassword"]
+                        //};
+                        //client.UseDefaultCredentials = false;
+                        //client.EnableSsl = true;
+                        //client.Credentials = credential;
+                        //client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
 
-                            client.Send(sms);
-                        }
-
+                        client.Send(sms);
                     }
                 }
                 catch (Exception ex)
