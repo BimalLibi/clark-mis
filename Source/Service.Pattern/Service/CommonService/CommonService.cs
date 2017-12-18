@@ -374,7 +374,7 @@ namespace Service.Pattern
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
                 IssueLevel = station.IssueLevel,
-                IssueStartTime = station.IssueStartTime,
+                IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
@@ -501,7 +501,8 @@ namespace Service.Pattern
             {
                 result.Output = _unitOfWork.Commit();
             }
-
+            var endShiftTime  = _andOnService.GetEndShiftTime();
+            result.srEndShiftTime = endShiftTime;
             return result;
         }
 

@@ -42,12 +42,12 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.Test(hello);
         }
 
-        //public void SendInvitation(List<NewInvitationDTO> invitationRecipient)
-        //{
-        //    foreach (var item in invitationRecipient)
-        //    {
-        //        Clients.User(item.UserID.ToString()).SendInvitation();
-        //    }
-        //}
+        public void EndShiftTime(DateTime ? endShiftTime)
+        {
+
+            Clients.All.EndShiftTime(endShiftTime);
+        }
+
+       
     }
 }

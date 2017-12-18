@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class AndOnDTO
-    {
+    {  
         public string StationCode { get; set; }
         public string IssueLevel { get; set; }
         public string Color { get; set; }
@@ -45,13 +45,13 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool ShowCategoryAndTimer { get; set; }
         public string IssueLevel { get; set; }
         public string Color { get; set; }
-
-        public DateTime IssueStartTime { get; set; }
-
+        
+        public string IssueStartTime { get; set; }
+              
         public string IssueCategory { get; set; }
         //public string StationCode { get; set; }
         //public bool ShowStationName { get; set; }
-
+        
 
     }
 
