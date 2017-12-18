@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class AndOnDTO
-    {  
+    {
         public string StationCode { get; set; }
         public string IssueLevel { get; set; }
         public string Color { get; set; }
@@ -45,13 +45,13 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool ShowCategoryAndTimer { get; set; }
         public string IssueLevel { get; set; }
         public string Color { get; set; }
-        
+
         public DateTime IssueStartTime { get; set; }
-              
+
         public string IssueCategory { get; set; }
         //public string StationCode { get; set; }
         //public bool ShowStationName { get; set; }
-        
+
 
     }
 
@@ -67,10 +67,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     public class LatestColorCodeDTO
     {
         public Guid LocationId { get; set; }
-        public DateTime IssueStDate{ get; set; }
-        public string Color{ get; set; }
-        public Guid ColorCode{get;set;}
-        public string Location {get;set;}
+        public DateTime IssueStDate { get; set; }
+        public string Color { get; set; }
+        public Guid ColorCode { get; set; }
+        public string Location { get; set; }
     }
 
 
@@ -81,12 +81,39 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Count { get; set; }
         public int Duration { get; set; }
         public DateTime IssueStartTime { get; set; }
-
-
         public Guid StationId { get; set; }
         public string StationName { get; set; }
 
         public Guid CategoryId { get; set; }
         public string CategoryName { get; set; }
+        public List<AndOnStation> StationList { get; set; }
+        public List<AndOnCategory> CategoryList { get; set; }
+        public LocationReporttDTO()
+        {
+            this.CategoryList = new List<AndOnCategory>();
+            this.StationList = new List<AndOnStation>();
+        }
+    }
+
+    public class ReportDTO
+    {
+        public List<AndOnCategory> CategoryList { get; set; }
+
+        public List<LocationDTO> LocationList { get; set; }
+
+
+        public List<LocationReporttDTO> Report { get; set; }
+    }
+
+    public class LocationDTO
+    {
+        public Guid LocationId { get; set; }
+        public string LocationName { get; set; }
+        public List<AndOnStation> StationList { get; set; }
+
+        public LocationDTO()
+        {
+            this.StationList = new List<AndOnStation>();
+        }
     }
 }

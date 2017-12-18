@@ -11,11 +11,21 @@ window.app.andonreport = (function ($) {
         initUI();
     },
     initEvent = function () {
-        //$('#toDate').detepicker();
-        //$('#fromDate').detepicker();
+        $(document).find("#toDate").datepicker({
+            format: applicationConfig.datePickerFormat,
+            autoclose: true
+        });
+        $(document).find("#fromDate").datepicker({
+            format: applicationConfig.datePickerFormat,
+            autoclose: true
+        });
     },
     initUI = function () {
         fnAndOnReport();
+        $("#btnSearch").on("click", function (e) {
+            e.preventDefault();
+            fnAndOnReport();
+        });
     },
     fnAndOnReport = function () {
         var fromDate = $('#fromDate').val();

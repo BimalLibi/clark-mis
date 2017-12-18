@@ -1,19 +1,55 @@
-﻿@Model List<ManufacturingInformationSystem.Entities.DTOModel.LocationReporttDTO>
-    <table>
-        <thead>
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ReportDTO
+@{
+    Layout = null;
+    var data = Model.Report;
+}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <td>Light</td>
+            @foreach (var cat in Model.CategoryList)
+            {
+                <td>@cat.Category</td>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LocationList)
+            {
+            var stationIdList = item.StationList.Select(q => q.Id).ToList();
+                foreach (var station in item.StationList)
+                {
+                <tr>
+                    <td>@station.Code</td>
+                    @foreach (var cat in Model.CategoryList)
+                    {
+                        var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                        if (reportData.Any())
+                        {
+                            <td>@reportData.FirstOrDefault().Count</td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            }
             <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td>@item.LocationName</td>
+                @foreach (var cat in Model.CategoryList)
+                {
+                    var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
+                    if (reportData.Any())
+                    {
+                        <td>@reportData.Sum(q => q.Count)</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+                }
             </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-        </tbody>
-    </table>
+        }
+    </tbody>
+</table>

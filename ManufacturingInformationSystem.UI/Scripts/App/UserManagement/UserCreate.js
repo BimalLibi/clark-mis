@@ -109,7 +109,7 @@ window.app.userCreate = (function ($) {
         }
     },
     fnCellPhoneValidator = function () {
-        var regex=/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
+        var regex=/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
         if (regex.test($("#CellPhone").val()) == false) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");
@@ -178,7 +178,7 @@ window.app.userCreate = (function ($) {
 
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone =/\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
+        var regexForPhone =/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
         var validEmail = true;
        
         if (regex.test($("#Email").val()) == false) {
@@ -276,7 +276,7 @@ window.app.userCreate = (function ($) {
         }
         var isActive = $('#IsActive').prop('checked');
         var regex = /^[a-z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)?@[a-z][a-zA-Z-0-9]*\.[a-z]+(\.[a-z]+)?$/;
-        var regexForPhone = /\(?\d{3}\)?-? *\d{3}-? *-?\d{4}/;
+        var regexForPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
         if (!regex.test($("#Email").val())) {
             $(".field-validation-valid").each(function () {
                 $(this).removeClass("field-validation-valid").addClass("field-validation-error");

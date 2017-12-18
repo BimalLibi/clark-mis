@@ -57,7 +57,7 @@ namespace Service.Pattern.Service
         #endregion
 
         #region Sation
-        public List<LocationReporttDTO> GetAllAndOnStationReport(DateTime startDate, DateTime endDate)
+        public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate)
         {
             var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
              && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate)
@@ -84,18 +84,20 @@ namespace Service.Pattern.Service
                 CategoryId = g.Key.CategoryId.Value,
                 CategoryName = g.Key.Category,
                 Count = g.Count(),
-                Duration = g.Sum(q => q.Duration ?? 0)
+                Duration = g.Sum(q => q.Duration ?? 0),
+                LocationId = g.FirstOrDefault().AndOnLocationId
             }).ToList();
 
 
             var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-            List<LocationReporttDTO> locationMapList = new List<LocationReporttDTO>();
+            var stationList = _andOnStationRepository.TableAsNoTracking.ToList();
+            List<LocationDTO> locationMapList = new List<LocationDTO>();
             //var endShiftTime = this.GetEndShiftTime();
             foreach (var lL in locations)
             {
-                var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
-                var data = new LocationReporttDTO();
-                //data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
+                //var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
+                var data = new LocationDTO();
+                data.StationList = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.Code).ToList();
                 data.LocationId = lL.Id;
                 data.LocationName = lL.Name;
                 //data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
@@ -103,7 +105,10 @@ namespace Service.Pattern.Service
                 locationMapList.Add(data);
             }
 
-            return locationList;
+            var reportData = new ReportDTO();
+            reportData.LocationList = locationMapList;
+            reportData.Report = locationList;
+            return reportData;
         }
 
         public string TimeFormat(Int64 timeelapsed)
