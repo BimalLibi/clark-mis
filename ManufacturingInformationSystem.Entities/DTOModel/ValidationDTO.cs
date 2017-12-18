@@ -16,6 +16,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Data { get; set; }
 
         public srLocationMapDTO srLocationDTO { get; set; }
+        public DateTime? srEndShiftTime { get; set; }
+
         public List<UserNotificationMatrixDTO> NotificationList { get; set; }
     }
 }

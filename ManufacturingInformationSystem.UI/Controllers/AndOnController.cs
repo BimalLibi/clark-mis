@@ -83,6 +83,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult StartEndShift(bool isStartShift)
         {
             var result = _commonService.StartEndShift(isStartShift);
+            notificationService.EndShiftTime(result.srEndShiftTime);
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }

@@ -15,6 +15,8 @@ namespace Service.Pattern.Service
         List<LocationMapDTO> GetAllAndOnStation();
         List<LatestColorCodeDTO> GetColorCodeForBlink();
         AndOnDTO GetLatestStationStatus(Guid id);
+
+        DateTime? GetEndShiftTime();
         //string TimeFormat(Int64 timeelapsed);
 
     }

@@ -15,22 +15,38 @@ window.app.andonlocationmap = (function ($) {
         Test: function (valueForSignalr) {
             console.log(valueForSignalr)
             //loadLocationMapData();
-            console.log("Before:" + locationData);
-           
+            //console.log("Before:" + locationData);
+            
             var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
-
-
             for (var i = 0; i < test.Station.length; i++) {
                 
                 if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory; 
-                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowStationName = valueForSignalr.ShowStationName; 
+                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory; 
+                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = valueForSignalr.IssueStartTime;
                     //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].StationCode = valueForSignalr.StationCode;
                 }
             }
+            console.log(locationData)
+            console.log("Lo:" + locationData)
+        },
+        EndShiftTime: function (srEndShiftTime) {
+           
+            console.log(srEndShiftTime);
+            if(srEndShiftTime==null)
+            {
+                srEndShiftTime = undefined;
+                
+            }
+            for(var i=0;i<locationData.length;i++) 
+            {
+                locationData[i].EndShiftTime = srEndShiftTime;
+                
+            }
+            console.log(locationData);
+            console.log("sr"+locationData);
         }
 
     });

@@ -46,7 +46,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string IssueLevel { get; set; }
         public string Color { get; set; }
         
-        public DateTime IssueStartTime { get; set; }
+        public string IssueStartTime { get; set; }
               
         public string IssueCategory { get; set; }
         //public string StationCode { get; set; }
