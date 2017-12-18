@@ -3,7 +3,7 @@
     Layout = null;
     var data = Model.Report;
 }
-<table class="table table-bordered">
+<table class="table table-striped datatable_simples dataTable no-footer">
     <thead>
         <tr>
             <td>Light</td>
@@ -36,7 +36,7 @@
                 </tr>
             }
             <tr>
-                <td>@item.LocationName</td>
+                <td>@item.LocationName Total</td>
                 @foreach (var cat in Model.CategoryList)
                 {
                     var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);

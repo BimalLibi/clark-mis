@@ -363,24 +363,24 @@ namespace Service.Pattern
                     });
                 }
             }
-            var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
+            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
                 Color = station.Color,
-                LocationName=locationMap.LocationName,
+                LocationName = locationMap.LocationName,
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
                 IssueLevel = station.IssueLevel,
-                IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
+                IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond + ")/",
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
                 //StationCode=station.StationCode,
                 //ShowStationName=station.ShowStationName
-                
+
             };
             result.srLocationDTO = signalRValue;
             return result;
@@ -466,7 +466,19 @@ namespace Service.Pattern
             }
             else
             {
-                if (eventShift.StartDate != null)
+                if (isStartShift)
+                {
+                    if (eventShift.EndDate != null)
+                    {
+                        isUpdated = true;
+                        eventShift.StartDate = DateTime.Now;
+                        eventShift.EndDate = null;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var startPendingEvents = StartAllPendingEvents();
+                        isUpdated = isUpdated || startPendingEvents;
+                    }
+                }
+                else
                 {
                     if (eventShift.EndDate == null)
                     {
@@ -479,21 +491,10 @@ namespace Service.Pattern
                     }
                     else
                     {
-                        isUpdated = true;
-                        eventShift.EndDate = null;
-                        eventShift.ModifiedDate = null;
-                        _MISShiftEventRepository.Update(eventShift);
-                        var startPendingEvents = StartTodaysClosedEvents();
-                        isUpdated = isUpdated || startPendingEvents;
+                        result.Output = false;
+                        result.Message = "Shift has already ended";
+                        return result;
                     }
-                }
-                else
-                {
-                    isUpdated = true;
-                    eventShift.StartDate = DateTime.Now;
-                    _MISShiftEventRepository.Update(eventShift);
-                    var startPendingEvents = StartAllPendingEvents();
-                    isUpdated = isUpdated || startPendingEvents;
                 }
             }
 
@@ -501,7 +502,7 @@ namespace Service.Pattern
             {
                 result.Output = _unitOfWork.Commit();
             }
-            var endShiftTime  = _andOnService.GetEndShiftTime();
+            var endShiftTime = _andOnService.GetEndShiftTime();
             result.srEndShiftTime = endShiftTime;
             return result;
         }
@@ -539,7 +540,7 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = false;
             var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
-                                    && q.IssueEndTime == null).ToList();
+                                    && q.IsResolvedOnSameDay == false).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
@@ -571,7 +572,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) >= EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
@@ -639,11 +640,19 @@ namespace Service.Pattern
         public bool StartShiftSchedular()
         {
             var today = DateTime.Now.ToString("MM/dd/yyyy");
-            var holidayList = this.GetHolidayList();
-            if (!holidayList.Contains(today))
+
+            if (DateTime.Now.DayOfWeek != DayOfWeek.Saturday && DateTime.Now.DayOfWeek != DayOfWeek.Sunday)
             {
-                var data = StartEndShift(true);
-                return data.Output;
+                var holidayList = this.GetHolidayList();
+                if (!holidayList.Contains(today))
+                {
+                    var data = StartEndShift(true);
+                    return data.Output;
+                }
+                else
+                {
+                    return true;
+                }
             }
             else
             {

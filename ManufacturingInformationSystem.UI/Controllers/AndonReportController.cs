@@ -31,14 +31,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         
         public ActionResult Index()
         {
-            return View();
+            var issueLevel = _commonService.GetAllAndOnColor().Where(q => q.IssueLevelOrder != 1).OrderBy(q => q.IssueLevelName).ToList();
+            ViewBag.IssueLevel = new SelectList(issueLevel, "Id", "IssueLevelName");
+            return View(issueLevel);
         }
 
         [HttpGet]
-        public ActionResult GetAllReportData(DateTime startDate, DateTime endDate)
+        public ActionResult GetAllReportData(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
-            var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate);
+            var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate, issueLevelId);
             result.CategoryList = _commonService.GetAllAndOnCategories().ToList();
+
             return View("ReportData",result);
         }
 

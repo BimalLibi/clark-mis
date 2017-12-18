@@ -30,10 +30,12 @@ window.app.andonreport = (function ($) {
     fnAndOnReport = function () {
         var fromDate = $('#fromDate').val();
         var toDate = $('#toDate').val();
+        var issueLevelId = $("#andonissuelevel").val();
+        console.log(issueLevelId);
         $.ajax({
             type: 'GET',
             url: '/AndonReport/GetAllReportData',
-            data: { "startDate": fromDate, "endDate": toDate },
+            data: { "startDate": fromDate, "endDate": toDate, "issueLevelId": issueLevelId },
             success: function (data) {
                 $("#AndOnReportTable").html(data);
             }
