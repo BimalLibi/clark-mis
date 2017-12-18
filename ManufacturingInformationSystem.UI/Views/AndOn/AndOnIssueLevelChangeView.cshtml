@@ -16,7 +16,7 @@
             {
                 var classSelectedCategory = (item.Id == Model.AndOnCategoryId ? "selected" : "");
                 <div class="form-col-3">
-                    <button data-id="@item.Id" class="category-list @classSelectedCategory">@item.Category</button>
+                    <button data-id="@item.Id" class="category-list @classSelectedCategory" data-name="@item.Name.ToLower()">@item.Category</button>
                 </div>
             }
         </div>
@@ -26,7 +26,7 @@
                     {
                         var classSelectedIssueLevel = (item.Id == Model.AndOnIssueLevelId ? "selected" : "");
                 <div>
-                    <input type="radio" id="@item.Id" name="color" class="issue-level @classSelectedIssueLevel">
+                    <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel">
                     <label for="@item.Id">
                         <span class="bg-@item.Color.ToLower()">
                         </span>

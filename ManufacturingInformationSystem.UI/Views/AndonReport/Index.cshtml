@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+@{
+
+    //Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+}
+<!-- PAGE CONTENT WRAPPER -->
+<input type="hidden" id="pageTitle" value="AndOnReport" />
+<div class="m-content">
+    <div class="m-portlet m-portlet--mobile">
+        <div class="m-portlet__head">
+            <div class="m-portlet__head-caption">
+                <div class="m-portlet__head-title">
+                    <h3 class="m-portlet__head-text">
+                        AndOn Report
+                    </h3>
+                </div>
+            </div>
+            <div class="m-portlet__head-tools">
+                <ul class="m-portlet__nav">
+                    <li class="m-portlet__nav-item">
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="m-portlet__body">
+            <!--begin: Search Form -->
+            <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
+                <div class="row align-items-center">
+                    <div class="col-xl-8 order-2 order-xl-1">
+                    </div>
+                    <div class="row">
+
+                        <div class="form-inline">
+                            <div class="form-group col-sm-3">
+                                <label>Date From</label>
+                                <input type="date" class="date form-control" id="fromDate" name="fromDate" value="" />
+                            </div>
+                            <label>&nbsp; &nbsp; &nbsp; </label>
+                            <div class="form-group col-sm-3">
+                                <label>Date To</label>
+                                <input type="date" class="date form-control" id="toDate" name="toDate" value="" />
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnSearch" class="btn btn-sm btn-warning form-control">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!--end: Search Form -->
+                    <!--begin: Datatable -->
+                    <div class="" style="display: block; height: auto; overflow-x: auto;">
+                        <table class="table table-bordered table-highlight" id="AndOnReportTable">
+                            <thead>
+                                <tr>
+                                
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    foreach (var item in result)
+                                    {
+                                        <tr>
+
+                                        </tr> 
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!--end: Datatable -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/AndOnReport/AndOnReport.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/7.0.3/sweetalert2.all.js"></script>
+
+}
+

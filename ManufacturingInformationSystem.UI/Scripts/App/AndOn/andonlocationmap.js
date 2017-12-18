@@ -242,9 +242,19 @@ window.app.andonlocationmap = (function ($) {
                         if (response.Output) {
                             if (isStartShift) {
                                 $(this).addClass("active");
+                                swal({
+                                    text: "Shift started successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
                             }
                             else {
-                                $(this).removeClass("active")
+                                $(this).removeClass("active");
+                                swal({
+                                    text: "Shift ended successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
                             }
                         }
                     }
@@ -270,12 +280,24 @@ window.app.andonlocationmap = (function ($) {
     },
     fnSelectCategory = function (e) {
         e.preventDefault();
+        selectedCategory = $(this).attr("data-id");
         $(".category-list").each(function (i, v) {
-            $(v).removeClass("selected");
+            if ($(v).attr("data-id") == selectedCategory) {
+                if($(v).hasClass("selected"))
+                {
+                    $(v).removeClass("selected");
+                }
+                else
+                {
+                    $(v).addClass("selected");
+                }
+            }
+            else {
+                $(v).removeClass("selected");
+            }
         });
 
-        selectedCategory = $(this).attr("data-id");
-        $(this).addClass("selected");
+
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
@@ -410,6 +432,7 @@ window.app.andonlocationmap = (function ($) {
     },
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
+        $('html, body').css('overflow', 'hidden');
         var selectedStationId = $(this).attr("data-id");
         var selectedStationName = $(this).attr("data-name");
         $.get('/AndOn/GetCategoryAndColor/' + selectedStationId, function (response) {
@@ -427,18 +450,33 @@ window.app.andonlocationmap = (function ($) {
     },
     fnReportProblem = function () {
         var selectedIssue = "";
+        var selectedIssueName = "";
         var selectedCat = "";
+        var selectedCatName = "";
         $(".issue-level").each(function (i, v) {
             if ($(v).hasClass("selected")) {
                 selectedIssue = $(v).attr("id");
+                selectedIssueName = $(v).attr("data-name");
             }
         });
 
         $(".category-list").each(function (i, v) {
             if ($(v).hasClass("selected")) {
                 selectedCat = $(v).attr("data-id");
+                selectedCatName = $(v).attr("data-name");
             }
         });
+
+        if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "")
+        {
+            $(".category-list").each(function (i, v) {
+                if($(v).attr("data-name") == "prod")
+                {
+                    $(v).addClass("selected");
+                    selectedCat = $(v).attr("data-id");
+                }
+            });
+        }
         var model = {
             AndOnStationId: $("#SelectedStation").val(),
             IssueLevelId: selectedIssue,
@@ -457,6 +495,11 @@ window.app.andonlocationmap = (function ($) {
                 selectedCategory = "";
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
+                swal({
+                    text: "Issue reported successfully",
+                    showCancelButton: false,
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
             }
             else {
                 swal({

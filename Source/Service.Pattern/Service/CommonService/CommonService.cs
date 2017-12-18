@@ -221,6 +221,13 @@ namespace Service.Pattern
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if (andOnEvent == null)
             {
+                if (model.IssueLevelId == issuelevel.Id)
+                {
+                    result.Output = false;
+                    result.Message = "Issue level green cannot recorded";
+                    return result;
+                }
+
                 var newEvent = new AndOnEvent();
                 newEvent.Id = Guid.NewGuid();
                 newEvent.IssueStartTime = DateTime.Now;
@@ -301,6 +308,7 @@ namespace Service.Pattern
             {
                 var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
                 var userList = new List<UserNotificationMatrixDTO>();
+                var userListForSms = new List<UserNotificationMatrixDTO>();
                 var category = string.Empty;
                 var subject = "Issue";
                 var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
@@ -310,6 +318,7 @@ namespace Service.Pattern
                     body += " Category: " + category;
                 }
 
+                userListForSms = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
                 {
                     var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
@@ -325,7 +334,6 @@ namespace Service.Pattern
                     userList = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
                 }
 
-                //foreach(var item in employeeEmailList)
                 Parallel.ForEach(userList, item =>
                 {
                     this._sendEmailService.SendEmail(
@@ -333,8 +341,24 @@ namespace Service.Pattern
                         subject: subject,
                         message: body);
                 });
-                //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
-                //_sendEmailService.SendSMS(subject, body, notificationData);
+                var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
+                var users = (from q in userListForSms.AsQueryable()
+                             join c in cellproviders on q.CellphoneProvider equals c.Id
+                             where q.CellphoneProvider != null && q.PhoneNumber != null
+                             select new
+                             {
+                                 phoneNumber = q.PhoneNumber,
+                                 cellprovider = c.SMSDomain
+                             }).ToList();
+
+                Parallel.ForEach(users, item =>
+                {
+                    this._sendEmailService.SendSMS(
+                        phoneNumber: item.phoneNumber,
+                        cellProvider: item.cellprovider,
+                        subject: subject,
+                        body: body);
+                });
             }
             var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
@@ -483,7 +507,7 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = false;
             var todaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
-                                    && (q.IsResolved == null || q.IsResolved == false) && q.IsResolvedOnSameDay == false).ToList();
+                                    && q.IssueEndTime == null).ToList();
             foreach (var item in todaysEvent)
             {
                 item.IssueEndTime = null;
@@ -508,18 +532,17 @@ namespace Service.Pattern
 
         public bool StartAllPendingEvents()
         {
-            var lowestIssue = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var result = new ValidationDTO();
             result.Output = false;
             var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
-                                    && (q.IsResolved == null || q.IsResolved == false) && q.IsResolvedOnSameDay == false).ToList();
+                                    && q.IssueEndTime == null).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
                 newEvent.Id = Guid.NewGuid();
                 newEvent.IssueStartTime = DateTime.Now;
                 newEvent.AndOnCategoryId = item.AndOnCategoryId;
-                newEvent.AndOnIssueLevelId = lowestIssue.Id;
+                newEvent.AndOnIssueLevelId = item.AndOnIssueLevelId;
                 newEvent.AndOnStationId = item.AndOnStationId;
                 newEvent.CreatedDate = DateTime.Now;
                 newEvent.ModifiedDate = DateTime.Now;
@@ -542,10 +565,9 @@ namespace Service.Pattern
         }
         public bool StopAllExistingEvents()
         {
-            var lowestIssue = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) >= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
@@ -574,7 +596,15 @@ namespace Service.Pattern
 
             if (eventShift == null)
             {
-                return false;
+                var previousDaysEvent = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
+                if (previousDaysEvent != null)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
             else
             {
@@ -619,17 +649,8 @@ namespace Service.Pattern
 
         public bool EndShiftSchedular()
         {
-            var today = DateTime.Now.ToString("MM/dd/yyyy");
-            var holidayList = this.GetHolidayList();
-            if (!holidayList.Contains(today))
-            {
-                var data = StartEndShift(false);
-                return data.Output;
-            }
-            else
-            {
-                return true;
-            }
+            var data = StartEndShift(false);
+            return data.Output;
         }
     }
 }

@@ -69,10 +69,24 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid LocationId { get; set; }
         public DateTime IssueStDate{ get; set; }
         public string Color{ get; set; }
-
         public Guid ColorCode{get;set;}
         public string Location {get;set;}
+    }
 
-      
+
+    public class LocationReporttDTO
+    {
+        public Guid LocationId { get; set; }
+        public string LocationName { get; set; }
+        public int Count { get; set; }
+        public int Duration { get; set; }
+        public DateTime IssueStartTime { get; set; }
+
+
+        public Guid StationId { get; set; }
+        public string StationName { get; set; }
+
+        public Guid CategoryId { get; set; }
+        public string CategoryName { get; set; }
     }
 }
