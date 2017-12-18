@@ -5,17 +5,14 @@ if (!window.app) {
     window.app = {};
 }
 
-window.app.andonlocationmap = (function ($) {
-    var overlay;
-    var locationData = [];
-    
+window.app.andonreport = (function ($) {
     var onDocumentReady = function () {
         initEvent();
         initUI();
     },
     initEvent = function () {
-        $('#toDate').detepicker();
-        $('#fromDate').detepicker();
+        //$('#toDate').detepicker();
+        //$('#fromDate').detepicker();
     },
     initUI = function () {
         fnAndOnReport();
@@ -26,18 +23,16 @@ window.app.andonlocationmap = (function ($) {
         $.ajax({
             type: 'GET',
             url: '/AndonReport/GetAllReportData',
-            data: { "fromDate": fromDate, "toDate": toDate },
-            dataType: "html",
+            data: { "startDate": fromDate, "endDate": toDate },
             success: function (data) {
-                console.log(data)
+                $("#AndOnReportTable").html(data);
             }
-            
-        })
-        }
+        });
+    }
     return {
-        onDocumentReady: onDocumentReady,
+        onDocumentReady: onDocumentReady
     };
 
 }(jQuery));
 
-jQuery(app.AndOnReport.onDocumentReady);
+jQuery(app.andonreport.onDocumentReady);
