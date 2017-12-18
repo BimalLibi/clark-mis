@@ -1,12 +1,7 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
-
-@{
-
-    //Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
-
+﻿@{
+    ViewBag.Title = "";
+    var fromDate = DateTime.Now.ToString("dd-MM-yyyy");
+    var endDate = DateTime.Now.ToString("dd-MM-yyyy");
 }
 <!-- PAGE CONTENT WRAPPER -->
 <input type="hidden" id="pageTitle" value="AndOnReport" />
@@ -38,12 +33,12 @@
                         <div class="form-inline">
                             <div class="form-group col-sm-3">
                                 <label>Date From</label>
-                                <input type="date" class="date form-control" id="fromDate" name="fromDate" value="" />
+                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
                             </div>
                             <label>&nbsp; &nbsp; &nbsp; </label>
                             <div class="form-group col-sm-3">
                                 <label>Date To</label>
-                                <input type="date" class="date form-control" id="toDate" name="toDate" value="" />
+                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
                             </div>
                             <div class="form-group">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
@@ -57,24 +52,8 @@
 
                     <!--end: Search Form -->
                     <!--begin: Datatable -->
-                    <div class="" style="display: block; height: auto; overflow-x: auto;">
-                        <table class="table table-bordered table-highlight" id="AndOnReportTable">
-                            <thead>
-                                <tr>
-                                
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @{
-                                    foreach (var item in result)
-                                    {
-                                        <tr>
-
-                                        </tr> 
-                                    }
-                                }
-                            </tbody>
-                        </table>
+                    <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable">
+                        
                     </div>
                     <!--end: Datatable -->
                 </div>
@@ -85,7 +64,5 @@
 
 @section scripts{
     <script src="~/Scripts/App/AndOnReport/AndOnReport.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/7.0.3/sweetalert2.all.js"></script>
-
 }
 

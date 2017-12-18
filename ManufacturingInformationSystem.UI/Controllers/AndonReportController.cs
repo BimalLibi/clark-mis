@@ -38,7 +38,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult GetAllReportData(DateTime startDate, DateTime endDate)
         {
             var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate);
-            return View("Index",result);
+            return View("ReportData",result);
         }
 
         //[HttpGet]

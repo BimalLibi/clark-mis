@@ -124,18 +124,6 @@ namespace Service.Pattern.Service
 
         }
 
-        public DateTime? GetEndShiftTime()
-        {
-            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
-            if (eventShift == null)
-            {
-                return null;
-            }
-            else
-            {
-                return eventShift.EndDate;
-            }
-        }
         #endregion
 
     }

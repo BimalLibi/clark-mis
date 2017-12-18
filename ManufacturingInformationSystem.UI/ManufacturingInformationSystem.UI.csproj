@@ -2315,6 +2315,7 @@
     <Content Include="Views\AndOn\AndOnLocationMap.cshtml" />
     <Content Include="Views\AndOn\AndOnIssueLevelChangeView.cshtml" />
     <Content Include="Views\AndonReport\Index.cshtml" />
+    <Content Include="Views\AndonReport\ReportData.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
