@@ -44,6 +44,7 @@ namespace Service.Pattern
         private readonly IUserNotificationMatrixRepository _userNotificationMatrixRepository;
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly ISendEmailService _sendEmailService;
+        private readonly IAndOnService _andOnService;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -65,7 +66,8 @@ namespace Service.Pattern
              IApplicationRoleRepository applicationRoleRepository,
              IUserNotificationMatrixRepository userNotificationMatrixRepository,
              IAndOnStationRepository andOnStationRepository,
-             ISendEmailService sendEmailService
+             ISendEmailService sendEmailService,
+             IAndOnService andOnService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -90,6 +92,7 @@ namespace Service.Pattern
             this._userNotificationMatrixRepository = userNotificationMatrixRepository;
             this._andOnStationRepository = andOnStationRepository;
             this._sendEmailService = sendEmailService;
+            this._andOnService = andOnService;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -333,7 +336,26 @@ namespace Service.Pattern
                 //_sendEmailService.SendEmailWhenIssueEncoutered(subject, body, notificationData);
                 //_sendEmailService.SendSMS(subject, body, notificationData);
             }
-
+            var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
+            LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
+            var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
+            srLocationMapDTO signalRValue = new srLocationMapDTO()
+            {
+                Color = station.Color,
+                LocationName=locationMap.LocationName,
+                Duration = locationMap.Duration,
+                FullCycleCount = locationMap.FullCycleCount,
+                IssueCategory = station.IssueCategory,
+                IssueLevel = station.IssueLevel,
+                IssueStartTime = station.IssueStartTime,
+                LocationId = locationMap.LocationId,
+                ShowCategoryAndTimer = station.ShowCategoryAndTimer,
+                StationId = station.AndOnStationId,
+                //StationCode=station.StationCode,
+                //ShowStationName=station.ShowStationName
+                
+            };
+            result.srLocationDTO = signalRValue;
             return result;
         }
 

@@ -35,6 +35,26 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public DateTime? EndShiftTime { get; set; }
     }
 
+    public class srLocationMapDTO
+    {
+        public Guid LocationId { get; set; }
+        public Guid StationId { get; set; }
+        public string LocationName { get; set; }
+        public string FullCycleCount { get; set; }
+        public string Duration { get; set; }
+        public bool ShowCategoryAndTimer { get; set; }
+        public string IssueLevel { get; set; }
+        public string Color { get; set; }
+        
+        public DateTime IssueStartTime { get; set; }
+              
+        public string IssueCategory { get; set; }
+        //public string StationCode { get; set; }
+        //public bool ShowStationName { get; set; }
+        
+
+    }
+
     public class LocationListDTO
     {
         public Guid LocationId { get; set; }

@@ -225,7 +225,9 @@
     <Compile Include="Helper\ModuleAccess.cs" />
     <Compile Include="Helper\ValidateAjaxAttribute.cs" />
     <Compile Include="Helper\ViewToString.cs" />
+    <Compile Include="HubCollection\AndOnNotification.cs" />
     <Compile Include="HubCollection\MessageNotification.cs" />
+    <Compile Include="HubCollection\AndOnNotificationHub.cs" />
     <Compile Include="HubCollection\MessageNotificationHub.cs" />
     <Compile Include="HubCollection\NotificationModel.cs" />
     <Compile Include="HubCollection\Startup.cs" />

@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
@@ -21,18 +22,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAndOnService _andOnService;
         private readonly ICommonService _commonService;
 
+        private AndOnNotification notificationService;
         public AndOnController(IAuthenticationHelper authenticationHelper,
             IAndOnService andOnService, ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
             _andOnService = andOnService;
             _commonService = commonService;
+            this.notificationService = AndOnNotification.Instance;
         }
 
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
         {
             var station = this._andOnService.GetAllAndOnStation().ToList();
-           
+            
             return Json(new
             {
                 param.sEcho,
@@ -72,6 +75,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ReportAndOnIssue(AndOnIssueLevelDTO model)
         {
             var result = _commonService.ReportAndOnIssue(model);
+            notificationService.Test(result.srLocationDTO);
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }

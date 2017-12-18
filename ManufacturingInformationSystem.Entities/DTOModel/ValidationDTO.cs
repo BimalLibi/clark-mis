@@ -15,6 +15,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid DataId { get; set; }
         public string Data { get; set; }
 
+        public srLocationMapDTO srLocationDTO { get; set; }
         public List<UserNotificationMatrixDTO> NotificationList { get; set; }
     }
 }
