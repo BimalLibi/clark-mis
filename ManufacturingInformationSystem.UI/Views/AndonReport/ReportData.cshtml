@@ -1,12 +1,15 @@
 ﻿@model ManufacturingInformationSystem.Entities.DTOModel.ReportDTO
 @{
-    Layout = null;
-    var data = Model.Report;
+        Layout = null;
+        var data = Model.Report;
+   
+}
+@functions {
 }
 <table class="table table-striped datatable_simples dataTable no-footer report-table">
     <thead>
         <tr>
-            <th>Light</th>
+            <th>Station</th>
             @foreach (var cat in Model.CategoryList)
             {
                 <th>@cat.Category</th>
@@ -20,33 +23,35 @@
                 foreach (var station in item.StationList)
                 {
                 <tr>
-                    <td style="padding: 6px 20px;">@station.Code</td>
+                    <td >@station.Code</td>
                     @foreach (var cat in Model.CategoryList)
                     {
                         var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
                         if (reportData.Any())
                         {
-                            <td style="padding: 6px 20px;">@reportData.FirstOrDefault().Count</td>
+                            var eventReport = @reportData.FirstOrDefault();
+                            var duration = eventReport.Duration;
+                            <td  >@eventReport.Count / @(duration / 60)</td>
                         }
                         else
                         {
-                            <td style="padding: 6px 20px;"></td>
+                            <td  ></td>
                         }
                     }
                 </tr>
             }
-            <tr>
-                <td style="background-color: #2b3742; padding: 6px 20px;">@item.LocationName Total</td>
+            <tr class="total-list">
+                <td>@item.LocationName Total</td>
                 @foreach (var cat in Model.CategoryList)
                 {
                     var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
                     if (reportData.Any())
                     {
-                        <td style="padding: 6px 20px;">@reportData.Sum(q => q.Count)</td>
+                        <td  >@reportData.Sum(q => q.Count) / @(reportData.Sum(q => q.Duration)/ 60)</td>
                     }
                     else
                     {
-                        <td style="padding: 6px 20px;"></td>
+                        <td  ></td>
                     }
                 }
             </tr>

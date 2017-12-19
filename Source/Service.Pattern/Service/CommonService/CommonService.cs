@@ -631,11 +631,26 @@ namespace Service.Pattern
             var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
             if (eventShift == null)
             {
-                return null;
+                var previousDaysEvent = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
+                if (previousDaysEvent != null)
+                {
+                    return previousDaysEvent.EndDate;
+                }
+                else
+                {
+                    return null;
+                }
             }
             else
             {
-                return eventShift.EndDate;
+                if (eventShift.EndDate != null)
+                {
+                    return eventShift.EndDate;
+                }
+                else
+                {
+                    return null;
+                }
             }
         }
 
