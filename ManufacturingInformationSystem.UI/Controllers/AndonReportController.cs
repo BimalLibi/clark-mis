@@ -55,5 +55,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("ReportData", result);
         }
 
+        public JsonResult AndonReportChartData(DateTime startDate, DateTime endDate, Guid? issueLevelId)
+        {
+            var andonReportData = _andOnReportService.GetAllAndOnStationReportForChart(startDate, endDate, issueLevelId);// _dealerPerformancePerMarketPlanService.GetDealerPerformanceReportForTrucks(dealerList, selectedYears, selectedMonths, selectedQuarters);
+            return Json(new { success = true, data = andonReportData }, JsonRequestBehavior.AllowGet);
+        }
+
     }
 }

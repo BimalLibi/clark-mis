@@ -109,6 +109,36 @@ namespace Service.Pattern.Service
             return reportData;
         }
 
+        public ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId)
+        {
+            var chartData = new ChartData();
+            var data = new List<ReportChartData>();
+            var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
+
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && s.IssueEndTime !=null).Select(s => new
+            {
+                AndOnLocationId = s.AndOnStation.AndOnLocationId,
+                AndOnLocation = s.AndOnStation.AndOnLocation,
+                IssuedStartTime = s.IssueStartTime,
+                IssuedEndTime = s.IssueEndTime.Value,
+                IsResolved = s.IsResolved,
+                Statiion = s.AndOnStationId,
+                Stat = s.AndOnStation,
+                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
+            }).ToList();
+            foreach (var item in locationList)
+            {
+                var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
+                var locationData = new ReportChartData();
+                locationData.name = item.AndOnLines;
+                locationData.y = eventData == 0 ? "0" : eventData.ToString();
+                data.Add(locationData);
+            }
+
+            chartData.ReportData = data;
+            return chartData;
+        }
+
         public string TimeFormat(Int64 timeelapsed)
         {
 

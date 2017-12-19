@@ -248,6 +248,9 @@ table.dataTable tbody tr td:last-child {
 #AndOnReportTable {
     padding: 20px 30px;
 }
+table.report-table {
+    border: none;
+}
 table.report-table>thead>tr>th {
     padding: 12px;
     border-right: 1px solid #bbb;
@@ -298,6 +301,7 @@ table.report-table tbody tr.total-list:nth-child(odd)>td:last-child {
 }
 table.report-table tbody tr.spacing td {
     padding: 7px;
+    border: none;
     background-color: #fff !important;
 }
 table.report-table tbody tr.spacing:last-child{

@@ -13,5 +13,6 @@ namespace Service.Pattern.Service
     public interface IAndonReportService
     {
         ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId);
+        ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId);
     }
 }
