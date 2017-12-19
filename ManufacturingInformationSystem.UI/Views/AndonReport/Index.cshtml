@@ -16,19 +16,19 @@
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <div class="row">
-                        <div class="form-group col-sm-3">
+                        <div class="form-group col-sm-2">
                             <label>Issue Level</label>
                             @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
                         </div>
-                        <div class="form-group col-sm-3">
+                        <div class="form-group col-sm-2">
                             <label>Date From</label>
                             <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
                         </div>
-                        <div class="form-group col-sm-3">
+                        <div class="form-group col-sm-2">
                             <label>Date To</label>
                             <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
                         </div>
-                        <div class="form-group col-sm-1 col-sm-offset-2">
+                        <div class="form-group col-sm-1">
                             <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                             <button type="submit" id="btnSearch" class="btn btn-success createStation add-btn">
                                 <i class="fa fa-search"></i> Search

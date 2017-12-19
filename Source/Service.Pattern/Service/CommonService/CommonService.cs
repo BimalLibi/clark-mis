@@ -218,7 +218,9 @@ namespace Service.Pattern
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
-            var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            var andOnEvent2 = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && q.IssueEndTime == null).ToList();
+            var today = DateTime.Now.ToString("dd-MM-yyyy");
+            var andOnEvent = andOnEvent2.Where(q =>q.IssueStartTime.ToString("dd-MM-yyyy") == today).FirstOrDefault();
             if (andOnEvent == null)
             {
                 if (model.IssueLevelId == issuelevel.Id)

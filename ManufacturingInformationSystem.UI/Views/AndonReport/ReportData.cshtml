@@ -3,13 +3,13 @@
     Layout = null;
     var data = Model.Report;
 }
-<table class="table table-striped datatable_simples dataTable no-footer">
+<table class="table table-striped datatable_simples dataTable no-footer report-table">
     <thead>
         <tr>
-            <td>Light</td>
+            <th>Light</th>
             @foreach (var cat in Model.CategoryList)
             {
-                <td>@cat.Category</td>
+                <th>@cat.Category</th>
             }
         </tr>
     </thead>
@@ -20,33 +20,33 @@
                 foreach (var station in item.StationList)
                 {
                 <tr>
-                    <td>@station.Code</td>
+                    <td style="padding: 6px 20px;">@station.Code</td>
                     @foreach (var cat in Model.CategoryList)
                     {
                         var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
                         if (reportData.Any())
                         {
-                            <td>@reportData.FirstOrDefault().Count</td>
+                            <td style="padding: 6px 20px;">@reportData.FirstOrDefault().Count</td>
                         }
                         else
                         {
-                            <td></td>
+                            <td style="padding: 6px 20px;"></td>
                         }
                     }
                 </tr>
             }
             <tr>
-                <td>@item.LocationName Total</td>
+                <td style="background-color: #2b3742; padding: 6px 20px;">@item.LocationName Total</td>
                 @foreach (var cat in Model.CategoryList)
                 {
                     var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
                     if (reportData.Any())
                     {
-                        <td>@reportData.Sum(q => q.Count)</td>
+                        <td style="padding: 6px 20px;">@reportData.Sum(q => q.Count)</td>
                     }
                     else
                     {
-                        <td></td>
+                        <td style="padding: 6px 20px;"></td>
                     }
                 }
             </tr>
