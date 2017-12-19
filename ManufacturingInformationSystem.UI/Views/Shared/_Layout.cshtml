@@ -295,7 +295,7 @@
                 }
             },
             "initComplete": function (settings, json) {
-                $('.page-content').css('height', $('.page-container').height());
+                
             },
         });
     </script>
@@ -304,7 +304,7 @@
 
     <script>
         $(document).ready(function () {
-            
+            $('.page-content').css('min-height', $(window).height());
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
             if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')

@@ -7,13 +7,13 @@ namespace ManufacturingInformationSystem.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AndOnStationBulb : IMigrationMetadata
+    public sealed partial class Andonstationbulbtablecreated : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AndOnStationBulb));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(Andonstationbulbtablecreated));
         
         string IMigrationMetadata.Id
         {
-            get { return "201712180913552_AndOnStationBulb"; }
+            get { return "201712191020560_Andon station bulb table created"; }
         }
         
         string IMigrationMetadata.Source
