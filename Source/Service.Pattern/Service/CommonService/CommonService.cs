@@ -218,7 +218,9 @@ namespace Service.Pattern
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
-            var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            var andOnEvent2 = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && q.IssueEndTime == null).ToList();
+            var today = DateTime.Now.ToString("dd-MM-yyyy");
+            var andOnEvent = andOnEvent2.Where(q =>q.IssueStartTime.ToString("dd-MM-yyyy") == today).FirstOrDefault();
             if (andOnEvent == null)
             {
                 if (model.IssueLevelId == issuelevel.Id)
@@ -306,78 +308,81 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-                var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
-                var userList = new List<UserNotificationMatrixDTO>();
-                var userListForSms = new List<UserNotificationMatrixDTO>();
-                var category = string.Empty;
-                var subject = "Issue";
-                var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
-                if (model.Category != null)
+                if (model.IssueLevelId != issuelevel.Id)
                 {
-                    category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
-                    body += " Category: " + category;
-                }
-
-                userListForSms = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
-                if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
-                {
-                    var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
-                    foreach (var mailTo in mailToList)
+                    var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
+                    var userList = new List<UserNotificationMatrixDTO>();
+                    var userListForSms = new List<UserNotificationMatrixDTO>();
+                    var category = string.Empty;
+                    var subject = "Issue";
+                    var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
+                    if (model.Category != null)
                     {
-                        var defaultUser = new UserNotificationMatrixDTO();
-                        defaultUser.Email = mailTo;
-                        userList.Add(defaultUser);
+                        category = _andOnCategoryRepository.GetAllQueryable().Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
+                        body += " Category: " + category;
                     }
-                }
-                else
-                {
-                    userList = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
-                }
 
-                Parallel.ForEach(userList, item =>
-                {
-                    this._sendEmailService.SendEmail(
-                        to: item.Email,
-                        subject: subject,
-                        message: body);
-                });
-                var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
-                var users = (from q in userListForSms.AsQueryable()
-                             join c in cellproviders on q.CellphoneProvider equals c.Id
-                             where q.CellphoneProvider != null && q.PhoneNumber != null
-                             select new
-                             {
-                                 phoneNumber = q.PhoneNumber,
-                                 cellprovider = c.SMSDomain
-                             }).ToList();
+                    userListForSms = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
+                    {
+                        var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+                        foreach (var mailTo in mailToList)
+                        {
+                            var defaultUser = new UserNotificationMatrixDTO();
+                            defaultUser.Email = mailTo;
+                            userList.Add(defaultUser);
+                        }
+                    }
+                    else
+                    {
+                        userList = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                    }
 
-                Parallel.ForEach(users, item =>
-                {
-                    this._sendEmailService.SendSMS(
-                        phoneNumber: item.phoneNumber,
-                        cellProvider: item.cellprovider,
-                        subject: subject,
-                        body: body);
-                });
+                    Parallel.ForEach(userList, item =>
+                    {
+                        this._sendEmailService.SendEmail(
+                            to: item.Email,
+                            subject: subject,
+                            message: body);
+                    });
+                    var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
+                    var users = (from q in userListForSms.AsQueryable()
+                                 join c in cellproviders on q.CellphoneProvider equals c.Id
+                                 where q.CellphoneProvider != null && q.PhoneNumber != null
+                                 select new
+                                 {
+                                     phoneNumber = q.PhoneNumber,
+                                     cellprovider = c.SMSDomain
+                                 }).ToList();
+
+                    Parallel.ForEach(users, item =>
+                    {
+                        this._sendEmailService.SendSMS(
+                            phoneNumber: item.phoneNumber,
+                            cellProvider: item.cellprovider,
+                            subject: subject,
+                            body: body);
+                    });
+                }
             }
-            var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
+            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
                 Color = station.Color,
-                LocationName=locationMap.LocationName,
+                LocationName = locationMap.LocationName,
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
                 IssueLevel = station.IssueLevel,
-                IssueStartTime = station.IssueStartTime,
+                IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond + ")/",
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
                 //StationCode=station.StationCode,
                 //ShowStationName=station.ShowStationName
-                
+
             };
             result.srLocationDTO = signalRValue;
             return result;
@@ -463,7 +468,19 @@ namespace Service.Pattern
             }
             else
             {
-                if (eventShift.StartDate != null)
+                if (isStartShift)
+                {
+                    if (eventShift.EndDate != null)
+                    {
+                        isUpdated = true;
+                        eventShift.StartDate = DateTime.Now;
+                        eventShift.EndDate = null;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var startPendingEvents = StartAllPendingEvents();
+                        isUpdated = isUpdated || startPendingEvents;
+                    }
+                }
+                else
                 {
                     if (eventShift.EndDate == null)
                     {
@@ -476,21 +493,10 @@ namespace Service.Pattern
                     }
                     else
                     {
-                        isUpdated = true;
-                        eventShift.EndDate = null;
-                        eventShift.ModifiedDate = null;
-                        _MISShiftEventRepository.Update(eventShift);
-                        var startPendingEvents = StartTodaysClosedEvents();
-                        isUpdated = isUpdated || startPendingEvents;
+                        result.Output = false;
+                        result.Message = "Shift has already ended";
+                        return result;
                     }
-                }
-                else
-                {
-                    isUpdated = true;
-                    eventShift.StartDate = DateTime.Now;
-                    _MISShiftEventRepository.Update(eventShift);
-                    var startPendingEvents = StartAllPendingEvents();
-                    isUpdated = isUpdated || startPendingEvents;
                 }
             }
 
@@ -498,7 +504,8 @@ namespace Service.Pattern
             {
                 result.Output = _unitOfWork.Commit();
             }
-
+            var endShiftTime = _andOnService.GetEndShiftTime();
+            result.srEndShiftTime = endShiftTime;
             return result;
         }
 
@@ -535,7 +542,7 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = false;
             var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
-                                    && q.IssueEndTime == null).ToList();
+                                    && q.IsResolvedOnSameDay == false).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
@@ -567,7 +574,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) >= EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
@@ -624,22 +631,45 @@ namespace Service.Pattern
             var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
             if (eventShift == null)
             {
-                return null;
+                var previousDaysEvent = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
+                if (previousDaysEvent != null)
+                {
+                    return previousDaysEvent.EndDate;
+                }
+                else
+                {
+                    return null;
+                }
             }
             else
             {
-                return eventShift.EndDate;
+                if (eventShift.EndDate != null)
+                {
+                    return eventShift.EndDate;
+                }
+                else
+                {
+                    return null;
+                }
             }
         }
 
         public bool StartShiftSchedular()
         {
             var today = DateTime.Now.ToString("MM/dd/yyyy");
-            var holidayList = this.GetHolidayList();
-            if (!holidayList.Contains(today))
+
+            if (DateTime.Now.DayOfWeek != DayOfWeek.Saturday && DateTime.Now.DayOfWeek != DayOfWeek.Sunday)
             {
-                var data = StartEndShift(true);
-                return data.Output;
+                var holidayList = this.GetHolidayList();
+                if (!holidayList.Contains(today))
+                {
+                    var data = StartEndShift(true);
+                    return data.Output;
+                }
+                else
+                {
+                    return true;
+                }
             }
             else
             {

@@ -1,19 +1,60 @@
-﻿@Model List<ManufacturingInformationSystem.Entities.DTOModel.LocationReporttDTO>
-    <table>
-        <thead>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ReportDTO
+@{
+        Layout = null;
+        var data = Model.Report;
+   
+}
+@functions {
+}
+<table class="table table-striped datatable_simples dataTable no-footer report-table">
+    <thead>
+        <tr>
+            <th>Station</th>
+            @foreach (var cat in Model.CategoryList)
+            {
+                <th>@cat.Category</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.LocationList)
+            {
+            var stationIdList = item.StationList.Select(q => q.Id).ToList();
+                foreach (var station in item.StationList)
+                {
+                <tr>
+                    <td >@station.Code</td>
+                    @foreach (var cat in Model.CategoryList)
+                    {
+                        var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                        if (reportData.Any())
+                        {
+                            var eventReport = @reportData.FirstOrDefault();
+                            var duration = eventReport.Duration;
+                            <td  >@eventReport.Count / @(duration / 60)</td>
+                        }
+                        else
+                        {
+                            <td  ></td>
+                        }
+                    }
+                </tr>
+            }
+            <tr class="total-list">
+                <td>@item.LocationName Total</td>
+                @foreach (var cat in Model.CategoryList)
+                {
+                    var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
+                    if (reportData.Any())
+                    {
+                        <td  >@reportData.Sum(q => q.Count) / @(reportData.Sum(q => q.Duration)/ 60)</td>
+                    }
+                    else
+                    {
+                        <td  ></td>
+                    }
+                }
             </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-            </tr>
-        </tbody>
-    </table>
+        }
+    </tbody>
+</table>
