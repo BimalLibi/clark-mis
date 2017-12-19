@@ -60,7 +60,7 @@ window.app.andonlocationmap = (function ($) {
         $(document).on('click', "#frm-ChangeIssueLevel .btn-cancel", fnClosePopup);
         $(document).on('click', "#issueModal .back-button", fnClosePopup);
         $(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
-        $(document).on('click', "#andOnPopUp #comment", fnInitKeyboard);
+        //$(document).on('click', "#andOnPopUp #comment", fnInitKeyboard);
         $(document).on('click', "#btn-ok", fnReportProblem);
         //$(document).on('click', "#btn-click", function () {
         //    console.log(locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0]);
@@ -193,7 +193,7 @@ window.app.andonlocationmap = (function ($) {
         
         This regex is used to match combos to combine, the first part looks for the accent/letter and the second part matches the following letter
                                               ( first part )( 2nd )  */
-        $('#keyboard').getkeyboard().regex = /([`\'~\^\"ao])([a-z])/mig;
+        $('#comment').getkeyboard().regex = /([`\'~\^\"ao])([a-z])/mig;
 
         /* so lets say you want to do something crazy like turn "<3" into a heart. Add this to the combos '<' : { 3:"\u2665" } and add a comma to the end if needed. Then change the regex to this: /([<`\'~\^\"ao])([a-z3])/mig; 
         
@@ -442,6 +442,7 @@ window.app.andonlocationmap = (function ($) {
             $("#andOnPopUp #SelectedStationName").html(selectedStationName);
             $('#andOnPopUp').css("display", "block");
             $("#andOnLocationMap").addClass("modal-blur");
+            fnInitKeyboard();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             return false;
