@@ -103,7 +103,8 @@
     <header class="clearfix">
         <img class="logo" src="~/Content/img/clark-100-years.png" />
         <h1 class="head-title">Daily Production Status</h1>
-        @*<input type="button" id="test" value="test" />*@
+        @*<button id="btn-click"></button>*@
+        <input type="button" id="btn-click" value="test" />
     </header>
 
     <div class="planned-offline-btn-wrapper">
@@ -120,9 +121,10 @@
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
             <div v-for="item in blink">
-               
+
                 <div v-if="item.Location==='High Volume'">
-                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+                    @*<h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>*@
+                    <blink-item v-bind:blinkitem="item"></blink-item>
 
                 </div>
             </div>
