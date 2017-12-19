@@ -6,6 +6,7 @@ using Microsoft.AspNet.SignalR.Hubs;
 using Microsoft.AspNet.SignalR;
 using ManufacturingInformationSystem.Entities.Model;
 using System.Linq;
+using ManufacturingInformationSystem.Entities.DTOModel;
 
 namespace ManufacturingInformationSystem.UI.HubCollection
 {
@@ -71,7 +72,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
         }
 
 
+        public void BlinkColor(List<LatestColorCodeDTO> srLocationMapDTO)
+        {
 
+            Clients.All.BlinkColor(srLocationMapDTO);
+        }
         //public void SendNotification(List<NotificationUserDTO> recipients)
         //{
         //    foreach (var item in recipients)

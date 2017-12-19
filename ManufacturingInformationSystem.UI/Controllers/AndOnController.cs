@@ -23,6 +23,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ICommonService _commonService;
 
         private AndOnNotification notificationService;
+        private MessageNotification msgnotificationService;
         public AndOnController(IAuthenticationHelper authenticationHelper,
             IAndOnService andOnService, ICommonService commonService)
         {
@@ -30,6 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _andOnService = andOnService;
             _commonService = commonService;
             this.notificationService = AndOnNotification.Instance;
+            this.msgnotificationService = MessageNotification.Instance;
         }
 
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
@@ -76,6 +78,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.ReportAndOnIssue(model);
             notificationService.Test(result.srLocationDTO);
+            msgnotificationService.BlinkColor(result.srColorBlink);
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }

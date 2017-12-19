@@ -373,7 +373,7 @@ namespace Service.Pattern
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
-                IssueLevel = station.IssueLevel,
+                IssueLevel = "blink" + station.IssueLevel,
                 IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
@@ -382,7 +382,9 @@ namespace Service.Pattern
                 //ShowStationName=station.ShowStationName
                 
             };
+            List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
+            result.srColorBlink = ColorBlink;
             return result;
         }
 
