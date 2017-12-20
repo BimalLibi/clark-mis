@@ -74,62 +74,305 @@
         }
     </style>
 }
-<div id="test">
-    <div class="header-btn-wrapper">
-        @if (isScanRedirectionAvailable)
+
+<div class="header-btn-wrapper">
+    @if (isScanRedirectionAvailable)
     {
-            <div class="search-btn-wrapper flat-border">
-                <a id="searchbtn" class="main-btn-details  main-btn">
-                    <span class="main-btn-img"></span>
-                    <span>Search</span>
-                </a>
-            </div>
-            <a href="/Scan" class="scan-btn">Scan Project</a>
-            <a href="#" class="andon-btn"> <i class="icon-bulb"></i> Andon</a>
+        <div class="search-btn-wrapper flat-border">
+            <a id="searchbtn" class="main-btn-details  main-btn">
+                <span class="main-btn-img"></span>
+                <span>Search</span>
+            </a>
+        </div>
+        <a href="/Scan" class="scan-btn">Scan Project</a>
+        <a href="#" class="andon-btn"> <i class="icon-bulb"></i> Andon</a>
     }
     else
     {
-            <div class="search-btn-wrapper">
-                <a id="searchbtn" class="main-btn-details  main-btn">
-                    <span class="main-btn-img"></span>
-                    <span>Search</span>
-                </a>
-            </div>
+        <div class="search-btn-wrapper">
+            <a id="searchbtn" class="main-btn-details  main-btn">
+                <span class="main-btn-img"></span>
+                <span>Search</span>
+            </a>
+        </div>
     }
+</div>
+
+
+<div id="planned-set-goals">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        <h1 class="head-title">Daily Production Status</h1>
+    </header>
+
+    <div class="planned-offline-btn-wrapper">
+        <a id="changeStation" current-station="planned-set-goals" class="main-btn-details
+        planned-buttons grad1">
+            <span class="grad2">
+                <span class="arrow"></span>
+            </span>
+            <span class="station-stage">Planned Offline</span>
+        </a>
     </div>
 
 
-    <div id="planned-set-goals">
-        <header class="clearfix">
-            <img class="logo" src="~/Content/img/clark-100-years.png" />
-            <h1 class="head-title">Daily Production Status</h1>
-            @*<button id="btn-click"></button>*@
-            <input type="button" id="btn-click" value="test" />
-        </header>
+    <div class="clearfix hero-section">
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
 
-        <div class="planned-offline-btn-wrapper">
-            <a id="changeStation" current-station="planned-set-goals" class="main-btn-details
-        planned-buttons grad1">
-                <span class="grad2">
-                    <span class="arrow"></span>
+                <div v-if="item.Location==='High Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+
+                </div>
+            </div>
+            @*<h2 class="list-title blinkYellow">High Volume Line</h2>*@
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span>
+                    <!--
+                    -->
+                    <span>OFF</span>
+                    <!--
+                    -->
+                    <span>INSP</span>
+                    <!--
+                    -->
+                    <span>COMP</span>
                 </span>
-                <span class="station-stage">Planned Offline</span>
-            </a>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.hvline.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
+            <div class="totals">
+                <span class="total-title">SET STATUS</span>
+                <div class="total-ongoing-status">
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.hvline.total}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.hvline.runrate}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
+                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.hvline.actual}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
+
+                <div v-if="item.Location==='Low Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
+
+                </div>
+            </div>
+            @*<h2 class="list-title blinkGreen">Low Volume Line</h2>*@
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span>
+                    <!--
+                    -->
+                    <span>OFF</span>
+                    <!--
+                    -->
+                    <span>INSP</span>
+                    <!--
+                    -->
+                    <span>COMP</span>
+                </span>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.lvline.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+
+            <div class="totals">
+                <span class="total-title">SET STATUS</span>
+                <div class="total-ongoing-status">
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.lvline.total}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.lvline.runrate}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="lvlineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
+                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.lvline.actual}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
 
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
+
+                <div v-if="item.Location==='Class 3'">
+                    <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
+
+                </div>
+
+            </div>
+            @*<h2 class="list-title blinkYellow">Class 3 Line</h2>*@
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>SET</span>
+                    <!--
+                    -->
+                    <span>OFF</span>
+                    <!--
+                    -->
+                    <span>INSP</span>
+                    <!--
+                    -->
+                    <span>COMP</span>
+                </span>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+            @*<div class="totals">
+                    <div class="total-ongoing-status">
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.achieved}}</span>
+                        </div>
+                        <div class="counts total-count-pending-count">
+                            <span>{{achievedGoals.class3line.remaining}}</span>
+                        </div>
+                    </div>
+                    <div class="progress">
+                        <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
+                    </div>
+                </div>*@
+            <div class="totals">
+                <span class="total-title">SET STATUS</span>
+                <div class="total-ongoing-status">
+                    <div class="project-status-wrapper">
+                        <span class="project-status">Goals</span>
+                        <div class="counts total-count">
+                            <span>{{achievedGoals.class3line.total}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Run Rate</span>
+                        <div class="counts total-complete-count">
+                            <span>{{achievedGoals.class3line.runrate}}</span>
+                        </div>
+                    </div>
+                    <div class="project-status-wrapper">
+                        <span class="project-status goals">Actual</span>
+                        <div v-if="class3lineVariance<100" class="counts variance-behind">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
+                        <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead">
+                            <span>{{achievedGoals.class3line.actual}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="planned-offline-goals">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/clark-100-years.png" />
+        <h1 class="head-title">Daily Production Status</h1>
+    </header>
+    <div class="planned-offline-btn-wrapper">
+        <a id="changeStation" current-station="planned-offline-goals" class="main-btn-details
+        planned-buttons grad1">
+            <span class="grad2">
+                <span class="arrow"></span>
+            </span>
+            <span class="station-stage">Planned Set</span>
+        </a>
+    </div>
+
+    <div class="clearfix hero-section">
         <div class="clearfix hero-section">
             <div class="listing-wrapper">
-                <blink-item v-for="item in blinkData.hv" v-bind:item="item">High Volume Line</blink-item>
-                @*<div v-for="item in blink">
+                <div v-for="item in blink">
 
-                        <div v-if="item.Location==='High Volume'">
-                            @*<h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
-                            <blink-item v-bind:blinkitem="item"></blink-item>
+                    <div v-if="item.Location==='High Volume'">
+                        <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
 
-                        </div>
-                    </div>*@
-                @*<h2 class="list-title blinkYellow">High Volume Line</h2>*@
+                    </div>
+                </div>
+
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -168,9 +411,8 @@
                             <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
                         </div>
                     </div>*@
-
                 <div class="totals">
-                    <span class="total-title">SET STATUS</span>
+                    <span class="total-title">OFFLINE STATUS</span>
                     <div class="total-ongoing-status">
                         <div class="project-status-wrapper">
                             <span class="project-status">Goals</span>
@@ -197,14 +439,14 @@
                 </div>
             </div>
             <div class="listing-wrapper">
-                @*<div v-for="item in blink">
+                <div v-for="item in blink">
 
-                        <div v-if="item.Location==='Low Volume'">
-                            <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
+                    <div v-if="item.Location==='Low Volume'">
+                        <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
 
-                        </div>
-                    </div>*@
-                @*<h2 class="list-title blinkGreen">Low Volume Line</h2>*@
+                    </div>
+                </div>
+                @*<h2 class="list-title">Low Volume Line</h2>*@
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -243,9 +485,8 @@
                             <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
                         </div>
                     </div>*@
-
                 <div class="totals">
-                    <span class="total-title">SET STATUS</span>
+                    <span class="total-title">OFFLINE STATUS</span>
                     <div class="total-ongoing-status">
                         <div class="project-status-wrapper">
                             <span class="project-status">Goals</span>
@@ -271,18 +512,16 @@
                     </div>
                 </div>
             </div>
-
-
             <div class="listing-wrapper">
-                @*<div v-for="item in blink">
+                <div v-for="item in blink">
 
-                        <div v-if="item.Location==='Class 3'">
-                            <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
+                    <div v-if="item.Location==='Class 3'">
+                        <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
 
-                        </div>
+                    </div>
 
-                    </div>*@
-                @*<h2 class="list-title blinkYellow">Class 3 Line</h2>*@
+                </div>
+                @*<h2 class="list-title">Class 3 Line</h2>*@
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -322,7 +561,7 @@
                         </div>
                     </div>*@
                 <div class="totals">
-                    <span class="total-title">SET STATUS</span>
+                    <span class="total-title">OFFLINE STATUS</span>
                     <div class="total-ongoing-status">
                         <div class="project-status-wrapper">
                             <span class="project-status">Goals</span>
@@ -350,351 +589,108 @@
             </div>
         </div>
     </div>
+</div>
 
-    <div id="planned-offline-goals">
-        <header class="clearfix">
-            <img class="logo" src="~/Content/img/clark-100-years.png" />
-            <h1 class="head-title">Daily Production Status</h1>
-        </header>
-        <div class="planned-offline-btn-wrapper">
-            <a id="changeStation" current-station="planned-offline-goals" class="main-btn-details
-        planned-buttons grad1">
-                <span class="grad2">
-                    <span class="arrow"></span>
-                </span>
-                <span class="station-stage">Planned Set</span>
-            </a>
-        </div>
 
-        <div class="clearfix hero-section">
-            <div class="clearfix hero-section">
-                <div class="listing-wrapper">
-                    @*<div v-for="item in blink">
 
-                            <div v-if="item.Location==='High Volume'">
-                                <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+<div id="detail-planned-goals" class="overlay overlay-scale">
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="header-gradient"><span id="projectSheetData"></span></div>
 
-                            </div>
-                        </div>*@
+            <div class="clearfix hero-section detail-page ">
+                <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
+            </div>
 
-                    <div class="list-header">
-                        <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                        <span class="status-head">
-                            <span>SET</span>
-                            <!--
-                            -->
-                            <span>OFF</span>
-                            <!--
-                            -->
-                            <span>INSP</span>
-                            <!--
-                            -->
-                            <span>COMP</span>
-                        </span>
+            <input type="hidden" id="projectSheetId" value="" />
+            <div class="button-wrapper">
+                <button class="btn-details home " type="button">Home</button>
+                <button class="btn-details variant-option " type="button">Variant Option</button>
+                <button class="btn-details cbom" type="button">CBOM</button>
+                <button class="btn-details pick-list" type="button">Pick List</button>
+                <button class="btn-details support-files" type="button">Support Files</button>
+                <div class="pagination-Popup">
+                    <div class="prev">
+                        <button>Prev</button>
                     </div>
-                    <div class="list-container">
-                        <ul class="lists flip-animate">
-                            <li v-for="item in hvlineGoals" class="card" v-bind:data-id="item.projectNumber">
-                                <project-item v-bind:projectitem="item"></project-item>
-                            </li>
-                        </ul>
-                    </div>
-                    @*<div class="totals">
-                            <div class="total-ongoing-status">
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.hvline.total}}</span>
-                                </div>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.hvline.achieved}}</span>
-                                </div>
-                                <div class="counts total-count-pending-count">
-                                    <span>{{achievedGoals.hvline.remaining}}</span>
-                                </div>
-                            </div>
-                            <div class="progress">
-                                <span v-bind:style="{width: animatedhvlineAchievedPercent + '%'}">{{animatedhvlineAchievedPercent}}%</span>
-                            </div>
-                        </div>*@
-                    <div class="totals">
-                        <span class="total-title">OFFLINE STATUS</span>
-                        <div class="total-ongoing-status">
-                            <div class="project-status-wrapper">
-                                <span class="project-status">Goals</span>
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.hvline.total}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Run Rate</span>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.hvline.runrate}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Actual</span>
-                                <div v-if="hvlineVariance<100" class="counts variance-behind">
-                                    <span>{{achievedGoals.hvline.actual}}</span>
-                                </div>
-                                <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
-                                    <span>{{achievedGoals.hvline.actual}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="listing-wrapper">
-                    @*<div v-for="item in blink">
+                    <div class="current-page">
 
-                            <div v-if="item.Location==='Low Volume'">
-                                <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
-
-                            </div>
-                        </div>*@
-                    @*<h2 class="list-title">Low Volume Line</h2>*@
-                    <div class="list-header">
-                        <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                        <span class="status-head">
-                            <span>SET</span>
-                            <!--
-                            -->
-                            <span>OFF</span>
-                            <!--
-                            -->
-                            <span>INSP</span>
-                            <!--
-                            -->
-                            <span>COMP</span>
-                        </span>
                     </div>
-                    <div class="list-container">
-                        <ul class="lists flip-animate">
-                            <li v-for="item in lvlineGoals" class="card" v-bind:data-id="item.projectNumber">
-                                <project-item v-bind:projectitem="item"></project-item>
-                            </li>
-                        </ul>
+                    <div class="next">
+                        <button>Next</button>
                     </div>
-                    @*<div class="totals">
-                            <div class="total-ongoing-status">
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.lvline.total}}</span>
-                                </div>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.lvline.achieved}}</span>
-                                </div>
-                                <div class="counts total-count-pending-count">
-                                    <span>{{achievedGoals.lvline.remaining}}</span>
-                                </div>
-                            </div>
-                            <div class="progress">
-                                <span v-bind:style="{width: animatedlvlineAchievedPercent + '%'}">{{animatedlvlineAchievedPercent}}%</span>
-                            </div>
-                        </div>*@
-                    <div class="totals">
-                        <span class="total-title">OFFLINE STATUS</span>
-                        <div class="total-ongoing-status">
-                            <div class="project-status-wrapper">
-                                <span class="project-status">Goals</span>
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.lvline.total}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Run Rate</span>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.lvline.runrate}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Actual</span>
-                                <div v-if="lvlineVariance<100" class="counts variance-behind">
-                                    <span>{{achievedGoals.lvline.actual}}</span>
-                                </div>
-                                <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
-                                    <span>{{achievedGoals.lvline.actual}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="listing-wrapper">
-                    @*<div v-for="item in blink">
-
-                            <div v-if="item.Location==='Class 3'">
-                                <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
-
-                            </div>
-
-                        </div>*@
-                    @*<h2 class="list-title">Class 3 Line</h2>*@
-                    <div class="list-header">
-                        <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                        <span class="status-head">
-                            <span>SET</span>
-                            <!--
-                            -->
-                            <span>OFF</span>
-                            <!--
-                            -->
-                            <span>INSP</span>
-                            <!--
-                            -->
-                            <span>COMP</span>
-                        </span>
-                    </div>
-                    <div class="list-container">
-                        <ul class="lists flip-animate">
-                            <li v-for="item in class3lineGoals" class="card" v-bind:data-id="item.projectNumber">
-                                <project-item v-bind:projectitem="item"></project-item>
-                            </li>
-                        </ul>
-                    </div>
-                    @*<div class="totals">
-                            <div class="total-ongoing-status">
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.class3line.total}}</span>
-                                </div>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.class3line.achieved}}</span>
-                                </div>
-                                <div class="counts total-count-pending-count">
-                                    <span>{{achievedGoals.class3line.remaining}}</span>
-                                </div>
-                            </div>
-                            <div class="progress">
-                                <span v-bind:style="{width: animatedclass3lineAchievedPercent + '%'}">{{animatedclass3lineAchievedPercent}}%</span>
-                            </div>
-                        </div>*@
-                    <div class="totals">
-                        <span class="total-title">OFFLINE STATUS</span>
-                        <div class="total-ongoing-status">
-                            <div class="project-status-wrapper">
-                                <span class="project-status">Goals</span>
-                                <div class="counts total-count">
-                                    <span>{{achievedGoals.class3line.total}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Run Rate</span>
-                                <div class="counts total-complete-count">
-                                    <span>{{achievedGoals.class3line.runrate}}</span>
-                                </div>
-                            </div>
-                            <div class="project-status-wrapper">
-                                <span class="project-status goals">Actual</span>
-                                <div v-if="class3lineVariance<100" class="counts variance-behind">
-                                    <span>{{achievedGoals.class3line.actual}}</span>
-                                </div>
-                                <div v-if="isNaN(class3lineVariance) || class3lineVariance>=100" class="counts variance-ahead">
-                                    <span>{{achievedGoals.class3line.actual}}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <input type="hidden" id="current-page" />
                 </div>
             </div>
-        </div>
-    </div>
-
-
-
-    <div id="detail-planned-goals" class="overlay overlay-scale">
-        <div class="main-wrapper">
-            <div class="container">
-                <div class="header-gradient"><span id="projectSheetData"></span></div>
-
-                <div class="clearfix hero-section detail-page ">
-                    <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
-                </div>
-
-                <input type="hidden" id="projectSheetId" value="" />
-                <div class="button-wrapper">
-                    <button class="btn-details home " type="button">Home</button>
-                    <button class="btn-details variant-option " type="button">Variant Option</button>
-                    <button class="btn-details cbom" type="button">CBOM</button>
-                    <button class="btn-details pick-list" type="button">Pick List</button>
-                    <button class="btn-details support-files" type="button">Support Files</button>
-                    <div class="pagination-Popup">
-                        <div class="prev">
-                            <button>Prev</button>
-                        </div>
-                        <div class="current-page">
-
-                        </div>
-                        <div class="next">
-                            <button>Next</button>
-                        </div>
-                        <input type="hidden" id="current-page" />
-                    </div>
-                </div>
-                <div class="table-detail">
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- for the table of the snapshots -->
-
-    <div id="search-planned-goals" class="overlay overlay-scale">
-        <div class="main-wrapper">
-            <div class="clearfix hero-section detail-page">
-                <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button" />
-                <input type="hidden" id="projectSheetId" value="" />
-                <div class="wrapper">
-                    <div class="search-wrapper">
-                        <div class="project-search-wrap">
-                            <div class="content-box-1">
-                                <label for="projectNumber" class="search-label1">Project number Search</label>
-                                <div class="project-no-search">
-                                    <input type="text" class="form-control" id="projectNumber" name="projectNumber" value="" />
-                                    <input type="button" id="searchProjectNumber" class="srch-button" value="Search" />
-                                </div>
-                            </div>
-                            <div class="search-result-wrapper">
-                                <div class="search-result">
-
-                                </div>
-                            </div>
-                        </div>
-                        <!--
-                        -->
-                        <div class="number-pad-wrapper">
-                            <div class="dialpad compact">
-                                <div class="keypad-wrapper">
-                                    @*<input type="password" class="form-control number" id="passCode" name="passCode" value="" />*@
-                                    <div class="dials">
-                                        <ol>
-                                            <li class="digits"><p><strong>1</strong></p></li>
-                                            <li class="digits"><p><strong>2</strong></p></li>
-                                            <li class="digits"><p><strong>3</strong></p></li>
-                                            <li class="digits"><p><strong>4</strong></p></li>
-                                            <li class="digits"><p><strong>5</strong></p></li>
-                                            <li class="digits"><p><strong>6</strong></p></li>
-                                            <li class="digits"><p><strong>7</strong></p></li>
-                                            <li class="digits"><p><strong>8</strong></p></li>
-                                            <li class="digits"><p><strong>9</strong></p></li>
-                                            <li class="digits"><p><strong>*</strong></p></li>
-                                            <li class="digits"><p><strong>0</strong></p></li>
-                                            <li class="digits"><p><strong>#</strong></p></li>
-                                            <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
-                                            <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                                            <li class="digits pad-action">
-                                                <p>
-                                                    <strong><i class="fa fa-sign-in"></i></strong> <sup>
-                                                        Done
-                                                    </sup>
-                                                </p>
-                                            </li>
-                                        </ol>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="table-detail">
             </div>
         </div>
     </div>
 </div>
+<!-- for the table of the snapshots -->
+
+<div id="search-planned-goals" class="overlay overlay-scale">
+    <div class="main-wrapper">
+        <div class="clearfix hero-section detail-page">
+            <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button" />
+            <input type="hidden" id="projectSheetId" value="" />
+            <div class="wrapper">
+                <div class="search-wrapper">
+                    <div class="project-search-wrap">
+                        <div class="content-box-1">
+                            <label for="projectNumber" class="search-label1">Project number Search</label>
+                            <div class="project-no-search">
+                                <input type="text" class="form-control" id="projectNumber" name="projectNumber" value="" />
+                                <input type="button" id="searchProjectNumber" class="srch-button" value="Search" />
+                            </div>
+                        </div>
+                        <div class="search-result-wrapper">
+                            <div class="search-result">
+
+                            </div>
+                        </div>
+                    </div>
+                    <!--
+                    -->
+                    <div class="number-pad-wrapper">
+                        <div class="dialpad compact">
+                            <div class="keypad-wrapper">
+                                @*<input type="password" class="form-control number" id="passCode" name="passCode" value="" />*@
+                                <div class="dials">
+                                    <ol>
+                                        <li class="digits"><p><strong>1</strong></p></li>
+                                        <li class="digits"><p><strong>2</strong></p></li>
+                                        <li class="digits"><p><strong>3</strong></p></li>
+                                        <li class="digits"><p><strong>4</strong></p></li>
+                                        <li class="digits"><p><strong>5</strong></p></li>
+                                        <li class="digits"><p><strong>6</strong></p></li>
+                                        <li class="digits"><p><strong>7</strong></p></li>
+                                        <li class="digits"><p><strong>8</strong></p></li>
+                                        <li class="digits"><p><strong>9</strong></p></li>
+                                        <li class="digits"><p><strong>*</strong></p></li>
+                                        <li class="digits"><p><strong>0</strong></p></li>
+                                        <li class="digits"><p><strong>#</strong></p></li>
+                                        <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                        <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                        <li class="digits pad-action">
+                                            <p>
+                                                <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                    Done
+                                                </sup>
+                                            </p>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <div id="andOnLocationMap" class="overlay overlay-scale"></div>
 <div id="andOnPopUp" class="modal"></div>
 @section scripts {
@@ -728,13 +724,14 @@
             machineName = resp.ip;
         });
     </script>
+   
 
-    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
-    <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
-    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
-    <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
-    <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-    <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+<script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
+<script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
+<script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
+<script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+<script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+<script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 
 }
 
