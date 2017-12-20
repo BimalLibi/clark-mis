@@ -213,6 +213,7 @@ namespace Service.Pattern
                 result.Message = "The shift has ended. Please start the shift to raise and issue";
                 return result;
             }
+            var issueTime = DateTime.Now;
 
             var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
@@ -238,6 +239,7 @@ namespace Service.Pattern
                 newEvent.ModifiedDate = DateTime.Now;
                 newEvent.Comments = model.Comment;
                 _andOnEventRepository.Insert(newEvent);
+                issueTime = newEvent.IssueStartTime;
                 //_unitOfWork.Commit();
             }
             else
@@ -258,6 +260,7 @@ namespace Service.Pattern
                         return result;
                     }
 
+                    issueTime = andOnEvent.IssueStartTime;
                     andOnEvent.IssueEndTime = DateTime.Now;
                     andOnEvent.IsResolved = true;
                     andOnEvent.AndOnCategoryId = model.Category;
@@ -273,6 +276,8 @@ namespace Service.Pattern
                     andOnEvent.ModifiedDate = DateTime.Now;
                     andOnEvent.Comments = model.Comment;
                     _andOnEventRepository.Update(andOnEvent);
+
+                    issueTime = andOnEvent.IssueStartTime;
                 }
             }
 
@@ -374,7 +379,8 @@ namespace Service.Pattern
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
                 IssueLevel = "blink" + station.IssueLevel,
-                IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
+                //IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
+                IssueStartTime = Convert.ToString(issueTime),
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
