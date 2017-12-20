@@ -1,0 +1,76 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.AndOnStationBulb
+@{
+    ViewBag.Title = "Create/Update Station Bulb";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var _stationIds = (IEnumerable<SelectListItem>)ViewBag.StaionIds;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form id="AndOnStationBulbForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><strong></strong></h3>
+                </div>
+                <div class="panel-body">
+
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.Hidden("Id", Model.Id)
+                                    @Html.Hidden("UserName", Model.UserName)
+                                    @Html.Hidden("CreatedById", Model.CreatedById)
+                                    @Html.Hidden("CreatedDate", Model.CreatedDate)
+                                    <label>Bulb Station<span class="text-danger">*</span></label>
+                                    <div class="btn-group bootstrap-select form-control">
+                                        @Html.DropDownListFor(q => q.AndOnStationId, _stationIds, "--Select Bulb Station--", new { @class = "dropdown-toggle", @id = "BulbStation" })
+                                        @Html.ValidationMessageFor(q => q.AndOnStationId, "", htmlAttributes: new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="IP">IP<span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(q => q.IP, new { @class = "form-control", @placeholder = "IP address", @id = "IP" })
+                                    @Html.ValidationMessageFor(q => q.IP, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="col-xs-12 col-sm-3 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <label for="UserName">UserName<span class="text-danger">*</span></label>
+                                        @Html.TextBoxFor(q => q.UserName, new { @class = "form-control", @placeholder = "User Name", @id = "UserName" })
+                                        @Html.ValidationMessageFor(q => q.UserName, "", htmlAttributes: new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="BulbId">Bulb Id<span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(q => q.BulbId, new { @class = "form-control", @placeholder = "Bulb Id", @id = "BulbId" })
+                                    @Html.ValidationMessageFor(q => q.BulbId, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary btn-submit">Submit</button>
+                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
+                        Cancel
+                    </button>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+@section scripts{
+    <script src="/Scripts/App/AndOnStationBulb/Create.js"></script>
+}
