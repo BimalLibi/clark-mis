@@ -459,14 +459,25 @@ namespace Service.Pattern
                 }
                 else
                 {
-                    var startEventShift = new MISShiftEvent();
-                    startEventShift.Id = Guid.NewGuid();
-                    startEventShift.Date = DateTime.Now;
-                    startEventShift.StartDate = DateTime.Now;
-                    startEventShift.EndDate = DateTime.Now;
-                    startEventShift.CreatedDate = DateTime.Now;
-                    startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
-                    _MISShiftEventRepository.Insert(startEventShift);
+                    var previousShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now))
+                        .OrderByDescending(q => q.Date)
+                        .FirstOrDefault();
+                    if (previousShift != null)
+                    {
+                        previousShift.EndDate = DateTime.Now;
+                        _MISShiftEventRepository.Update(previousShift);
+                    }
+                    else
+                    {
+                        var startEventShift = new MISShiftEvent();
+                        startEventShift.Id = Guid.NewGuid();
+                        startEventShift.Date = DateTime.Now;
+                        startEventShift.StartDate = DateTime.Now;
+                        startEventShift.EndDate = DateTime.Now;
+                        startEventShift.CreatedDate = DateTime.Now;
+                        startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                        _MISShiftEventRepository.Insert(startEventShift);
+                    }
                     isUpdated = true;
                     var stopAllExistingEvents = StopAllExistingEvents();
                     isUpdated = isUpdated || stopAllExistingEvents;

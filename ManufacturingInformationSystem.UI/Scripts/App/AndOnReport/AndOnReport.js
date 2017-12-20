@@ -26,7 +26,18 @@ window.app.andonreport = (function ($) {
         $("#btnSearch").on("click", function (e) {
             e.preventDefault();
             fnAndOnReport();
+            fnShowReport();
         });
+        $("#btnExport").on("click", function (e) {
+            e.preventDefault();
+            fnAndOnReportExport();
+        });
+    },
+    fnAndOnReportExport = function () {
+        var fromDate = $('#fromDate').val();
+        var toDate = $('#toDate').val();
+        var issueLevelId = $("#andonissuelevel").val();
+        window.location.href = "/AndonReport/ExportReportData?startDate=" + fromDate + "&endDate=" + toDate + "&issueLevelId=" + issueLevelId;
     },
     fnShowReport = function () {
         var fromDate = $('#fromDate').val();
@@ -68,7 +79,8 @@ window.app.andonreport = (function ($) {
                 text: 'Andon Report'
             },
             xAxis: {
-                type: 'Line'
+                type: 'category'
+                //type: 'Line'
             },
             yAxis: {
                 title: {
@@ -77,27 +89,27 @@ window.app.andonreport = (function ($) {
 
             },
             legend: {
-                enabled: false
+                enabled: true
             },
             plotOptions: {
                 series: {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        format: '{point.y:.1f}%'
+                        format: 'OCC : {point.y}<br/> DownTime : {point.duration}'
                     }
                 }
             },
 
             tooltip: {
                 headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
-                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b> of total<br/>'
             },
 
             series: [{
-                name: 'Brands',
+                name: 'Lines',
                 colorByPoint: true,
-                data: reportData
+                data:   reportData
             }]
         });
         //$("#andonReportChart").highcharts({

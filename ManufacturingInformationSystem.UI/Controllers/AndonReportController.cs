@@ -7,10 +7,13 @@ using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Dynamic;
+using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -28,7 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _andOnReportService = andOnReportService;
             _commonService = commonService;
         }
-        
+
         public ActionResult Index()
         {
             var issueLevel = _commonService.GetAllAndOnColor().Where(q => q.IssueLevelOrder != 1).OrderBy(q => q.IssueLevelName).ToList();
@@ -42,15 +45,102 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate, issueLevelId);
             result.CategoryList = _commonService.GetAllAndOnCategories().ToList();
 
-            return View("ReportData",result);
+            return View("ReportData", result);
         }
 
         public ActionResult ExportReportData(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
             var result = _andOnReportService.GetAllAndOnStationReport(startDate, endDate, issueLevelId);
             result.CategoryList = _commonService.GetAllAndOnCategories().ToList();
+            //Response.AddHeader("content-disposition", "attachment; filename=AndOnReport.xls");
+            //Response.ContentType = "application/ms-excel";
+            //TempData["Report"] = result;
+            //return View("ReportData", result);
+            var data = result.Report;
+            var products = new System.Data.DataTable("andonreport");
+            products.Columns.Add("Station");
+            int cntCatList=0;
+            foreach (var cat in result.CategoryList)
+            {
+                products.Columns.Add(cat.Category, typeof(string));
+                products.Columns.Add();
+            }
+            products.Rows.Add("Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration");
+            string stationCode = string.Empty;
+            int a = result.CategoryList.Count();
+            List<String> rowsData = new List<String>();
+            foreach (var item in result.LocationList)
+            {
+                var stationIdList = item.StationList.Select(q => q.Id).ToList();
+                rowsData = new List<String>();
+                foreach (var station in item.StationList)
+                {
+                    stationCode = station.Code;
+                    foreach (var cat in result.CategoryList)
+                    {
+                        var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                        if (reportData.Any())
+                        {
+                            var eventReport = reportData.FirstOrDefault();
+                            var duration = eventReport.Duration;
+                            rowsData.Add(eventReport.Count.ToString());
+                            rowsData.Add(Math.Round((double)duration / 60.00).ToString());
+                        }
+                        else
+                        {
+                            rowsData.Add("");
+                            rowsData.Add("");
+                        }
+                    }
+                    products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
+                }
+                string locationName = item.LocationName + " Total";
+                rowsData = new List<String>();
+                foreach (var cat in result.CategoryList)
+                {
+                    var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
+                    if (reportData.Any())
+                    {
+                        rowsData.Add(reportData.Sum(q => q.Count).ToString());
+                        rowsData.Add(Math.Round((double)reportData.Sum(q => q.Duration) / 60.00).ToString());
+                    }
+                    else
+                    {
+                        rowsData.Add("");
+                        rowsData.Add("");
+                    }
+                }
+                products.Rows.Add(locationName, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
+            }
+            var grid = new GridView();
+           
+            grid.DataSource = products;
+            grid.DataBind();
+            grid.HeaderRow.Cells[0].RowSpan = 2;
+            int index = 1;
+            for (int i = 1; i <= result.CategoryList.Count(); i++)
+            {
+                grid.HeaderRow.Cells[index].ColumnSpan = 2;
+                index = index + 2;
+            }
+            grid.HeaderRow.Cells[2].Visible = false;
+            grid.HeaderRow.Cells[4].Visible = false;
+            grid.HeaderRow.Cells[6].Visible = false;
+            grid.HeaderRow.Cells[8].Visible = false;
+            Response.ClearContent();
+            Response.Buffer = true;
             Response.AddHeader("content-disposition", "attachment; filename=AndOnReport.xls");
             Response.ContentType = "application/ms-excel";
+
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
             TempData["Report"] = result;
             return View("ReportData", result);
         }

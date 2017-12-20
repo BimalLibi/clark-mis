@@ -13,8 +13,8 @@
     @*<link href="~/Content/main.css" rel="stylesheet" />*@
     <link href="~/Content/css/mis-main.css" rel="stylesheet" />
     @*<link href="~/Content/css/scan.css" rel="stylesheet" />*@
-<link href="~/Content/css/keyboard.css" rel="stylesheet" />
-<link href="~/Content/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/css/keyboard.css" rel="stylesheet" />
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
     <style>
         table {
             width: 100%;
@@ -103,8 +103,6 @@
     <header class="clearfix">
         <img class="logo" src="~/Content/img/clark-100-years.png" />
         <h1 class="head-title">Daily Production Status</h1>
-        @*<button id="btn-click"></button>*@
-        <input type="button" id="btn-click" value="test" />
     </header>
 
     <div class="planned-offline-btn-wrapper">
@@ -123,8 +121,7 @@
             <div v-for="item in blink">
 
                 <div v-if="item.Location==='High Volume'">
-                    @*<h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>*@
-                    <blink-item v-bind:blinkitem="item"></blink-item>
+                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
 
                 </div>
             </div>
@@ -270,8 +267,8 @@
                 </div>
             </div>
         </div>
-        
-       
+
+
         <div class="listing-wrapper">
             <div v-for="item in blink">
 
@@ -279,7 +276,7 @@
                     <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
 
                 </div>
-              
+
             </div>
             @*<h2 class="list-title blinkYellow">Class 3 Line</h2>*@
             <div class="list-header">
@@ -375,7 +372,7 @@
 
                     </div>
                 </div>
-                
+
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
@@ -727,12 +724,14 @@
             machineName = resp.ip;
         });
     </script>
-    <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-    <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
-    <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
-    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
-    <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+   
+
+<script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
+<script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
+<script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
+<script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+<script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+<script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 
 }
 

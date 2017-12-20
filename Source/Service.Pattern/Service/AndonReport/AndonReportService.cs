@@ -115,7 +115,8 @@ namespace Service.Pattern.Service
             var data = new List<ReportChartData>();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
 
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && s.IssueEndTime !=null).Select(s => new
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
+             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
@@ -129,9 +130,11 @@ namespace Service.Pattern.Service
             foreach (var item in locationList)
             {
                 var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
+                var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => q.AndOnLocationId).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
                 var locationData = new ReportChartData();
                 locationData.name = item.AndOnLines;
-                locationData.y = eventData == 0 ? "0" : eventData.ToString();
+                locationData.y = eventData;
+                locationData.duration = duration == null ? 0 : Math.Round((double)Convert.ToInt32(duration.Sum) / 60.00);
                 data.Add(locationData);
             }
 

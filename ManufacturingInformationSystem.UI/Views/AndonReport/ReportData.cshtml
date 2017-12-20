@@ -2,23 +2,26 @@
 @{
     Layout = null;
     var data = Model.Report;
+
 }
-<table class="table table-bordered">
+@functions {
+}
+<table class="table table-striped datatable_simples dataTable no-footer report-table">
     <thead>
         <tr>
-            <td>Light</td>
+            <th>Station</th>
             @foreach (var cat in Model.CategoryList)
             {
-                <td>@cat.Category</td>
+                <th>@cat.Category</th>
             }
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model.LocationList)
-            {
+        {
             var stationIdList = item.StationList.Select(q => q.Id).ToList();
-                foreach (var station in item.StationList)
-                {
+            foreach (var station in item.StationList)
+            {
                 <tr>
                     <td>@station.Code</td>
                     @foreach (var cat in Model.CategoryList)
@@ -26,7 +29,9 @@
                         var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
                         if (reportData.Any())
                         {
-                            <td>@reportData.FirstOrDefault().Count</td>
+                            var eventReport = @reportData.FirstOrDefault();
+                            var duration = eventReport.Duration;
+                            <td>@eventReport.Count / @(Math.Round((double)duration / 60.00))</td>
                         }
                         else
                         {
@@ -35,20 +40,23 @@
                     }
                 </tr>
             }
-            <tr>
-                <td>@item.LocationName</td>
+            <tr class="total-list">
+                <td>@item.LocationName Total</td>
                 @foreach (var cat in Model.CategoryList)
                 {
                     var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
                     if (reportData.Any())
                     {
-                        <td>@reportData.Sum(q => q.Count)</td>
+                        <td>@reportData.Sum(q => q.Count) / @(Math.Round((double)reportData.Sum(q => q.Duration) / 60.00))</td>
                     }
                     else
                     {
                         <td></td>
                     }
                 }
+            </tr>
+            <tr class="spacing">
+                <td colspan="5"></td>
             </tr>
         }
     </tbody>

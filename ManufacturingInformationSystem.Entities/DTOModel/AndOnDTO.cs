@@ -102,7 +102,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     public class ReportChartData
     {
         public string name { get; set; }
-        public string y { get; set; }
+        public int y { get; set; }
+        public double duration { get; set; }
     }
 
     public class ReportDTO
