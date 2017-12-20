@@ -2322,6 +2322,7 @@
     <Content Include="Views\AndonReport\ReportData.cshtml" />
     <Content Include="Views\AndOnStationBulb\Index.cshtml" />
     <Content Include="Views\AndOnStationBulb\Create.cshtml" />
+    <Content Include="Views\ExcelMigration\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
