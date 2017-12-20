@@ -207,7 +207,6 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AndonReportController.cs" />
-    <Compile Include="Controllers\AndOnStationBulbController.cs" />
     <Compile Include="Controllers\EngineerProcessSheetSnapShotController.cs" />
     <Compile Include="Controllers\ExcelMigrationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -1214,8 +1213,6 @@
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AndOnReport\AndOnReport.js" />
-    <Content Include="Scripts\App\AndOnStationBulb\AndOnStationBulb.js" />
-    <Content Include="Scripts\App\AndOnStationBulb\Create.js" />
     <Content Include="Scripts\App\AndOn\andonlocationmap.js" />
     <Content Include="Scripts\App\Common\application-config.js" />
     <Content Include="Scripts\App\Common\array.js" />
@@ -2319,8 +2316,6 @@
     <Content Include="Views\AndOn\AndOnIssueLevelChangeView.cshtml" />
     <Content Include="Views\AndonReport\Index.cshtml" />
     <Content Include="Views\AndonReport\ReportData.cshtml" />
-    <Content Include="Views\AndOnStationBulb\Index.cshtml" />
-    <Content Include="Views\AndOnStationBulb\Create.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

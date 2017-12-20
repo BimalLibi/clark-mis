@@ -57,10 +57,10 @@ namespace Service.Pattern.Service
         #endregion
 
         #region Sation
-        public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId)
+        public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate)
         {
             var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
-             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId ==  null ? (true) : (s.AndOnIssueLevelId == issueLevelId))
+             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate)
             ).Select(s => new
             {
                 AndOnStation = s.AndOnStation.Code,
@@ -74,7 +74,9 @@ namespace Service.Pattern.Service
                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndonCategoryId = s.AndOnCategoryId,
                 AndonCategory = s.AndOnCategory.Category
-            }).GroupBy(L => new { StationId = L.AndonStationId, Station = L.AndOnStation, Category = L.AndonCategory, CategoryId = L.AndonCategoryId }).
+            });
+            //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
+            var locationList = eventList.GroupBy(L => new { StationId = L.AndonStationId, Station = L.AndOnStation, Category = L.AndonCategory, CategoryId = L.AndonCategoryId }).
                 Select(g => new LocationReporttDTO
                 {
                 StationId = g.Key.StationId,
@@ -105,7 +107,7 @@ namespace Service.Pattern.Service
 
             var reportData = new ReportDTO();
             reportData.LocationList = locationMapList;
-            reportData.Report = eventList;
+            reportData.Report = locationList;
             return reportData;
         }
 

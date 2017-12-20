@@ -27,17 +27,6 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             fnAndOnReport();
         });
-         $("#btnExport").on("click", function (e) {
-            e.preventDefault();
-            fnAndOnReportExport();
-        });
-        
-    },
-    fnAndOnReportExport = function () {
-        var fromDate = $('#fromDate').val();
-        var toDate = $('#toDate').val();
-        var issueLevelId = $("#andonissuelevel").val();
-        window.location.href = "/AndonReport/ExportReportData?startDate=" + fromDate + "&endDate=" + toDate + "&issueLevelId=" + issueLevelId;
     },
     fnShowReport = function () {
         var fromDate = $('#fromDate').val();
@@ -151,12 +140,10 @@ window.app.andonreport = (function ($) {
     fnAndOnReport = function () {
         var fromDate = $('#fromDate').val();
         var toDate = $('#toDate').val();
-        var issueLevelId = $("#andonissuelevel").val();
-        console.log(issueLevelId);
         $.ajax({
             type: 'GET',
             url: '/AndonReport/GetAllReportData',
-            data: { "startDate": fromDate, "endDate": toDate, "issueLevelId": issueLevelId },
+            data: { "startDate": fromDate, "endDate": toDate },
             success: function (data) {
                 $("#AndOnReportTable").html(data);
             }

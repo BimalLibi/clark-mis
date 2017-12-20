@@ -83,7 +83,6 @@
   <ItemGroup>
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
     <Compile Include="DTOModel\AndOnDTO.cs" />
-    <Compile Include="DTOModel\AndOnStationBulbDTO.cs" />
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
@@ -97,7 +96,6 @@
     <Compile Include="DTOModel\UserNotificationMatrixDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
-    <Compile Include="Model\AndOnStationBulb.cs" />
     <Compile Include="Model\MISShiftEvent.cs" />
     <Compile Include="Model\AndOnEvent.cs" />
     <Compile Include="Model\AndOnStationStatus.cs" />
