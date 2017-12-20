@@ -13,7 +13,7 @@
     var pageSize = 6;
     var pageIndex = 1;
     var totalPages = 1;
-
+    var blinkColor = [];
     var pageIndexOffline = 1;
     var totalPagesOffline = 1;
     var setGoalsApp, offlineGoalsApp;
@@ -49,7 +49,22 @@
             LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
             //LogBroadCast("project scheduled/unscheduled", "Interactive UI");
             //monthGoals = loadMonthGoals(mthOfflineGoals);
+        },
+        BlinkColor: function (valueForSignalr) {
+        for (var i = 0; i < colorBlink.length; i++) {
+
+            for (var j = 0; j < valueForSignalr.length; j++) {
+                if (colorBlink[i].LocationId == valueForSignalr[j].LocationId) {
+                    colorBlink.filter(function (el) { return el.LocationId == valueForSignalr.LocationId; })[0].Color = valueForSignalr.Color;
+                    colorBlink[i].Color = valueForSignalr[j].Color;
+
+                }
+            }
         }
+        //loadAllGoals();
+        //console.log(colorBlink);
+    }
+
     });
     $.connection.hub.logging = true;
     $.connection.hub.start();
@@ -191,6 +206,11 @@
         
     //});
 
+    $(document).on('click', "#btn-click", function () {
+        
+        colorBlink[1].Color = "blinkRed";
+        console.log(colorBlink[1].Color);
+    });
     var loadAllGoals = function () {
         return $.when(
                         getPlannedSetGoals(),
@@ -280,6 +300,11 @@
         }
     });
 
+    Vue.component('blink-item', {
+        props: ['blinkitem'],
+        template: '<h2 class="list-title" v-bind:class="blinkitem.Color">High Volume Line</h2>'
+    });
+
    /* function refreshAt(hours, minutes, seconds) {
         var now = new Date();
         var then = new Date();
@@ -334,6 +359,7 @@
                     class3lineDataSource: []
                 },
                 goals: goalsSource,
+                
                 achievedGoals: {
                     hvline: {
                         total: CalculateTotalGoals("hvline", station),
@@ -392,17 +418,9 @@
                 },
 
                 blink: function () {
-                    //var arr = this.colorBlink.filter(function (el) {
-                    //    return el["Location"] == "hv";
-                    //});
+                   
                     var arr = colorBlink;
-                    //for(var i=0;i=colorBlink.length;i++)
-                    //{
-                    //    if(colorBlink[i].Location =='hv')
-                    //        {
-                    //        var arr = colorBlink[i];
-                    //        }
-                    //}
+                   
 
                         arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                         return arr;
@@ -474,6 +492,19 @@
 
         return app;
     }
+
+    //var app = new Vue({
+    //    el: '#planned-offline-goals',
+    //    data: {
+    //        message: 'Hello Vue!',
+    //        blinkColor: {
+    //            hv: colorBlink.filter(function (el) { return el.Location == 'High Volume'; })[0],
+    //            lv: colorBlink.filter(function (el) { return el.Location == 'Low Volume'; })[0],
+    //            cl3: colorBlink.filter(function (el) { return el.Location == 'Class 3'; })[0]
+              
+    //        }
+    //    }
+    //})
     function getColorForBlink() {
         return $.ajax({//Planned SET GOALS
             type: "GET",

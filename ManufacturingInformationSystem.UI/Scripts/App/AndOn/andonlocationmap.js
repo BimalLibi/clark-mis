@@ -23,11 +23,20 @@ window.app.andonlocationmap = (function ($) {
                 if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
-                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory; 
+                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = valueForSignalr.IssueStartTime;
-                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].StationCode = valueForSignalr.StationCode;
+                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
                 }
+            }
+            for (var i = 0; i < locationData.length; i++) {
+                if (locationData[i].LocationId == valueForSignalr.LocationId)
+                {
+                    locationData[i].Duration = valueForSignalr.Duration;
+                    locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                }
+                
+
             }
             console.log(locationData)
             console.log("Lo:" + locationData)
