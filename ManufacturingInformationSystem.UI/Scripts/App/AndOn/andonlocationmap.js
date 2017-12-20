@@ -12,6 +12,7 @@ window.app.andonlocationmap = (function ($) {
     var selectedCategory = "";
     var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
+    var forGreen = "";
     $.extend(ticker.client, {
         Test: function (valueForSignalr) {
             console.log(valueForSignalr)
@@ -26,9 +27,20 @@ window.app.andonlocationmap = (function ($) {
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
                     //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = valueForSignalr.IssueStartTime;
+                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime =convertToJSONDate( valueForSignalr.IssueStartTime);
                     //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
                 }
+            }
+
+            function convertToJSONDate(strDate) {
+                //var dt = new Date(strDate);
+                //var newDate = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), dt.getHours(), dt.getMinutes(), dt.getSeconds(), dt.getMilliseconds()));
+                
+                //var testvalue = newDate.getTime();
+                GreenDate = new Date();
+                forGreen = GreenDate.getTime();
+                
+                return '/Date(' + forGreen + ')/';
             }
             for (var i = 0; i < locationData.length; i++) {
                 if (locationData[i].LocationId == valueForSignalr.LocationId)
@@ -376,7 +388,15 @@ window.app.andonlocationmap = (function ($) {
                             newDate = new Date();
 
                             newStamp = newDate.getTime();
-
+                            //if (newStamp > time)
+                            // {
+                            //    var diff = Math.round((newStamp - time) / 1000);
+                            //}
+                            //else
+                            //{
+                               
+                            //    diff = Math.round((newStamp - forGreen) / 1000);
+                            //}
                             var diff = Math.round((newStamp - time) / 1000);
                             var h = Math.floor(diff / (60 * 60));
                             if (h < 10) {
