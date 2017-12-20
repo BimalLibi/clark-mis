@@ -130,9 +130,11 @@ namespace Service.Pattern.Service
             foreach (var item in locationList)
             {
                 var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
+                var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => q.AndOnLocationId).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
                 var locationData = new ReportChartData();
                 locationData.name = item.AndOnLines;
                 locationData.y = eventData;
+                locationData.duration = duration == null ? 0 : Math.Round((double)Convert.ToInt32(duration.Sum) / 60.00);
                 data.Add(locationData);
             }
 

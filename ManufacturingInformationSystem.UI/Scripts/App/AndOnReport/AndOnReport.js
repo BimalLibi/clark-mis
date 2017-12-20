@@ -79,7 +79,8 @@ window.app.andonreport = (function ($) {
                 text: 'Andon Report'
             },
             xAxis: {
-                type: 'Line'
+                type: 'category'
+                //type: 'Line'
             },
             yAxis: {
                 title: {
@@ -88,27 +89,27 @@ window.app.andonreport = (function ($) {
 
             },
             legend: {
-                enabled: false
+                enabled: true
             },
             plotOptions: {
                 series: {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        format: '{point.y:.1f}%'
+                        format: 'OCC : {point.y}<br/> DownTime : {point.duration}'
                     }
                 }
             },
 
             tooltip: {
                 headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
-                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y:.2f}%</b> of total<br/>'
+                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b> of total<br/>'
             },
 
             series: [{
                 name: 'Lines',
                 colorByPoint: true,
-                data: reportData
+                data:   reportData
             }]
         });
         //$("#andonReportChart").highcharts({
