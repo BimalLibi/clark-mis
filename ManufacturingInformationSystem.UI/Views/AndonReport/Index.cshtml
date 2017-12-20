@@ -5,67 +5,63 @@
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
     var issueLevel  = (IEnumerable<SelectListItem>)ViewBag.IssueLevel; 
 }
-<div class="panel panel-default tabs">
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="active"><a href="#tab-first" role="tab" data-toggle="tab" aria-expanded="true">Andon Report</a></li>
-        <li class=""><a href="#tab-second" role="tab" data-toggle="tab" aria-expanded="false">Comment Log</a></li>
-    </ul>
-    <div class="panel-body tab-content">
-        <div class="tab-pane active" id="tab-first">
 
-            <div class="page-content-wrap">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="panel panel-default">
-                            <div class="panel-heading shadow-header">
-                                <div class="row">
-                                    <div class="form-group col-sm-2">
-                                        <label>Issue Level</label>
-                                        @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
-                                    </div>
-                                    <div class="form-group col-sm-2">
-                                        <label>Date From</label>
-                                        <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
-                                    </div>
-                                    <div class="form-group col-sm-2">
-                                        <label>Date To</label>
-                                        <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
-                                    </div>
-                                    <div class="form-group col-sm-1">
-                                        <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                        <button type="submit" id="btnSearch" class="btn btn-success add-btn">
-                                            <i class="fa fa-search"></i> Search
-                                        </button>
-                                    </div>
-                                    <div class="form-group col-sm-1">
-                                        <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                        <button type="submit" id="btnExport" class="btn btn-success add-btn">
-                                            <i class="fa fa-search"></i> Export
-                                        </button>
-                                    </div>
-                                </div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default report-tab">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="active"><a href="#tab-first" role="tab" data-toggle="tab" aria-expanded="true">Andon Report</a></li>
+                <li class=""><a href="#tab-second" role="tab" data-toggle="tab" aria-expanded="false">Comment Log</a></li>
+            </ul>
+
+            <div class=" tab-content clearfix">
+                <div class="tab-pane active" id="tab-first">
+                    <!-- PAGE CONTENT WRAPPER -->
+                    <input type="hidden" id="pageTitle" value="AndOnReport" />
+                    <div class="panel-heading shadow-header">
+                        <div class="row">
+                            <div class="form-group col-sm-2">
+                                <label>Issue Level</label>
+                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
                             </div>
-                            <div class="panel-body">
-                                <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable"></div>
+                            <div class="form-group col-sm-2">
+                                <label>Date From</label>
+                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
+                            </div>
+                            <div class="form-group col-sm-2">
+                                <label>Date To</label>
+                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
+                            </div>
+                            <div class="form-group col-sm-1">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnSearch" class="btn btn-success add-btn">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                            <div class="form-group col-sm-1">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnExport" class="btn btn-success add-btn">
+                                    <i class="fa fa-search"></i> Export
+                                </button>
                             </div>
                         </div>
                     </div>
+                    <div class="panel-body">
+                        <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable"></div>
+                    </div>
+                </div>
+                <div class="tab-pane" id="tab-second">
+                    <p>Donec tristique eu sem et aliquam. Proin sodales elementum urna et euismod. Quisque nisl nisl, venenatis eget dignissim et, adipiscing eu tellus. Sed nulla massa, luctus id orci sed, elementum consequat est. Proin dictum odio quis diam gravida facilisis. Sed pharetra dolor a tempor tristique. Sed semper sed urna ac dignissim. Aenean fermentum leo at posuere mattis. Etiam vitae quam in magna viverra dictum. Curabitur feugiat ligula in dui luctus, sed aliquet neque posuere.</p>
                 </div>
             </div>
+        </div>
 
-            <!-- PAGE CONTENT WRAPPER -->
-            <input type="hidden" id="pageTitle" value="AndOnReport" />
-            <div class="page-title">
-                <h2><span class="fa fa-arrow-circle-o-left"></span>AndOn Report</h2>
-            </div>
-        </div>
-        <div class="tab-pane" id="tab-second">
-            <p>Donec tristique eu sem et aliquam. Proin sodales elementum urna et euismod. Quisque nisl nisl, venenatis eget dignissim et, adipiscing eu tellus. Sed nulla massa, luctus id orci sed, elementum consequat est. Proin dictum odio quis diam gravida facilisis. Sed pharetra dolor a tempor tristique. Sed semper sed urna ac dignissim. Aenean fermentum leo at posuere mattis. Etiam vitae quam in magna viverra dictum. Curabitur feugiat ligula in dui luctus, sed aliquet neque posuere.</p>
-        </div>
+        <div id="andonReportChart"></div>
     </div>
 </div>
 
-<div id="andonReportChart"></div>
+
+
 @section scripts{
 <script src="https://code.highcharts.com/highcharts.js"></script>
 <script src="https://code.highcharts.com/modules/data.js"></script>
