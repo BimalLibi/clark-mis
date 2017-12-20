@@ -28,6 +28,16 @@ window.app.andonreport = (function ($) {
             fnAndOnReport();
             fnShowReport();
         });
+        $("#btnExport").on("click", function (e) {
+            e.preventDefault();
+            fnAndOnReportExport();
+        });
+    },
+    fnAndOnReportExport = function () {
+        var fromDate = $('#fromDate').val();
+        var toDate = $('#toDate').val();
+        var issueLevelId = $("#andonissuelevel").val();
+        window.location.href = "/AndonReport/ExportReportData?startDate=" + fromDate + "&endDate=" + toDate + "&issueLevelId=" + issueLevelId;
     },
     fnShowReport = function () {
         var fromDate = $('#fromDate').val();
