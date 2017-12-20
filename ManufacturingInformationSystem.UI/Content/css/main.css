@@ -11,9 +11,9 @@ body {
     padding: 0;
 }
 
-body#body-dashboard {
-    background-color: rgb(238, 238, 238);
-}
+    body#body-dashboard {
+        background-color: rgb(238, 238, 238);
+    }
 
 h1 {}
 
@@ -173,9 +173,9 @@ select[size] {
     width: 20px;
 }
 
-.page-sidebar li .img-icon img {
-    width: 100%;
-}
+    .page-sidebar li .img-icon img {
+        width: 100%;
+    }
 
 .mgbottom0 {
     margin-bottom: 0px;
@@ -216,20 +216,20 @@ table.table tbody tr:nth-of-type(2n+1) {
     background-color: rgb(255, 255, 255);
 }
 
-table.table tbody tr:nth-of-type(even) {
-    background-color: rgb(245, 245, 245);
-}
+    table.table tbody tr:nth-of-type(even) {
+        background-color: rgb(245, 245, 245);
+    }
 
 #table-list-role tbody tr,
 #table-list tbody tr {
-    height: auto;
-}
+        height: auto;
+    }
 
-table.table thead tr th,
-table.table tbody tr td {
-    border-color: #aaa;
-    border: none;
-}
+    table.table thead tr th,
+    table.table tbody tr td {
+        border-color: #aaa;
+        border: none;
+    }
 
 table.table thead tr th {
     padding: 20px 20px;
@@ -247,6 +247,9 @@ table.dataTable tbody tr td:last-child {
 }
 #AndOnReportTable {
     padding: 20px 30px;
+}
+table.report-table {
+    border: none;
 }
 table.report-table>thead>tr>th {
     padding: 12px;
@@ -298,6 +301,7 @@ table.report-table tbody tr.total-list:nth-child(odd)>td:last-child {
 }
 table.report-table tbody tr.spacing td {
     padding: 7px;
+    border: none;
     background-color: #fff !important;
 }
 table.report-table tbody tr.spacing:last-child{
@@ -470,18 +474,18 @@ td.fixed-content {
     text-align: center;
 }
 
-.modal-header .modal-title {
-    color: rgb(255, 255, 255);
-    font-size: 20px;
-    font-weight: bold;
-}
+    .modal-header .modal-title {
+        color: rgb(255, 255, 255);
+        font-size: 20px;
+        font-weight: bold;
+    }
 
-.modal-header button.close {
-    color: rgb(255, 255, 255);
-    font-size: 30px;
-    opacity: 1;
-    text-shadow: none;
-}
+    .modal-header button.close {
+        color: rgb(255, 255, 255);
+        font-size: 30px;
+        opacity: 1;
+        text-shadow: none;
+    }
 
 .modal-body {
     padding: 25px 0;
@@ -581,58 +585,58 @@ td.fixed-content {
     overflow-y: auto;
 }
 
-.comment-section h5 {
-    color: rgb(255, 255, 255);
-    display: block;
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0 0 15px;
-    text-align: left;
-    text-transform: uppercase;
-    width: 100%;
-}
+    .comment-section h5 {
+        color: rgb(255, 255, 255);
+        display: block;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 15px;
+        text-align: left;
+        text-transform: uppercase;
+        width: 100%;
+    }
 
-.comment-section .form-group {
-    background-color: rgb(249, 249, 249);
-    border-radius: 5px;
-    box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
-    color: rgb(119, 119, 119);
-    padding: 5px 10px;
-}
+    .comment-section .form-group {
+        background-color: rgb(249, 249, 249);
+        border-radius: 5px;
+        box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.3);
+        color: rgb(119, 119, 119);
+        padding: 5px 10px;
+    }
 
-.comment-section p {
-    margin: 0px;
-    position: relative;
-    padding-top: 15px;
-    color: rgb(43, 61, 81);
-    text-align: left;
-    white-space: normal;
-    word-wrap: break-word;
-}
+    .comment-section p {
+        margin: 0px;
+        position: relative;
+        padding-top: 15px;
+        color: rgb(43, 61, 81);
+        text-align: left;
+        white-space: normal;
+        word-wrap: break-word;
+    }
 
-.comment-section p::after {
-    background-color: rgb(173, 192, 204);
-    top: 5px;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    width: 100%;
-}
+        .comment-section p::after {
+            background-color: rgb(173, 192, 204);
+            top: 5px;
+            content: "";
+            height: 2px;
+            left: 0;
+            position: absolute;
+            width: 100%;
+        }
 
-.comment-section span {
-    display: block;
-    color: rgb(43, 61, 81);
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
+    .comment-section span {
+        display: block;
+        color: rgb(43, 61, 81);
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
 
-.comment-section span.date-time {
-    color: rgb(119, 119, 119);
-    font-size: 12px;
-    font-weight: normal;
-}
+        .comment-section span.date-time {
+            color: rgb(119, 119, 119);
+            font-size: 12px;
+            font-weight: normal;
+        }
 
 .form-group.alignRight {
     text-align: right;
@@ -665,9 +669,9 @@ td.fixed-content {
     padding: 15px 14px;
 }
 
-.scanLog-header h4 {
-    color: rgb(255, 255, 255);
-}
+    .scanLog-header h4 {
+        color: rgb(255, 255, 255);
+    }
 
 .scanLog-AddComments .select2-container {
     z-index: 9999;
@@ -751,17 +755,17 @@ td.fixed-content {
     top: 0;
 }
 
-#loadingDiv i {
-    position: fixed;
-    left: 50%;
-    top: 50%;
-    color: rgb(255, 255, 255);
-    -webkit-transform: translate(-50%, -50%);
-    -moz-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    -o-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-}
+    #loadingDiv i {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        color: rgb(255, 255, 255);
+        -webkit-transform: translate(-50%, -50%);
+        -moz-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        -o-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+    }
 
 
 /* ======================= End Loader ======================= */

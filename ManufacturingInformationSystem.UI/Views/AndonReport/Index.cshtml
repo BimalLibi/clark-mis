@@ -3,67 +3,58 @@
     var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
+    var issueLevel  = (IEnumerable<SelectListItem>)ViewBag.IssueLevel; 
 }
 <!-- PAGE CONTENT WRAPPER -->
 <input type="hidden" id="pageTitle" value="AndOnReport" />
-<div class="m-content">
-    <div class="m-portlet m-portlet--mobile">
-        <div class="m-portlet__head">
-            <div class="m-portlet__head-caption">
-                <div class="m-portlet__head-title">
-                    <h3 class="m-portlet__head-text">
-                        AndOn Report
-                    </h3>
-                </div>
-            </div>
-            <div class="m-portlet__head-tools">
-                <ul class="m-portlet__nav">
-                    <li class="m-portlet__nav-item">
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="m-portlet__body">
-            <!--begin: Search Form -->
-            <div class="m-form m-form--label-align-right m--margin-top-20 m--margin-bottom-30">
-                <div class="row align-items-center">
-                    <div class="col-xl-8 order-2 order-xl-1">
-                    </div>
+<div class="page-title">
+    <h2><span class="fa fa-arrow-circle-o-left"></span>AndOn Report</h2>
+</div>
+<div class="page-content-wrap">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div class="panel-heading shadow-header">
                     <div class="row">
-
-                        <div class="form-inline">
-                            <div class="form-group col-sm-3">
-                                <label>Date From</label>
-                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
-                            </div>
-                            <label>&nbsp; &nbsp; &nbsp; </label>
-                            <div class="form-group col-sm-3">
-                                <label>Date To</label>
-                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
-                            </div>
-                            <div class="form-group">
-                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                <button type="submit" id="btnSearch" class="btn btn-sm btn-warning form-control">
-                                    <i class="fa fa-search"></i> Search
-                                </button>
-                            </div>
+                        <div class="form-group col-sm-2">
+                            <label>Issue Level</label>
+                            @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
                         </div>
-
+                        <div class="form-group col-sm-2">
+                            <label>Date From</label>
+                            <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
+                        </div>
+                        <div class="form-group col-sm-2">
+                            <label>Date To</label>
+                            <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
+                        </div>
+                        <div class="form-group col-sm-1">
+                            <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                            <button type="submit" id="btnSearch" class="btn btn-success add-btn">
+                                <i class="fa fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="form-group col-sm-1">
+                            <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                            <button type="submit" id="btnExport" class="btn btn-success add-btn">
+                                <i class="fa fa-search"></i> Export
+                            </button>
+                        </div>
                     </div>
-
-                    <!--end: Search Form -->
-                    <!--begin: Datatable -->
-                    <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable">
-                        
-                    </div>
-                    <!--end: Datatable -->
                 </div>
+            <div class="panel-body">
+                <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable"></div>
+            </div>
             </div>
         </div>
     </div>
 </div>
 
+<div id="andonReportChart"></div>
 @section scripts{
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/data.js"></script>
+<script src="https://code.highcharts.com/modules/drilldown.js"></script>
     <script src="~/Scripts/App/AndOnReport/AndOnReport.js"></script>
 }
 
