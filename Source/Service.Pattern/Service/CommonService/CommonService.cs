@@ -530,7 +530,7 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = false;
             var todaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
-                                    && q.IssueEndTime == null).ToList();
+                                    && q.IsResolvedOnSameDay == false).ToList();
             foreach (var item in todaysEvent)
             {
                 item.IssueEndTime = null;
@@ -590,7 +590,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) >= EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
