@@ -8,6 +8,7 @@ if (!window.app) {
 window.app.andonlocationmap = (function ($) {
     var overlay;
     var locationData = [];
+    var blinkLocation = [];
     var selectedCategory = "";
     var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
@@ -72,8 +73,14 @@ window.app.andonlocationmap = (function ($) {
     }
 
     var onDocumentReady = function () {
-        initEvent();
+        //var html = "<h2 class='list-title' v-bind:class='blinkitem.Color'>{{blinktext}}</h2>";
+        //Vue.component('blink-item', {
+        //    props: ['blinkitem', 'blinktext'],
+        //    template: html
+        //});
         initUI();
+
+        initEvent();
     },
     initEvent = function () {
         $(document).on('click', '.andon-btn', fnShowLocationMapToPopup);
@@ -95,11 +102,9 @@ window.app.andonlocationmap = (function ($) {
 
     },
     initUI = function () {
+        //fnGetDataForBlink();
         fnGetLocaionMap();
         loadLocationMapData();
-        setTimeout(function () {
-
-        }, 3000);
     },
     fnInitKeyboard = function () {
         $('#comment').keyboard({
@@ -569,6 +574,26 @@ window.app.andonlocationmap = (function ($) {
         e.preventDefault();
         $('#andOnLocationMap').removeClass("open");
 
+    },
+    fnGetDataForBlink = function () {
+        $.ajax({
+            type: 'GET',
+            url: '/AndOn/GetColorForBlink'
+        }).done(function (response) {
+            blinkLocation = response.aaData;
+            console.log(blinkLocation);
+            var app1 = new Vue({
+                el: '#test',
+                data: {
+                    message: 'Hello Vue!',
+                    blinkData: {
+                        hv: blinkLocation.filter(function (el) { return el.Location == 'High Volume'; })[0],
+                        lv: blinkLocation.filter(function (el) { return el.Location == 'Low Volume'; })[0],
+                        cl3: blinkLocation.filter(function (el) { return el.Location == 'Class 3'; })[0]
+                    }
+                }
+            })
+        });
     },
     notification = function (message, type) {
         if (type.toLowerCase() == "error") {
