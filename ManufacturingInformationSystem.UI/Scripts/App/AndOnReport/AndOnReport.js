@@ -26,6 +26,7 @@ window.app.andonreport = (function ($) {
         $("#btnSearch").on("click", function (e) {
             e.preventDefault();
             fnAndOnReport();
+            fnShowReport();
         });
     },
     fnShowReport = function () {
@@ -95,7 +96,7 @@ window.app.andonreport = (function ($) {
             },
 
             series: [{
-                name: 'Brands',
+                name: 'Lines',
                 colorByPoint: true,
                 data: reportData
             }]

@@ -115,7 +115,8 @@ namespace Service.Pattern.Service
             var data = new List<ReportChartData>();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
 
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && s.IssueEndTime !=null).Select(s => new
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
+             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
@@ -131,7 +132,7 @@ namespace Service.Pattern.Service
                 var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
                 var locationData = new ReportChartData();
                 locationData.name = item.AndOnLines;
-                locationData.y = eventData == 0 ? "0" : eventData.ToString();
+                locationData.y = eventData;
                 data.Add(locationData);
             }
 
