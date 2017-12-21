@@ -40,8 +40,8 @@
                             </div>
                             <div class="form-group col-sm-1">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                <button type="submit" id="btnExport" class="btn btn-success add-btn">
-                                    <i class="fa fa-search"></i> Export
+                                <button type="submit" id="btnExport" class="btn btn-info">
+                                   <i class="fa fa-file" aria-hidden="true"></i> Export
                                 </button>
                             </div>
                         </div>
@@ -51,7 +51,66 @@
                     </div>
                 </div>
                 <div class="tab-pane" id="tab-second">
-                    <p>Donec tristique eu sem et aliquam. Proin sodales elementum urna et euismod. Quisque nisl nisl, venenatis eget dignissim et, adipiscing eu tellus. Sed nulla massa, luctus id orci sed, elementum consequat est. Proin dictum odio quis diam gravida facilisis. Sed pharetra dolor a tempor tristique. Sed semper sed urna ac dignissim. Aenean fermentum leo at posuere mattis. Etiam vitae quam in magna viverra dictum. Curabitur feugiat ligula in dui luctus, sed aliquet neque posuere.</p>
+                    <div class="panel-heading shadow-header">
+                        <div class="row">
+                            <div class="form-group col-sm-2">
+                                <label>Category</label>
+                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
+                            </div>
+                            <div class="form-group col-sm-2">
+                                <label>Color/Level</label>
+                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
+                            </div>
+                            <div class="form-group col-sm-2">
+                                <label>Date</label>
+                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
+                            </div>
+                            <div class="form-group col-sm-2">
+                                <label>Date To</label>
+                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
+                            </div>
+                            <div class="form-group col-sm-1">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnSearch" class="btn btn-success add-btn">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body " style="padding: 20px 30px;">
+                        <div class="table-responsive">
+                            <table class="table table-striped datatable_simples dataTable no-footer report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Station</th>
+                                        <th>Reported date</th>
+                                        <th>Category</th>
+                                        <th>Issue Level</th>
+                                        <th>Comment</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th class="text-center">HV1</th>
+                                        <th class="text-center">2017/5/2</th>
+                                        <th class="text-center">Paint</th>
+                                        <th class="text-center">1</th>
+                                        <th >Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
+                                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center">HV2</th>
+                                        <th class="text-center">2017/5/2</th>
+                                        <th class="text-center">Paint</th>
+                                        <th class="text-center">1</th>
+                                        <th >Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
+                                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

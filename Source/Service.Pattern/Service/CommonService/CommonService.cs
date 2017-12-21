@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
 using System.Data.OleDb;
 using System.Data.SqlClient;
@@ -530,7 +531,7 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             result.Output = false;
             var todaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
-                                    && q.IssueEndTime == null).ToList();
+                                    && q.IsResolvedOnSameDay == false).ToList();
             foreach (var item in todaysEvent)
             {
                 item.IssueEndTime = null;
@@ -557,8 +558,13 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var previousDaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) < EntityFunctions.TruncateTime(DateTime.Now)
-                                    && q.IssueEndTime == null).ToList();
+
+            var previousDaysEvent = (from q in _andOnEventRepository.TableAsNoTracking
+                           where (q.IssueStartTime < DateTime.Now)
+                           && q.IsResolvedOnSameDay == false
+                           && !(from o in _andOnEventRepository.TableAsNoTracking
+                                select o.ParentAndOnEventId).Contains(q.Id)
+                           select q).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
@@ -590,7 +596,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) >= EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             foreach (var item in todaysPendingEvent)
             {
