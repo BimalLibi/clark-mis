@@ -43,7 +43,7 @@ namespace Service.Pattern.Service.AndonStationBulb
             {
                 Id = q.Id,
                 AndOnStationId = q.AndOnStationId,
-                AndOnStationName = q.AndOnStation.Name,
+                AndOnStationName = q.AndOnStation.Code,
                 UserName = q.UserName,
                 IP = q.IP,
                 BulbId = q.BulbId,

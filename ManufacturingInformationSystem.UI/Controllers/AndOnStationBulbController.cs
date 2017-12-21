@@ -88,7 +88,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             AndOnStationBulb obj = new AndOnStationBulb();
             var stationIds = _andOnStationBulbService.GetAllAndOnStationId();
-            ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Code), "Id", "Code");
             return View("Create", obj);
         }
 
@@ -143,7 +143,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var query = this._andOnStationBulbService.GetById(id);
             var stationIds = _andOnStationBulbService.GetAllAndOnStationId();
-            ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Code), "Id", "Code");
             return View("Create", query);
         }
     }

@@ -2774,7 +2774,7 @@ td.td-pdf-link {
     font-weight: 400;
     bottom: 10px;
     background:linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
-    max-width: 80px;
+    max-width: 90px;
     letter-spacing: 1px;
 }
 
@@ -2838,7 +2838,7 @@ td.td-pdf-link {
     min-height: 190px;
     color: #fff;
     text-align: center;
-    padding: 0 30px;
+    padding: 0 40px;
     position: relative;
 }
 
