@@ -994,7 +994,7 @@
 
         loadAllGoals().then(function () {
             setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station", colorBlink);
-            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station");
+            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station",colorBlink);
 
 
             initializeLineDataSource(setGoalsApp, pageSize);
