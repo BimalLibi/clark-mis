@@ -134,7 +134,8 @@ namespace Service.Pattern.Service
                 var locationData = new ReportChartData();
                 locationData.name = item.AndOnLines;
                 locationData.y = eventData;
-                locationData.duration = duration == null ? 0 : Math.Round((double)Convert.ToInt32(duration.Sum) / 60.00);
+                string duration1 = duration == null ?"0":(duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
+                locationData.duration = duration1;
                 data.Add(locationData);
             }
 
