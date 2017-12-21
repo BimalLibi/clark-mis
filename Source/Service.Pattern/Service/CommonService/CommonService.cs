@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
+using Newtonsoft.Json;
 using Repository.Identity;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -14,6 +15,8 @@ using System.Data.Entity.Core.Objects;
 using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Configuration;
@@ -46,6 +49,7 @@ namespace Service.Pattern
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly ISendEmailService _sendEmailService;
         private readonly IAndOnService _andOnService;
+        private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -68,7 +72,8 @@ namespace Service.Pattern
              IUserNotificationMatrixRepository userNotificationMatrixRepository,
              IAndOnStationRepository andOnStationRepository,
              ISendEmailService sendEmailService,
-             IAndOnService andOnService
+             IAndOnService andOnService,
+            IAndOnStationBulbRepository andOnStationBulbRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -94,6 +99,7 @@ namespace Service.Pattern
             this._andOnStationRepository = andOnStationRepository;
             this._sendEmailService = sendEmailService;
             this._andOnService = andOnService;
+            this._andOnStationbulbRepository = andOnStationBulbRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -312,6 +318,8 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
+                
+                bool a=TriggerAndOnBulb(model.AndOnStationId, model.IssueLevelId,true);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
                     var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
@@ -680,6 +688,29 @@ namespace Service.Pattern
         {
             var data = StartEndShift(false);
             return data.Output;
+        }
+        private bool TriggerAndOnBulb(Guid StationId, Guid IssueLevelId, bool isTurnOn)
+        {
+            try
+            {
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
+                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
+                var issueLevelDescription = issuelevel.IssueLevelDescription.Replace("false", "true");
+                issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
+                var json = JsonConvert.SerializeObject(issueLevelDescription);
+                var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
+                using (var client = new System.Net.WebClient())
+                {
+                    byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
+                    var response=client.UploadData("http://192.168.88.66/api/" + andOnStationbulbData.UserName + "/lights/" + andOnStationbulbData.BulbId.ToString() + "/state", "PUT", myData);
+                }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+              
         }
     }
 }
