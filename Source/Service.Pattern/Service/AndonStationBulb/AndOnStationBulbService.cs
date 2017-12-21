@@ -71,7 +71,6 @@ namespace Service.Pattern.Service.AndonStationBulb
                 if (result.Output)
                 {
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
-                    entity.UserName = _authenticationHelper.LoggedInUserName;
                     entity.Id = Guid.NewGuid();
                     entity.CreatedById = loggedInUser;
                     entity.CreatedDate = DateTime.Now;
@@ -147,6 +146,12 @@ namespace Service.Pattern.Service.AndonStationBulb
             {
                 res.Output = false;
                 res.Message = "Station field is required";
+                return res;
+            }
+            if (string.IsNullOrEmpty(entity.UserName.ToString()))
+            {
+                res.Output = false;
+                res.Message = "User Name field is required";
                 return res;
             }
             res.Output = true;
