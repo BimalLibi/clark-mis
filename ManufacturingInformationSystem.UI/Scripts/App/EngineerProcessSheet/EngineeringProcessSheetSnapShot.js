@@ -55,7 +55,7 @@
 
             for (var j = 0; j < valueForSignalr.length; j++) {
                 if (colorBlink[i].LocationId == valueForSignalr[j].LocationId) {
-                    colorBlink.filter(function (el) { return el.LocationId == valueForSignalr.LocationId; })[0].Color = valueForSignalr.Color;
+                   // colorBlink.filter(function (el) { return el.LocationId == valueForSignalr.LocationId; })[0].Color = valueForSignalr.Color;
                     colorBlink[i].Color = valueForSignalr[j].Color;
 
                 }
@@ -349,7 +349,9 @@
         }
     }, 1000);
 
-    function createVueInstance(el, goalsSource,station) {
+    function createVueInstance(el, goalsSource, station,blinkColor) {
+        console.log("gs" + goalsSource);
+        console.log(goalsSource);
         var app = new Vue({
             el: el,
             data: {
@@ -359,7 +361,7 @@
                     class3lineDataSource: []
                 },
                 goals: goalsSource,
-                
+                bColor:colorBlink,
                 achievedGoals: {
                     hvline: {
                         total: CalculateTotalGoals("hvline", station),
@@ -412,17 +414,22 @@
                 hvlineGoals: function () {
                    var arr= this.goals.filter(function (el) {
                         return el["classLine"] == "hvline";
-                    });
+                   });
+                  
                    arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                    return arr;
                 },
 
                 blink: function () {
                    
-                    var arr = colorBlink;
+                    var arr = this.bColor.filter(function (el) {
+                        return el;
+                    });
                    
-
-                        arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
+                    
+                    arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
+                    console.log("arr"+arr);
+                    console.log(arr);
                         return arr;
                     },
                 lvlineGoals: function () {
@@ -986,7 +993,7 @@
     $(function () {
 
         loadAllGoals().then(function () {
-            setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station");
+            setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station", colorBlink);
             offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station");
 
 
