@@ -175,7 +175,7 @@ namespace Service.Pattern.Service
                 latestData.LocationId = line.Id;
                 latestData.Location = line.AndOnLines;
                 var stationList = _andOnStationRepository.GetAllQueryable().Where(q => q.AndOnLocationId == line.Id).Select(q => q.Id).ToList();
-                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && (q.IsResolved == null || q.IsResolved == false)).OrderByDescending(s => s.AndOnIssueLevel.IssueLevelOrder).FirstOrDefault();
+                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && (q.IsResolved != true) && (q.IsResolvedOnSameDay == null )).OrderByDescending(s => s.AndOnIssueLevel.IssueLevelOrder).FirstOrDefault();
                 if (latestEvent == null || latestEvent.AndOnIssueLevel.Color == "Green")
                 {
                     latestData.Color = "";

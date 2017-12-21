@@ -6,13 +6,19 @@
 }
 @functions {
 }
+@if (data.Count() < 1)
+{
+    <span>No data available</span>
+}
 <table class="table table-striped datatable_simples dataTable no-footer report-table">
     <thead>
         <tr>
             <th>Station</th>
             @foreach (var cat in Model.CategoryList)
             {
-                <th>@cat.Category</th>
+                <th>@cat.Category <br/>
+                    (No. Of Occ/ Duration)
+                </th>
             }
         </tr>
     </thead>
@@ -31,7 +37,9 @@
                         {
                             var eventReport = @reportData.FirstOrDefault();
                             var duration = eventReport.Duration;
-                            <td>@eventReport.Count / @(Math.Round((double)duration / 60.00))</td>
+                            var min = duration / 60;
+                            double sec = duration % 60;
+                            <td>@eventReport.Count / @min.@Math.Round(sec)</td>
                         }
                         else
                         {
@@ -47,7 +55,11 @@
                     var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
                     if (reportData.Any())
                     {
-                        <td>@reportData.Sum(q => q.Count) / @(Math.Round((double)reportData.Sum(q => q.Duration) / 60.00))</td>
+                        var duration = reportData.Sum(q => q.Duration);
+                        //var hour = duration / (60 * 60);
+                        var min = duration / 60;
+                        double sec = duration % 60;
+                        <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
                     }
                     else
                     {

@@ -4,8 +4,14 @@
 if (!window.app) {
     window.app = {};
 }
-
 window.app.andonreport = (function ($) {
+    $(window).resize(function () {
+        //setTimeout(function () {
+        //    $('#andonReportChart').highcharts().reflow();
+        //    console.log("this");
+        //}, 1000);
+        $('#andonReportChart').highcharts().setSize(900, 400);
+    });
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -70,10 +76,9 @@ window.app.andonreport = (function ($) {
         });
     },
     fnDisplayReportData = function (reportData) {
-        console.log(reportData);
         Highcharts.chart('andonReportChart', {
             chart: {
-                type: 'column'
+                type: 'column',
             },
             title: {
                 text: 'Andon Report'
@@ -112,6 +117,7 @@ window.app.andonreport = (function ($) {
                 data:   reportData
             }]
         });
+        $('#andonReportChart').highcharts().hasUserSize = false;
         //$("#andonReportChart").highcharts({
         //    chart: {
         //        type: 'column'
