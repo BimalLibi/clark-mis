@@ -702,7 +702,7 @@ namespace Service.Pattern
                 using (var client = new System.Net.WebClient())
                 {
                     byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
-                    var response=client.UploadData("http://192.168.88.66/api/" + andOnStationbulbData.UserName + "/lights/" + andOnStationbulbData.BulbId.ToString() + "/state", "PUT", myData);
+                    var response = client.UploadData("http://" + andOnStationbulbData.IP + "/api/" + andOnStationbulbData.UserName + "/lights/" + andOnStationbulbData.BulbId.ToString() + "/state", "PUT", myData);
                 }
                 return true;
             }
