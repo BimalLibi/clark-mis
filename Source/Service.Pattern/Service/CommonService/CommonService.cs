@@ -560,7 +560,7 @@ namespace Service.Pattern
             result.Output = false;
 
             var previousDaysEvent = (from q in _andOnEventRepository.TableAsNoTracking
-                           where (q.IssueStartTime < DateTime.Now)
+                           where (q.IssueStartTime < DateTime.Today)
                            && q.IsResolvedOnSameDay == false
                            && !(from o in _andOnEventRepository.TableAsNoTracking
                                 select o.ParentAndOnEventId).Contains(q.Id)

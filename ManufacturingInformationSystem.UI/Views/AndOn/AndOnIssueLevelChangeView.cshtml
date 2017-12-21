@@ -3,6 +3,7 @@
     Layout = null;
     var category = ViewBag.category as List<ManufacturingInformationSystem.Entities.Model.AndOnCategory>;
     var issueLevel = ViewBag.color as List<ManufacturingInformationSystem.Entities.Model.AndOnIssueLevel>;
+
 }
 <!-- The Modal -->
 <div id="issueModal" class="content-modal">
@@ -23,33 +24,25 @@
         <h4 class="form-label label-border">Select Color</h4>
         <div class="form-radios clearfix text-center">
             @foreach (var item in issueLevel)
-                    {
-                        var classSelectedIssueLevel = (item.Id == Model.AndOnIssueLevelId ? "selected" : "");
+            {
+                var classSelectedIssueLevel = (item.Id == Model.AndOnIssueLevelId ? "selected" : "");
+
+                var isgreendisabled = Model.AndOnIssueLevelId == Guid.Empty ? "disabled" : string.Empty;
                 <div>
-                    <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel">
+                    @if (item.Color.ToLower() == "green")
+                    {
+                        <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel" @isgreendisabled>
+                    }
+                    else
+                    {
+                        <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel">
+                    }
                     <label for="@item.Id">
                         <span class="bg-@item.Color.ToLower()">
                         </span>
                     </label>
                 </div>
             }
-            @*<div>
-                    <input type="radio" id="color-2" name="color" value="color-2">
-                    <label for="color-2">
-                        <span class="bg-green">
-                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
-                        </span>
-                    </label>
-                </div>
-
-                <div>
-                    <input type="radio" id="color-3" name="color" value="color-3">
-                    <label for="color-3">
-                        <span class="bg-red">
-                            <img src="/content/img/icon-check.svg" alt="Checked Icon" />
-                        </span>
-                    </label>
-                </div>*@
         </div>
         <h4 class="form-label">Comment </h4>
         <textarea id="comment" placeholder="Comment" rows="3" class="form-styled">@Model.Comment</textarea>

@@ -3182,6 +3182,19 @@ td.td-pdf-link {
 .form-radios input[type="radio"] {
   display: none;
 }
+.form-radios input[type="radio"]:disabled + label span {
+    cursor: not-allowed;
+    position: relative;
+}
+.form-radios input[type="radio"]:disabled + label span:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(222, 222, 222, 0.39);
+}
 .form-radios input[type="radio"] + label {
   color: #333;
   font-family: Arial, sans-serif;
