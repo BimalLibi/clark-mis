@@ -274,7 +274,9 @@ table.report-table>thead>tr>th {
 table.report-table>thead>tr>th:first-child {
     width: 200px;
 }
-
+table.report-table tbody tr {
+    box-shadow: 0 10px 9px -6px rgba(0,0,0,.3);
+}
 table.report-table tbody tr.total-list:nth-child(even) {
     background-color: #f5f5f5;
 }
@@ -311,6 +313,7 @@ table.report-table tbody tr.total-list:nth-child(odd)>td:last-child {
 }
 table.report-table tbody tr.spacing {
     background-color: transparent;
+    box-shadow: none;
 }
 table.report-table tbody tr.spacing td {
     padding: 7px;
@@ -921,11 +924,19 @@ message-box .mb-container {
 }
 
 .report-tab .tab-content {
-    padding: 30px 0;
+    padding:  0;
 }
 .report-tab .tab-content .panel-body {
     padding: 0;
 }
-
-
+.report-tab .nav-tabs > li > a {
+    background: #fff;
+}
+.report-tab .nav-tabs > li.active > a, 
+.report-tab .nav-tabs > li.active > a:hover, 
+.report-tab .nav-tabs > li.active > a:focus, 
+.report-tab .nav-tabs > .dropdown.active.open > a:hover {
+    background: #33414e;
+    color: #fff;
+}
 /* End Andod Report */
