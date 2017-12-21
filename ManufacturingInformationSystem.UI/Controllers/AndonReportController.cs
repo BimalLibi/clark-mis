@@ -59,7 +59,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var data = result.Report;
             var products = new System.Data.DataTable("andonreport");
             products.Columns.Add("Station");
-            int cntCatList=0;
             foreach (var cat in result.CategoryList)
             {
                 products.Columns.Add(cat.Category, typeof(string));
@@ -72,9 +71,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             foreach (var item in result.LocationList)
             {
                 var stationIdList = item.StationList.Select(q => q.Id).ToList();
-                rowsData = new List<String>();
                 foreach (var station in item.StationList)
                 {
+                    rowsData = new List<String>();
                     stationCode = station.Code;
                     foreach (var cat in result.CategoryList)
                     {
