@@ -348,8 +348,20 @@ window.app.andonlocationmap = (function ($) {
     },
     fnConfirmReport = function (e) {
         e.preventDefault();
+        var selectedIssueName = "";
+        $(".issue-level").each(function (i, v) {
+            if ($(v).hasClass("selected")) {
+                selectedIssueName = $(v).attr("data-name");
+            }
+        });
+
+        var textMessage = "Are you sure you want to report the issue?";
+        if (selectedIssueName == "green")
+        {
+            textMessage = "Are you sure you want close this issue?";
+        }
         swal({
-            text: "Are you sure you want to report the issue?",
+            text: textMessage,
             showCancelButton: true,
             confirmButtonClass: "btn-danger",
             confirmButtonText: 'Yes',
@@ -551,8 +563,13 @@ window.app.andonlocationmap = (function ($) {
                 selectedCategory = "";
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
+                var textMessage = "Issue reported successfully";
+                if (selectedIssueName == "green")
+                {
+                    textMessage = "Issue closed successfully";
+                }
                 swal({
-                    text: "Issue reported successfully",
+                    text: textMessage,
                     showCancelButton: false,
                     confirmButtonClass: 'btn-danger waves-effect waves-light'
                 });
