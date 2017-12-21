@@ -16,9 +16,10 @@
             <th>Station</th>
             @foreach (var cat in Model.CategoryList)
             {
-                <th>@cat.Category <br/>
-                    (No. Of Occ/ Duration)
-                </th>
+                <th>
+                    @cat.Category <br />
+                <span style="font-size:10px">(No. Of Occ/ Duration)</span>
+            </th>
             }
         </tr>
     </thead>
