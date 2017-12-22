@@ -6,6 +6,7 @@ using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.UnitOfWork;
 using Service.Pattern.Service;
+using Service.Pattern.Service.AndOnBulbService;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -50,6 +51,7 @@ namespace Service.Pattern
         private readonly ISendEmailService _sendEmailService;
         private readonly IAndOnService _andOnService;
         private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
+        private readonly IAndOnBulbService _andOnBulbService;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -73,7 +75,8 @@ namespace Service.Pattern
              IAndOnStationRepository andOnStationRepository,
              ISendEmailService sendEmailService,
              IAndOnService andOnService,
-            IAndOnStationBulbRepository andOnStationBulbRepository
+            IAndOnStationBulbRepository andOnStationBulbRepository,
+            IAndOnBulbService andOnBulbService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -100,6 +103,7 @@ namespace Service.Pattern
             this._sendEmailService = sendEmailService;
             this._andOnService = andOnService;
             this._andOnStationbulbRepository = andOnStationBulbRepository;
+            this._andOnBulbService = andOnBulbService;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -318,8 +322,8 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-                
-                bool a=TriggerAndOnBulb(model.AndOnStationId, model.IssueLevelId,true);
+
+                bool a = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
                     var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
@@ -695,7 +699,7 @@ namespace Service.Pattern
             {
                 var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
                 var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
-                var issueLevelDescription = issuelevel.IssueLevelDescription.Replace("false", "true");
+                var issueLevelDescription = issuelevel.IssueLevelDescription;
                 issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
                 var json = JsonConvert.SerializeObject(issueLevelDescription);
                 var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
@@ -712,5 +716,48 @@ namespace Service.Pattern
             }
               
         }
+        //Also sync last issuelevel bulb
+        private bool TurnOffOnAllBulb(bool isTurnOn)
+        {
+            try
+            {
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking;
+                foreach (var stationData in andOnStationbulbData)
+                {
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                    var issueLevelDescription = issuelevel.IssueLevelDescription;
+                    issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
+                    var json = JsonConvert.SerializeObject(issueLevelDescription);
+                    var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
+                    using (var client = new System.Net.WebClient())
+                    {
+                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
+                        var response = client.UploadData("http://" + stationData.IP + "/api/" + stationData.UserName + "/lights/" + stationData.BulbId.ToString() + "/state", "PUT", myData);
+                    }
+                }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+
+        }
+
+        private bool CurrentStateOfAllBulb(string IP, string UserName)
+        {
+            try
+            {
+                
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+
+        }
+        
     }
 }
