@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ManufacturingInformationSystem.Entities.DTOModel
+{
+    public class AndOnBulbDTO
+    {
+        public BulbInfo BulbInfo { get; set; }
+        public ColorInfo ColorInfo { get; set; }
+        public BulbAction BulbAction { get; set; }
+    }
+    public class BulbInfo
+    {
+        public string IP { get; set; }
+        public string UserName { get; set; }
+        public string BulbId { get; set; }
+    }
+    public class ColorInfo
+    {
+        public int Saturation { get; set; }
+        public int Brightness { get; set; }
+        public int Hue { get; set; }
+    }
+    public enum BulbAction
+    {
+        SingleBlink,
+        ContinuosBlink,
+        TurnOn,
+        TurnOff
+    }
+    public class ColorParam
+    {
+        public int sat { get; set; }
+        public int bri { get; set; }
+        public int hue { get; set; }
+        public bool on { get; set; }
+    }
+}

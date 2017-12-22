@@ -29,7 +29,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual ApplicationUser ModifiedBy { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
-
+        public int Brightness { get; set; }
+        public int Saturation { get; set; }
+        public int Hue { get; set; }
         [NotMapped]
         public ObjectState ObjectState
         {

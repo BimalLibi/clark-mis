@@ -81,6 +81,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOModel\AndOnBulbDTO.cs" />
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
     <Compile Include="DTOModel\AndOnDTO.cs" />
     <Compile Include="DTOModel\AndOnStationBulbDTO.cs" />
