@@ -369,13 +369,13 @@ namespace Service.Pattern
                     });
                 }
             }
-            var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
+            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
                 Color = station.Color,
-                LocationName=locationMap.LocationName,
+                LocationName = locationMap.LocationName,
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
@@ -387,7 +387,7 @@ namespace Service.Pattern
                 StationId = station.AndOnStationId,
                 //StationCode=station.StationCode,
                 //ShowStationName=station.ShowStationName
-                
+
             };
             List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
@@ -463,21 +463,21 @@ namespace Service.Pattern
                     var previousShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now))
                         .OrderByDescending(q => q.Date)
                         .FirstOrDefault();
-                    if (previousShift != null)
+                    if (previousShift != null && previousShift.EndDate != null)
                     {
                         previousShift.EndDate = DateTime.Now;
                         _MISShiftEventRepository.Update(previousShift);
                     }
                     else
                     {
-                        var startEventShift = new MISShiftEvent();
-                        startEventShift.Id = Guid.NewGuid();
-                        startEventShift.Date = DateTime.Now;
-                        startEventShift.StartDate = DateTime.Now;
-                        startEventShift.EndDate = DateTime.Now;
-                        startEventShift.CreatedDate = DateTime.Now;
-                        startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
-                        _MISShiftEventRepository.Insert(startEventShift);
+                        //var startEventShift = new MISShiftEvent();
+                        //startEventShift.Id = Guid.NewGuid();
+                        //startEventShift.Date = DateTime.Now;
+                        //startEventShift.StartDate = DateTime.Now;
+                        //startEventShift.EndDate = DateTime.Now;
+                        //startEventShift.CreatedDate = DateTime.Now;
+                        //startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                        //_MISShiftEventRepository.Insert(startEventShift);
                     }
                     isUpdated = true;
                     var stopAllExistingEvents = StopAllExistingEvents();
@@ -486,18 +486,9 @@ namespace Service.Pattern
             }
             else
             {
-                if (eventShift.StartDate != null)
+                if (isStartShift)
                 {
-                    if (eventShift.EndDate == null)
-                    {
-                        isUpdated = true;
-                        eventShift.EndDate = DateTime.Now;
-                        eventShift.ModifiedDate = DateTime.Now;
-                        _MISShiftEventRepository.Update(eventShift);
-                        var stopAllExistingEvents = StopAllExistingEvents();
-                        isUpdated = isUpdated || stopAllExistingEvents;
-                    }
-                    else
+                    if (eventShift.EndDate != null)
                     {
                         isUpdated = true;
                         eventShift.EndDate = null;
@@ -509,11 +500,15 @@ namespace Service.Pattern
                 }
                 else
                 {
-                    isUpdated = true;
-                    eventShift.StartDate = DateTime.Now;
-                    _MISShiftEventRepository.Update(eventShift);
-                    var startPendingEvents = StartAllPendingEvents();
-                    isUpdated = isUpdated || startPendingEvents;
+                    if (eventShift.EndDate == null)
+                    {
+                        isUpdated = true;
+                        eventShift.EndDate = DateTime.Now;
+                        eventShift.ModifiedDate = DateTime.Now;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var stopAllExistingEvents = StopAllExistingEvents();
+                        isUpdated = isUpdated || stopAllExistingEvents;
+                    }
                 }
             }
 
@@ -521,7 +516,7 @@ namespace Service.Pattern
             {
                 result.Output = _unitOfWork.Commit();
             }
-            var endShiftTime  = _andOnService.GetEndShiftTime();
+            var endShiftTime = _andOnService.GetEndShiftTime();
             result.srEndShiftTime = endShiftTime;
             return result;
         }
@@ -560,11 +555,11 @@ namespace Service.Pattern
             result.Output = false;
 
             var previousDaysEvent = (from q in _andOnEventRepository.TableAsNoTracking
-                           where (q.IssueStartTime < DateTime.Today)
-                           && q.IsResolvedOnSameDay == false
-                           && !(from o in _andOnEventRepository.TableAsNoTracking
-                                select o.ParentAndOnEventId).Contains(q.Id)
-                           select q).ToList();
+                                     where (q.IssueStartTime < DateTime.Today)
+                                     && q.IsResolvedOnSameDay == false
+                                     && !(from o in _andOnEventRepository.TableAsNoTracking
+                                          select o.ParentAndOnEventId).Contains(q.Id)
+                                     select q).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
