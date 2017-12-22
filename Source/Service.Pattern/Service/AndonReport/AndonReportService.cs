@@ -125,12 +125,13 @@ namespace Service.Pattern.Service
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
                 Stat = s.AndOnStation,
+                Category = s.AndOnCategoryId,
                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
             }).ToList();
             foreach (var item in locationList)
             {
                 var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
-                var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => q.AndOnLocationId).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
+                var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
                 var locationData = new ReportChartData();
                 locationData.name = item.AndOnLines;
                 locationData.y = eventData;

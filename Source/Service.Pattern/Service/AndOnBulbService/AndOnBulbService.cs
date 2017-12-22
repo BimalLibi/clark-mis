@@ -34,7 +34,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                 {
                     BulbAction=action,
                     BulbInfo=new BulbInfo() { IP = andOnStationbulbData.IP, UserName = andOnStationbulbData.UserName, BulbId = andOnStationbulbData.BulbId},
-                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation ,Brightness=issuelevel.Brightness,Hue=issuelevel.Hue}
+                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation ,Brightness=issuelevel.Brightness,Hue=issuelevel.Hue, Color = issuelevel.Color}
                 };
             bool response = TriggerAndOnBulb(data);
             return response;
@@ -51,7 +51,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                 {
                     BulbAction = action,
                     BulbInfo = new BulbInfo() { IP = stationData.IP, UserName = stationData.UserName, BulbId = stationData.BulbId },
-                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue }
+                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
                 };
                 dataList.Add(data);
             }
@@ -75,15 +75,12 @@ namespace Service.Pattern.Service.AndOnBulbService
                 {
                     param.on = true;
                 }
-                //else if (data.BulbAction.ToString() == "SingleBlink")
-                //{
-                //    rawData += ",'on':true}";
-                //}
-                //else if (data.BulbAction.ToString() == "ContinuosBlink")
-                //{
-                //    rawData += ",'on':true}";
-                //}
-                //issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
+
+                if(data.ColorInfo.Color.ToLower() != "green")
+                {
+                    param.alert = "lselect";
+                }
+
                 using (var client = new System.Net.WebClient())
                 {
                     byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
@@ -117,14 +114,12 @@ namespace Service.Pattern.Service.AndOnBulbService
                     {
                         param.on = true;
                     }
-                    //else if (data.BulbAction.ToString() == "SingleBlink")
-                    //{
-                    //    rawData += ",'on':true}";
-                    //}
-                    //else if (data.BulbAction.ToString() == "ContinuosBlink")
-                    //{
-                    //    rawData += ",'on':true}";
-                    //}
+
+                    if(data.ColorInfo.Color.ToLower() != "green")
+                    {
+                        param.alert = "lselect";
+                    }
+
                     using (var client = new System.Net.WebClient())
                     {
                         byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));

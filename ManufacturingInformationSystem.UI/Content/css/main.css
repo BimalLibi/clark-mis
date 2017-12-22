@@ -961,6 +961,7 @@ message-box .mb-container {
 .report-tab .alert.alert-info {
     padding: 10px 15px;
     text-transform: capitalize;
+    float: none;
 }
 /* End Andod Report */
 

@@ -8,10 +8,12 @@
 }
 @if (data.Count() < 1)
 {
-    <span>No data available</span>
+    <div class="alert alert-info" role="alert">
+        <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
+        <strong>No data available</strong>
+    </div>
 }
-<div class="panel-body " style="padding: 20px 30px;">
-    <div class="table-responsive">
+<div class="table-responsive">
         <table class="table table-striped datatable_simples dataTable no-footer report-table">
             <thead>
                 <tr>
@@ -31,24 +33,24 @@
                 @foreach (var cmtLog in Model)
                 {
                     <tr>
-                        <th class="text-center">
+                        <td class="text-center" style="text-transform: uppercase">
                             @cmtLog.AndOnStation
-                        </th>
-                        <th class="text-center">
+                        </td>
+                        <td class="text-center" style="width: 200px;">
                             @cmtLog.IssueStartTime
-                        </th>
-                        <th class="text-center">
+                        </td>
+                        <td class="text-center" style="width: 200px;">
                             @cmtLog.AndOnCategory
-                        </th>
-                        <th class="text-center">
+                        </td>
+                        <td class="text-center" style="width: 200px;">
                             @cmtLog.AndOnIssueLevel
-                        </th>
-                        <th class="text-center">
+                        </td>
+                        <td class="text-center">
                             @cmtLog.Comments
-                        </th>
-                        <th class="text-center">
+                        </td>
+                        <td class="text-center" style="width: 200px;">
                             <button class="btn btn-primary btnEditCommentLog" data-id="@cmtLog.Id" data-comment="@cmtLog.Comments"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button>
-                        </th>
+                        </td>
                        
                     </tr>
                 }
@@ -76,4 +78,3 @@
             </tbody>
         </table>
     </div>
-</div>
