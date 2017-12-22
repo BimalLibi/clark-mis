@@ -96,15 +96,15 @@ namespace Service.Pattern.Service.AndonStationBulb
             var result = new ValidationDTO();
             try
             {
-                //var stationBulbData =  GetAll();
-                //int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId).Count();
+                var stationBulbData =  GetAll();
+                int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId && x.Id!=entity.Id).Count();
                 result = ValidateAndOnStationBulb(entity);
-                //if (stationRowCount > 1)
-                //{
-                //    result.Output = false;
-                //    result.Message = "This station data is already exist";
-                //    return result;
-                //}
+                if (stationRowCount > 0)
+                {
+                    result.Output = false;
+                    result.Message = "This station data is already exist";
+                    return result;
+                }
                 if (result.Output)
                 {
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
