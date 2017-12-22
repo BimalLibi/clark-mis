@@ -1,0 +1,79 @@
+﻿@model IEnumerable<ManufacturingInformationSystem.Entities.DTOModel.AndOnEventDTO>
+@{
+    Layout = null;
+    var data = Model;
+
+}
+@functions {
+}
+@if (data.Count() < 1)
+{
+    <span>No data available</span>
+}
+<div class="panel-body " style="padding: 20px 30px;">
+    <div class="table-responsive">
+        <table class="table table-striped datatable_simples dataTable no-footer report-table">
+            <thead>
+                <tr>
+                    <th>Station</th>
+                    <th>Reported date</th>
+                    <th>Category</th>
+                    <th>Issue Level</th>
+                    <th>Comment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+
+
+                @foreach (var cmtLog in Model)
+                {
+                    <tr>
+                        <th class="text-center">
+                            @cmtLog.AndOnStation
+                        </th>
+                        <th class="text-center">
+                            @cmtLog.IssueStartTime
+                        </th>
+                        <th class="text-center">
+                            @cmtLog.AndOnCategory
+                        </th>
+                        <th class="text-center">
+                            @cmtLog.AndOnIssueLevel
+                        </th>
+                        <th class="text-center">
+                            @cmtLog.Comments
+                        </th>
+                        <th class="text-center">
+                            <button class="btn btn-primary btnEditCommentLog" data-id="@cmtLog.Id" data-comment="@cmtLog.Comments"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button>
+                        </th>
+                       
+                    </tr>
+                }
+
+
+
+
+
+                @*<tr>
+
+                        <th >2017/5/2</th>
+                        <th class="text-center">Paint</th>
+                        <th class="text-center">1</th>
+                        <th>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
+                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">HV2</th>
+                        <th class="text-center">2017/5/2</th>
+                        <th class="text-center">Paint</th>
+                        <th class="text-center">1</th>
+                        <th>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
+                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
+                    </tr>*@
+            </tbody>
+        </table>
+    </div>
+</div>

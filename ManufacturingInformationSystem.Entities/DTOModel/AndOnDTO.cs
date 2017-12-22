@@ -99,6 +99,30 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<ReportChartData> ReportData { get; set; }
     }
 
+
+    public class AndOnEventDTO
+    {
+        public Guid Id { get; set; }
+
+        public Guid? AndOnIssueLevelId { get; set; }
+        public string AndOnIssueLevel { get; set; }
+
+       
+        public Guid? AndOnCategoryId { get; set; }
+        public string AndOnCategory { get; set; }
+
+        public DateTime? IssueStartTime { get; set; }
+        public DateTime? IssueEndTime { get; set; }
+       
+        public Guid AndOnStationId { get; set; }
+
+        public string AndOnStation { get; set; }
+
+       
+        public string Comments { get; set; }
+
+
+    }
     public class ReportChartData
     {
         public string name { get; set; }
