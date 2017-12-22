@@ -3002,7 +3002,7 @@ td.td-pdf-link {
     }
 
     .grid-wrap {
-        padding: 0px;
+        padding: 0px 30px;
         border-width: 3px;
         min-height: 170px;
     }
@@ -3012,9 +3012,10 @@ td.td-pdf-link {
     }
 
     .grid-circle {
-        width: 70px;
-        height: 70px;
+        width: 80px;
+        height: 80px;
         border-width: 3px;
+        font-size: .8rem;
     }
 
     .grid-circle strong {
@@ -3036,7 +3037,16 @@ td.td-pdf-link {
     .volume-btn-wrap {
         min-width: 220px;
     }
-
+    .ribbon {
+        padding: 5px 5px;
+        font-size: .9rem;
+    }
+    .ribbon.ribbon-right {
+        right: -11px;
+    }
+    .ribbon.ribbon-left {
+        left: -11px;
+    }
 }
 
 @media (max-width:992px) {

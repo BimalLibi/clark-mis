@@ -5,12 +5,13 @@ if (!window.app) {
     window.app = {};
 }
 window.app.andonreport = (function ($) {
+
     $(window).resize(function () {
         //setTimeout(function () {
         //    $('#andonReportChart').highcharts().reflow();
         //    console.log("this");
         //}, 1000);
-        $('#andonReportChart').highcharts().setSize(900, 400);
+        // $('#andonReportChart').highcharts().setSize(900, 400);
     });
     var onDocumentReady = function () {
         initEvent();
@@ -25,6 +26,16 @@ window.app.andonreport = (function ($) {
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });
+        
+        //$("#test").scroll(function () {
+        //    console.log("here");
+        //    var scroll = $(window).scrollTop();
+        //    if (scroll >= 145) {
+        //        $('.report-tab .panel-heading.shadow-header').addClass('fixed-top');
+        //    } else {
+        //        $('.report-tab .panel-heading.shadow-header').removeClass('fixed-top');
+        //    }
+        //});
     },
     initUI = function () {
         fnAndOnReport();
@@ -78,7 +89,15 @@ window.app.andonreport = (function ($) {
     fnDisplayReportData = function (reportData) {
         Highcharts.chart('andonReportChart', {
             chart: {
+                // width: '100%',
                 type: 'column',
+                spacingBottom: 50,
+                spacingTop: 50,
+                spacingLeft: 30,
+                spacingRight: 30,
+                style: {
+                    fontFamily: '"Roboto", sans-serif'
+                }
             },
             title: {
                 text: 'Occurance Report'
@@ -113,7 +132,7 @@ window.app.andonreport = (function ($) {
             series: [{
                 name: 'Lines',
                 colorByPoint: true,
-                data:   reportData
+                data: reportData
             }]
         });
         $('#andonReportChart').highcharts().hasUserSize = false;
