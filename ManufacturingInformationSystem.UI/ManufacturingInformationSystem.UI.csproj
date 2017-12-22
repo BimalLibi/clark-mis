@@ -2323,6 +2323,7 @@
     <Content Include="Views\AndOnStationBulb\Index.cshtml" />
     <Content Include="Views\AndOnStationBulb\Create.cshtml" />
     <Content Include="Views\ExcelMigration\Index.cshtml" />
+    <Content Include="Views\AndonReport\CommentLog.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2396,7 +2397,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>40572</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>

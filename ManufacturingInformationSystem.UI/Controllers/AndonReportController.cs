@@ -36,8 +36,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var issueLevel = _commonService.GetAllAndOnColor().Where(q => q.IssueLevelOrder != 1).OrderBy(q => q.IssueLevelName).ToList();
             ViewBag.IssueLevel = new SelectList(issueLevel, "Id", "IssueLevelName");
-            return View(issueLevel);
+            var category = _commonService.GetAllAndOnCategories().Where(q => q.IsActive == true).ToList();
+            ViewBag.Category = new SelectList(category, "Id", "Category");
+            return View(ViewBag);
         }
+        //public ActionResult Category()
+        //{
+        //    var category = _commonService.GetAllAndOnCategories().Where(q => q.IsActive == true).ToList();
+        //    ViewBag.Category = new SelectList(category, "Id", "Category");
+        //    return View(Category);
+        //}
 
         [HttpGet]
         public ActionResult GetAllReportData(DateTime startDate, DateTime endDate, Guid? issueLevelId)
@@ -153,6 +161,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var andonReportData = _andOnReportService.GetAllAndOnStationReportForChart(startDate, endDate, issueLevelId);// _dealerPerformancePerMarketPlanService.GetDealerPerformanceReportForTrucks(dealerList, selectedYears, selectedMonths, selectedQuarters);
             return Json(new { success = true, data = andonReportData }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
+        public ActionResult AndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)
+        {
+            var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
+            return View("CommentLog", result); 
+        }
+
+        [HttpPost]
+        public ActionResult EditCommentLog(Guid id, string comment)
+        {
+            //var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
+            //return View("CommentLog", result);
+            return View();
         }
         
     }

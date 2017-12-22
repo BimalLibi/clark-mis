@@ -3,7 +3,8 @@
     var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
-    var issueLevel  = (IEnumerable<SelectListItem>)ViewBag.IssueLevel; 
+    var issueLevel = (IEnumerable<SelectListItem>)ViewBag.IssueLevel;
+    var category = (IEnumerable<SelectListItem>)ViewBag.Category;
 }
 
 <div class="row">
@@ -55,29 +56,32 @@
                         <div class="row">
                             <div class="form-group col-sm-2">
                                 <label>Category</label>
-                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
+                                @Html.DropDownList("andonissuelevel", category, "--Select--", htmlAttributes: new { @class = "form-control", @name = "category", @id = "category" })
                             </div>
                             <div class="form-group col-sm-2">
                                 <label>Color/Level</label>
-                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevel" })
+                                @Html.DropDownList("andonissuelevel", issueLevel, "--Select--", htmlAttributes: new { @class = "form-control", @name = "andonissuelevel", @id = "andonissuelevelCL" })
                             </div>
                             <div class="form-group col-sm-2">
                                 <label>Date</label>
-                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
+                                <input type="text" class="date form-control" id="fromDateCategory" name="fromDateCategory" value="@fromDate" />
                             </div>
                             <div class="form-group col-sm-2">
                                 <label>Date To</label>
-                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
+                                <input type="text" class="date form-control" id="toDateCategory" name="toDateCategory" value="@endDate" />
                             </div>
                             <div class="form-group col-sm-1">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                <button type="submit" id="btnSearch" class="btn btn-success add-btn">
+                                <button type="submit" id="btnSearchCommentLog" class="btn btn-success add-btn">
                                     <i class="fa fa-search"></i> Search
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body " style="padding: 20px 30px;">
+                    <div class="panel-body">
+                        <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnCommentLogTable"></div>
+                    </div>
+                    @*<div class="panel-body " style="padding: 20px 30px;">
                         <div class="table-responsive">
                             <table class="table table-striped datatable_simples dataTable no-footer report-table">
                                 <thead>
@@ -110,7 +114,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    </div>
+                    </div>*@
                 </div>
             </div>
         </div>
@@ -122,6 +126,8 @@
 
 
 @section scripts{
+<link href="~/Content/sweetalert.css" rel="stylesheet" />
+<script src="~/Scripts/sweetalert.js"></script>
 <script src="https://code.highcharts.com/highcharts.js"></script>
 <script src="https://code.highcharts.com/modules/data.js"></script>
 <script src="https://code.highcharts.com/modules/drilldown.js"></script>
