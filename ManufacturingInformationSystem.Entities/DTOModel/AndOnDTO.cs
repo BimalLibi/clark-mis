@@ -127,7 +127,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public string name { get; set; }
         public int y { get; set; }
-        public double duration { get; set; }
+        public string duration { get; set; }
     }
 
     public class ReportDTO

@@ -78,11 +78,17 @@ window.app.Station = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
+                {
+                    "mData": 'UserName',
+                    "bSearchable": true,
+                    "bSortable": false,
+                    "aTargets": [3]
+                },
                    {
                        "mData": 'BulbId',
                        "bSearchable": true,
                        "bSortable": false,
-                       "aTargets": [3]
+                       "aTargets": [4]
                    },
                 //{
                 //    "mData": 'Action',
@@ -92,7 +98,7 @@ window.app.Station = (function ($) {
                 //},
                 {
                     "mData": 'Id',
-                    "aTargets": [4],
+                    "aTargets": [5],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {

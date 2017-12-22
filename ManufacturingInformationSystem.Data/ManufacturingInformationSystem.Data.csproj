@@ -208,6 +208,10 @@
     <Compile Include="Migrations\201712191020560_Andon station bulb table created.Designer.cs">
       <DependentUpon>201712191020560_Andon station bulb table created.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712220937513_AddedColumnOnAndOnColor.cs" />
+    <Compile Include="Migrations\201712220937513_AddedColumnOnAndOnColor.Designer.cs">
+      <DependentUpon>201712220937513_AddedColumnOnAndOnColor.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -341,6 +345,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712191020560_Andon station bulb table created.resx">
       <DependentUpon>201712191020560_Andon station bulb table created.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712220937513_AddedColumnOnAndOnColor.resx">
+      <DependentUpon>201712220937513_AddedColumnOnAndOnColor.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

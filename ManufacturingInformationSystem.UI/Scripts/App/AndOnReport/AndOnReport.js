@@ -165,7 +165,7 @@ fnAndOnReportCommentLog = function () {
                 type: 'column',
             },
             title: {
-                text: 'Andon Report'
+                text: 'Occurance Report'
             },
             xAxis: {
                 type: 'category'
@@ -178,7 +178,7 @@ fnAndOnReportCommentLog = function () {
 
             },
             legend: {
-                enabled: true
+                enabled: false
             },
             plotOptions: {
                 series: {
@@ -191,8 +191,7 @@ fnAndOnReportCommentLog = function () {
             },
 
             tooltip: {
-                headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
-                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b> of total<br/>'
+                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b>'
             },
 
             series: [{

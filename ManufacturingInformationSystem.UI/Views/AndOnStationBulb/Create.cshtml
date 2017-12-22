@@ -19,7 +19,6 @@
                             <div class="form-group">
                                 <div class="col-md-12">
                                     @Html.Hidden("Id", Model.Id)
-                                    @Html.Hidden("UserName", Model.UserName)
                                     @Html.Hidden("CreatedById", Model.CreatedById)
                                     @Html.Hidden("CreatedDate", Model.CreatedDate)
                                     <label>Bulb Station<span class="text-danger">*</span></label>
@@ -39,7 +38,7 @@
                                 </div>
                             </div>
                         </div>
-                        @*<div class="col-xs-12 col-sm-3 col-md-4">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <label for="UserName">UserName<span class="text-danger">*</span></label>
@@ -47,7 +46,7 @@
                                         @Html.ValidationMessageFor(q => q.UserName, "", htmlAttributes: new { @class = "text-danger" })
                                     </div>
                                 </div>
-                            </div>*@
+                            </div>
                         <div class="col-xs-12 col-sm-3 col-md-4">
                             <div class="form-group">
                                 <div class="col-md-12">

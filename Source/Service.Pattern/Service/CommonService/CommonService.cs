@@ -1,10 +1,12 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
+using Newtonsoft.Json;
 using Repository.Identity;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.UnitOfWork;
 using Service.Pattern.Service;
+using Service.Pattern.Service.AndOnBulbService;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -14,6 +16,8 @@ using System.Data.Entity.Core.Objects;
 using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Configuration;
@@ -46,6 +50,8 @@ namespace Service.Pattern
         private readonly IAndOnStationRepository _andOnStationRepository;
         private readonly ISendEmailService _sendEmailService;
         private readonly IAndOnService _andOnService;
+        private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
+        private readonly IAndOnBulbService _andOnBulbService;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -68,7 +74,9 @@ namespace Service.Pattern
              IUserNotificationMatrixRepository userNotificationMatrixRepository,
              IAndOnStationRepository andOnStationRepository,
              ISendEmailService sendEmailService,
-             IAndOnService andOnService
+             IAndOnService andOnService,
+            IAndOnStationBulbRepository andOnStationBulbRepository,
+            IAndOnBulbService andOnBulbService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -94,6 +102,8 @@ namespace Service.Pattern
             this._andOnStationRepository = andOnStationRepository;
             this._sendEmailService = sendEmailService;
             this._andOnService = andOnService;
+            this._andOnStationbulbRepository = andOnStationBulbRepository;
+            this._andOnBulbService = andOnBulbService;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -312,6 +322,8 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
+
+                bool a = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
                     var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
@@ -369,13 +381,13 @@ namespace Service.Pattern
                     });
                 }
             }
-            var getLocation=_andOnStationRepository.GetAllQueryable().Where(s=>s.Id==model.AndOnStationId).FirstOrDefault();
+            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
                 Color = station.Color,
-                LocationName=locationMap.LocationName,
+                LocationName = locationMap.LocationName,
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
@@ -387,7 +399,7 @@ namespace Service.Pattern
                 StationId = station.AndOnStationId,
                 //StationCode=station.StationCode,
                 //ShowStationName=station.ShowStationName
-                
+
             };
             List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
@@ -463,21 +475,21 @@ namespace Service.Pattern
                     var previousShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now))
                         .OrderByDescending(q => q.Date)
                         .FirstOrDefault();
-                    if (previousShift != null)
+                    if (previousShift != null && previousShift.EndDate != null)
                     {
                         previousShift.EndDate = DateTime.Now;
                         _MISShiftEventRepository.Update(previousShift);
                     }
                     else
                     {
-                        var startEventShift = new MISShiftEvent();
-                        startEventShift.Id = Guid.NewGuid();
-                        startEventShift.Date = DateTime.Now;
-                        startEventShift.StartDate = DateTime.Now;
-                        startEventShift.EndDate = DateTime.Now;
-                        startEventShift.CreatedDate = DateTime.Now;
-                        startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
-                        _MISShiftEventRepository.Insert(startEventShift);
+                        //var startEventShift = new MISShiftEvent();
+                        //startEventShift.Id = Guid.NewGuid();
+                        //startEventShift.Date = DateTime.Now;
+                        //startEventShift.StartDate = DateTime.Now;
+                        //startEventShift.EndDate = DateTime.Now;
+                        //startEventShift.CreatedDate = DateTime.Now;
+                        //startEventShift.CreatedById = _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                        //_MISShiftEventRepository.Insert(startEventShift);
                     }
                     isUpdated = true;
                     var stopAllExistingEvents = StopAllExistingEvents();
@@ -486,18 +498,9 @@ namespace Service.Pattern
             }
             else
             {
-                if (eventShift.StartDate != null)
+                if (isStartShift)
                 {
-                    if (eventShift.EndDate == null)
-                    {
-                        isUpdated = true;
-                        eventShift.EndDate = DateTime.Now;
-                        eventShift.ModifiedDate = DateTime.Now;
-                        _MISShiftEventRepository.Update(eventShift);
-                        var stopAllExistingEvents = StopAllExistingEvents();
-                        isUpdated = isUpdated || stopAllExistingEvents;
-                    }
-                    else
+                    if (eventShift.EndDate != null)
                     {
                         isUpdated = true;
                         eventShift.EndDate = null;
@@ -509,11 +512,15 @@ namespace Service.Pattern
                 }
                 else
                 {
-                    isUpdated = true;
-                    eventShift.StartDate = DateTime.Now;
-                    _MISShiftEventRepository.Update(eventShift);
-                    var startPendingEvents = StartAllPendingEvents();
-                    isUpdated = isUpdated || startPendingEvents;
+                    if (eventShift.EndDate == null)
+                    {
+                        isUpdated = true;
+                        eventShift.EndDate = DateTime.Now;
+                        eventShift.ModifiedDate = DateTime.Now;
+                        _MISShiftEventRepository.Update(eventShift);
+                        var stopAllExistingEvents = StopAllExistingEvents();
+                        isUpdated = isUpdated || stopAllExistingEvents;
+                    }
                 }
             }
 
@@ -521,7 +528,7 @@ namespace Service.Pattern
             {
                 result.Output = _unitOfWork.Commit();
             }
-            var endShiftTime  = _andOnService.GetEndShiftTime();
+            var endShiftTime = _andOnService.GetEndShiftTime();
             result.srEndShiftTime = endShiftTime;
             return result;
         }
@@ -560,11 +567,11 @@ namespace Service.Pattern
             result.Output = false;
 
             var previousDaysEvent = (from q in _andOnEventRepository.TableAsNoTracking
-                           where (q.IssueStartTime < DateTime.Today)
-                           && q.IsResolvedOnSameDay == false
-                           && !(from o in _andOnEventRepository.TableAsNoTracking
-                                select o.ParentAndOnEventId).Contains(q.Id)
-                           select q).ToList();
+                                     where (q.IssueStartTime < DateTime.Today)
+                                     && q.IsResolvedOnSameDay == false
+                                     && !(from o in _andOnEventRepository.TableAsNoTracking
+                                          select o.ParentAndOnEventId).Contains(q.Id)
+                                     select q).ToList();
             foreach (var item in previousDaysEvent)
             {
                 var newEvent = new AndOnEvent();
@@ -681,5 +688,71 @@ namespace Service.Pattern
             var data = StartEndShift(false);
             return data.Output;
         }
+        private bool TriggerAndOnBulb(Guid StationId, Guid IssueLevelId, bool isTurnOn)
+        {
+            try
+            {
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
+                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
+                var issueLevelDescription = issuelevel.IssueLevelDescription;
+                issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
+                var json = JsonConvert.SerializeObject(issueLevelDescription);
+                var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
+                using (var client = new System.Net.WebClient())
+                {
+                    byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
+                    var response = client.UploadData("http://" + andOnStationbulbData.IP + "/api/" + andOnStationbulbData.UserName + "/lights/" + andOnStationbulbData.BulbId.ToString() + "/state", "PUT", myData);
+                }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+              
+        }
+        //Also sync last issuelevel bulb
+        private bool TurnOffOnAllBulb(bool isTurnOn)
+        {
+            try
+            {
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking;
+                foreach (var stationData in andOnStationbulbData)
+                {
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                    var issueLevelDescription = issuelevel.IssueLevelDescription;
+                    issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
+                    var json = JsonConvert.SerializeObject(issueLevelDescription);
+                    var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
+                    using (var client = new System.Net.WebClient())
+                    {
+                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
+                        var response = client.UploadData("http://" + stationData.IP + "/api/" + stationData.UserName + "/lights/" + stationData.BulbId.ToString() + "/state", "PUT", myData);
+                    }
+                }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+
+        }
+
+        private bool CurrentStateOfAllBulb(string IP, string UserName)
+        {
+            try
+            {
+                
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+
+        }
+        
     }
 }
