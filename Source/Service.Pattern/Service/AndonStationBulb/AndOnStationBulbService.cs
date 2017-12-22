@@ -71,7 +71,6 @@ namespace Service.Pattern.Service.AndonStationBulb
                 if (result.Output)
                 {
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
-                    entity.UserName = _authenticationHelper.LoggedInUserName;
                     entity.Id = Guid.NewGuid();
                     entity.CreatedById = loggedInUser;
                     entity.CreatedDate = DateTime.Now;
@@ -97,15 +96,15 @@ namespace Service.Pattern.Service.AndonStationBulb
             var result = new ValidationDTO();
             try
             {
-                //var stationBulbData =  GetAll();
-                //int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId).Count();
+                var stationBulbData =  GetAll();
+                int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId && x.Id!=entity.Id).Count();
                 result = ValidateAndOnStationBulb(entity);
-                //if (stationRowCount > 1)
-                //{
-                //    result.Output = false;
-                //    result.Message = "This station data is already exist";
-                //    return result;
-                //}
+                if (stationRowCount > 0)
+                {
+                    result.Output = false;
+                    result.Message = "This station data is already exist";
+                    return result;
+                }
                 if (result.Output)
                 {
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
@@ -147,6 +146,12 @@ namespace Service.Pattern.Service.AndonStationBulb
             {
                 res.Output = false;
                 res.Message = "Station field is required";
+                return res;
+            }
+            if (string.IsNullOrEmpty(entity.UserName.ToString()))
+            {
+                res.Output = false;
+                res.Message = "User Name field is required";
                 return res;
             }
             res.Output = true;
