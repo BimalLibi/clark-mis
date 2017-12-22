@@ -322,7 +322,6 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-
                 bool a = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
@@ -688,71 +687,5 @@ namespace Service.Pattern
             var data = StartEndShift(false);
             return data.Output;
         }
-        private bool TriggerAndOnBulb(Guid StationId, Guid IssueLevelId, bool isTurnOn)
-        {
-            try
-            {
-                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
-                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
-                var issueLevelDescription = issuelevel.IssueLevelDescription;
-                issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
-                var json = JsonConvert.SerializeObject(issueLevelDescription);
-                var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
-                using (var client = new System.Net.WebClient())
-                {
-                    byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
-                    var response = client.UploadData("http://" + andOnStationbulbData.IP + "/api/" + andOnStationbulbData.UserName + "/lights/" + andOnStationbulbData.BulbId.ToString() + "/state", "PUT", myData);
-                }
-                return true;
-            }
-            catch(Exception ex)
-            {
-                return false;
-            }
-              
-        }
-        //Also sync last issuelevel bulb
-        private bool TurnOffOnAllBulb(bool isTurnOn)
-        {
-            try
-            {
-                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking;
-                foreach (var stationData in andOnStationbulbData)
-                {
-                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
-                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
-                    var issueLevelDescription = issuelevel.IssueLevelDescription;
-                    issueLevelDescription = isTurnOn == true ? issueLevelDescription.Replace("false", "true") : issueLevelDescription.Replace("true", "false");
-                    var json = JsonConvert.SerializeObject(issueLevelDescription);
-                    var httpContent = new StringContent(json, Encoding.UTF8, "application/json");
-                    using (var client = new System.Net.WebClient())
-                    {
-                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(issueLevelDescription);
-                        var response = client.UploadData("http://" + stationData.IP + "/api/" + stationData.UserName + "/lights/" + stationData.BulbId.ToString() + "/state", "PUT", myData);
-                    }
-                }
-                return true;
-            }
-            catch(Exception ex)
-            {
-                return false;
-            }
-
-        }
-
-        private bool CurrentStateOfAllBulb(string IP, string UserName)
-        {
-            try
-            {
-                
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-
-        }
-        
     }
 }

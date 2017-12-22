@@ -39,7 +39,25 @@ namespace Service.Pattern.Service.AndOnBulbService
             bool response = TriggerAndOnBulb(data);
             return response;
         }
-     
+        public bool TurnOffOnAllBulb(BulbAction action)
+        {
+            var dataList = new List<AndOnBulbDTO>();
+            var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.ToList();
+            foreach (var stationData in andOnStationbulbData)
+            {
+                var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                var data = new AndOnBulbDTO()
+                {
+                    BulbAction = action,
+                    BulbInfo = new BulbInfo() { IP = stationData.IP, UserName = stationData.UserName, BulbId = stationData.BulbId },
+                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue }
+                };
+                dataList.Add(data);
+            }
+            bool response = TurnOffOnAllBulbFunction(dataList);
+            return response;
+        }
         private bool TriggerAndOnBulb(AndOnBulbDTO data)
         {
             try
@@ -80,20 +98,37 @@ namespace Service.Pattern.Service.AndOnBulbService
 
         }
         //Also sync last issuelevel bulb
-        private bool TurnOffOnAllBulbFunction(bool isTurnOn)
+        private bool TurnOffOnAllBulbFunction(List<AndOnBulbDTO> dataList)
         {
             try
             {
-                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking;
-                foreach (var stationData in andOnStationbulbData)
+                foreach (var data in dataList)
                 {
-                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
-                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
-                    var rawData = "{'sat':" + issuelevel.Saturation + ",'bri':" + issuelevel.Brightness + ",'hue':" + issuelevel.Hue + ",'on':" + isTurnOn.ToString().ToLower() + "}";
+                    var param = new ColorParam();
+                    param.bri = data.ColorInfo.Brightness;
+                    param.hue = data.ColorInfo.Hue;
+                    param.sat = data.ColorInfo.Saturation;
+                    param.on = true;
+                    if (data.BulbAction.ToString() == "TurnOff")
+                    {
+                        param.on = false;
+                    }
+                    else
+                    {
+                        param.on = true;
+                    }
+                    //else if (data.BulbAction.ToString() == "SingleBlink")
+                    //{
+                    //    rawData += ",'on':true}";
+                    //}
+                    //else if (data.BulbAction.ToString() == "ContinuosBlink")
+                    //{
+                    //    rawData += ",'on':true}";
+                    //}
                     using (var client = new System.Net.WebClient())
                     {
-                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(rawData);
-                        var response = client.UploadData("http://" + stationData.IP + "/api/" + stationData.UserName + "/lights/" + stationData.BulbId.ToString() + "/state", "PUT", myData);
+                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                        var response = client.UploadData("http://" + data.BulbInfo.IP + "/api/" + data.BulbInfo.UserName + "/lights/" + data.BulbInfo.BulbId.ToString() + "/state", "PUT", myData);
                     }
                 }
                 return true;
@@ -111,20 +146,6 @@ namespace Service.Pattern.Service.AndOnBulbService
         }
 
         public AndOnBulbDTO GetState(AndOnBulbDTO entity)
-        {
-            throw new NotImplementedException();
-        }
-
-
-        
-
-        public bool SyncBulb()
-        {
-            throw new NotImplementedException();
-        }
-
-
-        public bool TurnOffOnAllBulb(bool isTurnOn)
         {
             throw new NotImplementedException();
         }

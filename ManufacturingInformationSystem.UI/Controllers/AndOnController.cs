@@ -5,6 +5,7 @@ using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
+using Service.Pattern.Service.AndOnBulbService;
 using System;
 using System.Collections.Generic;
 using System.Dynamic;
@@ -24,14 +25,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         private AndOnNotification notificationService;
         private MessageNotification msgnotificationService;
+        private IAndOnBulbService _andOnBulbService;
         public AndOnController(IAuthenticationHelper authenticationHelper,
-            IAndOnService andOnService, ICommonService commonService)
+            IAndOnService andOnService, ICommonService commonService, IAndOnBulbService andOnBulbService)
         {
             _authenticationHelper = authenticationHelper;
             _andOnService = andOnService;
             _commonService = commonService;
             this.notificationService = AndOnNotification.Instance;
             this.msgnotificationService = MessageNotification.Instance;
+            this._andOnBulbService = andOnBulbService;
         }
 
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
@@ -87,7 +90,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.StartEndShift(isStartShift);
             notificationService.EndShiftTime(result.srEndShiftTime);
-
+            if(result.Output)
+            {
+                if(isStartShift)
+                {
+                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+                }
+                else
+                {
+                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
+                }
+            }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
 

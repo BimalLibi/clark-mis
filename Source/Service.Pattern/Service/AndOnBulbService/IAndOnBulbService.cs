@@ -12,7 +12,6 @@ namespace Service.Pattern.Service.AndOnBulbService
         bool ExecuteAction(Guid StationId, Guid IssueLevelId, BulbAction action);
         List<AndOnBulbDTO> GetStateOfAllLight();
         AndOnBulbDTO GetState(AndOnBulbDTO entity);
-        bool TurnOffOnAllBulb(bool isTurnOn);
-        bool SyncBulb();
+        bool TurnOffOnAllBulb(BulbAction action);
     }
 }
