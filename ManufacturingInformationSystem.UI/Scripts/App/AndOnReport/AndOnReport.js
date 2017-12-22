@@ -5,12 +5,13 @@ if (!window.app) {
     window.app = {};
 }
 window.app.andonreport = (function ($) {
+
     $(window).resize(function () {
         //setTimeout(function () {
         //    $('#andonReportChart').highcharts().reflow();
         //    console.log("this");
         //}, 1000);
-        $('#andonReportChart').highcharts().setSize(900, 400);
+        // $('#andonReportChart').highcharts().setSize(900, 400);
     });
     var onDocumentReady = function () {
         initEvent();
@@ -25,10 +26,29 @@ window.app.andonreport = (function ($) {
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });
+        $(document).find("#fromDateCategory").datepicker({
+            format: applicationConfig.datePickerFormat,
+            autoclose: true
+        });
+        $(document).find("#toDateCategory").datepicker({
+            format: applicationConfig.datePickerFormat,
+            autoclose: true
+        });
+        
+        //$("#test").scroll(function () {
+        //    console.log("here");
+        //    var scroll = $(window).scrollTop();
+        //    if (scroll >= 145) {
+        //        $('.report-tab .panel-heading.shadow-header').addClass('fixed-top');
+        //    } else {
+        //        $('.report-tab .panel-heading.shadow-header').removeClass('fixed-top');
+        //    }
+        //});
     },
     initUI = function () {
         fnAndOnReport();
         fnShowReport();
+        fnAndOnReportCommentLog();
         $("#btnSearch").on("click", function (e) {
             e.preventDefault();
             fnAndOnReport();
@@ -38,6 +58,66 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             fnAndOnReportExport();
         });
+        $("#btnSearchCommentLog").on("click", function (e) {
+            e.preventDefault();
+            fnAndOnReportCommentLog();
+        });
+        $(document).on("click", ".btnEditCommentLog", function (e) {
+            e.preventDefault();
+            fnEditCommentLog($(this).attr("data-id"), $(this).attr("data-comment"));
+        });
+       
+    },
+ 
+    
+    fnEditCommentLog = function (id, comment) {
+        comment = 'test';
+        swal({
+            input: "textarea",
+            text: comment,
+            showCancelButton: true,
+            cancelButtonClass: 'btn-secondary waves-effect',
+            confirmButtonClass: 'btn-warning',
+            confirmButtonText: "Save",
+            closeOnConfirm: false,
+            inputValue: comment
+        }).then(function () {
+            $.ajax({
+                type: 'POST',
+                //url: '/EditCommentLog/EditCommentLog?ECRId=' + id + '&comments=' + $(".swal2-textarea").val(),
+                url: '/EditCommentLog/EditCommentLog/',
+                data: { id: id, comment: comment },
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (response) {
+                message = response.message;
+
+                buttonClass = response.success == true ? "btn-success" : "btn-danger";
+                swal({
+                    text: message,
+
+                    showCancelButton: false,
+                    confirmButtonClass: buttonClass,
+                    confirmButtonText: 'Ok',
+                    closeOnConfirm: response
+                }).then(function (isConfirm) {
+                    if (response.success) {
+                        window.location.href = "/ECRReview/Index";
+                    }
+                });
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                swal({
+                    text: message,
+
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
+                return false;
+            });
+        });
+        
     },
     fnAndOnReportExport = function () {
         var fromDate = $('#fromDate').val();
@@ -75,10 +155,33 @@ window.app.andonreport = (function ($) {
             return false;
         });
     },
+
+fnAndOnReportCommentLog = function () {
+    var fromDate = $('#fromDateCategory').val();
+    var toDate = $('#toDateCategory').val();
+    var issueLevelId = $("#andonissuelevelCL").val();
+    var categoryId = $("#category").val();
+    $.ajax({
+        type: 'GET',
+        url: '/AndonReport/AndonReportCommentLog',
+        data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
+        success: function (data) {
+            $("#AndOnCommentLogTable").html(data);
+        }
+    });
+},
     fnDisplayReportData = function (reportData) {
         Highcharts.chart('andonReportChart', {
             chart: {
+                // width: '100%',
                 type: 'column',
+                spacingBottom: 50,
+                spacingTop: 50,
+                spacingLeft: 30,
+                spacingRight: 30,
+                style: {
+                    fontFamily: '"Roboto", sans-serif'
+                }
             },
             title: {
                 text: 'Occurance Report'
@@ -113,7 +216,7 @@ window.app.andonreport = (function ($) {
             series: [{
                 name: 'Lines',
                 colorByPoint: true,
-                data:   reportData
+                data: reportData
             }]
         });
         $('#andonReportChart').highcharts().hasUserSize = false;

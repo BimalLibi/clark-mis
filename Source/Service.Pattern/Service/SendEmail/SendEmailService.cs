@@ -365,17 +365,17 @@ namespace Service.Pattern.Service
                         //sms.Subject = subject;
                         sms.Body = body;
                         sms.IsBodyHtml = true;
-                        //client.Port = smtpPort;
-                        //client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                        //var credential = new NetworkCredential
-                        //{
-                        //    UserName = ConfigurationManager.AppSettings["MailUsername"],
-                        //    Password = ConfigurationManager.AppSettings["MailPassword"]
-                        //};
-                        //client.UseDefaultCredentials = false;
-                        //client.EnableSsl = true;
-                        //client.Credentials = credential;
-                        //client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                        client.Port = smtpPort;
+                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                        var credential = new NetworkCredential
+                        {
+                            UserName = ConfigurationManager.AppSettings["MailUsername"],
+                            Password = ConfigurationManager.AppSettings["MailPassword"]
+                        };
+                        client.UseDefaultCredentials = false;
+                        client.EnableSsl = true;
+                        client.Credentials = credential;
+                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
 
                         client.Send(sms);
                     }
