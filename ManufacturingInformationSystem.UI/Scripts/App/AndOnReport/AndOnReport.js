@@ -71,7 +71,7 @@ window.app.andonreport = (function ($) {
  
     
     fnEditCommentLog = function (id, comment) {
-        comment = 'test';
+        //comment = 'test';
         swal({
             input: "textarea",
             text: comment,
@@ -83,16 +83,18 @@ window.app.andonreport = (function ($) {
             inputValue: comment
         }).then(function () {
             $.ajax({
-                type: 'POST',
+                type: 'GET',
                 //url: '/EditCommentLog/EditCommentLog?ECRId=' + id + '&comments=' + $(".swal2-textarea").val(),
-                url: '/EditCommentLog/EditCommentLog/',
-                data: { id: id, comment: comment },
+                url: '/AndonReport/EditCommentLog/',
+                data: { id: id, comment: $(".swal2-textarea").val() },
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
-                message = response.message;
+                fnAndOnReportCommentLog();
+                message = response.data;
 
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
+                
                 swal({
                     text: message,
 
@@ -101,9 +103,10 @@ window.app.andonreport = (function ($) {
                     confirmButtonText: 'Ok',
                     closeOnConfirm: response
                 }).then(function (isConfirm) {
-                    if (response.success) {
-                        window.location.href = "/ECRReview/Index";
-                    }
+                    //if (response.success) {
+                    //    window.location.href = "/ECRReview/Index";
+                    //}
+                  
                 });
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
@@ -166,6 +169,7 @@ fnAndOnReportCommentLog = function () {
         url: '/AndonReport/AndonReportCommentLog',
         data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
         success: function (data) {
+            
             $("#AndOnCommentLogTable").html(data);
         }
     });
