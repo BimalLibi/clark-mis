@@ -74,7 +74,7 @@ window.app.andonreport = (function ($) {
         //comment = 'test';
         swal({
             input: "textarea",
-            text: comment,
+            text: "EDIT COMMENT LOG",
             showCancelButton: true,
             cancelButtonClass: 'btn-secondary waves-effect',
             confirmButtonClass: 'btn-warning',
