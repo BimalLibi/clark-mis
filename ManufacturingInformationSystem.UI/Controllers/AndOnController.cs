@@ -81,6 +81,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = _commonService.ReportAndOnIssue(model);
             notificationService.Test(result.srLocationDTO);
             msgnotificationService.BlinkColor(result.srColorBlink);
+            notificationService.AandonColorForIneractiveUI(result.srLocationDTO);
+            //msgnotificationService.BlinkColor(result.srColorBlink);
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
@@ -89,6 +91,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.StartEndShift(isStartShift);
             notificationService.EndShiftTime(result.srEndShiftTime);
+            notificationService.EndShiftTimeInteractiveUI(result.srEndShiftTime);
             if(result.Output)
             {
                 if(isStartShift)
