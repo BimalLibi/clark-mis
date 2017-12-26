@@ -138,8 +138,22 @@ window.app.andonreport = (function ($) {
             data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId}
         }).done(function (response) {
             if (response.success) {
-                fnDisplayReportData(response.data.ReportData);
-                fnDisplayReportDataDurationBasis(response.data.ReportDataDurationBasis);
+                setTimeout(function () {
+                    var isDataAvailable = $("#IsDataAvailable").val();
+                        fnDisplayReportData(response.data.ReportData);
+                        fnDisplayReportDataDurationBasis(response.data.ReportDataDurationBasis);
+                        if(isDataAvailable == "False")
+                        {
+                            $("#andonReportChart").addClass("hidden");
+                            $("#andonReportChart1").addClass("hidden");
+                        }
+                        else
+                        {
+                            $("#andonReportChart").removeClass("hidden");
+                            $("#andonReportChart1").removeClass("hidden");
+                        }
+                },500);
+               
             } else {
                 $('#message-box-warning .mb-content').find('p').html('Access denied.');
                 $('#message-box-warning').toggleClass("open");
@@ -244,7 +258,7 @@ fnAndOnReportCommentLog = function () {
             },
             yAxis: {
                 title: {
-                    text: 'Total number of DownTime'
+                    text: 'Total DownTime (minutes)'
                 }
 
             },
@@ -252,6 +266,15 @@ fnAndOnReportCommentLog = function () {
                 enabled: true
             },
             plotOptions: {
+                column: {
+                    pointPadding: 0.2,
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        rotation: 270,
+                        y: -20
+                    }
+                },
                 series: {
                     borderWidth: 0,
                     dataLabels: {

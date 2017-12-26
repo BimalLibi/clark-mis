@@ -6,7 +6,6 @@ using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.UnitOfWork;
 using Service.Pattern.Service;
-using Service.Pattern.Service.AndOnBulbService;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -667,25 +666,26 @@ namespace Service.Pattern
             }
         }
 
-        public bool StartShiftSchedular()
+        public ValidationDTO StartShiftSchedular()
         {
+            var data = new ValidationDTO();
             var today = DateTime.Now.ToString("MM/dd/yyyy");
             var holidayList = this.GetHolidayList();
             if (!holidayList.Contains(today))
             {
-                var data = StartEndShift(true);
-                return data.Output;
+                data = StartEndShift(true);
+                return data;
             }
             else
             {
-                return true;
+                return data;
             }
         }
 
-        public bool EndShiftSchedular()
+        public ValidationDTO EndShiftSchedular()
         {
             var data = StartEndShift(false);
-            return data.Output;
+            return data;
         }
     }
 }

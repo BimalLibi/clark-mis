@@ -62,7 +62,7 @@ namespace Service.Pattern.Service
         #region Sation
         public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && s.AndOnCategoryId != null && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
              && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId ==  null ? (true) : (s.AndOnIssueLevelId == issueLevelId))
             ).Select(s => new
             {
@@ -111,47 +111,12 @@ namespace Service.Pattern.Service
             reportData.Report = eventList;
             return reportData;
         }
-
-        //public ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId)
-        //{
-        //    var chartData = new ChartData();
-        //    var data = new List<ReportChartData>();
-        //    var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-
-        //    var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
-        //     && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
-        //    {
-        //        AndOnLocationId = s.AndOnStation.AndOnLocationId,
-        //        AndOnLocation = s.AndOnStation.AndOnLocation,
-        //        IssuedStartTime = s.IssueStartTime,
-        //        IssuedEndTime = s.IssueEndTime.Value,
-        //        IsResolved = s.IsResolved,
-        //        Statiion = s.AndOnStationId,
-        //        Stat = s.AndOnStation,
-        //        Category = s.AndOnCategoryId,
-        //        Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
-        //    }).ToList();
-        //    foreach (var item in locationList)
-        //    {
-        //        var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
-        //        var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
-        //        var locationData = new ReportChartData();
-        //        locationData.name = item.AndOnLines;
-        //        locationData.y = eventData;
-        //        string duration1 = duration == null ?"0":(duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
-        //        locationData.duration = duration1;
-        //        data.Add(locationData);
-        //    }
-
-        //    chartData.ReportData = data;
-        //    return chartData;
-        //}
         public ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
             var chartData = new ChartData();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
             var categoryList=_andOnCategoryRepository.GetAllQueryable().Where(q=>q.IsActive==true).ToList();
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && s.AndOnCategoryId != null && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
              && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
@@ -212,7 +177,7 @@ namespace Service.Pattern.Service
 
         public IEnumerable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId)
         {
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && (EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate))).ToList();
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && (EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate))).ToList();
             if (issueLevelId != null)
             {
                 eventList = eventList.Where(s => s.AndOnIssueLevelId == issueLevelId).ToList();

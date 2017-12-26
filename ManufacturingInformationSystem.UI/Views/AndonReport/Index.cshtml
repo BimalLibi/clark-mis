@@ -1,12 +1,23 @@
 ﻿@{
-    ViewBag.Title = "";
+    ViewBag.Title = "Report";
     var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
     var issueLevel = (IEnumerable<SelectListItem>)ViewBag.IssueLevel;
     var category = (IEnumerable<SelectListItem>)ViewBag.Category;
 }
+@section breadCrumb{
 
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+<div class="row">
+    <div class="col-sm-6">
+    </div>
+
+</div>
 <div class="row" id="test">
     <div class="col-md-12">
         <div class="panel panel-default report-tab">

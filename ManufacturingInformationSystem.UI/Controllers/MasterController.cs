@@ -21,23 +21,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class MasterController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;
-        private readonly IAndonReportService _andOnReportService;
+        private readonly IAndOnBulbService _andOnBulbService;
         private readonly ICommonService _commonService;
 
         public MasterController(IAuthenticationHelper authenticationHelper,
-            IAndonReportService andOnReportService, ICommonService commonService)
+            IAndOnBulbService andOnBulbService, ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
-            _andOnReportService = andOnReportService;
+            _andOnBulbService = andOnBulbService;
             _commonService = commonService;
         }
 
         public ActionResult Index()
         {
-            
-            return View();
+            return View(_commonService.IsStartShift());
         }
-      
-        
+
+        public JsonResult SynchronizeBulb()
+        {
+            var data = _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+            return Json(new { success = data }, JsonRequestBehavior.AllowGet);
+        }
     }
 }

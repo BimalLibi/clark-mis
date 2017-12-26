@@ -77,6 +77,10 @@
       <Project>{f758e64f-3d03-4415-92d5-ecabf28f9953}</Project>
       <Name>ManufacturingInformationSystem.Entities</Name>
     </ProjectReference>
+    <ProjectReference Include="..\ManufacturingInformationSystem.UI\ManufacturingInformationSystem.UI.csproj">
+      <Project>{05045e92-7f9b-4609-992c-cc0edc90440a}</Project>
+      <Name>ManufacturingInformationSystem.UI</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Repository.Identity\Repository.Identity.csproj">
       <Project>{594c35cf-55bc-42b4-918c-18c0f3b9bb06}</Project>
       <Name>Repository.Identity</Name>

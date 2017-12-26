@@ -1,19 +1,27 @@
-﻿
+﻿@model bool
 @{
+    Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "MASTER CONTROLLER";
+    var checkedData = (Model == true ? "checked" : "");
 }
-
+@section css {
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
+}
 <div class="row">
     <div class="col-lg-4">
-        <button id="btnStart" class="btn-primary">Start</button>
+        <label>Start/End</label>
+        <label class="switch">
+            <input type="checkbox" @checkedData value="0" class="btn-start-end-shift">
+            <span></span>
+        </label>
     </div>
     <div class="col-lg-4">
-        <button id="btnStop" class="btn-danger">Stop</button>
-    </div>
-    <div class="col-lg-4">
-        <button id="btnStatus" class="btn-success">Latest Status</button>
+       <button class="btn btn-info" id="btn-sync-bulb">Sync</button>
     </div>
 </div>
 
-<link href="~/admin-asset/css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+@section scripts{
+<script src="~/Scripts/sweetalert.js"></script>
+
 <script src="~/Scripts/App/Master/master.js"></script>
+    }
