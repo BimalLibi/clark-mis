@@ -206,6 +206,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AndOnInteractiveUIController.cs" />
     <Compile Include="Controllers\MasterController.cs" />
     <Compile Include="Controllers\AndonReportController.cs" />
     <Compile Include="Controllers\AndOnStationBulbController.cs" />
@@ -1215,6 +1216,7 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
+    <Content Include="Scripts\App\AndOnInteractiveUI\andoninteractiveUI.js" />
     <Content Include="Scripts\App\Master\master.js" />
     <Content Include="Scripts\App\AndOnReport\AndOnReport.js" />
     <Content Include="Scripts\App\AndOnStationBulb\AndOnStationBulb.js" />
@@ -2327,6 +2329,7 @@
     <Content Include="Views\ExcelMigration\Index.cshtml" />
     <Content Include="Views\AndonReport\CommentLog.cshtml" />
     <Content Include="Views\Master\Index.cshtml" />
+    <Content Include="Views\AndOnInteractiveUI\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
