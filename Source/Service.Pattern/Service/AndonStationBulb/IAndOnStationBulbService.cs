@@ -16,5 +16,6 @@ namespace Service.Pattern.Service.AndonStationBulb
         ValidationDTO CreateAndOnStationBulb(AndOnStationBulb entity);
         ValidationDTO UpdateAndOnStationBulb(AndOnStationBulb entity);
         ValidationDTO DeleteAndOnStationBulb(Guid id);
+        IList<AndOnStationBulbStatusDTO> GetBulbLatestStatus();
     }
 }

@@ -146,5 +146,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Code), "Id", "Code");
             return View("Create", query);
         }
+        [HttpGet]
+        public ActionResult LatestStatusOfBulb()
+        {
+            var query = this._andOnStationBulbService.GetBulbLatestStatus();
+            //var stationIds = _andOnStationBulbService.GetAllAndOnStationId();
+            //ViewBag.StaionIds = new SelectList(stationIds.OrderBy(x => x.Code), "Id", "Code");
+            return View();
+        }
+
     }
 }
