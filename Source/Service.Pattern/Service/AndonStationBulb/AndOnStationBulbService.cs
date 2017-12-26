@@ -39,20 +39,27 @@ namespace Service.Pattern.Service.AndonStationBulb
         }
         public IQueryable<AndOnStationBulbDTO> GetAll()
         {
-            var data = _andOnStationbulbRepository.TableAsNoTracking.Select(q => new AndOnStationBulbDTO()
+            try
             {
-                Id = q.Id,
-                AndOnStationId = q.AndOnStationId,
-                AndOnStationName = q.AndOnStation.Code,
-                UserName = q.UserName,
-                IP = q.IP,
-                BulbId = q.BulbId,
-                CreatedById = q.CreatedById,
-                CreatedDate = q.CreatedDate,
-                ModifiedById = q.ModifiedById,
-                ModifiedDate = q.ModifiedDate
-            });
-            return data;
+                var data = _andOnStationbulbRepository.TableAsNoTracking.Select(q => new AndOnStationBulbDTO()
+                {
+                    Id = q.Id,
+                    AndOnStationId = q.AndOnStationId,
+                    AndOnStationName = q.AndOnStation.Code,
+                    UserName = q.UserName,
+                    IP = q.IP,
+                    BulbId = q.BulbId,
+                    CreatedById = q.CreatedById,
+                    CreatedDate = q.CreatedDate,
+                    ModifiedById = q.ModifiedById,
+                    ModifiedDate = q.ModifiedDate
+                });
+                return data;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
         }
         public ValidationDTO CreateAndOnStationBulb(AndOnStationBulb entity)
         {
@@ -61,7 +68,7 @@ namespace Service.Pattern.Service.AndonStationBulb
             {
                 var stationBulbData = GetAll();
                 int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId).Count();
-                if (stationRowCount>0)
+                if (stationRowCount > 0)
                 {
                     result.Output = false;
                     result.Message = "This station data is already exist";
@@ -96,8 +103,8 @@ namespace Service.Pattern.Service.AndonStationBulb
             var result = new ValidationDTO();
             try
             {
-                var stationBulbData =  GetAll();
-                int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId && x.Id!=entity.Id).Count();
+                var stationBulbData = GetAll();
+                int stationRowCount = stationBulbData.Where(x => x.AndOnStationId == entity.AndOnStationId && x.Id != entity.Id).Count();
                 result = ValidateAndOnStationBulb(entity);
                 if (stationRowCount > 0)
                 {

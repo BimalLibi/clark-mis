@@ -1,4 +1,7 @@
-﻿using ManufacturingInformationSystem.UI.App_Start;
+﻿using ManufacturingInformationSystem.Data;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.App_Start;
+using ManufacturingInformationSystem.UI.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -20,7 +23,10 @@ namespace ManufacturingInformationSystem.UI
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             Bootstrapper.Run();
+            Bootstrapper1.Run();
             CreateFolders();
+            CacheData();
+            BulbTriggerJobScheduler.Start();
         }
 
         private void CreateFolders()
@@ -42,6 +48,32 @@ namespace ManufacturingInformationSystem.UI
                 {
                     Directory.CreateDirectory(path);
                 }
+            }
+        }
+        private void CacheData()
+        {
+            BulbAction action = BulbAction.SingleBlink;
+            ApplicationDBContext db = new ApplicationDBContext();
+            var andOnStationbulbData = db.AndOnStationBulb.ToList();
+            foreach (var stationData in andOnStationbulbData)
+            {
+                var currentIssueLevel = db.AndOnStationStatus.Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                var issuelevel = db.AndOnIssueLevel.Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                var data = new StaticAndOnBulbDTO()
+                {
+                    IP=stationData.IP,
+                    UserName=stationData.UserName,
+                    BulbId=stationData.BulbId,
+                    sat=issuelevel.Saturation,
+                    bri=issuelevel.Brightness,
+                    hue=issuelevel.Hue,
+                    Color=issuelevel.Color,
+                    on=true,
+                    alert="Iselect",
+                    StationId=stationData.Id,
+                    IssueLevelId=currentIssueLevel
+                };
+                StaticAndOnBulbList.Record(data);
             }
         }
     }

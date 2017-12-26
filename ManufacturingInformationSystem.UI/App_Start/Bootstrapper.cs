@@ -45,4 +45,34 @@ namespace ManufacturingInformationSystem.UI.App_Start
             DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
         }
     }
+    public static class Bootstrapper1
+    {
+        public static IContainer container { get; set; }
+        public static void Run()
+        {
+            SetAutofac();
+        }
+
+        private static void SetAutofac()
+        {
+            var builder = new ContainerBuilder();
+            builder.RegisterType<Entity>().As<IObjectState>().InstancePerLifetimeScope();
+            builder.RegisterType<UnitOfWork>().As<IUnitOfWorkAsync>().InstancePerLifetimeScope();
+            builder.RegisterType<ApplicationDBContext>().As<IDataContextAsync>().InstancePerLifetimeScope();
+            builder.RegisterAssemblyTypes(typeof(ProjectSheetRepository).Assembly)
+                .Where(t => t.Name.EndsWith("Repository"))
+                .AsImplementedInterfaces().InstancePerLifetimeScope();
+            builder.RegisterAssemblyTypes(typeof(ProjectSheetService).Assembly)
+               .Where(t => t.Name.EndsWith("Service"))
+               .AsImplementedInterfaces().InstancePerLifetimeScope();
+            builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerLifetimeScope();
+            container = builder.Build();
+
+        }
+
+        public static T Resolve<T>()
+        {
+            return container.Resolve<T>();
+        }
+    }
 }

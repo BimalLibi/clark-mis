@@ -6,7 +6,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Timers;
 
 namespace Service.Pattern.Service.AndOnBulbService
 {
@@ -26,37 +28,53 @@ namespace Service.Pattern.Service.AndOnBulbService
             this._andOnStationStatusRepository = andOnStationStatusRepository;
         }
 
-        public bool ExecuteAction(Guid StationId, Guid IssueLevelId,BulbAction action)
+        public bool ExecuteAction(Guid StationId, Guid IssueLevelId, BulbAction action)
         {
-            var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
-            var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
-            var data = new AndOnBulbDTO()
-                {
-                    BulbAction=action,
-                    BulbInfo=new BulbInfo() { IP = andOnStationbulbData.IP, UserName = andOnStationbulbData.UserName, BulbId = andOnStationbulbData.BulbId},
-                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation ,Brightness=issuelevel.Brightness,Hue=issuelevel.Hue, Color = issuelevel.Color}
-                };
-            bool response = TriggerAndOnBulb(data);
-            return response;
+            try
+            {
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == StationId).FirstOrDefault();
+                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == IssueLevelId).FirstOrDefault();
+                var data = new AndOnBulbDTO()
+                    {
+                        BulbAction = action,
+                        BulbInfo = new BulbInfo() { IP = andOnStationbulbData.IP, UserName = andOnStationbulbData.UserName, BulbId = andOnStationbulbData.BulbId },
+                        ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
+                    };
+                bool response = TriggerAndOnBulb(data);
+                InitBulbBlink();
+                return response;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
         public bool TurnOffOnAllBulb(BulbAction action)
         {
-            var dataList = new List<AndOnBulbDTO>();
-            var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.ToList();
-            foreach (var stationData in andOnStationbulbData)
+            try
             {
-                var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
-                var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
-                var data = new AndOnBulbDTO()
+                var dataList = new List<AndOnBulbDTO>();
+                var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.ToList();
+                foreach (var stationData in andOnStationbulbData)
                 {
-                    BulbAction = action,
-                    BulbInfo = new BulbInfo() { IP = stationData.IP, UserName = stationData.UserName, BulbId = stationData.BulbId },
-                    ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
-                };
-                dataList.Add(data);
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                    var data = new AndOnBulbDTO()
+                    {
+                        BulbAction = action,
+                        BulbInfo = new BulbInfo() { IP = stationData.IP, UserName = stationData.UserName, BulbId = stationData.BulbId },
+                        ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
+                    };
+                    dataList.Add(data);
+                }
+
+                bool response = TurnOffOnAllBulbFunction(dataList);
+                return response;
             }
-            bool response = TurnOffOnAllBulbFunction(dataList);
-            return response;
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
         private bool TriggerAndOnBulb(AndOnBulbDTO data)
         {
@@ -76,7 +94,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                     param.on = true;
                 }
 
-                if(data.ColorInfo.Color.ToLower() != "green")
+                if (data.ColorInfo.Color.ToLower() != "green")
                 {
                     param.alert = "lselect";
                 }
@@ -86,6 +104,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                     byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
                     var response = client.UploadData("http://" + data.BulbInfo.IP + "/api/" + data.BulbInfo.UserName + "/lights/" + data.BulbInfo.BulbId.ToString() + "/state", "PUT", myData);
                 }
+
                 return true;
             }
             catch (Exception ex)
@@ -115,7 +134,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                         param.on = true;
                     }
 
-                    if(data.ColorInfo.Color.ToLower() != "green")
+                    if (data.ColorInfo.Color.ToLower() != "green")
                     {
                         param.alert = "lselect";
                     }
@@ -144,5 +163,51 @@ namespace Service.Pattern.Service.AndOnBulbService
         {
             throw new NotImplementedException();
         }
+
+        public void InitBulbBlink()
+        {
+            BulbBlink();
+        }
+        public void BulbBlink()
+        {
+            try
+            {
+                bool response = TurnOffOnAllBulbJob();
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+        private bool TurnOffOnAllBulbJob()
+        {
+            try
+            {
+                foreach (var data in StaticAndOnBulbList.GetStaticAndOnBulbList())
+                {
+                    var param = new ColorParam();
+                    param.bri = data.bri;
+                    param.hue = data.hue;
+                    param.sat = data.sat;
+                    param.on = true;
+
+                    if (data.Color.ToLower() != "green")
+                    {
+                        param.alert = "lselect";
+                    }
+
+                    using (var client = new System.Net.WebClient())
+                    {
+                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                        var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
     }
 }
