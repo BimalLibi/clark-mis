@@ -1215,6 +1215,7 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
+    <Content Include="Scripts\App\Master\master.js" />
     <Content Include="Scripts\App\AndOnReport\AndOnReport.js" />
     <Content Include="Scripts\App\AndOnStationBulb\AndOnStationBulb.js" />
     <Content Include="Scripts\App\AndOnStationBulb\Create.js" />
