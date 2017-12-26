@@ -15,5 +15,6 @@ namespace Service.Pattern.Service
         ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId);
         ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId);
         IEnumerable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId);
+        ValidationDTO UpdateCommentLogEvent(Guid id, string comment);
     }
 }

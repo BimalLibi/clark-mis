@@ -212,7 +212,7 @@ namespace Service.Pattern.Service
 
         public IEnumerable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId)
         {
-             var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && (s.IssueStartTime >= startDate && s.IssueEndTime <= endDate)).ToList();
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && (EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate))).ToList();
             if (issueLevelId != null)
             {
                 eventList = eventList.Where(s => s.AndOnIssueLevelId == issueLevelId).ToList();
@@ -223,7 +223,7 @@ namespace Service.Pattern.Service
             }
             var result = eventList.Select(s => new AndOnEventDTO()
                 {
-                    AndOnStation=s.AndOnStation.Name,
+                    AndOnStation=s.AndOnStation.Code,
                     AndOnCategory=s.AndOnCategory.Name,
                     AndOnIssueLevel=s.AndOnIssueLevel.Color,
                     IssueStartTime=s.IssueEndTime,
@@ -232,6 +232,18 @@ namespace Service.Pattern.Service
                     Comments=s.Comments
                 }
                 );
+            return result;
+        }
+
+        public ValidationDTO UpdateCommentLogEvent(Guid id, string comment)
+        {
+            var result = new ValidationDTO();
+            AndOnEvent updateAndOnEvent = _andOnEventRepository.GetAllQueryable().Where(s => s.Id == id).FirstOrDefault();
+            updateAndOnEvent.Comments = comment;
+            _andOnEventRepository.Update(updateAndOnEvent);
+            _unitOfWork.Commit();
+
+            result.Message = "Sucessfully Updated Comment";
             return result;
         }
 

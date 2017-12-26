@@ -194,12 +194,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("CommentLog", result); 
         }
 
-        [HttpPost]
+        [HttpGet]
         public ActionResult EditCommentLog(Guid id, string comment)
         {
-            //var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
+            var result = _andOnReportService.UpdateCommentLogEvent(id, comment);
             //return View("CommentLog", result);
-            return View();
+            return Json(new { success = true, data = result.Message }, JsonRequestBehavior.AllowGet);
         }
         
     }
