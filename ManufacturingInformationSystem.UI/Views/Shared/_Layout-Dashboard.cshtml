@@ -173,6 +173,15 @@
                         $('#truck').closest('li').addClass('active')
 
                     }
+                    else  if (window.location.href.indexOf('AndonReport').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active');
+                        $('#andonReport').addClass('active');
+
+                    }
+                    else  if (window.location.href.indexOf('AndonStationBulb').toString().toLowerCase() != -1) {
+                        $('#sidebar-menu>ul li').removeClass('active');
+                        $('#andonStationBulb').addClass('active');
+                    }
                     else if (window.location.href.indexOf('Station').toString().toLowerCase() != -1 ) {
                         $('#sidebar-menu>ul li').removeClass('active')
                         $('#stationMgmt').closest('li').addClass('active')
@@ -186,15 +195,15 @@
                     }
 
                     else  if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
-                        $('#sidebar-menu>ul li').removeClass('active')
-                        $('#projectSheet').addClass('active')
+                        $('#sidebar-menu>ul li').removeClass('active');
+                        $('#projectSheet').addClass('active');
 
                     }
 
                     else  if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
 
-                        $('#sidebar-menu>ul li').removeClass('active')
-                        $('#changePassword').closest('li').addClass('active')
+                        $('#sidebar-menu>ul li').removeClass('active');
+                        $('#changePassword').closest('li').addClass('active');
                     }
 
 

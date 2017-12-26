@@ -96,10 +96,31 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     }
     public class ChartData
     {
-        public List<ReportChartData> ReportData { get; set; }
+        public List<ChartSeries> ReportData { get; set; }
+        public List<ChartSeriesDurationBasis> ReportDataDurationBasis { get; set; }
     }
-
-
+    public class ReportChartData
+    {
+        public string name { get; set; }
+        public int y { get; set; }
+        public string duration { get; set; }
+    }
+    public class ChartSeries
+    {
+        public string name { get; set; }
+        public List<ReportChartData> data { get; set; }
+    }
+    public class ReportChartDataDurationBasis
+    {
+        public string name { get; set; }
+        public double y { get; set; }
+        public int occurance { get; set; }
+    }
+    public class ChartSeriesDurationBasis
+    {
+        public string name { get; set; }
+        public List<ReportChartDataDurationBasis> data { get; set; }
+    }
     public class AndOnEventDTO
     {
         public Guid Id { get; set; }
@@ -123,12 +144,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
 
     }
-    public class ReportChartData
-    {
-        public string name { get; set; }
-        public int y { get; set; }
-        public string duration { get; set; }
-    }
+
 
     public class ReportDTO
     {

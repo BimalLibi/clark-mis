@@ -460,10 +460,10 @@ function x_navigation_minimize(action){
         $(".page-container").addClass("page-container-wide");
         $(".page-sidebar .x-navigation").addClass("x-navigation-minimized");
         $(".x-navigation-minimize").find(".fa").removeClass("fa-dedent").addClass("fa-indent");
-        $(".page-sidebar.scroll").mCustomScrollbar("disable",true);
+        $(".page-sidebar.scroll").mCustomScrollbar("disable", true);
     }
     
-    $(".x-navigation li.active").removeClass("active");
+    //$(".x-navigation li.active").removeClass("active");
     
 }
 

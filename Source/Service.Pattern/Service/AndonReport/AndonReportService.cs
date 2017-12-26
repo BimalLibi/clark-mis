@@ -29,6 +29,7 @@ namespace Service.Pattern.Service
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
         private readonly IAndOnColorRepository _andOnColorRepository;
         private readonly IAndOnEventRepository _andOnEventRepository;
+        private readonly IAndOnCategoryRepository _andOnCategoryRepository;
         private readonly IAndOnLocationRepository _andOnLocationRepository;
         private readonly IMISShiftEventRepository _MISShiftEventRepository;
 
@@ -40,6 +41,7 @@ namespace Service.Pattern.Service
             IAndOnStationStatusRepository andOnStationStatusRepository,
             IAndOnColorRepository andOnColorRepository,
             IAndOnEventRepository andOnEventRepository,
+            IAndOnCategoryRepository andOnCategoryRepository,
             IAndOnLocationRepository andOnLocationRepository,
             IMISShiftEventRepository MISShiftEventRepository
             )
@@ -50,6 +52,7 @@ namespace Service.Pattern.Service
             _andOnStationStatusRepository = andOnStationStatusRepository;
             _andOnColorRepository = andOnColorRepository;
             _andOnEventRepository = andOnEventRepository;
+            _andOnCategoryRepository=andOnCategoryRepository;
             _andOnLocationRepository = andOnLocationRepository;
             _MISShiftEventRepository = MISShiftEventRepository;
         }
@@ -109,12 +112,45 @@ namespace Service.Pattern.Service
             return reportData;
         }
 
+        //public ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId)
+        //{
+        //    var chartData = new ChartData();
+        //    var data = new List<ReportChartData>();
+        //    var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
+
+        //    var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
+        //     && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
+        //    {
+        //        AndOnLocationId = s.AndOnStation.AndOnLocationId,
+        //        AndOnLocation = s.AndOnStation.AndOnLocation,
+        //        IssuedStartTime = s.IssueStartTime,
+        //        IssuedEndTime = s.IssueEndTime.Value,
+        //        IsResolved = s.IsResolved,
+        //        Statiion = s.AndOnStationId,
+        //        Stat = s.AndOnStation,
+        //        Category = s.AndOnCategoryId,
+        //        Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
+        //    }).ToList();
+        //    foreach (var item in locationList)
+        //    {
+        //        var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
+        //        var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
+        //        var locationData = new ReportChartData();
+        //        locationData.name = item.AndOnLines;
+        //        locationData.y = eventData;
+        //        string duration1 = duration == null ?"0":(duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
+        //        locationData.duration = duration1;
+        //        data.Add(locationData);
+        //    }
+
+        //    chartData.ReportData = data;
+        //    return chartData;
+        //}
         public ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
             var chartData = new ChartData();
-            var data = new List<ReportChartData>();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-
+            var categoryList=_andOnCategoryRepository.GetAllQueryable().Where(q=>q.IsActive==true).ToList();
             var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
              && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
             {
@@ -128,22 +164,51 @@ namespace Service.Pattern.Service
                 Category = s.AndOnCategoryId,
                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
             }).ToList();
-            foreach (var item in locationList)
-            {
-                var eventData = eventList.Where(q => q.AndOnLocationId == item.Id).Count();
-                var duration = eventList.Where(q => q.AndOnLocationId == item.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum=s.Sum(d=>d.Duration)}).FirstOrDefault();
+            
+                var seriesData = new ChartSeries();
+                var data = new List<ReportChartData>();
+                var series = new List<ChartSeries>();
                 var locationData = new ReportChartData();
-                locationData.name = item.AndOnLines;
-                locationData.y = eventData;
-                string duration1 = duration == null ?"0":(duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
-                locationData.duration = duration1;
-                data.Add(locationData);
-            }
+            var seriesDataDurationBasis = new ChartSeriesDurationBasis();
+            var dataDurationBasis = new List<ReportChartDataDurationBasis>();
+            var seriesDurationBasis = new List<ChartSeriesDurationBasis>();
+            var locationDataDurationBasis = new ReportChartDataDurationBasis();
+                foreach (var cat in categoryList)
+                {
+                    seriesData = new ChartSeries();
+                    data = new List<ReportChartData>();
+                    seriesDataDurationBasis = new ChartSeriesDurationBasis();
+                    dataDurationBasis = new List<ReportChartDataDurationBasis>();
+                    foreach (var loc in locationList)
+                    {
+                        locationData = new ReportChartData();
+                        locationDataDurationBasis = new ReportChartDataDurationBasis();
+                        var eventData = eventList.Where(q => q.AndOnLocationId == loc.Id && q.Category == cat.Id).Count();
+                        var duration = eventList.Where(q => q.AndOnLocationId == loc.Id && q.Category == cat.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum = s.Sum(d => d.Duration) }).FirstOrDefault();
+                        locationData.name = loc.AndOnLines;
+                        locationData.y = eventData;
+                        locationDataDurationBasis.name = loc.AndOnLines;
+                        locationDataDurationBasis.occurance = eventData;
+                        string duration1 = duration == null ? "0" : (duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
+                        locationData.duration = duration1;
+                        double y = 0;
+                        Double.TryParse(duration1, out y);
+                        locationDataDurationBasis.y = y;
+                        data.Add(locationData);
+                        dataDurationBasis.Add(locationDataDurationBasis);
+                    }
+                    seriesData.name = cat.Name;
+                    seriesData.data = data;
+                    series.Add(seriesData);
+                    seriesDataDurationBasis.name = cat.Name;
+                    seriesDataDurationBasis.data = dataDurationBasis;
+                    seriesDurationBasis.Add(seriesDataDurationBasis);
+                }
 
-            chartData.ReportData = data;
+                 chartData.ReportData= series;
+                 chartData.ReportDataDurationBasis = seriesDurationBasis;
             return chartData;
         }
-
 
         public IEnumerable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId)
         {

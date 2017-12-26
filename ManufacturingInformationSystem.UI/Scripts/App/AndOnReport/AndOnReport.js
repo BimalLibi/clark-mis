@@ -135,10 +135,11 @@ window.app.andonreport = (function ($) {
         $.ajax({
             type: 'GET',
             url: '/AndonReport/AndonReportChartData',
-            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId }
+            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId}
         }).done(function (response) {
             if (response.success) {
                 fnDisplayReportData(response.data.ReportData);
+                fnDisplayReportDataDurationBasis(response.data.ReportDataDurationBasis);
             } else {
                 $('#message-box-warning .mb-content').find('p').html('Access denied.');
                 $('#message-box-warning').toggleClass("open");
@@ -201,65 +202,72 @@ fnAndOnReportCommentLog = function () {
 
             },
             legend: {
-                enabled: false
+                enabled: true
             },
             plotOptions: {
                 series: {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        format: 'OCC : {point.y}<br/> DownTime : {point.duration}'
+                        format: '{point.y}'
                     }
                 }
             },
 
             tooltip: {
-                pointFormat: '<span style="color:{point.color}">{point.name}</span>: <b>{point.y}</b>'
+                pointFormat: '<span style="color:{point.color}">{series.name}</span><br/>OCC: <b>{point.y}</b><br/>DownTime : {point.duration}'
             },
 
-            series: [{
-                name: 'Lines',
-                colorByPoint: true,
-                data: reportData
-            }]
+            series:reportData
         });
         $('#andonReportChart').highcharts().hasUserSize = false;
-        //$("#andonReportChart").highcharts({
-        //    chart: {
-        //        type: 'column'
-        //    },
-        //    title: {
-        //        text: ' '
-        //    },
-        //    credits: {
-        //        enabled: false
-        //    },
-        //    xAxis: {
-        //        type: 'category'
-        //    },
-        //    yAxis: {
-        //        min: 0,
-        //        max: (10),
-        //        title: {
-        //            text: ' '
-        //        }
-        //    },
-        //    tooltip: {
-        //        pointFormat: '{point.y}'
-        //    },
-        //    legend: {
-        //        enabled: false,
-        //        labelFormatter: function () {
-        //            return '<div class="' + this.name + '-arrow"></div><span style="font-family: \'Advent Pro\', sans-serif; font-size:12px">' + this.name + '</span><span style="font-size:12px; color:#ababaa"> : $' + this.options.total + '</span>';
-        //        }
+    },
+    fnDisplayReportDataDurationBasis = function (reportData) {
+        Highcharts.chart('andonReportChart1', {
+            chart: {
+                // width: '100%',
+                type: 'column',
+                spacingBottom: 50,
+                spacingTop: 50,
+                spacingLeft: 30,
+                spacingRight: 30,
+                style: {
+                    fontFamily: '"Roboto", sans-serif'
+                }
+            },
+            title: {
+                text: 'DownTime Report'
+            },
+            xAxis: {
+                type: 'category'
+                //type: 'Line'
+            },
+            yAxis: {
+                title: {
+                    text: 'Total number of DownTime'
+                }
 
-        //    },
-        //    exporting: { enabled: false },
-        //    series: [{
-        //        colorByPoint: true,
-        //        data: reportData
-        //    }]
-        //});
+            },
+            legend: {
+                enabled: true
+            },
+            plotOptions: {
+                series: {
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        format: '{point.y}'
+                    }
+                }
+            },
+
+            tooltip: {
+                pointFormat: '<span style="color:{point.color}">{series.name}</span><br/>DownTime: <b>{point.y}</b><br/>OCC : {point.occurance}'
+            },
+
+            series: reportData
+        });
+        $('#andonReportChart1').highcharts().hasUserSize = false;
     },
     fnAndOnReport = function () {
         var fromDate = $('#fromDate').val();
