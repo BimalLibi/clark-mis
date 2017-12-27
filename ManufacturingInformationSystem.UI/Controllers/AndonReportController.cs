@@ -228,11 +228,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var data = displayedUserList.Select(c => new
             {
-                c.Id,
-                c.AndOnCategory,
-                c.AndOnStation,
-                c.Comments,
-                IssueStartTime = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
+                Id = c.Id,
+                AndOnCategory = c.AndOnCategory,
+                AndOnStation = c.AndOnStation,
+                Comments = c.Comments,
+                IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy")
                 
             });
             return Json(new

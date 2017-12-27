@@ -2341,7 +2341,6 @@
     <Content Include="Views\AndOnStationBulb\Index.cshtml" />
     <Content Include="Views\AndOnStationBulb\Create.cshtml" />
     <Content Include="Views\ExcelMigration\Index.cshtml" />
-    <Content Include="Views\AndonReport\CommentLog.cshtml" />
     <Content Include="Views\Master\Index.cshtml" />
     <Content Include="Views\AndOnInteractiveUI\Index.cshtml" />
   </ItemGroup>

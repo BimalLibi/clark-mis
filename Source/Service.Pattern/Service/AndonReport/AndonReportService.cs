@@ -191,8 +191,9 @@ namespace Service.Pattern.Service
                     AndOnStation=s.AndOnStation.Code,
                     AndOnCategory=s.AndOnCategory == null ? string.Empty : s.AndOnCategory.Name,
                     AndOnIssueLevel=s.AndOnIssueLevel.Color,
-                    IssueStartTime=s.IssueEndTime,
-                    IssueEndTime=s.IssueEndTime,
+                    IssueStartTime= s.IssueStartTime,
+                    //IssueStartTimeString=s.IssueStartTime.ToString("MM/dd/yyyy"),
+                    IssueEndTime=s.IssueEndTime,                  
                     Id=s.Id,
                     Comments=s.Comments
                 });
