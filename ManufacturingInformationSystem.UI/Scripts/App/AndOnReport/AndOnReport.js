@@ -5,7 +5,7 @@ if (!window.app) {
     window.app = {};
 }
 window.app.andonreport = (function ($) {
-
+    var view = $('#table-list-role');
     $(window).resize(function () {
         //setTimeout(function () {
         //    $('#andonReportChart').highcharts().reflow();
@@ -48,7 +48,8 @@ window.app.andonreport = (function ($) {
     initUI = function () {
         fnAndOnReport();
         fnShowReport();
-        fnAndOnReportCommentLog();
+        //fnAndOnReportCommentLog();
+        refreshGridCommentLog();
         $("#btnSearch").on("click", function (e) {
             e.preventDefault();
             fnAndOnReport();
@@ -60,7 +61,7 @@ window.app.andonreport = (function ($) {
         });
         $("#btnSearchCommentLog").on("click", function (e) {
             e.preventDefault();
-            fnAndOnReportCommentLog();
+            refreshGridCommentLog();
         });
         $(document).on("click", ".btnEditCommentLog", function (e) {
             e.preventDefault();
@@ -174,20 +175,116 @@ window.app.andonreport = (function ($) {
             return false;
         });
     },
-    fnAndOnReportCommentLog = function () {
+
+    refreshGridCommentLog = function () {
         var fromDate = $('#fromDateCategory').val();
         var toDate = $('#toDateCategory').val();
         var issueLevelId = $("#andonissuelevelCL").val();
         var categoryId = $("#category").val();
-        $.ajax({
-            type: 'GET',
-            url: '/AndonReport/AndonReportCommentLog',
-            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
-            success: function (data) {
-                $("#AndOnCommentLogTable").html(data);
+        var table = $("#table-list-commentlog").DataTable({
+            "bProcessing": false,
+            "sPagination": true,
+            "bAutoWidth": false,
+            "destroy": true,
+            //"responsive": true,
+            "bServerSide": true,
+            "scrollX": true,
+            "sAjaxSource": "/AndonReport/AndonReportCommentLog",
+            //"fnServerParams": function (aoData) {
+            //    aoData.push({ "name": "fromDate", "value": fromDate });
+            //    aoData.push({ "name": "toDate", "value": toDate });
+            //    aoData.push({ "name": "issueLevelId", "value": issueLevelId });
+            //    aoData.push({ "name": "categoryId", "value": categoryId });
+               
+            //},
+            "pagingType": "simple_numbers",
+            "aoColumnDefs": [
+                {
+                    "mData": null,
+                    "aTargets": [0],
+                    "bSortable": false,
+                    "bSearchable": false
+                },
+                {
+                    "mData": 'AndOnStation',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'IssueStartTime',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [2]
+                },
+                {
+                    "mData": 'AndOnCategory',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [3]
+                },
+                 {
+                     "mData": 'Comments',
+                     "bSearchable": false,
+                     "bSortable": false,
+                     "aTargets": [3]
+                 },
+                {
+                    "mData": 'Id',
+                    "aTargets": [4],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+                        var button = '<button class="btn btn-primary no-border btnUserEdit" data-moduleId="' + data + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        //button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
+                        button += '<button class="btn btn-success no-border btnUserSetPasscode" data-moduleId="' + data + '" title="Set Passcode"><i class="fa fa-pencil"></i>&nbsp Set Passcode</button> ';
+                        return button;
+                    }
+                }
+            ],
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
+            },
+            "fnDrawCallback": function (oSettings) {
+                $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+            },
+            "oLanguage": {
+                "sLengthMenu": "_MENU_ ",
+                "oLanguage": { "search": "" },
+                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+            },
+            "createdRow": function (row, data, index) {
+                var pageInfo = table.page.info();
+                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
             }
         });
+        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+        table.on('search.dt', function () {
+            var regex = /\<(.*?)/;
+            var searchValue = table.search();
+            if (regex.test(searchValue)) {
+                $('.dataTables_filter input[type="search"]').val("");
+                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                table.search("");
+            }
+        });
+        //tableStyles();
     },
+    //fnAndOnReportCommentLog = function () {
+    //    var fromDate = $('#fromDateCategory').val();
+    //    var toDate = $('#toDateCategory').val();
+    //    var issueLevelId = $("#andonissuelevelCL").val();
+    //    var categoryId = $("#category").val();
+    //    $.ajax({
+    //        type: 'GET',
+    //        url: '/AndonReport/AndonReportCommentLog',
+    //        data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
+    //        success: function (data) {
+    //            $("#AndOnCommentLogTable").html(data);
+    //        }
+    //    });
+    //},
     fnAndOnReportCommentLogExport = function () {
         var fromDate = $('#fromDateCategory').val();
         var toDate = $('#toDateCategory').val();

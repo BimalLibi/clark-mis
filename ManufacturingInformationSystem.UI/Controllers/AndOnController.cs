@@ -91,7 +91,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.StartEndShift(isStartShift);
             notificationService.EndShiftTime(result.srEndShiftTime);
-            notificationService.EndShiftTimeInteractiveUI(result.srEndShiftTime);
+            notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if(result.Output)
             {
                 if(isStartShift)

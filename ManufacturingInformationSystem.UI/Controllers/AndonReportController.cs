@@ -188,10 +188,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        public ActionResult AndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)
+        public ActionResult AndonReportCommentLog(jQueryDataTableParamModel param)
         {
-            var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
-            return View("CommentLog", result); 
+          
+           // var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
+            return View("CommentLog"); 
         }
 
         public ActionResult ExportAndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)

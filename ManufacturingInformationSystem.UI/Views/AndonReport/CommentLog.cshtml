@@ -12,7 +12,20 @@
 else
 {
 <div class="table-responsive">
-        <table class="table table-striped datatable_simples dataTable no-footer report-table">
+    <table id="table-list-commentlog" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+        <thead>
+            <tr>
+                <th>Station</th>
+                <th>Reported date</th>
+                <th>Category</th>
+                <th>Issue Level</th>
+                <th>Comment</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+        @*<table class="table table-striped datatable_simples dataTable no-footer report-table">
             <thead>
                 <tr>
                     <th>Station</th>
@@ -49,6 +62,6 @@ else
                     </tr>
                 }
             </tbody>
-        </table>
+        </table>*@
     </div>
 }
