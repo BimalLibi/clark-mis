@@ -271,15 +271,19 @@ table.report-table>thead>tr>th {
     text-align: center;
     text-transform: uppercase;
 }
-table.report-table>thead>tr >th:last-child {
+
+table.report-table>thead>tr>th:last-child {
     border: none;
 }
+
 table.report-table>thead>tr>th:first-child {
     width: 200px;
 }
+
 table.report-table tbody tr {
-    box-shadow: 0 10px 9px -6px rgba(0,0,0,.3);
+    box-shadow: 0 10px 9px -6px rgba(0, 0, 0, .3);
 }
+
 table.report-table tbody tr.total-list:nth-child(even) {
     background-color: #f5f5f5;
 }
@@ -289,9 +293,11 @@ table.report-table>tbody>tr>td {
     border-right: 1px solid #ded7d7;
     text-align: center;
 }
-table.report-table>tbody>tr >td:last-child {
+
+table.report-table>tbody>tr>td:last-child {
     border: none;
 }
+
 table.report-table>tbody>tr:nth-child(odd)>td:last-child {
     background-color: #F8FAFC;
     text-align: center;
@@ -316,10 +322,12 @@ table.report-table tbody tr.total-list:nth-child(odd)>td:last-child {
     padding: 6px 20px;
     text-transform: uppercase;
 }
+
 table.report-table tbody tr.spacing {
     background-color: transparent;
     box-shadow: none;
 }
+
 table.report-table tbody tr.spacing td {
     padding: 7px;
     border: none;
@@ -921,10 +929,12 @@ message-box .mb-container {
 
 
 /* Start Andod Report */
+
 .report-tab {
     margin-top: 40px;
     padding-bottom: 30px;
 }
+
 .report-tab .nav.nav-tabs {
     width: calc(100% - 255px);
     padding: 0;
@@ -932,48 +942,59 @@ message-box .mb-container {
 }
 
 .report-tab .tab-content {
-    padding:  0;
+    padding: 0;
 }
+
 .report-tab .tab-content .panel-body {
     padding: 90px 0 0;
 }
-.report-tab .nav-tabs > li > a {
+
+.report-tab .nav-tabs>li>a {
     background: #fff;
 }
+
 .report-tab .panel-heading.shadow-header {
     position: absolute;
     top: 0;
     left: 0;
     z-index: 1;
 }
+
 .report-tab .panel-heading.shadow-header.fixed-top {
     width: calc(100% - 255px);
     position: fixed;
     left: 230px;
 }
-.report-tab .nav-tabs > li.active > a, 
-.report-tab .nav-tabs > li.active > a:hover, 
-.report-tab .nav-tabs > li.active > a:focus, 
-.report-tab .nav-tabs > .dropdown.active.open > a:hover {
+
+.report-tab .nav-tabs>li.active>a,
+.report-tab .nav-tabs>li.active>a:hover,
+.report-tab .nav-tabs>li.active>a:focus,
+.report-tab .nav-tabs>.dropdown.active.open>a:hover {
     background: #33414e;
     color: #fff;
 }
+
 .report-tab .alert.alert-info {
     padding: 10px 15px;
     text-transform: capitalize;
     float: none;
 }
+
+
 /* End Andod Report */
 
 
 /* Start High Charts */
+
 #andonReportChart svg text,
 #andonReportChart1 svg text {
     font-family: "Roboto", sans-serif;
 }
-#andonReportChart .highcharts-container  {
+
+#andonReportChart .highcharts-container {
     background-color: #ffffff;
 }
+
 #andonReportChart .highcharts-title,
 #andonReportChart .highcharts-axis-title,
 #andonReportChart .highcharts-axis-labels text,
@@ -983,7 +1004,54 @@ message-box .mb-container {
     font-weight: bold;
     fill: #2d3945!important;
 }
+
 #andonReportChart .highcharts-axis-title {
     font-size: 14px;
 }
+
+
 /* End High Charts */
+
+.header-master {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.header-master .toggler-wrap,
+.header-master button {
+    margin: 0 15px;
+}
+
+.toggler-label,
+.toggler-wrap .switch {
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.toggler-wrap .switch {
+    line-height: 0;
+}
+.toggler-wrap .switch span {
+    background-color: #b50025;
+    box-shadow: inset 0 0 13px 1px rgba(0,0,0,.3);
+}
+.toggler-wrap .switch input:checked + span {
+    background-color: #0faf19;
+}
+.toggler-wrap .switch span:after {
+    background: rgb(171, 169, 171);
+    background: -moz-linear-gradient(45deg, rgba(171, 169, 171, 1) 0%, rgba(252, 247, 252, 1) 100%);
+    background: -webkit-linear-gradient(45deg, rgba(171, 169, 171, 1) 0%, rgba(252, 247, 252, 1) 100%);
+    background: linear-gradient(45deg, rgba(171, 169, 171, 1) 0%, rgba(252, 247, 252, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#aba9ab', endColorstr='#fcf7fc', GradientType=1);
+}
+#btn-sync-bulb {
+    padding: 4px 12px;
+    box-shadow: 0 1px 6px 0 rgba(0,0,0,.3);
+    border-radius: 3px;
+}
+#btn-sync-bulb i {
+    margin: 0 0 0 7px;
+}
