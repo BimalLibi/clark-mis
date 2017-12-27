@@ -40,8 +40,21 @@ namespace Service.Pattern.Service.AndOnBulbService
                         BulbInfo = new BulbInfo() { IP = andOnStationbulbData.IP, UserName = andOnStationbulbData.UserName, BulbId = andOnStationbulbData.BulbId },
                         ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
                     };
+                var staticData = new StaticAndOnBulbDTO()
+                {
+                    IP = andOnStationbulbData.IP,
+                    UserName = andOnStationbulbData.UserName,
+                    BulbId = andOnStationbulbData.BulbId,
+                    sat = issuelevel.Saturation,
+                    bri = issuelevel.Brightness,
+                    hue = issuelevel.Hue,
+                    Color = issuelevel.Color,
+                    on = true,
+                    StationId = StationId,
+                    IssueLevelId = IssueLevelId
+                };
+                StaticAndOnBulbList.Edit(staticData);
                 bool response = TriggerAndOnBulb(data);
-                InitBulbBlink();
                 return response;
             }
             catch (Exception ex)
@@ -54,6 +67,7 @@ namespace Service.Pattern.Service.AndOnBulbService
             try
             {
                 var dataList = new List<AndOnBulbDTO>();
+                var staticDataList = new List<StaticAndOnBulbDTO>();
                 var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.ToList();
                 foreach (var stationData in andOnStationbulbData)
                 {
@@ -66,6 +80,20 @@ namespace Service.Pattern.Service.AndOnBulbService
                         ColorInfo = new ColorInfo() { Saturation = issuelevel.Saturation, Brightness = issuelevel.Brightness, Hue = issuelevel.Hue, Color = issuelevel.Color }
                     };
                     dataList.Add(data);
+                    var staticData = new StaticAndOnBulbDTO()
+                    {
+                        IP = stationData.IP,
+                        UserName = stationData.UserName,
+                        BulbId = stationData.BulbId,
+                        sat = issuelevel.Saturation,
+                        bri = issuelevel.Brightness,
+                        hue = issuelevel.Hue,
+                        Color = issuelevel.Color,
+                        on = action==BulbAction.TurnOn? true:false,
+                        StationId = stationData.AndOnStationId,
+                        IssueLevelId = currentIssueLevel
+                    };
+                    StaticAndOnBulbList.Edit(staticData);
                 }
 
                 bool response = TurnOffOnAllBulbFunction(dataList);
@@ -163,11 +191,6 @@ namespace Service.Pattern.Service.AndOnBulbService
         {
             throw new NotImplementedException();
         }
-
-        public void InitBulbBlink()
-        {
-            BulbBlink();
-        }
         public void BulbBlink()
         {
             try
@@ -188,7 +211,7 @@ namespace Service.Pattern.Service.AndOnBulbService
                     param.bri = data.bri;
                     param.hue = data.hue;
                     param.sat = data.sat;
-                    param.on = true;
+                    param.on = data.on;
 
                     if (data.Color.ToLower() != "green")
                     {

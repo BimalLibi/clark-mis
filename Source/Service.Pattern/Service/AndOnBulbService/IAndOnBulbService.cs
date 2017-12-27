@@ -13,6 +13,6 @@ namespace Service.Pattern.Service.AndOnBulbService
         List<AndOnBulbDTO> GetStateOfAllLight();
         AndOnBulbDTO GetState(AndOnBulbDTO entity);
         bool TurnOffOnAllBulb(BulbAction action);
-        void InitBulbBlink();
+        void BulbBlink();
     }
 }

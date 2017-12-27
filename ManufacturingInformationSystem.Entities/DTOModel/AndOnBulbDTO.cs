@@ -22,7 +22,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int bri { get; set; }
         public int hue { get; set; }
         public bool on { get; set; }
-        public string alert { get; set; }
         public Guid StationId { get; set; }
         public Guid IssueLevelId { get; set; }
     }
@@ -41,12 +40,41 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         {
             return _list;
         }
-        public static void Record(StaticAndOnBulbDTO value)
+        public static void Add(StaticAndOnBulbDTO value)
         {
             //
             // Record this value in the list.
             //
             _list.Add(value);
+        }
+        public static void Edit(StaticAndOnBulbDTO value)
+        {
+            StaticAndOnBulbDTO obj = null;
+
+            foreach (var element in _list)
+            {
+                if (element.StationId == value.StationId && element.IssueLevelId == value.IssueLevelId)
+                {
+                    obj = element;
+                    break;
+                }
+            }
+            _list.Remove(obj);
+            _list.Add(value);
+        }
+        public static void Remove(StaticAndOnBulbDTO value)
+        {
+            StaticAndOnBulbDTO obj = null;
+
+            foreach (var element in _list)
+            {
+                if (element.StationId == value.StationId)
+                {
+                    obj = element;
+                    break;
+                }
+            }
+            _list.Remove(obj);
         }
     }
     public class BulbInfo

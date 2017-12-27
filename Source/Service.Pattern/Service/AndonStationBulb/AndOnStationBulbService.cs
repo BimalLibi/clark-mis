@@ -18,19 +18,31 @@ namespace Service.Pattern.Service.AndonStationBulb
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
         private readonly IAndOnStationRepository _andOnStationRepository;
+        private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
+        private readonly IAndOnEventRepository _andOnEventRepository;
         private readonly IUnitOfWorkAsync _unitOfWork;
+        private readonly IAndOnIssueLevelRepository _andOnColorRepository;
+        private readonly ICommonService _commonService;
         #endregion
         #region AndOnStationBulb
         public AndOnStationBulbService(IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IAndOnStationRepository andOnStationRepository,
-            IAndOnStationBulbRepository andOnStationBulbRepository
+            IAndOnStationStatusRepository andOnStationStatusRepository,
+            IAndOnStationBulbRepository andOnStationBulbRepository,
+            IAndOnEventRepository andOnEventRepository,
+            IAndOnIssueLevelRepository andOnColorRepository,
+            ICommonService commonService
             )
         {
             this._andOnStationbulbRepository = andOnStationBulbRepository;
             this._authenticationHelper = authenticationHelper;
             _andOnStationRepository = andOnStationRepository;
+            this._andOnStationStatusRepository = andOnStationStatusRepository;
+            this._andOnEventRepository = andOnEventRepository;
             this._unitOfWork = unitOfWork;
+            this._andOnColorRepository = andOnColorRepository;
+            this._commonService = commonService;
         }
         #endregion
         public IQueryable<AndOnStation> GetAllAndOnStationId()
@@ -54,13 +66,64 @@ namespace Service.Pattern.Service.AndonStationBulb
                     ModifiedById = q.ModifiedById,
                     ModifiedDate = q.ModifiedDate
                 });
+
+
                 return data;
             }
-            catch (Exception ex)
+            catch(Exception ex)
             {
                 return null;
             }
         }
+
+        public IList<AndOnStationBulbStatusDTO> GetBulbLatestStatus()
+        {
+
+            //var LatestStation = _andOnStationStatusRepository.GetAllQueryable().GroupBy(L => new { AndOnStationId = L.AndOnStationId }).Select(g => new
+            //{
+            //    AndOnStationId = g.Key.AndOnStationId,
+            //    LatestIssuedDate = g.Max(s => s.IssueStartTime)
+            //}).ToList();
+
+            var LatestStation = _andOnEventRepository.GetAllQueryable().Where(s=>s.IsResolved!=true).GroupBy(L => new { AndOnStationId = L.AndOnStationId }).Select(g => new
+            {
+                AndOnStationId = g.Key.AndOnStationId,
+                LatestIssuedDate = g.Max(s => s.IssueStartTime)
+            }).ToList();
+
+            var LatestIssueLevel = LatestStation.GroupJoin(_andOnEventRepository.GetAllQueryable(), a => a.LatestIssuedDate, b => b.IssueStartTime, (a, b) => new
+            {
+                LatestIssuedDate = a.LatestIssuedDate,
+                AndOnStationsId = a.AndOnStationId,
+                AndOnStationName = b.Select(s => s.AndOnStation.Name).FirstOrDefault(),
+                AndOnIssueLevelId = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
+                AndOnIssueLevelColor = b.Select(s => s.AndOnIssueLevel.Color).FirstOrDefault()
+                //AndOnCategoryName = b.Select(s=>s.AndOnCategory.Name).FirstOrDefault(),
+                //AndOnCategoryId = b.Select(s=>s.AndOnCategoryId).FirstOrDefault()
+            }).ToList();
+            var Stationbulb = _andOnStationbulbRepository.GetAllQueryable().ToList();
+            var LatestStatusOfStationBulb = Stationbulb.GroupJoin(LatestIssueLevel, a => a.AndOnStationId, b => b.AndOnStationsId, (a, b) => new AndOnStationBulbStatusDTO()
+            {
+                Id = a.Id,
+                AndOnStationId = a.AndOnStationId,
+                AndOnStationName = a.AndOnStation.Code,
+                UserName = a.UserName,
+                IP = a.IP,
+                BulbId = a.BulbId,
+                CreatedById = a.CreatedById,
+                CreatedDate = a.CreatedDate,
+                ModifiedById = a.ModifiedById,
+                ModifiedDate = a.ModifiedDate,
+                IssueStartTime = b.Select(s => s.LatestIssuedDate).FirstOrDefault(),
+
+                AndOnIssueLevelId = b.Select(s => s.AndOnIssueLevelId).FirstOrDefault(),
+                AndOnIssueLevel = b.Select(s => s.AndOnIssueLevelColor).FirstOrDefault()
+                //AndOnCategoryName = b.Select(s=>s.AndOnCategoryName).FirstOrDefault(),
+                //AndOnCategoryId = b.Select(s=>s.AndOnCategoryId).FirstOrDefault()
+            }).ToList();
+            return LatestStatusOfStationBulb;
+        }
+
         public ValidationDTO CreateAndOnStationBulb(AndOnStationBulb entity)
         {
             var result = new ValidationDTO();
@@ -86,6 +149,24 @@ namespace Service.Pattern.Service.AndonStationBulb
 
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Station bulb Successfully Created";
+                    var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                    var isStartShift = _commonService.IsStartShift();
+                    var staticData = new StaticAndOnBulbDTO()
+                    {
+                        IP = andOnStationbulbData.IP,
+                        UserName = andOnStationbulbData.UserName,
+                        BulbId = andOnStationbulbData.BulbId,
+                        sat = issuelevel.Saturation,
+                        bri = issuelevel.Brightness,
+                        hue = issuelevel.Hue,
+                        Color = issuelevel.Color,
+                        on = isStartShift,
+                        StationId = entity.AndOnStationId,
+                        IssueLevelId = currentIssueLevel
+                    };
+                    StaticAndOnBulbList.Edit(staticData);
                 }
 
                 return result;
@@ -121,6 +202,24 @@ namespace Service.Pattern.Service.AndonStationBulb
 
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Station bulb Successfully Updated";
+                    var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
+                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
+                    var isStartShift = _commonService.IsStartShift();
+                    var staticData = new StaticAndOnBulbDTO()
+                    {
+                        IP = andOnStationbulbData.IP,
+                        UserName = andOnStationbulbData.UserName,
+                        BulbId = andOnStationbulbData.BulbId,
+                        sat = issuelevel.Saturation,
+                        bri = issuelevel.Brightness,
+                        hue = issuelevel.Hue,
+                        Color = issuelevel.Color,
+                        on = isStartShift,
+                        StationId = entity.AndOnStationId,
+                        IssueLevelId = currentIssueLevel
+                    };
+                    StaticAndOnBulbList.Edit(staticData);
                 }
 
                 return result;

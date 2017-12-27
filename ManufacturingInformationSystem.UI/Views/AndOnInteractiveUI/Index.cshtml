@@ -1,0 +1,285 @@
+﻿@{
+    ViewBag.Title = "Goals";
+    Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
+    //bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
+
+}
+@section css {
+    @*<link href="~/Content/bootstrap.min.css" media="screen,projection" type="text/css" rel="stylesheet" />*@
+    <link href="~/Scripts/FullscreenOverlayStyles/css/demo.css" rel="stylesheet" />
+    <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    @*<link href="~/Content/main.css" rel="stylesheet" />*@
+    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
+    @*<link href="~/Content/css/scan.css" rel="stylesheet" />*@
+    @*<link href="~/Content/css/keyboard.css" rel="stylesheet" />*@
+    @*<link href="~/Content/sweetalert.css" rel="stylesheet" />*@
+    <style>
+        table {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .tbl-header {
+            /*background-color: rgba(255,255,255,0.3);*/
+        }
+
+        .tbl-content {
+            height: 300px;
+            overflow-x: auto;
+            margin-top: 0px;
+            /*border: 1px solid rgba(255,255,255,0.3);*/
+        }
+        /*th{
+          padding: 20px 15px;
+          text-align: left;
+          font-weight: 500;
+          font-size: 12px;
+          color: #fff;
+          text-transform: uppercase;
+        }
+        td{
+          padding: 15px;
+          text-align: left;
+          vertical-align:middle;
+          font-weight: 300;
+          font-size: 12px;
+          color: #fff;
+          border-bottom: solid 1px rgba(255,255,255,0.1);
+        }*/
+        .table2 {
+            overflow: auto;
+        }
+
+        /* for custom scrollbar for webkit browser*/
+
+        /*::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 6px rgba(11,135,191,1);
+        }
+        ::-webkit-scrollbar-thumb {
+            -webkit-box-shadow: inset 0 0 6px rgba(11,135,191,1);
+        }*/
+
+        .list-container {
+            height: 275px;
+            overflow: auto;
+        }
+
+        .noScroll {
+            overflow: hidden;
+        }
+    </style>
+}
+
+
+<div class="location-wrapper" id="app">
+    <div class="container">
+        <div class="clearfix hero-section detail-page ">
+            <input type="button" id="locationmap-back" value="Back" data-url="first-page" state-for="#undefined" class="back-button">
+        </div>
+        <!-- location content start -->
+        <div class="location-content">
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="volume-btn-wrap">
+                    @*<button class="btn-StartEnd-Shift">
+                        <span class="inner">
+                            <span class="start">Start Shift</span>
+                            <span class="end">End Shift</span>
+                        </span>
+                    </button>*@
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Paint</span>
+                        </div>
+                        <station-item v-for="item in location.paint.Station" v-bind:stationitem="item" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+                        <div v-if="location.paint.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.paint.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.paint.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="empty-align"></div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Weld</span>
+                        </div>
+                        <station-item v-for="stationitem in location.weld.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+                        <div v-if="location.weld.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.weld.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.weld.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="single-volume left-align">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Class 3</span>
+                        </div>
+                        <station-item v-for="stationitem in location.cl3.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+                        <div v-if="location.cl3.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.cl3.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.cl3.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Low Volume</span>
+                        </div>
+                        <div class="location-row clearfix">
+                            <div class="low-volume">
+                                <station-item v-for="item in location.lv.Station" v-bind:stationitem="item" v-bind:endshifttime="location.paint.EndShiftTime">
+                                    <p>{{item.StationCode}}</p>
+                                </station-item>
+                            </div>
+                            <div v-if="location.lv.FullCycleCount!=0">
+                                <div class="ribbon ribbon-left">
+                                    <span>{{location.lv.FullCycleCount}}</span>
+                                </div>
+                                <div class="ribbon ribbon-right">
+                                    <span>{{location.lv.Duration}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="empty-align"></div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Mod</span>
+                        </div>
+                        <station-item v-for="stationitem in location.mod.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+
+                        <div v-if="location.mod.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.mod.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.mod.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+            <!-- location row start -->
+            <div class="location-row clearfix">
+                <div class="col-8">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>High Volume</span>
+                        </div>
+                        <div class="location-row clearfix" id="timer">
+                            <station-item v-for="stationitem in location.hv.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+                            <div v-if="location.hv.FullCycleCount!=0">
+                                <div class="ribbon ribbon-left">
+                                    <span>{{location.hv.FullCycleCount}}</span>
+                                </div>
+                                <div class="ribbon ribbon-right">
+                                    <span>{{location.hv.Duration}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>T/U Paint</span>
+                        </div>
+                        <station-item v-for="stationitem in location.tupaint.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+
+                        <div v-if="location.tupaint.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.tupaint.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.tupaint.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>QA</span>
+                        </div>
+                        <station-item v-for="stationitem in location.qa.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+
+                        <div v-if="location.qa.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span>{{location.qa.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span>{{location.qa.Duration}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- location row end -->
+        </div>
+        <!-- location content end -->
+    </div>
+</div>
+@section scripts {
+    <script src="~/Scripts/moment.min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/snap.svg-min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/modernizr.custom.js"></script>
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/tween.js"></script>
+    <script src="~/Scripts/vue.min.js"></script>
+    <script src="~/Scripts/velocity.min.js"></script>
+    <script src="~/Scripts/velocity.ui.js"></script>
+    <script>window.jQuery || document.write('<script src="~/Scripts/jquery-2.1.3.min.js"><\/script>')</script>
+
+    @*<script src="~/Scripts/jquery.slimscroll.js"></script>*@
+    @*<script src="~/Scripts/sweetalert.js"></script>*@
+    <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/classie.js"></script>
+    <script src="~/Scripts/App/Common/array.js"></script>
+
+    <script>
+        var _intervalTime = 3 * 60 * 1000//'@System.Configuration.ConfigurationManager.AppSettings["epsIntervalTime"]';
+        var machineName = '';//'@string.Join(",",Dns.GetHostEntry(Dns.GetHostName()).AddressList.Where(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork))';
+        $.getJSON("http://jsonip.com/?callback=?", function (data) {
+
+        }).then(function (resp) {
+            machineName = resp.ip;
+        });
+    </script>
+
+
+   
+<script src="~/Scripts/App/AndOnInteractiveUI/andoninteractiveUI.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+
+}
+

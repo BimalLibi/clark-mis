@@ -18,7 +18,7 @@ namespace ManufacturingInformationSystem.UI.Models
              using (var container = Bootstrapper1.container.BeginLifetimeScope())
              {
                  var _andOnBulbService = Bootstrapper1.Resolve<IAndOnBulbService>();
-                 _andOnBulbService.InitBulbBlink();
+                 _andOnBulbService.BulbBlink();
              }
         }
     }
