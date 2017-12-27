@@ -162,7 +162,7 @@ namespace Service.Pattern.Service.AndonStationBulb
                         bri = issuelevel.Brightness,
                         hue = issuelevel.Hue,
                         Color = issuelevel.Color,
-                        on = isStartShift,
+                        on = !isStartShift,
                         StationId = entity.AndOnStationId,
                         IssueLevelId = currentIssueLevel
                     };
@@ -215,7 +215,7 @@ namespace Service.Pattern.Service.AndonStationBulb
                         bri = issuelevel.Brightness,
                         hue = issuelevel.Hue,
                         Color = issuelevel.Color,
-                        on = isStartShift,
+                        on = !isStartShift,
                         StationId = entity.AndOnStationId,
                         IssueLevelId = currentIssueLevel
                     };
