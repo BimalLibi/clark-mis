@@ -190,13 +190,13 @@ window.app.andonreport = (function ($) {
             "bServerSide": true,
             "scrollX": true,
             "sAjaxSource": "/AndonReport/AndonReportCommentLog",
-            //"fnServerParams": function (aoData) {
-            //    aoData.push({ "name": "fromDate", "value": fromDate });
-            //    aoData.push({ "name": "toDate", "value": toDate });
-            //    aoData.push({ "name": "issueLevelId", "value": issueLevelId });
-            //    aoData.push({ "name": "categoryId", "value": categoryId });
+            "fnServerParams": function (aoData) {
+                aoData.push({ "name": "fromDate", "value": fromDate });
+                aoData.push({ "name": "toDate", "value": toDate });
+                aoData.push({ "name": "issueLevelId", "value": issueLevelId });
+                aoData.push({ "name": "categoryId", "value": categoryId });
                
-            //},
+            },
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
                 {

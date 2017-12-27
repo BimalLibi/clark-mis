@@ -188,11 +188,60 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        public ActionResult AndonReportCommentLog(jQueryDataTableParamModel param)
+        public ActionResult AndonReportCommentLog(jQueryDataTableParamModel param, DateTime fromDate, DateTime toDate, Guid? issueLevelId, Guid? categoryId)
         {
           
-           // var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
-            return View("CommentLog"); 
+           var result = _andOnReportService.GetAllCommentLogEvent(fromDate, toDate, issueLevelId, categoryId);
+            IQueryable<AndOnEventDTO> filteredEventList;
+            if (!string.IsNullOrEmpty(param.sSearch))
+            {
+                filteredEventList = result.Where(c => c.AndOnCategory.ToLower().Contains(param.sSearch.ToLower()) ||
+                             c.AndOnIssueLevel.ToLower().Contains(param.sSearch.ToLower()) ||
+                             c.AndOnStation.ToLower().Contains(param.sSearch.ToLower())
+                         );
+            }
+            else
+            {
+                filteredEventList = result;
+            }
+
+            var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
+
+            Expression<Func<AndOnEventDTO, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.AndOnStation :
+                sortColumnIndex == 3 ? c.AndOnCategory :
+                sortColumnIndex == 4 ? c.AndOnIssueLevel : c.Comments
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredEventList = filteredEventList.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredEventList = filteredEventList.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var displayedUserList = filteredEventList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+
+            var data = displayedUserList.Select(c => new
+            {
+                c.Id,
+                c.AndOnCategory,
+                c.AndOnStation,
+                c.Comments,
+                IssueStartTime = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
+                
+            });
+            return Json(new
+            {
+                param.sEcho,
+                iTotalRecords = data.Count(),
+                iTotalDisplayRecords = filteredEventList.Count(),
+                aaData = result,
+            }, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult ExportAndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)

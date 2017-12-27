@@ -192,15 +192,19 @@ window.app.userCreate = (function ($) {
             })
         }
         var validPhone = true;
-        if (regexForPhone.test($("#CellPhone").val()) == false) {
-            validPhone = false;
-            $(".field-validation-valid").each(function () {
-                $(this).removeClass("field-validation-valid").addClass("field-validation-error");
-                if ($(this).attr("data-valmsg-for") == "CellPhone") {
-                    $(this).html("<span for='CellPhone'>Please enter a valid phone number.</span>");
-                }
-                return;
-            })
+
+        if($("#CellPhone").val() != "")
+        {
+            if (regexForPhone.test($("#CellPhone").val()) == false) {
+                validPhone = false;
+                $(".field-validation-valid").each(function () {
+                    $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                    if ($(this).attr("data-valmsg-for") == "CellPhone") {
+                        $(this).html("<span for='CellPhone'>Please enter a valid phone number.</span>");
+                    }
+                    return;
+                })
+            }
         }
         if (!validPhone) {
             return;
@@ -232,6 +236,32 @@ window.app.userCreate = (function ($) {
             UserNotificationMatrixList: []
         };
 
+        if (model.CellPhone != "")
+        {
+            if(model.CellPhoneProvider == "")
+            {
+                $(".field-validation-valid").each(function () {
+                    $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                    if ($(this).attr("data-valmsg-for") == "CellPhoneProvider") {
+                        $(this).html("<span for='CellPhoneProvider'>This field is required.</span>");
+                    }
+                    return;
+                })
+            }
+        }
+
+        if (model.CellPhoneProvider != "") {
+            if (model.CellPhone == "") {
+                $(".field-validation-valid").each(function () {
+                    $(this).removeClass("field-validation-valid").addClass("field-validation-error");
+                    if ($(this).attr("data-valmsg-for") == "CellPhone") {
+                        $(this).html("<span for='CellPhone'>This field is required.</span>");
+                    }
+                    return;
+                })
+            }
+        }
+
         $("#user-notification-list > tbody  > tr").each(function (i, v) {
             var notificationModel = {
                 AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
@@ -241,6 +271,8 @@ window.app.userCreate = (function ($) {
             model.UserNotificationMatrixList.push(notificationModel);
         });
         _isDirty = false;
+
+        return;
         $.ajax({
             type: 'POST',
             url: '/UserManagement/SaveUser',

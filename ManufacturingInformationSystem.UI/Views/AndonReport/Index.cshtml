@@ -53,14 +53,14 @@
                             <div class="form-group col-sm-1">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                                 <button type="submit" id="btnExport" class="btn btn-info">
-                                   <i class="fa fa-file" aria-hidden="true"></i> Export
+                                    <i class="fa fa-file" aria-hidden="true"></i> Export
                                 </button>
                             </div>
                         </div>
                     </div>
                     <div class="panel-body">
                         <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnReportTable"></div>
-                         <div id="andonReportChart"></div>
+                        <div id="andonReportChart"></div>
                         <div id="andonReportChart1"></div>
                     </div>
                 </div>
@@ -97,8 +97,24 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body"  style="padding: 120px 30px 30px;">
-                        <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnCommentLogTable"></div>
+                    <div class="panel-body" style="padding: 120px 30px 30px;">
+                        <div class="" style="display: block; height: auto; overflow-x: auto;" id="AndOnCommentLogTable">
+                            <div class="table-responsive">
+                                <table id="table-list-commentlog" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                                    <thead>
+                                        <tr>
+                                            <th>Station</th>
+                                            <th>Reported date</th>
+                                            <th>Category</th>
+                                            <th>Issue Level</th>
+                                            <th>Comment</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -109,11 +125,11 @@
 
 
 @section scripts{
-<link href="~/Content/sweetalert.css" rel="stylesheet" />
-<script src="~/Scripts/sweetalert.js"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/data.js"></script>
-<script src="https://code.highcharts.com/modules/drilldown.js"></script>
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/modules/drilldown.js"></script>
     <script src="~/Scripts/App/AndOnReport/AndOnReport.js"></script>
 }
 

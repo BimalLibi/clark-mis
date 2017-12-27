@@ -175,16 +175,16 @@ namespace Service.Pattern.Service
             return chartData;
         }
 
-        public IEnumerable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId)
+        public IQueryable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId)
         {
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && (EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate))).ToList();
+            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && (EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate) && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate)));
             if (issueLevelId != null)
             {
-                eventList = eventList.Where(s => s.AndOnIssueLevelId == issueLevelId).ToList();
+                eventList = eventList.Where(s => s.AndOnIssueLevelId == issueLevelId);
             }
             if (categoryId != null)
             {
-                eventList = eventList.Where(s => s.AndOnCategoryId == categoryId).ToList();
+                eventList = eventList.Where(s => s.AndOnCategoryId == categoryId);
             }
             var result = eventList.Select(s => new AndOnEventDTO()
                 {
@@ -195,8 +195,7 @@ namespace Service.Pattern.Service
                     IssueEndTime=s.IssueEndTime,
                     Id=s.Id,
                     Comments=s.Comments
-                }
-                );
+                });
             return result;
         }
 
