@@ -10,7 +10,7 @@ window.app.master = (function ($) {
         initEvent();
     },
     initEvent = function () {
-        $(document).on('click', ".btn-start-end-shift", fnStartShift);
+        $(document).on('click', ".btn-on-off-bulb", fnOnOffBulb);
         $(document).on('click', "#btn-sync-bulb", fnSyncData);
      
     },
@@ -49,6 +49,48 @@ window.app.master = (function ($) {
             }
         });
     },
+    fnOnOffBulb = function () {
+        var isBulbOn = $('.btn-on-off-bulb').is(':checked');
+        var textMessage = "Are you sure you want to turn on all bulbs?";
+        if (!isBulbOn) {
+            textMessage= "Are you sure you want to turn off all bulbs?";
+        }
+        swal({
+            text: textMessage,
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/Master/OnOffBulb',
+                    data: JSON.stringify({ isBulbOn: isBulbOn }),
+                    contentType: "application/json;charset=utf-8"
+                }).done(function (response) {
+                    if (response.success) {
+                        $(this).addClass("active");
+                        if (isBulbOn) {
+                                swal({
+                                    text: "All bulbs are turned on successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
+                        }
+                        else {
+                            swal({
+                                text: "All bulbs are turned off successfully",
+                                showCancelButton: false,
+                                confirmButtonClass: 'btn-danger waves-effect waves-light'
+                            });
+                        }
+                    }
+                });
+            }
+        });
+    },
+
     fnStartShift = function () {
         var isStartShift = $('.btn-start-end-shift').is(':checked');
         var textMessage = "Are you sure you want to Start the Shift?";

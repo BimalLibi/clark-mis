@@ -42,5 +42,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var data = _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
             return Json(new { success = data }, JsonRequestBehavior.AllowGet);
         }
+        public JsonResult OnOffBulb(bool isBulbOn)
+        {
+            var action = isBulbOn == true ? BulbAction.TurnOn : BulbAction.TurnOff;
+            var response = _andOnBulbService.TurnOffOnAllBulb(action);
+            return Json(new { success = response, message = action }, JsonRequestBehavior.AllowGet);
+        }
     }
 }
