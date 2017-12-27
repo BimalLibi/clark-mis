@@ -1,8 +1,10 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.HubCollection;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -23,13 +25,15 @@ namespace ManufacturingInformationSystem.Console
                 {
                     if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "StartShift")
                     {
-                        var _commonService = Bootstrapper.Resolve<ICommonService>();
-                        _commonService.StartShiftSchedular();
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShift?isStartShift=true";
+                        WebRequest request = WebRequest.Create(url);
+                        WebResponse response = request.GetResponse();
                     }
                     else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "EndShift")
                     {
-                        var _commonService = Bootstrapper.Resolve<ICommonService>();
-                        _commonService.EndShiftSchedular();
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShift?isStartShift=false";
+                        WebRequest request = WebRequest.Create(url);
+                        WebResponse response = request.GetResponse();
                     }
                     else
                     {

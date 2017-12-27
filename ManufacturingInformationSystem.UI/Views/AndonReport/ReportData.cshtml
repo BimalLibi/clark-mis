@@ -2,52 +2,72 @@
 @{
     Layout = null;
     var data = Model.Report;
-
 }
-@functions {
-}
+@Html.Hidden("IsDataAvailable", data.Count() > 0 ? true : false)
 @if (data.Count() < 1)
 {
-    
-<div class="alert alert-info" role="alert">
-    <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
-    <strong>No data available</strong>
-</div>
+    <div class="alert alert-info" role="alert">
+        <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
+        <strong>No data available</strong>
+    </div>
 }
-<div class="table-responsive"></div>
-<table class="table table-striped datatable_simples dataTable no-footer report-table">
-    <thead>
-        <tr>
-            <th>Station</th>
-            @foreach (var cat in Model.CategoryList)
-            {
-                <th>
-                    @cat.Category <br />
-                    <span style="font-size:10px">(No. Of Occ/ Duration)</span>
-                </th>
-            }
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.LocationList)
-        {
-            var stationIdList = item.StationList.Select(q => q.Id).ToList();
-            if (item.StationList.Count() > 1)
-            {
-                foreach (var station in item.StationList)
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped datatable_simples dataTable no-footer report-table">
+            <thead>
+                <tr>
+                    <th>Station</th>
+                    @foreach (var cat in Model.CategoryList)
+                    {
+                        <th>
+                            @cat.Category <br />
+                            <span style="font-size:10px">(No. Of Occ/ Duration)</span>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.LocationList)
                 {
-                    <tr>
-                        <td>@station.Code</td>
+                    var stationIdList = item.StationList.Select(q => q.Id).ToList();
+                    if (item.StationList.Count() > 1)
+                    {
+                        foreach (var station in item.StationList)
+                        {
+                            <tr>
+                                <td>@station.Code</td>
+                                @foreach (var cat in Model.CategoryList)
+                                {
+                                    var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                                    if (reportData.Any())
+                                    {
+                                        var eventReport = @reportData.FirstOrDefault();
+                                        var duration = eventReport.Duration;
+                                        var min = duration / 60;
+                                        double sec = duration % 60;
+                                        <td>@eventReport.Count / @min.@Math.Round(sec)</td>
+                                    }
+                                    else
+                                    {
+                                        <td></td>
+                                    }
+                                }
+                            </tr>
+                        }
+                    }
+                    <tr class="total-list">
+                        <td>@item.LocationName Total</td>
                         @foreach (var cat in Model.CategoryList)
                         {
-                            var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                            var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
                             if (reportData.Any())
                             {
-                                var eventReport = @reportData.FirstOrDefault();
-                                var duration = eventReport.Duration;
+                                var duration = reportData.Sum(q => q.Duration);
+                                //var hour = duration / (60 * 60);
                                 var min = duration / 60;
                                 double sec = duration % 60;
-                                <td>@eventReport.Count / @min.@Math.Round(sec)</td>
+                                <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
                             }
                             else
                             {
@@ -55,51 +75,31 @@
                             }
                         }
                     </tr>
-                }
-            }
-            <tr class="total-list">
-                <td>@item.LocationName Total</td>
-                @foreach (var cat in Model.CategoryList)
-                {
-                    var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
-                    if (reportData.Any())
-                    {
-                        var duration = reportData.Sum(q => q.Duration);
-                        //var hour = duration / (60 * 60);
-                        var min = duration / 60;
-                        double sec = duration % 60;
-                        <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
-                    }
-                    else
-                    {
-                        <td></td>
-                    }
-                }
-            </tr>
 
-            <tr class="spacing">
-                <td colspan="5"></td>
-            </tr>
-        }
-        <tr class="total-list">
-            <td>Grand Total</td>
-            @foreach (var cat in Model.CategoryList)
-            {
-                var reportData = data.Where(q => q.CategoryId == cat.Id);
-                if (reportData.Any())
-                {
-                    var duration = reportData.Sum(q => q.Duration);
-                    //var hour = duration / (60 * 60);
-                    var min = duration / 60;
-                    double sec = duration % 60;
-                    <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                    <tr class="spacing">
+                        <td colspan="5"></td>
+                    </tr>
                 }
-                else
-                {
-                    <td></td>
-                }
-            }
-        </tr>
-    </tbody>
-</table>
-</div>
+                <tr class="total-list">
+                    <td>Grand Total</td>
+                    @foreach (var cat in Model.CategoryList)
+                    {
+                        var reportData = data.Where(q => q.CategoryId == cat.Id);
+                        if (reportData.Any())
+                        {
+                            var duration = reportData.Sum(q => q.Duration);
+                            //var hour = duration / (60 * 60);
+                            var min = duration / 60;
+                            double sec = duration % 60;
+                            <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            </tbody>
+        </table>
+    </div>
+}

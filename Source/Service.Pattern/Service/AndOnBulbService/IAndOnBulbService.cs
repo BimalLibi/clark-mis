@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Service.Pattern.Service.AndOnBulbService
+namespace Service.Pattern.Service
 {
     public interface IAndOnBulbService
     {
