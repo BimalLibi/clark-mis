@@ -34,7 +34,7 @@ window.app.andonreport = (function ($) {
             format: applicationConfig.datePickerFormat,
             autoclose: true
         });
-        
+
         //$("#test").scroll(function () {
         //    console.log("here");
         //    var scroll = $(window).scrollTop();
@@ -66,10 +66,13 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             fnEditCommentLog($(this).attr("data-id"), $(this).attr("data-comment"));
         });
-       
+        $("#btnExportCommentLog").on("click", function (e) {
+            e.preventDefault();
+            fnAndOnReportCommentLogExport();
+        });
     },
- 
-    
+
+
     fnEditCommentLog = function (id, comment) {
         //comment = 'test';
         swal({
@@ -94,7 +97,7 @@ window.app.andonreport = (function ($) {
                 message = response.data;
 
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
-                
+
                 swal({
                     text: message,
 
@@ -106,7 +109,7 @@ window.app.andonreport = (function ($) {
                     //if (response.success) {
                     //    window.location.href = "/ECRReview/Index";
                     //}
-                  
+
                 });
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
@@ -120,7 +123,7 @@ window.app.andonreport = (function ($) {
                 return false;
             });
         });
-        
+
     },
     fnAndOnReportExport = function () {
         var fromDate = $('#fromDate').val();
@@ -135,25 +138,23 @@ window.app.andonreport = (function ($) {
         $.ajax({
             type: 'GET',
             url: '/AndonReport/AndonReportChartData',
-            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId}
+            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId }
         }).done(function (response) {
             if (response.success) {
                 setTimeout(function () {
                     var isDataAvailable = $("#IsDataAvailable").val();
-                        fnDisplayReportData(response.data.ReportData);
-                        fnDisplayReportDataDurationBasis(response.data.ReportDataDurationBasis);
-                        if(isDataAvailable == "False")
-                        {
-                            $("#andonReportChart").addClass("hidden");
-                            $("#andonReportChart1").addClass("hidden");
-                        }
-                        else
-                        {
-                            $("#andonReportChart").removeClass("hidden");
-                            $("#andonReportChart1").removeClass("hidden");
-                        }
-                },500);
-               
+                    fnDisplayReportData(response.data.ReportData);
+                    fnDisplayReportDataDurationBasis(response.data.ReportDataDurationBasis);
+                    if (isDataAvailable == "False") {
+                        $("#andonReportChart").addClass("hidden");
+                        $("#andonReportChart1").addClass("hidden");
+                    }
+                    else {
+                        $("#andonReportChart").removeClass("hidden");
+                        $("#andonReportChart1").removeClass("hidden");
+                    }
+                }, 100);
+
             } else {
                 $('#message-box-warning .mb-content').find('p').html('Access denied.');
                 $('#message-box-warning').toggleClass("open");
@@ -173,22 +174,27 @@ window.app.andonreport = (function ($) {
             return false;
         });
     },
-
-fnAndOnReportCommentLog = function () {
-    var fromDate = $('#fromDateCategory').val();
-    var toDate = $('#toDateCategory').val();
-    var issueLevelId = $("#andonissuelevelCL").val();
-    var categoryId = $("#category").val();
-    $.ajax({
-        type: 'GET',
-        url: '/AndonReport/AndonReportCommentLog',
-        data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
-        success: function (data) {
-            
-            $("#AndOnCommentLogTable").html(data);
-        }
-    });
-},
+    fnAndOnReportCommentLog = function () {
+        var fromDate = $('#fromDateCategory').val();
+        var toDate = $('#toDateCategory').val();
+        var issueLevelId = $("#andonissuelevelCL").val();
+        var categoryId = $("#category").val();
+        $.ajax({
+            type: 'GET',
+            url: '/AndonReport/AndonReportCommentLog',
+            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId, category: categoryId },
+            success: function (data) {
+                $("#AndOnCommentLogTable").html(data);
+            }
+        });
+    },
+    fnAndOnReportCommentLogExport = function () {
+        var fromDate = $('#fromDateCategory').val();
+        var toDate = $('#toDateCategory').val();
+        var issueLevelId = $("#andonissuelevelCL").val();
+        var categoryId = $("#category").val();
+        window.location.href = "/AndonReport/ExportAndonReportCommentLog?startDate=" + fromDate + "&endDate=" + toDate + "&issueLevel=" + issueLevelId + "&category=" + categoryId;
+    },
     fnDisplayReportData = function (reportData) {
         Highcharts.chart('andonReportChart', {
             chart: {
@@ -232,7 +238,7 @@ fnAndOnReportCommentLog = function () {
                 pointFormat: '<span style="color:{point.color}">{series.name}</span><br/>OCC: <b>{point.y}</b><br/>DownTime : {point.duration}'
             },
 
-            series:reportData
+            series: reportData
         });
         $('#andonReportChart').highcharts().hasUserSize = false;
     },

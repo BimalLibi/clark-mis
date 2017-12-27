@@ -186,13 +186,45 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var andonReportData = _andOnReportService.GetAllAndOnStationReportForChart(startDate, endDate, issueLevelId);// _dealerPerformancePerMarketPlanService.GetDealerPerformanceReportForTrucks(dealerList, selectedYears, selectedMonths, selectedQuarters);
             return Json(new { success = true, data = andonReportData }, JsonRequestBehavior.AllowGet);
         }
-        
+
         [HttpGet]
         public ActionResult AndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)
         {
             var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
             return View("CommentLog", result); 
         }
+
+        public ActionResult ExportAndonReportCommentLog(DateTime startDate, DateTime endDate, Guid? issueLevel, Guid? category)
+        {
+            var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
+            var grid = new GridView();
+
+            grid.DataSource = result.Select(q => new {
+                AndOnIssueLevel = q.AndOnIssueLevel,
+                AndOnCategory = q.AndOnCategory,
+                IssueStartTime = q.IssueStartTime,
+                IssueEndTime = q.IssueEndTime,
+                Comment = q.Comments,
+                AndOnStatus = q.AndOnStation
+            }).ToList();
+            grid.DataBind();
+            Response.ClearContent();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment; filename=AndOnCommentLogReport.xls");
+            Response.ContentType = "application/ms-excel";
+
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+            return View("CommentLog", result);
+        }
+
 
         [HttpGet]
         public ActionResult EditCommentLog(Guid id, string comment)
