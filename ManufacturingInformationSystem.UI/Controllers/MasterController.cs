@@ -34,7 +34,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public ActionResult Index()
         {
-            return View(_commonService.IsStartShift());
+            return View();
         }
 
         public JsonResult SynchronizeBulb()
