@@ -55,23 +55,15 @@ window.app.andoninteractiveUI = (function ($) {
             console.log(locationData)
             console.log("Lo:" + locationData)
         },
-        EndShiftTimeInteractiveUI: function (srEndShiftTime) {
+        EndShiftTimeInteractiveUI: function (isStartShift) {
            
-            console.log(srEndShiftTime);
+            console.log(isStartShift);
             
-            //for(var i=0;i<locationData.length;i++) 
-            //{
-            //    locationData[i].EndShiftTime = srEndShiftTime;
-                
-            //}
+            var isStartStop = isStartShift;
             
 
             initUI();
-            //$(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
-            //check = locationData;
-            //loadLocationMapData(check);
-            console.log(locationData);
-            console.log("sr"+locationData);
+           
         }
 
     });
@@ -101,8 +93,9 @@ window.app.andoninteractiveUI = (function ($) {
     initUI = function () {
         //fnGetDataForBlink();
         //fnStartEndShift();
-        fnGetLocaionMap();
+       
         loadLocationMapData();
+        fnGetLocaionMap();
     },
  
  //fnStartEndShift = function () {
@@ -177,18 +170,18 @@ window.app.andoninteractiveUI = (function ($) {
                 components: {
                    'timer': {
                        props: ['timer', 'endshifttime'],
-                       template: '<span>{{timeValue}}{{test}}</span>',
+                       template: '<span>{{timeValue}}</span>',
                        data: function () {
                            var dateValueObject = {
 
-                               timeValue: moment().format("hh:mm:ss A"),
-                               test: this.endshifttime
+                               timeValue: moment().format("hh:mm:ss A")
+                               
 
                            };
 
                            var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
                            var endshifttime = this.endshifttime;
-                           if (endshifttime == undefined || endshifttime == null) {
+                           if (endshifttime == undefined) {
                                setInterval(function () {
                                    newDate = new Date();
 
