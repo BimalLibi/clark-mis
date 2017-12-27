@@ -47,13 +47,20 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
             //
             _list.Add(value);
         }
+        public static void AddList(List<StaticAndOnBulbDTO> value)
+        {
+            //
+            // Record this value in the list.
+            //
+            _list = value;
+        }
         public static void Edit(StaticAndOnBulbDTO value)
         {
             StaticAndOnBulbDTO obj = null;
 
             foreach (var element in _list)
             {
-                if (element.StationId == value.StationId && element.IssueLevelId == value.IssueLevelId)
+                if (element.StationId == value.StationId)
                 {
                     obj = element;
                     break;

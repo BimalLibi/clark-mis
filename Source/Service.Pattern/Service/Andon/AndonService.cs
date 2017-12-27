@@ -59,11 +59,11 @@ namespace Service.Pattern.Service
         #region Sation
         public List<LocationMapDTO> GetAllAndOnStation()
         {
-            var color = _andOnColorRepository.GetAllQueryable().Where(s => s.IssueLevelName == "Green").FirstOrDefault();
+            var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
-            var station = (from q in _andOnStationRepository.GetAllQueryable()
-                           join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
+            var station = (from q in _andOnStationRepository.TableAsNoTracking
+                           join s in _andOnStationStatusRepository.TableAsNoTracking on q.Id equals s.AndOnStationId
                             into a
                            from b in a.DefaultIfEmpty()
                            select new AndOnDTO()
@@ -80,7 +80,7 @@ namespace Service.Pattern.Service
                                IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
                                ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
                            }).ToList();
-            var maxStationDate = _andOnEventRepository.GetAllQueryable().GroupBy(L => new { StationId = L.AndOnStationId }).Select(g => new
+            var maxStationDate = _andOnEventRepository.TableAsNoTracking.GroupBy(L => new { StationId = L.AndOnStationId }).Select(g => new
             {
                 StationId = g.Key.StationId,
                 IssueDateMax = g.Max(s => s.IssueStartTime)
@@ -123,7 +123,7 @@ namespace Service.Pattern.Service
             //    station.IssueStartTime = station.IssueStartTime == DateTime.MinValue ? DateTime.MinValue : this.GetLatestIssueStartTime(station.AndOnStationId);
             //}
 
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
+            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
@@ -144,7 +144,7 @@ namespace Service.Pattern.Service
         }).ToList();
 
 
-            var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
+            var locations = _andOnLocationRepository.TableAsNoTracking.Where(q => q.IsActive == true).ToList();
             List<LocationMapDTO> locationMapList = new List<LocationMapDTO>();
             var endShiftTime = this.GetEndShiftTime();
             foreach (var lL in locations)

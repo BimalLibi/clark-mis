@@ -56,7 +56,6 @@ namespace ManufacturingInformationSystem.UI
             try
             {
                 ApplicationDBContext db = new ApplicationDBContext();
-                var andOnStationbulbData = db.AndOnStationBulb.ToList();
                 bool isStartShift = true;
                 var eventShift = db.MISShiftEvent.Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
                 if (eventShift == null)
@@ -64,49 +63,71 @@ namespace ManufacturingInformationSystem.UI
                     var previousDaysEvent = db.MISShiftEvent.Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
                     if (previousDaysEvent != null)
                     {
-                        isStartShift = true;
+                        isStartShift = false;
                     }
                     else
                     {
-                        isStartShift = false;
+                        isStartShift = true;
                     }
                 }
                 else
                 {
                     if (eventShift.EndDate != null)
                     {
-                        isStartShift = true;
+                        isStartShift = false;
                     }
                     else
                     {
-                        isStartShift = false;
+                        isStartShift = true;
                     }
                 }
-                foreach (var stationData in andOnStationbulbData)
+
+                var data = (from q in db.AndOnStationStatus
+                            join r in db.AndOnStationBulb on q.AndOnStationId equals r.AndOnStationId
+                            join i in db.AndOnIssueLevel on q.AndOnIssueLevelId equals i.Id
+                            select new StaticAndOnBulbDTO()
+                            {
+                                IP = r.IP,
+                                UserName = r.UserName,
+                                BulbId = r.BulbId,
+                                sat = i.Saturation,
+                                bri = i.Brightness,
+                                hue = i.Hue,
+                                Color = i.Color,
+                                StationId = q.AndOnStationId,
+                                IssueLevelId = q.AndOnIssueLevelId
+                            }).ToList();
+
+                foreach(var item in data)
                 {
-                    var currentIssueLevel = db.AndOnStationStatus.Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault();
-                    if (currentIssueLevel != null)
-                    {
-                        var currentIssueLevelId = currentIssueLevel.AndOnIssueLevelId;
-                        var issuelevel = db.AndOnIssueLevel.Where(x => x.Id == currentIssueLevelId).FirstOrDefault();
-                        var data = new StaticAndOnBulbDTO()
-                        {
-                            IP = stationData.IP,
-                            UserName = stationData.UserName,
-                            BulbId = stationData.BulbId,
-                            sat = issuelevel.Saturation,
-                            bri = issuelevel.Brightness,
-                            hue = issuelevel.Hue,
-                            Color = issuelevel.Color,
-                            on = isStartShift,
-                            StationId = stationData.Id,
-                            IssueLevelId = currentIssueLevelId
-                        };
-                        StaticAndOnBulbList.Add(data);
-                    }
+                    item.on = isStartShift;
+                    StaticAndOnBulbList.Add(item);
                 }
+                //foreach (var stationData in andOnStationbulbData)
+                //{
+                //    var currentIssueLevel = db.AndOnStationStatus.Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault();
+                //    if (currentIssueLevel != null)
+                //    {
+                //        var currentIssueLevelId = currentIssueLevel.AndOnIssueLevelId;
+                //        var issuelevel = db.AndOnIssueLevel.Where(x => x.Id == currentIssueLevelId).FirstOrDefault();
+                //        var data = new StaticAndOnBulbDTO()
+                //        {
+                //            IP = stationData.IP,
+                //            UserName = stationData.UserName,
+                //            BulbId = stationData.BulbId,
+                //            sat = issuelevel.Saturation,
+                //            bri = issuelevel.Brightness,
+                //            hue = issuelevel.Hue,
+                //            Color = issuelevel.Color,
+                //            on = isStartShift,
+                //            StationId = stationData.Id,
+                //            IssueLevelId = currentIssueLevelId
+                //        };
+
+                //    }
+                //}
             }
-            catch(Exception e)
+            catch (Exception e)
             {
 
             }

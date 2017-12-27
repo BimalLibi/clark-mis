@@ -213,6 +213,7 @@ namespace Service.Pattern.Service
         {
             try
             {
+                var list = StaticAndOnBulbList.GetStaticAndOnBulbList();
                 foreach (var data in StaticAndOnBulbList.GetStaticAndOnBulbList())
                 {
                     var param = new ColorParam();
