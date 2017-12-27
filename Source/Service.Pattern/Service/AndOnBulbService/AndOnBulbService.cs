@@ -52,7 +52,7 @@ namespace Service.Pattern.Service
                         bri = issuelevel.Brightness,
                         hue = issuelevel.Hue,
                         Color = issuelevel.Color,
-                        on = true,
+                        on = action == BulbAction.TurnOn ? true : false,
                         StationId = StationId,
                         IssueLevelId = IssueLevelId
                     };
@@ -130,7 +130,7 @@ namespace Service.Pattern.Service
                     param.on = true;
                 }
 
-                if (data.ColorInfo.Color.ToLower() != "green")
+                if (data.ColorInfo.Color.ToLower() != "green" && param.on)
                 {
                     param.alert = "lselect";
                 }
@@ -170,7 +170,7 @@ namespace Service.Pattern.Service
                         param.on = true;
                     }
 
-                    if (data.ColorInfo.Color.ToLower() != "green")
+                    if (data.ColorInfo.Color.ToLower() != "green" && param.on)
                     {
                         param.alert = "lselect";
                     }
@@ -222,7 +222,7 @@ namespace Service.Pattern.Service
                     param.sat = data.sat;
                     param.on = data.on;
 
-                    if (data.Color.ToLower() != "green")
+                    if (data.Color.ToLower() != "green" && param.on)
                     {
                         param.alert = "lselect";
                     }
