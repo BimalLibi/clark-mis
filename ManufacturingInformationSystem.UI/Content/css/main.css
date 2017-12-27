@@ -967,7 +967,8 @@ message-box .mb-container {
 
 
 /* Start High Charts */
-#andonReportChart svg text {
+#andonReportChart svg text,
+#andonReportChart1 svg text {
     font-family: "Roboto", sans-serif;
 }
 #andonReportChart .highcharts-container  {
@@ -975,7 +976,10 @@ message-box .mb-container {
 }
 #andonReportChart .highcharts-title,
 #andonReportChart .highcharts-axis-title,
-#andonReportChart .highcharts-axis-labels text {
+#andonReportChart .highcharts-axis-labels text,
+#andonReportChart1 .highcharts-title,
+#andonReportChart1 .highcharts-axis-title,
+#andonReportChart1 .highcharts-axis-labels text {
     font-weight: bold;
     fill: #2d3945!important;
 }
