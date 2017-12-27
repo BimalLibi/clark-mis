@@ -189,7 +189,7 @@ namespace Service.Pattern.Service
             var result = eventList.Select(s => new AndOnEventDTO()
                 {
                     AndOnStation=s.AndOnStation.Code,
-                    AndOnCategory=s.AndOnCategory.Name,
+                    AndOnCategory=s.AndOnCategory == null ? string.Empty : s.AndOnCategory.Name,
                     AndOnIssueLevel=s.AndOnIssueLevel.Color,
                     IssueStartTime=s.IssueEndTime,
                     IssueEndTime=s.IssueEndTime,

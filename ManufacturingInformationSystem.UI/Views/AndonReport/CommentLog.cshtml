@@ -1,18 +1,16 @@
 ﻿@model IEnumerable<ManufacturingInformationSystem.Entities.DTOModel.AndOnEventDTO>
 @{
     Layout = null;
-    var data = Model;
-
 }
-@functions {
-}
-@if (data.Count() < 1)
+@if (Model.Count() == 0)
 {
     <div class="alert alert-info" role="alert">
         <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">×</span><span class="sr-only">Close</span></button>
         <strong>No data available</strong>
     </div>
 }
+else
+{
 <div class="table-responsive">
         <table class="table table-striped datatable_simples dataTable no-footer report-table">
             <thead>
@@ -26,10 +24,6 @@
                 </tr>
             </thead>
             <tbody>
-
-
-
-
                 @foreach (var cmtLog in Model)
                 {
                     <tr>
@@ -54,27 +48,7 @@
                        
                     </tr>
                 }
-
-
-
-
-
-                @*<tr>
-
-                        <th >2017/5/2</th>
-                        <th class="text-center">Paint</th>
-                        <th class="text-center">1</th>
-                        <th>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
-                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
-                    </tr>
-                    <tr>
-                        <th class="text-center">HV2</th>
-                        <th class="text-center">2017/5/2</th>
-                        <th class="text-center">Paint</th>
-                        <th class="text-center">1</th>
-                        <th>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</th>
-                        <th class="text-center"><button class="btn btn-primary"><i class="fa fa-pencil" aria-hidden="true"></i> Edit</button></th>
-                    </tr>*@
             </tbody>
         </table>
     </div>
+}
