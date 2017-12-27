@@ -1,7 +1,7 @@
 ﻿using ManufacturingInformationSystem.Data;
 using ManufacturingInformationSystem.UI.App_Start;
 using Quartz;
-using Service.Pattern.Service.AndOnBulbService;
+using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
