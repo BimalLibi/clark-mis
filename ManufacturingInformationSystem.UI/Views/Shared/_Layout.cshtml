@@ -306,47 +306,50 @@
         $(document).ready(function () {
             $('.page-content').css('min-height', $(window).height());
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
-
-            if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
+            debugger;
+            if (window.location.href.toString().toLowerCase().indexOf('home') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#dashboard').closest('li').addClass('active')
             }
             else
-            if (window.location.href.indexOf('UserManagement').toString().toLowerCase() != -1) {
+                if (window.location.href.toString().toLowerCase().indexOf('usermanagement') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#usermanagement').closest('li').addClass('active')
             }
-            else if (window.location.href.indexOf('Truck').toString().toLowerCase() != -1) {
+            else if (window.location.href.toString().toLowerCase().indexOf('truck') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#truck').closest('li').addClass('active')
 
             }
-            else if (window.location.href.indexOf('AndonReport').toString().toLowerCase() != -1) {
+            else if (window.location.href.toString().toLowerCase().indexOf('andonreport') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active');
                 $('#andonReport').addClass('active');
 
             }
-            else if (window.location.href.indexOf('AndonStationBulb').toString().toLowerCase() != -1) {
+            else if (window.location.href.toString().toLowerCase().indexOf('andonstationbulb') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active');
                 $('#andonStationBulb').addClass('active');
             }
-            else if (window.location.href.indexOf('Station Management').toString().toLowerCase() != -1 ) {
+            else if (window.location.href.toString().toLowerCase().indexOf('station') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#stationMgmt').closest('li').addClass('active')
             }
-           else if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
+            else if (window.location.href.toString().toLowerCase().indexOf('importprocesssheet') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#importProcess').addClass('active')
 
             }
-
-           else if (window.location.href.indexOf('ProjectSheet').toString().toLowerCase() != -1) {
+            else if (window.location.href.toString().toLowerCase().indexOf("syncfrombaan") != -1) {
+                $('#sidebar-menu>ul li').removeClass('active')
+                $('#syncfrombaan').addClass('active')
+            }
+            else if (window.location.href.toString().toLowerCase().indexOf('projectsheet') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#projectSheet').addClass('active')
 
             }
 
-           else if (window.location.href.indexOf('ChangePassword').toString().toLowerCase() != -1 ) {
+            else if (window.location.href.toString().toLowerCase().indexOf('changepassword') != -1) {
 
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#changePassword').closest('li').addClass('active')
