@@ -280,6 +280,7 @@ namespace Service.Pattern.Service.AndonStationBulb
             {
                 _andOnStationbulbRepository.Delete(id);
                 ok.Output = _unitOfWork.Commit();
+                StaticAndOnBulbList.RemoveById(id);
                 return ok;
             }
             catch (DbUpdateException ex)

@@ -91,6 +91,20 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
             }
             _list.Remove(obj);
         }
+        public static void RemoveById(Guid StationId)
+        {
+            StaticAndOnBulbDTO obj = null;
+
+            foreach (var element in _list)
+            {
+                if (element.StationId == StationId)
+                {
+                    obj = element;
+                    break;
+                }
+            }
+            _list.Remove(obj);
+        }
     }
     public class BulbInfo
     {
