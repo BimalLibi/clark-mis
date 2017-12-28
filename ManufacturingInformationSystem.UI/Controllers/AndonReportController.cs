@@ -81,32 +81,32 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var stationIdList = item.StationList.Select(q => q.Id).ToList();
                 if (item.StationList.Count() > 1)
                 {
-                foreach (var station in item.StationList)
-                {
-                    rowsData = new List<String>();
-                    stationCode = station.Code;
-                    foreach (var cat in result.CategoryList)
+                    foreach (var station in item.StationList)
                     {
-                        var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
-                        if (reportData.Any())
+                        rowsData = new List<String>();
+                        stationCode = station.Code;
+                        foreach (var cat in result.CategoryList)
                         {
-                            var eventReport = reportData.FirstOrDefault();
-                            var duration = eventReport.Duration;
-                            //var hour = duration / (60 * 60);
-                            //var min = (duration / 60) % 60;
-                            //double sec = duration % 60;
-                            rowsData.Add(eventReport.Count.ToString());
-                            rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
-                            //rowsData.Add((hour+ ":" + min + ":" + Math.Round(sec).ToString("##")));
+                            var reportData = data.Where(q => q.StationId == station.Id && q.CategoryId == cat.Id);
+                            if (reportData.Any())
+                            {
+                                var eventReport = reportData.FirstOrDefault();
+                                var duration = eventReport.Duration;
+                                //var hour = duration / (60 * 60);
+                                //var min = (duration / 60) % 60;
+                                //double sec = duration % 60;
+                                rowsData.Add(eventReport.Count.ToString());
+                                rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
+                                //rowsData.Add((hour+ ":" + min + ":" + Math.Round(sec).ToString("##")));
+                            }
+                            else
+                            {
+                                rowsData.Add("");
+                                rowsData.Add("");
+                            }
                         }
-                        else
-                        {
-                            rowsData.Add("");
-                            rowsData.Add("");
-                        }
+                        products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
                     }
-                    products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
-                }
                 }
                 string locationName = item.LocationName + " Total";
                 rowsData = new List<String>();
@@ -149,7 +149,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             products.Rows.Add("Grand Total", rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
             var grid = new GridView();
-           
+
             grid.DataSource = products;
             grid.DataBind();
             grid.HeaderRow.Cells[0].RowSpan = 2;
@@ -190,8 +190,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         public ActionResult AndonReportCommentLog(jQueryDataTableParamModel param, DateTime fromDate, DateTime toDate, Guid? issueLevelId, Guid? categoryId)
         {
-          
-           var result = _andOnReportService.GetAllCommentLogEvent(fromDate, toDate, issueLevelId, categoryId);
+
+            var result = _andOnReportService.GetAllCommentLogEvent(fromDate, toDate, issueLevelId, categoryId);
             IQueryable<AndOnEventDTO> filteredEventList;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
@@ -249,20 +249,32 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = _andOnReportService.GetAllCommentLogEvent(startDate, endDate, issueLevel, category);
             var grid = new GridView();
 
-            grid.DataSource = result.Select(q => new {
-                AndonIssueLevel = q.AndOnIssueLevel,
-                AndonCategory = q.AndOnCategory,
+            var list = result.Select(q => new
+            {
+                AndonStation = q.AndOnStation,
                 IssueStartTime = q.IssueStartTime,
                 IssueEndTime = q.IssueEndTime,
-                Comment = q.Comments,
-                AndonStation = q.AndOnStation
+                AndonCategory = q.AndOnCategory,
+                AndonIssueLevel = q.AndOnIssueLevel,
+                Comment = q.Comments
             }).ToList();
+            var products = new System.Data.DataTable("AndOnCommentLogReport");
+            products.Columns.Add("Station");
+            products.Columns.Add("Issue Start date");
+            products.Columns.Add("Issue End date");
+            products.Columns.Add("Category");
+            products.Columns.Add("Issue Level");
+            products.Columns.Add("Comment");
+            foreach(var item in result)
+            {
+                products.Rows.Add(item.AndOnStation, item.IssueStartTime, item.IssueEndTime, item.AndOnCategory, item.AndOnIssueLevel, item.Comments);
+            }
+            grid.DataSource = products;
             grid.DataBind();
             Response.ClearContent();
             Response.Buffer = true;
             Response.AddHeader("content-disposition", "attachment; filename=AndOnCommentLogReport.xls");
             Response.ContentType = "application/ms-excel";
-
             Response.Charset = "";
             StringWriter sw = new StringWriter();
             HtmlTextWriter htw = new HtmlTextWriter(sw);
@@ -283,6 +295,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //return View("CommentLog", result);
             return Json(new { success = true, data = result.Message }, JsonRequestBehavior.AllowGet);
         }
-        
+
     }
 }

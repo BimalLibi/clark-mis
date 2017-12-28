@@ -373,7 +373,7 @@ window.app.andonreport = (function ($) {
                 }
             },
             title: {
-                text: 'DownTime Report'
+                text: 'Downtime Report'
             },
             xAxis: {
                 type: 'category'
@@ -381,7 +381,7 @@ window.app.andonreport = (function ($) {
             },
             yAxis: {
                 title: {
-                    text: 'Total DownTime (minutes)'
+                    text: 'Total Downtime (minutes)'
                 }
 
             },
