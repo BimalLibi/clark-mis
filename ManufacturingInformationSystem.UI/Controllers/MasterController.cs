@@ -2,6 +2,8 @@
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
+using Quartz;
+using Quartz.Impl;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
@@ -46,6 +48,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var action = isBulbOn == true ? BulbAction.TurnOn : BulbAction.TurnOff;
             var response = _andOnBulbService.TurnOffOnAllBulb(action);
+            if(response)
+            {
+                if (!isBulbOn)
+                {
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+
+                }
+                else if(isBulbOn)
+                {
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                }
+            }
             return Json(new { success = response, message = action }, JsonRequestBehavior.AllowGet);
         }
     }

@@ -103,29 +103,6 @@ namespace ManufacturingInformationSystem.UI
                     item.on = isStartShift;
                     StaticAndOnBulbList.Add(item);
                 }
-                //foreach (var stationData in andOnStationbulbData)
-                //{
-                //    var currentIssueLevel = db.AndOnStationStatus.Where(x => x.AndOnStationId == stationData.AndOnStationId).FirstOrDefault();
-                //    if (currentIssueLevel != null)
-                //    {
-                //        var currentIssueLevelId = currentIssueLevel.AndOnIssueLevelId;
-                //        var issuelevel = db.AndOnIssueLevel.Where(x => x.Id == currentIssueLevelId).FirstOrDefault();
-                //        var data = new StaticAndOnBulbDTO()
-                //        {
-                //            IP = stationData.IP,
-                //            UserName = stationData.UserName,
-                //            BulbId = stationData.BulbId,
-                //            sat = issuelevel.Saturation,
-                //            bri = issuelevel.Brightness,
-                //            hue = issuelevel.Hue,
-                //            Color = issuelevel.Color,
-                //            on = isStartShift,
-                //            StationId = stationData.Id,
-                //            IssueLevelId = currentIssueLevelId
-                //        };
-
-                //    }
-                //}
             }
             catch (Exception e)
             {
