@@ -148,7 +148,6 @@ window.app.Station = (function ($) {
     },
     fnSyncBulb = function (e)
     {
-        debugger;
         swal({
             text: "Are you sure you want to synchronize the andon status",
             showCancelButton: true,
