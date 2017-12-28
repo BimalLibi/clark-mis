@@ -54,6 +54,14 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
             //
             _list = value;
         }
+        public static void RemoveList()
+        {
+            //
+            // Remove list.
+            var list = new List<StaticAndOnBulbDTO>();
+            //
+            _list = list;
+        }
         public static void Edit(StaticAndOnBulbDTO value)
         {
             StaticAndOnBulbDTO obj = null;

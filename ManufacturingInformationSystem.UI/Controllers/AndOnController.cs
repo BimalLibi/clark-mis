@@ -3,6 +3,8 @@ using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
+using Quartz;
+using Quartz.Impl;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
@@ -97,10 +99,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if(isStartShift)
                 {
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
                 }
                 else
                 {
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.PauseJob(new JobKey("bulbtriggerjob"));
                 }
             }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
