@@ -1195,6 +1195,7 @@
     <Content Include="Content\css\scan.css" />
     <Content Include="Content\css\sidemenu-theme.css" />
     <Content Include="Content\datetimepicker.css" />
+    <Content Include="Content\default.mp3" />
     <Content Include="Content\fancybox\blank.gif" />
     <Content Include="Content\fancybox\fancybox_buttons.png" />
     <Content Include="Content\fancybox\fancybox_loading%402x.gif" />
