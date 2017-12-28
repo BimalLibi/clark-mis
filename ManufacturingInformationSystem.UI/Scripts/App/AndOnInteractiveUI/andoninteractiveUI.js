@@ -13,7 +13,7 @@ window.app.andoninteractiveUI = (function ($) {
     var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
     var forGreen = "";
-   
+    var audioUrl = $("#AudioURL").val();
     $.extend(ticker.client, {
         AandonColorForIneractiveUI: function (valueForSignalr) {
             console.log(valueForSignalr)
@@ -90,64 +90,35 @@ window.app.andoninteractiveUI = (function ($) {
         //initEvent();
     },
   
-    initUI = function () {
-        //fnGetDataForBlink();
-        //fnStartEndShift();
-       
+    initUI = function () {       
         loadLocationMapData();
         fnGetLocaionMap();
+        setInterval(function () {
+            fnCheckActiveStatus();
+        }, 300000);
     },
- 
- //fnStartEndShift = function () {
-    
-    
- //    swal({
- //        text: textMessage,
- //        showCancelButton: true,
- //        confirmButtonClass: "btn-danger",
- //        confirmButtonText: 'Yes',
- //        cancelButtonText: 'No'
- //    }).then(function (isConfirm) {
- //        if (isConfirm) {
- //            $.ajax({
- //                type: 'POST',
- //                url: '/AndOn/StartEndShift',
- //                data: JSON.stringify({ isStartShift: isStartShift }),
- //                contentType: "application/json;charset=utf-8"
- //            }).done(function (response1) {
- //                var response = response1.result;
- //                if (response.Output) {
- //                    if (response.Output) {
- //                        if (isStartShift) {
- //                            $(this).addClass("active");
- //                            swal({
- //                                text: "Shift started successfully",
- //                                showCancelButton: false,
- //                                confirmButtonClass: 'btn-danger waves-effect waves-light'
- //                            });
- //                        }
- //                        else {
- //                            $(this).removeClass("active");
- //                            swal({
- //                                text: "Shift ended successfully",
- //                                showCancelButton: false,
- //                                confirmButtonClass: 'btn-danger waves-effect waves-light'
- //                            });
- //                        }
- //                    }
- //                }
- //                else {
- //                    swal({
- //                        text: response.Message,
- //                        showCancelButton: false,
- //                        cancelButtonClass: 'btn-secondary waves-effect',
- //                        confirmButtonClass: 'btn-danger waves-effect waves-light'
- //                    });
- //                }
- //            });
- //        }
- //    });
- //},
+    fnCheckActiveStatus = function () {
+        $.ajax({
+            type: 'GET',
+            url: '/AndOnInteractiveUI/GetCheckActiveStationStatus'
+        }).done(function (response) {
+            if(response.data)
+            {
+                loadAudioFile();
+            }
+        });
+    },
+    loadAudioFile = function () {
+        var obj = document.createElement("audio");
+        obj.src = audioUrl;
+        obj.volume = 0.10;
+        obj.autoPlay = false;
+        obj.preLoad = true;
+
+        obj.play();
+        //$(".playSound").on("click tap", function () {
+        //});
+    },
     loadLocationMapData = function () {
         $.ajax({
             type: 'GET',
@@ -155,10 +126,6 @@ window.app.andoninteractiveUI = (function ($) {
         }).done(function (response) {
            
             locationData = response.aaData;
-            //if (check.length > 0) {
-            //    locationData = check;
-            //}
-            console.log(locationData);
             var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
             html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
@@ -186,15 +153,6 @@ window.app.andoninteractiveUI = (function ($) {
                                    newDate = new Date();
 
                                    newStamp = newDate.getTime();
-                                   //if (newStamp > time)
-                                   // {
-                                   //    var diff = Math.round((newStamp - time) / 1000);
-                                   //}
-                                   //else
-                                   //{
-
-                                   //    diff = Math.round((newStamp - forGreen) / 1000);
-                                   //}
                                    var diff = Math.round((newStamp - time) / 1000);
                                    var h = Math.floor(diff / (60 * 60));
                                    if (h < 10) {
@@ -261,40 +219,15 @@ window.app.andoninteractiveUI = (function ($) {
             })
         });
     },
-  
     fnGetLocaionMap = function () {
         $.get('/AndOn/AndOnLocationMap', function (response) {
             $('#andOnLocationMap').html('');
             $('#andOnLocationMap').html(response);
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            //swal({
-            //    text: message,
-            //    showCancelButton: true,
-            //    cancelButtonClass: 'btn-secondary waves-effect',
-            //    confirmButtonClass: 'btn-danger waves-effect waves-light'
-            //});
             return false;
         });
-    },
-
-    notification = function (message, type) {
-        if (type.toLowerCase() == "error") {
-            $('#error-box .mb-content').empty();
-            $('#error-box .mb-content').html(message);
-            $('#error-box').addClass('open');
-        } else if (type.toLowerCase() == "success") {
-            $('#success-box .mb-content').empty();
-            $('#success-box .mb-content').html(message);
-            $('#success-box').addClass('open');
-        } else if (type.toLowerCase() == "warning") {
-            $('#warning-box .mb-content').empty();
-            $('#warning-box .mb-content').html(message);
-            $('#warning-box').addClass('open');
-            $('#warning-box #btn-Ok');
-        }
     };
-
     return {
         onDocumentReady: onDocumentReady,
     };
