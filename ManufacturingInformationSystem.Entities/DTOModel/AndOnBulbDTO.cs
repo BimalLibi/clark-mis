@@ -14,7 +14,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     }
     public class StaticAndOnBulbDTO
     {
-        public string IP{get;set;}
+        public string IP { get; set; }
         public string UserName { get; set; }
         public string BulbId { get; set; }
         public string Color { get; set; }
@@ -38,72 +38,92 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         }
         public static List<StaticAndOnBulbDTO> GetStaticAndOnBulbList()
         {
-            return _list;
+            lock (_list)
+            {
+                return _list;
+            }
         }
         public static void Add(StaticAndOnBulbDTO value)
         {
             //
             // Record this value in the list.
             //
-            _list.Add(value);
+            lock (_list)
+            {
+                _list.Add(value);
+            }
         }
         public static void AddList(List<StaticAndOnBulbDTO> value)
         {
             //
             // Record this value in the list.
             //
-            _list = value;
+            lock (_list)
+            {
+                _list = value;
+            }
         }
         public static void RemoveList()
         {
             //
             // Remove list.
-            var list = new List<StaticAndOnBulbDTO>();
-            //
-            _list = list;
+            lock (_list)
+            {
+                var list = new List<StaticAndOnBulbDTO>();
+                _list = list;
+            }
         }
         public static void Edit(StaticAndOnBulbDTO value)
         {
-            StaticAndOnBulbDTO obj = null;
-
-            foreach (var element in _list)
+            lock (_list)
             {
-                if (element.StationId == value.StationId)
+                StaticAndOnBulbDTO obj = null;
+
+                foreach (var element in _list)
                 {
-                    obj = element;
-                    break;
+                    if (element.StationId == value.StationId)
+                    {
+                        obj = element;
+                        break;
+                    }
                 }
+                _list.Remove(obj);
+                _list.Add(value);
             }
-            _list.Remove(obj);
-            _list.Add(value);
         }
         public static void Remove(StaticAndOnBulbDTO value)
         {
-            StaticAndOnBulbDTO obj = null;
-
-            foreach (var element in _list)
+            lock (_list)
             {
-                if (element.StationId == value.StationId)
+                StaticAndOnBulbDTO obj = null;
+
+                foreach (var element in _list)
                 {
-                    obj = element;
-                    break;
+                    if (element.StationId == value.StationId)
+                    {
+                        obj = element;
+                        break;
+                    }
                 }
+                _list.Remove(obj);
             }
-            _list.Remove(obj);
         }
         public static void RemoveById(Guid StationId)
         {
-            StaticAndOnBulbDTO obj = null;
-
-            foreach (var element in _list)
+            lock (_list)
             {
-                if (element.StationId == StationId)
+                StaticAndOnBulbDTO obj = null;
+
+                foreach (var element in _list)
                 {
-                    obj = element;
-                    break;
+                    if (element.StationId == StationId)
+                    {
+                        obj = element;
+                        break;
+                    }
                 }
+                _list.Remove(obj);
             }
-            _list.Remove(obj);
         }
     }
     public class BulbInfo

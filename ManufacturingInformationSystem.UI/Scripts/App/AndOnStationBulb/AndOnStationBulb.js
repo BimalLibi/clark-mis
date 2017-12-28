@@ -16,6 +16,8 @@ window.app.Station = (function ($) {
         $(document).on('click', '.createStationBulb', fnCreate);
         $(document).on('click', '.btnStationBulbEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '#btn-sync-bulb', fnSyncBulb);
+        $(document).on('click', '.btn-on-off-bulb', fnOffBulb);
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
@@ -144,6 +146,85 @@ window.app.Station = (function ($) {
         tableStyles();
 
     },
+    fnSyncBulb = function (e)
+    {
+        debugger;
+        swal({
+            text: "Are you sure you want to synchronize the andon status",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                $.ajax({
+                    type: 'GET',
+                    url: '/Master/SynchronizeBulb',
+                    contentType: "application/json;charset=utf-8"
+                }).done(function (response1) {
+                    var response = response1.success;
+                    if (response) {
+                        swal({
+                            text: "Successful",
+                            showCancelButton: false,
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
+                    }
+                    else {
+                        swal({
+                            text: "Unsuccessful",
+                            showCancelButton: false,
+                            cancelButtonClass: 'btn-secondary waves-effect',
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
+                    }
+                });
+            }
+        });
+    },
+    fnOffBulb = function (e) {
+        debugger;
+            e.preventDefault();
+            var isBulbOn = false;
+            var textMessage = "Are you sure you want to turn on all bulbs?";
+            if (!isBulbOn) {
+                textMessage = "Are you sure you want to turn off all bulbs?";
+            }
+            swal({
+                text: textMessage,
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No'
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    $.ajax({
+                        type: 'POST',
+                        url: '/Master/OnOffBulb',
+                        data: JSON.stringify({ isBulbOn: isBulbOn }),
+                        contentType: "application/json;charset=utf-8"
+                    }).done(function (response) {
+                        if (response.success) {
+                            $(this).addClass("active");
+                            if (isBulbOn) {
+                                swal({
+                                    text: "All bulbs are turned on successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
+                            }
+                            else {
+                                swal({
+                                    text: "All bulbs are turned off successfully",
+                                    showCancelButton: false,
+                                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                                });
+                            }
+                        }
+                    });
+                }
+            });
+        },
     fnCreate = function (e) {
         e.preventDefault();
         var url = "/AndOnStationBulb/Create";
