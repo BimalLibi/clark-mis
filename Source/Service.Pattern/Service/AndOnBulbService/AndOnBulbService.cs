@@ -193,6 +193,8 @@ namespace Service.Pattern.Service
                     param.hue = data.hue;
                     param.sat = data.sat;
                     param.on = data.on;
+                    var offBulb = new ColorParam();
+                    offBulb.on = false;
 
                     if (data.Color.ToLower() != "green" && param.on)
                     {
@@ -202,6 +204,8 @@ namespace Service.Pattern.Service
                     using (var client = new System.Net.WebClient())
                     {
                         byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                        byte[] myData1 = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(offBulb));
+                        var response1 = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData1);
                         var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
                     }
                 }
