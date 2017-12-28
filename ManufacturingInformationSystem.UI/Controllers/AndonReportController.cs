@@ -250,12 +250,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var grid = new GridView();
 
             grid.DataSource = result.Select(q => new {
-                AndOnIssueLevel = q.AndOnIssueLevel,
-                AndOnCategory = q.AndOnCategory,
+                AndonIssueLevel = q.AndOnIssueLevel,
+                AndonCategory = q.AndOnCategory,
                 IssueStartTime = q.IssueStartTime,
                 IssueEndTime = q.IssueEndTime,
                 Comment = q.Comments,
-                AndOnStatus = q.AndOnStation
+                AndonStation = q.AndOnStation
             }).ToList();
             grid.DataBind();
             Response.ClearContent();

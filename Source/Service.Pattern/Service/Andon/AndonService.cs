@@ -141,7 +141,7 @@ namespace Service.Pattern.Service
                 LocationName = g.Key.LocationName,
                 Count = g.Count(),
                 Duration = g.Sum(q => q.Duration ?? 0)
-        }).ToList();
+            }).ToList();
 
 
             var locations = _andOnLocationRepository.TableAsNoTracking.Where(q => q.IsActive == true).ToList();
@@ -159,7 +159,7 @@ namespace Service.Pattern.Service
                 data.EndShiftTime = endShiftTime;
                 locationMapList.Add(data);
             }
-           
+
             return locationMapList;
         }
 
@@ -175,12 +175,12 @@ namespace Service.Pattern.Service
                 latestData.LocationId = line.Id;
                 latestData.Location = line.AndOnLines;
                 var stationList = _andOnStationRepository.GetAllQueryable().Where(q => q.AndOnLocationId == line.Id).Select(q => q.Id).ToList();
-                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && (q.IsResolved != true) && (q.IsResolvedOnSameDay == null )).OrderByDescending(s => s.AndOnIssueLevel.IssueLevelOrder).FirstOrDefault();
+                var latestEvent = _andOnEventRepository.TableAsNoTracking.Where(q => stationList.Contains(q.AndOnStationId) && (q.IsResolved != true) && (q.IsResolvedOnSameDay == null)).OrderByDescending(s => s.AndOnIssueLevel.IssueLevelOrder).FirstOrDefault();
                 if (latestEvent == null || latestEvent.AndOnIssueLevel.Color == "Green")
                 {
                     latestData.Color = "";
                 }
-              
+
                 else
                 {
                     latestData.Color = "blink" + latestEvent.AndOnIssueLevel.Color;
@@ -245,7 +245,7 @@ namespace Service.Pattern.Service
             seconds = seconds % 3600;
 
             var minutes = Convert.ToInt64(seconds / 60).ToString();
-            if(minutes.Length<2)
+            if (minutes.Length < 2)
             {
                 minutes = "0" + minutes;
             }
@@ -274,13 +274,13 @@ namespace Service.Pattern.Service
         {
             var result = new AndOnDTO();
             var data = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == id && (q.IsResolved == false || q.IsResolved == null) && q.IssueEndTime == null).OrderByDescending(q => q.IssueStartTime).FirstOrDefault();
-            if(data != null)
+            if (data != null)
             {
                 result.AndOnCategoryId = data.AndOnCategoryId;
                 result.AndOnIssueLevelId = data.AndOnIssueLevelId;
                 result.Comment = data.Comments;
-    }
-   
+            }
+
             return result;
         }
         public DateTime? GetEndShiftTime()
@@ -302,6 +302,12 @@ namespace Service.Pattern.Service
             {
                 return eventShift.EndDate;
             }
+        }
+
+        public bool GetActiveStationStatus()
+        {
+            return _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today)
+                            && q.IssueEndTime == null).Any();
         }
     }
 }

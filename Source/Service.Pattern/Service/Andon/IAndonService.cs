@@ -17,6 +17,7 @@ namespace Service.Pattern.Service
         AndOnDTO GetLatestStationStatus(Guid id);
 
         DateTime? GetEndShiftTime();
+        bool GetActiveStationStatus();
         //string TimeFormat(Int64 timeelapsed);
 
     }

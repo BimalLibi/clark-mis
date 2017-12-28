@@ -44,12 +44,17 @@ window.app.andonreport = (function ($) {
         //        $('.report-tab .panel-heading.shadow-header').removeClass('fixed-top');
         //    }
         //});
+        $(document).on("click", ".tab-report", function (e) {
+            e.preventDefault();
+            if ($(this).attr("data-attr") == "CommentLogReport")
+            {
+                refreshGridCommentLog();
+            }
+        });
     },
     initUI = function () {
         fnAndOnReport();
         fnShowReport();
-        //fnAndOnReportCommentLog();
-        refreshGridCommentLog();
         $("#btnSearch").on("click", function (e) {
             e.preventDefault();
             fnAndOnReport();
@@ -71,6 +76,7 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             fnAndOnReportCommentLogExport();
         });
+        $("#btnSearchCommentLog").trigger("click");
     },
 
 
@@ -179,7 +185,11 @@ window.app.andonreport = (function ($) {
             return false;
         });
     },
-
+    
+    fnreport = function(evt, name)
+    {
+        alert(name);
+    },
     refreshGridCommentLog = function () {
         var fromDate = $('#fromDateCategory').val();
         var toDate = $('#toDateCategory').val();

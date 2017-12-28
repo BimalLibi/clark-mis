@@ -41,5 +41,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             return View("Index");
         }
+
+        public JsonResult GetCheckActiveStationStatus()
+        {
+            bool result = _andOnService.GetActiveStationStatus();
+            return Json(new { data = result }, JsonRequestBehavior.AllowGet);
+        }
     }
 }
