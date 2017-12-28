@@ -285,10 +285,10 @@ namespace Service.Pattern.Service
         }
         public DateTime? GetEndShiftTime()
         {
-            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
+            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Today)).FirstOrDefault();
             if (eventShift == null)
             {
-                var previousDaysEvent = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
+                var previousDaysEvent = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Today) && q.EndDate == null).OrderByDescending(q => q.Date).FirstOrDefault();
                 if (previousDaysEvent != null)
                 {
                     return previousDaysEvent.EndDate;

@@ -306,6 +306,7 @@
         $(document).ready(function () {
             $('.page-content').css('min-height', $(window).height());
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
+
             if (window.location.href.indexOf('Home').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#dashboard').closest('li').addClass('active')
@@ -325,16 +326,14 @@
                 $('#andonReport').addClass('active');
 
             }
-            else if (window.location.href.indexOf('AndonStationBulb').toString().toLowerCase() != -1) {
+            else if (window.location.href.indexOf('AndStationBulb').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active');
                 $('#andonStationBulb').addClass('active');
             }
-            else if (window.location.href.indexOf('Station').toString().toLowerCase() != -1 ) {
+            else if (window.location.href.indexOf('Station Management').toString().toLowerCase() != -1 ) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#stationMgmt').closest('li').addClass('active')
-
             }
-
            else if (window.location.href.indexOf('ImportProcessSheet').toString().toLowerCase() != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#importProcess').addClass('active')

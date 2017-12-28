@@ -94,9 +94,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = _commonService.StartEndShift(isStartShift);
             notificationService.EndShiftTime(result.srEndShiftTime);
             notificationService.EndShiftTimeInteractiveUI(isStartShift);
-            if(result.Output)
+            if (result.Output)
             {
-                if(isStartShift)
+                if (isStartShift)
                 {
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
@@ -111,6 +111,5 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
-
     }
 }

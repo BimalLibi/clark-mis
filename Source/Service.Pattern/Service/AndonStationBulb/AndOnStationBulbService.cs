@@ -150,23 +150,26 @@ namespace Service.Pattern.Service.AndonStationBulb
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Station bulb Successfully Created";
                     var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
-                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
-                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
-                    var isStartShift = _commonService.IsStartShift();
-                    var staticData = new StaticAndOnBulbDTO()
+                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
+                    if (currentIssueLevel != null)
                     {
-                        IP = andOnStationbulbData.IP,
-                        UserName = andOnStationbulbData.UserName,
-                        BulbId = andOnStationbulbData.BulbId,
-                        sat = issuelevel.Saturation,
-                        bri = issuelevel.Brightness,
-                        hue = issuelevel.Hue,
-                        Color = issuelevel.Color,
-                        on = !isStartShift,
-                        StationId = entity.AndOnStationId,
-                        IssueLevelId = currentIssueLevel
-                    };
-                    StaticAndOnBulbList.Edit(staticData);
+                        var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel.AndOnIssueLevelId).FirstOrDefault();
+                        var isStartShift = _commonService.IsStartShift();
+                        var staticData = new StaticAndOnBulbDTO()
+                        {
+                            IP = andOnStationbulbData.IP,
+                            UserName = andOnStationbulbData.UserName,
+                            BulbId = andOnStationbulbData.BulbId,
+                            sat = issuelevel.Saturation,
+                            bri = issuelevel.Brightness,
+                            hue = issuelevel.Hue,
+                            Color = issuelevel.Color,
+                            on = isStartShift,
+                            StationId = entity.AndOnStationId,
+                            IssueLevelId = currentIssueLevel.AndOnIssueLevelId
+                        };
+                        StaticAndOnBulbList.Edit(staticData);
+                    }
                 }
 
                 return result;
@@ -203,23 +206,28 @@ namespace Service.Pattern.Service.AndonStationBulb
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Station bulb Successfully Updated";
                     var andOnStationbulbData = _andOnStationbulbRepository.TableAsNoTracking.Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
-                    var currentIssueLevel = _andOnStationStatusRepository.GetAllQueryable().Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault().AndOnIssueLevelId;
-                    var issuelevel = _andOnColorRepository.GetAllQueryable().Where(x => x.Id == currentIssueLevel).FirstOrDefault();
-                    var isStartShift = _commonService.IsStartShift();
-                    var staticData = new StaticAndOnBulbDTO()
+                    var currentIssueLevel = _andOnStationStatusRepository.TableAsNoTracking.Where(x => x.AndOnStationId == entity.AndOnStationId).FirstOrDefault();
+                   
+
+                    if (currentIssueLevel != null)
                     {
-                        IP = andOnStationbulbData.IP,
-                        UserName = andOnStationbulbData.UserName,
-                        BulbId = andOnStationbulbData.BulbId,
-                        sat = issuelevel.Saturation,
-                        bri = issuelevel.Brightness,
-                        hue = issuelevel.Hue,
-                        Color = issuelevel.Color,
-                        on = !isStartShift,
-                        StationId = entity.AndOnStationId,
-                        IssueLevelId = currentIssueLevel
-                    };
-                    StaticAndOnBulbList.Edit(staticData);
+                        var issuelevel = _andOnColorRepository.TableAsNoTracking.Where(x => x.Id == currentIssueLevel.AndOnIssueLevelId).FirstOrDefault();
+                        var isStartShift = _commonService.IsStartShift();
+                        var staticData = new StaticAndOnBulbDTO()
+                        {
+                            IP = andOnStationbulbData.IP,
+                            UserName = andOnStationbulbData.UserName,
+                            BulbId = andOnStationbulbData.BulbId,
+                            sat = issuelevel.Saturation,
+                            bri = issuelevel.Brightness,
+                            hue = issuelevel.Hue,
+                            Color = issuelevel.Color,
+                            on = isStartShift,
+                            StationId = entity.AndOnStationId,
+                            IssueLevelId = issuelevel.Id
+                        };
+                        StaticAndOnBulbList.Edit(staticData);
+                    }
                 }
 
                 return result;

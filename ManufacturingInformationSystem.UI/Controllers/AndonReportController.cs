@@ -228,19 +228,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var data = displayedUserList.Select(c => new
             {
-                c.Id,
-                c.AndOnCategory,
-                c.AndOnStation,
-                c.Comments,
-                IssueStartTime = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
-                
+                Id = c.Id,
+                AndOnCategory = c.AndOnCategory,
+                AndOnStation = c.AndOnStation,
+                Comments = c.Comments,
+                IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
+                AndOnIssueLevel = c.AndOnIssueLevel
             });
             return Json(new
             {
                 param.sEcho,
                 iTotalRecords = data.Count(),
                 iTotalDisplayRecords = filteredEventList.Count(),
-                aaData = result,
+                aaData = data,
             }, JsonRequestBehavior.AllowGet);
         }
 

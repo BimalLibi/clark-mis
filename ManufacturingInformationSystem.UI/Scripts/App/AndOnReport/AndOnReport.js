@@ -76,6 +76,9 @@ window.app.andonreport = (function ($) {
 
     fnEditCommentLog = function (id, comment) {
         //comment = 'test';
+        if (comment == " null") {
+            comment = "";
+        }
         swal({
             input: "textarea",
             text: "EDIT COMMENT LOG",
@@ -94,7 +97,8 @@ window.app.andonreport = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
-                fnAndOnReportCommentLog();
+                // fnAndOnReportCommentLog();
+                refreshGridCommentLog();
                 message = response.data;
 
                 buttonClass = response.success == true ? "btn-success" : "btn-danger";
@@ -195,7 +199,7 @@ window.app.andonreport = (function ($) {
                 aoData.push({ "name": "toDate", "value": toDate });
                 aoData.push({ "name": "issueLevelId", "value": issueLevelId });
                 aoData.push({ "name": "categoryId", "value": categoryId });
-               
+
             },
             "pagingType": "simple_numbers",
             "aoColumnDefs": [
@@ -212,7 +216,7 @@ window.app.andonreport = (function ($) {
                     "aTargets": [1]
                 },
                 {
-                    "mData": 'IssueStartTime',
+                    "mData": 'IssueStartTimeString',
                     "bSearchable": false,
                     "bSortable": false,
                     "aTargets": [2]
@@ -223,21 +227,27 @@ window.app.andonreport = (function ($) {
                     "bSortable": false,
                     "aTargets": [3]
                 },
+            {
+                "mData": 'AndOnIssueLevel',
+                "bSearchable": false,
+                "bSortable": false,
+                "aTargets": [4]
+            },
                  {
                      "mData": 'Comments',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [3]
+                     "aTargets": [5]
                  },
                 {
                     "mData": 'Id',
-                    "aTargets": [4],
+                    "aTargets": [6],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        var button = '<button class="btn btn-primary no-border btnUserEdit" data-moduleId="' + data + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        var button = '<button class="btn btn-primary no-border btnEditCommentLog"  data-id="' + data + '" data-comment=" ' + full.Comments + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
                         //button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
-                        button += '<button class="btn btn-success no-border btnUserSetPasscode" data-moduleId="' + data + '" title="Set Passcode"><i class="fa fa-pencil"></i>&nbsp Set Passcode</button> ';
+                        //button += '<button class="btn btn-success no-border btnUserSetPasscode" data-moduleId="' + data + '" title="Set Passcode"><i class="fa fa-pencil"></i>&nbsp Set Passcode</button> ';
                         return button;
                     }
                 }

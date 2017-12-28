@@ -225,11 +225,11 @@ namespace Service.Pattern
             }
             var issueTime = DateTime.Now;
 
-            var issuelevel = _andOnColorRepository.GetAllQueryable().OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
+            var issuelevel = _andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
-            var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
-            var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            var andOnStationStatus = _andOnStationStatusRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId);
+            var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if (andOnEvent == null)
             {
                 if (model.IssueLevelId == issuelevel.Id)
@@ -452,7 +452,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             var isUpdated = false;
-            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
+            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Today)).FirstOrDefault();
             if (eventShift == null)
             {
                 if (isStartShift)
@@ -603,8 +603,14 @@ namespace Service.Pattern
             result.Output = false;
             var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
+            var prodCategory = _andOnCategoryRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "prod").Select(q => q.Id).FirstOrDefault();
             foreach (var item in todaysPendingEvent)
             {
+                if(item.AndOnCategoryId == null)
+                {
+                    item.AndOnCategoryId = prodCategory;
+                }
+
                 item.IssueEndTime = DateTime.Now;
                 item.IsResolved = false;
                 item.IsResolvedOnSameDay = false;
@@ -630,25 +636,25 @@ namespace Service.Pattern
 
             if (eventShift == null)
             {
-                var previousDaysEvent = _MISShiftEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now)).OrderByDescending(q => q.StartDate).FirstOrDefault();
+                var previousDaysEvent = _MISShiftEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Today) && q.EndDate == null).OrderByDescending(q => q.Date).FirstOrDefault();
                 if (previousDaysEvent != null)
                 {
-                    return true;
+                    return false;
                 }
                 else
                 {
-                    return false;
+                    return true;
                 }
             }
             else
             {
                 if (eventShift.EndDate != null)
                 {
-                    return true;
+                    return false;
                 }
                 else
                 {
-                    return false;
+                    return true;
                 }
             }
         }
