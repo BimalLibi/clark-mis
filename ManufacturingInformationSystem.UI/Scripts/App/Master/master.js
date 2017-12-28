@@ -49,7 +49,8 @@ window.app.master = (function ($) {
             }
         });
     },
-    fnOnOffBulb = function () {
+    fnOnOffBulb = function (e) {
+        e.preventDefault();
         var isBulbOn = $('.btn-on-off-bulb').is(':checked');
         var textMessage = "Are you sure you want to turn on all bulbs?";
         if (!isBulbOn) {
