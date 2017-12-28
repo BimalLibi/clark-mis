@@ -256,13 +256,13 @@ namespace Service.Pattern.Service.AndonStationBulb
                 res.Message = "Bulb Id field is required";
                 return res;
             }
-            if (string.IsNullOrEmpty(entity.AndOnStationId.ToString()))
+            if (entity.AndOnStationId == Guid.Empty)
             {
                 res.Output = false;
                 res.Message = "Station field is required";
                 return res;
             }
-            if (string.IsNullOrEmpty(entity.UserName.ToString()))
+            if (string.IsNullOrEmpty(entity.UserName))
             {
                 res.Output = false;
                 res.Message = "User Name field is required";
