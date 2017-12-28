@@ -1,7 +1,7 @@
 ﻿@model bool
 @{
     Layout = null;
-    var classStartEndShift = Model == true ? "btn-volume" : "btn-volume active";
+    var classStartEndShift = Model == true ? "btn-volume  active" : "btn-volume";
 }
 @Html.Hidden("IsShiftStart", classStartEndShift)
 <div class="location-wrapper" id="app">

@@ -36,14 +36,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._andOnBulbService = andOnBulbService;
         }
 
+        [Route("NonUI")]
         public ActionResult Index()
         {
-            //var issueLevel = _commonService.GetAllAndOnColor().Where(q => q.IssueLevelOrder != 1).OrderBy(q => q.IssueLevelName).ToList();
-            //ViewBag.IssueLevel = new SelectList(issueLevel, "Id", "IssueLevelName");
-            //var category = _commonService.GetAllAndOnCategories().Where(q => q.IsActive == true).ToList();
-            //ViewBag.Category = new SelectList(category, "Id", "Category");
             return View("Index");
         }
-
     }
 }
