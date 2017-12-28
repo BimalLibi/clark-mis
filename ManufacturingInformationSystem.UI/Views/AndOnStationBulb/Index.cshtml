@@ -3,6 +3,19 @@
     ViewBag.Title = "Station Bulb";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+<section class="panel-heading shadow-header header-master">
+    <div class="toggler-wrap">
+        <button class="btn-on-off-bulb">Off Bulb</button>
+    </div>
+    <button class="btn btn-info btn-sync" id="btn-sync-bulb">Sync All bulbs <i class="fa fa-refresh" aria-hidden="true"></i></button>
+    @*<div class="col-lg-4">
+            <label>Start/End</label>
+            <label class="switch">
+                <input type="checkbox" @checkedData value="0" class="btn-start-end-shift">
+                <span></span>
+            </label>
+        </div>*@
+</section>
 <div class="row">
     <div class="col-md-12">
 
@@ -45,4 +58,5 @@
 </div>
 @section scripts{
     <script src="~/Scripts/App/AndOnStationBulb/AndOnStationBulb.js"></script>
+<script src="~/Scripts/App/Master/master.js"></script>
 }
