@@ -29,10 +29,10 @@
                         <station-item v-for="item in location.paint.Station" v-bind:stationitem="item" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div v-if="location.paint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.paint.FullCycleCount}}</span>
+                                <span v-cloak>{{location.paint.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.paint.Duration}}</span>
+                                <span v-cloak>{{location.paint.Duration}}</span>
                             </div>
                         </div>
                     </div>
@@ -46,10 +46,10 @@
                         <station-item v-for="stationitem in location.weld.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div v-if="location.weld.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.weld.FullCycleCount}}</span>
+                                <span v-cloak>{{location.weld.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.weld.Duration}}</span>
+                                <span v-cloak>{{location.weld.Duration}}</span>
                             </div>
                         </div>
                     </div>
@@ -66,10 +66,10 @@
                         <station-item v-for="stationitem in location.cl3.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div v-if="location.cl3.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.cl3.FullCycleCount}}</span>
+                                <span v-cloak>{{location.cl3.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.cl3.Duration}}</span>
+                                <span v-cloak>{{location.cl3.Duration}}</span>
                             </div>
                         </div>
                     </div>
@@ -82,15 +82,15 @@
                         <div class="location-row clearfix">
                             <div class="low-volume">
                                 <station-item v-for="item in location.lv.Station" v-bind:stationitem="item" v-bind:endshifttime="location.paint.EndShiftTime">
-                                    <p>{{item.StationCode}}</p>
+                                    <p v-cloak>{{item.StationCode}}</p>
                                 </station-item>
                             </div>
                             <div v-if="location.lv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
-                                    <span>{{location.lv.FullCycleCount}}</span>
+                                    <span v-cloak>{{location.lv.FullCycleCount}}</span>
                                 </div>
                                 <div class="ribbon ribbon-right">
-                                    <span>{{location.lv.Duration}}</span>
+                                    <span v-cloak>{{location.lv.Duration}}</span>
                                 </div>
                             </div>
                         </div>
@@ -106,10 +106,10 @@
 
                         <div v-if="location.mod.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.mod.FullCycleCount}}</span>
+                                <span v-cloak>{{location.mod.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.mod.Duration}}</span>
+                                <span v-cloak>{{location.mod.Duration}}</span>
                             </div>
                         </div>
                     </div>
@@ -127,10 +127,10 @@
                                 <station-item v-for="stationitem in location.hv.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                             <div v-if="location.hv.FullCycleCount!=0">
                                 <div class="ribbon ribbon-left">
-                                    <span>{{location.hv.FullCycleCount}}</span>
+                                    <span v-cloak>{{location.hv.FullCycleCount}}</span>
                                 </div>
                                 <div class="ribbon ribbon-right">
-                                    <span>{{location.hv.Duration}}</span>
+                                    <span v-cloak>{{location.hv.Duration}}</span>
                                 </div>
                             </div>
                         </div>
@@ -145,10 +145,10 @@
 
                         <div v-if="location.tupaint.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.tupaint.FullCycleCount}}</span>
+                                <span v-cloak>{{location.tupaint.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.tupaint.Duration}}</span>
+                                <span v-cloak>{{location.tupaint.Duration}}</span>
                             </div>
                         </div>
                     </div>
@@ -162,10 +162,10 @@
 
                         <div v-if="location.qa.FullCycleCount!=0">
                             <div class="ribbon ribbon-left">
-                                <span>{{location.qa.FullCycleCount}}</span>
+                                <span v-cloak>{{location.qa.FullCycleCount}}</span>
                             </div>
                             <div class="ribbon ribbon-right">
-                                <span>{{location.qa.Duration}}</span>
+                                <span v-cloak>{{location.qa.Duration}}</span>
                             </div>
                         </div>
                     </div>
