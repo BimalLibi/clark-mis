@@ -74,11 +74,15 @@
         .noScroll {
             overflow: hidden;
         }
+        
+        [v-cloak]{
+            display:none;
+        }
     </style>
 }
 
 @Html.Hidden("AudioURL", fileurl)
-<div class="location-wrapper" id="app">
+<div class="location-wrapper" id="app" v-cloak>
     <div class="container">
         <!-- location content start -->
         <div class="location-content">
