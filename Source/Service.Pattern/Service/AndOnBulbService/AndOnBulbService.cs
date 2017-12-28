@@ -130,21 +130,28 @@ namespace Service.Pattern.Service
                 }
                 foreach (var data in StaticAndOnBulbList.GetStaticAndOnBulbList())
                 {
-                    var param = new ColorParam();
-                    param.bri = data.bri;
-                    param.hue = data.hue;
-                    param.sat = data.sat;
-                    param.on = data.on;
-
-                    if (data.Color.ToLower() != "green" && param.on)
+                    try
                     {
-                        param.alert = "lselect";
+                        var param = new ColorParam();
+                        param.bri = data.bri;
+                        param.hue = data.hue;
+                        param.sat = data.sat;
+                        param.on = data.on;
+
+                        if (data.Color.ToLower() != "green" && param.on)
+                        {
+                            param.alert = "lselect";
+                        }
+
+                        using (var client = new System.Net.WebClient())
+                        {
+                            byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                            var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
+                        }
                     }
-
-                    using (var client = new System.Net.WebClient())
+                    catch(Exception ex)
                     {
-                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                        var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
+                        continue;
                     }
                 }
                 return true;
