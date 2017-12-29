@@ -347,6 +347,8 @@ namespace Service.Pattern
                             defaultUser.Email = mailTo;
                             userList.Add(defaultUser);
                         }
+
+                        userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
                     else
                     {
