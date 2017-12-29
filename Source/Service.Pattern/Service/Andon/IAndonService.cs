@@ -13,6 +13,7 @@ namespace Service.Pattern.Service
     public interface IAndOnService
     {
         List<LocationMapDTO> GetAllAndOnStation();
+        LocationMapDTO GetAllAndOnStationDataByLocationId(Guid locationId);
         List<LatestColorCodeDTO> GetColorCodeForBlink();
         AndOnDTO GetLatestStationStatus(Guid id);
 

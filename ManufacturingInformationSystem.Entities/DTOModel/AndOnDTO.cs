@@ -33,6 +33,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Duration { get; set; }
         public List<AndOnDTO> Station { get; set; }
         public DateTime? EndShiftTime { get; set; }
+        public string FullCycleCountForLastIssueLevelRed { get; set; }
+        public string DurationForLastIssueLevelRed { get; set; }
     }
 
     public class srLocationMapDTO
@@ -49,8 +51,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string IssueStartTime { get; set; }
 
         public string IssueCategory { get; set; }
-        //public string StationCode { get; set; }
-        //public bool ShowStationName { get; set; }
+        public string LastIssueLevelRedFullCycleCount { get; set; }
+        public string LastIssueLevelRedDuration { get; set; }
 
 
     }
@@ -62,6 +64,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Count { get; set; }
         public int Duration { get; set; }
         public DateTime IssueStartTime { get; set; }
+
+        public int? LastIssueLevelRedCount { get; set; }
+        public int? LastIssueLevelRedDuration { get; set; }
     }
 
     public class LatestColorCodeDTO

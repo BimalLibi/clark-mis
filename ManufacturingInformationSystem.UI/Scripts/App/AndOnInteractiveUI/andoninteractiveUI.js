@@ -48,6 +48,8 @@ window.app.andoninteractiveUI = (function ($) {
                 {
                     locationData[i].Duration = valueForSignalr.Duration;
                     locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                    locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
+                    locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
                 }
                 
 
@@ -60,9 +62,7 @@ window.app.andoninteractiveUI = (function ($) {
             console.log(isStartShift);
             
             var isStartStop = isStartShift;
-            
-
-            initUI();
+            location.reload();
            
         }
 
@@ -90,7 +90,8 @@ window.app.andoninteractiveUI = (function ($) {
         //initEvent();
     },
   
-    initUI = function () {       
+    initUI = function () {
+        console.log("here");
         loadLocationMapData();
         fnGetLocaionMap();
         setInterval(function () {

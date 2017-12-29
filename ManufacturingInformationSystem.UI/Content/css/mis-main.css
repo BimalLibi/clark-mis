@@ -2605,12 +2605,12 @@ td.td-pdf-link {
     font-family: arial;
 }
 .location-row p {
+    margin-bottom: 20px;
     letter-spacing: 3px;
 }
 .single-volume {
     min-width: 190px;
 }
-
 .volume-high {
     padding: 0;
     display: flex;
@@ -2774,15 +2774,19 @@ td.td-pdf-link {
 .ribbon {
     position: absolute;
     z-index: 1;    /* overflow: hidden; */
-    font-size: 16px;
-    padding: 6px 7px;
-    font-weight: 400;
-    bottom: 10px;
-    background:linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
+    font-size: 14px;
+    padding: 5px 7px;
+    font-weight: 700;
+    bottom: 40px;
+    background: #e0e0e0; /* For browsers that do not support gradients */
+    background: -webkit-linear-gradient(#e2e2e2, #afafaf); /* For Safari 5.1 to 6.0 */
+    background: -o-linear-gradient(#e2e2e2, #afafaf); /* For Opera 11.1 to 12.0 */
+    background: -moz-linear-gradient(#e2e2e2, #afafaf); /* For Firefox 3.6 to 15 */
+    background: linear-gradient(#e2e2e2, #afafaf); /* Standard syntax */
+    color: #000000;
     max-width: 90px;
     letter-spacing: 1px;
 }
-
 .ribbon.ribbon-left {
     left: -14px;
 }
@@ -2801,8 +2805,8 @@ td.td-pdf-link {
     bottom: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-right: 4px solid #a72e2d;
-    border-bottom: 4px solid #952727;
+    border-right: 4px solid #908f8f;
+    border-bottom: 4px solid #908f8f;
     border-top: 4px solid transparent;
 }
 
@@ -2811,8 +2815,8 @@ td.td-pdf-link {
     top: 100%;
     z-index: -1;
     border-left: 4px solid transparent;
-    border-top: 4px solid #952727;
-    border-right: 4px solid #a72e2d;
+    border-top: 4px solid #908f8f;
+    border-right: 4px solid #908f8f;
     border-bottom: 4px solid transparent;
 }
 
@@ -2820,8 +2824,8 @@ td.td-pdf-link {
     right: 0px;
     bottom: 100%;
     z-index: -1;
-    border-left: 4px solid #a72e2d;
-    border-bottom: 4px solid #952727;
+    border-left: 4px solid #908f8f;
+    border-bottom: 4px solid #908f8f;
     border-right: 4px solid transparent;
     border-top: 4px solid transparent;
 }
@@ -2830,13 +2834,18 @@ td.td-pdf-link {
     right: 0px;
     top: 100%;
     z-index: -1;
-    border-left: 4px solid #a72e2d;
-    border-top: 4px solid #952727;
+    border-left: 4px solid #908f8f;
+    border-top: 4px solid #908f8f;
     border-right: 4px solid transparent;
     border-bottom: 4px solid transparent;
 }
 
 .grid-wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     border: 6px solid rgba(255, 255, 255, 0.7);
     background-color: rgba(0, 0, 0, 0.7);
     border-radius: 10px;
@@ -2847,7 +2856,8 @@ td.td-pdf-link {
     position: relative;
 }
 
-.grid-title {
+.grid-title,
+.grid-title-bottom {
     padding: 5px 35px;
     text-align: center;
     text-transform: uppercase;
@@ -2863,9 +2873,25 @@ td.td-pdf-link {
     background: linear-gradient(#e2e2e2, #afafaf); /* Standard syntax */
 }
 
+.grid-title-bottom {
+    margin-top: auto;
+    padding: 7px 0;
+    border-radius: 10px 10px 0 0;
+    background: -webkit-linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
+    background: -moz-linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
+    background:linear-gradient(to bottom, #f93f3f 0%,#3c0000 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+.grid-title-bottom span {
+    display: inline-block;
+    margin: 0 10px;
+}
 .grid-circle {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     border: 6px solid #fff;
     display: block;
@@ -2876,7 +2902,8 @@ td.td-pdf-link {
     justify-content: center;
     font-weight: 700;
     flex-direction: column;
-    line-height: 1.8;
+    line-height: 1.4;
+    font-size: 14px;
     cursor: pointer;
 }
 .grid-circle strong {

@@ -72,7 +72,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 products.Columns.Add(cat.Category, typeof(string));
                 products.Columns.Add();
             }
-            products.Rows.Add("Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration");
+            products.Columns.Add("Total");
+            products.Columns.Add();
+            products.Rows.Add("Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration");
             string stationCode = string.Empty;
             int a = result.CategoryList.Count();
             List<String> rowsData = new List<String>();
@@ -92,12 +94,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             {
                                 var eventReport = reportData.FirstOrDefault();
                                 var duration = eventReport.Duration;
-                                //var hour = duration / (60 * 60);
-                                //var min = (duration / 60) % 60;
-                                //double sec = duration % 60;
                                 rowsData.Add(eventReport.Count.ToString());
                                 rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
-                                //rowsData.Add((hour+ ":" + min + ":" + Math.Round(sec).ToString("##")));
                             }
                             else
                             {
@@ -105,7 +103,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                 rowsData.Add("");
                             }
                         }
-                        products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
+                        var reportDataTotalStationData = data.Where(q => q.StationId == station.Id);
+                        if (reportDataTotalStationData.Any())
+                        {
+                            var eventReport = reportDataTotalStationData.FirstOrDefault();
+                            var duration = eventReport.Duration;
+                            rowsData.Add(eventReport.Count.ToString());
+                            rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
+                        }
+                        else
+                        {
+                            rowsData.Add("");
+                            rowsData.Add("");
+                        }
+
+                        products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
                     }
                 }
                 string locationName = item.LocationName + " Total";
@@ -125,7 +137,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         rowsData.Add("");
                     }
                 }
-                products.Rows.Add(locationName, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
+                var reportDataTotal = data.Where(q => stationIdList.Contains(q.StationId));
+                if (reportDataTotal.Any())
+                {
+                    var duration = reportDataTotal.Sum(q => q.Duration);
+                    rowsData.Add(reportDataTotal.Sum(q => q.Count).ToString());
+                    rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
+                }
+                else
+                {
+                    rowsData.Add("");
+                    rowsData.Add("");
+                }
+                products.Rows.Add(locationName, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
             }
             rowsData = new List<String>();
             foreach (var cat in result.CategoryList)
@@ -147,14 +171,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     rowsData.Add("");
                 }
             }
-            products.Rows.Add("Grand Total", rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7]);
+            
+            if (data.Any())
+            {
+                var duration = data.Sum(q => q.Duration);
+                //var hour = duration / (60 * 60);
+                var min = duration / 60;
+                double sec = duration % 60;
+                rowsData.Add(data.Sum(q => q.Count).ToString());
+                rowsData.Add((min + "." + Math.Round(sec).ToString("##")));
+
+            }
+            else
+            {
+                rowsData.Add("");
+                rowsData.Add("");
+            }
+            products.Rows.Add("Grand Total", rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
             var grid = new GridView();
 
             grid.DataSource = products;
             grid.DataBind();
             grid.HeaderRow.Cells[0].RowSpan = 2;
             int index = 1;
-            for (int i = 1; i <= result.CategoryList.Count(); i++)
+            for (int i = 1; i <= result.CategoryList.Count() + 1; i++)
             {
                 grid.HeaderRow.Cells[index].ColumnSpan = 2;
                 index = index + 2;
@@ -163,6 +203,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.HeaderRow.Cells[4].Visible = false;
             grid.HeaderRow.Cells[6].Visible = false;
             grid.HeaderRow.Cells[8].Visible = false;
+            grid.HeaderRow.Cells[10].Visible = false;
             Response.ClearContent();
             Response.Buffer = true;
             Response.AddHeader("content-disposition", "attachment; filename=AndOnReport.xls");
@@ -233,7 +274,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 AndOnStation = c.AndOnStation,
                 Comments = c.Comments,
                 IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
-                AndOnIssueLevel = c.AndOnIssueLevel
+                AndOnIssueLevel = c.AndOnIssueLevel,
+                Duartion = (c.IssueEndTime - c.IssueStartTime).Value.TotalMinutes.ToString("#.##")
             });
             return Json(new
             {
@@ -262,12 +304,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             products.Columns.Add("Station");
             products.Columns.Add("Issue Start date");
             products.Columns.Add("Issue End date");
+            products.Columns.Add("Down Time");
             products.Columns.Add("Category");
             products.Columns.Add("Issue Level");
             products.Columns.Add("Comment");
-            foreach(var item in result)
+            foreach(var item in list)
             {
-                products.Rows.Add(item.AndOnStation, item.IssueStartTime, item.IssueEndTime, item.AndOnCategory, item.AndOnIssueLevel, item.Comments);
+                products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, (item.IssueEndTime - item.IssueStartTime).Value.TotalMinutes.ToString("#.##"), item.AndonCategory, item.AndonIssueLevel, item.Comment);
             }
             grid.DataSource = products;
             grid.DataBind();

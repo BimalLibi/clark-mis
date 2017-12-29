@@ -48,9 +48,9 @@ window.app.andonlocationmap = (function ($) {
                 {
                     locationData[i].Duration = valueForSignalr.Duration;
                     locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                    locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
+                    locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
                 }
-                
-
             }
             console.log(locationData)
             console.log("Lo:" + locationData)
@@ -358,7 +358,7 @@ window.app.andonlocationmap = (function ($) {
             }
         });
 
-        var textMessage = "Are you sure you want to report the issue?";
+        var textMessage = "Are you sure you want to report this issue?";
         if (selectedIssueName == "green")
         {
             textMessage = "Are you sure you want close this issue?";

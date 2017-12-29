@@ -25,6 +25,10 @@ else
                             <span style="font-size:10px">(No. Of Occ/ Duration)</span>
                         </th>
                     }
+                    <th>Total <br />
+                        <span style="font-size:10px">(No. Of Occ/ Duration)</span>
+                    </th>
+                    
                 </tr>
             </thead>
             <tbody>
@@ -53,33 +57,64 @@ else
                                         <td></td>
                                     }
                                 }
+                                @{
+                                    var lineTotal = data.Where(q => q.StationId == station.Id);
+                                    if (lineTotal.Any())
+                                    {
+                                        var eventReport = lineTotal.FirstOrDefault();
+                                        var duration = eventReport.Duration;
+                                        var min = duration / 60;
+                                        double sec = duration % 60;
+                                        <td>@eventReport.Count / @min.@Math.Round(sec)</td>
+                                    }
+                                    else
+                                    {
+                                        <td></td>
+                                    }
+                                }
                             </tr>
-                        }
-                    }
-                    <tr class="total-list">
-                        <td>@item.LocationName Total</td>
-                        @foreach (var cat in Model.CategoryList)
-                        {
-                            var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
-                            if (reportData.Any())
-                            {
-                                var duration = reportData.Sum(q => q.Duration);
-                                //var hour = duration / (60 * 60);
-                                var min = duration / 60;
-                                double sec = duration % 60;
-                                <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
-                            }
-                            else
-                            {
-                                <td></td>
-                            }
-                        }
-                    </tr>
+                                        }
+                                    }
+                                    <tr class="total-list">
+                                        <td>@item.LocationName Total</td>
+                                        @foreach (var cat in Model.CategoryList)
+                                        {
+                                            var reportData = data.Where(q => stationIdList.Contains(q.StationId) && q.CategoryId == cat.Id);
+                                            if (reportData.Any())
+                                            {
+                                                var duration = reportData.Sum(q => q.Duration);
+                                                //var hour = duration / (60 * 60);
+                                                var min = duration / 60;
+                                                double sec = duration % 60;
+                                                <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                        }
 
-                    <tr class="spacing">
-                        <td colspan="5"></td>
-                    </tr>
-                }
+                                        @{
+                                            var lineGrandTotal = data.Where(q => stationIdList.Contains(q.StationId));
+                                            if (lineGrandTotal.Any())
+                                            {
+                                                var duration = lineGrandTotal.Sum(q => q.Duration);
+                                                //var hour = duration / (60 * 60);
+                                                var min = duration / 60;
+                                                double sec = duration % 60;
+                                                <td>@lineGrandTotal.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                        }
+                                    </tr>
+
+                                    <tr class="spacing">
+                                        <td colspan="6"></td>
+                                    </tr>
+                                            }
                 <tr class="total-list color-primary">
                     <td>Grand Total</td>
                     @foreach (var cat in Model.CategoryList)
@@ -98,8 +133,22 @@ else
                             <td></td>
                         }
                     }
+                    @{
+                        if (data.Any())
+                        {
+                            var duration = data.Sum(q => q.Duration);
+                            //var hour = duration / (60 * 60);
+                            var min = duration / 60;
+                            double sec = duration % 60;
+                            <td>@data.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
                 </tr>
             </tbody>
         </table>
     </div>
-}
+                        }

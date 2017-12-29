@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
     @*<link href="~/Content/main.css" rel="stylesheet" />*@
-    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main.css" rel="stylesheet"/>
     @*<link href="~/Content/css/scan.css" rel="stylesheet" />*@
     @*<link href="~/Content/css/keyboard.css" rel="stylesheet" />*@
     @*<link href="~/Content/sweetalert.css" rel="stylesheet" />*@
@@ -74,9 +74,9 @@
         .noScroll {
             overflow: hidden;
         }
-        
-        [v-cloak]{
-            display:none;
+
+        [v-cloak] {
+            display: none;
         }
     </style>
 }
@@ -90,11 +90,11 @@
             <div class="location-row clearfix">
                 <div class="volume-btn-wrap">
                     @*<button class="btn-StartEnd-Shift">
-                        <span class="inner">
-                            <span class="start">Start Shift</span>
-                            <span class="end">End Shift</span>
-                        </span>
-                    </button>*@
+                            <span class="inner">
+                                <span class="start">Start Shift</span>
+                                <span class="end">End Shift</span>
+                            </span>
+                        </button>*@
                 </div>
                 <div class="single-volume">
                     <div class="grid-wrap">
@@ -109,6 +109,10 @@
                             <div class="ribbon ribbon-right">
                                 <span>{{location.paint.Duration}}</span>
                             </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.paint.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.paint.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.paint.DurationForLastIssueLevelRed}}</span>
                         </div>
                     </div>
                 </div>
@@ -126,6 +130,10 @@
                             <div class="ribbon ribbon-right">
                                 <span>{{location.weld.Duration}}</span>
                             </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.weld.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.weld.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.weld.DurationForLastIssueLevelRed}}</span>
                         </div>
                     </div>
                 </div>
@@ -146,6 +154,10 @@
                             <div class="ribbon ribbon-right">
                                 <span>{{location.cl3.Duration}}</span>
                             </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.cl3.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.cl3.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.cl3.DurationForLastIssueLevelRed}}</span>
                         </div>
                     </div>
                 </div>
@@ -169,6 +181,10 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="grid-title-bottom" v-if="location.lv.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.lv.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.lv.DurationForLastIssueLevelRed}}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="empty-align"></div>
@@ -186,6 +202,10 @@
                             <div class="ribbon ribbon-right">
                                 <span>{{location.mod.Duration}}</span>
                             </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.mod.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.mod.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.mod.DurationForLastIssueLevelRed}}</span>
                         </div>
                     </div>
                 </div>
@@ -209,6 +229,10 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="grid-title-bottom" v-if="location.hv.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.hv.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.hv.DurationForLastIssueLevelRed}}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="single-volume">
@@ -226,6 +250,10 @@
                                 <span>{{location.tupaint.Duration}}</span>
                             </div>
                         </div>
+                        <div class="grid-title-bottom" v-if="location.tupaint.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.tupaint.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.tupaint.DurationForLastIssueLevelRed}}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="single-volume">
@@ -242,6 +270,10 @@
                             <div class="ribbon ribbon-right">
                                 <span>{{location.qa.Duration}}</span>
                             </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.qa.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.qa.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.qa.DurationForLastIssueLevelRed}}</span>
                         </div>
                     </div>
                 </div>
@@ -281,8 +313,8 @@
     </script>
 
 
-   
-<script src="~/Scripts/App/AndOnInteractiveUI/andoninteractiveUI.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+
+    <script src="~/Scripts/App/AndOnInteractiveUI/andoninteractiveUI.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
 
 }
 

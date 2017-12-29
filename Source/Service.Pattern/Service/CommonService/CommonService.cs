@@ -217,12 +217,13 @@ namespace Service.Pattern
                 result.Message = "Issue level should be selected";
                 return result;
             }
-            if (this.GetEndShiftTime() != null)
+            if (!this.IsStartShift())
             {
                 result.Output = false;
                 result.Message = "The shift has ended. Please start the shift to raise and issue";
                 return result;
             }
+
             var issueTime = DateTime.Now;
 
             var issuelevel = _andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
@@ -380,7 +381,7 @@ namespace Service.Pattern
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
-            LocationMapDTO locationMap = _andOnService.GetAllAndOnStation().Where(s => s.LocationId == getLocation.AndOnLocationId).FirstOrDefault();
+            LocationMapDTO locationMap = _andOnService.GetAllAndOnStationDataByLocationId(getLocation.AndOnLocationId);
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
@@ -390,14 +391,12 @@ namespace Service.Pattern
                 FullCycleCount = locationMap.FullCycleCount,
                 IssueCategory = station.IssueCategory,
                 IssueLevel = "blink" + station.IssueLevel,
-                //IssueStartTime = "/Date(" + station.IssueStartTime.Millisecond+ ")/",
                 IssueStartTime = Convert.ToString(issueTime),
                 LocationId = locationMap.LocationId,
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
-                //StationCode=station.StationCode,
-                //ShowStationName=station.ShowStationName
-
+                LastIssueLevelRedDuration = locationMap.DurationForLastIssueLevelRed,
+                LastIssueLevelRedFullCycleCount = locationMap.FullCycleCountForLastIssueLevelRed
             };
             List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
@@ -639,11 +638,18 @@ namespace Service.Pattern
                 var previousDaysEvent = _MISShiftEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Today) && q.EndDate == null).OrderByDescending(q => q.Date).FirstOrDefault();
                 if (previousDaysEvent != null)
                 {
-                    return false;
+                    if (previousDaysEvent.EndDate == null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
                 else
                 {
-                    return true;
+                    return false;
                 }
             }
             else
@@ -656,19 +662,6 @@ namespace Service.Pattern
                 {
                     return true;
                 }
-            }
-        }
-
-        public DateTime? GetEndShiftTime()
-        {
-            var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
-            if (eventShift == null)
-            {
-                return null;
-            }
-            else
-            {
-                return eventShift.EndDate;
             }
         }
 

@@ -46,8 +46,7 @@ window.app.andonreport = (function ($) {
         //});
         $(document).on("click", ".tab-report", function (e) {
             e.preventDefault();
-            if ($(this).attr("data-attr") == "CommentLogReport")
-            {
+            if ($(this).attr("data-attr") == "CommentLogReport") {
                 refreshGridCommentLog();
             }
         });
@@ -185,11 +184,6 @@ window.app.andonreport = (function ($) {
             return false;
         });
     },
-    
-    fnreport = function(evt, name)
-    {
-        alert(name);
-    },
     refreshGridCommentLog = function () {
         var fromDate = $('#fromDateCategory').val();
         var toDate = $('#toDateCategory').val();
@@ -231,27 +225,34 @@ window.app.andonreport = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
+
+              {
+                  "mData": 'Duartion',
+                  "bSearchable": false,
+                  "bSortable": false,
+                  "aTargets": [3]
+              },
                 {
                     "mData": 'AndOnCategory',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [3]
+                    "aTargets": [4]
                 },
             {
                 "mData": 'AndOnIssueLevel',
                 "bSearchable": false,
                 "bSortable": false,
-                "aTargets": [4]
+                "aTargets": [5]
             },
                  {
                      "mData": 'Comments',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [5]
+                     "aTargets": [6]
                  },
                 {
                     "mData": 'Id',
-                    "aTargets": [6],
+                    "aTargets": [7],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
