@@ -94,7 +94,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             {
                                 var eventReport = reportData;
                                 var duration = eventReport.Sum(q => q.Duration);
-                                rowsData.Add(eventReport.Count().ToString());
+                                rowsData.Add(eventReport.Sum(q => q.Count).ToString());
                                 rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
                             }
                             else
@@ -107,7 +107,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         if (reportDataTotalStationData.Any())
                         {
                             var duration = reportDataTotalStationData.Sum(q => q.Duration);
-                            rowsData.Add(reportDataTotalStationData.Count().ToString());
+                            rowsData.Add(reportDataTotalStationData.Sum(q => q.Count).ToString());
                             rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
                         }
                         else
@@ -127,7 +127,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     if (reportData.Any())
                     {
                         var duration = reportData.Sum(q => q.Duration);
-                        rowsData.Add(reportData.Count().ToString());
+                        rowsData.Add(reportData.Sum(q=>q.Count).ToString());
                         rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
                     }
                     else
@@ -140,7 +140,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if (reportDataTotal.Any())
                 {
                     var duration = reportDataTotal.Sum(q => q.Duration);
-                    rowsData.Add(reportDataTotal.Count().ToString());
+                    rowsData.Add(reportDataTotal.Sum(q=>q.Count).ToString());
                     rowsData.Add(((duration / 60) + "." + Math.Round((double)duration % 60).ToString("##")));
                 }
                 else
@@ -160,7 +160,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     //var hour = duration / (60 * 60);
                     var min = duration / 60;
                     double sec = duration % 60;
-                    rowsData.Add(reportData.Count().ToString());
+                    rowsData.Add(reportData.Sum(q => q.Count).ToString());
                     rowsData.Add((min + "." + Math.Round(sec).ToString("##")));
 
                 }
@@ -177,7 +177,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 //var hour = duration / (60 * 60);
                 var min = duration / 60;
                 double sec = duration % 60;
-                rowsData.Add(data.Count().ToString());
+                rowsData.Add(data.Sum(q =>q.Count).ToString());
                 rowsData.Add((min + "." + Math.Round(sec).ToString("##")));
 
             }

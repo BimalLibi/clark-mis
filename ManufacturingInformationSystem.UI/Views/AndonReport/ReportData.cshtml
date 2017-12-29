@@ -64,7 +64,7 @@ else
                                         var duration = lineTotal.Sum(q => q.Duration);
                                         var min = duration / 60;
                                         double sec = duration % 60;
-                                        <td>@lineTotal.Count() / @min.@Math.Round(sec)</td>
+                                        <td>@lineTotal.Sum(q => q.Count) / @min.@Math.Round(sec)</td>
                                     }
                                     else
                                     {
@@ -125,7 +125,7 @@ else
                             //var hour = duration / (60 * 60);
                             var min = duration / 60;
                             double sec = duration % 60;
-                            <td>@reportData.Count() /@min.@Math.Round(sec)</td>
+                            <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
                         }
                         else
                         {
@@ -139,7 +139,7 @@ else
                             //var hour = duration / (60 * 60);
                             var min = duration / 60;
                             double sec = duration % 60;
-                            <td>@data.Count() /@min.@Math.Round(sec)</td>
+                            <td>@data.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
                         }
                         else
                         {
