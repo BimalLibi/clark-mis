@@ -59,19 +59,16 @@ window.app.andonlocationmap = (function ($) {
            
             console.log(srEndShiftTime);
             
-            //for(var i=0;i<locationData.length;i++) 
-            //{
-            //    locationData[i].EndShiftTime = srEndShiftTime;
+            for(var i=0;i<locationData.length;i++) 
+            {
+                locationData[i].EndShiftTime = srEndShiftTime;
                 
-            //}
+            }
             
 
-            initUI();
-            $(document).on('click', ".btn-StartEnd-Shift", fnStartEndShift);
-            //check = locationData;
-            //loadLocationMapData(check);
+   
             console.log(locationData);
-            console.log("sr"+locationData);
+            
         }
 
     });
@@ -380,7 +377,7 @@ window.app.andonlocationmap = (function ($) {
             type: 'GET',
             url: '/AndOn/GetLocationMap'
         }).done(function (response) {
-           
+
             locationData = response.aaData;
             //if (check.length > 0) {
             //    locationData = check;
@@ -390,83 +387,114 @@ window.app.andonlocationmap = (function ($) {
             html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
 
-          
+
             Vue.component('station-item', {
                 props: ['stationitem', 'endshifttime'],
                 template: html,
                 components: {
-                   'timer': {
-                       props: ['timer', 'endshifttime'],
-                       template: '<span>{{timeValue}}</span>',
-                       data: function () {
-                           var dateValueObject = {
+                    'timer': {
+                        props: ['timer', 'endshifttime'],
+                        template: '<span>{{this.timeValue}}</span>',
+                        watch: {
+                            endshifttime: function (newVal, oldVal) { // watch it
+                                console.log('Prop changed: ', newVal, ' | was: ', oldVal)
+                                if (newVal != null) {
+                                    window.clearInterval(this.intervalId);
+                                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                                }
+                                else {
+                                    this.StartTime();
+                                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                                }
 
-                               timeValue: moment().format("hh:mm:ss A")
 
-                           };
 
-                           var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
-                           var endshifttime = this.endshifttime;
-                           if (endshifttime == undefined || endshifttime == null) {
-                               setInterval(function () {
-                                   newDate = new Date();
+                            }
+                        },
+                        data: function () {
 
-                                   newStamp = newDate.getTime();
-                                   //if (newStamp > time)
-                                   // {
-                                   //    var diff = Math.round((newStamp - time) / 1000);
-                                   //}
-                                   //else
-                                   //{
+                            return {
+                                timeValue: '',
+                                intervalId: '',
+                            }
+                        },
+                        mounted: function () {
 
-                                   //    diff = Math.round((newStamp - forGreen) / 1000);
-                                   //}
-                                   var diff = Math.round((newStamp - time) / 1000);
-                                   var h = Math.floor(diff / (60 * 60));
-                                   if (h < 10) {
-                                       h = '0' + h;
-                                   }
-                                   diff = diff - (h * 60 * 60);
-                                   var m = Math.floor(diff / (60));
-                                   if (m < 10) {
-                                       m = '0' + m;
-                                   }
-                                   diff = diff - (m * 60);
-                                   var s = diff;
-                                   if (s < 10) {
-                                       s = '0' + s
-                                   }
+                            this.StartTime()
+                        },
+                        //data: {
+                        //    //time:this.getTime(),
+                        //    //timevalues: this.dateValueObject.timeValue
 
-                                   dateValueObject.timeValue = h + ":" + m + ":" + s;
-                               }, 1000);
-                           }
-                           else {
-                               var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
-                               console.log("Issue Time", time);
-                               console.log("End Time", endtimeStamp);
-                               var diff = Math.round((endtimeStamp - time) / 1000);
-                               var h = Math.floor(diff / (60 * 60));
-                               if (h < 10) {
-                                   h = '0' + h;
-                               }
-                               diff = diff - (h * 60 * 60);
-                               var m = Math.floor(diff / (60));
-                               if (m < 10) {
-                                   m = '0' + m;
-                               }
-                               diff = diff - (m * 60);
-                               var s = diff;
-                               if (s < 10) {
-                                   s = '0' + s
-                               }
+                        //},
+                        methods: {
+                            StartTime: function () {
 
-                               dateValueObject.timeValue = h + ":" + m + ":" + s;
-                           }
-                           console.log(this.endshifttime);
 
-                           return dateValueObject;
-                       }
-                   }
+                                var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                                var endshifttime = this.endshifttime;
+                                if (endshifttime == undefined || endshifttime == null) {
+                                    this.intervalId = setInterval(function () {
+                                        newDate = new Date();
+
+                                        newStamp = newDate.getTime();
+                                        //if (newStamp > time)
+                                        // {
+                                        //    var diff = Math.round((newStamp - time) / 1000);
+                                        //}
+                                        //else
+                                        //{
+
+                                        //    diff = Math.round((newStamp - forGreen) / 1000);
+                                        //}
+                                        var diff = Math.round((newStamp - time) / 1000);
+                                        var h = Math.floor(diff / (60 * 60));
+                                        if (h < 10) {
+                                            h = '0' + h;
+                                        }
+                                        diff = diff - (h * 60 * 60);
+                                        var m = Math.floor(diff / (60));
+                                        if (m < 10) {
+                                            m = '0' + m;
+                                        }
+                                        diff = diff - (m * 60);
+                                        var s = diff;
+                                        if (s < 10) {
+                                            s = '0' + s
+                                        }
+
+                                        this.timeValue = h + ":" + m + ":" + s;
+                                    }.bind(this), 1000);
+                                }
+                                else {
+                                    var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
+                                    console.log("Issue Time", time);
+                                    console.log("End Time", endtimeStamp);
+                                    var diff = Math.round((endtimeStamp - time) / 1000);
+                                    var h = Math.floor(diff / (60 * 60));
+                                    if (h < 10) {
+                                        h = '0' + h;
+                                    }
+                                    diff = diff - (h * 60 * 60);
+                                    var m = Math.floor(diff / (60));
+                                    if (m < 10) {
+                                        m = '0' + m;
+                                    }
+                                    diff = diff - (m * 60);
+                                    var s = diff;
+                                    if (s < 10) {
+                                        s = '0' + s
+                                    }
+
+                                    this.timeValue = h + ":" + m + ":" + s;
+                                }
+                                console.log(this.endshifttime);
+
+                                return this.timeValue;
+                            }
+                        }
+
+                    }
                 }
             });
             var app = new Vue({
