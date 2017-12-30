@@ -474,10 +474,13 @@ namespace Service.Pattern
                     var previousShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now))
                         .OrderByDescending(q => q.Date)
                         .FirstOrDefault();
-                    if (previousShift != null && previousShift.EndDate != null)
+                    if (previousShift != null)
                     {
-                        previousShift.EndDate = DateTime.Now;
-                        _MISShiftEventRepository.Update(previousShift);
+                        if (previousShift.EndDate == null)
+                        {
+                            previousShift.EndDate = DateTime.Now;
+                            _MISShiftEventRepository.Update(previousShift);
+                        }
                     }
                     else
                     {
