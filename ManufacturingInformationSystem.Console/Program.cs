@@ -25,13 +25,13 @@ namespace ManufacturingInformationSystem.Console
                 {
                     if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "StartShift")
                     {
-                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShift?isStartShift=true";
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShiftSchedular?isStartShift=true";
                         WebRequest request = WebRequest.Create(url);
                         WebResponse response = request.GetResponse();
                     }
                     else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "EndShift")
                     {
-                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShift?isStartShift=false";
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/AndOn/StartEndShiftSchedular?isStartShift=false";
                         WebRequest request = WebRequest.Create(url);
                         WebResponse response = request.GetResponse();
                     }
