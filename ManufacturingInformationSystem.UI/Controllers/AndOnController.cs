@@ -111,5 +111,37 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
+
+        public JsonResult StartEndShiftSchedular(bool isStartShift)
+        {
+            var result = new ValidationDTO();
+            if(isStartShift)
+            {
+                result = _commonService.StartShiftSchedular();
+            }
+            else
+            {
+                result = _commonService.EndShiftSchedular();
+            }
+
+            notificationService.EndShiftTime(result.srEndShiftTime);
+            notificationService.EndShiftTimeInteractiveUI(isStartShift);
+            if (result.Output)
+            {
+                if (isStartShift)
+                {
+                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                }
+                else
+                {
+                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
+                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                    scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                }
+            }
+            return Json(new { result }, JsonRequestBehavior.AllowGet);
+        }
     }
 }
