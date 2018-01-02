@@ -15,7 +15,7 @@ window.app.andoninteractiveUI = (function ($) {
     var forGreen = "";
     var audioUrl = $("#AudioURL").val();
     $.extend(ticker.client, {
-        AandonColorForIneractiveUI: function (valueForSignalr) {
+        AandonColorChange: function (valueForSignalr) {
             console.log(valueForSignalr)
             //loadLocationMapData();
             //console.log("Before:" + locationData);

@@ -41,10 +41,10 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             
             Clients.All.Test(hello);
         }
-        public void AandonColorForIneractiveUI(srLocationMapDTO locationMapDTOInteractiveUI)
+        public void AandonColorChange(srLocationMapDTO locationMapDTOInteractiveUI)
         {
 
-            Clients.All.AandonColorForIneractiveUI(locationMapDTOInteractiveUI);
+            Clients.All.AandonColorChange(locationMapDTOInteractiveUI);
         }
         public void EndShiftTime(DateTime ? endShiftTime)
         {

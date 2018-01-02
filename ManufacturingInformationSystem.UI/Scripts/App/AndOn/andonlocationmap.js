@@ -15,7 +15,7 @@ window.app.andonlocationmap = (function ($) {
     var forGreen = "";
    
     $.extend(ticker.client, {
-        Test: function (valueForSignalr) {
+        AandonColorChange: function (valueForSignalr) {
             console.log(valueForSignalr)
             //loadLocationMapData();
             //console.log("Before:" + locationData);
