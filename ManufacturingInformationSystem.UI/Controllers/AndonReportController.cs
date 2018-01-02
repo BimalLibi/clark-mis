@@ -237,7 +237,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 filteredEventList = result.Where(c => c.AndOnCategory.ToLower().Contains(param.sSearch.ToLower()) ||
                              c.AndOnIssueLevel.ToLower().Contains(param.sSearch.ToLower()) ||
-                             c.AndOnStation.ToLower().Contains(param.sSearch.ToLower())
+                             c.AndOnStation.ToLower().Contains(param.sSearch.ToLower()) 
+                            
+
                          );
             }
             else
@@ -248,9 +250,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
             Expression<Func<AndOnEventDTO, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.AndOnStation :
-                sortColumnIndex == 3 ? c.AndOnCategory :
-                sortColumnIndex == 4 ? c.AndOnIssueLevel : c.Comments
+                sortColumnIndex == 2 ? c.AndOnStation :
+                //sortColumnIndex == 3 ? c.Duration :
+                sortColumnIndex == 4 ? c.AndOnCategory :
+                sortColumnIndex == 5 ? c.AndOnIssueLevel : c.Comments
                 );
 
             var sortDirection = Request["sSortDir_0"];
@@ -264,6 +267,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredEventList = filteredEventList.OrderByDescending(orderingFunction).AsQueryable();
             }
 
+            if(sortColumnIndex == 2)
+            {
+                if (sortDirection == "asc")
+                {
+                    filteredEventList = filteredEventList.OrderBy(s=>s.IssueStartTime).AsQueryable();
+                }
+                else
+                {
+                    filteredEventList = filteredEventList.OrderByDescending(s => s.IssueStartTime).AsQueryable();
+                }
+            }
+            //if (sortColumnIndex == 3)
+            //{
+            //    if (sortDirection == "asc")
+            //    {
+            //        filteredEventList = filteredEventList.OrderBy(s => s.Duration).AsQueryable();
+            //    }
+            //    else
+            //    {
+            //        filteredEventList = filteredEventList.OrderByDescending(s => s.Duration).AsQueryable();
+            //    }
+            //}
+
             var displayedUserList = filteredEventList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
             var data = displayedUserList.Select(c => new
@@ -272,8 +298,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 AndOnCategory = c.AndOnCategory,
                 AndOnStation = c.AndOnStation,
                 Comments = c.Comments,
-                IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy"),
-                AndOnIssueLevel = c.AndOnIssueLevel,
+                IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy HH:mm:ss"),
+                AndOnIssueLevel = c.AndOnIssueLevel,             
                 Duartion = (c.IssueEndTime - c.IssueStartTime).Value.TotalMinutes.ToString("#.##")
             });
             return Json(new

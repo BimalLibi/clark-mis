@@ -6,6 +6,7 @@ if (!window.app) {
 }
 window.app.andonreport = (function ($) {
     var view = $('#table-list-role');
+   
     $(window).resize(function () {
         //setTimeout(function () {
         //    $('#andonReportChart').highcharts().reflow();
@@ -189,7 +190,9 @@ window.app.andonreport = (function ($) {
         var toDate = $('#toDateCategory').val();
         var issueLevelId = $("#andonissuelevelCL").val();
         var categoryId = $("#category").val();
+        //$('#table-list-commentlog').css({ visibility: 'collapse' });
         var table = $("#table-list-commentlog").DataTable({
+            "bJQueryUI": false,
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
@@ -216,32 +219,32 @@ window.app.andonreport = (function ($) {
                 {
                     "mData": 'AndOnStation',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [1]
                 },
                 {
                     "mData": 'IssueStartTimeString',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [2]
                 },
 
               {
                   "mData": 'Duartion',
                   "bSearchable": false,
-                  "bSortable": false,
+                  "bSortable": true,
                   "aTargets": [3]
               },
                 {
                     "mData": 'AndOnCategory',
                     "bSearchable": false,
-                    "bSortable": false,
+                    "bSortable": true,
                     "aTargets": [4]
                 },
             {
                 "mData": 'AndOnIssueLevel',
                 "bSearchable": false,
-                "bSortable": false,
+                "bSortable": true,
                 "aTargets": [5]
             },
                  {

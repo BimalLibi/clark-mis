@@ -14,7 +14,9 @@ window.app.AndOnStationBulbCreate = (function ($) {
             placeholder: "Select a Station",
             width: "100%"
         });
+      
     },
+
     initUI = function () {
         $(document).on('click', '.btn-submit', fnSave);
         $(document).on('click', '.btnCancel', function () {
@@ -47,6 +49,7 @@ window.app.AndOnStationBulbCreate = (function ($) {
                 } else {
                     $('#loadingDiv').hide();
                     warningBox(message);
+                    $("#warning-box").find(".btn-Ok").hide();
                 }
                 //notification(message, "error");
             }
