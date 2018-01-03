@@ -19,16 +19,16 @@ window.app.andoninteractiveUI = (function ($) {
             console.log(valueForSignalr)
             //loadLocationMapData();
             //console.log("Before:" + locationData);
-            
+
             var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
             for (var i = 0; i < test.Station.length; i++) {
-                
+
                 if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
                     //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
                     locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime =convertToJSONDate( valueForSignalr.IssueStartTime);
+                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
                     //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
                 }
             }
@@ -36,50 +36,56 @@ window.app.andoninteractiveUI = (function ($) {
             function convertToJSONDate(strDate) {
                 //var dt = new Date(strDate);
                 //var newDate = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), dt.getHours(), dt.getMinutes(), dt.getSeconds(), dt.getMilliseconds()));
-                
+
                 //var testvalue = newDate.getTime();
                 GreenDate = new Date();
                 forGreen = GreenDate.getTime();
-                
+
                 return '/Date(' + forGreen + ')/';
             }
             for (var i = 0; i < locationData.length; i++) {
-                if (locationData[i].LocationId == valueForSignalr.LocationId)
-                {
+                if (locationData[i].LocationId == valueForSignalr.LocationId) {
                     locationData[i].Duration = valueForSignalr.Duration;
                     locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
                     locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
                     locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
                 }
-                
+
 
             }
             console.log(locationData)
             console.log("Lo:" + locationData)
         },
         //EndShiftTimeInteractiveUI: function (isStartShift) {
-           
+
         //    console.log(isStartShift);
-            
+
         //    var isStartStop = isStartShift;
         //    location.reload();
-           
+
         //}
 
         EndShiftTime: function (srEndShiftTime) {
-           
-            console.log(srEndShiftTime);
-            
-            for(var i=0;i<locationData.length;i++) 
-            {
-                locationData[i].EndShiftTime = srEndShiftTime;
-                
-            }
-            
 
-   
+            console.log(srEndShiftTime);
+
+            for (var i = 0; i < locationData.length; i++) {
+                locationData[i].EndShiftTime = srEndShiftTime;
+
+            }
+
+
+
             console.log(locationData);
-            
+
+        },
+
+        SoundStatus: function (isactive) {
+
+            if (isactive) {
+                loadAudioFile();
+            }
+
         }
 
     });
@@ -105,26 +111,25 @@ window.app.andoninteractiveUI = (function ($) {
 
         //initEvent();
     },
-  
+
     initUI = function () {
         console.log("here");
         loadLocationMapData();
         fnGetLocaionMap();
-        setInterval(function () {
-            fnCheckActiveStatus();
-        }, 300000);
+        //setInterval(function () {
+        //    fnCheckActiveStatus();
+        //}, 300000);
     },
-    fnCheckActiveStatus = function () {
-        $.ajax({
-            type: 'GET',
-            url: '/AndOnInteractiveUI/GetCheckActiveStationStatus'
-        }).done(function (response) {
-            if(response.data)
-            {
-                loadAudioFile();
-            }
-        });
-    },
+    //fnCheckActiveStatus = function () {
+    //    $.ajax({
+    //        type: 'GET',
+    //        url: '/AndOnInteractiveUI/GetCheckActiveStationStatus'
+    //    }).done(function (response) {
+    //        if (response.data) {
+    //            loadAudioFile();
+    //        }
+    //    });
+    //},
     loadAudioFile = function () {
         var obj = document.createElement("audio");
         obj.src = audioUrl;
@@ -284,13 +289,13 @@ window.app.andoninteractiveUI = (function ($) {
     //        type: 'GET',
     //        url: '/AndOn/GetLocationMap'
     //    }).done(function (response) {
-           
+
     //        locationData = response.aaData;
     //        var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
     //        html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
     //        html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
 
-          
+
     //        Vue.component('station-item', {
     //            props: ['stationitem', 'endshifttime'],
     //            template: html,
@@ -302,7 +307,7 @@ window.app.andoninteractiveUI = (function ($) {
     //                       var dateValueObject = {
 
     //                           timeValue: moment().format("hh:mm:ss A")
-                               
+
 
     //                       };
 

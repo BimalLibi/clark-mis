@@ -255,6 +255,8 @@
     <Compile Include="Models\DirectoryBrowsingModel.cs" />
     <Compile Include="Models\jQueryDataTableParamModel.cs" />
     <Compile Include="Models\RequestQuoteViewModel.cs" />
+    <Compile Include="Models\SoundTriggerJobClass.cs" />
+    <Compile Include="Models\SoundTriggerJobScheduler.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Utility\ApplicationExtensions.cs" />
