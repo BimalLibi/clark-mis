@@ -28,6 +28,7 @@ namespace ManufacturingInformationSystem.UI
             CreateFolders();
             CacheData();
             BulbTriggerJobScheduler.Start();
+            SoundTriggerJobScheduler.Start();
         }
 
         private void CreateFolders()
