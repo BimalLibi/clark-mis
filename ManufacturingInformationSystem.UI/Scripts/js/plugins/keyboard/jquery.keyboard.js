@@ -2915,7 +2915,7 @@ http://www.opensource.org/licenses/mit-license.php
 
 		// *** Useability ***
 		// Auto-accept content when clicking outside the keyboard (popup will close)
-		autoAccept: false,
+		autoAccept: true,
 		// Auto-accept content even if the user presses escape (only works if `autoAccept` is `true`)
 		autoAcceptOnEsc: false,
 
