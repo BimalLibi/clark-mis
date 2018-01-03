@@ -154,12 +154,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = "spaces are not allowed in username";
                     return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
                 }
-
-                if(model.UserNotificationMatrixList.Count() > model.UserNotificationMatrixList.Select(q => new { q.AndOnCategoryId, q.AndOnIssueLevelId, q.AndOnLocationId }).Distinct().Count())
-                {
-                    message = "duplicate entries for user notification matrix, please check the entries";
-                    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
-                }
+                model.UserNotificationMatrixList = model.UserNotificationMatrixList.GroupBy(q => new { q.AndOnCategoryId, q.AndOnIssueLevelId, q.AndOnLocationId }).Select(o=>o.FirstOrDefault()).ToList();
+                //if(model.UserNotificationMatrixList.Count() > model.UserNotificationMatrixList.Select(q => new { q.AndOnCategoryId, q.AndOnIssueLevelId, q.AndOnLocationId }).Distinct().Count())
+                //{
+                //    message = "duplicate entries for user notification matrix, please check the entries";
+                //    return Json(new { success = false, message = message }, JsonRequestBehavior.AllowGet);
+                //}
 
                 if (model.Id == Guid.Empty)
                 {
