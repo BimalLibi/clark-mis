@@ -68,9 +68,12 @@ window.app.userCreate = (function ($) {
         $(document).on('click', '#user-notification-list .delete', deleteRow);
         fnUpdateInitialModalValues();
         fnCheckAllSelection();
-        $('#andoncategory').append('<option value="allCategory">' + 'All Category' + '</option>');
-        $('#andoncolor').append('<option value="allIssueLevel">' + 'All Issue Level' + '</option>');
-        $('#andonlocation').append('<option value="allLocation">' + 'All Location' + '</option>');
+        if ($("#applicationUser-id").val() != undefined)
+        {
+            $('#andoncategory').append('<option value="allCategory">' + 'All Category' + '</option>');
+            $('#andoncolor').append('<option value="allIssueLevel">' + 'All Issue Level' + '</option>');
+            $('#andonlocation').append('<option value="allLocation">' + 'All Location' + '</option>');
+        }
         console.log(defaultModal);
     },
     initValidation = function (frmDialog) {
@@ -262,135 +265,16 @@ window.app.userCreate = (function ($) {
             }
         }
 
-        //$("#user-notification-list > tbody  > tr").each(function (i, v) {
-        //    var notificationModel = {
-        //        AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
-        //        AndOnLocationId: $(v).find(".line").attr("data-locationid"),
-        //        AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
-        //    };
-        //    model.UserNotificationMatrixList.push(notificationModel);
-        //});
         $("#user-notification-list > tbody  > tr").each(function (i, v) {
-            if ($(v).find(".category").attr("data-categoryid") == "allCategory" || $(v).find(".line").attr("data-locationid") == "allLocation"
-                || $(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                if ($(v).find(".category").attr("data-categoryid") == "allCategory") {
-                    var allCategoryList = document.getElementById('andoncategory');
-                    for (var i = 1; i < allCategoryList.length - 1; i++) {
-                        var allCategory = allCategoryList[i].value;
-                        if ($(v).find(".line").attr("data-locationid") == "allLocation") {
-                            var allLocationList = document.getElementById('andonlocation');
-                            for (var j = 1; j < allLocationList.length - 1; j++) {
-                                var allLocation = allLocationList[j].value;
-                                if ($(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                                    var allIssueLevelList = document.getElementById('andoncolor');
-                                    for (var k = 1; k < allIssueLevelList.length - 1; k++) {
-                                        var allIssueLevel = allIssueLevelList[k].value;
-                                        notificationModel =
-                                            {
-                                                AndOnCategoryId: allCategory,
-                                                AndOnLocationId: allLocation,
-                                                AndOnIssueLevelId: allIssueLevel
-                                            };
-                                        model.UserNotificationMatrixList.push(notificationModel);
-                                    }
-                                }
-                                else {
-                                    var allIssueLevel = $(v).find(".color").attr("data-colorid");
-                                    notificationModel =
-                                        {
-                                            AndOnCategoryId: allCategory,
-                                            AndOnLocationId: allLocation,
-                                            AndOnIssueLevelId: allIssueLevel
-                                        };
-                                    model.UserNotificationMatrixList.push(notificationModel);
-                                }
-                            }
-                        }
-                        else if ($(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                            var allLocation = $(v).find(".line").attr("data-locationid")
-                            var allIssueLevelList = document.getElementById('andoncolor');
-                            for (var k = 1; k < allIssueLevelList.length - 1; k++) {
-                                var allIssueLevel = allIssueLevelList[k].value;
-                                notificationModel =
-                                    {
-                                        AndOnCategoryId: allCategory,
-                                        AndOnLocationId: allLocation,
-                                        AndOnIssueLevelId: allIssueLevel
-                                    };
-                                model.UserNotificationMatrixList.push(notificationModel);
-                            }
-                        }
-                        else {
-                            var allIssueLevel = $(v).find(".color").attr("data-colorid");
-                            var allLocation = $(v).find(".line").attr("data-locationid");
-                            notificationModel =
-                                   {
-                                       AndOnCategoryId: allCategory,
-                                       AndOnLocationId: allLocation,
-                                       AndOnIssueLevelId: allIssueLevel
-                                   };
-                            model.UserNotificationMatrixList.push(notificationModel);
-                        }
-                    }
-                }
-                else if ($(v).find(".line").attr("data-locationid") == "allLocation" || $(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                    var allCategory = $(v).find(".category").attr("data-categoryid");
-                    if ($(v).find(".line").attr("data-locationid") == "allLocation") {
-                        var allLocationList = document.getElementById('andonlocation');
-                        for (var j = 1; j < allLocationList.length - 1; j++) {
-                            var allLocation = allLocationList[j].value;
-                            if ($(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                                var allIssueLevelList = document.getElementById('andoncolor');
-                                for (var k = 1; k < allIssueLevelList.length - 1; k++) {
-                                    var allIssueLevel = allIssueLevelList[k].value;
-                                    notificationModel =
-                                        {
-                                            AndOnCategoryId: allCategory,
-                                            AndOnLocationId: allLocation,
-                                            AndOnIssueLevelId: allIssueLevel
-                                        };
-                                    model.UserNotificationMatrixList.push(notificationModel);
-                                }
-                            }
-                            else {
-                                var allIssueLevel = $(v).find(".color").attr("data-colorid");
-                                notificationModel =
-                                    {
-                                        AndOnCategoryId: allCategory,
-                                        AndOnLocationId: allLocation,
-                                        AndOnIssueLevelId: allIssueLevel
-                                    };
-                                model.UserNotificationMatrixList.push(notificationModel);
-                            }
-                        }
-                    }
-                    else if ($(v).find(".color").attr("data-colorid") == "allIssueLevel") {
-                        var allLocation = $(v).find(".line").attr("data-locationid");
-                        var allIssueLevelList = document.getElementById('andoncolor');
-                        for (var k = 1; k < allIssueLevelList.length - 1; k++) {
-                            var allIssueLevel = allIssueLevelList[k].value;
-                            notificationModel =
-                                {
-                                    AndOnCategoryId: allCategory,
-                                    AndOnLocationId: allLocation,
-                                    AndOnIssueLevelId: allIssueLevel
-                                };
-                            model.UserNotificationMatrixList.push(notificationModel);
-                        }
-                    }
-                }
-            }
-            else {
-                notificationModel = {
-                    AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
-                    AndOnLocationId: $(v).find(".line").attr("data-locationid"),
-                    AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
-                };
-                model.UserNotificationMatrixList.push(notificationModel);
-            }
+            var notificationModel = {
+                AndOnCategoryId: $(v).find(".category").attr("data-categoryid"),
+                AndOnLocationId: $(v).find(".line").attr("data-locationid"),
+                AndOnIssueLevelId: $(v).find(".color").attr("data-colorid")
+            };
+            model.UserNotificationMatrixList.push(notificationModel);
         });
+        
         _isDirty = false;
-
         return;
         $.ajax({
             type: 'POST',
@@ -607,7 +491,7 @@ window.app.userCreate = (function ($) {
             return false;
         });
     },
-fnCheckAllSelection = function (e) {
+    fnCheckAllSelection = function (e) {
 
     //if($("#andoncategory").val()=='allCategory')
     //{
@@ -619,8 +503,8 @@ fnCheckAllSelection = function (e) {
     //    $('#andoncolor').append('<option value="allIssueLevel">' + 'All Issue Level' + '</option>');
     //    $('#andonlocation').append('<option value="allLocation">' + 'All Location' + '</option>');
     //}
-},
-addNewRow = function (e) {
+    },
+    addNewRow = function (e) {
     e.preventDefault();
     var form = $("#UserCreateForm");
     var category = form.find('#andoncategory').val();
@@ -648,7 +532,7 @@ addNewRow = function (e) {
         }
         else {
             $('#user-notification-list').append(
-              "<tr id=" + nextIndex + "><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id="' + nextIndex + '"><i class="fa fa-trash"></i>Delete</button>' + "</td></tr>"
+                "<tr id=" + nextIndex + "><td>" + nextIndex + "</td><td class='category' data-categoryid='" + category + "'>" + categoryVal + "</td><td class='color' data-colorid='" + color + "'>" + colorVal + "</td><td class='line' data-locationid='" + location + "'>" + locationVal + "</td><td>" + '<button class="btn btn-xs btn-secondary delete" data-id="' + nextIndex + '"><i class="fa fa-trash"></i>Delete</button>' + "</td></tr>"
             );
             notification("Add success", "addsuccess");
         }
@@ -660,8 +544,8 @@ addNewRow = function (e) {
     else {
         notification("Please select category, issue level and line", "error");
     }
-},
-fnIsAnytingChangedInForm = function () {
+    },
+    fnIsAnytingChangedInForm = function () {
     var model = {
         FirstName: $("#FirstName").val(),
         LastName: $("#LastName").val(),
@@ -736,11 +620,11 @@ fnIsAnytingChangedInForm = function () {
                         var allIssueLevel = $(v).find(".color").attr("data-colorid");
                         var allLocation = $(v).find(".line").attr("data-locationid");
                         notificationModel =
-                               {
-                                   AndOnCategoryId: allCategory,
-                                   AndOnLocationId: allLocation,
-                                   AndOnIssueLevelId: allIssueLevel
-                               };
+                                {
+                                    AndOnCategoryId: allCategory,
+                                    AndOnLocationId: allLocation,
+                                    AndOnIssueLevelId: allIssueLevel
+                                };
                         model.UserNotificationMatrixList.push(notificationModel);
                     }
                 }
@@ -802,8 +686,8 @@ fnIsAnytingChangedInForm = function () {
         }
     });
     return (JSON.stringify(model) === JSON.stringify(defaultModal));
-},
-deleteRow = function (e) {
+    },
+    deleteRow = function (e) {
     e.preventDefault();
     selectedrowId = $(this).parent().parent().attr("id");
     console.log(selectedrowId)
@@ -814,9 +698,9 @@ deleteRow = function (e) {
         $('#warning-box').removeClass('open');
     });
 
-},
+    },
 
-fnupdaterow = function (e) {
+    fnupdaterow = function (e) {
     e.preventDefault();
     $('#warning-box').removeClass('open');
     $("#user-notification-list #" + selectedrowId).remove();
@@ -826,10 +710,10 @@ fnupdaterow = function (e) {
     });
     selectedrowId = 0;
     console.log(selectedrowId)
-},
+    },
 
 
-validationForDuplicateEntry = function (category, color, location) {
+    validationForDuplicateEntry = function (category, color, location) {
     $("#user-notification-list > tbody  > tr").each(function (i, v) {
         var existingCategory = $(v).find(".category").attr("data-categoryid");
         var existingColor = $(v).find(".color").attr("data-colorid");
@@ -841,15 +725,15 @@ validationForDuplicateEntry = function (category, color, location) {
     });
 
     return true;
-},
-warningBox = function (message, param) {
+    },
+    warningBox = function (message, param) {
     $('#warning-box .mb-content').empty();
     $('#warning-box .mb-content').html(message);
     $('#warning-box').addClass('open');
 
     $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-},
-notification = function (message, type) {
+    },
+    notification = function (message, type) {
     if (type.toLowerCase() == "error") {
         $('#error-box .mb-content').empty();
         $('#error-box .mb-content').html(message);
@@ -869,11 +753,11 @@ notification = function (message, type) {
 
         //$('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     }
-};
+    };
     return {
         onDocumentReady: onDocumentReady,
     };
 
-}(jQuery));
+    }(jQuery));
 
 jQuery(app.userCreate.onDocumentReady);
