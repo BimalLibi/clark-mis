@@ -1046,3 +1046,6 @@ message-box .mb-container {
 .swal2-modal .swal2-textarea {
     font-size: 14px !important;
 }
+#AndOnCommentLogTable .dataTables_length {
+    float: none;
+}
