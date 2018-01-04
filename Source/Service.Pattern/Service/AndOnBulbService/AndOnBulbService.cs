@@ -280,5 +280,33 @@ namespace Service.Pattern.Service
             }
         }
 
+
+        public void RestoreStaticData()
+        {
+            StaticAndOnBulbList.RemoveList();
+            var greenIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Color.ToLower() == "green").FirstOrDefault();
+            var data = (from r in _andOnStationbulbRepository.TableAsNoTracking
+                        join q in _andOnStationStatusRepository.TableAsNoTracking on r.AndOnStationId equals q.AndOnStationId
+                        //join i in db.AndOnIssueLevel on q.AndOnIssueLevelId equals i.Id
+                        into a
+                        from b in a.DefaultIfEmpty()
+                        select new StaticAndOnBulbDTO()
+                        {
+                            IP = r.IP,
+                            UserName = r.UserName,
+                            BulbId = r.BulbId,
+                            sat = b == null ? greenIssueLevel.Saturation : b.AndOnIssueLevel.Brightness,
+                            bri = b == null ? greenIssueLevel.Brightness : b.AndOnIssueLevel.Brightness,
+                            hue = b == null ? greenIssueLevel.Hue : b.AndOnIssueLevel.Hue,
+                            Color = b == null ? greenIssueLevel.Color : b.AndOnIssueLevel.Color,
+                            StationId = r.AndOnStationId,
+                            IssueLevelId = b == null ? greenIssueLevel.Id : b.Id
+                        }).ToList();
+
+            foreach (var item in data)
+            {
+                StaticAndOnBulbList.Add(item);
+            }
+        }
     }
 }

@@ -3445,6 +3445,11 @@ button.swal2-cancel {
 @media(min-width: 1400px) {
     #comment_keyboard {
         left: 50%;
-        top: calc(50% + 12px);
+        top: calc(50% + -90px);
     }
+}
+.ui-keyboard-button {
+    height: 4em;
+    min-width: 4em;
+    font-size: 1em;
 }

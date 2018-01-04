@@ -41,6 +41,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult SynchronizeBulb()
         {
+            _andOnBulbService.RestoreStaticData();
             var data = _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
             IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
             scheduler.ResumeJob(new JobKey("bulbtriggerjob"));

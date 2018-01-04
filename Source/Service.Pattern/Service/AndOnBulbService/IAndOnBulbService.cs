@@ -14,5 +14,6 @@ namespace Service.Pattern.Service
         AndOnBulbDTO GetState(AndOnBulbDTO entity);
         bool TurnOffOnAllBulb(BulbAction action);
         void BulbBlink();
+        void RestoreStaticData();
     }
 }
