@@ -192,14 +192,22 @@ window.app.andonreport = (function ($) {
         var categoryId = $("#category").val();
         //$('#table-list-commentlog').css({ visibility: 'collapse' });
         var table = $("#table-list-commentlog").DataTable({
-            "bJQueryUI": false,
+            "dom": '<lf<"table-responsive"t>ip>',
+            "responsive": {
+                details: {
+                    display: $.fn.dataTable.Responsive.display.childRowImmediate,
+                    type: ''
+                }
+            },
             "bProcessing": false,
             "sPagination": true,
             "bAutoWidth": false,
+            //"deferLoading": 0,
+            "searching": false,
+            "responsive": true,
             "destroy": true,
-            //"responsive": true,
             "bServerSide": true,
-            "scrollX": true,
+            "order": [[2, "desc"]],
             "sAjaxSource": "/AndonReport/AndonReportCommentLog",
             "fnServerParams": function (aoData) {
                 aoData.push({ "name": "fromDate", "value": fromDate });
@@ -232,7 +240,7 @@ window.app.andonreport = (function ($) {
               {
                   "mData": 'Duartion',
                   "bSearchable": false,
-                  "bSortable": true,
+                  "bSortable": false,
                   "aTargets": [3]
               },
                 {

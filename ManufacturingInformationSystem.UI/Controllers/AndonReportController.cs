@@ -250,8 +250,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
             Expression<Func<AndOnEventDTO, string>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.AndOnStation :
                 sortColumnIndex == 2 ? c.AndOnStation :
-                //sortColumnIndex == 3 ? c.Duration :
                 sortColumnIndex == 4 ? c.AndOnCategory :
                 sortColumnIndex == 5 ? c.AndOnIssueLevel : c.Comments
                 );
