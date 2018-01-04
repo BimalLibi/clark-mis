@@ -82,21 +82,23 @@ namespace ManufacturingInformationSystem.UI
                         isStartShift = true;
                     }
                 }
-
-                var data = (from q in db.AndOnStationStatus
-                            join r in db.AndOnStationBulb on q.AndOnStationId equals r.AndOnStationId
-                            join i in db.AndOnIssueLevel on q.AndOnIssueLevelId equals i.Id
+                var greenIssueLevel = db.AndOnIssueLevel.Where(q => q.Color.ToLower() == "green").FirstOrDefault();
+                var data = (from r in db.AndOnStationBulb 
+                            join q in db.AndOnStationStatus on r.AndOnStationId equals q.AndOnStationId
+                            //join i in db.AndOnIssueLevel on q.AndOnIssueLevelId equals i.Id
+                            into a
+                            from b in a.DefaultIfEmpty()
                             select new StaticAndOnBulbDTO()
                             {
                                 IP = r.IP,
                                 UserName = r.UserName,
                                 BulbId = r.BulbId,
-                                sat = i.Saturation,
-                                bri = i.Brightness,
-                                hue = i.Hue,
-                                Color = i.Color,
-                                StationId = q.AndOnStationId,
-                                IssueLevelId = q.AndOnIssueLevelId
+                                sat = b == null ? greenIssueLevel.Saturation : b.AndOnIssueLevel.Brightness ,
+                                bri = b == null ? greenIssueLevel.Brightness : b.AndOnIssueLevel.Brightness,
+                                hue = b == null ? greenIssueLevel.Hue : b.AndOnIssueLevel.Hue,
+                                Color = b == null ? greenIssueLevel.Color : b.AndOnIssueLevel.Color,
+                                StationId = r.AndOnStationId,
+                                IssueLevelId = b == null ? greenIssueLevel.Id : b.Id
                             }).ToList();
 
                 foreach(var item in data)

@@ -22,7 +22,7 @@ namespace ManufacturingInformationSystem.UI.Models
                 .WithIdentity("bulbtrigger","bulbgroup")
                    .WithDailyTimeIntervalSchedule
                    (s =>
-                       s.WithIntervalInSeconds(17)
+                       s.WithIntervalInSeconds(60)
                            .OnEveryDay()
                            .StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(0, 0))
                    )
