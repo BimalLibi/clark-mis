@@ -267,7 +267,7 @@ namespace Service.Pattern
                     if (model.Category == null || model.Category == Guid.Empty)
                     {
                         result.Output = false;
-                        result.Message = "Please enter Category before closing the issue";
+                        result.Message = "Please enter Category before closing this issue";
                         return result;
                     }
 
@@ -347,12 +347,18 @@ namespace Service.Pattern
                             defaultUser.Email = mailTo;
                             userList.Add(defaultUser);
                         }
-
-                        userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
                     else
                     {
-                        userList = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                        var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+                        foreach (var mailTo in mailToList)
+                        {
+                            var defaultUser = new UserNotificationMatrixDTO();
+                            defaultUser.Email = mailTo;
+                            userList.Add(defaultUser);
+                        }
+
+                        userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
 
                     Parallel.ForEach(userList, item =>
