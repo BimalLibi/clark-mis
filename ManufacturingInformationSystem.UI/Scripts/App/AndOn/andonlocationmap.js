@@ -16,9 +16,9 @@ window.app.andonlocationmap = (function ($) {
    
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
-            //console.log(valueForSignalr)
+            ////console.log(valueForSignalr)
             //loadLocationMapData();
-            //console.log("Before:" + locationData);
+            ////console.log("Before:" + locationData);
             
             var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
             for (var i = 0; i < test.Station.length; i++) {
@@ -52,12 +52,12 @@ window.app.andonlocationmap = (function ($) {
                     locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
                 }
             }
-            //console.log(locationData)
-            //console.log("Lo:" + locationData)
+            ////console.log(locationData)
+            ////console.log("Lo:" + locationData)
         },
         EndShiftTime: function (srEndShiftTime) {
            
-            //console.log(srEndShiftTime);
+            ////console.log(srEndShiftTime);
             
             for(var i=0;i<locationData.length;i++) 
             {
@@ -67,7 +67,7 @@ window.app.andonlocationmap = (function ($) {
             
 
    
-            //console.log(locationData);
+            ////console.log(locationData);
             
         }
 
@@ -107,9 +107,9 @@ window.app.andonlocationmap = (function ($) {
         //$(document).on('click', "#andOnPopUp #comment", fnInitKeyboard);
         $(document).on('click', "#btn-ok", fnReportProblem);
         //$(document).on('click', "#btn-click", function () {
-        //    console.log(locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0]);
+        //    //console.log(locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0]);
         //    locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0].Color = "gradient-green";
-        //    console.log(locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0]);
+        //    //console.log(locationData.filter(function (el) { return el.LocationName == 'hv'; })[0].Station[0]);
         //});
 
     },
@@ -382,7 +382,7 @@ window.app.andonlocationmap = (function ($) {
             //if (check.length > 0) {
             //    locationData = check;
             //}
-            console.log(locationData);
+            //console.log(locationData);
             var html = "<div><div class='grid-circle'  v-cloak v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
             html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
@@ -397,7 +397,7 @@ window.app.andonlocationmap = (function ($) {
                         template: '<span>{{this.timeValue}}</span>',
                         watch: {
                             endshifttime: function (newVal, oldVal) { // watch it
-                                console.log('Prop changed: ', newVal, ' | was: ', oldVal)
+                                //console.log('Prop changed: ', newVal, ' | was: ', oldVal)
                                 if (newVal != null) {
                                     window.clearInterval(this.intervalId);
                                     document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
@@ -468,8 +468,8 @@ window.app.andonlocationmap = (function ($) {
                                 }
                                 else {
                                     var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
-                                    console.log("Issue Time", time);
-                                    console.log("End Time", endtimeStamp);
+                                    //console.log("Issue Time", time);
+                                    //console.log("End Time", endtimeStamp);
                                     var diff = Math.round((endtimeStamp - time) / 1000);
                                     var h = Math.floor(diff / (60 * 60));
                                     if (h < 10) {
@@ -488,7 +488,7 @@ window.app.andonlocationmap = (function ($) {
 
                                     this.timeValue = h + ":" + m + ":" + s;
                                 }
-                                console.log(this.endshifttime);
+                                //console.log(this.endshifttime);
 
                                 return this.timeValue;
                             }
@@ -656,7 +656,7 @@ window.app.andonlocationmap = (function ($) {
             url: '/AndOn/GetColorForBlink'
         }).done(function (response) {
             blinkLocation = response.aaData;
-            console.log(blinkLocation);
+            //console.log(blinkLocation);
             var app1 = new Vue({
                 el: '#test',
                 data: {

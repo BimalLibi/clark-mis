@@ -16,9 +16,9 @@ window.app.andoninteractiveUI = (function ($) {
     var audioUrl = $("#AudioURL").val();
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
-            console.log(valueForSignalr)
+            //console.log(valueForSignalr)
             //loadLocationMapData();
-            //console.log("Before:" + locationData);
+            ////console.log("Before:" + locationData);
 
             var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
             for (var i = 0; i < test.Station.length; i++) {
@@ -53,12 +53,12 @@ window.app.andoninteractiveUI = (function ($) {
 
 
             }
-            console.log(locationData)
-            console.log("Lo:" + locationData)
+            //console.log(locationData)
+            //console.log("Lo:" + locationData)
         },
         //EndShiftTimeInteractiveUI: function (isStartShift) {
 
-        //    console.log(isStartShift);
+        //    //console.log(isStartShift);
 
         //    var isStartStop = isStartShift;
         //    location.reload();
@@ -67,7 +67,7 @@ window.app.andoninteractiveUI = (function ($) {
 
         EndShiftTime: function (srEndShiftTime) {
 
-            console.log(srEndShiftTime);
+            //console.log(srEndShiftTime);
 
             for (var i = 0; i < locationData.length; i++) {
                 locationData[i].EndShiftTime = srEndShiftTime;
@@ -76,7 +76,7 @@ window.app.andoninteractiveUI = (function ($) {
 
 
 
-            console.log(locationData);
+            //console.log(locationData);
 
         },
 
@@ -113,7 +113,7 @@ window.app.andoninteractiveUI = (function ($) {
     },
 
     initUI = function () {
-        console.log("here");
+        //console.log("here");
         loadLocationMapData();
         fnGetLocaionMap();
         //setInterval(function () {
@@ -151,7 +151,7 @@ window.app.andoninteractiveUI = (function ($) {
              //if (check.length > 0) {
              //    locationData = check;
              //}
-             console.log(locationData);
+             //console.log(locationData);
              var html = "<div><div class='grid-circle'  v-cloak v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
              html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
              html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
@@ -166,7 +166,7 @@ window.app.andoninteractiveUI = (function ($) {
                          template: '<span>{{this.timeValue}}</span>',
                          watch: {
                              endshifttime: function (newVal, oldVal) { // watch it
-                                 console.log('Prop changed: ', newVal, ' | was: ', oldVal)
+                                 //console.log('Prop changed: ', newVal, ' | was: ', oldVal)
                                  if (newVal != null) {
                                      window.clearInterval(this.intervalId);
                                      //document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
@@ -237,8 +237,8 @@ window.app.andoninteractiveUI = (function ($) {
                                  }
                                  else {
                                      var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
-                                     console.log("Issue Time", time);
-                                     console.log("End Time", endtimeStamp);
+                                     //console.log("Issue Time", time);
+                                     //console.log("End Time", endtimeStamp);
                                      var diff = Math.round((endtimeStamp - time) / 1000);
                                      var h = Math.floor(diff / (60 * 60));
                                      if (h < 10) {
@@ -257,7 +257,7 @@ window.app.andoninteractiveUI = (function ($) {
 
                                      this.timeValue = h + ":" + m + ":" + s;
                                  }
-                                 console.log(this.endshifttime);
+                                 //console.log(this.endshifttime);
 
                                  return this.timeValue;
                              }
@@ -339,8 +339,8 @@ window.app.andoninteractiveUI = (function ($) {
     //                       }
     //                       else {
     //                           var endtimeStamp = new Date(parseInt(this.endshifttime.replace('/Date(', ''))).getTime();
-    //                           console.log("Issue Time", time);
-    //                           console.log("End Time", endtimeStamp);
+    //                           //console.log("Issue Time", time);
+    //                           //console.log("End Time", endtimeStamp);
     //                           var diff = Math.round((endtimeStamp - time) / 1000);
     //                           var h = Math.floor(diff / (60 * 60));
     //                           if (h < 10) {
@@ -359,7 +359,7 @@ window.app.andoninteractiveUI = (function ($) {
 
     //                           dateValueObject.timeValue = h + ":" + m + ":" + s;
     //                       }
-    //                       console.log(this.endshifttime);
+    //                       //console.log(this.endshifttime);
 
     //                       return dateValueObject;
     //                   }
