@@ -16,7 +16,7 @@ window.app.andonlocationmap = (function ($) {
    
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
-            console.log(valueForSignalr)
+            //console.log(valueForSignalr)
             //loadLocationMapData();
             //console.log("Before:" + locationData);
             
@@ -52,12 +52,12 @@ window.app.andonlocationmap = (function ($) {
                     locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
                 }
             }
-            console.log(locationData)
-            console.log("Lo:" + locationData)
+            //console.log(locationData)
+            //console.log("Lo:" + locationData)
         },
         EndShiftTime: function (srEndShiftTime) {
            
-            console.log(srEndShiftTime);
+            //console.log(srEndShiftTime);
             
             for(var i=0;i<locationData.length;i++) 
             {
@@ -67,7 +67,7 @@ window.app.andonlocationmap = (function ($) {
             
 
    
-            console.log(locationData);
+            //console.log(locationData);
             
         }
 
