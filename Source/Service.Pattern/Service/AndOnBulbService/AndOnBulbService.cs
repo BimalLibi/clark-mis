@@ -17,15 +17,18 @@ namespace Service.Pattern.Service
         private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
         private readonly IAndOnIssueLevelRepository _andOnColorRepository;
         private readonly IAndOnStationStatusRepository _andOnStationStatusRepository;
+        private readonly ISendEmailService _sendEmailService;
         public AndOnBulbService(
             IAndOnIssueLevelRepository andOnColorRepository,
             IAndOnStationBulbRepository andOnStationBulbRepository,
-            IAndOnStationStatusRepository andOnStationStatusRepository
+            IAndOnStationStatusRepository andOnStationStatusRepository,
+            ISendEmailService sendEmailService
             )
         {
             this._andOnColorRepository = andOnColorRepository;
             this._andOnStationbulbRepository = andOnStationBulbRepository;
             this._andOnStationStatusRepository = andOnStationStatusRepository;
+            this._sendEmailService = sendEmailService;
         }
 
         public bool ExecuteAction(Guid StationId, Guid IssueLevelId, BulbAction action)
@@ -99,7 +102,7 @@ namespace Service.Pattern.Service
 
                 if (data.ColorInfo.Color.ToLower() == "green")
                 {
-                    
+
                     paramforGreen.bri = param.bri;
                     paramforGreen.hue = param.hue;
                     paramforGreen.sat = param.sat;
@@ -131,13 +134,37 @@ namespace Service.Pattern.Service
             }
 
         }
-
+        public class WebClientWithTimeout : System.Net.WebClient
+        {
+            protected override System.Net.WebRequest GetWebRequest(Uri address)
+            {
+                System.Net.WebRequest wr = base.GetWebRequest(address);
+                var timeout = System.Configuration.ConfigurationManager.AppSettings["WebClientTimeOut"];
+                wr.Timeout = timeout != "" ? Convert.ToInt32(timeout) : 6000; // timeout in milliseconds (ms)
+                return wr;
+            }
+        }
         private void SwitchOnOffLight(byte[] myData, string ip, string username, string bulbid)
         {
-            using (var client = new System.Net.WebClient())
+            try
             {
-                var response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
-                var resultData = Encoding.UTF8.GetString(response, 0, response.Length);
+                using (var client = new WebClientWithTimeout())
+                {
+                    var response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
+                    var responseMessage = Encoding.UTF8.GetString(response, 0, response.Length);
+                    if (responseMessage.ToString().ToLower().Contains("error"))
+                    {
+                        var responseGet=client.DownloadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state");
+                        var responseGetMessage = Encoding.UTF8.GetString(responseGet, 0, responseGet.Length);
+                        response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
+                    }
+                }
+            }
+            catch (System.Net.WebException ex)
+            {
+                string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
+                string message = "Error occur when turn on/off a bulb id " + bulbid + ", IP " + ip + ", and User name " + username;
+                _sendEmailService.SendEmail(emailRecipient, "Bulb turn on/off Issue", message);
             }
         }
         //Also sync last issuelevel bulb
@@ -168,13 +195,10 @@ namespace Service.Pattern.Service
                             param.alert = "lselect";
                         }
 
-                        using (var client = new System.Net.WebClient())
-                        {
-                            byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                            var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
-                        }
+                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                        SwitchOnOffLight(myData, data.IP, data.UserName, data.BulbId);
                     }
-                    catch(Exception ex)
+                    catch (Exception ex)
                     {
                         continue;
                     }
@@ -226,8 +250,8 @@ namespace Service.Pattern.Service
                     {
                         param.alert = "lselect";
                     }
-                    
-                    if(data.Color.ToLower() == "green")
+
+                    if (data.Color.ToLower() == "green")
                     {
                         paramforGreen.bri = param.bri;
                         paramforGreen.hue = param.hue;
@@ -247,14 +271,6 @@ namespace Service.Pattern.Service
 
                     SwitchOnOffLight(myData, data.IP, data.UserName, data.BulbId);
 
-                    //using (var client = new System.Net.WebClient())
-                    //{
-                    //    byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                    //    byte[] myData1 = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(offBulb));
-                    //    var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
-                    //    var test = response;
-                    //    var resultData = Encoding.UTF8.GetString(response, 0, response.Length);
-                    //}
                 }
                 return true;
             }

@@ -211,22 +211,26 @@ namespace Service.Pattern.Service.AndonStationBulb
 
                     if (currentIssueLevel != null)
                     {
-                        var issuelevel = _andOnColorRepository.TableAsNoTracking.Where(x => x.Id == currentIssueLevel.AndOnIssueLevelId).FirstOrDefault();
-                        var isStartShift = _commonService.IsStartShift();
-                        var staticData = new StaticAndOnBulbDTO()
+                        var issuelevel = _andOnColorRepository.TableAsNoTracking.Where(x => x.Id == currentIssueLevel.AndOnIssueLevelId);
+                        var issueLevelFirst = issuelevel.FirstOrDefault();
+                        if(issueLevelFirst!=null)
                         {
-                            IP = andOnStationbulbData.IP,
-                            UserName = andOnStationbulbData.UserName,
-                            BulbId = andOnStationbulbData.BulbId,
-                            sat = issuelevel.Saturation,
-                            bri = issuelevel.Brightness,
-                            hue = issuelevel.Hue,
-                            Color = issuelevel.Color,
-                            on = isStartShift,
-                            StationId = entity.AndOnStationId,
-                            IssueLevelId = issuelevel.Id
-                        };
-                        StaticAndOnBulbList.Edit(staticData);
+                            var isStartShift = _commonService.IsStartShift();
+                            var staticData = new StaticAndOnBulbDTO()
+                            {
+                                IP = andOnStationbulbData.IP,
+                                UserName = andOnStationbulbData.UserName,
+                                BulbId = andOnStationbulbData.BulbId,
+                                sat = issueLevelFirst.Saturation,
+                                bri = issueLevelFirst.Brightness,
+                                hue = issueLevelFirst.Hue,
+                                Color = issueLevelFirst.Color,
+                                on = isStartShift,
+                                StationId = entity.AndOnStationId,
+                                IssueLevelId = issueLevelFirst.Id
+                            };
+                            StaticAndOnBulbList.Edit(staticData);
+                        }
                     }
                 }
 
