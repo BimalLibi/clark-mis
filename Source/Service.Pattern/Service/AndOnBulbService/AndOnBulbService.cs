@@ -82,6 +82,7 @@ namespace Service.Pattern.Service
         {
             try
             {
+                var paramforGreen = new ColorParamForGreen();
                 var param = new ColorParam();
                 param.bri = data.ColorInfo.Brightness;
                 param.hue = data.ColorInfo.Hue;
@@ -96,16 +97,31 @@ namespace Service.Pattern.Service
                     param.on = true;
                 }
 
+                if (data.ColorInfo.Color.ToLower() == "green")
+                {
+                    
+                    paramforGreen.bri = param.bri;
+                    paramforGreen.hue = param.hue;
+                    paramforGreen.sat = param.sat;
+                    paramforGreen.on = param.on;
+                }
+
                 if (data.ColorInfo.Color.ToLower() != "green" && param.on)
                 {
                     param.alert = "lselect";
                 }
 
-                using (var client = new System.Net.WebClient())
+                byte[] myData;
+                if (data.ColorInfo.Color.ToLower() != "green")
                 {
-                    byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                    var response = client.UploadData("http://" + data.BulbInfo.IP + "/api/" + data.BulbInfo.UserName + "/lights/" + data.BulbInfo.BulbId.ToString() + "/state", "PUT", myData);
+                    myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
                 }
+                else
+                {
+                    myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
+                }
+
+                SwitchOnOffLight(myData, data.BulbInfo.IP, data.BulbInfo.UserName, data.BulbInfo.BulbId);
 
                 return true;
             }
@@ -114,6 +130,15 @@ namespace Service.Pattern.Service
                 return false;
             }
 
+        }
+
+        private void SwitchOnOffLight(byte[] myData, string ip, string username, string bulbid)
+        {
+            using (var client = new System.Net.WebClient())
+            {
+                var response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
+                var resultData = Encoding.UTF8.GetString(response, 0, response.Length);
+            }
         }
         //Also sync last issuelevel bulb
         private bool TurnOffOnAllBulbFunction(BulbAction action)
@@ -188,6 +213,7 @@ namespace Service.Pattern.Service
             {
                 foreach (var data in StaticAndOnBulbList.GetStaticAndOnBulbList())
                 {
+                    var paramforGreen = new ColorParamForGreen();
                     var param = new ColorParam();
                     param.bri = data.bri;
                     param.hue = data.hue;
@@ -200,14 +226,35 @@ namespace Service.Pattern.Service
                     {
                         param.alert = "lselect";
                     }
-
-                    using (var client = new System.Net.WebClient())
+                    
+                    if(data.Color.ToLower() == "green")
                     {
-                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                        byte[] myData1 = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(offBulb));
-                        var response1 = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData1);
-                        var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
+                        paramforGreen.bri = param.bri;
+                        paramforGreen.hue = param.hue;
+                        paramforGreen.sat = param.sat;
+                        paramforGreen.on = param.on;
                     }
+
+                    byte[] myData;
+                    if (data.Color.ToLower() != "green")
+                    {
+                        myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                    }
+                    else
+                    {
+                        myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
+                    }
+
+                    SwitchOnOffLight(myData, data.IP, data.UserName, data.BulbId);
+
+                    //using (var client = new System.Net.WebClient())
+                    //{
+                    //    byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                    //    byte[] myData1 = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(offBulb));
+                    //    var response = client.UploadData("http://" + data.IP + "/api/" + data.UserName + "/lights/" + data.BulbId.ToString() + "/state", "PUT", myData);
+                    //    var test = response;
+                    //    var resultData = Encoding.UTF8.GetString(response, 0, response.Length);
+                    //}
                 }
                 return true;
             }

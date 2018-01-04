@@ -12,6 +12,7 @@ using System.Web.Mvc;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
+    [Authorize]
     public class AndOnStationBulbController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;

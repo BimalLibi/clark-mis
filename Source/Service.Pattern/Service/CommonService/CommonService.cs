@@ -267,7 +267,7 @@ namespace Service.Pattern
                     if (model.Category == null || model.Category == Guid.Empty)
                     {
                         result.Output = false;
-                        result.Message = "Please enter Category before closing the issue";
+                        result.Message = "Please enter Category before closing this issue";
                         return result;
                     }
 
@@ -348,7 +348,7 @@ namespace Service.Pattern
                             userList.Add(defaultUser);
                         }
 
-                        userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
+                        //userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
                     else
                     {

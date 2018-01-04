@@ -196,7 +196,7 @@ namespace Service.Pattern.Service
                     IssueEndTime=s.IssueEndTime,                  
                     Id=s.Id,
                     Comments=s.Comments
-                });
+                }).OrderByDescending(q => q.IssueStartTime);
             return result;
         }
 
