@@ -100,7 +100,6 @@
   <ItemGroup>
     <Compile Include="CustomHelper.cs" />
     <Compile Include="Service\AndOnBulbService\AndOnBulbService.cs" />
-    <Compile Include="Service\AndOnBulbService\ApplicationUserManager.cs" />
     <Compile Include="Service\AndOnBulbService\IAndOnBulbService.cs" />
     <Compile Include="Service\AndonReport\AndonReportService.cs" />
     <Compile Include="Service\AndonReport\IAndonReportService.cs" />

@@ -85,44 +85,7 @@ namespace Service.Pattern.Service
         {
             try
             {
-                var paramforGreen = new ColorParamForGreen();
-                var param = new ColorParam();
-                param.bri = data.ColorInfo.Brightness;
-                param.hue = data.ColorInfo.Hue;
-                param.sat = data.ColorInfo.Saturation;
-                param.on = true;
-                if (data.BulbAction.ToString() == "TurnOff")
-                {
-                    param.on = false;
-                }
-                else
-                {
-                    param.on = true;
-                }
-
-                if (data.ColorInfo.Color.ToLower() == "green")
-                {
-
-                    paramforGreen.bri = param.bri;
-                    paramforGreen.hue = param.hue;
-                    paramforGreen.sat = param.sat;
-                    paramforGreen.on = param.on;
-                }
-
-                if (data.ColorInfo.Color.ToLower() != "green" && param.on)
-                {
-                    param.alert = "lselect";
-                }
-
-                byte[] myData;
-                if (data.ColorInfo.Color.ToLower() != "green")
-                {
-                    myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                }
-                else
-                {
-                    myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
-                }
+                var myData = this.GetParamData(data.ColorInfo.Brightness, data.ColorInfo.Hue, data.ColorInfo.Saturation, data.ColorInfo.Color, true);
 
                 SwitchOnOffLight(myData, data.BulbInfo.IP, data.BulbInfo.UserName, data.BulbInfo.BulbId);
 
@@ -150,13 +113,33 @@ namespace Service.Pattern.Service
             {
                 using (var client = new WebClientWithTimeout())
                 {
+                    var inputdata = JsonConvert.DeserializeObject<ColorParam>(Encoding.UTF8.GetString(myData, 0, myData.Length));
                     var response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
                     var responseMessage = Encoding.UTF8.GetString(response, 0, response.Length);
                     if (responseMessage.ToString().ToLower().Contains("error"))
                     {
-                        var responseGet=client.DownloadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state");
-                        var responseGetMessage = Encoding.UTF8.GetString(responseGet, 0, responseGet.Length);
-                        response = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
+                        if (responseMessage.ToString().ToLower().Contains("not available"))
+                        {
+                            string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
+                            string message = "Bulb id " + bulbid + " was not found for IP " + ip + " and User name " + username;
+                            _sendEmailService.SendEmail(emailRecipient, "Bulb Not Available", message);
+                        }
+                        else if (responseMessage.ToString().ToLower().Contains("unauthorized user"))
+                        {
+                            string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
+                            string message = "User name " + username + " was unauthorized for  IP " + ip + " and bulb Id " + bulbid;
+                            _sendEmailService.SendEmail(emailRecipient, "Unauthorized User(Bulb)", message);
+                        }
+                    }
+                    else
+                    {
+                        var getResponse = client.DownloadData("http://" + ip + "/api/" + username + "/lights/" + bulbid);
+                        var responseGetMessage = Encoding.UTF8.GetString(getResponse, 0, getResponse.Length);
+                        var data = JsonConvert.DeserializeObject<AndOnResponse>(responseGetMessage);
+                        if ((inputdata.bri != data.State.bri) || (inputdata.hue != data.State.hue) || (inputdata.sat != data.State.sat))
+                        {
+                            var reResponse = client.UploadData("http://" + ip + "/api/" + username + "/lights/" + bulbid + "/state", "PUT", myData);
+                        }
                     }
                 }
             }
@@ -184,18 +167,8 @@ namespace Service.Pattern.Service
                 {
                     try
                     {
-                        var param = new ColorParam();
-                        param.bri = data.bri;
-                        param.hue = data.hue;
-                        param.sat = data.sat;
-                        param.on = data.on;
+                        var myData = this.GetParamData(data.bri, data.hue, data.sat, data.Color, isBulbOn);
 
-                        if (data.Color.ToLower() != "green" && param.on)
-                        {
-                            param.alert = "lselect";
-                        }
-
-                        byte[] myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
                         SwitchOnOffLight(myData, data.IP, data.UserName, data.BulbId);
                     }
                     catch (Exception ex)
@@ -210,6 +183,41 @@ namespace Service.Pattern.Service
                 return false;
             }
 
+        }
+
+        public byte[] GetParamData(int bri, int hue, int sat, string color, bool isBulbOn)
+        {
+            var paramforGreen = new ColorParamForGreen();
+            var param = new ColorParam();
+            param.bri = bri;
+            param.hue = hue;
+            param.sat = sat;
+            param.on = isBulbOn;
+
+            if (color.ToLower() == "green")
+            {
+                paramforGreen.bri = param.bri;
+                paramforGreen.hue = param.hue;
+                paramforGreen.sat = param.sat;
+                paramforGreen.on = param.on;
+            }
+
+            if (color.ToLower() != "green" && param.on)
+            {
+                param.alert = "lselect";
+            }
+
+            byte[] myData;
+            if (color.ToLower() != "green")
+            {
+                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+            }
+            else
+            {
+                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
+            }
+
+            return myData;
         }
 
         public List<AndOnBulbDTO> GetStateOfAllLight()
@@ -237,38 +245,7 @@ namespace Service.Pattern.Service
             {
                 foreach (var data in StaticAndOnBulbList.GetStaticAndOnBulbList())
                 {
-                    var paramforGreen = new ColorParamForGreen();
-                    var param = new ColorParam();
-                    param.bri = data.bri;
-                    param.hue = data.hue;
-                    param.sat = data.sat;
-                    param.on = data.on;
-                    var offBulb = new ColorParam();
-                    offBulb.on = false;
-
-                    if (data.Color.ToLower() != "green" && param.on)
-                    {
-                        param.alert = "lselect";
-                    }
-
-                    if (data.Color.ToLower() == "green")
-                    {
-                        paramforGreen.bri = param.bri;
-                        paramforGreen.hue = param.hue;
-                        paramforGreen.sat = param.sat;
-                        paramforGreen.on = param.on;
-                    }
-
-                    byte[] myData;
-                    if (data.Color.ToLower() != "green")
-                    {
-                        myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
-                    }
-                    else
-                    {
-                        myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
-                    }
-
+                    var myData = this.GetParamData(data.bri, data.hue, data.sat, data.Color, data.on);
                     SwitchOnOffLight(myData, data.IP, data.UserName, data.BulbId);
 
                 }
