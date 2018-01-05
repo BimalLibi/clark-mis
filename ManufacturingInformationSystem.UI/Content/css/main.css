@@ -1049,3 +1049,17 @@ message-box .mb-container {
 #AndOnCommentLogTable .dataTables_length {
     float: none;
 }
+table#table-list-commentlog.table tbody tr td:nth-child(4) {
+    text-align: right;
+}
+table#table-list-commentlog.table tbody tr td:nth-child(7) {
+    width: 450px;
+}
+#table-list-commentlog .sorting:before, #table-list-commentlog .sorting_desc:before, #table-list-commentlog .sorting_asc:before {
+    position: absolute;
+    left: calc(50% + 35px );
+    top: 22px;
+}
+table#table-list-commentlog.table thead tr th, table#table-list-commentlog.table tbody tr td {
+    border-right: 1px solid #dcdcdc;
+}

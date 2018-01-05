@@ -306,7 +306,6 @@
         $(document).ready(function () {
             $('.page-content').css('min-height', $(window).height());
             $(".main-content").css("min-height", $(window).outerHeight() - ($(".headerdiv").outerHeight() + $(".copyright-text").outerHeight()));
-            debugger;
             if (window.location.href.toString().toLowerCase().indexOf('home') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#dashboard').closest('li').addClass('active')

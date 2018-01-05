@@ -2598,6 +2598,7 @@ td.td-pdf-link {
 }
 
 .location-row {
+    min-height: 170px;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -3449,7 +3450,7 @@ button.swal2-cancel {
     }
 }
 .ui-keyboard-button {
-    height: 4em !important;
+    height: 3em !important;
     min-width: 4em !important;
     font-size: 1em !important;
 }

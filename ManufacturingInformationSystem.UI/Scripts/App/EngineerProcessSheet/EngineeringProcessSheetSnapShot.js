@@ -22,7 +22,7 @@
 
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
-            console.log("broadcast interative");
+            //console.log("broadcast interative");
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
@@ -37,7 +37,7 @@
         }//
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
-            console.log("broadcast unscheduled interative");
+            //console.log("broadcast unscheduled interative");
             if (stationName == "Set Station") {
                 setGoals.removeByProperty('projectNumber', projectNumber);
             }
@@ -62,7 +62,7 @@
             }
         }
         //loadAllGoals();
-        //console.log(colorBlink);
+        ////console.log(colorBlink);
     }
 
     });
@@ -89,7 +89,7 @@
         localStorage.setItem("connection-status", "disconnected");
         if (tryingToReconnect) {
             //notifyUserOfDisconnect(); // Your function to notify user.
-            console.log("disconnected interactive");
+            //console.log("disconnected interactive");
             setTimeout(function () {
                 reconnect();
             }, 10000);
@@ -172,7 +172,7 @@
     }
 
     $(window).resize(function () {
-        console.log('resize');
+        //console.log('resize');
         var windowWidth = $(window).width();
         $('.list-container').slimScroll({ destroy: true });
 
@@ -209,7 +209,7 @@
     $(document).on('click', "#btn-click", function () {
         
         colorBlink[1].Color = "blinkRed";
-        console.log(colorBlink[1].Color);
+        //console.log(colorBlink[1].Color);
     });
     var loadAllGoals = function () {
         return $.when(
@@ -229,7 +229,7 @@
                         configs = configsResp[0].data;
                         processStages = processStageResp[0].data;
                         colorBlink = colorBlinkLoc[0].aaData;
-                        console.log(colorBlink);
+                        //console.log(colorBlink);
                         var windowWidth = $(window).width();
                         var _height = '275px';
                         if (windowWidth >= 1920) {
@@ -350,8 +350,8 @@
     }, 1000);
 
     function createVueInstance(el, goalsSource, station,blinkColor) {
-        console.log("gs" + goalsSource);
-        console.log(goalsSource);
+        //console.log("gs" + goalsSource);
+        //console.log(goalsSource);
         var app = new Vue({
             el: el,
             data: {
@@ -428,8 +428,8 @@
                    
                     
                     arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
-                    console.log("arr"+arr);
-                    console.log(arr);
+                    //console.log("arr"+arr);
+                    //console.log(arr);
                         return arr;
                     },
                 lvlineGoals: function () {
@@ -458,7 +458,7 @@
                 organize: organize,
                 refreshRunRate: function (_obj) {
                         
-                    console.log(_obj)
+                    //console.log(_obj)
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
                     _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));                  
