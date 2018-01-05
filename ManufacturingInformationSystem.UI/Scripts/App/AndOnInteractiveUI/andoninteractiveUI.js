@@ -16,20 +16,29 @@ window.app.andoninteractiveUI = (function ($) {
     var audioUrl = $("#AudioURL").val();
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
-            //console.log(valueForSignalr)
-            //loadLocationMapData();
-            ////console.log("Before:" + locationData);
 
-            var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
-            for (var i = 0; i < test.Station.length; i++) {
+            if (valueForSignalr != null) {
+                var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
+                for (var i = 0; i < test.Station.length; i++) {
 
-                if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
-                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
-                    locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
-                    //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                    if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
+                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
+                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
+                        //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
+                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
+                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
+                        //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                    }
+                }
+                for (var i = 0; i < locationData.length; i++) {
+                    if (locationData[i].LocationId == valueForSignalr.LocationId) {
+                        locationData[i].Duration = valueForSignalr.Duration;
+                        locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                        locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
+                        locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
+                    }
+
+
                 }
             }
 
@@ -43,18 +52,8 @@ window.app.andoninteractiveUI = (function ($) {
 
                 return '/Date(' + forGreen + ')/';
             }
-            for (var i = 0; i < locationData.length; i++) {
-                if (locationData[i].LocationId == valueForSignalr.LocationId) {
-                    locationData[i].Duration = valueForSignalr.Duration;
-                    locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
-                    locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
-                    locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
-                }
-
-
-            }
-            //console.log(locationData)
-            //console.log("Lo:" + locationData)
+        
+         
         },
         //EndShiftTimeInteractiveUI: function (isStartShift) {
 
@@ -66,15 +65,14 @@ window.app.andoninteractiveUI = (function ($) {
         //}
 
         EndShift: function (srEndShiftTime, srshiftStatus) {
-           
+
             ////console.log(srEndShiftTime);
-            
-            for(var i=0;i<locationData.length;i++) 
-            {
+
+            for (var i = 0; i < locationData.length; i++) {
                 locationData[i].EndShiftTime = srEndShiftTime;
-                
+
             }
-           
+
             //if(srshiftStatus==true)
             //{
             //    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
@@ -83,9 +81,9 @@ window.app.andoninteractiveUI = (function ($) {
             //{
             //    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
             //}
-   
+
             ////console.log(locationData);
-            
+
         },
 
         SoundStatus: function (isactive) {
@@ -99,13 +97,38 @@ window.app.andoninteractiveUI = (function ($) {
     });
     $.connection.hub.logging = true;
     $.connection.hub.start();
+
+    var tryingToReconnect = false;
+
+    $.connection.hub.reconnecting(function () {
+        tryingToReconnect = true;
+        localStorage.setItem("connection-status", "reconnecting");
+    });
+
+    $.connection.hub.reconnected(function () {
+        tryingToReconnect = false;
+        initUI();
+        var browserName = getBrowserName();
+        LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMapInteractiveUI", JSON.stringify({ machineName: machineName, browserName: browserName }));
+    });
+
+    $.connection.hub.disconnected(function () {
+        localStorage.setItem("connection-status", "disconnected");
+        if (tryingToReconnect) {
+            //notifyUserOfDisconnect(); // Your function to notify user.
+            console.log("disconnected AndonLocationMapInteractiveUI");
+            setTimeout(function () {
+                reconnect();
+            }, 10000);
+        }
+    });
+
     function reconnect() {
         // Start the connection
         $.connection.hub.logging = true;
         $.connection.hub.start()
             .then(function () {
-                //loadLocationMapData();
-                _refresRunRate();
+                initUI();
             });
     }
 
