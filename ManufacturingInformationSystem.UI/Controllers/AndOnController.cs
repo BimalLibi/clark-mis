@@ -104,12 +104,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                    scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
                 }
                 else
                 {
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                    scheduler.PauseJob(new JobKey("Soundtriggerjob"));
                 }
             }
             notificationService.EndShift(result.srEndShiftTime,isStartShift);
@@ -137,12 +139,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                    scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
                 }
                 else
                 {
                     _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                    scheduler.PauseJob(new JobKey("Soundtriggerjob"));
                 }
             }
             return Json(new { result }, JsonRequestBehavior.AllowGet);

@@ -123,7 +123,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
                     }
                 }
-                string locationName = item.LocationName + " Total";
+                string locationName = item.LocationName.ToUpper() + " TOTAL";
                 rowsData = new List<String>();
                 foreach (var cat in result.CategoryList)
                 {
