@@ -154,10 +154,12 @@ namespace Service.Pattern.Service
                         locationData.y = eventData;
                         locationDataDurationBasis.name = loc.AndOnLines;
                         locationDataDurationBasis.occurance = eventData;
-                        string duration1 = duration == null ? "0" : (duration.Sum / 60).ToString() + "." + (duration.Sum % 60).ToString();
-                        locationData.duration = duration1;
+                   
+                        string duration1 = duration == null ? "0" : duration.Sum.ToString();
+                        locationData.duration = duration1 == "0" ? "0" : TimeSpan.FromSeconds(int.Parse(duration1)).TotalMinutes.ToString("#.##");
+
                         double y = 0;
-                        Double.TryParse(duration1, out y);
+                        Double.TryParse(locationData.duration, out y);
                         locationDataDurationBasis.y = y;
                         data.Add(locationData);
                         dataDurationBasis.Add(locationDataDurationBasis);

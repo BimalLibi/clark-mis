@@ -47,10 +47,9 @@ else
                                     if (reportData.Any())
                                     {
                                         var eventReport = @reportData.FirstOrDefault();
-                                        var duration = eventReport.Duration;
-                                        var min = duration / 60;
-                                        double sec = duration % 60;
-                                        <td>@eventReport.Count / @min.@Math.Round(sec)</td>
+                                        var t = TimeSpan.FromSeconds(eventReport.Duration);
+                                        var time = t.TotalMinutes.ToString("#.##");
+                                        <td>@eventReport.Count / @time</td>
                                     }
                                     else
                                     {
@@ -62,9 +61,9 @@ else
                                     if (lineTotal.Any())
                                     {
                                         var duration = lineTotal.Sum(q => q.Duration);
-                                        var min = duration / 60;
-                                        double sec = duration % 60;
-                                        <td>@lineTotal.Sum(q => q.Count) / @min.@Math.Round(sec)</td>
+                                        var t = TimeSpan.FromSeconds(duration);
+                                        var time = t.TotalMinutes.ToString("#.##");
+                                        <td>@lineTotal.Sum(q => q.Count) / @time)</td>
                                     }
                                     else
                                     {
@@ -82,10 +81,9 @@ else
                                             if (reportData.Any())
                                             {
                                                 var duration = reportData.Sum(q => q.Duration);
-                                                //var hour = duration / (60 * 60);
-                                                var min = duration / 60;
-                                                double sec = duration % 60;
-                                                <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                                                var t = TimeSpan.FromSeconds(duration);
+                                                var time = t.TotalMinutes.ToString("#.##");
+                                                <td>@reportData.Sum(q => q.Count) /@time</td>
                                             }
                                             else
                                             {
@@ -98,10 +96,9 @@ else
                                             if (lineGrandTotal.Any())
                                             {
                                                 var duration = lineGrandTotal.Sum(q => q.Duration);
-                                                //var hour = duration / (60 * 60);
-                                                var min = duration / 60;
-                                                double sec = duration % 60;
-                                                <td>@lineGrandTotal.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                                                var t = TimeSpan.FromSeconds(duration);
+                                                var time = t.TotalMinutes.ToString("#.##");
+                                                <td>@lineGrandTotal.Sum(q => q.Count) /@time</td>
                                             }
                                             else
                                             {
@@ -122,10 +119,9 @@ else
                         if (reportData.Any())
                         {
                             var duration = reportData.Sum(q => q.Duration);
-                            //var hour = duration / (60 * 60);
-                            var min = duration / 60;
-                            double sec = duration % 60;
-                            <td>@reportData.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                            var t = TimeSpan.FromSeconds(duration);
+                            var time = t.TotalMinutes.ToString("#.##");
+                            <td>@reportData.Sum(q => q.Count) /@time</td>
                         }
                         else
                         {
@@ -136,10 +132,9 @@ else
                         if (data.Any())
                         {
                             var duration = data.Sum(q => q.Duration);
-                            //var hour = duration / (60 * 60);
-                            var min = duration / 60;
-                            double sec = duration % 60;
-                            <td>@data.Sum(q => q.Count) /@min.@Math.Round(sec)</td>
+                            var t = TimeSpan.FromSeconds(duration);
+                            var time = t.TotalMinutes.ToString("#.##");
+                            <td>@data.Sum(q => q.Count) /@time</td>
                         }
                         else
                         {
