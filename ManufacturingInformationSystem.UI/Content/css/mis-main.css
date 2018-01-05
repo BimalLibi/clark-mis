@@ -2598,7 +2598,6 @@ td.td-pdf-link {
 }
 
 .location-row {
-    min-height: 170px;
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -2606,7 +2605,7 @@ td.td-pdf-link {
     font-family: arial;
 }
 .location-row p {
-    margin-bottom: 20px;
+    /* margin-bottom: 20px; */
     letter-spacing: 3px;
 }
 .single-volume {
@@ -2771,14 +2770,20 @@ td.td-pdf-link {
     display: block;
     color: #b9b9b9;
 }
-
+.ribbon-wrap {
+    width: calc(100% + 60px);
+    height: 15px;
+    display: block;
+    position: relative;
+    margin: 0 0 12px;
+}
 .ribbon {
     position: absolute;
     z-index: 1;    /* overflow: hidden; */
     font-size: 14px;
     padding: 5px 7px;
     font-weight: 700;
-    bottom: 40px;
+    bottom: 0;
     background: #e0e0e0; /* For browsers that do not support gradients */
     background: -webkit-linear-gradient(#e2e2e2, #afafaf); /* For Safari 5.1 to 6.0 */
     background: -o-linear-gradient(#e2e2e2, #afafaf); /* For Opera 11.1 to 12.0 */
@@ -2788,9 +2793,9 @@ td.td-pdf-link {
     max-width: 90px;
     letter-spacing: 1px;
 }
-.single-volume.fix-height .ribbon {
+/* .single-volume.fix-height .ribbon {
    bottom: 22px;
-}
+} */
 .ribbon.ribbon-left {
     left: -14px;
 }
