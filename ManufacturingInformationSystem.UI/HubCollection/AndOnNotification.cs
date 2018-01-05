@@ -51,6 +51,12 @@ namespace ManufacturingInformationSystem.UI.HubCollection
 
             Clients.All.EndShiftTime(endShiftTime);
         }
+
+        public void EndShift(DateTime ? endShiftTime,bool endShiftStatus)
+        {
+
+            Clients.All.EndShift(endShiftTime, endShiftStatus);
+        }
         public void EndShiftTimeInteractiveUI(bool isstartstop)
         {
 

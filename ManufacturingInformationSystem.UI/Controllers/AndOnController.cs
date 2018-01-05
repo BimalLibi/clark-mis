@@ -110,7 +110,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     scheduler.PauseJob(new JobKey("bulbtriggerjob"));
                 }
             }
-            notificationService.EndShiftTime(result.srEndShiftTime);
+            notificationService.EndShift(result.srEndShiftTime,isStartShift);
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
 
@@ -125,9 +125,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 result = _commonService.EndShiftSchedular();
             }
-
-            notificationService.EndShiftTime(result.srEndShiftTime);
-            notificationService.EndShiftTimeInteractiveUI(isStartShift);
+            notificationService.EndShift(result.srEndShiftTime, isStartShift);
+            //notificationService.EndShiftTime(result.srEndShiftTime);
+            //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
                 if (isStartShift)

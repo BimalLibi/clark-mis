@@ -65,19 +65,27 @@ window.app.andoninteractiveUI = (function ($) {
 
         //}
 
-        EndShiftTime: function (srEndShiftTime) {
-
-            //console.log(srEndShiftTime);
-
-            for (var i = 0; i < locationData.length; i++) {
+        EndShift: function (srEndShiftTime, srshiftStatus) {
+           
+            ////console.log(srEndShiftTime);
+            
+            for(var i=0;i<locationData.length;i++) 
+            {
                 locationData[i].EndShiftTime = srEndShiftTime;
-
+                
             }
-
-
-
-            //console.log(locationData);
-
+           
+            if(srshiftStatus==true)
+            {
+                document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+            }
+            else
+            {
+                document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+            }
+   
+            ////console.log(locationData);
+            
         },
 
         SoundStatus: function (isactive) {

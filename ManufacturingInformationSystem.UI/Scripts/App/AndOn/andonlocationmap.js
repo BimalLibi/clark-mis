@@ -13,6 +13,7 @@ window.app.andonlocationmap = (function ($) {
     var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
     var forGreen = "";
+    
    
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
@@ -55,7 +56,7 @@ window.app.andonlocationmap = (function ($) {
             ////console.log(locationData)
             ////console.log("Lo:" + locationData)
         },
-        EndShiftTime: function (srEndShiftTime) {
+        EndShift: function (srEndShiftTime, srshiftStatus) {
            
             ////console.log(srEndShiftTime);
             
@@ -64,8 +65,15 @@ window.app.andonlocationmap = (function ($) {
                 locationData[i].EndShiftTime = srEndShiftTime;
                 
             }
-            
-
+           
+            if(srshiftStatus==true)
+            {
+                document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+            }
+            else
+            {
+                document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+            }
    
             ////console.log(locationData);
             
@@ -400,11 +408,11 @@ window.app.andonlocationmap = (function ($) {
                                 //console.log('Prop changed: ', newVal, ' | was: ', oldVal)
                                 if (newVal != null) {
                                     window.clearInterval(this.intervalId);
-                                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                                    //document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
                                 }
                                 else {
                                     this.StartTime();
-                                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                                    //document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
                                 }
 
 
