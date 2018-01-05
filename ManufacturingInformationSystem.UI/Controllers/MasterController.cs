@@ -45,6 +45,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var data = _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
             IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
             scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+            scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
             return Json(new { success = data }, JsonRequestBehavior.AllowGet);
         }
         public JsonResult OnOffBulb(bool isBulbOn)
@@ -57,12 +58,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                    scheduler.PauseJob(new JobKey("Soundtriggerjob"));
 
                 }
                 else if(isBulbOn)
                 {
                     IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
                     scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                    scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
                 }
             }
             return Json(new { success = response, message = action }, JsonRequestBehavior.AllowGet);
