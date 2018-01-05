@@ -187,34 +187,31 @@ namespace Service.Pattern.Service
 
         public byte[] GetParamData(int bri, int hue, int sat, string color, bool isBulbOn)
         {
+            byte[] myData;
+            var paramforOff = new ColorParamForOff();
             var paramforGreen = new ColorParamForGreen();
             var param = new ColorParam();
             param.bri = bri;
             param.hue = hue;
             param.sat = sat;
             param.on = isBulbOn;
-
-            if (color.ToLower() == "green")
+            if (!isBulbOn)
             {
-                paramforGreen.bri = param.bri;
-                paramforGreen.hue = param.hue;
-                paramforGreen.sat = param.sat;
-                paramforGreen.on = param.on;
-            }
-
-            if (color.ToLower() != "green" && param.on)
-            {
-                param.alert = "lselect";
-            }
-
-            byte[] myData;
-            if (color.ToLower() != "green")
-            {
-                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
+                paramforOff.on = false;
+                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforOff));
             }
             else
             {
-                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(paramforGreen));
+                if (color.ToLower() == "green")
+                {
+                    param.alert = "none";
+                }
+                else
+                {
+                    param.alert = "lselect";
+                }
+                
+                myData = System.Text.Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(param));
             }
 
             return myData;

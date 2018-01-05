@@ -84,7 +84,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //notificationService.Test(result.srLocationDTO);
             notificationService.AandonColorChange(result.srLocationDTO);
             msgnotificationService.BlinkColor(result.srColorBlink);
-            
+            var sound = _andOnService.GetActiveStationStatus();
+
+            notificationService.SoundStatus(sound);
             //msgnotificationService.BlinkColor(result.srColorBlink);
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);

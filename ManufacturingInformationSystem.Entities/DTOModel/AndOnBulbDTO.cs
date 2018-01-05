@@ -163,6 +163,11 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool on { get; set; }
     }
 
+    public class ColorParamForOff
+    {
+        public bool on { get; set; }
+    }
+
     public class AndOnResponse
     {
         public State State { get; set; }

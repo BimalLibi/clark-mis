@@ -22,7 +22,7 @@ namespace ManufacturingInformationSystem.UI.Models
                 .WithIdentity("soundtrigger", "soundgroup")
                    .WithDailyTimeIntervalSchedule
                    (s =>
-                       s.WithIntervalInMinutes(5)
+                       s.WithIntervalInMinutes(2)
                            .OnEveryDay()
                            .StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(0, 0))
                    )
