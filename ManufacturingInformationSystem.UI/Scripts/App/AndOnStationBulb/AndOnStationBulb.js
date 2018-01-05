@@ -182,7 +182,6 @@ window.app.Station = (function ($) {
         });
     },
     fnOffBulb = function (e) {
-        debugger;
             e.preventDefault();
             var isBulbOn = false;
             var textMessage = "Are you sure you want to turn on all bulbs?";
