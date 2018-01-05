@@ -75,14 +75,14 @@ window.app.andoninteractiveUI = (function ($) {
                 
             }
            
-            if(srshiftStatus==true)
-            {
-                document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
-            }
-            else
-            {
-                document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
-            }
+            //if(srshiftStatus==true)
+            //{
+            //    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+            //}
+            //else
+            //{
+            //    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+            //}
    
             ////console.log(locationData);
             
