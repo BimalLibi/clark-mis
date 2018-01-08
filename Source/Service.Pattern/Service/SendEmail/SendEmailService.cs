@@ -394,28 +394,35 @@ namespace Service.Pattern.Service
 
         public void SendEmail(string to, string subject, string message)
         {
-            var mail = new MailMessage();
-            var client = new SmtpClient();
-
-            int smtpPort = Convert.ToInt32(ConfigurationManager.AppSettings["SMTPPort"]);
-            mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-            mail.To.Add(to);
-            mail.Subject = subject;
-            mail.Body = message;
-            mail.IsBodyHtml = true;
-            client.Port = smtpPort;
-            client.DeliveryMethod = SmtpDeliveryMethod.Network;
-            var credential = new NetworkCredential
+            try
             {
-                UserName = ConfigurationManager.AppSettings["MailUsername"],
-                Password = ConfigurationManager.AppSettings["MailPassword"]
-            };
+                var mail = new MailMessage();
+                var client = new SmtpClient();
 
-            client.UseDefaultCredentials = false;
-            client.EnableSsl = true;
-            client.Credentials = credential;
-            client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
-            client.Send(mail);
+                int smtpPort = Convert.ToInt32(ConfigurationManager.AppSettings["SMTPPort"]);
+                mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                mail.To.Add(to);
+                mail.Subject = subject;
+                mail.Body = message;
+                mail.IsBodyHtml = true;
+                client.Port = smtpPort;
+                client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                var credential = new NetworkCredential
+                {
+                    UserName = ConfigurationManager.AppSettings["MailUsername"],
+                    Password = ConfigurationManager.AppSettings["MailPassword"]
+                };
+
+                client.UseDefaultCredentials = false;
+                client.EnableSsl = true;
+                client.Credentials = credential;
+                client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                client.Send(mail);
+            }
+            catch(Exception ex)
+            {
+
+            }
         }
     }
 }
