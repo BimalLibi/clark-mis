@@ -56,6 +56,7 @@ namespace ManufacturingInformationSystem.UI
         {
             try
             {
+                StaticAndOnBulbList.RemoveList();
                 ApplicationDBContext db = new ApplicationDBContext();
                 bool isStartShift = true;
                 var eventShift = db.MISShiftEvent.Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Now)).FirstOrDefault();
