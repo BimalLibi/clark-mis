@@ -101,11 +101,7 @@ window.app.andonlocationmap = (function ($) {
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
-        if (setIntervalHub)
-        {
-            clearInterval(setIntervalHub);
-            setIntervalHub = 0;
-        }
+       
         initUI();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMap", JSON.stringify({ machineName: machineName, browserName: browserName }));
@@ -116,7 +112,7 @@ window.app.andonlocationmap = (function ($) {
         if (tryingToReconnect) {
             //notifyUserOfDisconnect(); // Your function to notify user.
             console.log("disconnected AndonLocationMap");
-            setIntervalHub = setInterval(function () {
+            setTimeout(function () {
                 reconnect();
             }, 10000);
         }
