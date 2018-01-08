@@ -17,31 +17,36 @@ window.app.andonlocationmap = (function ($) {
    
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
+            try {
+                if (valueForSignalr != null) {
+                    var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
+                    for (var i = 0; i < test.Station.length; i++) {
 
-            if (valueForSignalr != null) {
-                var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
-                for (var i = 0; i < test.Station.length; i++) {
-
-                    if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
-                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
-                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
-                        //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
-                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
-                        locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
-                        //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                        if (test.Station[i].AndOnStationId == valueForSignalr.StationId) {
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Color = valueForSignalr.Color;
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueCategory = valueForSignalr.IssueCategory;
+                            //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
+                            //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                        }
                     }
-                }
-                for (var i = 0; i < locationData.length; i++) {
-                    if (locationData[i].LocationId == valueForSignalr.LocationId) {
-                        locationData[i].Duration = valueForSignalr.Duration;
-                        locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
-                        locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
-                        locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
+                    for (var i = 0; i < locationData.length; i++) {
+                        if (locationData[i].LocationId == valueForSignalr.LocationId) {
+                            locationData[i].Duration = valueForSignalr.Duration;
+                            locationData[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                            locationData[i].FullCycleCountForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedFullCycleCount;
+                            locationData[i].DurationForLastIssueLevelRed = valueForSignalr.LastIssueLevelRedDuration;
+                        }
+
+
                     }
-
-
                 }
             }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "AandonColorChangeLog", JSON.stringify({ data: valueForSignalr}));
+            }
+           
 
             function convertToJSONDate(strDate) {
                 //var dt = new Date(strDate);
@@ -60,21 +65,23 @@ window.app.andonlocationmap = (function ($) {
            
             ////console.log(srEndShiftTime);
             
-            for(var i=0;i<locationData.length;i++) 
-            {
-                locationData[i].EndShiftTime = srEndShiftTime;
-                
+            
+            try {
+                for (var i = 0; i < locationData.length; i++) {
+                    locationData[i].EndShiftTime = srEndShiftTime;
+
+                }
+
+                if (srshiftStatus == true) {
+                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                }
+                else {
+                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                }
             }
-           
-            if(srshiftStatus==true)
-            {
-                document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "EndShiftLog", JSON.stringify({ endShiftIime: srEndShiftTime, shiftStatus: srshiftStatus }));
             }
-            else
-            {
-                document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
-            }
-   
             ////console.log(locationData);
             
         }
