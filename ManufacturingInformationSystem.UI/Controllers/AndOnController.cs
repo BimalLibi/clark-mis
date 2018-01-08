@@ -82,12 +82,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _commonService.ReportAndOnIssue(model);
             //notificationService.Test(result.srLocationDTO);
-            notificationService.AandonColorChange(result.srLocationDTO);
-            msgnotificationService.BlinkColor(result.srColorBlink);
-            var sound = _andOnService.GetActiveStationStatus();
+            if (result.Output)
+            {
+                notificationService.AandonColorChange(result.srLocationDTO);
+                msgnotificationService.BlinkColor(result.srColorBlink);
+                if (model.IssueLevelId != _commonService.GetAllAndOnColor().Where(q => q.Color.ToLower() == "green").Select(q => q.Id).FirstOrDefault())
+                {
+                    var sound = _andOnService.GetActiveStationStatus();
 
-            notificationService.SoundStatus(sound);
-            //msgnotificationService.BlinkColor(result.srColorBlink);
+                    notificationService.SoundStatus(sound);
+                }
+                //msgnotificationService.BlinkColor(result.srColorBlink);
+            }
 
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
