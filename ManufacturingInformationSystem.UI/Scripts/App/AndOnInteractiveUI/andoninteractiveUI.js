@@ -73,10 +73,11 @@ window.app.andoninteractiveUI = (function ($) {
 
             ////console.log(srEndShiftTime);
             try {
-                for (var i = 0; i < locationData.length; i++) {
-                    locationData[i].EndShiftTime = srEndShiftTime;
+                //for (var i = 0; i < locationData.length; i++) {
+                //    locationData[i].EndShiftTime = srEndShiftTime;
 
-                };
+                //};
+                initUI();
             }
             catch (err) {
                 LogBroadCast(localStorage.getItem("connection-status"), "NonUIEndShiftLog", JSON.stringify({ endshiftTime: srEndShiftTime, shiftStatus: srshiftStatus }));
@@ -162,6 +163,13 @@ window.app.andoninteractiveUI = (function ($) {
             return 'unknown';
         }
     }
+    function LogBroadCast(from, type,projectNumber) {
+        $.ajax({
+            type: "POST",
+            url: "/LogBroadCast/AddLog",
+            data: { from: from, type: type, project: projectNumber }
+        });
+    }
 
     var onDocumentReady = function () {
         //var html = "<h2 class='list-title' v-bind:class='blinkitem.Color'>{{blinktext}}</h2>";
@@ -173,6 +181,7 @@ window.app.andoninteractiveUI = (function ($) {
 
         //initEvent();
     },
+
 
     initUI = function () {
         //console.log("here");

@@ -67,17 +67,18 @@ window.app.andonlocationmap = (function ($) {
             
             
             try {
-                for (var i = 0; i < locationData.length; i++) {
-                    locationData[i].EndShiftTime = srEndShiftTime;
+                //for (var i = 0; i < locationData.length; i++) {
+                //    locationData[i].EndShiftTime = srEndShiftTime;
 
-                }
+                //}
 
-                if (srshiftStatus == true) {
-                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
-                }
-                else {
-                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
-                }
+                //if (srshiftStatus == true) {
+                //    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                //}
+                //else {
+                //    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                //}
+                initUI();
             }
             catch (err) {
                 LogBroadCast(localStorage.getItem("connection-status"), "EndShiftLog", JSON.stringify({ endShiftIime: srEndShiftTime, shiftStatus: srshiftStatus }));
@@ -146,6 +147,13 @@ window.app.andonlocationmap = (function ($) {
         }
     }
 
+    function LogBroadCast(from, type, projectNumber) {
+        $.ajax({
+            type: "POST",
+            url: "/LogBroadCast/AddLog",
+            data: { from: from, type: type, project: projectNumber }
+        });
+    }
     var onDocumentReady = function () {
         //var html = "<h2 class='list-title' v-bind:class='blinkitem.Color'>{{blinktext}}</h2>";
         //Vue.component('blink-item', {
