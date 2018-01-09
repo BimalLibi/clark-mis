@@ -85,13 +85,22 @@ window.app.andonlocationmap = (function ($) {
             }
             ////console.log(locationData);
             
+        },
+        SynchronizeData: function(refreshData)
+        {
+            console.log("here:", refreshData);
+            try{
+                initUI();
+            }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
+            }
         }
-
     });
     $.connection.hub.logging = true;
     $.connection.hub.start();
    
-
+    var setIntervalHub = 0;
     var tryingToReconnect = false;
 
     $.connection.hub.reconnecting(function () {
@@ -101,6 +110,7 @@ window.app.andonlocationmap = (function ($) {
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
+       
         initUI();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMap", JSON.stringify({ machineName: machineName, browserName: browserName }));
@@ -124,6 +134,7 @@ window.app.andonlocationmap = (function ($) {
             .then(function () {
                 initUI();
             });
+
     }
     function getBrowserName() {
         if ((navigator.userAgent.indexOf("Opera") || navigator.userAgent.indexOf('OPR')) != -1) {

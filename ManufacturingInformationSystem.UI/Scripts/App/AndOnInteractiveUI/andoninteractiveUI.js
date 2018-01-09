@@ -60,6 +60,15 @@ window.app.andoninteractiveUI = (function ($) {
         
          
         },
+        SynchronizeData: function(refreshData)
+        {
+            try{
+                initUI();
+            }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
+            }
+        },
         //EndShiftTimeInteractiveUI: function (isStartShift) {
 
         //    //console.log(isStartShift);
@@ -186,7 +195,7 @@ window.app.andoninteractiveUI = (function ($) {
 
 
     initUI = function () {
-        //console.log("here");
+        console.log("init ui called");
         loadLocationMapData();
         //fnGetLocaionMap();
         //setInterval(function () {
@@ -225,9 +234,9 @@ window.app.andoninteractiveUI = (function ($) {
              //    locationData = check;
              //}
              //console.log(locationData);
-             var html = "<div><div class='grid-circle'  v-cloak v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-             html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
-             html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
+             var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
+             html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
+             html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
 
 
              Vue.component('station-item', {
@@ -248,9 +257,6 @@ window.app.andoninteractiveUI = (function ($) {
                                      this.StartTime();
                                      //document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
                                  }
-
-
-
                              }
                          },
                          data: function () {

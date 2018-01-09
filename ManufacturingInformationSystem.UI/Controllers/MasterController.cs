@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
 using Quartz;
 using Quartz.Impl;
@@ -25,6 +26,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IAndOnBulbService _andOnBulbService;
         private readonly ICommonService _commonService;
+        private AndOnNotification msgnotificationService;
 
         public MasterController(IAuthenticationHelper authenticationHelper,
             IAndOnBulbService andOnBulbService, ICommonService commonService)
@@ -32,6 +34,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _authenticationHelper = authenticationHelper;
             _andOnBulbService = andOnBulbService;
             _commonService = commonService;
+            this.msgnotificationService = AndOnNotification.Instance;
         }
 
         public ActionResult Index()
@@ -69,6 +72,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
             return Json(new { success = response, message = action }, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult RefreshUIData()
+        {
+            msgnotificationService.SynchronizeData(true);
+            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
         }
     }
 }

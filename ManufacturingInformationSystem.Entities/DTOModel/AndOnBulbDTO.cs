@@ -50,6 +50,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
             //
             lock (_list)
             {
+                if(_list.Where(q => q.StationId == value.StationId).Any())
+                {
+                    _list.Remove(value);
+                }
                 _list.Add(value);
             }
         }

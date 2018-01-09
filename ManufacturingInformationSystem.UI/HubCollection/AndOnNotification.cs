@@ -67,6 +67,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.SoundStatus(isactive);
         }
 
-       
+        public void SynchronizeData(bool refreshData)
+        {
+            Clients.All.SynchronizeData(refreshData);
+        }
     }
 }
