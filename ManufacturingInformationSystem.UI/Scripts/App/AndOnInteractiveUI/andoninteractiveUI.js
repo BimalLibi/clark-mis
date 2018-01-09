@@ -127,8 +127,8 @@ window.app.andoninteractiveUI = (function ($) {
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
-        initUI();
-        //location.reload();
+        //initUI();
+        location.reload();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMapInteractiveUI", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
@@ -149,8 +149,8 @@ window.app.andoninteractiveUI = (function ($) {
         $.connection.hub.logging = true;
         $.connection.hub.start()
             .then(function () {
-                initUI();
-                //location.reload();
+                //initUI();
+                location.reload();
             });
     }
     function getBrowserName() {
