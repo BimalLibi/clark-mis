@@ -123,13 +123,13 @@ namespace Service.Pattern.Service
                         {
                             string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
                             string message = "Bulb id " + bulbid + " was not found for IP " + ip + " and User name " + username;
-                            _sendEmailService.SendEmail(emailRecipient, "Bulb Not Available for " + domainUrl, message);
+                           //_sendEmailService.SendEmail(emailRecipient, "Bulb Not Available for " + domainUrl, message);
                         }
                         else if (responseMessage.ToString().ToLower().Contains("unauthorized user"))
                         {
                             string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
                             string message = "User name " + username + " was unauthorized for  IP " + ip + " and bulb Id " + bulbid;
-                            _sendEmailService.SendEmail(emailRecipient, "Unauthorized User(Bulb) " + domainUrl, message);
+                            //_sendEmailService.SendEmail(emailRecipient, "Unauthorized User(Bulb) " + domainUrl, message);
                         }
                     }
                     else
@@ -148,7 +148,7 @@ namespace Service.Pattern.Service
             {
                 string emailRecipient = System.Configuration.ConfigurationManager.AppSettings["EmailRecipient"];
                 string message = "Error occur when turn on/off a bulb id " + bulbid + ", IP " + ip + ", and User name " + username;
-                _sendEmailService.SendEmail(emailRecipient, "Bulb turn on/off Issue " + domainUrl, message + ex.Message);
+                //_sendEmailService.SendEmail(emailRecipient, "Bulb turn on/off Issue " + domainUrl, message + ex.Message);
             }
         }
         //Also sync last issuelevel bulb
