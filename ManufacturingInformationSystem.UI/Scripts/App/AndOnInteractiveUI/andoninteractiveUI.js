@@ -8,9 +8,9 @@ if (!window.app) {
 window.app.andoninteractiveUI = (function ($) {
     var overlay;
     var locationData = [];
-    var blinkLocation = [];
-    var selectedCategory = "";
-    var selectedIssueLevel = "";
+    //var blinkLocation = [];
+    //var selectedCategory = "";
+    //var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
     var forGreen = "";
     var audioUrl = $("#AudioURL").val();
@@ -73,11 +73,11 @@ window.app.andoninteractiveUI = (function ($) {
 
             ////console.log(srEndShiftTime);
             try {
-                //for (var i = 0; i < locationData.length; i++) {
-                //    locationData[i].EndShiftTime = srEndShiftTime;
+                for (var i = 0; i < locationData.length; i++) {
+                    locationData[i].EndShiftTime = srEndShiftTime;
 
-                //};
-                initUI();
+                };
+               // initUI();
             }
             catch (err) {
                 LogBroadCast(localStorage.getItem("connection-status"), "NonUIEndShiftLog", JSON.stringify({ endshiftTime: srEndShiftTime, shiftStatus: srshiftStatus }));
@@ -119,6 +119,7 @@ window.app.andoninteractiveUI = (function ($) {
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
         initUI();
+        //location.reload();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMapInteractiveUI", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
@@ -140,6 +141,7 @@ window.app.andoninteractiveUI = (function ($) {
         $.connection.hub.start()
             .then(function () {
                 initUI();
+                //location.reload();
             });
     }
     function getBrowserName() {
@@ -186,7 +188,7 @@ window.app.andoninteractiveUI = (function ($) {
     initUI = function () {
         //console.log("here");
         loadLocationMapData();
-        fnGetLocaionMap();
+        //fnGetLocaionMap();
         //setInterval(function () {
         //    fnCheckActiveStatus();
         //}, 300000);
@@ -256,7 +258,9 @@ window.app.andoninteractiveUI = (function ($) {
                              return {
                                  timeValue: '',
                                  intervalId: '',
+                                
                              }
+                                 
                          },
                          mounted: function () {
 
