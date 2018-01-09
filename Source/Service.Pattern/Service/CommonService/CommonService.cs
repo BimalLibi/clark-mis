@@ -378,17 +378,16 @@ namespace Service.Pattern
                                      cellprovider = c.SMSDomain
                                  }).ToList();
 
-                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
+
+                    Parallel.ForEach(users, item =>
                     {
-                        Parallel.ForEach(users, item =>
-                        {
-                            this._sendEmailService.SendSMS(
-                                phoneNumber: item.phoneNumber,
-                                cellProvider: item.cellprovider,
-                                subject: subject,
-                                body: body);
-                        });
-                    }
+                        this._sendEmailService.SendSMS(
+                            phoneNumber: item.phoneNumber,
+                            cellProvider: item.cellprovider,
+                            subject: subject,
+                            body: body);
+                    });
+                    //}
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
