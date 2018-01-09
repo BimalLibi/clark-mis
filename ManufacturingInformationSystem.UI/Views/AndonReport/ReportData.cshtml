@@ -49,7 +49,7 @@ else
                                         var duration = @reportData.Sum(q => q.Duration);
                                         var t = TimeSpan.FromMilliseconds(duration);
                                         var time = t.TotalMinutes.ToString("#.##");
-                                        <td>@reportData.Count() / @time</td>
+                                        <td>@reportData.Sum(q => q.Count) / @time</td>
                                     }
                                     else
                                     {
