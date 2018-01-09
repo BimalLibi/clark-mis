@@ -60,6 +60,15 @@ window.app.andoninteractiveUI = (function ($) {
         
          
         },
+        SynchronizeData: function(refreshData)
+        {
+            try{
+                initUI();
+            }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
+            }
+        },
         //EndShiftTimeInteractiveUI: function (isStartShift) {
 
         //    //console.log(isStartShift);

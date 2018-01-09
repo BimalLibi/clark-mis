@@ -74,7 +74,7 @@ namespace Service.Pattern.Service
                 IssuedEndTime = s.IssueEndTime.Value,
                 IsResolved = s.IsResolved,
                 Stat = s.AndOnStation,
-                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
+                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndonCategoryId = s.AndOnCategoryId,
                 AndonCategory = s.AndOnCategory.Category
             }).GroupBy(L => new { StationId = L.AndonStationId, Station = L.AndOnStation, Category = L.AndonCategory, CategoryId = L.AndonCategoryId }).

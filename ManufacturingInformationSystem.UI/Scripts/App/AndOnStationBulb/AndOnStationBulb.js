@@ -18,6 +18,7 @@ window.app.Station = (function ($) {
         $(document).on('click', '.btnDelete', fnConfirmDelete);
         $(document).on('click', '#btn-sync-bulb', fnSyncBulb);
         $(document).on('click', '.btn-on-off-bulb', fnOffBulb);
+        $(document).on('click', ".btn-refresh-data", fnRefreshData);
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
@@ -222,7 +223,33 @@ window.app.Station = (function ($) {
                     });
                 }
             });
-        },
+    },
+    fnRefreshData = function (e) {
+        var textMessage = "Are you sure you want to refresh data UI data?";
+        swal({
+            text: textMessage,
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/Master/RefreshUIData',
+                    contentType: "application/json;charset=utf-8"
+                }).done(function (response) {
+                    if (response.success) {
+                        swal({
+                            text: "All datas are synchronized successfully",
+                            showCancelButton: false,
+                            confirmButtonClass: 'btn-danger waves-effect waves-light'
+                        });
+                    }
+                });
+            }
+        });
+    },
     fnCreate = function (e) {
         e.preventDefault();
         var url = "/AndOnStationBulb/Create";

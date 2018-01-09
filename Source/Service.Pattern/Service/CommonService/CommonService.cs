@@ -378,14 +378,17 @@ namespace Service.Pattern
                                      cellprovider = c.SMSDomain
                                  }).ToList();
 
-                    Parallel.ForEach(users, item =>
+                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                     {
-                        this._sendEmailService.SendSMS(
-                            phoneNumber: item.phoneNumber,
-                            cellProvider: item.cellprovider,
-                            subject: subject,
-                            body: body);
-                    });
+                        Parallel.ForEach(users, item =>
+                        {
+                            this._sendEmailService.SendSMS(
+                                phoneNumber: item.phoneNumber,
+                                cellProvider: item.cellprovider,
+                                subject: subject,
+                                body: body);
+                        });
+                    }
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
@@ -616,7 +619,7 @@ namespace Service.Pattern
             var prodCategory = _andOnCategoryRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "prod").Select(q => q.Id).FirstOrDefault();
             foreach (var item in todaysPendingEvent)
             {
-                if(item.AndOnCategoryId == null)
+                if (item.AndOnCategoryId == null)
                 {
                     item.AndOnCategoryId = prodCategory;
                 }

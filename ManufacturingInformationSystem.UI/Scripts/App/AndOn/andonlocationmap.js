@@ -85,8 +85,17 @@ window.app.andonlocationmap = (function ($) {
             }
             ////console.log(locationData);
             
+        },
+        SynchronizeData: function(refreshData)
+        {
+            console.log("here:", refreshData);
+            try{
+                initUI();
+            }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
+            }
         }
-
     });
     $.connection.hub.logging = true;
     $.connection.hub.start();
