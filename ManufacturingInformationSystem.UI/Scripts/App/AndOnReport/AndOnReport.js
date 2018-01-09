@@ -354,6 +354,17 @@ window.app.andonreport = (function ($) {
                 enabled: true
             },
             plotOptions: {
+                column: {
+                    stacking: 'normal',
+                    pointPadding: 0.2,
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        //rotation: 270,
+                        //y: -20,
+                        color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'white'
+                    }
+                },
                 series: {
                     borderWidth: 0,
                     dataLabels: {
@@ -402,12 +413,14 @@ window.app.andonreport = (function ($) {
             },
             plotOptions: {
                 column: {
+                    stacking: 'normal',
                     pointPadding: 0.2,
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        rotation: 270,
-                        y: -20
+                        //rotation: 270,
+                        //y: -20,
+                        color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'white'
                     }
                 },
                 series: {
