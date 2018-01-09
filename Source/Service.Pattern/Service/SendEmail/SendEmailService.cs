@@ -59,7 +59,7 @@ namespace Service.Pattern.Service
                         };
 
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -86,7 +86,7 @@ namespace Service.Pattern.Service
                             Password = ConfigurationManager.AppSettings["MailPassword"]
                         };
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -139,7 +139,7 @@ namespace Service.Pattern.Service
                         };
 
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -166,7 +166,7 @@ namespace Service.Pattern.Service
                             Password = ConfigurationManager.AppSettings["MailPassword"]
                         };
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -211,7 +211,7 @@ namespace Service.Pattern.Service
                         };
 
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -231,7 +231,7 @@ namespace Service.Pattern.Service
                             Password = ConfigurationManager.AppSettings["MailPassword"]
                         };
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -278,7 +278,7 @@ namespace Service.Pattern.Service
                             };
 
                             client.UseDefaultCredentials = false;
-                            client.EnableSsl = true;
+                            client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                             client.Credentials = credential;
                             client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                             client.Send(mail);
@@ -305,7 +305,7 @@ namespace Service.Pattern.Service
                                 Password = ConfigurationManager.AppSettings["MailPassword"]
                             };
                             client.UseDefaultCredentials = false;
-                            client.EnableSsl = true;
+                            client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                             client.Credentials = credential;
                             client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                             client.Send(mail);
@@ -353,7 +353,7 @@ namespace Service.Pattern.Service
                         };
 
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                     }
@@ -373,7 +373,7 @@ namespace Service.Pattern.Service
                             Password = ConfigurationManager.AppSettings["MailPassword"]
                         };
                         client.UseDefaultCredentials = false;
-                        client.EnableSsl = true;
+                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
 
@@ -414,7 +414,7 @@ namespace Service.Pattern.Service
                 };
 
                 client.UseDefaultCredentials = false;
-                client.EnableSsl = true;
+                client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                 client.Credentials = credential;
                 client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                 client.Send(mail);
