@@ -84,7 +84,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid LocationId { get; set; }
         public string LocationName { get; set; }
         public int Count { get; set; }
-        public int Duration { get; set; }
+        public Int64 Duration { get; set; }
         public DateTime IssueStartTime { get; set; }
         public Guid StationId { get; set; }
         public string StationName { get; set; }

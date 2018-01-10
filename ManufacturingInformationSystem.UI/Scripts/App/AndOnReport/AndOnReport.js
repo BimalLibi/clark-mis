@@ -149,7 +149,7 @@ window.app.andonreport = (function ($) {
         $.ajax({
             type: 'GET',
             url: '/AndonReport/AndonReportChartData',
-            data: { startDate: fromDate, endDate: toDate, issueLevel: issueLevelId }
+            data: { "startDate": fromDate, "endDate": toDate, "issueLevelId": issueLevelId }
         }).done(function (response) {
             if (response.success) {
                 setTimeout(function () {
