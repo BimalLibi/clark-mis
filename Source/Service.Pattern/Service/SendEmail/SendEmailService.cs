@@ -351,11 +351,12 @@ namespace Service.Pattern.Service
                             UserName = ConfigurationManager.AppSettings["MailUsername"],
                             Password = ConfigurationManager.AppSettings["MailPassword"]
                         };
-
                         client.UseDefaultCredentials = false;
                         client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                         client.Credentials = credential;
                         client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+
+                        client.Send(sms);
                     }
                     else
                     {
