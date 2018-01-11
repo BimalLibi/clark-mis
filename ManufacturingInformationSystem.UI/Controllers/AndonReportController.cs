@@ -308,7 +308,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Comments = c.Comments,
                 IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy HH:mm:ss"),
                 AndOnIssueLevel = c.AndOnIssueLevel,             
-                Duartion = (c.IssueEndTime - c.IssueStartTime).Value.TotalMinutes.ToString("#.##")
+                Duartion = TimeSpan.FromMilliseconds(c.Duration).TotalMinutes.ToString("#.##")
             });
             return Json(new
             {

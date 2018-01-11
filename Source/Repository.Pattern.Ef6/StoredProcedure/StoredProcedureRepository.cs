@@ -295,5 +295,35 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+
+
+        public List<AndOnReportDTO> GetReprtData(DateTime fromDate, DateTime toDate)
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "AndOnReport";
+
+            var parameters = new List<SqlParameter>();
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "fromDate",
+                Value = fromDate
+            });
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "toDate",
+                Value = toDate
+            });
+            cmd.Parameters.AddRange(parameters.ToArray());
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<AndOnReportDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
     }
 }

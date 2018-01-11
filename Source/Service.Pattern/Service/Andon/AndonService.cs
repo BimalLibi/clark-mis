@@ -146,11 +146,16 @@ namespace Service.Pattern.Service
                 stationToSet = stationTimerDuration.ToList();
             }
 
-          
-                //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
-           
 
-            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
+            //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
+
+            var misLatestEvent = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(q => q.Date).FirstOrDefault();
+            var date = DateTime.Today;
+            if(misLatestEvent != null)
+            {
+                date = misLatestEvent.Date;
+            }
+            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date)).Select(s => new
             {
                 andonEventId=s.Id,
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,

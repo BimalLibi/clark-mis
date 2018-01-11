@@ -84,6 +84,7 @@
     <Compile Include="DTOModel\AndOnBulbDTO.cs" />
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
     <Compile Include="DTOModel\AndOnDTO.cs" />
+    <Compile Include="DTOModel\AndOnReportDTO.cs" />
     <Compile Include="DTOModel\AndOnStationBulbDTO.cs" />
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />

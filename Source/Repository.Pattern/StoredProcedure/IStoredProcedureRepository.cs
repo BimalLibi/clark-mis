@@ -22,5 +22,6 @@ namespace Repository.Pattern.Repositories
         List<PickListDTO> GetPickListByProjectSheet(string projectSheetNumber);
         List<ProjectGoals> GetProjectSetAndOfflineGoals();
         List<MISImportDTO> ImportProjectFromBAAN(List<string> projectNumberList);
+        List<AndOnReportDTO> GetReprtData(DateTime fromDate, DateTime toDate);
     }
 }

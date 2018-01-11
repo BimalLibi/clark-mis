@@ -148,6 +148,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
        
         public string Comments { get; set; }
 
+        public Int64 Duration { get; set; }
+
 
     }
 
