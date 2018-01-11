@@ -74,7 +74,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             products.Columns.Add("Total");
             products.Columns.Add();
-            products.Rows.Add("Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration", "Occurance", "Duration");
+            products.Rows.Add("Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)");
             string stationCode = string.Empty;
             int a = result.CategoryList.Count();
             List<String> rowsData = new List<String>();

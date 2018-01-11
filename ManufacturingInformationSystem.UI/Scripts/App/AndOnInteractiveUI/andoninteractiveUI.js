@@ -18,6 +18,12 @@ window.app.andoninteractiveUI = (function ($) {
         AandonColorChange: function (valueForSignalr) {
             try {
                 if (valueForSignalr != null) {
+                    try {
+                        localStorage.setItem("ColorChange:" + (new Date()).getTime(), JSON.stringify(valueForSignalr));
+                    }
+                    catch (err) {
+                        console.log(err);
+                    }
                     var test = locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0];
                     for (var i = 0; i < test.Station.length; i++) {
 
@@ -62,8 +68,8 @@ window.app.andoninteractiveUI = (function ($) {
         },
         SynchronizeData: function(refreshData)
         {
-            try{
-                initUI();
+            try {
+                location.reload();
             }
             catch (err) {
                 LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
@@ -82,10 +88,20 @@ window.app.andoninteractiveUI = (function ($) {
 
             ////console.log(srEndShiftTime);
             try {
-                for (var i = 0; i < locationData.length; i++) {
-                    locationData[i].EndShiftTime = srEndShiftTime;
-
-                };
+                try {
+                    localStorage.setItem("StartEndShift:" + (new Date()).getTime(), JSON.stringify(srEndShiftTime));
+                }
+                catch (err) {
+                    console.log(err);
+                }
+                if (srshiftStatus) {
+                    reloadLocationMapData(srEndShiftTime);
+                }
+                else {
+                    for (var i = 0; i < locationData.length; i++) {
+                        locationData[i].EndShiftTime = srEndShiftTime;
+                    };
+                }
                // initUI();
             }
             catch (err) {
@@ -109,6 +125,7 @@ window.app.andoninteractiveUI = (function ($) {
         SoundStatus: function (isactive) {
 
             if (isactive) {
+
                 loadAudioFile();
             }
 
@@ -128,7 +145,7 @@ window.app.andoninteractiveUI = (function ($) {
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
         //initUI();
-        location.reload();
+        //location.reload();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMapInteractiveUI", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
@@ -150,7 +167,7 @@ window.app.andoninteractiveUI = (function ($) {
         $.connection.hub.start()
             .then(function () {
                 //initUI();
-                location.reload();
+                //location.reload();
             });
     }
     function getBrowserName() {
@@ -223,6 +240,24 @@ window.app.andoninteractiveUI = (function ($) {
         //$(".playSound").on("click tap", function () {
         //});
     },
+     reloadLocationMapData = function (endShift) {
+         $.ajax({
+             type: 'GET',
+             url: '/AndOn/GetLocationMap'
+         }).done(function (response) {
+             var data = response.aaData;
+             for (var i = 0; i < locationData.length; i++) {
+                 var stations = locationData[i].Station;
+                 for (var j = 0; j < stations.length; j++)
+                 {
+                     stations[j].IssueStartTime = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].IssueStartTime;
+                 }
+             }
+             for (var i = 0; i < locationData.length; i++) {
+                 locationData[i].EndShiftTime = endShift;
+             }
+         });
+     },
      loadLocationMapData = function () {
          $.ajax({
              type: 'GET',
