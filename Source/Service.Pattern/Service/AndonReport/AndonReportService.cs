@@ -65,33 +65,29 @@ namespace Service.Pattern.Service
         #region Sation
         public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && s.AndOnCategoryId != null && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
-             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))
-            ).Select(s => new
+            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Select(s => new AnsOnReporttDTO()
             {
-                AndOnStation = s.AndOnStation.Code,
-                AndonStationId = s.AndOnStationId,
-                AndOnLocationId = s.AndOnStation.AndOnLocationId,
-                AndOnLocation = s.AndOnStation.AndOnLocation,
-                IssuedStartTime = s.IssueStartTime,
-                IssuedEndTime = s.IssueEndTime.Value,
+                StationName = s.AndOnStationName,
+                StationId = s.AndOnStationId,
+                LocationId = s.AndOnLocationId,
+                LocationName = s.AndOnLocationName,
+                IssueStartTime = s.IssueStartTime,
+                 IssueEndTime = s.IssueEndTime,
                 IsResolved = s.IsResolved,
-                Stat = s.AndOnStation,
-                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value),
-                AndonCategoryId = s.AndOnCategoryId,
-                AndonCategory = s.AndOnCategory.Category
-            }).GroupBy(L => new { StationId = L.AndonStationId, Station = L.AndOnStation, Category = L.AndonCategory, CategoryId = L.AndonCategoryId }).
+                Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value),
+                CategoryId = s.AndOnCategoryId,
+                CategoryName = s.AndOnCategory
+            }).GroupBy(L => new { StationId = L.StationId, Station = L.StationName, Category = L.CategoryName, CategoryId = L.CategoryId }).
                 Select(g => new LocationReporttDTO
                 {
                     StationId = g.Key.StationId,
                     StationName = g.Key.Station,
-                    CategoryId = g.Key.CategoryId.Value,
+                    CategoryId = g.Key.CategoryId,
                     CategoryName = g.Key.Category,
                     Count = g.Count(),
-                    Duration = g.Sum(q => q.Duration ?? 0),
-                    LocationId = g.FirstOrDefault().AndOnLocationId
+                    Duration = g.Sum(q => q.Duration!=null ?q.Duration:0),
+                    LocationId = g.FirstOrDefault().LocationId
                 }).ToList();
-
 
             var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
             var stationList = _andOnStationRepository.TableAsNoTracking.ToList();
@@ -119,19 +115,19 @@ namespace Service.Pattern.Service
             var chartData = new ChartData();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
             var categoryList = _andOnCategoryRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-            var eventList = _andOnEventRepository.GetAllQueryable().Where(s => s.IssueEndTime != null && s.AndOnCategoryId != null && EntityFunctions.TruncateTime(s.IssueStartTime) >= EntityFunctions.TruncateTime(startDate)
-             && EntityFunctions.TruncateTime(s.IssueEndTime) <= EntityFunctions.TruncateTime(endDate) && (issueLevelId == null ? (true) : (s.AndOnIssueLevelId == issueLevelId))).Select(s => new
-             {
-                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
-                 AndOnLocation = s.AndOnStation.AndOnLocation,
-                 IssuedStartTime = s.IssueStartTime,
-                 IssuedEndTime = s.IssueEndTime.Value,
-                 IsResolved = s.IsResolved,
-                 Statiion = s.AndOnStationId,
-                 Stat = s.AndOnStation,
-                 Category = s.AndOnCategoryId,
-                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value)
-             }).ToList();
+            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Select(s => new AnsOnReporttDTO()
+            {
+                StationName = s.AndOnStationName,
+                StationId = s.AndOnStationId,
+                LocationId = s.AndOnLocationId,
+                LocationName = s.AndOnLocationName,
+                IssueStartTime = s.IssueStartTime,
+                IssueEndTime = s.IssueEndTime,
+                IsResolved = s.IsResolved,
+                Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value),
+                CategoryId = s.AndOnCategoryId,
+                CategoryName = s.AndOnCategory
+            }).ToList();
 
             var seriesData = new ChartSeries();
             var data = new List<ReportChartData>();
@@ -151,15 +147,15 @@ namespace Service.Pattern.Service
                 {
                     locationData = new ReportChartData();
                     locationDataDurationBasis = new ReportChartDataDurationBasis();
-                    var eventData = eventList.Where(q => q.AndOnLocationId == loc.Id && q.Category == cat.Id).Count();
-                    var duration = eventList.Where(q => q.AndOnLocationId == loc.Id && q.Category == cat.Id).GroupBy(q => new { q.AndOnLocationId, q.Category }).Select(s => new { Sum = s.Sum(d => d.Duration) }).FirstOrDefault();
+                    var eventData = eventList.Where(q => q.LocationId == loc.Id && q.CategoryId == cat.Id).Count();
+                    var duration = eventList.Where(q => q.LocationId == loc.Id && q.CategoryId == cat.Id).GroupBy(q => new { q.LocationId, q.CategoryId }).Select(s => new { Sum = s.Sum(d => d.Duration) }).FirstOrDefault();
                     locationData.name = loc.AndOnLines;
                     locationData.y = eventData;
                     locationDataDurationBasis.name = loc.AndOnLines;
                     locationDataDurationBasis.occurance = eventData;
 
                     string duration1 = duration == null ? "0" : duration.Sum.ToString();
-                    locationData.duration = duration1 == "0" ? "0" : TimeSpan.FromSeconds(int.Parse(duration1)).TotalMinutes.ToString("#.##");
+                    locationData.duration = duration1 == "0" ? "0" : TimeSpan.FromMilliseconds(int.Parse(duration1)).TotalMinutes.ToString("#.##");
 
                     double y = 0;
                     Double.TryParse(locationData.duration, out y);

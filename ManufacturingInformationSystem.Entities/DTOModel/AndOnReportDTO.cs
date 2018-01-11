@@ -15,6 +15,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid AndOnCategoryId { get; set; }
 
         public string AndOnCategory { get; set; }
+        public Guid AndOnLocationId { get; set; }
+
+        public string AndOnLocationName { get; set; }
+
         public Guid AndOnIssueLevelId { get; set; }
         public string AndOnIssueLevel { get; set; }
         public DateTime IssueStartTime { get; set; }
@@ -22,5 +26,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Comments { get; set; }
         public int? StoppageDuration { get; set; }
         public int Duration { get; set; }
+        public bool IsResolved { get; set; }
     }
 }

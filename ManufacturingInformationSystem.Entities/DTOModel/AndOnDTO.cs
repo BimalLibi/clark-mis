@@ -100,6 +100,22 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
             this.StationList = new List<AndOnStation>();
         }
     }
+    public class AnsOnReporttDTO
+    {
+        public Guid LocationId { get; set; }
+        public string LocationName { get; set; }
+        public int Count { get; set; }
+        public Int64 Duration { get; set; }
+        public DateTime IssueStartTime { get; set; }
+        public DateTime IssueEndTime { get; set; }
+        public Guid StationId { get; set; }
+        public bool IsResolved { get; set; }
+        public string StationName { get; set; }
+
+        public Guid CategoryId { get; set; }
+        public string CategoryName { get; set; }
+      
+    }
     public class ChartData
     {
         public List<ChartSeries> ReportData { get; set; }
