@@ -13,8 +13,8 @@ window.app.andonlocationmap = (function ($) {
     var selectedIssueLevel = "";
     var ticker = $.connection.andOnNotification;
     var forGreen = "";
-    
-   
+
+
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
             try {
@@ -48,9 +48,9 @@ window.app.andonlocationmap = (function ($) {
                 }
             }
             catch (err) {
-                LogBroadCast(localStorage.getItem("connection-status"), "AandonColorChangeLog", JSON.stringify({ data: valueForSignalr}));
+                LogBroadCast(localStorage.getItem("connection-status"), "AandonColorChangeLog", JSON.stringify({ data: valueForSignalr }));
             }
-           
+
 
             function convertToJSONDate(strDate) {
                 //var dt = new Date(strDate);
@@ -66,24 +66,21 @@ window.app.andonlocationmap = (function ($) {
 
         },
         EndShift: function (srEndShiftTime, srshiftStatus) {
-           
-            ////console.log(srEndShiftTime);
-            
-            
+
             try {
                 try {
-                    localStorage.setItem("StartEndShiftInt:" + (new Date()).getTime(), JSON.stringify(srEndShiftTime));
+                    localStorage.setItem("StartEndShift:" + (new Date()).getTime(), JSON.stringify(srEndShiftTime));
                 }
                 catch (err) {
                     console.log(err);
                 }
-                if (srEndShiftTime) {
+                if (srshiftStatus) {
                     reloadLocationMapData(srEndShiftTime);
                 }
                 else {
                     for (var i = 0; i < locationData.length; i++) {
                         locationData[i].EndShiftTime = srEndShiftTime;
-                    }
+                    };
                 }
 
                 if (srshiftStatus == true) {
@@ -92,18 +89,18 @@ window.app.andonlocationmap = (function ($) {
                 else {
                     document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
                 }
-                //initUI();
+                // initUI();
             }
             catch (err) {
-                LogBroadCast(localStorage.getItem("connection-status"), "EndShiftLog", JSON.stringify({ endShiftIime: srEndShiftTime, shiftStatus: srshiftStatus }));
+                LogBroadCast(localStorage.getItem("connection-status"), "NonUIEndShiftLog", JSON.stringify({ endshiftTime: srEndShiftTime, shiftStatus: srshiftStatus }));
             }
-            ////console.log(locationData);
-            
+
+           
+
         },
-        SynchronizeData: function(refreshData)
-        {
+        SynchronizeData: function (refreshData) {
             console.log("here:", refreshData);
-            try{
+            try {
                 initUI();
             }
             catch (err) {
@@ -113,7 +110,7 @@ window.app.andonlocationmap = (function ($) {
     });
     $.connection.hub.logging = true;
     $.connection.hub.start();
-   
+
     var setIntervalHub = 0;
     var tryingToReconnect = false;
 
@@ -124,8 +121,9 @@ window.app.andonlocationmap = (function ($) {
 
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
-       
-        initUI();
+
+        //initUI();
+        location.reload();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMap", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
@@ -146,7 +144,8 @@ window.app.andonlocationmap = (function ($) {
         $.connection.hub.logging = true;
         $.connection.hub.start()
             .then(function () {
-                initUI();
+                location.reload();
+                //initUI();
             });
 
     }
@@ -213,7 +212,25 @@ window.app.andonlocationmap = (function ($) {
         fnGetLocaionMap();
         loadLocationMapData();
     },
-   
+    reloadLocationMapData = function (endShift) {
+        $.ajax({
+            type: 'GET',
+            url: '/AndOn/GetLocationMap'
+        }).done(function (response) {
+            var data = response.aaData;
+            for (var i = 0; i < locationData.length; i++) {
+                var stations = locationData[i].Station;
+                for (var j = 0; j < stations.length; j++) {
+                    stations[j].IssueStartTime = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].IssueStartTime;
+                    stations[j].TimerDuration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].TimerDuration;
+                }
+            }
+            for (var i = 0; i < locationData.length; i++) {
+                locationData[i].EndShiftTime = endShift;
+            }
+        });
+        console.log(locationData);
+    },
     fnClosePopup = function (e) {
         if (e != undefined) {
             e.preventDefault();
@@ -230,8 +247,7 @@ window.app.andonlocationmap = (function ($) {
             isStartShift = false;
         }
         var textMessage = "Are you sure you want to Start the Shift?";
-        if (!isStartShift)
-        {
+        if (!isStartShift) {
             textMessage = "Are you sure you want to End the Shift?";
         }
         swal({
@@ -294,12 +310,10 @@ window.app.andonlocationmap = (function ($) {
         selectedCategory = $(this).attr("data-id");
         $(".category-list").each(function (i, v) {
             if ($(v).attr("data-id") == selectedCategory) {
-                if($(v).hasClass("selected"))
-                {
+                if ($(v).hasClass("selected")) {
                     $(v).removeClass("selected");
                 }
-                else
-                {
+                else {
                     $(v).addClass("selected");
                 }
             }
@@ -320,8 +334,7 @@ window.app.andonlocationmap = (function ($) {
         });
 
         var textMessage = "Are you sure you want to report this issue?";
-        if (selectedIssueName == "green")
-        {
+        if (selectedIssueName == "green") {
             textMessage = "Are you sure you want close this issue?";
         }
         swal({
@@ -336,16 +349,17 @@ window.app.andonlocationmap = (function ($) {
             }
         });
     },
-     loadLocationMapData = function () {
-         $.ajax({
-             type: 'GET',
-             url: '/AndOn/GetLocationMap'
-         }).done(function (response) {
+     //loadLocationMapData = function () {
+     //    $.ajax({
+     //        type: 'GET',
+     //        url: '/AndOn/GetLocationMap'
+     //    }).done(function (response) {
 
-             var data = response.aaData;
+     //        var data = response.aaData;
 
-         });
-     },
+     //    });
+     //},
+
     loadLocationMapData = function () {
         $.ajax({
             type: 'GET',
@@ -359,7 +373,7 @@ window.app.andonlocationmap = (function ($) {
             //console.log(locationData);
             console.log(locationData);
             var html = "<div><div class='grid-circle'  v-cloak v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-            html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
+            html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime' v-bind:timerDiff='stationitem.TimerDuration'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
             html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
 
 
@@ -368,7 +382,7 @@ window.app.andonlocationmap = (function ($) {
                 template: html,
                 components: {
                     'timer': {
-                        props: ['timer', 'endshifttime'],
+                        props: ['timer', 'endshifttime', 'timerDiff'],
                         template: '<span>{{this.timeValue}}</span>',
                         watch: {
                             endshifttime: function (newVal, oldVal) { // watch it
@@ -406,7 +420,9 @@ window.app.andonlocationmap = (function ($) {
                             StartTime: function () {
 
 
-                                var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                                var issueTime = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                                var timediff = this.timerDiff;
+                                var time = issueTime + timediff;
                                 var endshifttime = this.endshifttime;
                                 if (endshifttime == undefined || endshifttime == null) {
                                     this.intervalId = setInterval(function () {
@@ -510,23 +526,7 @@ window.app.andonlocationmap = (function ($) {
             return false;
         });
     },
-    reloadLocationMapData = function (endShift) {
-        $.ajax({
-            type: 'GET',
-            url: '/AndOn/GetLocationMap'
-        }).done(function (response) {
-            var data = response.aaData;
-            for (var i = 0; i < locationData.length; i++) {
-                var stations = locationData[i].Station;
-                for (var j = 0; j < stations.length; j++) {
-                    stations[j].IssueStartTime = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].IssueStartTime;
-                }
-            }
-            for (var i = 0; i < locationData.length; i++) {
-                locationData[i].EndShiftTime = endShift;
-            }
-        });
-    },
+
     fnGetCategoryNColor = function () {
         //overlay = document.querySelector('#andOnPopUp');
         $('html, body').css('overflow', 'hidden');
@@ -565,11 +565,9 @@ window.app.andonlocationmap = (function ($) {
             }
         });
 
-        if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "")
-        {
+        if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "") {
             $(".category-list").each(function (i, v) {
-                if($(v).attr("data-name") == "prod")
-                {
+                if ($(v).attr("data-name") == "prod") {
                     $(v).addClass("selected");
                     selectedCat = $(v).attr("data-id");
                 }
@@ -594,8 +592,7 @@ window.app.andonlocationmap = (function ($) {
                 $('#andOnPopUp').css("display", "none");
                 $("#andOnLocationMap").removeClass("modal-blur");
                 var textMessage = "Issue reported successfully";
-                if (selectedIssueName == "green")
-                {
+                if (selectedIssueName == "green") {
                     textMessage = "Issue closed successfully";
                 }
                 swal({

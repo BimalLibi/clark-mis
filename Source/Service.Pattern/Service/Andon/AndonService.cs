@@ -102,7 +102,7 @@ namespace Service.Pattern.Service
                 AndOnLocationId = a.AndOnLocationId,
                 IssueStartTime = b.Select(s => s.IssueDateMax).FirstOrDefault() == null ? DateTime.Now : b.Select(s => s.IssueDateMax).FirstOrDefault(),
                 ShowStationName = a.ShowStationName,
-                TimerDuration = getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault()) == null ? 0 : getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault())
+                TimerDuration =0
 
             }).ToList();
 
@@ -115,8 +115,9 @@ namespace Service.Pattern.Service
                     AndonEventId = g.Key.AndonEventId,
                     TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
                 }).ToList();
-                 
-                var eventListNotResolved=_andOnEventRepository.GetAllQueryable().Where(s=>s.IssueEndTime==null).ToList();
+
+                var stopStartDate = _MISShiftEventRepository.GetAllQueryable().OrderByDescending(s => s.StartDate).FirstOrDefault();
+                var eventListNotResolved = _andOnEventRepository.GetAllQueryable().Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(stopStartDate.StartDate)).ToList();
 
                 var eventWithStationId = eventListNotResolved.GroupJoin(andOnEventStoppage, a => a.Id, b => b.AndonEventId, (a, b) => new
                 {
@@ -139,7 +140,8 @@ namespace Service.Pattern.Service
                     IssueStartTime = a.IssueStartTime,
                     ShowStationName = a.ShowStationName,
                    //TimerDuration = ((getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
-                    TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
+                   // TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
+                    TimerDuration = b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
 
                 
                 }).ToList();
@@ -184,7 +186,7 @@ namespace Service.Pattern.Service
             {
                 var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
                 var data = new LocationMapDTO();
-                data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
+                data.Station = stationToSet.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
                 data.LocationId = lL.Id;
                 data.LocationName = lL.Name;
                 data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
