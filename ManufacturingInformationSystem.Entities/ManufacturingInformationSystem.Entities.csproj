@@ -98,6 +98,7 @@
     <Compile Include="DTOModel\UserNotificationMatrixDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
+    <Compile Include="Model\AndOnEventStoppage.cs" />
     <Compile Include="Model\AndOnStationBulb.cs" />
     <Compile Include="Model\MISShiftEvent.cs" />
     <Compile Include="Model\AndOnEvent.cs" />

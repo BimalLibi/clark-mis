@@ -22,6 +22,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool ShowCategoryAndTimer { get; set; }
         public bool ShowStationName { get; set; }
 
+        public long? TimerDuration{get;set;}
         public string Comment { get; set; }
     }
 

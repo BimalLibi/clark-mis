@@ -79,5 +79,7 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<AndOnEvent> AndOnEvent { get; set; }
         public DbSet<MISShiftEvent> MISShiftEvent { get; set; }
         public DbSet<AndOnStationBulb> AndOnStationBulb { get; set; }
+        public DbSet<AndOnEventStoppage> AndOnEventStoppage { get; set; }
+        
     }
 }

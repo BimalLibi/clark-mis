@@ -50,6 +50,7 @@ namespace Service.Pattern
         private readonly ISendEmailService _sendEmailService;
         private readonly IAndOnService _andOnService;
         private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
+        private readonly IAndOnEventStoppageRepository _andOnEventStoppageRepository;
         private readonly IAndOnBulbService _andOnBulbService;
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
@@ -75,6 +76,7 @@ namespace Service.Pattern
              ISendEmailService sendEmailService,
              IAndOnService andOnService,
             IAndOnStationBulbRepository andOnStationBulbRepository,
+            IAndOnEventStoppageRepository andOnEventStoppageRepository,
             IAndOnBulbService andOnBulbService
             )
         {
@@ -102,6 +104,7 @@ namespace Service.Pattern
             this._sendEmailService = sendEmailService;
             this._andOnService = andOnService;
             this._andOnStationbulbRepository = andOnStationBulbRepository;
+            this._andOnEventStoppageRepository = andOnEventStoppageRepository;
             this._andOnBulbService = andOnBulbService;
         }
 
@@ -549,6 +552,17 @@ namespace Service.Pattern
             result.Output = false;
             var todaysEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)
                                     && q.IsResolvedOnSameDay == false).ToList();
+
+            IEnumerable<AndOnEventStoppage> andOnEventStoppage = todaysEvent.Select(s => new AndOnEventStoppage()
+            {
+                Id = Guid.NewGuid(),
+                AndonEventId = s.Id,
+                IssueStartTime = s.IssueEndTime.Value,
+                IssueEndTime = DateTime.Now,
+                CreatedDate = DateTime.Now,
+                CreatedById = s.CreatedById
+            }).ToList();
+
             foreach (var item in todaysEvent)
             {
                 item.IssueEndTime = null;
@@ -561,6 +575,10 @@ namespace Service.Pattern
                 stationStatus.IssueStartTime = item.IssueStartTime;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
+            }
+            foreach (var item in andOnEventStoppage)
+            {
+                _andOnEventStoppageRepository.Insert(item);
             }
 
             if (todaysEvent.Count() > 0)

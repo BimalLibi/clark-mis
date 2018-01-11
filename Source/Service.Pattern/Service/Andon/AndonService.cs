@@ -30,6 +30,7 @@ namespace Service.Pattern.Service
         private readonly IAndOnColorRepository _andOnColorRepository;
         private readonly IAndOnEventRepository _andOnEventRepository;
         private readonly IAndOnLocationRepository _andOnLocationRepository;
+        private readonly IAndOnEventStoppageRepository _andOnEventStoppageRepository;
         private readonly IMISShiftEventRepository _MISShiftEventRepository;
 
 
@@ -41,6 +42,7 @@ namespace Service.Pattern.Service
             IAndOnColorRepository andOnColorRepository,
             IAndOnEventRepository andOnEventRepository,
             IAndOnLocationRepository andOnLocationRepository,
+            IAndOnEventStoppageRepository andOnEventStoppageRepository,
             IMISShiftEventRepository MISShiftEventRepository
             )
         {
@@ -51,6 +53,7 @@ namespace Service.Pattern.Service
             _andOnColorRepository = andOnColorRepository;
             _andOnEventRepository = andOnEventRepository;
             _andOnLocationRepository = andOnLocationRepository;
+            _andOnEventStoppageRepository = andOnEventStoppageRepository;
             _MISShiftEventRepository = MISShiftEventRepository;
         }
 
@@ -59,6 +62,7 @@ namespace Service.Pattern.Service
         #region Sation
         public List<LocationMapDTO> GetAllAndOnStation()
         {
+            List<AndOnDTO> stationToSet = new List<AndOnDTO>();
             var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
@@ -97,34 +101,58 @@ namespace Service.Pattern.Service
                 IssueCategory = a.IssueCategory,
                 AndOnLocationId = a.AndOnLocationId,
                 IssueStartTime = b.Select(s => s.IssueDateMax).FirstOrDefault() == null ? DateTime.Now : b.Select(s => s.IssueDateMax).FirstOrDefault(),
-                ShowStationName = a.ShowStationName
+                ShowStationName = a.ShowStationName,
+                TimerDuration = getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault()) == null ? 0 : getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault())
 
             }).ToList();
-            //var stationList = (from q in _andOnStationRepository.GetAllQueryable()
-            //             join s in _andOnStationStatusRepository.GetAllQueryable() on q.Id equals s.AndOnStationId
-            //              into a
-            //             from b in a.DefaultIfEmpty()
-            //                   select new AndOnDTO()
-            //                   {
-            //                 StationCode = q.Code,
-            //                 AndOnStationId = q.Id,
-            //                 AndOnIssueLevelId = (b == null) ? color.Id : b.AndOnIssueLevelId,
-            //                       IssueLevel = (b == null) ? color.IssueLevelName : b.AndOnIssueLevel.IssueLevelName,
-            //                 ShowCategoryAndTimer = (b == null) ? false : (b.AndOnIssueLevel.IssueLevelName == "Green" ? false : true),
-            //                 Color = (b == null) ? "gradient-" + color.IssueLevelName.ToLower() : "gradient-" + b.AndOnIssueLevel.IssueLevelName.ToLower(),
-            //                 AndOnCategoryId = (b == null) ? null : ((b.AndOnIssueLevelId == color.Id) ? null : b.AndOnCategoryId),
-            //                 IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
-            //                 AndOnLocationId = q.AndOnLocationId,
-            //                 IssueStartTime = b == null ? DateTime.MinValue : b.IssueStartTime,
-            //                 ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
-            //            }).ToList();
-            //foreach(var station in stationList)
-            //{
-            //    station.IssueStartTime = station.IssueStartTime == DateTime.MinValue ? DateTime.MinValue : this.GetLatestIssueStartTime(station.AndOnStationId);
-            //}
+
+            stationToSet = stationList;
+            //:::::::::::AS PER NEW REQUIREMENT:START::::::::::::
+            if (_andOnEventStoppageRepository.GetAllQueryable().ToList().Count > 0)
+            {
+                var andOnEventStoppage = _andOnEventStoppageRepository.GetAllQueryable().GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
+                {
+                    AndonEventId = g.Key.AndonEventId,
+                    TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
+                }).ToList();
+                 
+                var eventListNotResolved=_andOnEventRepository.GetAllQueryable().Where(s=>s.IssueEndTime==null).ToList();
+
+                var eventWithStationId = eventListNotResolved.GroupJoin(andOnEventStoppage, a => a.Id, b => b.AndonEventId, (a, b) => new
+                {
+                    AndonEventId=a.Id,
+                    AndOnStationId = a.AndOnStationId,
+                    TimeLagEventStoppage = b.Select(j=>j.TimeLagEventStoppage).FirstOrDefault()                   
+                }).ToList();
+
+                var stationTimerDuration = stationList.GroupJoin(eventWithStationId, a => a.AndOnStationId, b => b.AndOnStationId, (a, b) => new AndOnDTO()
+                {
+                    StationCode = a.StationCode,
+                    AndOnStationId = a.AndOnStationId,
+                    AndOnIssueLevelId = a.AndOnIssueLevelId,
+                    IssueLevel = a.IssueLevel,
+                    ShowCategoryAndTimer = a.ShowCategoryAndTimer,
+                    Color = a.Color,
+                    AndOnCategoryId = a.AndOnCategoryId,
+                    IssueCategory = a.IssueCategory,
+                    AndOnLocationId = a.AndOnLocationId,
+                    IssueStartTime = a.IssueStartTime,
+                    ShowStationName = a.ShowStationName,
+                   //TimerDuration = ((getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
+                    TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
+
+                
+                }).ToList();
+                stationToSet = stationTimerDuration.ToList();
+            }
+
+          
+                //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
+           
 
             var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now)).Select(s => new
             {
+                andonEventId=s.Id,
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
                 IssuedStartTime = s.IssueStartTime,
@@ -135,6 +163,7 @@ namespace Service.Pattern.Service
                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndOnIssueLevel = s.AndOnIssueLevel.Color
             });
+          
             //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
             var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation.Name }).Select(g => new LocationListDTO
             {
@@ -323,6 +352,13 @@ namespace Service.Pattern.Service
             return startTimeMillisecond;
 
 
+        }
+
+        public long getMillisecond(long timems)
+        {
+            TimeSpan ts = new TimeSpan(timems);
+            long ms = Convert.ToInt64(ts.TotalMilliseconds);
+            return ms;
         }
         public string TimeFormat(Int64 timeelapsed)
         {
