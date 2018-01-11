@@ -6,7 +6,7 @@ if (!window.app) {
 }
 window.app.andonreport = (function ($) {
     var view = $('#table-list-role');
-   
+
     $(window).resize(function () {
         //setTimeout(function () {
         //    $('#andonReportChart').highcharts().reflow();
@@ -360,8 +360,6 @@ window.app.andonreport = (function ($) {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        //rotation: 270,
-                        //y: -20,
                         color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'white'
                     }
                 },
@@ -369,7 +367,14 @@ window.app.andonreport = (function ($) {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        format: '{point.y}'
+                        //format: '{point.y}',
+                        formatter: function () {
+                            var val = this.y;
+                            if (val <= 0) {
+                                return '';
+                            }
+                            return val;
+                        },
                     }
                 }
             },
@@ -414,8 +419,8 @@ window.app.andonreport = (function ($) {
             plotOptions: {
                 column: {
                     stacking: 'normal',
-                    pointPadding: 0.2,
-                    borderWidth: 0,
+                   // pointPadding: 0.2,
+                   // borderWidth: 0,
                     dataLabels: {
                         enabled: true,
                         //rotation: 270,
@@ -427,7 +432,14 @@ window.app.andonreport = (function ($) {
                     borderWidth: 0,
                     dataLabels: {
                         enabled: true,
-                        format: '{point.y}'
+                        //format: '{point.y}'
+                        formatter: function () {
+                            var val = this.y;
+                            if (val <= 0) {
+                                return '';
+                            }
+                            return val;
+                        },
                     }
                 }
             },
