@@ -65,7 +65,7 @@ namespace Service.Pattern.Service
         #region Sation
         public ReportDTO GetAllAndOnStationReport(DateTime startDate, DateTime endDate, Guid? issueLevelId)
         {
-            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Select(s => new AnsOnReporttDTO()
+            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Where(x=>issueLevelId == null ? (true) : (x.AndOnIssueLevelId == issueLevelId)).Select(s => new AnsOnReporttDTO()
             {
                 StationName = s.AndOnStationName,
                 StationId = s.AndOnStationId,
@@ -115,7 +115,8 @@ namespace Service.Pattern.Service
             var chartData = new ChartData();
             var locationList = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
             var categoryList = _andOnCategoryRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
-            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Select(s => new AnsOnReporttDTO()
+            var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Where(x => issueLevelId == null ? (true) : (x.AndOnIssueLevelId == issueLevelId))
+                .Select(s => new AnsOnReporttDTO()
             {
                 StationName = s.AndOnStationName,
                 StationId = s.AndOnStationId,
