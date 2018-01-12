@@ -146,6 +146,14 @@ window.app.andonreport = (function ($) {
         var fromDate = $('#fromDate').val();
         var toDate = $('#toDate').val();
         var issueLevelId = $("#andonissuelevel").val();
+        if (fromDate == '' || toDate == '') {
+            swal(
+                '',
+                 'Please select From Date and To Date.',
+                 'warning'
+               );
+            return;
+        }
         $.ajax({
             type: 'GET',
             url: '/AndonReport/AndonReportChartData',
@@ -419,8 +427,8 @@ window.app.andonreport = (function ($) {
             plotOptions: {
                 column: {
                     stacking: 'normal',
-                   // pointPadding: 0.2,
-                   // borderWidth: 0,
+                    // pointPadding: 0.2,
+                    // borderWidth: 0,
                     dataLabels: {
                         enabled: true,
                         //rotation: 270,
@@ -456,6 +464,14 @@ window.app.andonreport = (function ($) {
         var fromDate = $('#fromDate').val();
         var toDate = $('#toDate').val();
         var issueLevel = $("#andonissuelevel").val();
+        if (fromDate == '' || toDate == '') {
+            swal(
+                '',
+                 'Please select From Date and To Date.',
+                 'warning'
+               );
+            return;
+        }
         $.ajax({
             type: 'GET',
             url: '/AndonReport/GetAllReportData',
