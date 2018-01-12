@@ -145,7 +145,7 @@ window.app.andoninteractiveUI = (function ($) {
     $.connection.hub.reconnected(function () {
         tryingToReconnect = false;
         //initUI();
-        //location.reload();
+        location.reload();
         var browserName = getBrowserName();
         LogBroadCast(localStorage.getItem("connection-status"), "AndonLocationMapInteractiveUI", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
@@ -167,7 +167,7 @@ window.app.andoninteractiveUI = (function ($) {
         $.connection.hub.start()
             .then(function () {
                 //initUI();
-                //location.reload();
+                location.reload();
             });
     }
     function getBrowserName() {
@@ -251,10 +251,15 @@ window.app.andoninteractiveUI = (function ($) {
                  for (var j = 0; j < stations.length; j++)
                  {
                      stations[j].IssueStartTime = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].IssueStartTime;
+                     stations[j].TimerDuration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].TimerDuration;
                  }
              }
              for (var i = 0; i < locationData.length; i++) {
                  locationData[i].EndShiftTime = endShift;
+                 locationData[i].Duration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Duration;
+                 locationData[i].FullCycleCount = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCount;
+                 locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedFullCycleCount;
+                 locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedDuration;
              }
          });
      },
@@ -269,9 +274,10 @@ window.app.andoninteractiveUI = (function ($) {
              //    locationData = check;
              //}
              //console.log(locationData);
-             var html = "<div><div class='grid-circle' v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
-             html += "<span v-if='stationitem.ShowCategoryAndTimer'><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'>{{stationitem.IssueCategory}}</span>";
-             html += "</div><p v-if='stationitem.ShowStationName'>{{stationitem.StationCode}}</p></div>";
+             console.log(locationData);
+             var html = "<div><div class='grid-circle'  v-cloak v-bind:class='stationitem.Color' v-bind:data-id='stationitem.AndOnStationId' v-bind:data-name='stationitem.StationCode'>";
+             html += "<span v-if='stationitem.ShowCategoryAndTimer'  v-cloak><timer v-bind:timer='stationitem.IssueStartTime' v-bind:endshifttime='endshifttime' v-bind:timerDiff='stationitem.TimerDuration'></timer></span><span v-if='stationitem.ShowCategoryAndTimer'  v-cloak>{{stationitem.IssueCategory}}</span>";
+             html += "</div><p v-if='stationitem.ShowStationName'  v-cloak>{{stationitem.StationCode}}</p></div>";
 
 
              Vue.component('station-item', {
@@ -279,7 +285,7 @@ window.app.andoninteractiveUI = (function ($) {
                  template: html,
                  components: {
                      'timer': {
-                         props: ['timer', 'endshifttime'],
+                         props: ['timer', 'endshifttime', 'timerDiff'],
                          template: '<span>{{this.timeValue}}</span>',
                          watch: {
                              endshifttime: function (newVal, oldVal) { // watch it
@@ -292,6 +298,9 @@ window.app.andoninteractiveUI = (function ($) {
                                      this.StartTime();
                                      //document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
                                  }
+
+
+
                              }
                          },
                          data: function () {
@@ -299,9 +308,7 @@ window.app.andoninteractiveUI = (function ($) {
                              return {
                                  timeValue: '',
                                  intervalId: '',
-                                
                              }
-                                 
                          },
                          mounted: function () {
 
@@ -316,7 +323,9 @@ window.app.andoninteractiveUI = (function ($) {
                              StartTime: function () {
 
 
-                                 var time = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                                 var issueTime = new Date(parseInt(this.timer.replace('/Date(', ''))).getTime();
+                                 var timediff = this.timerDiff;
+                                 var time = issueTime + timediff;
                                  var endshifttime = this.endshifttime;
                                  if (endshifttime == undefined || endshifttime == null) {
                                      this.intervalId = setInterval(function () {

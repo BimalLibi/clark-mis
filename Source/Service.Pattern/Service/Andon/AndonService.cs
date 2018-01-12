@@ -102,22 +102,26 @@ namespace Service.Pattern.Service
                 AndOnLocationId = a.AndOnLocationId,
                 IssueStartTime = b.Select(s => s.IssueDateMax).FirstOrDefault() == null ? DateTime.Now : b.Select(s => s.IssueDateMax).FirstOrDefault(),
                 ShowStationName = a.ShowStationName,
-                TimerDuration = getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault()) == null ? 0 : getMillisecond(b.Select(s => s.IssueDateMax.Ticks).FirstOrDefault())
+                TimerDuration =0
 
             }).ToList();
 
             stationToSet = stationList;
+
             //:::::::::::AS PER NEW REQUIREMENT:START::::::::::::
-            if (_andOnEventStoppageRepository.GetAllQueryable().ToList().Count > 0)
+
+            var stopStartDate = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(s => s.Date).FirstOrDefault();
+            if (_andOnEventStoppageRepository.TableAsNoTracking.Any())
             {
-                var andOnEventStoppage = _andOnEventStoppageRepository.GetAllQueryable().GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
+                
+
+                var eventListNotResolved = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(stopStartDate.Date) && (s.IsResolved == null || s.IsResolved == false)).ToList();
+                var eventsIdList = eventListNotResolved.Select(q => q.Id).ToList();
+                var andOnEventStoppage = _andOnEventStoppageRepository.TableAsNoTracking.Where(q => eventsIdList.Contains(q.AndonEventId)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
                 {
                     AndonEventId = g.Key.AndonEventId,
                     TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
                 }).ToList();
-                 
-                var eventListNotResolved=_andOnEventRepository.GetAllQueryable().Where(s=>s.IssueEndTime==null).ToList();
-
                 var eventWithStationId = eventListNotResolved.GroupJoin(andOnEventStoppage, a => a.Id, b => b.AndonEventId, (a, b) => new
                 {
                     AndonEventId=a.Id,
@@ -139,7 +143,8 @@ namespace Service.Pattern.Service
                     IssueStartTime = a.IssueStartTime,
                     ShowStationName = a.ShowStationName,
                    //TimerDuration = ((getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
-                    TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
+                   // TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
+                    TimerDuration = b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
 
                 
                 }).ToList();
@@ -148,12 +153,10 @@ namespace Service.Pattern.Service
 
 
             //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
-
-            var misLatestEvent = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(q => q.Date).FirstOrDefault();
             var date = DateTime.Today;
-            if(misLatestEvent != null)
+            if(stopStartDate != null)
             {
-                date = misLatestEvent.Date;
+                date = stopStartDate.Date;
             }
             var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date)).Select(s => new
             {
@@ -189,7 +192,7 @@ namespace Service.Pattern.Service
             {
                 var eventLocation = locationList.Where(q => q.LocationId == lL.Id).FirstOrDefault();
                 var data = new LocationMapDTO();
-                data.Station = stationList.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
+                data.Station = stationToSet.Where(q => q.AndOnLocationId == lL.Id).OrderBy(q => q.StationCode).ToList();
                 data.LocationId = lL.Id;
                 data.LocationName = lL.Name;
                 data.Duration = eventLocation == null ? string.Empty : TimeFormat(eventLocation.Duration);
