@@ -34,6 +34,7 @@ window.app.andoninteractiveUI = (function ($) {
                             locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
                             locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
                             //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].TimerDuration = 0;
                         }
                     }
                     for (var i = 0; i < locationData.length; i++) {
