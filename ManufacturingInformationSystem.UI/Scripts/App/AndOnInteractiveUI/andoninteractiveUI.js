@@ -258,8 +258,8 @@ window.app.andoninteractiveUI = (function ($) {
                  locationData[i].EndShiftTime = endShift;
                  locationData[i].Duration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Duration;
                  locationData[i].FullCycleCount = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCount;
-                 locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedFullCycleCount;
-                 locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedDuration;
+                 locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCountForLastIssueLevelRed;
+                 locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].DurationForLastIssueLevelRed;
              }
          });
      },
