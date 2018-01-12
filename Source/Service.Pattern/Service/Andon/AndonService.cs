@@ -107,18 +107,21 @@ namespace Service.Pattern.Service
             }).ToList();
 
             stationToSet = stationList;
+
             //:::::::::::AS PER NEW REQUIREMENT:START::::::::::::
-            if (_andOnEventStoppageRepository.GetAllQueryable().ToList().Count > 0)
+
+            var stopStartDate = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(s => s.Date).FirstOrDefault();
+            if (_andOnEventStoppageRepository.TableAsNoTracking.Any())
             {
-                var andOnEventStoppage = _andOnEventStoppageRepository.GetAllQueryable().GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
+                
+
+                var eventListNotResolved = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(stopStartDate.Date) && (s.IsResolved == null || s.IsResolved == false)).ToList();
+                var eventsIdList = eventListNotResolved.Select(q => q.Id).ToList();
+                var andOnEventStoppage = _andOnEventStoppageRepository.TableAsNoTracking.Where(q => eventsIdList.Contains(q.AndonEventId)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
                 {
                     AndonEventId = g.Key.AndonEventId,
                     TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
                 }).ToList();
-
-                var stopStartDate = _MISShiftEventRepository.GetAllQueryable().OrderByDescending(s => s.StartDate).FirstOrDefault();
-                var eventListNotResolved = _andOnEventRepository.GetAllQueryable().Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(stopStartDate.StartDate)).ToList();
-
                 var eventWithStationId = eventListNotResolved.GroupJoin(andOnEventStoppage, a => a.Id, b => b.AndonEventId, (a, b) => new
                 {
                     AndonEventId=a.Id,
@@ -150,12 +153,10 @@ namespace Service.Pattern.Service
 
 
             //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
-
-            var misLatestEvent = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(q => q.Date).FirstOrDefault();
             var date = DateTime.Today;
-            if(misLatestEvent != null)
+            if(stopStartDate != null)
             {
-                date = misLatestEvent.Date;
+                date = stopStartDate.Date;
             }
             var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date)).Select(s => new
             {

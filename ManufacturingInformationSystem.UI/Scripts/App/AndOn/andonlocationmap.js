@@ -221,15 +221,19 @@ window.app.andonlocationmap = (function ($) {
             for (var i = 0; i < locationData.length; i++) {
                 var stations = locationData[i].Station;
                 for (var j = 0; j < stations.length; j++) {
+                    console.log(stations[j].TimerDuration);
                     stations[j].IssueStartTime = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].IssueStartTime;
                     stations[j].TimerDuration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Station.filter(function (ell) { return ell.AndOnStationId == stations[j].AndOnStationId })[0].TimerDuration;
                 }
             }
             for (var i = 0; i < locationData.length; i++) {
                 locationData[i].EndShiftTime = endShift;
+                locationData[i].Duration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Duration;
+                locationData[i].FullCycleCount = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCount;
+                locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCountForLastIssueLevelRed;
+                locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].DurationForLastIssueLevelRed;
             }
         });
-        console.log(locationData);
     },
     fnClosePopup = function (e) {
         if (e != undefined) {
