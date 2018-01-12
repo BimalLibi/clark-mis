@@ -39,9 +39,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [Route("NonUI")]
         public ActionResult Index()
         {
-            return View("Index");
+            return View(_commonService.IsStartShift());
         }
-
+      
         public JsonResult GetCheckActiveStationStatus()
         {
             bool result = _andOnService.GetActiveStationStatus();

@@ -102,6 +102,12 @@ window.app.andoninteractiveUI = (function ($) {
                         locationData[i].EndShiftTime = srEndShiftTime;
                     };
                 }
+                if (srshiftStatus == true) {
+                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                }
+                else {
+                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                }
                // initUI();
             }
             catch (err) {
