@@ -34,6 +34,7 @@ window.app.andonlocationmap = (function ($) {
                             //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].Duration = valueForSignalr.Duration;
                             locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].ShowCategoryAndTimer = valueForSignalr.ShowCategoryAndTimer;
                             locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].IssueStartTime = convertToJSONDate(valueForSignalr.IssueStartTime);
+                            locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].TimerDuration = 0;
                             //locationData.filter(function (el) { return el.LocationName == valueForSignalr.LocationName; })[0].Station[i].FullCycleCount = valueForSignalr.FullCycleCount;
                         }
                     }
@@ -230,8 +231,8 @@ window.app.andonlocationmap = (function ($) {
                 locationData[i].EndShiftTime = endShift;
                 locationData[i].Duration = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].Duration;
                 locationData[i].FullCycleCount = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCount;
-                locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedFullCycleCount;
-                locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].LastIssueLevelRedDuration;
+                locationData[i].FullCycleCountForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].FullCycleCountForLastIssueLevelRed;
+                locationData[i].DurationForLastIssueLevelRed = data.filter(function (el) { return el.LocationName == locationData[i].LocationName; })[0].DurationForLastIssueLevelRed;
             }
         });
     },
