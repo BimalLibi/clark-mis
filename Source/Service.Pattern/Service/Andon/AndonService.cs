@@ -251,7 +251,13 @@ namespace Service.Pattern.Service
 
             }).ToList();
 
-            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && s.AndOnStation.AndOnLocationId == locationId).Select(s => new
+            var stopStartDate = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(s => s.Date).FirstOrDefault();
+            var date = DateTime.Today;
+            if (stopStartDate != null)
+            {
+                date = stopStartDate.Date;
+            }
+            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date) && s.AndOnStation.AndOnLocationId == locationId).Select(s => new
             {
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
                 AndOnLocation = s.AndOnStation.AndOnLocation,
