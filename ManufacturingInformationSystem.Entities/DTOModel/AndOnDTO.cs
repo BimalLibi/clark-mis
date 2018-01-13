@@ -26,6 +26,21 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Comment { get; set; }
     }
 
+    public class EventTimeDuration
+    {
+        public Guid andonEventId { get; set; }
+        public Guid AndOnLocationId { get; set; }
+        public string AndOnLocation { get; set; }
+        public DateTime IssuedStartTime { get; set; }
+        public DateTime? IssuedEndTime { get; set; }
+        public bool? IsResolved { get; set; }
+        public Guid Statiion { get; set; }
+        public string Stat { get; set; }
+        public int? Duration { get; set; }
+        public string AndOnIssueLevel { get; set; }
+        
+    }
+
     public class LocationMapDTO
     {
         public Guid LocationId { get; set; }

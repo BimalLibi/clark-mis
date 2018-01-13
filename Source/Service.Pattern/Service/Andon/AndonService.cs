@@ -63,6 +63,7 @@ namespace Service.Pattern.Service
         public List<LocationMapDTO> GetAllAndOnStation()
         {
             List<AndOnDTO> stationToSet = new List<AndOnDTO>();
+            List<EventTimeDuration> eventList = new List<EventTimeDuration>();
             var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
@@ -107,15 +108,36 @@ namespace Service.Pattern.Service
             }).ToList();
 
             stationToSet = stationList;
+            var stopStartDate = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(s => s.Date).FirstOrDefault();
+
+            var date = DateTime.Today;
+            if (stopStartDate != null)
+            {
+                date = stopStartDate.Date;
+            }
+            var eventWithoutTimediff= _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date)).Select(s => new EventTimeDuration()
+            {
+                andonEventId = s.Id,
+                AndOnLocationId = s.AndOnStation.AndOnLocationId,
+                AndOnLocation = s.AndOnStation.AndOnLocation.Name,
+                IssuedStartTime = s.IssueStartTime,
+                IssuedEndTime = s.IssueEndTime.Value,
+                IsResolved = s.IsResolved,
+                Statiion = s.AndOnStationId,
+                Stat = s.AndOnStation.Name,
+                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
+                AndOnIssueLevel = s.AndOnIssueLevel.Color
+            }).ToList();
+            eventList = eventWithoutTimediff;
 
             //:::::::::::AS PER NEW REQUIREMENT:START::::::::::::
 
-            var stopStartDate = _MISShiftEventRepository.TableAsNoTracking.OrderByDescending(s => s.Date).FirstOrDefault();
+          
             if (_andOnEventStoppageRepository.TableAsNoTracking.Any())
             {
-                
 
-                var eventListNotResolved = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(stopStartDate.Date) && (s.IsResolved == null || s.IsResolved == false)).ToList();
+
+                var eventListNotResolved = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(date) && (s.IsResolved == null || s.IsResolved == false)).ToList();
                 var eventsIdList = eventListNotResolved.Select(q => q.Id).ToList();
                 var andOnEventStoppage = _andOnEventStoppageRepository.TableAsNoTracking.Where(q => eventsIdList.Contains(q.AndonEventId)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
                 {
@@ -149,31 +171,40 @@ namespace Service.Pattern.Service
                 
                 }).ToList();
                 stationToSet = stationTimerDuration.ToList();
+
+                var eventListResolved = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(date) && (s.IsResolved == true)).ToList();
+                var eventsId = eventListResolved.Select(q => q.Id).ToList();
+                var andOnEventStoppageResolved = _andOnEventStoppageRepository.TableAsNoTracking.Where(q => eventsId.Contains(q.AndonEventId)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
+                {
+                    AndonEventId = g.Key.AndonEventId,
+                    TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime)))
+                }).ToList();
+
+                var eventWithTimeDiff = eventList.GroupJoin(andOnEventStoppageResolved, a => a.andonEventId, b => b.AndonEventId, (a, b) => new EventTimeDuration()
+                {
+                    andonEventId = a.andonEventId,
+                    AndOnLocationId = a.AndOnLocationId,
+                    AndOnLocation = a.AndOnLocation,
+                    IssuedStartTime = a.IssuedStartTime,
+                    IssuedEndTime = a.IssuedEndTime,
+                    IsResolved = a.IsResolved,
+                    Statiion = a.Statiion,
+                    Stat = a.Stat,
+                    Duration = a.Duration - (b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()),
+                    AndOnIssueLevel = a.AndOnIssueLevel
+
+                }).ToList();
+
+                eventList = eventWithTimeDiff;
             }
 
 
             //:::::::::::AS PER NEW REQUIREMENT:END::::::::::::
-            var date = DateTime.Today;
-            if(stopStartDate != null)
-            {
-                date = stopStartDate.Date;
-            }
-            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date)).Select(s => new
-            {
-                andonEventId=s.Id,
-                AndOnLocationId = s.AndOnStation.AndOnLocationId,
-                AndOnLocation = s.AndOnStation.AndOnLocation,
-                IssuedStartTime = s.IssueStartTime,
-                IssuedEndTime = s.IssueEndTime.Value,
-                IsResolved = s.IsResolved,
-                Statiion = s.AndOnStationId,
-                Stat = s.AndOnStation,
-                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
-                AndOnIssueLevel = s.AndOnIssueLevel.Color
-            });
+
+         
           
             //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
-            var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation.Name }).Select(g => new LocationListDTO
+            var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation}).Select(g => new LocationListDTO
             {
                 LocationId = g.Key.LocationId,
                 LocationName = g.Key.LocationName,
@@ -208,6 +239,7 @@ namespace Service.Pattern.Service
 
         public LocationMapDTO GetAllAndOnStationDataByLocationId(Guid locationId)
         {
+            List<EventTimeDuration> eventListRequired = new List<EventTimeDuration>();
             var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
@@ -257,20 +289,50 @@ namespace Service.Pattern.Service
             {
                 date = stopStartDate.Date;
             }
-            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date) && s.AndOnStation.AndOnLocationId == locationId).Select(s => new
+            var eventList = _andOnEventRepository.TableAsNoTracking.Where(s => s.IsResolved == true && EntityFunctions.TruncateTime(s.IssueStartTime) == EntityFunctions.TruncateTime(date) && s.AndOnStation.AndOnLocationId == locationId).Select(s => new EventTimeDuration()
             {
+                andonEventId=s.Id,
                 AndOnLocationId = s.AndOnStation.AndOnLocationId,
-                AndOnLocation = s.AndOnStation.AndOnLocation,
+                AndOnLocation = s.AndOnStation.AndOnLocation.Name,
                 IssuedStartTime = s.IssueStartTime,
                 IssuedEndTime = s.IssueEndTime.Value,
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
-                Stat = s.AndOnStation,
+                Stat = s.AndOnStation.Name,
                 Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndOnIssueLevel = s.AndOnIssueLevel.Color
-            });
+            }).ToList();
+            eventListRequired = eventList;
+
+            if (_andOnEventStoppageRepository.TableAsNoTracking.Any())
+            {
+               // var eventListToday = _andOnEventRepository.TableAsNoTracking.Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(date)).ToList();
+                //var eventsId = eventListResolved.Select(q => q.Id).ToList();
+                //var evntStoppage=eventListToday.GroupJoin()
+                var stoppageTimeEvent = _andOnEventStoppageRepository.GetAllQueryable().Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(date)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
+                    {
+                        AndonEventId = g.Key.AndonEventId,
+                        TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime)))
+                    }).ToList();
+
+                var eventListWithStoppageTime = eventList.GroupJoin(stoppageTimeEvent, a => a.andonEventId, b => b.AndonEventId, (a, b) => new EventTimeDuration()
+                {
+                    andonEventId = a.andonEventId,
+                    AndOnLocationId = a.AndOnLocationId,
+                    AndOnLocation = a.AndOnLocation,
+                    IssuedStartTime = a.IssuedStartTime,
+                    IssuedEndTime = a.IssuedEndTime,
+                    IsResolved = a.IsResolved,
+                    Statiion = a.Statiion,
+                    Stat = a.Stat,
+                    Duration = a.Duration - (b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()),
+                    AndOnIssueLevel = a.AndOnIssueLevel
+                }).ToList();
+                eventListRequired = eventListWithStoppageTime;
+
+            }
             //var eventListWithTime = _andOnEventRepository.GetAllQueryable().Where(s => s.IsResolved == true);
-            var locationList = eventList.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation.Name }).Select(g => new LocationListDTO
+            var locationList = eventListRequired.GroupBy(L => new { LocationId = L.AndOnLocationId, LocationName = L.AndOnLocation }).Select(g => new LocationListDTO
             {
                 LocationId = g.Key.LocationId,
                 LocationName = g.Key.LocationName,
