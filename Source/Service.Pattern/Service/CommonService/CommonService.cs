@@ -233,7 +233,7 @@ namespace Service.Pattern
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
             var andOnStationStatus = _andOnStationStatusRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId);
-            var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Now) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
             if (andOnEvent == null)
             {
                 if (model.IssueLevelId == issuelevel.Id)
