@@ -26,7 +26,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Comment { get; set; }
         public Guid CommentById { get; set; }
         public string CommentByUser { get; set; }
-        public string CommentDate { get; set; }
+        public DateTime CommentDate { get; set; }
         public List<Reason> Reason { get; set; }
     }
 }

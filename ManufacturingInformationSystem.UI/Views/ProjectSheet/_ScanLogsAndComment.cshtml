@@ -18,7 +18,7 @@
                     @foreach (var data in item.Comment.OrderBy(c=>c.CommentDate))
                     {
                         var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
-                        var _date = Convert.ToDateTime(data.CommentDate).ToApplicationDateTimetring();
+                        var _date = data.CommentDate.ToApplicationDateTimetring();
                         <div class="comment-lists">
                             <div class="form-group clearfix @alignmentClass">
                                 <span><i class="fa fa-user"></i>@data.CommentByUser</span>

@@ -104,7 +104,7 @@ namespace Service.Pattern.Service
                     objProjectComment.Comment = data.Comment;
                     objProjectComment.CommentById = data.CommentBy;
                     objProjectComment.CommentByUser = _applicationUserRepository.GetAllQueryable().Where(q => q.Id == data.CommentBy).Select(x => x.FirstName + " " + x.LastName).FirstOrDefault();
-                    objProjectComment.CommentDate = data.CommentDate.ToString("MM/dd/yyyy");
+                    objProjectComment.CommentDate = data.CommentDate;
 
                     var objReasons = _projectSheetScanLogCommentReasonRepository.GetAllQueryable().Where(q => q.ProjectSheetScanLogCommentId == data.Id).ToList();
                     foreach (var reason in objReasons)
