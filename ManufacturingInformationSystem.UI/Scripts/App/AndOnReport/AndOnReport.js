@@ -198,6 +198,14 @@ window.app.andonreport = (function ($) {
         var toDate = $('#toDateCategory').val();
         var issueLevelId = $("#andonissuelevelCL").val();
         var categoryId = $("#category").val();
+        if (fromDate == '' || toDate == '') {
+            swal(
+                '',
+                 'Please select From Date and To Date.',
+                 'warning'
+               );
+            return;
+        }
         //$('#table-list-commentlog').css({ visibility: 'collapse' });
         var table = $("#table-list-commentlog").DataTable({
             "dom": '<lf<"table-responsive"t>ip>',
