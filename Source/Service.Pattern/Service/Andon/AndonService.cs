@@ -125,7 +125,7 @@ namespace Service.Pattern.Service
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
                 Stat = s.AndOnStation.Name,
-                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
+                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndOnIssueLevel = s.AndOnIssueLevel.Color
             }).ToList();
             eventList = eventWithoutTimediff;
@@ -177,7 +177,7 @@ namespace Service.Pattern.Service
                 var andOnEventStoppageResolved = _andOnEventStoppageRepository.TableAsNoTracking.Where(q => eventsId.Contains(q.AndonEventId)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
                 {
                     AndonEventId = g.Key.AndonEventId,
-                    TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime)))
+                    TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
                 }).ToList();
 
                 var eventWithTimeDiff = eventList.GroupJoin(andOnEventStoppageResolved, a => a.andonEventId, b => b.AndonEventId, (a, b) => new EventTimeDuration()
@@ -299,7 +299,7 @@ namespace Service.Pattern.Service
                 IsResolved = s.IsResolved,
                 Statiion = s.AndOnStationId,
                 Stat = s.AndOnStation.Name,
-                Duration = DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime.Value),
+                Duration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime.Value),
                 AndOnIssueLevel = s.AndOnIssueLevel.Color
             }).ToList();
             eventListRequired = eventList;
@@ -312,7 +312,7 @@ namespace Service.Pattern.Service
                 var stoppageTimeEvent = _andOnEventStoppageRepository.GetAllQueryable().Where(s => DbFunctions.TruncateTime(s.IssueStartTime) == DbFunctions.TruncateTime(date)).GroupBy(E => new { AndonEventId = E.AndonEventId }).Select(g => new
                     {
                         AndonEventId = g.Key.AndonEventId,
-                        TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffSeconds(s.IssueStartTime, s.IssueEndTime)))
+                        TimeLagEventStoppage = g.Sum(s => (System.Data.Entity.DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)))
                     }).ToList();
 
                 var eventListWithStoppageTime = eventList.GroupJoin(stoppageTimeEvent, a => a.andonEventId, b => b.AndonEventId, (a, b) => new EventTimeDuration()
@@ -438,32 +438,36 @@ namespace Service.Pattern.Service
         }
         public string TimeFormat(Int64 timeelapsed)
         {
+            var t = TimeSpan.FromMilliseconds(timeelapsed);
+           return string.Format("{0:D2}:{1:D2}:{2:D2}",
+                        t.Hours,
+                        t.Minutes,
+                        t.Seconds);
+            //var seconds = timeelapsed/1000;
 
-            var seconds = timeelapsed;
+            //var hours = Convert.ToInt64(seconds / 3600).ToString();
+            //if (hours.Length < 2)
+            //{
+            //    hours = "0" + hours;
+            //}
+            //seconds = seconds % 3600;
 
-            var hours = Convert.ToInt64(seconds / 3600).ToString();
-            if (hours.Length < 2)
-            {
-                hours = "0" + hours;
-            }
-            seconds = seconds % 3600;
+            //var minutes = Convert.ToInt64(seconds / 60).ToString();
+            //if (minutes.Length < 2)
+            //{
+            //    minutes = "0" + minutes;
+            //}
 
-            var minutes = Convert.ToInt64(seconds / 60).ToString();
-            if (minutes.Length < 2)
-            {
-                minutes = "0" + minutes;
-            }
+            //seconds = seconds % 60;
 
-            seconds = seconds % 60;
-
-            var nseconds = seconds.ToString();
-            if (nseconds.Length < 2)
-            {
-                nseconds = "0" + nseconds;
-            }
+            //var nseconds = seconds.ToString();
+            //if (nseconds.Length < 2)
+            //{
+            //    nseconds = "0" + nseconds;
+            //}
 
 
-            return hours + ':' + minutes + ':' + nseconds;
+            //return hours + ':' + minutes + ':' + nseconds;
 
 
         }
