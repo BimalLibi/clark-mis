@@ -104,10 +104,10 @@ window.app.andoninteractiveUI = (function ($) {
                     };
                 }
                 if (srshiftStatus == true) {
-                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift';
+                    document.getElementById('btnStartStop').className = 'btn-volume  active  btn-StartEnd-Shift non-ui';
                 }
                 else {
-                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift';
+                    document.getElementById('btnStartStop').className = 'btn-volume  btn-StartEnd-Shift non-ui';
                 }
                // initUI();
             }
