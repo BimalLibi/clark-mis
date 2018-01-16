@@ -16,6 +16,7 @@ using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using Newtonsoft.Json;
 using System.Data.Entity.Core.Objects;
+using ManufacturingInformationSystem.Entities.Enum;
 
 namespace Service.Pattern.Service
 {
@@ -512,10 +513,22 @@ namespace Service.Pattern.Service
             }
         }
 
-        public bool GetActiveStationStatus()
+        public SoundAlertLevelEnum GetActiveStationStatus()
         {
-            return _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today)
-                            && q.IssueEndTime == null).Any();
+            var hasIssue = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today)
+                            && q.IssueEndTime == null).Select(c=> c.AndOnIssueLevel.IssueLevelName).ToList();
+            if (hasIssue.Where(c=> c == "Red").Any())
+            {
+                return SoundAlertLevelEnum.LINE_DOWN;
+            }
+            else if (hasIssue.Where(c => c == "Blue" || c == "Yellow").Any())
+            {
+                return SoundAlertLevelEnum.STATION_DOWN;
+            }
+            else
+            {
+                return SoundAlertLevelEnum.NONE;
+            }
         }
     }
 }

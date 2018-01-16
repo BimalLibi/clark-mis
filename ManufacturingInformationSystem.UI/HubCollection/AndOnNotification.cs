@@ -62,9 +62,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
 
             Clients.All.EndShiftTimeInteractiveUI(isstartstop);
         }
-        public void SoundStatus(bool isactive)
+        public void SoundStatus(bool isactive, string alertLevel)
         {
-            Clients.All.SoundStatus(isactive);
+            Clients.All.SoundStatus(isactive, alertLevel);
         }
 
         public void SynchronizeData(bool refreshData)

@@ -24,7 +24,7 @@ namespace ManufacturingInformationSystem.UI
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             Bootstrapper.Run();
-            Bootstrapper1.Run();
+           Bootstrapper1.Run();
             CreateFolders();
             CacheData();
             BulbTriggerJobScheduler.Start();

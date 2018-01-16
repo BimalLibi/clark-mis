@@ -7,6 +7,7 @@ using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Identity;
 using System.Web;
+using ManufacturingInformationSystem.Entities.Enum;
 
 namespace Service.Pattern.Service
 {
@@ -18,7 +19,7 @@ namespace Service.Pattern.Service
         AndOnDTO GetLatestStationStatus(Guid id);
 
         DateTime? GetEndShiftTime();
-        bool GetActiveStationStatus();
+        SoundAlertLevelEnum GetActiveStationStatus();
         //string TimeFormat(Int64 timeelapsed);
 
     }

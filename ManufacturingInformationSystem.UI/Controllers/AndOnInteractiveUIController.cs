@@ -42,11 +42,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View(_commonService.IsStartShift());
         }
       
-        public JsonResult GetCheckActiveStationStatus()
-        {
-            bool result = _andOnService.GetActiveStationStatus();
+        //public JsonResult GetCheckActiveStationStatus()
+        //{
+        //    bool result = _andOnService.GetActiveStationStatus();
 
-            return Json(new { data = result }, JsonRequestBehavior.AllowGet);
-        }
+        //    return Json(new { data = result }, JsonRequestBehavior.AllowGet);
+        //}
     }
 }

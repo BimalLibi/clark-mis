@@ -14,6 +14,8 @@ window.app.andoninteractiveUI = (function ($) {
     var ticker = $.connection.andOnNotification;
     var forGreen = "";
     var audioUrl = $("#AudioURL").val();
+    var audioStationDownUrl = $("#AudioStationDownURL").val();
+    var audioLineDownUrl = $("#AudioLineDownURL").val();
     $.extend(ticker.client, {
         AandonColorChange: function (valueForSignalr) {
             try {
@@ -129,11 +131,11 @@ window.app.andoninteractiveUI = (function ($) {
 
         },
 
-        SoundStatus: function (isactive) {
+        SoundStatus: function (isactive, alertLevel) {
 
             if (isactive) {
 
-                loadAudioFile();
+                loadAudioFile(alertLevel);
             }
 
         }
@@ -236,9 +238,13 @@ window.app.andoninteractiveUI = (function ($) {
     //        }
     //    });
     //},
-    loadAudioFile = function () {
+    loadAudioFile = function (alertLevel) {
         var obj = document.createElement("audio");
-        obj.src = audioUrl;
+        if (alertLevel == "LineDown") {
+            obj.src = audioLineDownUrl;
+        } else {
+            obj.src = audioStationDownUrl;
+        }
         obj.volume = 0.10;
         obj.autoPlay = false;
         obj.preLoad = true;

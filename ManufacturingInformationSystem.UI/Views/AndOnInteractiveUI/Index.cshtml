@@ -4,6 +4,8 @@
     //bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
 
     var fileurl = System.Configuration.ConfigurationManager.AppSettings["NonInteractiveDisplaySoundURL"];
+    var stationDownAudioUrl = System.Configuration.ConfigurationManager.AppSettings["NonInteractiveDisplaySoundStationDownURL"];
+    var lineDownAudioUrl = System.Configuration.ConfigurationManager.AppSettings["NonInteractiveDisplaySoundLineDownURL"];
 
 }
 @section css {
@@ -61,6 +63,8 @@
 }
 @Html.Hidden("IsShiftStart", classStartEndShift)
 @Html.Hidden("AudioURL", fileurl)
+@Html.Hidden("AudioStationDownURL", stationDownAudioUrl)
+@Html.Hidden("AudioLineDownURL", lineDownAudioUrl)
 <div class="location-wrapper" id="app" v-cloak>
     <div class="container">
         <!-- location content start -->

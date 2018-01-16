@@ -19,8 +19,14 @@ namespace ManufacturingInformationSystem.UI.Models
                 var _andOnService = Bootstrapper1.Resolve<IAndOnService>();
                 var _andOnNotification = AndOnNotification.Instance;
                 var sound= _andOnService.GetActiveStationStatus();
-
-                _andOnNotification.SoundStatus(sound);
+                if (sound == Entities.Enum.SoundAlertLevelEnum.NONE)
+                {
+                    _andOnNotification.SoundStatus(false, "");
+                }
+                else
+                {
+                    _andOnNotification.SoundStatus(true, sound == Entities.Enum.SoundAlertLevelEnum.LINE_DOWN ? "LineDown" : "StationDown");
+                }                
             }
         }
     }

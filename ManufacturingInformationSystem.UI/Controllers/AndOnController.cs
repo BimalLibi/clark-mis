@@ -89,8 +89,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if (model.IssueLevelId != _commonService.GetAllAndOnColor().Where(q => q.Color.ToLower() == "green").Select(q => q.Id).FirstOrDefault())
                 {
                     var sound = _andOnService.GetActiveStationStatus();
-
-                    notificationService.SoundStatus(sound);
+                    if (sound == Entities.Enum.SoundAlertLevelEnum.NONE)
+                    {
+                        notificationService.SoundStatus(false, "");
+                    }
+                    else
+                    {
+                        notificationService.SoundStatus(true, sound == Entities.Enum.SoundAlertLevelEnum.LINE_DOWN ? "LineDown" : "StationDown");
+                    }
                 }
                 //msgnotificationService.BlinkColor(result.srColorBlink);
             }
