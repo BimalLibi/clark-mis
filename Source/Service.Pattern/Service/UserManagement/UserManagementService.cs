@@ -192,7 +192,7 @@ namespace Service.Pattern.Service
                 objApplicationUser.Email = model.Email.ToLower();
             }
             objApplicationUser.UserName = model.UserName;
-            objApplicationUser.EmailConfirmed = false;
+            objApplicationUser.EmailConfirmed = true;
             objApplicationUser.PasswordHash = password;
             objApplicationUser.SecurityStamp = Guid.NewGuid().ToString();
             objApplicationUser.PhoneNumberConfirmed = false;
