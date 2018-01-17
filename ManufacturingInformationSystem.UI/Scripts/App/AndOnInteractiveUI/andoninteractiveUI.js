@@ -21,7 +21,7 @@ window.app.andoninteractiveUI = (function ($) {
             try {
                 if (valueForSignalr != null) {
                     try {
-                        localStorage.setItem("ColorChange:" + (new Date()).getTime(), JSON.stringify(valueForSignalr));
+                       // localStorage.setItem("ColorChange:" + (new Date()).getTime(), JSON.stringify(valueForSignalr));
                     }
                     catch (err) {
                         console.log(err);
@@ -92,7 +92,7 @@ window.app.andoninteractiveUI = (function ($) {
             ////console.log(srEndShiftTime);
             try {
                 try {
-                    localStorage.setItem("StartEndShift:" + (new Date()).getTime(), JSON.stringify(srEndShiftTime));
+                    //localStorage.setItem("StartEndShift:" + (new Date()).getTime(), JSON.stringify(srEndShiftTime));
                 }
                 catch (err) {
                     console.log(err);
