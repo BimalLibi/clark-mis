@@ -126,7 +126,9 @@ namespace Service.Pattern.Service
         public bool CheckProjectNumberExist(string barcodeNumber)
         {
             bool exist = false;
-            var query = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber != null && q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).ToList();
+            var query = _projectSheetRepository.GetAllQueryable()
+                .Where(q => q.BarcodeNumber != null && q.BarcodeNumber == barcodeNumber.Trim() && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue)
+                .ToList();
 
             if (query.Count > 0)
             {
@@ -178,7 +180,7 @@ namespace Service.Pattern.Service
                 foreach (var item in entity)
                 {
                     var _project = new ProjectSheet();
-                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower());
+                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower()).OrderByDescending(t=>t.CreatedDate);
                     if (_truckModelId.Any())
                     {
                         _project.ProjectNumber = item.ProjectNumber;
@@ -189,6 +191,7 @@ namespace Service.Pattern.Service
                         _project.PlannedSetDate = null;//item.PlannedStartDate;
                         _project.PlannedOfflineDate = null; //item.PlannedFinishedDate;
                         _project.PromiseDate = item.PromiseDate;
+                        _project.BarcodeNumber = SetBarcodeNumber(item.ProjectNumber, _truckModelId.FirstOrDefault().TruckModelCategory.Name);
                         _project.Id = Guid.NewGuid();
                         _project.CreatedBy = loggedInUser;
                         _project.SOLDFS = !string.IsNullOrEmpty(item.SOLD_FS) ? item.SOLD_FS.Trim() : string.Empty;
@@ -449,15 +452,15 @@ namespace Service.Pattern.Service
                 res.Message = "Planned Offline date cannot be less than planned set date";
             }
 
-            if (!string.IsNullOrEmpty(entity.BarcodeNumber))
-            {
-                if (_projectSheetRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.BarcodeNumber == entity.BarcodeNumber).Any())
-                {
-                    res.Output = false;
-                    res.Message = "Barcode cannot be duplicate";
-                    return res;
-                }
-            }
+            //if (!string.IsNullOrEmpty(entity.BarcodeNumber))
+            //{
+            //    if (_projectSheetRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.BarcodeNumber == entity.BarcodeNumber).Any())
+            //    {
+            //        res.Output = false;
+            //        res.Message = "Barcode cannot be duplicate";
+            //        return res;
+            //    }
+            //}
             return res;
         }
         public ValidationDTO Delete(Guid id)
@@ -521,6 +524,21 @@ namespace Service.Pattern.Service
         {
             var status = _projectSheetRepository.TableAsNoTracking.Where(x => x.Id == projectId && x.CurrentStation.ProcessingStage.Name == "Closed Station").Any();
             return status;
+        }
+
+        private string SetBarcodeNumber(string projectNumber, string truckModelCategoryName)
+        {
+            switch(truckModelCategoryName)
+            {
+                case "hvline":
+                    return "HV-" + projectNumber;
+                case "lvline":
+                    return "HV-" + projectNumber;
+                case "class3line":
+                    return "HV-" + projectNumber;
+                default:
+                    return null;
+            }
         }
 
         #endregion

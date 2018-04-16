@@ -243,13 +243,15 @@
                             <div class="form-group">
                                 @Html.LabelFor(model => model.BarcodeNumber, "Barcode Number", new { @class = "" })
                                 @*@Html.TextBoxFor(model => model.BarcodeNumber, new { @class = "form-control" })*@
-                                <input class="form-control" data-val="true" data-val-length="Length of barcode must be 20"
+                                <input class="form-control" 
+                                       data-val="true" 
+                                       data-val-length="Length of barcode must be 20"
                                        data-val-regex="Only alphanumeric characters and '-' are allowed"
                                        data-val-length-max="20"
                                        data-val-regex-pattern="^[a-zA-Z\d]+[-a-zA-Z\d]+[a-zA-Z\d]+$"
                                        @*data-val-regex-pattern="^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$"*@
                                        @*data-val-required="The BarCode field is required."*@
-                                       id="BarcodeNumber" name="BarcodeNumber" type="text" value="@Model.BarcodeNumber">
+                                       id="BarcodeNumber" name="BarcodeNumber" type="text" value="@Model.BarcodeNumber" readonly>
                                 @Html.ValidationMessageFor(model => model.BarcodeNumber, "", new { @class = "text-danger" })
                             </div>
                         </div>

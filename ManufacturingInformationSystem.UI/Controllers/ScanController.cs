@@ -81,7 +81,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         public ActionResult GetProjectDetails(string projectBarcode)
         {
-            var result = _projectSheetService.GetAllProjectSheet().Where(q => q.BarcodeNumber == projectBarcode.Trim()).FirstOrDefault();
+            var result = _projectSheetService.GetAllProjectSheet().Where(q => q.BarcodeNumber == projectBarcode.Trim())
+                .OrderByDescending(p=>p.CreatedDate).FirstOrDefault();
             return View("_ProjectDetails", result);
         }
 
