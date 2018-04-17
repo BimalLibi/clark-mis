@@ -1,0 +1,23 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ValidationDTO
+
+
+<div class="row">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <h2>@Model.Message</h2>
+        </div>
+        <div class="panel-footer">
+            <div class="col-xs-12 col-sm-12 col-md-12 text-right">
+                <a href="#" class="btn btn-default waves-effect btnCancel btn-uniform">OK</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+        $(document).on('click', '.btnCancel', function () {
+            window.location.href = "/Home/Index"
+        });
+    </script>
+}

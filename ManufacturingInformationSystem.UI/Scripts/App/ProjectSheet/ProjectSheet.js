@@ -34,15 +34,30 @@ window.app.projectSheet = (function ($) {
             $(this).data('param', "");
         });
         $(document).on('click', '.btnViewDetails', fnViewDetails);
+        
         $(document).on('click', '.btnSetSequence', function (e) {
             e.preventDefault();
             var id = $(this).attr("data-Id");
-            var sequenceNumber = $(this).attr("sequence-number");
-            $(document).find('#sequenceNumber').val(sequenceNumber);
-            $(document).find('#sequenceNumber').attr("data-Id", id);
-            modalSetSequence.modal({ backdrop: 'static' });
-            //modalSetSequence.find('#sequenceNumber').focus();
+            $.get('/ProjectSheet/SetSequence?id=' + id)
+                .done(function (response) {
+                    if (response) {
+                        if (response.data.Proposed) {
+                            $(document).find('.proposed').removeClass("hidden");
+                        } else {
+                            $(document).find('.proposed').addClass("hidden");
+                        }
+                        $(document).find('#sequenceNumber').val(response.data.SequenceNumber);
+                        $(document).find('#sequenceNumber').attr("data-Id", id);
+                        modalSetSequence.modal({ backdrop: 'static' });
+                    }
+                });
+            //var sequenceNumber = $(this).attr("sequence-number");
+            //$(document).find('#sequenceNumber').val(sequenceNumber);
+            //$(document).find('#sequenceNumber').attr("data-Id", id);
+            //modalSetSequence.modal({ backdrop: 'static' });
+            ////modalSetSequence.find('#sequenceNumber').focus();
         });
+
         $(document).on('click', '#btnModelSave', fnSetSequence);
         $(document).on('click', '#submitComment', fnSubmitComment);
         $(document).on('click', '.export-to-xls', fnExportToXLS);

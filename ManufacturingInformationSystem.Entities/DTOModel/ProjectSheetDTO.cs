@@ -65,4 +65,12 @@ namespace ManufacturingInformationSystem.Entities.Model
         [ExcelColumn("MFG NOTES")]
         public string MFGNotes { get; set; }
     }
+
+
+    public class SequenceNumberDTO
+    {
+        public Guid Id { get; set; }
+        public int SequenceNumber { get; set; }
+        public bool Proposed { get; set; }
+    }
 }

@@ -47,8 +47,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProjectSheetScheduleService projectSheetScheduleService,
             IProcessingStageService processStageService,
             ITruckModelCategoryService truckModelCategoryService,
-            ISendEmailService emailService
-)
+            ISendEmailService emailService,
+            ISequenceMigrationService sequenceMigrationService
+        )
         {
             _authenticationHelper = authenticationHelper;
             _projectSheetService = projectSheetService;
@@ -61,11 +62,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _truckModelCategoryService = truckModelCategoryService;
             this.notificationService = MessageNotification.Instance;
             this._emailService = emailService;
+            this._sequenceMigrationService = sequenceMigrationService;
         }
 
         #region ProjectSheet
 
         public static List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
+        private readonly ISequenceMigrationService _sequenceMigrationService;
 
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Index()
@@ -604,56 +607,97 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [HttpGet]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetSequence(Guid id)
+        {
+            if (id != null)
+            {
+                var _project = _projectSheetService.GetById(id);
+                if (_project != null && _project.SequenceNumber != 0)
+                {
+                    var model = new SequenceNumberDTO
+                    {
+                        Id = _project.Id,
+                        SequenceNumber = _project.SequenceNumber,
+                        Proposed = false
+                    };
+
+                    return Json(new { success = true, data = model }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    var query = _projectSheetService.GetAllProjectSheet().Where(x => x.TruckModel.TruckModelCategoryId == _project.TruckModel.TruckModelCategoryId).Select(y => y.SequenceNumber);
+                    int seqNumber = query.Any() ? query.Max() + 1 : 1;
+                    var model = new SequenceNumberDTO
+                    {
+                        Id = _project.Id,
+                        SequenceNumber = seqNumber,
+                        Proposed = true
+                    };
+                    return Json(new { success = true, data = model }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult SetSequence(Guid id, int sequence)
         {
-            if (sequence == 0)
+            if (_sequenceMigrationService.CheckSequenceMigrationExist())
             {
-                var _project = _projectSheetService.GetById(id);
-                var isProjectSet = _project.ActualSetDate;
-                if (isProjectSet == null)
+                if (sequence == 0)
+                {
+                    var _project = _projectSheetService.GetById(id);
+                    var isProjectSet = _project.ActualSetDate;
+                    if (isProjectSet == null)
+                    {
+                        var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                        if (obj)
+                        {
+                            //, processStageId);
+                            // result.Data = data.ProjectNumber;
+                            var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                            notificationService.broadcastProjectUnScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals);
+                            notificationService.broadcastProjectUnScheduled("Offline Station", _project.ProjectNumber, monthlyOfflineGoals);
+                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                        }
+                        else
+                        {
+                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                    else
+                    {
+                        return Json(new { success = false, message = "Cannot reset sequence number. Project already scanned at different station" }, JsonRequestBehavior.AllowGet);
+                    }
+                    //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+                }
+
+                var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
+                var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
+                if (data.Count == 0)
                 {
                     var obj = _projectSheetService.SetSequenceOrder(id, sequence);
                     if (obj)
                     {
-                        //, processStageId);
-                       // result.Data = data.ProjectNumber;
-                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                        notificationService.broadcastProjectUnScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals);
-                        notificationService.broadcastProjectUnScheduled("Offline Station",_project.ProjectNumber, monthlyOfflineGoals);
                         return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
                     }
                     else
                     {
                         return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                    }       
+                    }
                 }
                 else
                 {
-                    return Json(new { success = false, message = "Cannot reset sequence number. Project already scanned at different station" }, JsonRequestBehavior.AllowGet);
-                }
-                //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
-            }
-
-            var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-            var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
-            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
-            if (data.Count == 0)
-            {
-                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
-                if (obj)
-                {
-                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                }
-                else
-                {
-                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, message = "Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
                 }
             }
             else
             {
-                return Json(new { success = false, message = "Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Sequence Migration has not applied for current year." }, JsonRequestBehavior.AllowGet);
             }
 
             #region auto generated sequence number logic

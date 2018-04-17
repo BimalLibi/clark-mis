@@ -111,6 +111,15 @@
         </li>
     }
 
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SequenceMigration"))
+    {
+        <li class="has_sub" id="projectSheet">
+            <a href="/SequenceMigration/Resequence" class="w waves-effect parentMenu">
+                <span class="fa fa-bar-chart"></span><span class="xn-text"> Migrate Sequence Number from Last Year </span>
+            </a>
+        </li>
+    }
+
 
 </ul>
 <!-- END X-NAVIGATION -->
