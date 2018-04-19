@@ -11,19 +11,17 @@
 <div id="commentModal" class="content-modal">
     @*<span class="back-button"></span>*@
     <form id="add-comment-form">
-       @*@if (_scanLogsAndComment.IsReasonVisible)
-       {*@
-        <h4 class="form-label label-border">Select Reason</h4>
-        <div class="form-select clearfix text-center">
-            @foreach (var item in reasons)
-            {
-                <div class="form-col-3">
-                    <button data-id="@item.Id" class="category-list" data-name="@item.Name.ToLower()">@item.Caption</button>
-                </div>
-            }
-        </div>
-       @*}*@
-               
+        <span class="reason-container" style="display:none">
+            <h4 class="form-label label-border">Select Reason</h4>
+            <div class="form-select clearfix text-center">
+                @foreach (var item in reasons)
+                {
+                    <div class="form-col-3">
+                        <button data-id="@item.Id" class="category-list" data-name="@item.Name.ToLower()">@item.Caption</button>
+                    </div>
+                }
+            </div>
+        </span>
         <h4 class="form-label">Comment </h4>
 
         <textarea id="comment" rows="3" class="form-styled keyboard"></textarea>

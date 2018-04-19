@@ -64,47 +64,47 @@ namespace Service.Pattern.Service
             var objProjectSheetStationScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(q => q.ProjectSheetId == id).ToList();
             foreach (var item in objProjectSheetStationScanLog)
             {
-                var objProjectSheet = new ProjectSheetStationScanLogDTO();
+                var objProjectSheetStationScanLogDTO = new ProjectSheetStationScanLogDTO();
                 var objProjectCommentList = new List<CommentDTO>();
 
-                objProjectSheet.Id = item.Id;
-                objProjectSheet.StationId = item.StationId;
-                objProjectSheet.Station = item.Station.Name;
-                objProjectSheet.ScannedById = item.ScannedById;
-                objProjectSheet.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
-                objProjectSheet.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy hh:mm:ss tt");
+                objProjectSheetStationScanLogDTO.Id = item.Id;
+                objProjectSheetStationScanLogDTO.StationId = item.StationId;
+                objProjectSheetStationScanLogDTO.Station = item.Station.Name;
+                objProjectSheetStationScanLogDTO.ScannedById = item.ScannedById;
+                objProjectSheetStationScanLogDTO.ScannedByUser = item.ScannedBy.FirstName + " " + item.ScannedBy.LastName;
+                objProjectSheetStationScanLogDTO.ScannedDate = item.ScannedDate.ToString("MM/dd/yyyy hh:mm:ss tt");
 
-                var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheet.Id).FirstOrDefault();
+                var objReasonsAvailable = _projectSheetStationScanSnapShotRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == objProjectSheetStationScanLogDTO.Id).FirstOrDefault();
 
                 if (objReasonsAvailable != null)
                 {
                     if (objReasonsAvailable.Id != Guid.Empty && objReasonsAvailable.ScanStatus.Caption == "Problem")
                     {
-                        objProjectSheet.IsReasonVisible = true;
+                        objProjectSheetStationScanLogDTO.IsReasonVisible = true;
                     }
                     else
                     {
-                        objProjectSheet.IsReasonVisible = false;
+                        objProjectSheetStationScanLogDTO.IsReasonVisible = false;
                     }
-                    objProjectSheet.Color = objReasonsAvailable.ScanStatus.ColorCode;
+                    objProjectSheetStationScanLogDTO.Color = objReasonsAvailable.ScanStatus.ColorCode;
                 }
                 else
                 {
-                    objProjectSheet.IsReasonVisible = false;
+                    objProjectSheetStationScanLogDTO.IsReasonVisible = false;
                 }
 
 
                 var objComment = _projectSheetScanLogCommentRepository.GetAllQueryable().Where(q => q.ProjectSheetStationScanLogId == item.Id).ToList();
                 foreach (var data in objComment)
                 {
-                    var objProjectComment = new CommentDTO();
+                    var objCommentDTO = new CommentDTO();
                     var objProjectReasonList = new List<Reason>();
 
-                    objProjectComment.Id = data.Id;
-                    objProjectComment.Comment = data.Comment;
-                    objProjectComment.CommentById = data.CommentBy;
-                    objProjectComment.CommentByUser = _applicationUserRepository.GetAllQueryable().Where(q => q.Id == data.CommentBy).Select(x => x.FirstName + " " + x.LastName).FirstOrDefault();
-                    objProjectComment.CommentDate = data.CommentDate;
+                    objCommentDTO.Id = data.Id;
+                    objCommentDTO.Comment = data.Comment;
+                    objCommentDTO.CommentById = data.CommentBy;
+                    objCommentDTO.CommentByUser = _applicationUserRepository.GetAllQueryable().Where(q => q.Id == data.CommentBy).Select(x => x.FirstName + " " + x.LastName).FirstOrDefault();
+                    objCommentDTO.CommentDate = data.CommentDate;
 
                     var objReasons = _projectSheetScanLogCommentReasonRepository.GetAllQueryable().Where(q => q.ProjectSheetScanLogCommentId == data.Id).ToList();
                     foreach (var reason in objReasons)
@@ -117,11 +117,11 @@ namespace Service.Pattern.Service
 
                         objProjectReasonList.Add(objProjectReason);
                     }
-                    objProjectComment.Reason = objProjectReasonList;
-                    objProjectCommentList.Add(objProjectComment);
+                    objCommentDTO.Reason = objProjectReasonList;
+                    objProjectCommentList.Add(objCommentDTO);
                 }
-                objProjectSheet.Comment = objProjectCommentList;
-                objList.Add(objProjectSheet);
+                objProjectSheetStationScanLogDTO.Comment = objProjectCommentList;
+                objList.Add(objProjectSheetStationScanLogDTO);
             }
 
             return objList;

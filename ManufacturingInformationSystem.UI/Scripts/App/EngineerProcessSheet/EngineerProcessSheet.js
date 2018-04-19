@@ -16,6 +16,7 @@ window.app.engineerProjectSheet = (function ($) {
     var totalPages = 0;
     var touchScrollStep = 1;
     var projectSheetStationScanLogId;
+    var isReasonVisible;
     var onDocumentReady = function () {
         ajaxLoader();
 
@@ -508,7 +509,8 @@ window.app.engineerProjectSheet = (function ($) {
     fnAddComment = function (e) {
         e.preventDefault();
         console.log("Add Comment Button");
-        projectSheetStationScanLogId = $(this).attr("data-logid");
+        projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
+        isReasonVisible = $(this).attr("data-is-reason-visible");
 
         $('#passCode').val('');
         overlay = document.querySelector('#passcode-overlay');
@@ -546,6 +548,11 @@ window.app.engineerProjectSheet = (function ($) {
                 $commentPopup.html(response);
                 //$("#andOnPopUp #SelectedStation").val(selectedStationId);
                 //$("#andOnPopUp #SelectedStationName").html(selectedStationName);
+                if (isReasonVisible.toLowerCase() == "true") {
+                    setTimeout(function () {
+                        $('#add-comment-form .reason-container').show();
+                    }, 200)
+                }
                 $commentPopup.css("display", "block");
                 //$("#andOnLocationMap").addClass("modal-blur");
                 $('#comment').keyboard();
@@ -578,6 +585,26 @@ window.app.engineerProjectSheet = (function ($) {
         var projectSheetId = $('#Id').val();
         var comment = $("#add-comment-form #comment").val();
         var passcode = $(document).find('.passcode-wrap #passcode').val();
+
+        if (!comment) {
+            var message = "Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+            swal({
+                html: message,
+                timer: 10000,
+                showConfirmButton: false
+            });
+            return;
+        }
+
+        if (isReasonVisible.toLowerCase() == "true" && !selectedReasonId) {
+            var message = "Reason is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+            swal({
+                html: message,
+                timer: 10000,
+                showConfirmButton: false
+            });
+            return;
+        }
 
         $.post("/EngineerProcessSheetSnapShot/AddComment", { projectScanLogId: projectSheetStationScanLogId, comment: comment, reasonId: selectedReasonId, passcode: passcode })
             .done(function (response) {
