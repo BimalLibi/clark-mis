@@ -123,6 +123,8 @@
     <Compile Include="Service\BlacklistPasscode\BlacklistPasscodeService.cs" />
     <Compile Include="Service\Andon\IAndOnService.cs" />
     <Compile Include="Service\Andon\AndOnService.cs" />
+    <Compile Include="Service\SequenceMigration\ISequenceMigrationService.cs" />
+    <Compile Include="Service\SequenceMigration\SequenceMigrationService.cs" />
     <Compile Include="Service\Station\IStationService.cs" />
     <Compile Include="Service\Station\StationService.cs" />
     <Compile Include="Service\ProjectSheetScanLog\IProjectSheetStationScanLogService.cs" />

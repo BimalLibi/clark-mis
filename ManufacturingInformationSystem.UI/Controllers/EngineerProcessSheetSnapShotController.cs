@@ -205,6 +205,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult GetReasonsForComment(Guid projectSheetId)
         {
             var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
+            //var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId).OrderByDescending(x => x.ScannedDate).FirstOrDefault();
 
             ViewBag.CommentReasonList = this._commonService.GetAllReason().ToList();
             ViewBag.ScanLogsAndComment = projectSheetStationScanLog;

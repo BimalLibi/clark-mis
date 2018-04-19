@@ -86,6 +86,7 @@
     <Compile Include="Repositories\AndOnStationStatusRepository.cs" />
     <Compile Include="Repositories\AndOnStationRepository.cs" />
     <Compile Include="Repositories\CellProviderRepository.cs" />
+    <Compile Include="Repositories\SequenceMigrationRepository.cs" />
     <Compile Include="Repositories\UserNotificationMatrixRepository.cs" />
     <Compile Include="Repositories\AndOnCategoryRepository.cs" />
     <Compile Include="Repositories\AndOnIssueLevelRepository.cs" />

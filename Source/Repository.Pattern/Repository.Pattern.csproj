@@ -88,6 +88,7 @@
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IAndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\IAndOnStationBulbRepository.cs" />
+    <Compile Include="Repositories\ISequenceMigrationRepository.cs" />
     <Compile Include="Repositories\IMISShiftEventRepository.cs" />
     <Compile Include="Repositories\IAndOnEventRepository.cs" />
     <Compile Include="Repositories\IAndOnColorRepository.cs" />

@@ -233,6 +233,7 @@
     <Compile Include="Controllers\ProjectSheetScheduleController.cs" />
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
+    <Compile Include="Controllers\SequenceMigrationController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
@@ -2453,6 +2454,8 @@
     <Content Include="Views\ExcelMigration\Index.cshtml" />
     <Content Include="Views\Master\Index.cshtml" />
     <Content Include="Views\AndOnInteractiveUI\Index.cshtml" />
+    <Content Include="Views\SequenceMigration\Resequence.cshtml" />
+    <Content Include="Views\EngineerProcessSheetSnapShot\AddCommentView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

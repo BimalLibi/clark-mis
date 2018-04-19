@@ -216,6 +216,10 @@
     <Compile Include="Migrations\201801100656224_create_table_AndonEventStoppage.Designer.cs">
       <DependentUpon>201801100656224_create_table_AndonEventStoppage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804170407246_SequenceMigration Table Added.cs" />
+    <Compile Include="Migrations\201804170407246_SequenceMigration Table Added.Designer.cs">
+      <DependentUpon>201804170407246_SequenceMigration Table Added.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -355,6 +359,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201801100656224_create_table_AndonEventStoppage.resx">
       <DependentUpon>201801100656224_create_table_AndonEventStoppage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804170407246_SequenceMigration Table Added.resx">
+      <DependentUpon>201804170407246_SequenceMigration Table Added.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
