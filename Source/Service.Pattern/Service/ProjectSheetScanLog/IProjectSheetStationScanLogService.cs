@@ -15,6 +15,7 @@ namespace Service.Pattern.Service
         IQueryable<ProjectSheetStationScanLog> GetAllProjectSheetStationScanLog();
         List<ProjectSheetStationScanLogDTO> GetByProjectId(Guid id);
         bool AddComment(Guid projectScanLogId, string comment, List<Guid> reasondId);
+        bool AddCommentFromEPS(Guid projectScanLogId, string comment, Guid? reasondId, Guid userId);
         ProjectSheetStationScanLog GetById(Guid id);
         ValidationDTO Edit(ProjectSheetStationScanLog entity);
         ValidationDTO Create(ProjectSheetStationScanLog entity);

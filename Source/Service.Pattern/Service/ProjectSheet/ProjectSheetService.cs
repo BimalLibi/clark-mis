@@ -533,9 +533,9 @@ namespace Service.Pattern.Service
                 case "hvline":
                     return "HV-" + projectNumber;
                 case "lvline":
-                    return "HV-" + projectNumber;
+                    return "LV-" + projectNumber;
                 case "class3line":
-                    return "HV-" + projectNumber;
+                    return "CL3-" + projectNumber;
                 default:
                     return null;
             }

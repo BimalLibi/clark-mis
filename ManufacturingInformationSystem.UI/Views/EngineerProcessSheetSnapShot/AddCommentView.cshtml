@@ -1,0 +1,31 @@
+﻿@using ManufacturingInformationSystem.Entities.DTOModel;
+
+@{
+    Layout = null;
+    var reasons = ViewBag.CommentReasonList as List<ManufacturingInformationSystem.Entities.Model.Reason>;
+    //var _commentReason = (IEnumerable<SelectListItem>)ViewBag.CommentReasonList;
+    var _scanLogsAndComment = (IEnumerable<ProjectSheetStationScanLogDTO>)ViewBag.ScanLogsAndComment;
+
+}
+<!-- The Modal -->
+<div id="commentModal" class="content-modal">
+    @*<span class="back-button"></span>*@
+    <form id="add-comment-form">
+       
+        <h4 class="form-label label-border">Select Reason</h4>
+        <div class="form-select clearfix text-center">
+            @foreach (var item in reasons)
+            {
+                <div class="form-col-3">
+                    <button data-id="@item.Id" class="category-list" data-name="@item.Name.ToLower()">@item.Caption</button>
+                </div>
+            }
+        </div>
+               
+        <h4 class="form-label">Comment </h4>
+
+        <textarea id="comment" rows="3" class="form-styled keyboard"></textarea>
+        <button class="btn-success" id="btnSaveComment">Confirm</button>
+        <button class="btn-cancel">Cancel</button>
+    </form>
+</div>

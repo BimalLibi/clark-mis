@@ -1141,7 +1141,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
         }
-
         #endregion
 
         #endregion

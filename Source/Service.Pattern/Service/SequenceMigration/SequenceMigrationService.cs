@@ -72,33 +72,39 @@ namespace Service.Pattern.Service
                 int seqNum = 0;
                 foreach(var item in hvProjects)
                 {
-                    //int newSeqNum = seqNum;
-                    item.SequenceNumber = ++seqNum;
-                    item.ModifiedDate = DateTime.Now;
-                    item.ModifiedBy = loggedInUser;
+                    int newSeqNum = seqNum;
+                    var hvProject = item;
+                    hvProject.SequenceNumber = ++seqNum;
+                    hvProject.ModifiedDate = DateTime.Now;
+                    hvProject.ModifiedBy = loggedInUser;
+                    //item.SequenceNumber = ++seqNum;
+                    //item.ModifiedDate = DateTime.Now;
+                    //item.ModifiedBy = loggedInUser;
 
-                    _projectSheetRepository.Update(item);
+                    _projectSheetRepository.Update(hvProject);
 
                 }
                 seqNum = 0;
                 foreach (var item in lvProjects)
                 {
-                    //int newSeqNum = seqNum;
-                    item.SequenceNumber = ++seqNum;
-                    item.ModifiedDate = DateTime.Now;
-                    item.ModifiedBy = loggedInUser;
+                    int newSeqNum = seqNum;
+                    var lvProject = item;
+                    lvProject.SequenceNumber = ++seqNum;
+                    lvProject.ModifiedDate = DateTime.Now;
+                    lvProject.ModifiedBy = loggedInUser;
 
-                    _projectSheetRepository.Update(item);
+                    _projectSheetRepository.Update(lvProject);
                 }
                 seqNum = 0;
                 foreach (var item in class3Projects)
                 {
-                    //int newSeqNum = seqNum;
-                    item.SequenceNumber = ++seqNum;
-                    item.ModifiedDate = DateTime.Now;
-                    item.ModifiedBy = loggedInUser;
+                    int newSeqNum = seqNum;
+                    var class3Project = item;
+                    class3Project.SequenceNumber = ++seqNum;
+                    class3Project.ModifiedDate = DateTime.Now;
+                    class3Project.ModifiedBy = loggedInUser;
 
-                    _projectSheetRepository.Update(item);
+                    _projectSheetRepository.Update(class3Project);
                 }
 
                 _sequenceMigrationRepo.Insert(model);

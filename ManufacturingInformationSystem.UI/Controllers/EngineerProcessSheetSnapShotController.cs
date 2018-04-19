@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.Models;
+﻿using ManufacturingInformationSystem.Data;
+using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
@@ -24,6 +25,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProcessingStageService _processStageService;
         private readonly ITruckModelCategoryService _truckModelCategoryService;
+        private readonly IUserManagementService _userManagementService;
+        private readonly IBlacklistPasscodeService _blacklistPasscodeService;
+
         public EngineerProcessSheetSnapShotController(IAuthenticationHelper authenticationHelper,
             IEngineerProjectSheetDetailService engineerProjectSheetDetailService,
             IProjectSheetService projectSheetService,
@@ -33,7 +37,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProjectSheetStationScanLogService projectSheetStationScanLogService,
             IProjectSheetScheduleService projectSheetScheduleService,
             IProcessingStageService processStageService,
-            ITruckModelCategoryService truckModelCategoryService)
+            ITruckModelCategoryService truckModelCategoryService,
+            IUserManagementService userManagementService,
+            IBlacklistPasscodeService blacklistPasscodeService)
         {
             _authenticationHelper = authenticationHelper;
             _engineerProjectSheetDetailService = engineerProjectSheetDetailService;
@@ -45,6 +51,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _projectSheetScheduleService = projectSheetScheduleService;
             _processStageService = processStageService;
             _truckModelCategoryService = truckModelCategoryService;
+            _userManagementService = userManagementService;
+            _blacklistPasscodeService = blacklistPasscodeService;
         }
         //
         // GET: /EngineerProcessSheetSnapShot/
@@ -150,6 +158,83 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             return View("_SupportList", data);
         }
+
+
+        [HttpPost]
+        public JsonResult ValidatePasscode(string passCode)
+        {
+            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
+
+            //var userCanComment = false;
+
+            //if (user != null && user.Id != Guid.Empty)
+            //{
+            //    using (ApplicationDBContext ctx = new ApplicationDBContext())
+            //    {
+            //        var query = ((from applicationRoleModule in ctx.ApplicationRoleModule.AsNoTracking()
+            //                      join applicationUserRole in ctx.ApplicationUserRole.AsNoTracking()
+            //                      on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
+            //                      where applicationUserRole.UserId == user.Id
+            //                      select applicationRoleModule.ApplicationModule.Name).ToList())
+            //                      .Union(
+            //                    ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
+
+            //        userCanComment = query.Where(x => x == "AddComment").Any();
+            //    }
+            //}
+
+            //if (!userCanComment)
+            //{
+            //    return Json(new { success = false, message = "You are not authorized to comment at stations." }, JsonRequestBehavior.AllowGet);
+            //}
+            if(user == null || user.Id == Guid.Empty)
+            {
+                return Json(new { success = false, message="Invalid Passcode!!!" }, JsonRequestBehavior.AllowGet);
+            }
+            passCode = passCode.Trim();
+            var intPassCode = Int32.Parse(passCode);
+            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).Any();
+            if (isBlackListed)
+            {
+                return Json(new { success = false, message = "Invalid Passcode!!" }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult GetReasonsForComment(Guid projectSheetId)
+        {
+            var projectSheetStationScanLog = this._projectSheetStationScanLogService.GetByProjectId(projectSheetId);
+
+            ViewBag.CommentReasonList = this._commonService.GetAllReason().ToList();
+            ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
+
+            return View("AddCommentView");
+        }
+
+
+        public JsonResult AddComment(Guid projectScanLogId, string comment, Guid? reasonId, string passcode)
+        {
+            if (string.IsNullOrEmpty(comment))
+            {
+                return Json(new { success = false, message = "The Comment section is required." }, JsonRequestBehavior.AllowGet);
+            }
+            if (projectScanLogId != Guid.Empty)
+            {
+                //var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
+                var user = _userManagementService.GetAllUser().FirstOrDefault(q => q.Passcode == passcode);
+                if(user != null && user.Id != Guid.Empty)
+                {
+                    var data = _projectSheetStationScanLogService.AddCommentFromEPS(projectScanLogId, comment, reasonId, user.Id);
+                    if (!data)
+                    {
+                        return Json(new { success = false, message = "Error occurred." }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+            }
+            return Json(new { success = true, message = "Comment has been added." }, JsonRequestBehavior.AllowGet);
+        }
+
 
         private List<DirectoryBrowsingModel> GetDirectoryInfo(string truckFamilyName, string location)
         {
@@ -406,5 +491,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return filename;
 
         }//end string getImageFileName(string TruckCategory)
+
     }
 }

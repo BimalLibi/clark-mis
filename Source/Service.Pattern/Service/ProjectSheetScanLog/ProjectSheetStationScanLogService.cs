@@ -163,6 +163,42 @@ namespace Service.Pattern.Service
             }
         }
 
+        public bool AddCommentFromEPS(Guid projectScanLogId, string comment, Guid? reasonId, Guid userId)
+        {
+            bool result = false;
+
+            try
+            {
+                var objComment = new ProjectSheetScanLogComment();
+                objComment.Id = Guid.NewGuid();
+                objComment.ProjectSheetStationScanLogId = projectScanLogId;
+                objComment.Comment = comment;
+                objComment.CommentBy = userId;
+                objComment.CommentDate = DateTime.Now;
+
+                _projectSheetScanLogCommentRepository.Insert(objComment);
+
+                if(reasonId.HasValue)
+                {
+                    var objCommentReason = new ProjectSheetScanLogCommentReason();
+                    objCommentReason.Id = Guid.NewGuid();
+                    objCommentReason.ProjectSheetScanLogCommentId = objComment.Id;
+                    objCommentReason.ReasonId = reasonId.Value;
+
+                    _projectSheetScanLogCommentReasonRepository.Insert(objCommentReason);
+                }
+                
+
+                result = _unitOfWork.Commit();
+
+                return result;
+            }
+            catch (DbUpdateException ex)
+            {
+                return false;
+            }
+        }
+
         public ProjectSheetStationScanLog GetById(Guid id)
         {
             return _projectSheetStationScanLogRepository.Find(id);

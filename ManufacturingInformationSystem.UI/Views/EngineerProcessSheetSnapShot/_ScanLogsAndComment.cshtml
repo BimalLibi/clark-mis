@@ -8,13 +8,14 @@
 <div class="comment-lists-wrapper">
     @{
         var i = 0;
-        foreach (var item in _scanLogsAndComment.OrderByDescending(c=>c.ScannedDate))
+        foreach (var item in _scanLogsAndComment.OrderByDescending(c => c.ScannedDate))
         {
             <div class="scanLog-header">
                 <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser | <span class="color-box @item.Color"></span></h4>
+                <input type="button" id="addComment" data-logid="@item.Id" class="btn-success" value="Add Comment" />
                 <div class="scanLog-Comments">
 
-                    @foreach (var data in item.Comment.OrderBy(c=>c.CommentDate))
+                    @foreach (var data in item.Comment.OrderBy(c => c.CommentDate))
                     {
                         var alignmentClass = (i % 2 == 0 ? "alignLeft" : "alignRight");
                         var _date = Convert.ToDateTime(data.CommentDate).ToApplicationDateTimetring();
@@ -30,23 +31,24 @@
 
                             </div>
                         </div>
-                                i++;
+                        
+                        i++;
                     }
                     @*<div class="scanLog-AddComments">
-                        @if (item.IsReasonVisible)
-                        {
-                            @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
-                        }
-                        <textarea id="comment"></textarea>
-                        <input type="button" id="submitComment" data-logid="@item.Id" class="btn-success" value="Submit" />
-                    </div>*@
+                            @if (item.IsReasonVisible)
+                            {
+                                @Html.DropDownList("commentReason", @ViewBag.CommentReasonList as SelectList, "--Select--", htmlAttributes: new { @class = "form-control", @id = "commentReason", @multiple = "" })
+                            }
+                            <textarea id="comment"></textarea>
+                            <input type="button" id="submitComment" data-logid="@item.Id" class="btn-success" value="Submit" />
+                        </div>*@
                 </div>
 
             </div>
         }
 
 
-        
+
         <!--<div class="row">
             @*@{
                     var i = 0;
