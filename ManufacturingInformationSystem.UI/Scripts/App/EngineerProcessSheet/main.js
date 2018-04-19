@@ -197,7 +197,7 @@ $j(function () {
             number.val("").val(total);
 
         } else if (index == 14) {//when done is click
-            fnGetSearchData();
+            fnValidatePassCode();
             //add any call action here
 
         } else {
