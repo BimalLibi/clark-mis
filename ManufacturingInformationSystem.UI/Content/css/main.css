@@ -74,7 +74,9 @@ textarea {
     padding: 4px 10px;
     box-shadow: none;
 }
-
+.form-control.valid, .bootstrap-select.valid > button {
+    border-color: #95b75d;
+}
 select[multiple],
 select[size] {
     min-height: auto;
@@ -1077,4 +1079,7 @@ table#table-list-commentlog.table thead tr th, table#table-list-commentlog.table
 }
 .location-row.fix-height {
     min-height: 210px;
+}
+.form-control[disabled], .form-control[readonly],.form-control[disabled]:focus, .form-control[readonly]:focus {
+    color: #4e4e4e;
 }

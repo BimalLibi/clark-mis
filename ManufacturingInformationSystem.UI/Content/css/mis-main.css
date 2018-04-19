@@ -2568,9 +2568,7 @@ td.td-pdf-link {
     display: block;
     margin: 0 0 10px;
 }
-.form-control.valid, .bootstrap-select.valid > button {
-    border-color: #95b75d;
-}
+
 @media(min-width:1024px) {
     .search-wrapper,
     .passcode-wrapper {
