@@ -12,7 +12,7 @@
         {
             <div class="scanLog-header">
                 <h4> @item.Station | @item.ScannedDate | @item.ScannedByUser | <span class="color-box @item.Color"></span></h4>
-                <input type="button" id="addComment" data-scan-log-id="@item.Id" data-is-reason-visible="@item.IsReasonVisible" class="btn-success" value="Add Comment" />
+                <button id="addComment" data-scan-log-id="@item.Id" data-is-reason-visible="@item.IsReasonVisible" class="btn-cancel">Add Comment</button>
                 <div class="scanLog-Comments">
 
                     @foreach (var data in item.Comment.OrderBy(c => c.CommentDate))

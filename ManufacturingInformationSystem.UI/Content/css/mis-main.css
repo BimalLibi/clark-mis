@@ -2336,7 +2336,7 @@ position:fixed;
 }
 
 .variant-option-product-feature {
-    width: 16%% !important;
+    width: 16% !important;
 }
 
 .variant-option-description {
@@ -2453,18 +2453,21 @@ td.td-pdf-link {
     height: 78px;
 }
 
-.dialpad .dials {
+.dialpad .dials,
+.dialpad .passcode-dials {
     margin: -1px 0 0 -1px;
     background: #1d1918;
     cursor: pointer;
 }
 
-.dialpad .dials .digits {
+.dialpad .dials .digits,
+.dialpad .passcode-dials .digits {
     float: left;
     width: 33.33%;
 }
 
-.dialpad .dials .digits p {
+.dialpad .dials .digits p,
+.dialpad .passcode-dials .digits p {
     font-weight: 600;
     padding: 15px 25px;
     border-top: 1px solid #4d4d4d;
@@ -2473,26 +2476,31 @@ td.td-pdf-link {
     border-left: 1px solid #4d4d4d;
 }
 
-.compact .dials .digits p {
+.compact .dials .digits p,
+.compact .passcode-dials .digits p {
     padding: 25px 15px;
 }
 
-.compact .dials .digits p strong {
+.compact .dials .digits p strong,
+.compact .passcode-dials .digits p strong {
     font-size: 30px;
 }
 
-.dialpad .dials .digits p strong {
+.dialpad .dials .digits p strong,
+.dialpad .passcode-dials .digits p strong {
     font-size: 50px;
     margin-right: 8px;
     color: #fff;
 }
 
-.compact .dials .digits p sup {
+.compact .dials .digits p sup,
+.compact .passcode-dials .digits p sup {
     text-transform: uppercase;
     color: #c1c1c1;
 }
 
-.compact .dials .pad-action {
+.compact .dials .pad-action,
+.compact .passcode-dials .passcode-pad-action {
     background: #093;
 }
 
@@ -2518,7 +2526,8 @@ td.td-pdf-link {
     color: #fff;
 }
 
-.compact .dials .digits p {
+.compact .dials .digits p,
+.compact .passcode-dials .digits p {
     text-align: center;
     padding: 15px 5px;
 }
@@ -2534,7 +2543,8 @@ td.td-pdf-link {
     font-size: 20px;
 }
 
-.dialpad .dials {
+.dialpad .dials,
+.dialpad .passcode-dials {
     margin: -1px 0 0 0;
 }
 
@@ -2542,27 +2552,34 @@ td.td-pdf-link {
     background-color: #222;
 }
 
-.compact .dials .digits p strong {
+.compact .dials .digits p strong,
+.compact .passcode-dials  .digits p strong {
     font-size: 18px;
     margin-right: 0;
 }
 
-.compact .dials .digits p sup {
+.compact .dials .digits p sup,
+.compact .passcode-dials .digits p sup {
     font-size: 12px;
 }
 
-.compact .dials .digits p strong i {
+.compact .dials .digits p strong i,
+.compact .passcode-dials .digits p strong i {
     display: block;
     margin: 0 0 10px;
 }
-
+.form-control.valid, .bootstrap-select.valid > button {
+    border-color: #95b75d;
+}
 @media(min-width:1024px) {
-    .search-wrapper {
+    .search-wrapper,
+    .passcode-wrapper {
         width: 960px;
         margin: 100px auto 0;
     }
 
-    .project-search-wrap {
+    .project-search-wrap,
+    .passcode-wrap {
         width: 75%;
         display: inline-block;
         vertical-align: top;
@@ -3458,6 +3475,19 @@ button.swal2-cancel {
     -ms-transform: translateX(-50%);
     -o-transform: translateX(-50%);
     transform: translateX(-50%);
+}
+
+#btnSaveComment {
+    background:linear-gradient(to bottom, rgb(164, 177, 6) 1%,rgb(116, 128, 4) 100%);
+    border: none;
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 3px;
+    min-width: 120px;
+    margin: 0 15px 0 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    cursor: pointer;
 }
 
 @media(min-width: 1400px) {

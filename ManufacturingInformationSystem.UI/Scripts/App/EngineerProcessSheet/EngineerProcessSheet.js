@@ -17,6 +17,7 @@ window.app.engineerProjectSheet = (function ($) {
     var touchScrollStep = 1;
     var projectSheetStationScanLogId;
     var isReasonVisible;
+    var passcode;
     var onDocumentReady = function () {
         ajaxLoader();
 
@@ -33,7 +34,6 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '#addComment', fnAddComment);
         $(document).on('click', '#detail-planned-goals .btn-details', fnLoadData);
 
-        $(document).on('click', '#back-button', fnClosePopup);
         $(document).on('click', '#add-comment-form #btnSaveComment', fnSaveComment);
         $(document).on('click', "#add-comment-form .btn-cancel", fnClosePopup);
 
@@ -403,17 +403,24 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.pick-list').removeClass("active");
         $(document).find('.variant-option').removeClass("active");
         $(document).find('.home').removeClass("active");
-        $('#detail-planned-goals').find('#projectSheetData').html('');
+        
 
         if ($(this).attr('data-url') == "first-page") {
             //$(currentState).show();
             //$('#detail-planned-goals').hide();
             toggleOverlay();
         } else if ($(this).attr('data-url') == "search-page") {
+            $('#detail-planned-goals').find('#projectSheetData').html('');
             $('#detail-planned-goals').removeClass("open");
             $('#search-planned-goals').removeClass("close");
             $('#search-planned-goals').addClass("open");
             overlay = document.querySelector('#search-planned-goals');
+        } else if ($(this).attr('data-url') == "search-planned-goals") {
+            $("#passcode").val("");
+            $('#passcode-overlay').removeClass("open");
+            $('#detail-planned-goals').removeClass("close");
+            $('#detail-planned-goals').addClass("open");
+            overlay = document.querySelector('#search-page');
         }
 
         $('html, body').removeClass('noScroll');
@@ -508,27 +515,35 @@ window.app.engineerProjectSheet = (function ($) {
 
     fnAddComment = function (e) {
         e.preventDefault();
+        var currentStateId = '#' + 'passcode-page';
         console.log("Add Comment Button");
         projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
         isReasonVisible = $(this).attr("data-is-reason-visible");
 
         $('#passCode').val('');
+
+        $('#detail-planned-goals').removeClass("open");
+        $('#detail-planned-goals').addClass("close");
+
         overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
+
+        $('#passcode-overlay').find('#back').attr('state-for', currentStateId);
+        $('#passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
     };
 
     fnValidatePassCode = function () {
-        var passcode = $(document).find('.passcode-wrap #passcode').val();
+        passcode = $(document).find('.passcode-wrap #passcode').val();
         if (passcode == "") {
             return;
         }
         $.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcode })
             .done(function (response) {
                 if (response.success) {
+                    $(document).find('.passcode-wrap #passcode').val("");
                     fnGetReasonsForComment();
                 } else {
                     console.log("Failure");
-
                     var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
@@ -546,15 +561,12 @@ window.app.engineerProjectSheet = (function ($) {
             .done(function (response) {
                 $commentPopup.html('');
                 $commentPopup.html(response);
-                //$("#andOnPopUp #SelectedStation").val(selectedStationId);
-                //$("#andOnPopUp #SelectedStationName").html(selectedStationName);
                 if (isReasonVisible.toLowerCase() == "true") {
                     setTimeout(function () {
                         $('#add-comment-form .reason-container').show();
                     }, 200)
                 }
                 $commentPopup.css("display", "block");
-                //$("#andOnLocationMap").addClass("modal-blur");
                 $('#comment').keyboard();
             });
     };
@@ -564,9 +576,6 @@ window.app.engineerProjectSheet = (function ($) {
             e.preventDefault();
         }
         $("#commentPopUp").css("display", "none");
-        //$("#andOnLocationMap").removeClass("modal-blur");
-        //selectedIssueLevel = "";
-        //selectedCategory = "";
     };
 
     fnSaveComment = function (e) {
@@ -581,10 +590,9 @@ window.app.engineerProjectSheet = (function ($) {
                 selectedReasonName = $(v).attr("data-name");
             }
         });
-        //var projectSheetStationScanLogId = $('#addComment').attr("data-logid");
         var projectSheetId = $('#Id').val();
         var comment = $("#add-comment-form #comment").val();
-        var passcode = $(document).find('.passcode-wrap #passcode').val();
+        //var passcode = $(document).find('.passcode-wrap #passcode').val();
 
         if (!comment) {
             var message = "Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -616,7 +624,14 @@ window.app.engineerProjectSheet = (function ($) {
                         timer: 10000,
                         showConfirmButton: false
                     });
+
+                    projectSheetStationScanLogId = "";
+                    passcode = "";
+                    $("#add-comment-form #comment").val('');
+
                     $("#commentPopUp").css("display", "none");
+                    $("input[data-url='passcode-page']").click();
+                    //$('.search-lists li').click();
                 } else {
                     console.log("Failure");
                     var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
