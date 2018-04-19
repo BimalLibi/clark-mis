@@ -627,7 +627,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                    var query = _projectSheetService.GetAllProjectSheet().Where(x => x.TruckModel.TruckModelCategoryId == _project.TruckModel.TruckModelCategoryId).Select(y => y.SequenceNumber);
+                    var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                    var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Name).FirstOrDefault();
+                    var query = _projectSheetService.GetAllProjectSheet().Where(q => q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == truckCategory).Select(y => y.SequenceNumber);
                     int seqNumber = query.Any() ? query.Max() + 1 : 1;
                     var model = new SequenceNumberDTO
                     {
