@@ -585,19 +585,7 @@ window.app.engineerProjectSheet = (function ($) {
                     }, 200)
                 }
 
-                //$('#passcode-overlay').removeClass("open");
-                //$('#passcode-overlay').addClass("close");
-
-                //$('#detail-planned-goals').removeClass("close");
-                //$('#detail-planned-goals').addClass("open");
-                //if(isSearchResult) {
-                //    $('#detail-planned-goals #back').attr('data-url', "search-page");
-                //    $('#detail-planned-goals #back').attr('state-for', "search-planned-goals");
-                //} else {
-                //    $('#detail-planned-goals #back').attr('data-url', "first-page");
-                //    $('#detail-planned-goals #back').attr('state-for', "detail-page");
-                //}
-                //overlay = document.querySelector('#detail-planned-goals');
+                $('#passcode-overlay').removeClass("open");
 
                 $commentPopup.css("display", "block");
                 $('#comment').keyboard();
@@ -609,6 +597,7 @@ window.app.engineerProjectSheet = (function ($) {
             e.preventDefault();
         }
         $("#commentPopUp").css("display", "none");
+        fnGetProjectDetail();
     };
 
     fnSaveComment = function (e) {
@@ -678,31 +667,9 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
     fnGetProjectDetail = function () {
-        //e.preventDefault();
-
-        //if (projectNumber == undefined || !projectNumber) {
-        //    return;
-        //}
-
-        //close overlays
-        
-        //$('#passcode-overlay').removeClass("open");
-        //$('#passcode-overlay').addClass("close");
-
-        //if(isSearchResult) {
-        //    $("input[data-url='search-planned-goals']").click();
-        //    $('#detail-planned-goals').find('#back').attr('state-for', "search-planned-goals");
-        //    $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
-        //} else {
-        //    $("input[data-url='detail-page']").click();
-        //    $('#detail-planned-goals').find('#back').attr('state-for', "detail-page");
-        //    $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
-        //}
-
         $(document).find('div .table-detail').html('');
-        //$('#passcode-overlay').removeClass("open");
-        //$('#detail-planned-goals').removeClass("open");
-        //$('#detail-planned-goals').addClass("close");
+        $('#detail-planned-goals').removeClass("open");
+        $('#detail-planned-goals').removeClass("close");
         overlay = document.querySelector('#detail-planned-goals');
         toggleOverlay();
         $('html, body').addClass('noScroll');
@@ -710,7 +677,6 @@ window.app.engineerProjectSheet = (function ($) {
         $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
             $('#detail-planned-goals').find('#projectSheetData').html('');
             $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" + projectNumber);
-            //$('#passcode-ovelay').find('#back').click();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
