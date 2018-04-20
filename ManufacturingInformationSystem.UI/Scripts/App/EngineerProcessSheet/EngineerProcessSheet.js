@@ -18,6 +18,8 @@ window.app.engineerProjectSheet = (function ($) {
     var projectSheetStationScanLogId;
     var isReasonVisible;
     var passcode;
+    var projectNumber;
+    var isSearchResult = false;
     var onDocumentReady = function () {
         ajaxLoader();
 
@@ -84,7 +86,7 @@ window.app.engineerProjectSheet = (function ($) {
                 fnValidatePassCode();
             }
         });
-        
+
 
         $(document).keypress(function (e) {
             if (e.which == 13) {
@@ -93,7 +95,7 @@ window.app.engineerProjectSheet = (function ($) {
             }
         });
 
-        
+
 
         $(window).resize(function () {
             var windowWidth = $(window).width();
@@ -105,7 +107,7 @@ window.app.engineerProjectSheet = (function ($) {
             $('.tbl-content').slimScroll({ destroy: true });
             $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({ destroy: true });
             $('#ProjectSheetForm .fixed-height').slimScroll({ destroy: true });
-            $('.comment-lists-wrapper').slimScroll({destroy: true});
+            $('.comment-lists-wrapper').slimScroll({ destroy: true });
 
             fnSlimScroll();
         });
@@ -223,12 +225,11 @@ window.app.engineerProjectSheet = (function ($) {
                     $(".pagination-Popup").hide();
                 }
             }
-            else
-            {
+            else {
                 $(".pagination-Popup").hide();
             }
             fnSlimScroll();
-            
+
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
@@ -245,7 +246,7 @@ window.app.engineerProjectSheet = (function ($) {
         $("#scrollbar tr").each(function () {
             //if($(this).hasClass('articles'))
             //{
-                $(this).hide();
+            $(this).hide();
             //}
         })
         $currentPage.html(currentPage);
@@ -274,7 +275,7 @@ window.app.engineerProjectSheet = (function ($) {
 
             leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
             $('#ProjectSheetForm .fixed-height').slimScroll({
-                size:'24px',
+                size: '24px',
                 width: '100%',
                 height: leftSectionHeight + 'px',
                 alwaysVisible: true,
@@ -285,7 +286,7 @@ window.app.engineerProjectSheet = (function ($) {
             $('.comment-lists-wrapper').slimScroll({
                 size: '24px',
                 color: '#ffffff',
-                height: (leftSectionHeight-77)+'px',
+                height: (leftSectionHeight - 77) + 'px',
                 width: '100%',
                 alwaysVisible: true,
                 touchScrollStep: touchScrollStep
@@ -333,7 +334,8 @@ window.app.engineerProjectSheet = (function ($) {
     },
     fnGetSearchDetail = function (e) {
         e.preventDefault();
-        var projectNumber = $(this).attr('data-id');
+        //var projectNumber = $(this).attr('data-id');
+        projectNumber = $(this).attr('data-id');
         var currentStateId = '#' + $(this).parent().attr('state-for');
 
         //$(currentStateId).hide();
@@ -403,7 +405,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.pick-list').removeClass("active");
         $(document).find('.variant-option').removeClass("active");
         $(document).find('.home').removeClass("active");
-        
+
 
         if ($(this).attr('data-url') == "first-page") {
             //$(currentState).show();
@@ -420,7 +422,13 @@ window.app.engineerProjectSheet = (function ($) {
             $('#passcode-overlay').removeClass("open");
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
-            overlay = document.querySelector('#search-page');
+            overlay = document.querySelector('#detail-planned-goals');
+        } else if ($(this).attr('data-url') == "detail-page") {
+            $("#passcode").val("");
+            $('#passcode-overlay').removeClass("open");
+            $('#detail-planned-goals').removeClass("close");
+            $('#detail-planned-goals').addClass("open");
+            overlay = document.querySelector('#detail-planned-goals');
         }
 
         $('html, body').removeClass('noScroll');
@@ -428,7 +436,8 @@ window.app.engineerProjectSheet = (function ($) {
     },
     fnDetail = function (e) {
         e.preventDefault();
-        var projectNumber = $(this).attr('data-id');
+        //var projectNumber = $(this).attr('data-id');
+        projectNumber = $(this).attr('data-id');
         var currentStateId = '#' + $(this).parent().attr('state-for');
 
         if (projectNumber == 'undefined' || !projectNumber) {
@@ -516,7 +525,8 @@ window.app.engineerProjectSheet = (function ($) {
     fnAddComment = function (e) {
         e.preventDefault();
         var currentStateId = '#' + 'passcode-page';
-        console.log("Add Comment Button");
+
+
         projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
         isReasonVisible = $(this).attr("data-is-reason-visible");
 
@@ -528,8 +538,16 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
 
+        if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
+            isSearchResult = true;
+            $('#passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
+        } else {
+            isSearchResult = false;
+            $('#passcode-overlay').find('#back').attr('data-url', "detail-page");
+        }
         $('#passcode-overlay').find('#back').attr('state-for', currentStateId);
-        $('#passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
+
+
     };
 
     fnValidatePassCode = function () {
@@ -557,7 +575,7 @@ window.app.engineerProjectSheet = (function ($) {
     fnGetReasonsForComment = function () {
         var projectSheetId = $('#Id').val();
         var $commentPopup = $("#commentPopUp");
-        $.get('/EngineerProcessSheetSnapShot/GetReasonsForComment', { projectSheetId: projectSheetId  })
+        $.get('/EngineerProcessSheetSnapShot/GetReasonsForComment', { projectSheetId: projectSheetId })
             .done(function (response) {
                 $commentPopup.html('');
                 $commentPopup.html(response);
@@ -566,6 +584,21 @@ window.app.engineerProjectSheet = (function ($) {
                         $('#add-comment-form .reason-container').show();
                     }, 200)
                 }
+
+                //$('#passcode-overlay').removeClass("open");
+                //$('#passcode-overlay').addClass("close");
+
+                //$('#detail-planned-goals').removeClass("close");
+                //$('#detail-planned-goals').addClass("open");
+                //if(isSearchResult) {
+                //    $('#detail-planned-goals #back').attr('data-url', "search-page");
+                //    $('#detail-planned-goals #back').attr('state-for', "search-planned-goals");
+                //} else {
+                //    $('#detail-planned-goals #back').attr('data-url', "first-page");
+                //    $('#detail-planned-goals #back').attr('state-for', "detail-page");
+                //}
+                //overlay = document.querySelector('#detail-planned-goals');
+
                 $commentPopup.css("display", "block");
                 $('#comment').keyboard();
             });
@@ -592,7 +625,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
         var projectSheetId = $('#Id').val();
         var comment = $("#add-comment-form #comment").val();
-        //var passcode = $(document).find('.passcode-wrap #passcode').val();
 
         if (!comment) {
             var message = "Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -618,20 +650,21 @@ window.app.engineerProjectSheet = (function ($) {
             .done(function (response) {
                 if (response.success) {
                     console.log("success");
-                    var message = response.message + "<br/ ><span class='success'>Please click anywhere in the screen to close the popup.</span>";
-                    swal({
-                        html: message,
-                        timer: 10000,
-                        showConfirmButton: false
-                    });
-
                     projectSheetStationScanLogId = "";
                     passcode = "";
                     $("#add-comment-form #comment").val('');
 
                     $("#commentPopUp").css("display", "none");
-                    $("input[data-url='passcode-page']").click();
-                    //$('.search-lists li').click();
+                    
+    
+                    var message = response.message;// + "<br/ ><span class='success'>Please click anywhere in the screen to close the popup.</span>";
+                    swal({
+                        html: message,
+                        showCancelButton: false,
+                        confirmButtonClass: 'btn-danger waves-effect waves-light'
+                    });
+                    fnGetProjectDetail();
+                    
                 } else {
                     console.log("Failure");
                     var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -643,6 +676,69 @@ window.app.engineerProjectSheet = (function ($) {
                 }
             });
     };
+
+    fnGetProjectDetail = function () {
+        //e.preventDefault();
+
+        //if (projectNumber == undefined || !projectNumber) {
+        //    return;
+        //}
+
+        //close overlays
+        
+        //$('#passcode-overlay').removeClass("open");
+        //$('#passcode-overlay').addClass("close");
+
+        //if(isSearchResult) {
+        //    $("input[data-url='search-planned-goals']").click();
+        //    $('#detail-planned-goals').find('#back').attr('state-for', "search-planned-goals");
+        //    $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
+        //} else {
+        //    $("input[data-url='detail-page']").click();
+        //    $('#detail-planned-goals').find('#back').attr('state-for', "detail-page");
+        //    $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
+        //}
+
+        $(document).find('div .table-detail').html('');
+        //$('#passcode-overlay').removeClass("open");
+        //$('#detail-planned-goals').removeClass("open");
+        //$('#detail-planned-goals').addClass("close");
+        overlay = document.querySelector('#detail-planned-goals');
+        toggleOverlay();
+        $('html, body').addClass('noScroll');
+        $('#detail-planned-goals').find('#projectSheetId').val(projectNumber);
+        $.get('/EngineerProcessSheetSnapShot/GetTruckFamilyName', { projectSheetId: projectNumber }, function (response) {
+            $('#detail-planned-goals').find('#projectSheetData').html('');
+            $('#detail-planned-goals').find('#projectSheetData').html(response.data + "-" + projectNumber);
+            //$('#passcode-ovelay').find('#back').click();
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
+
+        var url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectNumber;
+        $(document).find('.variant-option').removeClass("active");
+        $(document).find('.cbom').removeClass("active");
+        $(document).find('.pick-list').removeClass("active");
+        $(document).find('.support-files').removeClass("active");
+        $(document).find('.home').addClass('active');
+
+        fnGetData(url, projectNumber);
+        if(isSearchResult) {
+            $('#detail-planned-goals').find('#back').attr('state-for', "search-planned-goals");
+            $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
+        } else {
+            $('#detail-planned-goals').find('#back').attr('state-for', "detail-page");
+            $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
+        }
+        
+    }
 
     return {
         onDocumentReady: onDocumentReady,
