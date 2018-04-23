@@ -457,7 +457,7 @@ namespace Service.Pattern.Service
                 if (_projectSheetRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.BarcodeNumber == entity.BarcodeNumber).Any())
                 {
                     res.Output = false;
-                    res.Message = "Barcode cannot be duplicate";
+                    res.Message = "This BARCODE has already been used in the system. Please enter a different BARCODE.";
                     return res;
                 }
             }
