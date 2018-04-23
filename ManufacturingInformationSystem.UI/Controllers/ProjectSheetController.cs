@@ -501,7 +501,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
                 // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
                 IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
-                c.ECOComment
             });
 
             return Json(new

@@ -224,6 +224,14 @@
     <Compile Include="Migrations\201804200600480_Alter ProjectSheet Table IsECO and ECOComment Columns Added.Designer.cs">
       <DependentUpon>201804200600480_Alter ProjectSheet Table IsECO and ECOComment Columns Added.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804230941264_Add ProjechSheetESQECOComment Table.cs" />
+    <Compile Include="Migrations\201804230941264_Add ProjechSheetESQECOComment Table.Designer.cs">
+      <DependentUpon>201804230941264_Add ProjechSheetESQECOComment Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201804230956543_Alter ProjectSheet Remove ECOComment Property.cs" />
+    <Compile Include="Migrations\201804230956543_Alter ProjectSheet Remove ECOComment Property.Designer.cs">
+      <DependentUpon>201804230956543_Alter ProjectSheet Remove ECOComment Property.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -369,6 +377,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804200600480_Alter ProjectSheet Table IsECO and ECOComment Columns Added.resx">
       <DependentUpon>201804200600480_Alter ProjectSheet Table IsECO and ECOComment Columns Added.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804230941264_Add ProjechSheetESQECOComment Table.resx">
+      <DependentUpon>201804230941264_Add ProjechSheetESQECOComment Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804230956543_Alter ProjectSheet Remove ECOComment Property.resx">
+      <DependentUpon>201804230956543_Alter ProjectSheet Remove ECOComment Property.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

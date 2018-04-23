@@ -1111,7 +1111,6 @@ namespace Service.Pattern.Service
                              projectNumber = pss.ProjectSheet.ProjectNumber,
                              isDisplayed = pss.IsDisplayed,
                              isECO = ps.IsECO == true ? true : false,
-                             ecoComment = ps.ECOComment != null ? ps.ECOComment : string.Empty,
                              actualSetDate = (DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
                              actualOfflineDate = (DateTime?)pss.ProjectSheet.ActualOfflineDate ?? null,
                              //pss.ProjectSheetId,

@@ -82,6 +82,7 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<AndOnEventStoppage> AndOnEventStoppage { get; set; }
 
         public DbSet<SequenceMigration> SequenceMigration { get; set; }
+        public DbSet<ProjectSheetESQECOComment> ProjectSheetESQECOComment { get; set; }
 
     }
 }

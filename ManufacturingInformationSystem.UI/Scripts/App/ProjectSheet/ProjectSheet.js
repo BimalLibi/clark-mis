@@ -570,12 +570,6 @@ window.app.projectSheet = (function ($) {
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [22]
-                },
-                {
-                    "mData": 'ECOComment',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [23]
                 }
             ],
             //"lengthMenu": [1,2,3,4,10, 25, 50],

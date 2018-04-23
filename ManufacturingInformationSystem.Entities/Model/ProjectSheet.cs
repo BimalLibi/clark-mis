@@ -98,7 +98,6 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? ModifiedDate { get; set; }
 
         public bool? IsECO { get; set; }
-        public string ECOComment { get; set; }
 
         [NotMapped]
         public ObjectState ObjectState
