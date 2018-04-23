@@ -99,6 +99,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var projectSheet = this._projectSheetService.GetAllProjectSheet();//.Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
 
+            #region Search ProjectSheet
             if (!string.IsNullOrEmpty(currentStationIds))
             {
                 var stationIds = currentStationIds.Split(',').Select(s => Guid.Parse(s)).ToList();
@@ -184,7 +185,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                 }
             }
+            #endregion Search ProjectSheet
 
+            #region Sort ProjectSheet
             var sortColumnIndex = Convert.ToInt32(Request.Params["order[0][column]"]);
 
             if (sortColumnIndex == 2)//sequence number
@@ -226,7 +229,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
 
-            else if (sortColumnIndex == 6)
+            else if (sortColumnIndex == 7)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ActualSetDate);
                 if (sortDirection == "asc")
@@ -238,7 +241,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 7)
+            else if (sortColumnIndex == 8)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.PlannedOfflineDate);
                 if (sortDirection == "asc")
@@ -250,7 +253,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 8)
+            else if (sortColumnIndex == 9)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ActualOfflineDate);
                 if (sortDirection == "asc")
@@ -262,7 +265,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 9)
+            else if (sortColumnIndex == 10)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ProductionCompleteDate);
                 if (sortDirection == "asc")
@@ -274,7 +277,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 10)
+            else if (sortColumnIndex == 11)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.ProjectCloseDate);
                 if (sortDirection == "asc")
@@ -286,7 +289,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 11)
+            else if (sortColumnIndex == 12)
             {
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.PromiseDate);
                 if (sortDirection == "asc")
@@ -298,7 +301,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 12)
+            else if (sortColumnIndex == 13)
             {
                 Expression<Func<ProjectSheet, TruckModel>> orderingFunction = (c => c.TruckModel);
                 if (sortDirection == "asc")
@@ -310,7 +313,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 13)
+            else if (sortColumnIndex == 14)
             {
                 Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.SOLDFS);
                 if (sortDirection == "asc")
@@ -322,7 +325,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 14)
+            else if (sortColumnIndex == 15)
             {
                 Expression<Func<ProjectSheet, decimal>> orderingFunction = (c => c.EstimatedCost);
                 if (sortDirection == "asc")
@@ -334,7 +337,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 15)
+            else if (sortColumnIndex == 16)
             {
                 Expression<Func<ProjectSheet, ProductionOrdersStatus>> orderingFunction = (c => c.ProductionOrdersStatus);
                 if (sortDirection == "asc")
@@ -346,7 +349,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 16)
+            else if (sortColumnIndex == 17)
             {
                 Expression<Func<ProjectSheet, JobCard>> orderingFunction = (c => c.JobCard);
                 if (sortDirection == "asc")
@@ -358,7 +361,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 17)
+            else if (sortColumnIndex == 18)
             {
                 Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.BarcodeNumber);
                 if (sortDirection == "asc")
@@ -370,7 +373,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 18)
+            else if (sortColumnIndex == 19)
             {
                 Expression<Func<ProjectSheet, Station>> orderingFunction = (c => c.CurrentStation);
                 if (sortDirection == "asc")
@@ -382,7 +385,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 19)
+            else if (sortColumnIndex == 20)
             {
                 Expression<Func<ProjectSheet,DateTime?>> orderingFunction = (c => c.CurrentStationDate);
                 if (sortDirection == "asc")
@@ -394,7 +397,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 20)
+            else if (sortColumnIndex == 21)
             {
                 Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.Notes);
                 if (sortDirection == "asc")
@@ -406,7 +409,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction);
                 }
             }
-            else if (sortColumnIndex == 21)
+            else if (sortColumnIndex == 22)
             {
                 Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.MFGNotes);
                 if (sortDirection == "asc")
@@ -448,23 +451,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
 
-            
-           /* else
-            {
-                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
-                    sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
-                    );
 
-                //var sortDirection = Request["sSortDir_0"];
-                if (sortDirection == "asc")
-                {
-                    filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
-                }
-                else
-                {
-                    filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
-                }
-            }*/
+            /* else
+             {
+                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
+                     sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
+                     );
+
+                 //var sortDirection = Request["sSortDir_0"];
+                 if (sortDirection == "asc")
+                 {
+                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
+                 }
+                 else
+                 {
+                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(orderingFunction).ThenBy(x => x.SequenceNumber).AsQueryable();
+                 }
+             }*/
+
+            #endregion Sort ProjectSheet
+
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
             var result = displayedProjectSheetList.Select(c => new
@@ -494,6 +500,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IsProblematic = c.CurrentStationId.HasValue ? _projectSheetService.IsInProblematicState(c.Id, c.CurrentStation.ProcessingStageId) : false,
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
                 // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
+                IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
+                c.ECOComment
             });
 
             return Json(new
@@ -824,6 +832,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return Json(new {success=_delproject.Output,message=_delproject.Message }, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult EnableESQECO(ProjectSheet model)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                //var entity = _projectSheetService.GetById(model.Id);
+                //entity.IsECO = model.IsECO;
+                result = _projectSheetService.SaveESQECO(model);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." });
+            }
+        }
+
 
         [CustomAuthorize(Module = "SyncLocalMISImportFromBAAN")]
         public ActionResult SyncFromBAAN()
@@ -854,6 +880,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return Json(new { success = _result.Output, message = _result.Message }, JsonRequestBehavior.AllowGet);
 
         }
+
+        
 
 
         #region Details

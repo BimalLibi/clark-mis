@@ -143,6 +143,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_ScanLogsAndComment");
         }
 
+        public ActionResult EQSECOComment(Guid projectSheetId)
+        {
+            var ecoComments = _projectSheetService.GetById(projectSheetId).ECOComment.ToList();
+
+            ViewBag.EQSECOComments = ecoComments;
+
+            return View("_EQSECOComment");
+        }
+
         public ActionResult GetSupportListByProjectSheet(string projectSheetId)
         {
             var filesAndFoldersList = new List<DirectoryBrowsingModel>();

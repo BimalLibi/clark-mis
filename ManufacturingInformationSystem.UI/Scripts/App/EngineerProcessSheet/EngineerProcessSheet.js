@@ -20,6 +20,7 @@ window.app.engineerProjectSheet = (function ($) {
     var passcode;
     var projectNumber;
     var isSearchResult = false;
+
     var onDocumentReady = function () {
         ajaxLoader();
 

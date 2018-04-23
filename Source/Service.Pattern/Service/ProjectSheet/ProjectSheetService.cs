@@ -16,6 +16,7 @@ using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using LinqToExcel;
 using System.Data.Entity.Validation;
+using Newtonsoft.Json;
 
 namespace Service.Pattern.Service
 {
@@ -441,6 +442,49 @@ namespace Service.Pattern.Service
             }
         }
 
+        public ValidationDTO SaveESQECO(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+            var message = "";
+
+            try
+            {
+                List<Guid> ids = new List<Guid>();
+
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                model.IsECO = entity.IsECO;
+                ids.Add(model.Id);
+                _projectSheetRepository.Update(model);
+
+
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    if (entity.IsECO == true)
+                    {
+                        var data = this.GetGoalsByIds(ids);
+                        result.Data = JsonConvert.SerializeObject(data);
+                        message = "ESQ/ECO enabled successfully.";
+                    }
+                    else
+                    {
+                        var data = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.Id);
+                        result.Data = data.ProjectNumber;
+                        message = "ESQ/ECO disabled successfully.";
+                    }
+
+                }
+                result.Message = result.Output ? message : "The query cannnot be processed because of error.";
+                return result;
+            }
+            catch
+            {
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
+            }
+        }
+
         private ValidationDTO ValidateProjectSheetModel(ProjectSheet entity)
         {
             var res = new ValidationDTO();
@@ -705,6 +749,8 @@ namespace Service.Pattern.Service
                         currentStation = x.FirstOrDefault().currentStation,
                         projectNumber = x.FirstOrDefault().projectNumber,
                         isDisplayed = x.FirstOrDefault().isDisplayed,
+                        isECO = x.FirstOrDefault().isECO == true ? true : false,
+                        ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                         stations = (x.Where(y => y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
@@ -827,6 +873,10 @@ namespace Service.Pattern.Service
                         currentStation = x.FirstOrDefault().currentStation,
                         projectNumber = x.FirstOrDefault().projectNumber,
                         isDisplayed = x.FirstOrDefault().isDisplayed,
+                        //isECO = x.FirstOrDefault().isECO == null ? false : x.FirstOrDefault().isECO,
+                        isECO = x.FirstOrDefault().isECO == true ? true : false,
+                        ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
+
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                         stations = (x.Where(y=>y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
@@ -1036,12 +1086,13 @@ namespace Service.Pattern.Service
                      });
 
             var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
+                         join ps in _projectSheetRepository.TableAsNoTracking on pss.ProjectSheetId equals ps.Id
                          join x in
                              (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
-                              //where pssL.Station.ProcessingStageId != lastStationId.Id
+                                  //where pssL.Station.ProcessingStageId != lastStationId.Id
                               group pssL by pssL.ProjectSheetId
                                   into groups
-                                  select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
+                              select groups.OrderByDescending(sd => sd.ScannedDate).FirstOrDefault())
                              on pss.ProjectSheetId equals x.ProjectSheetId
                              into joined
                          from j in joined.DefaultIfEmpty()
@@ -1059,6 +1110,8 @@ namespace Service.Pattern.Service
                              currentStation = j.Station.ProcessingStage.Name,
                              projectNumber = pss.ProjectSheet.ProjectNumber,
                              isDisplayed = pss.IsDisplayed,
+                             isECO = ps.IsECO == true ? true : false,
+                             ecoComment = ps.ECOComment != null ? ps.ECOComment : string.Empty,
                              actualSetDate = (DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
                              actualOfflineDate = (DateTime?)pss.ProjectSheet.ActualOfflineDate ?? null,
                              //pss.ProjectSheetId,

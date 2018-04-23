@@ -25,6 +25,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? actualSetDate { get; set; }
         public DateTime? actualOfflineDate { get; set; }
         public bool isDisplayed { get; set; }
+        public bool? isECO { get; set; }
+        public string ecoComment { get; set; }
 
         public string processStageName{get;set;}
 	    public string status{get;set;}
@@ -49,6 +51,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string actualSetDate { get; set; }
         public string actualOfflineDate { get; set; }
         public bool isDisplayed { get; set; }
+        public bool? isECO { get; set; }
+        public string ecoComment { get; set; }
 
         public string processStageName { get; set; }
         public string status { get; set; }

@@ -34,7 +34,7 @@ window.app.projectSheet = (function ($) {
             $(this).data('param', "");
         });
         $(document).on('click', '.btnViewDetails', fnViewDetails);
-        
+
         $(document).on('click', '.btnSetSequence', function (e) {
             e.preventDefault();
             var id = $(this).attr("data-Id");
@@ -84,7 +84,7 @@ window.app.projectSheet = (function ($) {
             var entity = $('#warning-box').data('entity');
             var previousValue = $('#warning-box').data('checked');
             if (entity) {
-                fnSaveSchedule(entity,previousValue);
+                fnSaveSchedule(entity, previousValue);
             }
         });
 
@@ -105,7 +105,7 @@ window.app.projectSheet = (function ($) {
                 }
             });
         });
-    $(document).on('click', '#table-list .dropdown-toggle', function () {
+        $(document).on('click', '#table-list .dropdown-toggle', function () {
             var tdWidthBefore = $('#table-list tbody tr td:eq(0)').width();
             var tableH = $('#table-list').offset().top + $('#table-list').height();
             var lengthOftable = $('#table-list tbody tr').length;
@@ -129,11 +129,12 @@ window.app.projectSheet = (function ($) {
                 }*/
             }
         });
-    $(document).on('change', '#table-list .scheduleProject', scheduleProject);
-    $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
-    $(document).on('click', '#table-list .btnSync', fnSync);
+        $(document).on('change', '#table-list .scheduleProject', scheduleProject);
+        $(document).on('change', '#table-list .ecoProject', fnECOProject);
+        $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
+        $(document).on('click', '#table-list .btnSync', fnSync);
 
-},
+    },
 
     initUI = function () {
         $(document).find(".date").datepicker({
@@ -158,7 +159,7 @@ window.app.projectSheet = (function ($) {
         //refreshGrid(params);
 
         fnSearch();
-       
+
     },
     fnExportToXLS = function (e) {
         e.preventDefault();
@@ -204,7 +205,7 @@ window.app.projectSheet = (function ($) {
                 var commentWrapHeight = $('.form-details').height() - 75;
                 $('.comment-lists-wrapper').slimScroll({
                     color: '#ffffff',
-                    size:'14px',
+                    size: '14px',
                     height: '500px',
                     alwaysVisible: true
                 });
@@ -217,7 +218,7 @@ window.app.projectSheet = (function ($) {
                 //    DropdownAdapter: "AttachContainer"
                 //});
                 $(this).attr("data-placeholder", "Select Reasons");
-                $(this).data("placeholder", "Select Reasons").chosen({width:"100%"});
+                $(this).data("placeholder", "Select Reasons").chosen({ width: "100%" });
             });
         }).fail(function (err) {
             var message = "Please refresh the page to reload the data.";
@@ -306,7 +307,7 @@ window.app.projectSheet = (function ($) {
                 var commentWrapHeight = $('.form-details').height() - 75;
                 $('.comment-lists-wrapper').slimScroll({
                     color: '#ffffff',
-                    size:'14px',
+                    size: '14px',
                     height: '500px',
                     alwaysVisible: true
                 });
@@ -319,7 +320,7 @@ window.app.projectSheet = (function ($) {
                 //    DropdownAdapter: "AttachContainer"
                 //});
                 $(this).attr("data-placeholder", "Select Reasons");
-                $(this).data("placeholder", "Select Reasons").chosen({width:"100%"});
+                $(this).data("placeholder", "Select Reasons").chosen({ width: "100%" });
             });
 
             $('.page-sidebar').hide();
@@ -354,7 +355,7 @@ window.app.projectSheet = (function ($) {
             if (parseInt(getParameterByName("pageNumber")) == 1) {
                 defaultPage = 0;
             } else {
-                defaultPage = parseInt(getParameterByName("pageNumber")-1) * 10;
+                defaultPage = parseInt(getParameterByName("pageNumber") - 1) * 10;
             }
         }
         table = view.DataTable({
@@ -382,7 +383,7 @@ window.app.projectSheet = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        var button = '<a class="dropdown-item btnTruckModelEdit" href="/ProjectSheet/Edit/'+data +'" data-Id="' + data + '" title="Edit">Edit</a>';
+                        var button = '<a class="dropdown-item btnTruckModelEdit" href="/ProjectSheet/Edit/' + data + '" data-Id="' + data + '" title="Edit">Edit</a>';
                         button += '<a class=" dropdown-item btnViewDetails" data-Id="' + data + '" title="View Details">View Details</a>';
                         button += '<a class=" dropdown-item btnSync" data-Id="' + data + '" title="sync project">Sync</a>';
                         button += '<a class=" dropdown-item btnDel" data-Id="' + data + '" title="delete project">Delete</a>';
@@ -401,26 +402,26 @@ window.app.projectSheet = (function ($) {
                         return dd;
                     }
                 },
-                   {
-                       "mData": null,
-                       "aTargets": [1],
-                       "bSortable": false,
-                       "bSearchable": false,
-                       "mRender": function (data, type, full) {
+                {
+                    "mData": null,
+                    "aTargets": [1],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
 
-                           var disabled = "disabled";
-                           if (full.SequenceNumber > 0) {
-                               disabled = "";// full.IsScannedAlready == true ? "disabled" : "";
-                           }
+                        var disabled = "disabled";
+                        if (full.SequenceNumber > 0) {
+                            disabled = "";// full.IsScannedAlready == true ? "disabled" : "";
+                        }
 
-                           var checked = full.IsDisplayed == true ? "checked" : "";
-                           var dd = '<label class="switch">';
-                           dd += '<input class="scheduleProject" type="checkbox" data-id="' + full.Id + '"' + disabled + " " + checked + '>';
-                           dd += '<span></span>';
-                           dd += '</label>'
-                           return dd;
-                       }
-                   },
+                        var checked = full.IsDisplayed == true ? "checked" : "";
+                        var dd = '<label class="switch">';
+                        dd += '<input class="scheduleProject" type="checkbox" data-id="' + full.Id + '"' + disabled + " " + checked + '>';
+                        dd += '<span></span>';
+                        dd += '</label>'
+                        return dd;
+                    }
+                },
                 {
                     "mData": 'SequenceNumber',
                     "aTargets": [2],
@@ -439,128 +440,149 @@ window.app.projectSheet = (function ($) {
                     "bSortable": true,
                     "aTargets": [4]
                 },
-                 {
-                     "mData": 'PlannedSetDate',
-                     "bSearchable": false,
-                     "bSortable": true,
-                     "aTargets": [5]
-                 },
                 {
-                    "mData": 'ActualSetDate',
+                    "mData": null,
+                    "aTargets": [5],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+
+                        var checked = full.IsECO == true ? "checked" : "";
+                        var dd = '<label class="switch">';
+                        dd += '<input class="ecoProject" type="checkbox" data-id="' + full.Id + '"' + checked + '>';
+                        dd += '<span></span>';
+                        dd += '</label>'
+                        return dd;
+                    }
+                },
+                {
+                    "mData": 'PlannedSetDate',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [6]
                 },
-                 {
-                     "mData": 'PlannedOfflineDate',
-                     "aTargets": [7],
-                     "bSortable": true,
-                     "bSearchable": false
-                 },
+                {
+                    "mData": 'ActualSetDate',
+                    "bSearchable": false,
+                    "bSortable": true,
+                    "aTargets": [7]
+                },
+                {
+                    "mData": 'PlannedOfflineDate',
+                    "aTargets": [8],
+                    "bSortable": true,
+                    "bSearchable": false
+                },
                 {
                     "mData": 'ActualOfflineDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [8]
+                    "aTargets": [9]
                 },
                 {
                     "mData": 'ProductionCompleteDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [9]
+                    "aTargets": [10]
                 },
-                 {
-                     "mData": 'ProjectCloseDate',
-                     "bSearchable": false,
-                     "bSortable": true,
-                     "aTargets": [10]
-                 },
                 {
-                    "mData": 'PromiseDate',
+                    "mData": 'ProjectCloseDate',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [11]
                 },
-                 {
-                     "mData": 'TruckModel',
-                     "bSearchable": false,
-                     "bSortable": true,
-                     "aTargets": [12]
-                 },
                 {
-                    "mData": 'SOLDFS',
+                    "mData": 'PromiseDate',
+                    "bSearchable": false,
+                    "bSortable": true,
+                    "aTargets": [12]
+                },
+                {
+                    "mData": 'TruckModel',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [13]
                 },
-                 {
-                     "mData": 'EstimatedCost',
-                     "bSearchable": false,
-                     "bSortable": true,
-                     "aTargets": [14],
-                     "mRender": function (data, type, full) {
-                         var dd = "";
-                         if (data != null || data != undefined) {
-                             if (data.toString().indexOf('.') !== -1) {
-                                 var cost = data.toFixed(4).split('.');
-                                 dd = cost[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + cost[1];//;.toFixed(2);
-                             } else {
-                                 dd = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-                             }
-                         } else {
-                             dd = "";
-                         }
-                         return '$' + dd;
-                     }
-                 },
                 {
-                    "mData": 'ProductionOrdersStatus',
+                    "mData": 'SOLDFS',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [15]
+                    "aTargets": [14]
                 },
                 {
-                    "mData": 'JobCard',
+                    "mData": 'EstimatedCost',
+                    "bSearchable": false,
+                    "bSortable": true,
+                    "aTargets": [15],
+                    "mRender": function (data, type, full) {
+                        var dd = "";
+                        if (data != null || data != undefined) {
+                            if (data.toString().indexOf('.') !== -1) {
+                                var cost = data.toFixed(4).split('.');
+                                dd = cost[0].toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + cost[1];//;.toFixed(2);
+                            } else {
+                                dd = data.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            }
+                        } else {
+                            dd = "";
+                        }
+                        return '$' + dd;
+                    }
+                },
+                {
+                    "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [16]
                 },
                 {
-                    "mData": 'BarcodeNumber',
+                    "mData": 'JobCard',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [17]
                 },
                 {
-                    "mData": 'CurrentStation',
+                    "mData": 'BarcodeNumber',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [18]
                 },
                 {
-                    "mData": 'CurrentStationDate',
+                    "mData": 'CurrentStation',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [19]
                 },
                 {
-                    "mData": 'Notes',
+                    "mData": 'CurrentStationDate',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [20]
                 },
                 {
-                    "mData": 'MFGNotes',
+                    "mData": 'Notes',
                     "bSearchable": false,
                     "bSortable": true,
                     "aTargets": [21]
+                },
+                {
+                    "mData": 'MFGNotes',
+                    "bSearchable": false,
+                    "bSortable": true,
+                    "aTargets": [22]
+                },
+                {
+                    "mData": 'ECOComment',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [23]
                 }
             ],
             //"lengthMenu": [1,2,3,4,10, 25, 50],
             "fnDrawCallback": function (oSettings) {
                 $(oSettings.aoColumns[0].nTh).attr("class", "");
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
-                
+
             },
             "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                 $('.page-content').css('height', $('.page-container').height());
@@ -568,8 +590,8 @@ window.app.projectSheet = (function ($) {
             "initComplete": function () {
                 $('#table-list > thead > tr > th.sorting_desc').removeClass('sorting_desc');
                 $('.dataTable').wrap('<div class="dataTables_scroll" />');
-                
-            
+
+
             },
             "oLanguage": {
                 "sLengthMenu": "_MENU_ ",
@@ -589,7 +611,7 @@ window.app.projectSheet = (function ($) {
             //}
         });
 
-        
+
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
         table.on('search.dt', function () {
             var regex = /\<(.*?)/;
@@ -620,11 +642,11 @@ window.app.projectSheet = (function ($) {
         params.truckModelIds = $("#truckModel").val() != null ? $("#truckModel").val().join(',') : null;
         params.keyword = $("#keyword").val();
 
-        var pageInfo =parseInt($('#table-list_paginate li.active a').text()); //view.DataTable().page.info().page;
-        
+        var pageInfo = parseInt($('#table-list_paginate li.active a').text()); //view.DataTable().page.info().page;
+
         var id = $(this).attr('data-Id');
         var url = "/ProjectSheet/Edit/" + id;
-        if (pageInfo > 1 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword=="" && params.truckModelIds == null) {
+        if (pageInfo > 1 && params.dateType == "" && params.from == "" && params.to == "" && params.projectNo == "" && params.currentStationIds == null && params.keyword == "" && params.truckModelIds == null) {
             url = url + "?pageNumber=" + parseInt(pageInfo);
         }
         window.location.href = url;
@@ -645,12 +667,12 @@ window.app.projectSheet = (function ($) {
             dataType: "json"
         }).done(function (response) {
             $('#warning-box-del').removeClass('open');
-                if (response.success) {
-                    successBox(response.message);
+            if (response.success) {
+                successBox(response.message);
             } else {
                 errorBox(response.message);
-                }
-            
+            }
+
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             $('#warning-box-del').removeClass('open');
@@ -708,20 +730,20 @@ window.app.projectSheet = (function ($) {
         // model.push(obj);
         fnCheckIfProjectClosed(projectId).done(function (response) {
             if (response.success) {
-                warningBoxForSchedule("This project is already closed.Do you want to scheduled it Again ?");
+                warningBoxForSchedule("This project is already closed.Do you want to schedule it again ?");
                 $('#warning-box').data('entity', '');
                 $('#warning-box').data('entity', entity);
                 $('#warning-box').data('checked', previousValue);
             } else {
-                 fnSaveSchedule(entity,previousValue);
+                fnSaveSchedule(entity, previousValue);
             }
         }).fail(function (response) {
             errorBox(response.message);
             return
         });
-        
+
     },
-    fnSaveSchedule = function (entity,previousValue) {
+    fnSaveSchedule = function (entity, previousValue) {
         $.ajax({
             url: '/ProjectSheetSchedule/SaveSchedule',
             type: 'POST',
@@ -740,7 +762,7 @@ window.app.projectSheet = (function ($) {
                         return false;
                     }
                 });
-                
+
                 if (message.toLowerCase().indexOf("error") != -1) {
                     errorBox(message);
                 } else {
@@ -770,8 +792,8 @@ window.app.projectSheet = (function ($) {
 
     },
     fnCheckIfProjectClosed = function (projectId) {
-        
-      return  $.ajax({
+
+        return $.ajax({
             type: "GET",
             url: "/ProjectSheet/CheckIfProjectClosed?projectId=" + projectId
         });
@@ -810,49 +832,107 @@ window.app.projectSheet = (function ($) {
 
         // $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
     };
-    warningBoxForDelete = function (message,projectId) {
+    warningBoxForDelete = function (message, projectId) {
         $('#warning-box-del .mb-content').empty();
         $('#warning-box-del .mb-content').html(message);
         $('#warning-box-del').addClass('open');
 
         $('#warning-box-del .btn-Ok').attr("data-id", projectId);
     };
-transEndEventNames = {
-    'WebkitTransition': 'webkitTransitionEnd',
-    'MozTransition': 'transitionend',
-    'OTransition': 'oTransitionEnd',
-    'msTransition': 'MSTransitionEnd',
-    'transition': 'transitionend'
-},
-overlay = document.querySelector('#detail-projectSheet'),
-transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
-support = { transitions: Modernizr.csstransitions };
+    transEndEventNames = {
+        'WebkitTransition': 'webkitTransitionEnd',
+        'MozTransition': 'transitionend',
+        'OTransition': 'oTransitionEnd',
+        'msTransition': 'MSTransitionEnd',
+        'transition': 'transitionend'
+    },
+    overlay = document.querySelector('#detail-projectSheet'),
+    transEndEventName = transEndEventNames[Modernizr.prefixed('transition')],
+    support = { transitions: Modernizr.csstransitions };
 
-function toggleOverlay() {
-    if (classie.has(overlay, 'open')) {
-        classie.remove(overlay, 'open');
-        classie.add(overlay, 'close');
-        var onEndTransitionFn = function (ev) {
-            if (support.transitions) {
-                if (ev.propertyName !== 'visibility') return;
-                this.removeEventListener(transEndEventName, onEndTransitionFn);
+    fnEnableESQECO = function (entity, previousValue) {
+        $.ajax({
+            url: '/ProjectSheet/EnableESQECO',
+            type: 'POST',
+            data: JSON.stringify(entity),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            var message = "<p>" + response.message + "</p>";
+            if (response.success) {
+                successBox(message);
+            } else {
+                $('#table-list tbody .switch').find('input').each(function (index, elem) {
+                    if ($(elem).attr('data-id') == entity.ProjectSheetId) {
+                        $(elem).prop('checked', previousValue);
+                        return false;
+                    }
+                });
+
+                if (message.toLowerCase().indexOf("error") != -1) {
+                    errorBox(message);
+                } else {
+                    $('#loadingDiv').hide();
+                    warningBox(message);
+                }
             }
-            classie.remove(overlay, 'close');
-        };
-        if (support.transitions) {
-            overlay.addEventListener(transEndEventName, onEndTransitionFn);
+        }).fail(function (response) {
+            errorBox("<p>" + response.message + "</p>");
+        });
+    };
+
+    fnECOProject = function (e) {
+        var $this = $(this);
+        var projectSheetId = $this.attr('data-id');
+        var currentValue = $this.prop('checked');
+        var previousValue = currentValue ? false : true;//if current value is true then previous is false
+        var entity = {
+            Id: projectSheetId,
+            IsECO: currentValue
         }
-        else {
-            onEndTransitionFn();
+        // model.push(obj);
+        fnCheckIfProjectClosed(projectSheetId).done(function (response) {
+            if (response.success) {
+                warningBoxForSchedule("This project is already closed.Do you want to enable ESQ/ECO ?");
+                $('#warning-box').data('entity', '');
+                $('#warning-box').data('entity', entity);
+                $('#warning-box').data('checked', previousValue);
+            } else {
+                fnEnableESQECO(entity, previousValue);
+            }
+        }).fail(function (response) {
+            errorBox(response.message);
+            return;
+        });
+    };
+
+
+
+    function toggleOverlay() {
+        if (classie.has(overlay, 'open')) {
+            classie.remove(overlay, 'open');
+            classie.add(overlay, 'close');
+            var onEndTransitionFn = function (ev) {
+                if (support.transitions) {
+                    if (ev.propertyName !== 'visibility') return;
+                    this.removeEventListener(transEndEventName, onEndTransitionFn);
+                }
+                classie.remove(overlay, 'close');
+            };
+            if (support.transitions) {
+                overlay.addEventListener(transEndEventName, onEndTransitionFn);
+            }
+            else {
+                onEndTransitionFn();
+            }
+        }
+        else if (!classie.has(overlay, 'close')) {
+            classie.add(overlay, 'open');
         }
     }
-    else if (!classie.has(overlay, 'close')) {
-        classie.add(overlay, 'open');
-    }
-}
-return {
-    onDocumentReady: onDocumentReady,
-};
+    return {
+        onDocumentReady: onDocumentReady,
+    };
 }(jQuery));
 
 jQuery(app.projectSheet.onDocumentReady);
