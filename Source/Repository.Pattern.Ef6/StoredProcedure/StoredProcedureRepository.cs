@@ -325,5 +325,12 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+
+
+        public int DeleteMISImportProjectNumber(string projectNumber)
+        {
+            var dbContext = this._context as DbContext;
+            return dbContext.Database.ExecuteSqlCommand("exec Sp_DeleteProjectNumberFromMISImport @ProjectNumber", new SqlParameter("ProjectNumber", projectNumber));
+        }
     }
 }
