@@ -232,6 +232,10 @@
     <Compile Include="Migrations\201804230956543_Alter ProjectSheet Remove ECOComment Property.Designer.cs">
       <DependentUpon>201804230956543_Alter ProjectSheet Remove ECOComment Property.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804240450211_Alter Table ProjectSheet-Add EcoComment Property and Delete ProjectSheetESQECOComment Table.cs" />
+    <Compile Include="Migrations\201804240450211_Alter Table ProjectSheet-Add EcoComment Property and Delete ProjectSheetESQECOComment Table.Designer.cs">
+      <DependentUpon>201804240450211_Alter Table ProjectSheet-Add EcoComment Property and Delete ProjectSheetESQECOComment Table.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -383,6 +387,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804230956543_Alter ProjectSheet Remove ECOComment Property.resx">
       <DependentUpon>201804230956543_Alter ProjectSheet Remove ECOComment Property.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804240450211_Alter Table ProjectSheet-Add EcoComment Property and Delete ProjectSheetESQECOComment Table.resx">
+      <DependentUpon>201804240450211_Alter Table ProjectSheet-Add EcoComment Property and Delete ProjectSheetESQECOComment Table.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

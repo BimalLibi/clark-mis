@@ -121,7 +121,6 @@
     <Compile Include="Model\ECRStatus.cs" />
     <Compile Include="Model\MISImport.cs" />
     <Compile Include="Model\ProjectSheet.cs" />
-    <Compile Include="Model\ProjectSheetESQECOComment.cs" />
     <Compile Include="Model\ProjectSheetScanLogComment.cs">
       <SubType>Code</SubType>
     </Compile>
