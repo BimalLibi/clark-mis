@@ -3680,3 +3680,7 @@ button.swal2-cancel {
         font-size: 25px;
     }
 }
+
+#add-comment-form .form-col-3 {
+        margin: 0 0 15px;
+    }
