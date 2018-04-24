@@ -21,6 +21,8 @@ window.app.engineerProjectSheet = (function ($) {
     var projectNumber;
     var isSearchResult = false;
 
+    var $passcode = $(document).find('.passcode-wrapper #passcode');
+
     var onDocumentReady = function () {
         ajaxLoader();
 
@@ -80,10 +82,9 @@ window.app.engineerProjectSheet = (function ($) {
             changePage();
         });
 
-        var $passCode = $(document).find('.passcode-wrap #passcode');
-        $passCode.keypress(function (e) {
+        $passcode.keypress(function (e) {
             if (e.which === 13) {
-                var passcode = $passCode.val();
+                var passcode = $passcode.val();
                 fnValidatePassCode();
             }
         });
@@ -552,14 +553,14 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
     fnValidatePassCode = function () {
-        passcode = $(document).find('.passcode-wrap #passcode').val();
+        passcode = $passcode.val();
         if (passcode == "") {
             return;
         }
         $.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcode })
             .done(function (response) {
                 if (response.success) {
-                    $(document).find('.passcode-wrap #passcode').val("");
+                    $passcode.val("");
                     fnGetReasonsForComment();
                 } else {
                     console.log("Failure");

@@ -167,7 +167,8 @@ $j(function () {
 
     var dials = $j(".passcode-dials ol li");
     var index;
-    var number = $j(".passcode-input #passcode");
+    var number = $j(".keypad-wrapper #passcode");
+    var passcodeLength = $j("#passcodeLength").val();
     var total;
 
     dials.click(function () {
@@ -203,7 +204,10 @@ $j(function () {
         } else {
             //window.app.Scan.pageIdleInterval();
             var value = index + 1;
-            number.val(number.val() + value);
+            var dataLength = number.val().length;
+            if (dataLength < parseInt(passcodeLength)) {
+                number.val(number.val() + value);
+            }
 
         }
     });

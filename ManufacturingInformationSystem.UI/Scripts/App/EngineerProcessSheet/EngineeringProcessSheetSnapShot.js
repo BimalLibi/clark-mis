@@ -274,12 +274,12 @@
     Vue.component('project-stations', {
         props: ['projectstations'],
         template:
-            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span></span>'
+            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span><span></span><span></span></span>'
     });
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><input type="hidden" /><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
+        template: '<div><input type="hidden" /><span class="eco">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
     });
 
     Vue.component('clock', {

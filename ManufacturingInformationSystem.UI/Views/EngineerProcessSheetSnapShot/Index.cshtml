@@ -79,6 +79,7 @@
     </style>
 }
 
+<input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
 <div class="header-btn-wrapper">
     @if (isScanRedirectionAvailable)
     {
@@ -140,6 +141,12 @@
                     <!--
                     -->
                     <span>INSP</span>
+                    <!--
+                    -->
+                    <span>ADJ</span>
+                    <!--
+    -->
+                    <span>PI</span>
                     <!--
                     -->
                     <span>COMP</span>
@@ -210,13 +217,19 @@
                 <span class="status-head">
                     <span>SET</span>
                     <!--
-                    -->
+    -->
                     <span>OFF</span>
                     <!--
-                    -->
+    -->
                     <span>INSP</span>
                     <!--
-                    -->
+    -->
+                    <span>ADJ</span>
+                    <!--
+    -->
+                    <span>PI</span>
+                    <!--
+    -->
                     <span>COMP</span>
                 </span>
             </div>
@@ -288,13 +301,19 @@
                 <span class="status-head">
                     <span>SET</span>
                     <!--
-                    -->
+    -->
                     <span>OFF</span>
                     <!--
-                    -->
+    -->
                     <span>INSP</span>
                     <!--
-                    -->
+    -->
+                    <span>ADJ</span>
+                    <!--
+    -->
+                    <span>PI</span>
+                    <!--
+    -->
                     <span>COMP</span>
                 </span>
             </div>
@@ -382,13 +401,19 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-                        -->
+    -->
                         <span>OFF</span>
                         <!--
-                        -->
+    -->
                         <span>INSP</span>
                         <!--
-                        -->
+    -->
+                        <span>ADJ</span>
+                        <!--
+    -->
+                        <span>PI</span>
+                        <!--
+    -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -456,13 +481,19 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-                        -->
+    -->
                         <span>OFF</span>
                         <!--
-                        -->
+    -->
                         <span>INSP</span>
                         <!--
-                        -->
+    -->
+                        <span>ADJ</span>
+                        <!--
+    -->
+                        <span>PI</span>
+                        <!--
+    -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -531,13 +562,19 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-                        -->
+    -->
                         <span>OFF</span>
                         <!--
-                        -->
+    -->
                         <span>INSP</span>
                         <!--
-                        -->
+    -->
+                        <span>ADJ</span>
+                        <!--
+    -->
+                        <span>PI</span>
+                        <!--
+    -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -708,7 +745,46 @@
             <input type="hidden" id="projectSheetId" value="" />
             <div class="wrapper">
                 <div class="passcode-wrapper">
-                    <div class="passcode-wrap">
+                    <div class="content-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-7 col-md-6 passcode-overlay-title">
+                                <label for="passcode">Enter Passcode</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-5 col-md-6 form-group dialpad-passcode">
+                                <div class="dialpad compact">
+                                    <div class="keypad-wrapper">
+                                        <input type="password" class="form-control number" id="passcode" name="passcode" value="" />
+                                        <div class="passcode-dials">
+                                            <ol>
+                                                <li class="digits"><p><strong>1</strong></p></li>
+                                                <li class="digits"><p><strong>2</strong></p></li>
+                                                <li class="digits"><p><strong>3</strong></p></li>
+                                                <li class="digits"><p><strong>4</strong></p></li>
+                                                <li class="digits"><p><strong>5</strong></p></li>
+                                                <li class="digits"><p><strong>6</strong></p></li>
+                                                <li class="digits"><p><strong>7</strong></p></li>
+                                                <li class="digits"><p><strong>8</strong></p></li>
+                                                <li class="digits"><p><strong>9</strong></p></li>
+                                                <li class="digits"><p><strong>*</strong></p></li>
+                                                <li class="digits"><p><strong>0</strong></p></li>
+                                                <li class="digits"><p><strong>#</strong></p></li>
+                                                <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                                <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                                <li class="digits pad-action">
+                                                    <p>
+                                                        <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                            Done
+                                                        </sup>
+                                                    </p>
+                                                </li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="passcode-wrap">
                         <div class="content-box-1">
                             <label for="passcode" class="search-label1">Enter Passcode</label>
                             <div class="passcode-input">
@@ -746,7 +822,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>*@
                 </div>
             </div>
 

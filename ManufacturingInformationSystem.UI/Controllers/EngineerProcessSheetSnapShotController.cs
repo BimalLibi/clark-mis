@@ -69,6 +69,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 isScanPageButtonAvailable = true;
             }
             ViewBag.ScanButtonAvailable = isScanPageButtonAvailable;
+            ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
         public ActionResult GetVariantOptionsByProjectSheet(string projectSheetId)
@@ -116,11 +117,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
             //ViewBag.CommentReasonList = new SelectList(this._commonService.GetAllReason().ToList(), "Id", "Caption");
 
-            var id = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectNumber).Select(x => x.Id).FirstOrDefault();
 
-            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any() ? false : true;
+            var _projectSheet = _projectSheetService.GetAllProjectSheet().FirstOrDefault(x => x.ProjectNumber == projectNumber);
+
+            //var id = _projectSheetService.GetAllProjectSheet().Where(q => q.ProjectNumber == projectNumber).Select(x => x.Id).FirstOrDefault();
+
+            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == _projectSheet.Id).Any() ? false : true;
             //ViewBag.ScanLogsAndComment = projectSheetStationScanLog;
-            var _projectSheet = _projectSheetService.GetById(id);
+            //var _projectSheet = _projectSheetService.GetById(id);
             var scheduledDate = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(q => q.ProjectSheetId == _projectSheet.Id).Select(x => x.ScheduledDate == null ? "" : x.ScheduledDate.ToString()).FirstOrDefault();
             ViewBag.ScheduleDate = scheduledDate == null ? string.Empty : DateTime.Parse(scheduledDate).ToString("MM/dd/yyyy");
             return View("_Detail", _projectSheet);
