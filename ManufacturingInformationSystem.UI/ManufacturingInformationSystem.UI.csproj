@@ -241,6 +241,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helper\EventDispatcher.cs" />
     <Compile Include="Helper\ModuleAccess.cs" />
     <Compile Include="Helper\ValidateAjaxAttribute.cs" />
     <Compile Include="Helper\ViewToString.cs" />

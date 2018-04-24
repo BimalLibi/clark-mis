@@ -16,6 +16,9 @@ using Service.Pattern.Service;
 using Repository.Pattern.Infrastructure;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.Ef6.Repositories;
+using Repository.Infrastructure.Infrastructure;
+using Repository.Infrastructure;
+using ManufacturingInformationSystem.UI.Helper;
 
 namespace ManufacturingInformationSystem.UI.App_Start
 {
@@ -41,10 +44,42 @@ namespace ManufacturingInformationSystem.UI.App_Start
                .AsImplementedInterfaces().InstancePerLifetimeScope();
             builder.RegisterFilterProvider();
             builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerLifetimeScope();
+            
+            //var asm = typeof(RoleManagementService).Assembly;
+            //var handlerType = typeof(IDomainHandler<>);
+
+            //builder.RegisterAssemblyTypes(asm)
+            //    .AsClosedTypesOf(handlerType)
+            //    .InstancePerLifetimeScope();
+            //builder.RegisterType<Service.Pattern.Events.DeleteMISImportProjectEvent>().As<Service.Pattern.Events.DeleteMISImportProjectEvent>().InstancePerLifetimeScope();
+            //builder.RegisterType<Service.Pattern.EventHandler.DeleteMISImportProjectEventHandler>().As<IDomainHandler<Service.Pattern.Events.DeleteMISImportProjectEvent>>().InstancePerLifetimeScope();
+            builder.RegisterModule<EventModule>();           
             IContainer container = builder.Build();
+            RegisterServices();
             DependencyResolver.SetResolver(new AutofacDependencyResolver(container));
+
+            DomainEvent.Dispatcher = System.Web.Mvc.DependencyResolver.Current.GetService<IEventDispatcher>();
+        }
+
+        private static void RegisterServices()
+        {
+            //DomainEvent.Dispatcher = new EventDispatcher();            
         }
     }
+
+    public class EventModule : Autofac.Module
+    {
+        protected override void Load(ContainerBuilder builder)
+        {
+            builder.RegisterType<EventDispatcher>()
+                .As<IEventDispatcher>()
+                .InstancePerLifetimeScope();
+
+            var assembly = typeof(RoleManagementService).Assembly;
+            builder.RegisterAssemblyTypes(assembly).AsClosedTypesOf(typeof(IDomainHandler<>)).InstancePerLifetimeScope();
+        }
+    }
+
     public static class Bootstrapper1
     {
         public static IContainer container { get; set; }

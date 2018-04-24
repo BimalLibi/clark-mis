@@ -14,6 +14,7 @@ using Repository.Pattern.DataContext;
 using Repository.Pattern.Infrastructure;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.UnitOfWork;
+using Repository.Infrastructure;
 
 #endregion
 
@@ -137,7 +138,7 @@ namespace Repository.Pattern.Ef6
 
         public void BeginTransaction(IsolationLevel isolationLevel = IsolationLevel.Unspecified)
         {
-            _objectContext = ((IObjectContextAdapter) _dataContext).ObjectContext;
+            _objectContext = ((IObjectContextAdapter)_dataContext).ObjectContext;
             if (_objectContext.Connection.State != ConnectionState.Open)
             {
                 _objectContext.Connection.Open();
@@ -152,6 +153,10 @@ namespace Repository.Pattern.Ef6
             try
             {
                 _dataContext.SaveChanges();
+                foreach (var @event in this.Events)
+                {
+                    DomainEvent.Raise(@event);
+                }
                 _transaction.Commit();
                 return true;
             }
@@ -174,5 +179,26 @@ namespace Repository.Pattern.Ef6
         }
 
         #endregion
+
+
+        private readonly IDictionary<Type, Repository.Infrastructure.Infrastructure.IDomainEvent> _events = new Dictionary<Type, Repository.Infrastructure.Infrastructure.IDomainEvent>();
+
+
+        public void AddEvent(Repository.Infrastructure.Infrastructure.IDomainEvent @event)
+        {
+            _events[@event.GetType()] = @event;
+        }
+
+        public void ClearEvents()
+        {
+            _events.Clear();
+        }
+        public IEnumerable<Repository.Infrastructure.Infrastructure.IDomainEvent> Events
+        {
+            get
+            {
+                return _events.Values;
+            }
+        }
     }
 }

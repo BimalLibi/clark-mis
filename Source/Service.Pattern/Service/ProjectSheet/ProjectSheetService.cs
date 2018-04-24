@@ -17,6 +17,7 @@ using System.Data.Entity;
 using LinqToExcel;
 using System.Data.Entity.Validation;
 using Newtonsoft.Json;
+using Service.Pattern.Events;
 
 namespace Service.Pattern.Service
 {
@@ -525,7 +526,12 @@ namespace Service.Pattern.Service
                             }
                         }
                         _projectSheetRepository.Delete(id);
-                        this._storeProcedureRepository.DeleteMISImportProjectNumber(_projectNumber); 
+                        //this._storeProcedureRepository.DeleteMISImportProjectNumber(_projectNumber); 
+                        var deleteMISImportProjectEvent = new DeleteMISImportProjectEvent()
+                        {
+                            ProjectNumber = _projectNumber
+                        };
+                        _unitOfWork.AddEvent(deleteMISImportProjectEvent);
                         var __ = _unitOfWork.Commit();
                         if (__)
                         {
