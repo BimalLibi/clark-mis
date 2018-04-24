@@ -661,6 +661,15 @@ td.fixed-content {
     width: 100%;
 }
 
+.comment-section .eco-comment-wrapper {
+    height: 150px;
+}
+
+.comment-section .eco-comment-wrapper p {
+    padding-right: 15px;
+    text-align: justify;
+}
+
 .comment-section span {
     display: block;
     color: rgb(43, 61, 81);
