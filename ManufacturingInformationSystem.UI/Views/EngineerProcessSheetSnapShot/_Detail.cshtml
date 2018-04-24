@@ -181,8 +181,18 @@
     </div>
     <div class="col-xs-12 col-sm-12">
         <div class="comment-section fixed-height">
+            @if (Model.IsECO == true)
+            {
+                <div classs="eco-comment-section">
+                    <h5>ESQ/ECO Comments</h5>
+                    <div class="eco-comment-wrapper">
+                        <div class="form-group clearfix eco-comment">
+                            <p>@Model.ECOComment</p>
+                        </div>
+                    </div>
+                </div>
+            }
             @{ Html.RenderAction("ScanLogsAndComment", "EngineerProcessSheetSnapShot", new { projectSheetId = Model.Id }); }
-
         </div>
     </div>
 </div>

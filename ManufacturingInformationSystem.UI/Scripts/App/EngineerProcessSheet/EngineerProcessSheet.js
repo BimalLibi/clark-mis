@@ -109,6 +109,7 @@ window.app.engineerProjectSheet = (function ($) {
             $('.tbl-content').slimScroll({ destroy: true });
             $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({ destroy: true });
             $('#ProjectSheetForm .fixed-height').slimScroll({ destroy: true });
+            $('.eco-comment-wrapper').slimScroll({ destroy: true });
             $('.comment-lists-wrapper').slimScroll({ destroy: true });
 
             fnSlimScroll();
@@ -285,8 +286,18 @@ window.app.engineerProjectSheet = (function ($) {
             });
 
             $('.comment-section').css({ height: leftSectionHeight });
+            $('.eco-comment').slimScroll({
+                size: '20px',
+                color: '#000',
+                //height: '30px',
+                height: (leftSectionHeight - 320) + 'px',
+                width: '100%',
+                alwaysVisible: true,
+                touchScrollStep: touchScrollStep
+            });
+
             $('.comment-lists-wrapper').slimScroll({
-                size: '24px',
+                size: '20px',
                 color: '#ffffff',
                 height: (leftSectionHeight - 77) + 'px',
                 width: '100%',
