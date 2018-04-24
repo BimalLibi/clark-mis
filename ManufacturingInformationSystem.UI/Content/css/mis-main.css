@@ -2195,6 +2195,12 @@ figure.division1 {
     float: right;
 }
 
+@media (min-width:1330px) {
+    .status-group {
+        min-height: 20px;
+    }
+}
+
 .status-group span {
     width: 20%;
     margin: 0 5% 0 0;
