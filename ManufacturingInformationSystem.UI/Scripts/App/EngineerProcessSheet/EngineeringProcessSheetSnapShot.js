@@ -2,9 +2,9 @@
 (function () {
     var touchScrollStep = 1;
     var SCREEN_PAUSE_DURATION = 5000,
-    PAGE_TRANSITION_DURATION = 2000,
-    PROJECT_ITEM_ANIMATION_DURATION = 300,
-    PERCENTAGE_ANIMATION_DURATION = 3000;
+        PAGE_TRANSITION_DURATION = 2000,
+        PROJECT_ITEM_ANIMATION_DURATION = 300,
+        PERCENTAGE_ANIMATION_DURATION = 3000;
     var setGoals = [];//;loadSetGoals();
     var offlineGoals = [];//; loadOfflineGoals();
     var configs = {};
@@ -51,19 +51,19 @@
             //monthGoals = loadMonthGoals(mthOfflineGoals);
         },
         BlinkColor: function (valueForSignalr) {
-        for (var i = 0; i < colorBlink.length; i++) {
+            for (var i = 0; i < colorBlink.length; i++) {
 
-            for (var j = 0; j < valueForSignalr.length; j++) {
-                if (colorBlink[i].LocationId == valueForSignalr[j].LocationId) {
-                   // colorBlink.filter(function (el) { return el.LocationId == valueForSignalr.LocationId; })[0].Color = valueForSignalr.Color;
-                    colorBlink[i].Color = valueForSignalr[j].Color;
+                for (var j = 0; j < valueForSignalr.length; j++) {
+                    if (colorBlink[i].LocationId == valueForSignalr[j].LocationId) {
+                        // colorBlink.filter(function (el) { return el.LocationId == valueForSignalr.LocationId; })[0].Color = valueForSignalr.Color;
+                        colorBlink[i].Color = valueForSignalr[j].Color;
 
+                    }
                 }
             }
+            //loadAllGoals();
+            ////console.log(colorBlink);
         }
-        //loadAllGoals();
-        ////console.log(colorBlink);
-    }
 
     });
     $.connection.hub.logging = true;
@@ -130,8 +130,8 @@
     }
 
 
-    var color="status-orange"
-    $(document).on('click','#test', function (e) {
+    var color = "status-orange"
+    $(document).on('click', '#test', function (e) {
         e.preventDefault();
         if (color == "status-orange") {
             color = "status-red";
@@ -142,16 +142,16 @@
         //alert('a');
         var objForTest = {
             classLine: "class3line",
-            currentStation:"Completion Station",
+            currentStation: "Completion Station",
             model: "HWX30",
             name: "class3line",
             plannedDate: "05/22/2017",
             projectNumber: "137003",
             sequenceNumber: 5,
             stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "NoAction" },
-                { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
-                { color: "", name: "QA Station", orderNumber: 300, status: "NoAction" },
-                { color: "", name: "Completion Station", orderNumber: 400, status: "NoAction" }
+            { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
+            { color: "", name: "QA Station", orderNumber: 300, status: "NoAction" },
+            { color: "", name: "Completion Station", orderNumber: 400, status: "NoAction" }
             ]
         };
 
@@ -160,10 +160,10 @@
 
         renderSetGoalsElement();
         renderOfflineGoalsElement();
-       
+
     });
 
-    function LogBroadCast(from, type,projectNumber) {
+    function LogBroadCast(from, type, projectNumber) {
         $.ajax({
             type: "POST",
             url: "/LogBroadCast/AddLog",
@@ -176,9 +176,12 @@
         var windowWidth = $(window).width();
         $('.list-container').slimScroll({ destroy: true });
 
-        var _height = '275px';
+        var _height = '314px';
+        if (windowWidth >= 1400) {
+            _height = "405px"
+        }
         if (windowWidth >= 1920) {
-            _height = "420px"
+            _height = "546px"
         }
         setTimeout(function () {
             $('.list-container').slimScroll({
@@ -203,49 +206,52 @@
     //        $('#planned-offline-goals').show();
     //    }
 
-        
+
     //});
 
     $(document).on('click', "#btn-click", function () {
-        
+
         colorBlink[1].Color = "blinkRed";
         //console.log(colorBlink[1].Color);
     });
     var loadAllGoals = function () {
         return $.when(
-                        getPlannedSetGoals(),
-                        getPlannedOfflineGoals(),
-                         GetAllProcessStage(),
-                         GetConfigurations(),
-                         getColorForBlink()
-                    ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp,colorBlinkLoc) {
-                        if (setGoalsResp[0].success) {
-                            setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
-                        }
-                        if (offlineGoalsResp[0].success) {
-                            offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
-                        }
+            getPlannedSetGoals(),
+            getPlannedOfflineGoals(),
+            GetAllProcessStage(),
+            GetConfigurations(),
+            getColorForBlink()
+        ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp, colorBlinkLoc) {
+            if (setGoalsResp[0].success) {
+                setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
+            }
+            if (offlineGoalsResp[0].success) {
+                offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
+            }
 
-                        configs = configsResp[0].data;
-                        processStages = processStageResp[0].data;
-                        colorBlink = colorBlinkLoc[0].aaData;
-                        //console.log(colorBlink);
-                        var windowWidth = $(window).width();
-                        var _height = '275px';
-                        if (windowWidth >= 1920) {
-                            _height="420px"
-                        }
-                        setTimeout(function () {                        
-                            $('.list-container').slimScroll({
-                                size: '14px',
-                                width: '100%',
-                                //color: '#ffffff',
-                                height: _height,
-                                alwaysVisible: true,
-                                touchScrollStep: touchScrollStep
-                            });
-                        })
-                    });
+            configs = configsResp[0].data;
+            processStages = processStageResp[0].data;
+            colorBlink = colorBlinkLoc[0].aaData;
+            //console.log(colorBlink);
+            var windowWidth = $(window).width();
+            var _height = '314px';
+            if (windowWidth >= 1400) {
+                _height = "405px"
+            }
+            if (windowWidth >= 1920) {
+                _height = "546px"
+            }
+            setTimeout(function () {
+                $('.list-container').slimScroll({
+                    size: '14px',
+                    width: '100%',
+                    //color: '#ffffff',
+                    height: _height,
+                    alwaysVisible: true,
+                    touchScrollStep: touchScrollStep
+                });
+            })
+        });
     }
     var organize = function (xs, key) {
         return xs.reduce(function (rv, x) {
@@ -279,7 +285,7 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><input type="hidden" /><span class="eco">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
+        template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
     });
 
     Vue.component('clock', {
@@ -305,35 +311,35 @@
         template: '<h2 class="list-title" v-bind:class="blinkitem.Color">High Volume Line</h2>'
     });
 
-   /* function refreshAt(hours, minutes, seconds) {
-        var now = new Date();
-        var then = new Date();
-        if (now.getHours() < 12) {
-            if (now.getHours() > hours ||
-               (now.getHours() == hours && now.getMinutes() > minutes) ||
-                now.getHours() == hours && now.getMinutes() == minutes && now.getSeconds() >= seconds) {
-                then.setDate(now.getDate() + 1);
-            }
-            then.setHours(hours);
-            then.setMinutes(minutes);
-            then.setSeconds(seconds);
-
-            var timeout = (then.getTime() - now.getTime());
-            setTimeout(function () {
-                window.location.reload(true);
-            }, timeout);
-        }
-    }
-
-    refreshAt(1, 0, 0);
-    refreshAt(6, 0, 0);*/
+    /* function refreshAt(hours, minutes, seconds) {
+         var now = new Date();
+         var then = new Date();
+         if (now.getHours() < 12) {
+             if (now.getHours() > hours ||
+                (now.getHours() == hours && now.getMinutes() > minutes) ||
+                 now.getHours() == hours && now.getMinutes() == minutes && now.getSeconds() >= seconds) {
+                 then.setDate(now.getDate() + 1);
+             }
+             then.setHours(hours);
+             then.setMinutes(minutes);
+             then.setSeconds(seconds);
+ 
+             var timeout = (then.getTime() - now.getTime());
+             setTimeout(function () {
+                 window.location.reload(true);
+             }, timeout);
+         }
+     }
+ 
+     refreshAt(1, 0, 0);
+     refreshAt(6, 0, 0);*/
 
     setInterval(function () {
         var now = new Date();
         if (now.getHours() < 12) {
             if ((now.getHours() == 1 && now.getMinutes() == 0 && now.getSeconds() == 0)
                 //|| (now.getHours() == 2 && now.getMinutes() == 35 && now.getSeconds() == 0)
-                ) {
+            ) {
                 var timeOut = (Math.floor(Math.random() * 60) + 1) * 60 * 1000;
                 setTimeout(function () {
                     window.location.reload(true);
@@ -349,7 +355,7 @@
         }
     }, 1000);
 
-    function createVueInstance(el, goalsSource, station,blinkColor) {
+    function createVueInstance(el, goalsSource, station, blinkColor) {
         //console.log("gs" + goalsSource);
         //console.log(goalsSource);
         var app = new Vue({
@@ -361,7 +367,7 @@
                     class3lineDataSource: []
                 },
                 goals: goalsSource,
-                bColor:colorBlink,
+                bColor: colorBlink,
                 achievedGoals: {
                     hvline: {
                         total: CalculateTotalGoals("hvline", station),
@@ -412,26 +418,26 @@
                     }
                 },
                 hvlineGoals: function () {
-                   var arr= this.goals.filter(function (el) {
+                    var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "hvline";
-                   });
-                  
-                   arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
-                   return arr;
+                    });
+
+                    arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
+                    return arr;
                 },
 
                 blink: function () {
-                   
+
                     var arr = this.bColor.filter(function (el) {
                         return el;
                     });
-                   
-                    
+
+
                     arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                     //console.log("arr"+arr);
                     //console.log(arr);
-                        return arr;
-                    },
+                    return arr;
+                },
                 lvlineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "lvline";
@@ -439,7 +445,7 @@
                     return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                 },
                 class3lineGoals: function () {
-                    var arr= this.goals.filter(function (el) {
+                    var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "class3line";
                     });
                     return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
@@ -457,11 +463,11 @@
             methods: {
                 organize: organize,
                 refreshRunRate: function (_obj) {
-                        
+
                     //console.log(_obj)
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
-                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));                  
+                    _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
                     return;
                 }
             },
@@ -508,7 +514,7 @@
     //            hv: colorBlink.filter(function (el) { return el.Location == 'High Volume'; })[0],
     //            lv: colorBlink.filter(function (el) { return el.Location == 'Low Volume'; })[0],
     //            cl3: colorBlink.filter(function (el) { return el.Location == 'Class 3'; })[0]
-              
+
     //        }
     //    }
     //})
@@ -522,7 +528,7 @@
         var pageSize = 6;
         if (arr.length < 4) {
             var maxDummyData = pageSize - arr.length;
-            for (var i = 0; i < maxDummyData ; i++) {
+            for (var i = 0; i < maxDummyData; i++) {
                 arr.push({
                     name: "",
                     classLine: "",
@@ -571,15 +577,15 @@
             animationFrame = requestAnimationFrame(animate);
         }
         new TWEEN.Tween({ tweeningNumber: oldValue })
-          .easing(TWEEN.Easing.Quadratic.Out)
-          .to({ tweeningNumber: newValue }, animationDuration)
-          .onUpdate(function () {
-              vm[animatedProperty] = this.tweeningNumber.toFixed(0);
-          })
-          .onComplete(function () {
-              cancelAnimationFrame(animationFrame);
-          })
-          .start()
+            .easing(TWEEN.Easing.Quadratic.Out)
+            .to({ tweeningNumber: newValue }, animationDuration)
+            .onUpdate(function () {
+                vm[animatedProperty] = this.tweeningNumber.toFixed(0);
+            })
+            .onComplete(function () {
+                cancelAnimationFrame(animationFrame);
+            })
+            .start()
         animationFrame = requestAnimationFrame(animate);
     }
 
@@ -658,8 +664,8 @@
 
         arr.filter(function (el) {
             if (el["classLine"] === assemblyline) {
-                if(station == "Set Station"){
-                    if(el.actualSetDate == null) {
+                if (station == "Set Station") {
+                    if (el.actualSetDate == null) {
                         totalGoals++;
                     } else if (el.isDisplayed && el.actualSetDate != null) {
                         if (el.actualSetDate == getFormattedDate(new Date())) {
@@ -667,7 +673,7 @@
                         }
                     }
                 } else {
-                    if(el.actualSetDate == null) {
+                    if (el.actualSetDate == null) {
                         totalGoals++;
                     } else if (el.isDisplayed && el.actualSetDate != null) {
                         if (el.actualSetDate == getFormattedDate(new Date())) {
@@ -714,11 +720,11 @@
 
         arr.filter(function (el) {
             if (el["classLine"] === assemblyline) {
-                if(station == "Set Station"){
+                if (station == "Set Station") {
                     if (el.isDisplayed && el.actualSetDate != null) {
 
                         if (el.actualSetDate == getFormattedDate(new Date())) {
-                            achievedGoals ++;
+                            achievedGoals++;
                         }
                     }
                 } else {
@@ -758,7 +764,7 @@
     function renderSetGoalsElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
-        var setGoalsLocal = setGoals.sortBy('sequenceNumber', 0,parseInt);//.sortBy('plannedDate', 1);
+        var setGoalsLocal = setGoals.sortBy('sequenceNumber', 0, parseInt);//.sortBy('plannedDate', 1);
         totalPages = setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" }).length;
 
         if (setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" }).length > totalPages) {
@@ -994,12 +1000,12 @@
 
         loadAllGoals().then(function () {
             setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station", colorBlink);
-            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station",colorBlink);
+            offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station", colorBlink);
 
 
             initializeLineDataSource(setGoalsApp, pageSize);
             initializeLineDataSource(offlineGoalsApp, pageSize);
-            
+
             setInterval(function () {
                 setGoalsApp.$options.methods.refreshRunRate(setGoalsApp);
                 offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
