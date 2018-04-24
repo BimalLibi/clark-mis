@@ -294,7 +294,17 @@
                                 @Html.ValidationMessageFor(model => model.MFGNotes, "", new { @class = "text-danger" })
                             </div>
                         </div>
-                      
+
+                        @if (Model.IsECO == true)
+                        {
+                            <div class="col-xs-12 col-sm-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ECOComment, "ESQ/ECO Comment", new { @class = "" })
+                                    @Html.TextAreaFor(model => model.ECOComment, new { @class = "form-control", @rows = "7" })
+                                </div>
+                            </div>
+                        }
+                        
 
                     </div>
                     @*<div class="row">

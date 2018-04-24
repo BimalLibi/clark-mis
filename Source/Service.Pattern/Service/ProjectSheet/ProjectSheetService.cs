@@ -414,6 +414,7 @@ namespace Service.Pattern.Service
                     }
                     model.Notes = entity.Notes;
                     model.MFGNotes = entity.MFGNotes;
+                    model.ECOComment = entity.ECOComment;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
                     model.ModifiedDate = DateTime.Now;
 
