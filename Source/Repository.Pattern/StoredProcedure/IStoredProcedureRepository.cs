@@ -23,5 +23,6 @@ namespace Repository.Pattern.Repositories
         List<ProjectGoals> GetProjectSetAndOfflineGoals();
         List<MISImportDTO> ImportProjectFromBAAN(List<string> projectNumberList);
         List<AndOnReportDTO> GetReprtData(DateTime fromDate, DateTime toDate);
+        int DeleteMISImportProjectNumber(string projectNumber);
     }
 }

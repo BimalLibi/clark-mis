@@ -525,6 +525,7 @@ namespace Service.Pattern.Service
                             }
                         }
                         _projectSheetRepository.Delete(id);
+                        this._storeProcedureRepository.DeleteMISImportProjectNumber(_projectNumber); 
                         var __ = _unitOfWork.Commit();
                         if (__)
                         {
