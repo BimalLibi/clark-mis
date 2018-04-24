@@ -20,6 +20,7 @@ using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml;
 using System.Globalization;
 using ManufacturingInformationSystem.UI.HubCollection;
+using Newtonsoft.Json;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -838,10 +839,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = new ValidationDTO();
             try
             {
-                //var entity = _projectSheetService.GetById(model.Id);
-                //entity.IsECO = model.IsECO;
                 result = _projectSheetService.SaveESQECO(model);
-                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                if(result.Output)
+                {
+                    var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+                    var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                    var plannedSetGoals = _data.plannedSetGoals;
+                    var plannedOfflineGoals = _data.plannedOfflineGoals;
+                    notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+                
             }
             catch (Exception ex)
             {
