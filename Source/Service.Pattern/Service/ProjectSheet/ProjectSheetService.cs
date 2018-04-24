@@ -461,16 +461,14 @@ namespace Service.Pattern.Service
                 result.Output = _unitOfWork.Commit();
                 if (result.Output)
                 {
+                    var data = this.GetGoalsByIds(ids);
+                    result.Data = JsonConvert.SerializeObject(data);
                     if (entity.IsECO == true)
                     {
-                        var data = this.GetGoalsByIds(ids);
-                        result.Data = JsonConvert.SerializeObject(data);
                         message = "ESQ/ECO enabled successfully.";
                     }
                     else
                     {
-                        var data = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == entity.Id);
-                        result.Data = data.ProjectNumber;
                         message = "ESQ/ECO disabled successfully.";
                     }
 
