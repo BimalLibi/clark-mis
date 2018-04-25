@@ -193,7 +193,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (sortColumnIndex == 2)//sequence number
             {
-                Expression<Func<ProjectSheet,int>> orderingFunction = (c =>c.SequenceNumber);
+                Expression<Func<ProjectSheet, int>> orderingFunction = (c => c.SequenceNumber);
                 if (sortDirection == "asc")
                 {
                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
@@ -316,7 +316,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else if (sortColumnIndex == 14)
             {
-                Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.SOLDFS);
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.SOLDFS);
                 if (sortDirection == "asc")
                 {
                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
@@ -364,7 +364,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else if (sortColumnIndex == 18)
             {
-                Expression<Func<ProjectSheet,string>> orderingFunction = (c => c.BarcodeNumber);
+                Expression<Func<ProjectSheet, string>> orderingFunction = (c => c.BarcodeNumber);
                 if (sortDirection == "asc")
                 {
                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
@@ -388,7 +388,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else if (sortColumnIndex == 20)
             {
-                Expression<Func<ProjectSheet,DateTime?>> orderingFunction = (c => c.CurrentStationDate);
+                Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c => c.CurrentStationDate);
                 if (sortDirection == "asc")
                 {
                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction);
@@ -428,10 +428,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Expression<Func<ProjectSheet, DateTime?>> orderingFunction = (c =>
                     sortColumnIndex == 5 ? c.PlannedSetDate : c.PlannedSetDate
                     );
-                
+
                 if (sortDirection == "asc")
                 {
-                   // filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
+                    // filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
                     //filteredProjectSheetList = filteredProjectSheetList.OrderBy(x=>x.PlannedSetDate !=null).ThenBy(x => x.ActualSetDate ?? DateTime.MinValue);
 
                     filteredProjectSheetList = filteredProjectSheetList.OrderBy(x => x.ActualSetDate ?? DateTime.MinValue)
@@ -440,14 +440,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                   // filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
-                   // filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenByDescending(x => x.ActualSetDate ?? DateTime.MinValue);
+                    // filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.PlannedSetDate != null && x.ActualSetDate == null).ThenBy(x => x.PlannedSetDate != null && x.ActualSetDate != null);
+                    // filteredProjectSheetList = filteredProjectSheetList.OrderBy(orderingFunction).ThenByDescending(x => x.ActualSetDate ?? DateTime.MinValue);
 
 
                     filteredProjectSheetList = filteredProjectSheetList.OrderByDescending(x => x.ActualSetDate ?? DateTime.MaxValue)
                                                                        .ThenByDescending(x => x.PlannedSetDate == null)
                                                                        .ThenByDescending(x => x.PlannedSetDate);
-                                                                       
+
 
                 }
             }
@@ -521,7 +521,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 if (_projectSheetService.IsProjectClosed(projectId))
                 {
-                    return Json(new { success = true},JsonRequestBehavior.AllowGet);
+                    return Json(new { success = true }, JsonRequestBehavior.AllowGet);
                 }
                 return Json(new { success = false }, JsonRequestBehavior.AllowGet);
             }
@@ -534,7 +534,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public ActionResult Edit(Guid Id)
         {
-            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().Where(x=>x.IsActive==true).ToList(), "Id", "Caption");
+            ViewBag.TruckModelList = new SelectList(this._truckModelService.GetAllTruckModel().Where(x => x.IsActive == true).ToList(), "Id", "Caption");
             ViewBag.StationList = new SelectList(this._stationService.GetAllStation().Where(x => x.IsActive == true).ToList(), "Id", "Caption");
             ViewBag.ProductionOrdersStation = new SelectList(this._commonService.GetAllProductionOrderStatus().ToList(), "Id", "Caption");
             ViewBag.JobCard = new SelectList(this._commonService.GetAllJobCard().ToList(), "Id", "Caption");
@@ -644,9 +644,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                    var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                    //var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                     var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Name).FirstOrDefault();
-                    var query = _projectSheetService.GetAllProjectSheet().Where(q => q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == truckCategory).Select(y => y.SequenceNumber);
+                    //var query = _projectSheetService.GetAllProjectSheet().Where(q => q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == truckCategory).Select(y => y.SequenceNumber);
+                    var query = _projectSheetService.GetAllProjectSheet().Where(q => q.Id != id && q.TruckModel.TruckModelCategory.Name == truckCategory).Select(y => y.SequenceNumber);
                     int seqNumber = query.Any() ? query.Max() + 1 : 1;
                     var model = new SequenceNumberDTO
                     {
@@ -664,44 +665,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult SetSequence(Guid id, int sequence)
         {
-            if (_sequenceMigrationService.CheckSequenceMigrationExist())
+            //if (_sequenceMigrationService.CheckSequenceMigrationExist())
+            //{
+            if (sequence == 0)
             {
-                if (sequence == 0)
-                {
-                    var _project = _projectSheetService.GetById(id);
-                    var isProjectSet = _project.ActualSetDate;
-                    if (isProjectSet == null)
-                    {
-                        var obj = _projectSheetService.SetSequenceOrder(id, sequence);
-                        if (obj)
-                        {
-                            //, processStageId);
-                            // result.Data = data.ProjectNumber;
-                            var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                            notificationService.broadcastProjectUnScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals);
-                            notificationService.broadcastProjectUnScheduled("Offline Station", _project.ProjectNumber, monthlyOfflineGoals);
-                            return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                        }
-                        else
-                        {
-                            return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                        }
-                    }
-                    else
-                    {
-                        return Json(new { success = false, message = "Cannot reset sequence number. Project already scanned at different station" }, JsonRequestBehavior.AllowGet);
-                    }
-                    //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
-                }
-
-                var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-                var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
-                var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
-                if (data.Count == 0)
+                var _project = _projectSheetService.GetById(id);
+                var isProjectSet = _project.ActualSetDate;
+                if (isProjectSet == null)
                 {
                     var obj = _projectSheetService.SetSequenceOrder(id, sequence);
                     if (obj)
                     {
+                        //, processStageId);
+                        // result.Data = data.ProjectNumber;
+                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                        notificationService.broadcastProjectUnScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals);
+                        notificationService.broadcastProjectUnScheduled("Offline Station", _project.ProjectNumber, monthlyOfflineGoals);
                         return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
                     }
                     else
@@ -711,13 +690,36 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                    return Json(new { success = false, message = "Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, message = "Cannot reset sequence number. Project already scanned at different station" }, JsonRequestBehavior.AllowGet);
+                }
+                //return Json(new { success = false, message = "Invalid Sequence Number." }, JsonRequestBehavior.AllowGet);
+            }
+
+            //var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+            var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
+            //var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
+            var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
+            if (data.Count == 0)
+            {
+                var obj = _projectSheetService.SetSequenceOrder(id, sequence);
+                if (obj)
+                {
+                    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
                 }
             }
             else
             {
-                return Json(new { success = false, message = "Sequence Migration has not applied for current year." }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Selected Sequence Number is in use." }, JsonRequestBehavior.AllowGet);
             }
+            //}
+            //else
+            //{
+            //    return Json(new { success = false, message = "Sequence Migration has not applied for current year." }, JsonRequestBehavior.AllowGet);
+            //}
 
             #region auto generated sequence number logic
 
@@ -807,7 +809,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        
+
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult SyncProjectSheet(Guid projectId)
         {
@@ -838,7 +840,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 notificationService.broadcastProjectUnScheduled("Set Station", _delproject.Data, monthlyOfflineGoals);
                 notificationService.broadcastProjectUnScheduled("Offline Station", _delproject.Data, monthlyOfflineGoals);
             }
-            return Json(new {success=_delproject.Output,message=_delproject.Message }, JsonRequestBehavior.AllowGet);
+            return Json(new { success = _delproject.Output, message = _delproject.Message }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
@@ -849,7 +851,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 result = _projectSheetService.SaveESQECO(model);
-                if(result.Output)
+                if (result.Output)
                 {
                     var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
                     var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
@@ -862,7 +864,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -901,7 +903,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
-        
+
 
 
         #region Details
@@ -1275,7 +1277,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
 
-            var projectSheet =_projectSheetService.GetProjectsFromMISImport();
+            var projectSheet = _projectSheetService.GetProjectsFromMISImport();
             IQueryable<MISImport> filteredProjectSheetList = projectSheet;
 
             if (fromDate != null)
@@ -1492,12 +1494,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     // Setting up columns for Custom Width
                     Columns columns = new Columns(
                         new Column
-                            {
-                                Min = 4,//column start index
-                                Max = 4,//column end index
-                                Width = 25,
-                                CustomWidth = true
-                            },
+                        {
+                            Min = 4,//column start index
+                            Max = 4,//column end index
+                            Width = 25,
+                            CustomWidth = true
+                        },
                             new Column
                             {
                                 Min = 5,//column start index
@@ -1805,24 +1807,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (dataType == CellValues.Date)
             {
-              /*  if (!string.IsNullOrEmpty(value))
-                {
-                    return new Cell()
-                    {
-                        CellValue = new CellValue(DateTime.Parse(value).ToString("s")),
-                        DataType = new EnumValue<CellValues>(CellValues.Date),
-                        StyleIndex = 1
-                    };
-                }
-                else
-                {
-                    return new Cell()
-                    {
-                        CellValue = new CellValue(""),
-                        DataType = new EnumValue<CellValues>(CellValues.String),
-                        StyleIndex = 0
-                    };
-                }*/
+                /*  if (!string.IsNullOrEmpty(value))
+                  {
+                      return new Cell()
+                      {
+                          CellValue = new CellValue(DateTime.Parse(value).ToString("s")),
+                          DataType = new EnumValue<CellValues>(CellValues.Date),
+                          StyleIndex = 1
+                      };
+                  }
+                  else
+                  {
+                      return new Cell()
+                      {
+                          CellValue = new CellValue(""),
+                          DataType = new EnumValue<CellValues>(CellValues.String),
+                          StyleIndex = 0
+                      };
+                  }*/
 
                 return new Cell()
                 {
@@ -1830,13 +1832,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     DataType = new EnumValue<CellValues>(CellValues.Date),
                     StyleIndex = 1
                 };
-                
+
             }
             return new Cell()
             {
                 CellValue = new CellValue(value),
                 DataType = new EnumValue<CellValues>(dataType),
-                StyleIndex=0
+                StyleIndex = 0
             };
         }
 

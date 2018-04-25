@@ -65,9 +65,14 @@ namespace Service.Pattern.Service
                 var loggedInUser = _authenticationHelper.LoggedInUserID;
                 var _lastStage = _processStageRepo.GetAllQueryable().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
 
+                var closedProjects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId == _lastStage.Id && q.SequenceNumber != 0).ToList();
                 var hvProjects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "hvline" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
                 var lvProjects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "lvline" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
                 var class3Projects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "class3line" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
+
+                //var hvProjects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "hvline" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
+                //var lvProjects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "lvline" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
+                //var class3Projects = _projectSheetRepository.GetAllQueryable().Where(q => q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Name == "class3line" && q.SequenceNumber != 0).OrderBy(q => q.SequenceNumber).ToList();
 
                 int seqNum = 0;
                 foreach(var item in hvProjects)
@@ -105,6 +110,16 @@ namespace Service.Pattern.Service
                     class3Project.ModifiedBy = loggedInUser;
 
                     _projectSheetRepository.Update(class3Project);
+                }
+
+                foreach (var item in closedProjects)
+                {
+                    var closedProject = item;
+                    closedProject.SequenceNumber = 0;
+                    closedProject.ModifiedDate = DateTime.Now;
+                    closedProject.ModifiedBy = loggedInUser;
+
+                    _projectSheetRepository.Update(closedProject);
                 }
 
                 _sequenceMigrationRepo.Insert(model);

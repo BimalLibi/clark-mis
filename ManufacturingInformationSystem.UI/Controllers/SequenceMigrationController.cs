@@ -28,30 +28,47 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._sequenceMigrationService = sequenceMigrationService;
         }
 
+        public ActionResult ConfirmResequence()
+        {
+            return View();
+        }
+
         public ActionResult Resequence()
         {
             var result = new ValidationDTO();
-            if(!_sequenceMigrationService.CheckSequenceMigrationExist())
+            var model = new SequenceMigration
             {
-                var model = new SequenceMigration
-                {
-                    Id = Guid.NewGuid(),
-                    MigrationDoneBy = this._authenticationHelper.LoggedInUserID,
-                    MigrationDoneDate = DateTime.Now,
-                    MigrationForYear = DateTime.Now.Date
-                };
-                result = _sequenceMigrationService.Resequence(model);
-                return View(result);
-                //return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
-            } 
-            else
-            {
-                result.Output = false;
-                result.Message = "Sequence Migration has already been applied for current year.";
-                return View(result);
-                //return Json(new { success = false, message = "Sequence Migration has already been applied for current year." }, JsonRequestBehavior.AllowGet);
-            }
+                Id = Guid.NewGuid(),
+                MigrationDoneBy = this._authenticationHelper.LoggedInUserID,
+                MigrationDoneDate = DateTime.Now,
+                MigrationForYear = DateTime.Now.Date
+            };
+            result = _sequenceMigrationService.Resequence(model);
+            return View(result);
+
+            #region Sequence Migration Check for Current Year
+            //if(!_sequenceMigrationService.CheckSequenceMigrationExist())
+            //{
+            //    var model = new SequenceMigration
+            //    {
+            //        Id = Guid.NewGuid(),
+            //        MigrationDoneBy = this._authenticationHelper.LoggedInUserID,
+            //        MigrationDoneDate = DateTime.Now,
+            //        MigrationForYear = DateTime.Now.Date
+            //    };
+            //    result = _sequenceMigrationService.Resequence(model);
+            //    return View(result);
+            //    //return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            //} 
+            //else
+            //{
+            //    result.Output = false;
+            //    result.Message = "Sequence Migration has already been applied for current year.";
+            //    return View(result);
+            //    //return Json(new { success = false, message = "Sequence Migration has already been applied for current year." }, JsonRequestBehavior.AllowGet);
+            //}
+            #endregion Sequence Migration Check for Current Year
         }
 
-	}
+    }
 }

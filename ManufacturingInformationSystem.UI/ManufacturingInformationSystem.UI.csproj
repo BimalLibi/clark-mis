@@ -2458,6 +2458,7 @@
     <Content Include="Views\SequenceMigration\Resequence.cshtml" />
     <Content Include="Views\EngineerProcessSheetSnapShot\AddCommentView.cshtml" />
     <Content Include="Views\EngineerProcessSheetSnapShot\_EQSECOComment.cshtml" />
+    <Content Include="Views\SequenceMigration\ConfirmResequence.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
