@@ -23,20 +23,27 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly ITruckModelService _truckModelService;
         private readonly ITruckModelCategoryService _truckMCService;
+        private readonly ICommonService _commonService;
+
         public TruckModelController(IAuthenticationHelper authenticationHelper,
             ITruckModelService truckModelService,
-            ITruckModelCategoryService truckMCService)
+            ITruckModelCategoryService truckMCService,
+            ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
             _truckModelService = truckModelService;
             _truckMCService = truckMCService;
+            _commonService = commonService;
         }
         //
         // GET: /Truck Model/
         [CustomAuthorize(Module = "TruckModel")]
         public ActionResult Index()
         {
-            
+            var configurations = this._commonService.GetAllConfiguration();
+            ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue;
+            ViewBag.LVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineOfflineDays".ToLower())).KeyValue;
+            ViewBag.CL3LineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineOfflineDays".ToLower())).KeyValue;
             return View();
         }
 
@@ -151,6 +158,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             catch(Exception ex)
             {
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "NumberofDaysConfiguration")]
+        public JsonResult UpdateConfigOfflineNumberOfDays(string keySystemName, int day)
+        {
+            if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+            {
+                var data = _commonService.UpdateConfigOfflineNumberOfDays(keySystemName, day);
+
+                return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { success = false, message = "You are not authorized to change the configuration days." }, JsonRequestBehavior.AllowGet);
             }
         }
     }

@@ -17,6 +17,7 @@ namespace Service.Pattern.Service
         IQueryable<Reason> GetAllReason();
         IQueryable<ApplicationConfig> GetAllConfiguration();
         List<string> GetHolidayList();
+        ValidationDTO UpdateConfigOfflineNumberOfDays(string keySystemName, int day);
         ValidationDTO UpdateConfigNumberOfDays(int day);
         IQueryable<AndOnCategory> GetAllAndOnCategories();
         IQueryable<AndOnIssueLevel> GetAllAndOnColor();

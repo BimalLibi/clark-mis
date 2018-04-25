@@ -7,6 +7,11 @@ if (!window.app) {
 
 window.app.truckModel = (function ($) {
     var view = $('#table-list');
+    var typingTimer;                //timer identifier
+    var doneTypingInterval = 300;  //time in ms, 2 second for example
+    var $hvlineOfflineConfig = $("#HVLineOfflineDays");
+    var $lvlineOfflineConfig = $("#LVLineOfflineDays");
+    var $cl3lineOfflineConfig = $("#CL3LineOfflineDays");
 
     var onDocumentReady = function () {
         initEvent();
@@ -16,6 +21,11 @@ window.app.truckModel = (function ($) {
         $(document).on('click', '.createTruckModel', fnCreate);
         $(document).on('click', '.btnTruckModelEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnConfirmDelete);
+        //$hvlineOfflineConfig.on("change", fnUpdateOfflineConfigDays);
+        $hvlineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
+        $lvlineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
+        $cl3lineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
+
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
@@ -163,7 +173,7 @@ window.app.truckModel = (function ($) {
 
             if (response.success) {
                 successBox(message);
-               // refreshGrid();
+                // refreshGrid();
                 
             } else {
                 errorBox(message);
@@ -171,7 +181,7 @@ window.app.truckModel = (function ($) {
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
-           // notification(message, error);
+            // notification(message, error);
             return false;
         });
 
@@ -223,6 +233,46 @@ window.app.truckModel = (function ($) {
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
 
     };
+
+    fnUpdateOfflineConfigDays = function () {
+        var $this = $(this);
+        //var keySystemName = $(this).attr("id");
+        //var keyValue = $(this).val();
+        //if (keyValue == "" || keyValue == "0") {
+        //    return;
+        //}
+
+        //var url = "/TruckModel/UpdateConfigOfflineNumberOfDays";
+        //$.post(url, { keySystemName: keySystemName, day: keyValue })
+        //    .done(function (response) {
+        //        if (response.success) {
+        //            successBox(response.message);
+        //        } else {
+        //            errorBox(response.message);
+        //        }
+        //    });
+
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function () {
+            var keySystemName = $this.attr("id");
+            var keyValue = $this.val();
+            if (keyValue == "" || keyValue == "0") {
+                return;
+            }
+            var url = "/TruckModel/UpdateConfigOfflineNumberOfDays";
+            $.post(url, { keySystemName: keySystemName, day: keyValue })
+                .done(function (response) {
+                    if (response.success) {
+                        successBox(response.message);
+                    } else {
+                        errorBox(response.message);
+                    }
+                });
+        }, 300);
+
+        
+    };
+     
     return {
         onDocumentReady: onDocumentReady,
     };

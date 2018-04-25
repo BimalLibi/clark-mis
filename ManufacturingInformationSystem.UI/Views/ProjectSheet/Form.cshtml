@@ -49,13 +49,17 @@
                 <div class="panel-body">
                     @Html.ValidationSummary(true)
                     @Html.HiddenFor(model => model.Id)
-                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+                    <input id="hvLineOfflineNumberOfDays" value="@ViewBag.HVLineOfflineDays" hidden />
+                    <input id="lvLineOfflineNumberOfDays" value="@ViewBag.LVLineOfflineDays" hidden />
+                    <input id="cl3LineOfflineNumberOfDays" value="@ViewBag.CL3LineOfflineDays" hidden />
+                    <input id="truckModelCategoryName" value="@ViewBag.TruckModelCategoryName" hidden />
+                    @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
                     {
                         <div class="row-group">
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
                                     <div class="col-sm-4">
-                                        <label for="configNumberOfDays">@*Number of Days :*@ <span class="error"> No. of days to populate planned offline days</span></label>
+                                        <label for="configNumberOfDays"><span class="error"> No. of days to populate planned offline days</span></label>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="form-group">
@@ -73,7 +77,7 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
                                     <div class="col-sm-4">
-                                        <label for="configNumberOfDays">@*Number of Days :*@ <span class="error"> No. of days to populate planned offline days</span></label>
+                                        <label for="configNumberOfDays"> <span class="error"> No. of days to populate planned offline days</span></label>
 
                                     </div>
                                     <div class="col-sm-4">
@@ -85,7 +89,7 @@
                                 </div>
                             </div>
                         </div>
-                    }
+                    }*@
                     <div class="row">
 
                         <div class="col-xs-12 col-sm-4">

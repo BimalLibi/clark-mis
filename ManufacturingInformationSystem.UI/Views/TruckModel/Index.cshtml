@@ -1,6 +1,10 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "Truck Model Management";
+
+    var hvLineOfflineDays = ViewBag.HVLineOffllineDays;
+    var lvLineOfflineDays = ViewBag.LVLineOffllineDays;
+    var cl3LineOfflineDays = ViewBag.CL3LineOfflineDays;
 }
 @section breadCrumb{
     <ul class="breadcrumb">
@@ -23,7 +27,61 @@
                         </div>
                     </li>
                 </ul>
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+                {
+                    <div class="row configOfflineDays">
+                        <div class="col-xs-12">
+                            <label ><span class="error">No. of days to populate planned offline days</span></label>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>HV Line</label>
+                                <input class="form-control" id="HVLineOfflineDays" value="@ViewBag.HVLineOfflineDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>LV Line</label>
+                                <input class="form-control" id="LVLineOfflineDays" value="@ViewBag.LVLineOfflineDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>Class3 Line</label>
+                                <input class="form-control" id="CL3LineOfflineDays" value="@ViewBag.CL3LineOfflineDays" />
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row configOfflineDays">
+                        <div class="col-xs-12">
+                            <label for="configNumberOfDays"><span class="error">No. of days to populate planned offline days</span></label>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>HV Line</label>
+                                <input class="form-control" id="HVLineOfflineDays" value="@ViewBag.HVLineOfflineDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>LV Line</label>
+                                <input class="form-control" id="LVLineOfflineDays" value="@ViewBag.LVLineOfflineDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>Class3 Line</label>
+                                <input class="form-control" id="CL3LineOfflineDays" value="@ViewBag.CL3LineOfflineDays" disabled/>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
             </div>
+
             <div class="panel-body">
                 
                 @*<div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">

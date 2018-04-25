@@ -60,7 +60,7 @@ window.app.ProjectSheetCreate = (function ($) {
 
         $(document).on('click', '.btn-submit', fnSave);
         $(document).on('click', '.btnCancel', function () {
-      
+
             var page = getPageNumberOfPreviousPage();
             var url = "/ProjectSheet";
             if (page > 1) {
@@ -80,7 +80,7 @@ window.app.ProjectSheetCreate = (function ($) {
             var page = getPageNumberOfPreviousPage();
             var url = "/ProjectSheet";
             if (page > 1) {
-                
+
                 url = "/ProjectSheet?pageNumber=" + parseInt(page);
             }
             window.location = url;
@@ -90,7 +90,7 @@ window.app.ProjectSheetCreate = (function ($) {
     getPageNumberOfPreviousPage = function () {
         var page = 1;
         if (/[?&]pageNumber=/.test(location.search)) {
-            page =parseInt(getParameterByName("pageNumber"));
+            page = parseInt(getParameterByName("pageNumber"));
         }
 
         if (page == undefined || page == "") {
@@ -107,9 +107,9 @@ window.app.ProjectSheetCreate = (function ($) {
         if (!results[2]) return '';
         return decodeURIComponent(results[2].replace(/\+/g, " "));
     },
-            
+
     initUI = function () {
-      
+
 
         $(document).find(".date").datepicker({
             format: applicationConfig.datePickerFormat,
@@ -118,40 +118,50 @@ window.app.ProjectSheetCreate = (function ($) {
 
     },
     fnSetPlannedOfflineDate = function (selectedPlannedDate) {
-       
         if (!selectedPlannedDate) {
             return;
         }
 
-        if (!numberOfDaysToAdd) {
+        var noOfDaysToAdd="";
+        var truckModelCategoryName = $("#truckModelCategoryName").val();
+
+        if (truckModelCategoryName === "hvline") {
+            noOfDaysToAdd = $("#hvLineOfflineNumberOfDays").val();
+        } else if (truckModelCategoryName === "lvline") {
+            noOfDaysToAdd = $("#lvLineOfflineNumberOfDays").val();
+        } else {
+            noOfDaysToAdd = $("#cl3LineOfflineNumberOfDays").val();
+        }
+
+        if (!noOfDaysToAdd) {
             return;
         }
-        var addedDays = numberOfDaysToAdd;
+        var addedDays = noOfDaysToAdd;
         var plannedOfflineDate = new Date(selectedPlannedDate);
 
-       /* plannedOfflineDate.setDate(plannedOfflineDate.getDate() + parseInt(numberOfDaysToAdd));
-        if (plannedOfflineDate.getDay() == 6) {
-            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
-            addedDays += 1;
-        };
-        if (plannedOfflineDate.getDay() == 0) {
-            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
-            addedDays += 1;
-        }*/
+        /* plannedOfflineDate.setDate(plannedOfflineDate.getDate() + parseInt(numberOfDaysToAdd));
+         if (plannedOfflineDate.getDay() == 6) {
+             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+             addedDays += 1;
+         };
+         if (plannedOfflineDate.getDay() == 0) {
+             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
+             addedDays += 1;
+         }*/
 
-        for (var i = 1; i <= parseInt(numberOfDaysToAdd);i++){
+        for (var i = 1; i <= parseInt(noOfDaysToAdd); i++) {
             plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
             if (isThisDayHoliday(plannedOfflineDate)) {
                 plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
             }
 
-        if (plannedOfflineDate.getDay() == 6) {
-            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
-                addedDays += 1;
-        };
-        if (plannedOfflineDate.getDay() == 0) {
-            plannedOfflineDate.setDate(plannedOfflineDate.getDate() + 1);
-                addedDays += 1;
+            if (plannedOfflineDate.getDay() == 6) {
+                plannedOfflineDate.setDate(plannedOfflineDate.getDate() +1);
+                    addedDays += 1;
+            };
+            if (plannedOfflineDate.getDay() == 0) {
+                plannedOfflineDate.setDate(plannedOfflineDate.getDate() +1);
+                    addedDays += 1;
             }
         }
 
@@ -175,9 +185,9 @@ window.app.ProjectSheetCreate = (function ($) {
         //            _dd += 1;
         //        }
         //    }
-            
+
         //});
-            
+
         //var newPlannedOfflineDate = new Date(month + "/" + _dd + "/" + year);
 
         $('#PlannedOfflineDate').datepicker("setDate", plannedOfflineDate);

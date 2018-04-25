@@ -554,8 +554,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
             ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
-            ViewBag.NumberOfDays = _commonService.GetAllConfiguration().FirstOrDefault(x => x.KeySystemName == "NumberofDays").KeyValue;
+
+            var configurations = this._commonService.GetAllConfiguration();
+            ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue;
+            ViewBag.LVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineOfflineDays".ToLower())).KeyValue;
+            ViewBag.CL3LineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineOfflineDays".ToLower())).KeyValue;
+            //ViewBag.NumberOfDays = _commonService.GetAllConfiguration().FirstOrDefault(x => x.KeySystemName == "NumberofDays").KeyValue;
+
             var _projectSheet = _projectSheetService.GetById(Id);
+
+            ViewBag.TruckModelCategoryName = _projectSheet.TruckModel.TruckModelCategory.Name;
+
             return View("Form", _projectSheet);
         }
 
