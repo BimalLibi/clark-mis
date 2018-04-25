@@ -40,6 +40,7 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
         private readonly IScanStatusRepository _scanStatusRepo;
         private readonly IMISImportRepository _misImportRepo;
+        private readonly IApplicationConfigRepository _applicationConfigRepository;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -56,7 +57,8 @@ namespace Service.Pattern.Service
             IStationRepository stationRepo,
             IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
             IScanStatusRepository scanStatusRepo,
-            IMISImportRepository _misImportRepo
+            IMISImportRepository _misImportRepo,
+            IApplicationConfigRepository applicationConfigRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -74,6 +76,7 @@ namespace Service.Pattern.Service
             this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
             this._scanStatusRepo = scanStatusRepo;
             this._misImportRepo = _misImportRepo;
+            this._applicationConfigRepository = applicationConfigRepository;
         }
 
         #endregion
@@ -734,7 +737,8 @@ namespace Service.Pattern.Service
             {
 
                 var _allStage = _processStageRepo.TableAsNoTracking;
-               // var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                // var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                
                 var c = (from x in _allStage.Where(x => x.Name != "Closed Station")
                          select new StationDTO()
                          {
@@ -756,9 +760,12 @@ namespace Service.Pattern.Service
                         projectNumber = x.FirstOrDefault().projectNumber,
                         isDisplayed = x.FirstOrDefault().isDisplayed,
                         isECO = x.FirstOrDefault().isECO == true ? true : false,
+                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value) : false,
+                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value) : false,
                         ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                        promiseDate = x.FirstOrDefault().promiseDate ?? null,
                         stations = (x.Where(y => y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
                         {
                             name = st.processStageName,
@@ -775,8 +782,7 @@ namespace Service.Pattern.Service
 
 
 
-
-
+                #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
                                  (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
@@ -818,6 +824,7 @@ namespace Service.Pattern.Service
                              }).ToList();
 
                 //var _qq = query.Count();*/
+                #endregion old query
 
                 return query;
             }
@@ -826,6 +833,8 @@ namespace Service.Pattern.Service
                 throw ex;
             }
         }
+
+        
 
         public bool IsInProblematicState(Guid projectId, Guid currentStage)
         {
@@ -882,7 +891,8 @@ namespace Service.Pattern.Service
                         //isECO = x.FirstOrDefault().isECO == null ? false : x.FirstOrDefault().isECO,
                         isECO = x.FirstOrDefault().isECO == true ? true : false,
                         ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
-
+                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value) : false,
+                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value) : false,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                         stations = (x.Where(y=>y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
@@ -1148,6 +1158,23 @@ namespace Service.Pattern.Service
             return _listDTO;
         }
 
+        private bool IsProjectCritical(DateTime promiseDate)
+        {
+            var thisDay = DateTime.Now.Date;
+            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
+            if ((promiseDate.Date - thisDay.Date).TotalDays <= criticalProjectDaysCount)
+                return true;
+            return false;
+        }
+
+        private bool IsProjectPastPromiseDate(DateTime promiseDate)
+        {
+            var thisDay = DateTime.Now.Date;
+            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
+            if (promiseDate.Date < thisDay.Date)
+                return true;
+            return false;
+        }
         #endregion
 
         #region MigrateProjectSheetData

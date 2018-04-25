@@ -34,6 +34,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int orderNumber { get; set; }
 
         public IEnumerable<StationDTO> stations { get; set; }
+
+        public DateTime? promiseDate { get; set; }
     }
 
     public class ProjectSetOfflineGoals
@@ -53,6 +55,12 @@ namespace ManufacturingInformationSystem.Entities.Model
         public bool isDisplayed { get; set; }
         public bool? isECO { get; set; }
         public string ecoComment { get; set; }
+
+        public DateTime? promiseDate { get; set; }
+        public bool isProjectCritical { get; set; }
+        public bool isProjectPastPromiseDate { get; set; }
+
+
 
         public string processStageName { get; set; }
         public string status { get; set; }
