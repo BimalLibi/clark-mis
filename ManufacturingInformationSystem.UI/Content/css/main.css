@@ -662,12 +662,20 @@ td.fixed-content {
 }
 
 .comment-section .eco-comment-wrapper {
-    height: 150px;
+    /* height: 150px; */
+    margin: 0 0 30px;
 }
 
 .comment-section .eco-comment-wrapper p {
     padding-right: 15px;
     text-align: justify;
+}
+
+.eco-comment p {
+    color: #000;
+    line-height: 22px;
+    text-align: inherit !important;
+    font-weight: 500;
 }
 
 .comment-section span {
@@ -718,7 +726,7 @@ td.fixed-content {
 .scanLog-header h4 {
     display: inline-block;
     color: rgb(255, 255, 255);
-    margin: 0 0 40px;
+    margin: 12px 0 30px;
 }
 #addComment {
     display: inline-block;
