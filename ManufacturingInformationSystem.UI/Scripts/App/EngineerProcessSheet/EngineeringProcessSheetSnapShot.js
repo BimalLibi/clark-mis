@@ -285,7 +285,14 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
+        template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>',
+        computed: {
+            lateproject: function() {
+                return {
+                    lateProject: this.projectitem.isProjectPastPromiseDate
+                }
+            }
+        }
     });
 
     Vue.component('clock', {
