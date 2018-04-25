@@ -44,6 +44,7 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                                  currentStation = x.currentStation,
                                  projectNumber = x.projectNumber,
                                  isDisplayed = x.isDisplayed,
+                                 x.isECO,
                                  actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                                  actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                                  stations =x.stations
@@ -58,6 +59,7 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                                  currentStation = x.currentStation,
                                  projectNumber = x.projectNumber,
                                  isDisplayed = x.isDisplayed,
+                                 x.isECO,
                                  actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                                  actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                                  stations =x.stations
