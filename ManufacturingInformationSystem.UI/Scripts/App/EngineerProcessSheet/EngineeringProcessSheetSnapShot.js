@@ -289,7 +289,7 @@
         computed: {
             lateproject: function() {
                 return {
-                    lateProject: this.projectitem.isProjectPastPromiseDate
+                    lateProject: this.projectitem.isProjectPastPromiseDate || this.projectitem.isProjectCritical
                 }
             }
         }

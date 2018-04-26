@@ -154,7 +154,8 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in hvlineGoals" v-bind:data-id="item.projectNumber" :class="{ 'card':true, 'criticalProject': item.isProjectCritical }">
+                    @*<li v-for="item in hvlineGoals" v-bind:data-id="item.projectNumber" class="{ 'card':true, 'criticalProject': item.isProjectCritical }">*@
+                    <li v-for="item in hvlineGoals" v-bind:data-id="item.projectNumber" class="card" >
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -235,7 +236,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in lvlineGoals" v-bind:data-id="item.projectNumber" :class="{ 'card':true, 'criticalProject': item.isProjectCritical }">
+                    <li v-for="item in lvlineGoals" v-bind:data-id="item.projectNumber" class="card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -319,7 +320,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in class3lineGoals" v-bind:data-id="item.projectNumber" :class="{ 'card':true, 'criticalProject': item.isProjectCritical }">
+                    <li v-for="item in class3lineGoals" v-bind:data-id="item.projectNumber" class="card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
