@@ -1268,7 +1268,7 @@ bottom: auto;
 }
 
 .criticalProject {
-    border: 5px solid orange;
+    border: 2px solid orange !important;
 }
 
 .lateProject {
