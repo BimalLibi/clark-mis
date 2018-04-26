@@ -731,6 +731,7 @@ namespace Service.Pattern.Service
         #endregion
         public List<ProjectSetOfflineGoals> GetPlannedSetGoals()
         {
+            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
             //Daily goals achieved is determined by
             //if currentstaion sequence number >=0 set station seqnumber then goal is achieved
             try
@@ -760,8 +761,8 @@ namespace Service.Pattern.Service
                         projectNumber = x.FirstOrDefault().projectNumber,
                         isDisplayed = x.FirstOrDefault().isDisplayed,
                         isECO = x.FirstOrDefault().isECO == true ? true : false,
-                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value) : false,
-                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value) : false,
+                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value, x.FirstOrDefault().projectSheetId, criticalProjectDaysCount) : false,
+                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value, x.FirstOrDefault().projectSheetId) : false,
                         ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
@@ -861,6 +862,7 @@ namespace Service.Pattern.Service
         {
             //Daily goals achieved is determined by
             //if currentstaion sequence number >=0 set offline seqnumber then goal is achieved
+            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
             try
             {
                 var _allStage = _processStageRepo.TableAsNoTracking;
@@ -891,8 +893,8 @@ namespace Service.Pattern.Service
                         //isECO = x.FirstOrDefault().isECO == null ? false : x.FirstOrDefault().isECO,
                         isECO = x.FirstOrDefault().isECO == true ? true : false,
                         ecoComment = x.FirstOrDefault().ecoComment != null ? x.FirstOrDefault().ecoComment : string.Empty,
-                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value) : false,
-                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value) : false,
+                        isProjectCritical = x.FirstOrDefault().promiseDate != null ? IsProjectCritical(x.FirstOrDefault().promiseDate.Value, x.FirstOrDefault().projectSheetId, criticalProjectDaysCount) : false,
+                        isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value, x.FirstOrDefault().projectSheetId) : false,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
                         stations = (x.Where(y=>y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
@@ -908,7 +910,7 @@ namespace Service.Pattern.Service
                                       select a)
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
                     }).ToList();
-
+                #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
                                  (from pssL in _projectSheetStationScanLogRepository.TableAsNoTracking
@@ -950,6 +952,7 @@ namespace Service.Pattern.Service
                                       select a)
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station")
                              }).ToList();*/
+                #endregion old query
                 return query;
             }
             catch (Exception ex)
@@ -1158,20 +1161,25 @@ namespace Service.Pattern.Service
             return _listDTO;
         }
 
-        private bool IsProjectCritical(DateTime promiseDate)
+        private bool IsProjectCritical(DateTime promiseDate, Guid projectSheetId, int criticalProjectDaysCount)
         {
             var thisDay = DateTime.Now.Date;
-            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
-            if ((promiseDate.Date - thisDay.Date).TotalDays <= criticalProjectDaysCount)
+            //var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
+            //var currentStation = _projectSheetRepository.GetAllQueryable().FirstOrDefault(x => x.Id == projectSheetId).CurrentStation.ProcessingStage.Name;
+
+            var projectSheet = _projectSheetRepository.Find(projectSheetId);
+            var currentStation = projectSheet.CurrentStationId != null ? projectSheet.CurrentStation.ProcessingStageId != null ? projectSheet.CurrentStation.ProcessingStage.Name : string.Empty : string.Empty;
+            if (currentStation != "Closed Station" && (promiseDate.Date - thisDay.Date).TotalDays <= criticalProjectDaysCount)
                 return true;
             return false;
         }
 
-        private bool IsProjectPastPromiseDate(DateTime promiseDate)
+        private bool IsProjectPastPromiseDate(DateTime promiseDate, Guid projectSheetId)
         {
             var thisDay = DateTime.Now.Date;
-            var criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
-            if (promiseDate.Date < thisDay.Date)
+            var projectSheet = _projectSheetRepository.Find(projectSheetId);
+            var currentStation = projectSheet.CurrentStationId != null ? projectSheet.CurrentStation.ProcessingStageId != null ? projectSheet.CurrentStation.ProcessingStage.Name : string.Empty : string.Empty;
+            if (currentStation != "Closed Station" && promiseDate.Date < thisDay.Date)
                 return true;
             return false;
         }
