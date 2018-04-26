@@ -186,7 +186,7 @@ header h1 {
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 
 .list-header {
-    padding: 1vh 1.5vh 1vh 2.4vh;
+    padding: 1vh 1.5vh 1vh 4.4vh;
     background: rgb(76, 76, 76);
     background: -moz-linear-gradient(top, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100%);
     background: -webkit-linear-gradient(top, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100%);
@@ -198,11 +198,11 @@ header h1 {
 }
 
 .seq-head {
-    margin: 0 2vh 0 0;
+    margin: 0 3.5vh 0 0;
 }
 
 .status-head {
-    width: 45%;
+    width: 40%;
     display: flex;
     float: right;
 }
@@ -333,15 +333,15 @@ header h1 {
 }
 
 .sequence-number {
-    width: 3.4vh;
+    width: 5.4vh;
     display: inline-block;
-    margin: 0 2vh 0 0;
+    margin: 0 1.5vh 0 0;
     color: #0b87bf;
     text-align: center;
 }
 
 .status-group {
-    width: 45% !important;
+    width: 40% !important;
     float: right;
     display: flex !important;
 }
@@ -730,7 +730,7 @@ header h1 {
     top: 0;
     left: 0;
     margin: 0;
-    padding: 1vh 1.5vh 1vh 2.4vh;
+    padding: 1vh 1.5vh 1vh 3.4vh;
     backface-visibility: hidden;
     transition: 400ms ease;
 }

@@ -50,6 +50,18 @@
             //LogBroadCast("project scheduled/unscheduled", "Interactive UI");
             //monthGoals = loadMonthGoals(mthOfflineGoals);
         },
+        broadcastProjectScheduled: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
+            setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
+            offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+
+            renderSetGoalsElement();
+            renderOfflineGoalsElement();
+            var browserName = getBrowserName();
+
+            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({
+                machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals
+            }));
+        },
         BlinkColor: function (valueForSignalr) {
             for (var i = 0; i < colorBlink.length; i++) {
 
@@ -287,7 +299,7 @@
         props: ['projectitem'],
         template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>',
         computed: {
-            lateproject: function() {
+            lateproject: function () {
                 return {
                     lateProject: this.projectitem.isProjectPastPromiseDate || this.projectitem.isProjectCritical
                 }

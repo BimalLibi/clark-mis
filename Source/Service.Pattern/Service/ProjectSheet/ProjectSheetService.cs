@@ -87,9 +87,10 @@ namespace Service.Pattern.Service
             return _projectSheetRepository.TableAsNoTracking;
         }
 
-        public bool SetSequenceOrder(Guid id, int sequenceOrder)
+        public ValidationDTO SetSequenceOrder(Guid id, int sequenceOrder)
         {
-            bool exist = false;
+            //bool exist = false;
+            var result = new ValidationDTO();
             try
             {
                 var loggedInUser = _authenticationHelper.LoggedInUserID;
@@ -112,14 +113,23 @@ namespace Service.Pattern.Service
                     }
                 }
 
-                exist = _unitOfWork.Commit();
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    List<Guid> ids = new List<Guid>();
+                    ids.Add(id);
+                    var data = this.GetGoalsByIds(ids);
+                    result.Data = JsonConvert.SerializeObject(data);
+                    result.Message = "Sequence Number successfully set";
+                }
 
-                return exist;
+                return result;
             }
             catch (DbUpdateException ex)
             {
-                exist = false;
-                return exist;
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
             }
         }
 

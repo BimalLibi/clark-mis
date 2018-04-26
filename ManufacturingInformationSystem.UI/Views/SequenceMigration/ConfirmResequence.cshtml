@@ -1,28 +1,47 @@
-﻿
-<div class="row">
-    <div class="panel panel-default">
-        <div class="panel-body">
-            <h2 style="color:red">Are you sure you want to Migrate Sequence Number?</h2>
-            <h2 style="color:red">Sequence Number migration is irreversible.</h2>
-            <h2 style="color:red">All the Closed Projects' sequence number will be set to 0.</h2>
-            <h2 style="color:red">Projects will be resequenced starting from 1.</h2>
-        </div>
-        <div class="panel-footer">
-            <div class="col-xs-12 col-sm-12 col-md-12 text-right">
-                <a href="#" class="btn btn-default waves-effect btnConfirmResequence btn-uniform">OK</a>
-                <a href="#" class="btn btn-default waves-effect btnCancelResequence btn-uniform">Cancel</a>
-            </div>
-        </div>
+﻿<div class="warning-section">
+    <h3>Are you sure you want to Migrate Sequence Number?</h3>
+    <ul>
+        <li>Sequence Number migration is irreversible.</li>
+        <li>All the Closed Projects' sequence number will be set to 0.</li>
+        <li>Projects will be resequenced starting from 1.</li>
+    </ul>
+    <div class="warning-footer">
+        <a href="#" class="btn btn-default btn-danger waves-effect btnConfirmResequence btn-uniform">OK</a>
+            <a href="#" class="btn btn-default btn-primary waves-effect btnCancelResequence btn-uniform">Cancel</a>
     </div>
+</div>
+
+<div class="success-pop" style="display: none">
+    <h3></h3>
+    <button type="button" class="btn btn-default btn-primary" style="width: 90px; margin: 0 auto;">OK</button>
 </div>
 
 @section scripts{
     <script>
-        $(document).on('click', '.btnConfirmResequence', function () {
-            window.location.href = "/SequenceMigration/Resequence"
-        });
-        $(document).on('click', '.btnCancelResequence', function () {
-            window.location.href = "/Home/Index"
-        });
+        // $(document).on('click', '.btnConfirmResequence', function () {
+        //     window.location.href = "/SequenceMigration/Resequence"
+        // });
+         $(document).on('click', '.btnCancelResequence', function () {
+             window.location.href = "/Home/Index"
+         });
+
+        
+        $('.btnConfirmResequence').click(function () {
+            $('.warning-section').addClass("faded");
+            $.post('/SequenceMigration/Resequence')
+                .done(function (response) {
+                    if (response.success) {
+                        $('#success-box .mb-content').empty();
+                        $('#success-box .mb-content').html(response.message);
+                        $('#success-box').addClass('open');
+                    } else {
+                        $('#error-box .mb-content').empty();
+                        $('#error-box .mb-content').html(response.message);
+                        $('#error-box').addClass('open');
+                    }
+                    //$('.success-pop h3').html(response.message);
+                    //$('.success-pop').fadeIn('slow');
+                })
+        })
     </script>
 }

@@ -72,6 +72,42 @@ namespace ManufacturingInformationSystem.UI.HubCollection
         {
             Clients.All.broadcastProjectUnScheduled(stationName, projectNumber, mthOfflineGoals);
         }
+        
+        public void BroadcastProjectScheduled(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
+        {
+            var _setGoals = setGoals.Select(x => new
+            {
+                name = x.name,
+                classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                model = x.model,
+                sequenceNumber = x.sequenceNumber,
+                plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                currentStation = x.currentStation,
+                projectNumber = x.projectNumber,
+                isDisplayed = x.isDisplayed,
+                x.isECO,
+                actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                stations = x.stations
+            }).ToList();
+            var _offlineGoals = offlineGoals.Select(x => new
+            {
+                name = x.name,
+                classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                model = x.model,
+                sequenceNumber = x.sequenceNumber,
+                plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                currentStation = x.currentStation,
+                projectNumber = x.projectNumber,
+                isDisplayed = x.isDisplayed,
+                x.isECO,
+                actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                stations = x.stations
+            }).ToList();
+
+            Clients.All.broadcastProjectScheduled(_setGoals, _offlineGoals, mthOfflineGoals);
+        }
 
 
         public void BlinkColor(List<LatestColorCodeDTO> srLocationMapDTO)

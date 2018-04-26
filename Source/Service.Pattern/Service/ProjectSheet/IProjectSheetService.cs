@@ -13,7 +13,7 @@ namespace Service.Pattern.Service
     public interface IProjectSheetService
     {
         IQueryable<ProjectSheet> GetAllProjectSheet();
-        bool SetSequenceOrder(Guid id, int sequenceOrder);
+        ValidationDTO SetSequenceOrder(Guid id, int sequenceOrder);
         ProjectSheet GetById(Guid id);
         ValidationDTO Edit(ProjectSheet entity);
         ValidationDTO Create(ProjectSheet entity);

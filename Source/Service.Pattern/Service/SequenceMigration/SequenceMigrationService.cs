@@ -127,11 +127,11 @@ namespace Service.Pattern.Service
                 result.Output = _unitOfWork.Commit();
                 if (result.Output)
                 {
-                    result.Message = "Sequence Migration completed successfully..";
+                    result.Message = "Sequence Number Migration completed successfully..";
                 }
                 else
                 {
-                    result.Message = "Sequence Migration failed to complete.";
+                    result.Message = "Sequence Number Migration failed to complete.";
                 }
                 return result;
             }

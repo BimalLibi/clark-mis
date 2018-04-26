@@ -33,7 +33,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
-        public ActionResult Resequence()
+        public JsonResult Resequence()
         {
             var result = new ValidationDTO();
             var model = new SequenceMigration
@@ -44,7 +44,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 MigrationForYear = DateTime.Now.Date
             };
             result = _sequenceMigrationService.Resequence(model);
-            return View(result);
+            //return View(result);
+            return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
 
             #region Sequence Migration Check for Current Year
             //if(!_sequenceMigrationService.CheckSequenceMigrationExist())
