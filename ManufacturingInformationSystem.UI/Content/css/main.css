@@ -728,7 +728,7 @@ td.fixed-content {
     margin: 0;
 }
 
-@media(max-width: 767px) {
+@media(max-width: 1365px) {
     #addComment {
         float: none;
         margin: 0 0 15px;
