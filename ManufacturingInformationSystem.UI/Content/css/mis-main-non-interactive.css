@@ -287,6 +287,14 @@ header h1 {
     width: 70%;
 }
 
+.criticalProject {
+    border: 2px solid orange !important;
+}
+
+.lateProject {
+    color: red;
+}
+
 .eco {
     width: 2.4vh;
     height: 100%;

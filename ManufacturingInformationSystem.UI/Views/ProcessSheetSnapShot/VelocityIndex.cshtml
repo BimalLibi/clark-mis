@@ -68,7 +68,7 @@
                 <ul class="lists flip-animate">
                     <li v-for="item in organize(plannedGoals.hvlineDataSource, 'index')">
                         <div class="card" style="transform: rotateX(0deg)">
-                            <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1}"></project-item>
+                            <project-item v-for="(projectItem, index) in item" v-bind:projectitem="projectItem" v-bind:class="{ front: index == 0, back: index == 1, criticalProject: projectItem.isProjectCritical }"></project-item>
                         </div>
                     </li>
                 </ul>

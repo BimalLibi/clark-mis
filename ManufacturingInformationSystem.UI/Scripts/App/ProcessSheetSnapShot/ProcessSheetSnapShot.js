@@ -82,6 +82,8 @@
             projectNumber: "208303",
             sequenceNumber: 15,
             isECO: false,
+            isProjectCritical: false,
+            isProjectPastPromiseDate: false,
             stations: [{ color: "status-green", name: "Set Station", orderNumber: 100, status: "NoAction" },
                 { color: color, name: "Offline Station", orderNumber: 200, status: "NoAction" },
                 { color: "status-red", name: "QA Station", orderNumber: 300, status: "NoAction" },
@@ -565,7 +567,14 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span>{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>'
+        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>',
+        computed: {
+            lateproject: function () {
+                return {
+                    lateProject: this.projectitem.isProjectPastPromiseDate
+                }
+            }
+        }
     });
 
     Vue.component('clock', {
@@ -727,6 +736,8 @@
                 model: '',
                 sequenceNumber: '',
                 isECO: false,
+                isProjectCritical: false,
+                isProjectPastPromiseDate: false,
                 index: Math.floor(i / 2),
                 plannedDate: '',
                 needsAnimation: 0,
@@ -765,6 +776,8 @@
                 model: '',
                 sequenceNumber: '',
                 isECO: false,
+                isProjectCritical: false,
+                isProjectPastPromiseDate: false,
                 index: Math.floor(i / 2),
                 plannedDate: '',
                 needsAnimation: 0,
@@ -803,6 +816,8 @@
                 model: '',
                 sequenceNumber: '',
                 isECO: false,
+                isProjectCritical: false,
+                isProjectPastPromiseDate: false,
                 index: Math.floor(i / 2),
                 plannedDate: '',
                 needsAnimation: 0,
@@ -1259,6 +1274,8 @@
                             setGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
                             setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
                             setGoalsApp.plannedGoals[linePropertyName][i].isECO = val.items[j].isECO;
+                            setGoalsApp.plannedGoals[linePropertyName][i].isProjectCritical = val.items[j].isProjectCritical;
+                            setGoalsApp.plannedGoals[linePropertyName][i].isProjectPastPromiseDate = val.items[j].isProjectPastPromiseDate;
                             setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
                             setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
                             setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
