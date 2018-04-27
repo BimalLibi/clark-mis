@@ -1294,6 +1294,7 @@
     <Content Include="Content\img\project-sheet-detail-images\search-icon.png" />
     <Content Include="Content\img\project-sheet-detail-images\search.png" />
     <Content Include="Content\img\project-sheet-detail-images\select-hover.png" />
+    <Content Include="Content\img\project-sheet-detail-images\submit-passcode.png" />
     <Content Include="Content\img\project-sheet-detail-images\table-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\upper-part.png" />
     <Content Include="Content\img\project-sheet-detail-images\Variant-option-hover.png" />

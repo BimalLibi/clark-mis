@@ -2054,6 +2054,22 @@ figure.division1 {
     border-radius: 0 4px 4px 0;
 }
 
+.passcode-submit-button {
+    height: 40px;
+    width: 40px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    background-image: url('../img/project-sheet-detail-images/submit-passcode.png');
+    background-size: 50%;
+    background-position: top 50% left 50%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: transparent;
+    color: transparent;
+    border-radius: 0 4px 4px 0;
+}
+
 .search-label1 {
     text-transform: uppercase;
     color: rgb(195, 214, 0);
