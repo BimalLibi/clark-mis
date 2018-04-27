@@ -292,7 +292,7 @@
     Vue.component('project-stations', {
         props: ['projectstations'],
         template:
-            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span><span></span><span></span></span>'
+            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span></span>'
     });
 
     Vue.component('project-item', {
@@ -578,10 +578,22 @@
                             orderNumber: 3
                         },
                         {
-                            name: 'Completion Station',
+                            name: 'Adjustment Station',
                             status: 'NoAction',
                             color: '',
                             orderNumber: 4
+                        },
+                        {
+                            name: 'Paint Inspection Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 5
+                        },
+                        {
+                            name: 'Completion Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 6
                         }
                     ]
                 })
@@ -843,10 +855,16 @@
                     setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
                     setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
                     setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
-                    setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
-                    setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
-                    setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
-                    setGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
+
+                    for (var cnt = 0; cnt < 6; cnt++) {
+                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
+                    }
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[3].color = val.items[j].stations[3].color;
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[4].color = val.items[j].stations[4].color;
+                    //setGoalsApp.plannedGoals[linePropertyName][i].stations[5].color = val.items[j].stations[5].color;
                 }
             }
             //$(val.items).each(function (ii, vv) {
@@ -930,10 +948,22 @@
                         orderNumber: 3
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 4
+                    },
+                    {
+                        name: 'Paint Inspection Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 5
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 6
                     }
                 ]
             });
@@ -967,10 +997,22 @@
                         orderNumber: 3
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 4
+                    },
+                    {
+                        name: 'Paint Inspection Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 5
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 6
                     }
                 ]
             });
@@ -1004,10 +1046,22 @@
                         orderNumber: 3
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 4
+                    },
+                    {
+                        name: 'Paint Inspection Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 5
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 6
                     }
                 ]
             });
