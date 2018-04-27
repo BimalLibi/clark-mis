@@ -37,8 +37,8 @@ $j(function(){
             number.val("").val(total);
 
         }else if(index == 14){//when done is click
-            fnGetSearchData();
-            //add any call action here
+            //fnGetSearchData();
+            $(window).trigger("app.engineerProjectSheet.searchProject");
 
         } else {
             //window.app.Scan.pageIdleInterval();
@@ -167,9 +167,10 @@ $j(function () {
 
     var dials = $j(".passcode-dials ol li");
     var index;
-    var number = $j(".keypad-wrapper #passcode");
+    var number = $j(".passcode-keypad-wrapper #passcode");
     var passcodeLength = $j("#passcodeLength").val();
     var total;
+    var $passcode = $(document).find('.passcode-wrapper #passcode');
 
     dials.click(function () {
 
@@ -198,8 +199,15 @@ $j(function () {
             number.val("").val(total);
 
         } else if (index == 14) {//when done is click
-            fnValidatePassCode();
-            //add any call action here
+            ////var $passcode = $(document).find('.passcode-wrapper #passcode');
+            ////passcode = $passcode.val();
+            ////fnValidatePassCode($passcode.val(), $passcode);
+            //fnValidatePassCode();
+
+            $(window).trigger("app.engineerProjectSheet.validatePasscode", [{
+                passcode: $passcode.val(),
+                sender: $passcode
+            }]);
 
         } else {
             //window.app.Scan.pageIdleInterval();
@@ -212,116 +220,88 @@ $j(function () {
         }
     });
 
-    function handleKeyDown(e) {
-        var dataLength = number.val().length;
-        if (dataLength < parseInt(passcodeLength)) {
-            switch (e.which) {
+    //function handlePasscodeKeyDown(e) {
+    //    var dataLength = number.val().length;
+    //    if (dataLength < parseInt(passcodeLength)) {
+    //        switch (e.which) {
 
-                case 96:
+    //            case 96:
+    //                number.val(number.val() + "0");
+    //                break;
 
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "0");
-                    break;
+    //            case 97:
+    //                number.val(number.val() + "1");
+    //                break;
 
-                case 97:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "1");
-                    break;
+    //            case 98:
+    //                number.val(number.val() + "2");
+    //                break;
 
-                case 98:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "2");
-                    break;
+    //            case 99:
+    //                number.val(number.val() + "3");
+    //                break;
 
-                case 99:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "3");
-                    break;
+    //            case 100:
+    //                number.val(number.val() + "4");
+    //                break;
 
-                case 100:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "4");
-                    break;
+    //            case 101:
+    //                number.val(number.val() + "5");
+    //                break;
 
-                case 101:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "5");
-                    break;
+    //            case 102:
+    //                number.val(number.val() + "6");
+    //                break;
 
-                case 102:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "6");
-                    break;
+    //            case 103:
+    //                number.val(number.val() + "7");
+    //                break;
 
-                case 103:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "7");
-                    break;
+    //            case 104:
+    //                number.val(number.val() + "8");
+    //                break;
 
-                case 104:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "8");
-                    break;
+    //            case 105:
+    //                number.val(number.val() + "9");
+    //                break;
 
-                case 105:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "9");
-                    break;
+    //            case 8:
+    //                total = number.val();
+    //                total = total.slice(0, -1);
+    //                number.val("").val(total);
+    //                break;
 
-                case 8:
-                    //window.app.Scan.pageIdleInterval();
-                    total = number.val();
-                    total = total.slice(0, -1);
-                    number.val("").val(total);
-                    break;
+    //            case 27:
+    //                number.val("");
+    //                break;
 
-                case 27:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val("");
-                    break;
+    //            case 106:
+    //                number.val(number.val() + "*");
+    //                break;
 
-                case 106:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "*");
-                    break;
+    //            case 35:
+    //                number.val(number.val() + "#");
+    //                break;
 
-                case 35:
-                    //window.app.Scan.pageIdleInterval();
-                    number.val(number.val() + "#");
-                    break;
+    //            case 13:
+    //                $j('.passcode-pad-action').click();
+    //                break;
 
-                case 13:
-                    //window.app.Scan.pageIdleInterval();
-                    $j('.passcode-pad-action').click();
-                    break;
+    //            default: return;
+    //        }
+    //    }
 
-                default: return;
-            }
-        }
+    //    e.preventDefault();
+    //}
 
-        e.preventDefault();
-    }
-    $j(document).on('attachKeyDownEvent', function () {
-        $j(document).on("keydown", handleKeyDown);
-    });
+    //$(document).find('.passcode-keypad-wrapper #passcode').on("keydown", handlePasscodeKeyDown);
 
-    $j(document).on('detachKeyDownEvent', function () {
-        $j(document).off("keydown", handleKeyDown);
-    });
+    //$j(document).on('attachKeyDownEvent', function () {
+    //    $j(document).on("keydown", handlePasscodeKeyDown);
+    //});
 
-    var windowWidth = $(window).width();
-    if (windowWidth < 1024) {
-        $(document).find('.keypad-wrapper').hide();
-    } else {
-        $(document).find('.keypad-wrapper').show();
-    }
-
-    $(window).resize(function () {
-        var windowWidth = $(window).width();
-        if (windowWidth < 1024) {
-            $(document).find('#search-planned-goals .keypad-wrapper').css('display', 'none');
-        } else {
-            $(document).find('#search-planned-goals .keypad-wrapper').show();
-        }
-    });
+    //$j(document).on('detachKeyDownEvent', function () {
+    //    $j(document).off("keydown", handlePasscodeKeyDown);
+    //});
+    
 });

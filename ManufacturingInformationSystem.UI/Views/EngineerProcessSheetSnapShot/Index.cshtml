@@ -746,14 +746,23 @@
             <input type="hidden" id="projectSheetId" value="" />
             <div class="wrapper">
                 <div class="passcode-wrapper">
+                    <div class="passcode-wrap">
+                        <div class="content-box-1">
+                            <label for="passcodeOnly" class="search-label1">Enter Passcode</label>
+                            <div class="passcode-input">
+                                <input type="password" class="form-control number" id="passcodeOnly" name="passcodeOnly" value="" />
+                                <input type="button" id="validate-passcode-mobile-view" class="srch-button" value="Validate Passcode" />
+                            </div>
+                        </div>
+                    </div>
                     <div class="content-box">
                         <div class="row">
-                            <div class="col-xs-12 col-sm-7 col-md-6 passcode-overlay-title">
+                            <div class="passcode-overlay-title">
                                 <label for="passcode">Enter Passcode</label>
                             </div>
-                            <div class="col-xs-12 col-sm-5 col-md-6 form-group dialpad-passcode">
+                            <div class="form-group dialpad-passcode">
                                 <div class="dialpad compact">
-                                    <div class="keypad-wrapper">
+                                    <div class="passcode-keypad-wrapper">
                                         <input type="password" class="form-control number" id="passcode" name="passcode" value="" />
                                         <div class="passcode-dials">
                                             <ol>
@@ -771,7 +780,7 @@
                                                 <li class="digits"><p><strong>#</strong></p></li>
                                                 <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
                                                 <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                                                <li class="digits pad-action">
+                                                <li class="digits passcode-pad-action">
                                                     <p>
                                                         <strong><i class="fa fa-sign-in"></i></strong> <sup>
                                                             Done

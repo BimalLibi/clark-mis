@@ -2491,8 +2491,19 @@ td.td-pdf-link {
     padding: 40px;
     width: 60%;
 }
+    .passcode-wrapper .passcode-wrap {
+        display: none;
+    }
+@media(max-width: 1023px) {
+    .passcode-wrapper .passcode-wrap {
+        display: block;
+    }
+    .passcode-wrapper .content-box {
+        display: none !important;
+    }
+}
 
-.passcode-wrapper .keypad-wrapper input {
+.passcode-wrapper .passcode-keypad-wrapper input {
     background-color: rgb(119, 119, 119);
     border: 1px solid #4d4d4d;
     border-right: none;
@@ -2503,7 +2514,7 @@ td.td-pdf-link {
     color: #fff;
 }
 
-.passcode-wrapper .keypad-wrapper input:focus {
+.passcode-wrapper .passcode-keypad-wrapper input:focus {
     border: 1px solid #4d4d4d;
     border-right: none;
     border-bottom: none;
@@ -2529,7 +2540,7 @@ td.td-pdf-link {
 
 /* ============================ Start Passcode Overlay Keypad ============================ */
 
-.passcode-wrapper .keypad-wrapper {
+.passcode-wrapper .passcode-keypad-wrapper {
     width: 200px;
     display: inline-block;
     vertical-align: middle;
@@ -2602,7 +2613,7 @@ td.td-pdf-link {
 }
 
 .compact .dials .pad-action,
-.compact .passcode-dials .pad-action {
+.compact .passcode-dials .passcode-pad-action {
     background: #093;
 }
 
@@ -2680,6 +2691,21 @@ td.td-pdf-link {
         vertical-align: top;
     }
 }
+
+/*@media(max-width:600px) {
+    .passcode-overlay-title {
+        width: 100%;
+        display:inline-block;
+        vertical-align: top;
+    }
+
+    .dialpad-passcode {
+        width: 100%;
+        display:inline-block;
+        margin-top: 10px;
+        vertical-align: top;
+    }
+}*/
 
 /* =============== End Keypad in Search page =============== */
 
@@ -3712,3 +3738,7 @@ button.swal2-cancel {
 #add-comment-form .form-col-3 {
         margin: 0 0 15px;
     }
+
+.passcode-input {
+    position: relative;
+}
