@@ -803,44 +803,47 @@ window.app.engineerProjectSheet = (function ($) {
         var projectSheetTruckFileLocationLength = projectSheetTruckFileLocation.length + 1;
         
         var fileUrl = $(".table-detail tr").last().attr("data-url");
-        var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
-        var truckFamilyName = subString.substr(0, subString.indexOf("/"));
-        
-        var indexOfLastSlash = fileUrl.lastIndexOf("/");
+        if (fileUrl) {
+            var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
+            var truckFamilyName = subString.substr(0, subString.indexOf("/"));
 
-        var dataUrl = projectSheetTruckFileLocation;
+            var indexOfLastSlash = fileUrl.lastIndexOf("/");
 
-        if ($(".table-detail tr").last().find("a").text() == " ") {
-            dataUrl += "/" + truckFamilyName;
-            $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + truckFamilyName + "</a></li>");
-            $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
-            $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+            var dataUrl = projectSheetTruckFileLocation;
 
-            $(".table2 tbody tr").remove();
-            $(".table2 tbody").append("<tr><td>" + "No Records Found" + "</td></tr>");
-            $(".table2 tbody").find("td").addClass("no-records");
-        } else {
-            if (!folderLocationUrl) {
-                //Need to show truck family name only in breadcrumb
-                $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
+            if ($(".table-detail tr").last().find("a").text() == " ") {
+                dataUrl += "/" + truckFamilyName;
+                $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + truckFamilyName + "</a></li>");
+                $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+                $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+
+                $(".table2 tbody tr").remove();
+                $(".table2 tbody").append("<tr><td>" + "No Records Found" + "</td></tr>");
+                $(".table2 tbody").find("td").addClass("no-records");
             } else {
-                var breadcrumbs = subString.split("/");
+                if (!folderLocationUrl) {
+                    //Need to show truck family name only in breadcrumb
+                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
+                } else {
+                    var breadcrumbs = subString.split("/");
 
-                for (i = 0; i < breadcrumbs.length - 1; i++) {
-                    var breadcrumbName = breadcrumbs[i];
+                    for (i = 0; i < breadcrumbs.length - 1; i++) {
+                        var breadcrumbName = breadcrumbs[i];
 
-                    if (i !== breadcrumbs.length - 2) {
-                        dataUrl += "/" + breadcrumbs[i];
+                        if (i !== breadcrumbs.length - 2) {
+                            dataUrl += "/" + breadcrumbs[i];
 
-                        $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
-                        $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
-                        $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
-                    } else {
-                        $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+                            $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
+                            $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+                            $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+                        } else {
+                            $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+                        }
                     }
                 }
             }
         }
+        
     };
 
     return {
