@@ -1,9 +1,16 @@
 ﻿@model List<ManufacturingInformationSystem.UI.Models.DirectoryBrowsingModel>
+@using System.Configuration;
+
 @{
     Layout = "";
+    //var defaultLocationUrl = "/Resources/Trucks/Product Support/Production/Assembly Process/";
+    var ProjectSheetTruckFileLocation = ConfigurationManager.AppSettings["ProjectSheetTruckFileLocation"];
+    //var lastFileUrl = Model[Model.Count - 1].FileUrl;
+    //var subStr = lastFileUrl.Substring(defaultLocationUrl.Length + 1);
+    //var truckFamilyName = subStr.Substring(0, subStr.IndexOf("/"));
 }
-
 <input type="button" id="refreshSupportList" value="Refresh" style="display:none" />
+<input hidden value="@ProjectSheetTruckFileLocation" id="ProjectSheetTruckFileLocation" />
 <div class="row" detail-for="SupportList">
     <div class="col-lg-12">
         <div class="tbl-header">
@@ -15,26 +22,48 @@
                 </thead>
             </table>
         </div>
+
+        @if (Model.Count > 0)
+        {
+            <div class="breadcrumb-wrapper">
+                <ol class="breadcrumb">
+                    @*<li class="breadcrumb-item" style="color:white">@truckFamilyName</li>*@
+                </ol>
+            </div>
+        }
+
         <div class="table2 tbl-content">
             <table cellpadding="0" cellspacing="0" border="0" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
                 <tbody id="scrollbar">
                     @if (Model.Count > 0)
+                    {
+                        foreach (var val in Model)
                         {
-                            foreach (var val in Model)
+                            if (val.directoryUrl != null)
                             {
-                        <tr class="directoryFileList-data articles" data-url="@val.FileUrl">
-                            <td class="td-pdf-link">
-                                <a target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> @val.FileName</a>
-                            </td>
-                        </tr>
+                                <tr class="directoryFileList-data articles" data-url="@val.directoryUrl" data-type="directory">
+                                    <td class="td-pdf-link">
+                                        <a class="support-file-directory"><i class="fa fa-folder-open" aria-hidden="true"></i> @val.FileName</a>
+                                    </td>
+                                </tr>
                             }
+                            else
+                            {
+                                <tr class="directoryFileList-data articles" data-url="@val.FileUrl">
+                                    <td class="td-pdf-link">
+                                        <a target="_blank" onclick="window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> @val.FileName</a>
+                                    </td>
+                                </tr>
+                            }
+
                         }
-                        else
-                        {
+                    }
+                    else
+                    {
                         <tr>
                             <td class="no-records">No records found</td>
                         </tr>
-                        }
+                    }
                 </tbody>
             </table>
             <input type="hidden" id="ModelCount" value="@Model.Count" />

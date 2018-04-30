@@ -20,6 +20,8 @@ window.app.engineerProjectSheet = (function ($) {
     var passcodeValue;
     var projectNumber;
     var isSearchResult = false;
+    //Used to check if root page for Support Files 
+    var folderLocationUrl = "";
 
     var $passcode = $(document).find('.passcode-wrapper #passcode');
     var $passcodeOnly = $(document).find('.passcode-wrapper #passcodeOnly');
@@ -63,6 +65,7 @@ window.app.engineerProjectSheet = (function ($) {
         });
         $(document).on('click', '#refreshSupportList', function (e) {
             e.preventDefault();
+            folderLocationUrl = "";
             var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
             var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
             fnGetData(url, projectSheetId, "Support Files");
@@ -82,6 +85,27 @@ window.app.engineerProjectSheet = (function ($) {
             }
             changePage();
         });
+
+        //$("tr[data-type='directory']").on("click", function () {
+        //    console.log("clicked");
+        //});
+
+
+        $(document).off("click", ".support-file-directory");
+        $(document).on("click", ".support-file-directory", function (e) {
+            e.preventDefault();
+            var folderPath = $(this).closest("tr").attr("data-url");
+            folderLocationUrl = folderPath;
+            fnGetSupportFiles(folderPath);
+        });
+
+        $(document).off("click", ".support-file-directory-breadcrumb");
+        $(document).on("click", ".support-file-directory-breadcrumb", function (e) {
+            e.preventDefault();
+            var folderPath = $(this).attr("data-url");
+            fnGetSupportFiles(folderPath);
+        });
+
 
         $(window).on("app.engineerProjectSheet.searchProject", function (e) {
             e.preventDefault();
@@ -240,11 +264,12 @@ window.app.engineerProjectSheet = (function ($) {
         }
     };
 
-    var fnGetData = function (url, projectSheetId, page) {
-        return $.get(url, { projectSheetId: projectSheetId }, function (response) {
+    var fnGetData = function (url, projectSheetId, page, folderPath) {
+        return $.get(url, { projectSheetId: projectSheetId, folderPath: folderPath }, function (response) {
             currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
+            if (page === "Support Files") fnGenerateBreadCrumbs();
             if (getParameterByName("pageName") == "scan") {
                 if (page != undefined && page != "Home") {
                     currentPage = 1;
@@ -530,7 +555,7 @@ window.app.engineerProjectSheet = (function ($) {
         $('#detail-planned-goals').find('#back').attr('state-for', currentStateId);
         $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
     };
-    
+
     var transEndEventNames = {
         'WebkitTransition': 'webkitTransitionEnd',
         'MozTransition': 'transitionend',
@@ -607,7 +632,7 @@ window.app.engineerProjectSheet = (function ($) {
 
 
     var fnValidatePassCode = function (passcodeArg, $sender) {
-    //fnValidatePassCode = function () {
+        //fnValidatePassCode = function () {
         //passcode = $passcode.val();
         passcodeValue = passcodeArg;
         if (passcodeValue == "") {
@@ -704,8 +729,8 @@ window.app.engineerProjectSheet = (function ($) {
                     $("#add-comment-form #comment").val('');
 
                     $("#commentPopUp").css("display", "none");
-                    
-    
+
+
                     var message = response.message;// + "<br/ ><span class='success'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
@@ -713,7 +738,7 @@ window.app.engineerProjectSheet = (function ($) {
                         confirmButtonClass: 'btn-danger waves-effect waves-light'
                     });
                     fnGetProjectDetail();
-                    
+
                 } else {
                     console.log("Failure");
                     var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
@@ -756,15 +781,69 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.home').addClass('active');
 
         fnGetData(url, projectNumber);
-        if(isSearchResult) {
+        if (isSearchResult) {
             $('#detail-planned-goals').find('#back').attr('state-for', "search-planned-goals");
             $('#detail-planned-goals').find('#back').attr('data-url', "search-page");
         } else {
             $('#detail-planned-goals').find('#back').attr('state-for', "detail-page");
             $('#detail-planned-goals').find('#back').attr('data-url', "first-page");
         }
+
+    };
+
+    var fnGetSupportFiles = function (folderPath) {
+        if (!folderPath) folderPath = "";
+        var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+        var url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
+        fnGetData(url, projectSheetId, "Support Files", folderPath);
+    };
+
+    var fnGenerateBreadCrumbs = function () {
+        var projectSheetTruckFileLocation = $("#ProjectSheetTruckFileLocation").val();
+        var projectSheetTruckFileLocationLength = projectSheetTruckFileLocation.length + 1;
+
+        var fileUrl = $(".table-detail tr").last().attr("data-url");
+        var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
+        var truckFamilyName = subString.substr(0, subString.indexOf("/"));
         
-    }
+        var indexOfLastSlash = fileUrl.lastIndexOf("/");
+
+        var dataUrl = projectSheetTruckFileLocation;
+
+        if (!folderLocationUrl) {
+            //Need to show truck family name only in breadcrumb
+            $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
+        } else {
+            var breadcrumbs = subString.split("/");
+
+            for (i = 0; i < breadcrumbs.length - 1; i++) {
+                var breadcrumbName = breadcrumbs[i];
+
+                //if (truckFamilyName === "breadcrumbs[i]") {
+                //    dataUrl = projectSheetTruckFileLocation + "/" + breadcrumbName;
+                //} else {
+                //    dataUrl = projectSheetTruckFileLocation + "/" + truckFamilyName + "/" + breadcrumbName;
+                //}
+
+                //for (cnt = 0; cnt <= i; cnt++) {
+                //    for (j = 0; j==0 || j < cnt; j++) {
+                //        dataUrl += "/" + breadcrumbs[j];
+                //    }
+                //}
+
+                if (i !== breadcrumbs.length - 2) {
+                    //for (j = 0; j <= i; j++)
+                    dataUrl += "/" + breadcrumbs[i];
+
+                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+                    $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+                    $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+                } else {
+                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+                }
+            }
+        }
+    };
 
     return {
         onDocumentReady: onDocumentReady,
