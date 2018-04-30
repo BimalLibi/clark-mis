@@ -205,7 +205,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                     foreach (var folderInfo in directories)
                     {
-                        ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName);
+                        ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName, location);
                     }
 
                     if (di.GetFiles().Count() > 0)
@@ -241,7 +241,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         var directories = Directory.GetDirectories(@"" + path + "");
                         foreach (var folderInfo in directories)
                         {
-                            ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName);
+                            ProcessDirectory(folderInfo, folderNameforDirectorySearch, truckFamilyName, location);
                         }
                     }
 
@@ -269,7 +269,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return filesAndFoldersList;
         }
 
-        public static List<DirectoryBrowsingModel> ProcessDirectory(string targetDirectory, string folderNameforDirectorySearch, string truckFamilyName)
+        public static List<DirectoryBrowsingModel> ProcessDirectory(string targetDirectory, string folderNameforDirectorySearch, string truckFamilyName, string truckLocation)
         {
             //List<DirectoryBrowsingModel> filesAndFoldersList = new List<DirectoryBrowsingModel>();
 
@@ -291,7 +291,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filesAndFoldersList.Add(new DirectoryBrowsingModel
                 {
                     //directoryUrl = folderNameforDirectorySearch + folderName,
-                    directoryUrl = value.Substring(value.IndexOf("/Resources")),
+                    directoryUrl = value.Substring(value.IndexOf(truckLocation)),
                     FileName = folderName.Substring(1)
                 });
             }

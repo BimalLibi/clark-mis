@@ -807,8 +807,6 @@ window.app.engineerProjectSheet = (function ($) {
             var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
             var truckFamilyName = subString.substr(0, subString.indexOf("/"));
 
-            var indexOfLastSlash = fileUrl.lastIndexOf("/");
-
             var dataUrl = projectSheetTruckFileLocation;
 
             if ($(".table-detail tr").last().find("a").text() == " ") {
