@@ -1828,6 +1828,7 @@ table.table tbody tr:nth-of-type(2n) {
 .breadcrumb-wrapper ol.breadcrumb li a:hover {
     color: #01447e;
     text-decoration: underline;
+    cursor: pointer;
 }
 /* End Support Files Breadcrumb */
 
