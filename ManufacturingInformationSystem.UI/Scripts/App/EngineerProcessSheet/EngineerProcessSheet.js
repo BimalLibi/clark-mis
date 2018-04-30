@@ -810,10 +810,26 @@ window.app.engineerProjectSheet = (function ($) {
             var dataUrl = projectSheetTruckFileLocation;
 
             if ($(".table-detail tr").last().find("a").text() == " ") {
-                dataUrl += "/" + truckFamilyName;
-                $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + truckFamilyName + "</a></li>");
-                $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
-                $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+                var breadcrumbs = subString.split("/");
+
+                for (i = 0; i < breadcrumbs.length; i++) {
+                    var breadcrumbName = breadcrumbs[i];
+
+                    if (i !== breadcrumbs.length - 1) {
+                        dataUrl += "/" + breadcrumbs[i];
+
+                        $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
+                        $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+                        $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+                    } else {
+                        $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+                    }
+                }
+
+                //dataUrl += "/" + truckFamilyName;
+                //$(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + truckFamilyName + "</a></li>");
+                //$(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+                //$(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
 
                 $(".table2 tbody tr").remove();
                 $(".table2 tbody").append("<tr><td>" + "No Records Found" + "</td></tr>");
