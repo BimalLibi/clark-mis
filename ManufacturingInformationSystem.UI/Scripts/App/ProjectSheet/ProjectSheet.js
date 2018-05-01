@@ -13,6 +13,9 @@ window.app.projectSheet = (function ($) {
     var detailModal = $('#detailModal');
     var defaultPage = 0;
     var table;
+    var productionOrderStatuses = [];
+    var jobCardStatuses = [];
+    var isDropdownEditorShown = false;
 
     var onDocumentReady = function () {
         initEvent();
@@ -157,9 +160,24 @@ window.app.projectSheet = (function ($) {
         });
         //var params = { dateType: null, from: null, to: null, currentStationIds: null, projectNo: null, truckModelIds: null,truckCatIds:null,keyword:null }
         //refreshGrid(params);
-
-        fnSearch();
-
+        $.when(fnGetProductionOrderStatus(),
+        fnGetJobCard()).done(function () {
+            fnSearch();
+        })       
+    },
+    fnGetProductionOrderStatus = function () {
+        return $.ajax({
+            url: '/ProjectSheet/GetProductionOrderStatus'
+        }).done(function (response) {
+            productionOrderStatuses = response.data;
+        })
+    },
+    fnGetJobCard = function () {
+        return $.ajax({
+            url: '/ProjectSheet/GetJobCard'
+        }).done(function (response) {
+            jobCardStatuses = response.data;
+        })
     },
     fnExportToXLS = function (e) {
         e.preventDefault();
@@ -533,13 +551,15 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [16]
+                    "aTargets": [16],
+                    "name": 'ProductionOrdersStatus'
                 },
                 {
                     "mData": 'JobCard',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [17]
+                    "aTargets": [17],
+                    "name": 'JobCard'
                 },
                 {
                     "mData": 'BarcodeNumber',
@@ -597,8 +617,13 @@ window.app.projectSheet = (function ($) {
                 } else {
                     $(nRow).removeClass('highlight');
                 }
+                renderProductionStatusDropDown(table, iDisplayIndex, aData);
             },
-            "order": [[5, 'asc']]//,
+            "order": [[5, 'asc']],
+            select: {
+                style: 'os',
+                items: 'cell'
+            }
             //"createdRow": function (row, data, index) {
             //    var pageInfo = table.page.info();
             //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
@@ -616,7 +641,274 @@ window.app.projectSheet = (function ($) {
                 table.search("");
             }
         });
+
+        table
+        .on('select', function (e, dt, type, indexes) {
+            if (type == 'cell') {
+                var allowedEditedColumns = ["SequenceNumber", "PlannedSetDate"];
+                var column = table.column(indexes[0].column);
+                var columnDataSource = column.dataSrc();
+                if (allowedEditedColumns.indexOf(columnDataSource) > -1) {
+                    var rowIndexes = indexes.map(function (item) {
+                        return item.row;
+                    });
+                    var rowData = table.rows(rowIndexes).data().toArray();
+                    var editor = 'textBox';
+                    switch (columnDataSource) {
+                        case 'SequenceNumber':
+                            editor = 'numericTextBox';
+                            showEditor(table.cell(indexes[0]).nodes().to$(), editor, rowData[0], columnDataSource, function (newValue, oldValue) {
+                                table.cell(indexes[0]).deselect();
+                                if (newValue == oldValue) {
+                                    return;
+                                }
+                                $.when(fnSetSequenceInline(rowData[0].Id, newValue)).done(function (response) {
+                                    var isSuccess = response.success;
+                                    var message = response.message;
+                                    if (isSuccess == true) {
+                                        refreshGrid();
+                                    } else {
+                                        table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                        if (message.toLowerCase().indexOf("error") != -1) {
+                                            errorBox(message);
+                                        } else {
+                                            $('#loadingDiv').hide();
+                                            warningBox(message);
+                                        }
+                                    }
+                                }).fail(function (err) {
+                                    table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                    var message = "Error occurred. Query cannot be processed.";
+                                    errorBox(message);
+                                    return false;
+                                })
+                            });
+                            break;
+                        case 'PlannedSetDate':
+                            editor = 'datePicker';
+                            showEditor(table.cell(indexes[0]).nodes().to$(), editor, rowData[0], columnDataSource, function (newValue, oldValue) {
+                                table.cell(indexes[0]).deselect();
+                                if (newValue == oldValue) {
+                                    return;
+                                }
+                                $.when(fnSetPlannedSetDateInline(rowData[0].Id, newValue)).done(function (response) {
+                                    var isSuccess = response.success;
+                                    var message = response.message;
+                                    if (isSuccess == true) {
+                                        refreshGrid();
+                                    } else {
+                                        table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                        if (message.toLowerCase().indexOf("error") != -1) {
+                                            errorBox(message);
+                                        } else {
+                                            $('#loadingDiv').hide();
+                                            warningBox(message);
+                                        }
+                                    }
+                                }).fail(function (err) {
+                                    table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                    var message = "Error occurred. Query cannot be processed.";
+                                    errorBox(message);
+                                    return false;
+                                })
+                            });
+                            break;
+                        default:
+                            editor = 'textBox';
+                            break;
+                    }
+                    
+                }               
+            } else {
+                var rowData = table.rows(indexes).data().toArray();
+            }            
+           // events.prepend('<div><b>' + type + ' selection</b> - ' + JSON.stringify(rowData) + '</div>');
+        })
+        .on('deselect', function (e, dt, type, indexes) {
+            //var rowData = table.rows(indexes).data().toArray();
+            console.log('<div><b>' + type + ' <i>de</i>selection</b> - ' + JSON.stringify(indexes) + '</div>');
+        });
         tableStyles();
+    },
+    renderProductionStatusDropDown = function (table, iDisplayIndex, aData) {
+        var selectInput = $('<select>');
+        var dropdownDataSource = [{ Id: null, Name: '' }].concat(productionOrderStatuses.map(function (item) {
+            return {
+                Id: item.Id,
+                Name: item.Caption
+            }
+        }));
+        $.each(dropdownDataSource, function (index, value) {
+            var $option = $('<option>').attr('value', value.Id).text(value.Name);
+            if (aData['ProductionOrdersStatusId'] == value.Id) {
+                $option.attr("selected", "selected");
+            }
+            selectInput.append($option);
+        })
+        var targetElement = table.cell(iDisplayIndex, "ProductionOrdersStatus:name").nodes().to$();
+        targetElement.html(selectInput);
+        selectInput.on('change', function (e) {
+            var selectControl = $(this);
+            $.when(fnSetProductionOrdersStatusInline(aData.Id, selectControl.val())).done(function (response) {
+                var isSuccess = response.success;
+                var message = response.message;
+                if (isSuccess == true) {
+                    refreshGrid();
+                } else {
+                    selectInput.val(aData.ProductionOrdersStatusId);
+                    if (message.toLowerCase().indexOf("error") != -1) {
+                        errorBox(message);
+                    } else {
+                        $('#loadingDiv').hide();
+                        warningBox(message);
+                    }
+                }
+            }).fail(function (err) {
+                selectInput.val(aData.ProductionOrdersStatusId);
+                var message = "Error occurred. Query cannot be processed.";
+                errorBox(message);
+                return false;
+            })
+        });
+
+        //selectInput.select2({
+        //    placeholder: "Select",
+        //    width: "100%"
+        //});
+    },
+    showEditor = function (targetElement, editorType, rowData, prop, callback, dropdownDataSource) {
+        if (editorType == "textBox" || editorType == "numericTextBox") {
+            var input = $('<input>');
+            if (editorType == "numericTextBox") {
+                input.attr("type", "number");
+            }
+            input.val(rowData[prop]);
+            targetElement.html(input);
+            input.focus();
+            input.on('blur', function () {
+                targetElement.html(input.val());
+                callback(input.val(), rowData[prop]);                
+            })           
+        }
+        else if (editorType == "datePicker") {
+            var inputGroupDiv = $('<div>');
+            inputGroupDiv.addClass('input-group');
+            inputGroupDiv.addClass('date');
+            
+            var input = $('<input>');
+            input.addClass('form-control');
+            input.attr('readonly', '');
+
+            var span = $('<span>');
+            span.addClass('input-group-addon');
+            span.html('<i class="glyphicon glyphicon-th"></i>');
+
+            input.append(span);
+            input.val(rowData[prop]);
+
+            inputGroupDiv.append(input);
+            targetElement.html(inputGroupDiv);
+
+            inputGroupDiv.datepicker({
+                format: applicationConfig.datePickerFormat,
+                autoclose: true
+            }).on('changeDate', function (e) {
+                targetElement.html(input.val());
+                callback(input.val(), rowData[prop]);
+            }).on('hide', function (e) {
+                targetElement.html(input.val());
+                callback(input.val(), input.val());
+            })
+            input.focus();
+        } else if (editorType == 'dropdown') {
+            if (isDropdownEditorShown) {
+                return;
+            }
+            isDropdownEditorShown = true;
+
+            var selectInput = $('<select>');
+            $.each(dropdownDataSource, function (index, value) {
+                var $option = $('<option>').attr('value', value.Id).text(value.Name);
+                if (rowData[prop] == value.Id) {
+                    $option.attr("selected", "selected");
+                }
+                selectInput.append($option);
+            })
+            targetElement.html(selectInput);
+            selectInput.focus();
+            selectInput.on('change', function (e) {
+                var selectControl = $(this);
+                targetElement.html(dropdownDataSource.filter(function (item) {
+                    return item.Id == selectControl.val();
+                })[0].Name);
+                callback(selectControl.val(), rowData[prop]);
+            }).on('focusout', function (e) {
+                var selectControl = $(this);
+                targetElement.html(dropdownDataSource.filter(function (item) {
+                    return item.Id == selectControl.val();
+                })[0].Name);
+                callback(rowData[prop], rowData[prop]);
+            })
+
+            selectInput.select2({
+                placeholder: "Select",
+                width: "100%"
+            });
+        }
+    },
+    fnSetSequenceInline = function (id, sequenceNumber) {
+        var url = '/ProjectSheet/SetSequence';
+        var defer = $.Deferred();
+        $.ajax({
+            url: url,
+            type: 'post',
+            data: {
+                id: id,
+                sequence: sequenceNumber
+            }
+        }).done(function (response) {
+            defer.resolve(response);
+        }).fail(function (err) {
+            defer.reject(err);
+        });
+
+        return defer.promise();
+    },
+    fnSetPlannedSetDateInline = function (id, plannedSetDate) {
+        var url = '/ProjectSheet/SetPlannedSetDate';
+        var defer = $.Deferred();
+        $.ajax({
+            url: url,
+            type: 'post',
+            data: {
+                id: id,
+                plannedSetDate: plannedSetDate
+            }
+        }).done(function (response) {
+            defer.resolve(response);
+        }).fail(function (err) {
+            defer.reject(err);
+        });
+
+        return defer.promise();
+    },
+    fnSetProductionOrdersStatusInline = function (id, productionOrdersStatus) {
+        var url = '/ProjectSheet/SetProductionOrdersStatus';
+        var defer = $.Deferred();
+        $.ajax({
+            url: url,
+            type: 'post',
+            data: {
+                id: id,
+                productionOrdersStatus: productionOrdersStatus
+            }
+        }).done(function (response) {
+            defer.resolve(response);
+        }).fail(function (err) {
+            defer.reject(err);
+        });
+
+        return defer.promise();
     },
     fnCreate = function (e) {
         e.preventDefault();
