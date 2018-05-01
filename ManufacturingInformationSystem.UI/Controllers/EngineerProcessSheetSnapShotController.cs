@@ -169,6 +169,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 data.Add(ecrdirectoryFilesList.Where(q => q.FileName == item).FirstOrDefault());
                 //}
             }
+            ViewBag.TruckFamilyName = truckFamilyName;
             return View("_SupportList", data);
         }
 
@@ -185,7 +186,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             else
             {
                 //folderNameforDirectorySearch = folderPath.Substring(folderPath.IndexOf("/Resources"));
-                folderNameforDirectorySearch = folderPath;
+                folderNameforDirectorySearch = location + folderPath;
                 truckFamilyName = folderPath.Substring(folderPath.IndexOf(truckFamilyName));
                 path = System.Web.HttpContext.Current.Server.MapPath(folderNameforDirectorySearch);
             }
@@ -277,6 +278,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             System.IO.DirectoryInfo direc = new DirectoryInfo(@"" + targetDirectory + "");
             var value = targetDirectory.Replace('\\', '/');
+            var folders = value.Substring(value.IndexOf(truckFamilyName));
             var folderNameList = Regex.Split(value, truckFamilyName.Trim().ToString());
             var count = folderNameList.Count() - 1;
             var folderName = "";
@@ -290,8 +292,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 filesAndFoldersList.Add(new DirectoryBrowsingModel
                 {
-                    //directoryUrl = folderNameforDirectorySearch + folderName,
-                    directoryUrl = value.Substring(value.IndexOf(truckLocation)),
+                    directoryUrl = "/" + folders,
+                    //directoryUrl = value.Substring(value.IndexOf(truckLocation)),
                     FileName = folderName.Substring(1)
                 });
             }

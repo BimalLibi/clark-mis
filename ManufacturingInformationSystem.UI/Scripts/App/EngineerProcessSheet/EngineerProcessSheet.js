@@ -799,15 +799,21 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
     var fnGenerateBreadCrumbs = function () {
-        var projectSheetTruckFileLocation = $("#ProjectSheetTruckFileLocation").val();
-        var projectSheetTruckFileLocationLength = projectSheetTruckFileLocation.length + 1;
+        //var projectSheetTruckFileLocation = $("#ProjectSheetTruckFileLocation").val();
+        //var projectSheetTruckFileLocationLength = projectSheetTruckFileLocation.length + 1;
         
         var fileUrl = $(".table-detail tr").last().attr("data-url");
         if (fileUrl) {
-            var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
-            var truckFamilyName = subString.substr(0, subString.indexOf("/"));
+            //var subString = fileUrl.substr(projectSheetTruckFileLocationLength);
+            //var truckFamilyName = subString.substr(0, subString.indexOf("/"));
 
-            var dataUrl = projectSheetTruckFileLocation;
+            
+            //var truckFamilyName = fileUrl.substr(1, fileUrl.indexOf("/"));
+            var truckFamilyName = $("#truckFamilyName").val();
+            var subString = fileUrl.substr(fileUrl.indexOf(truckFamilyName)-1);
+
+            //var dataUrl = projectSheetTruckFileLocation;
+            var dataUrl = "";
 
             if ($(".table-detail tr").last().find("a").text() == " ") {
                 var breadcrumbs = subString.split("/");
