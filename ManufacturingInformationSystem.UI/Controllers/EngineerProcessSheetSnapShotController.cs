@@ -222,7 +222,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                 //File.Move(file.DirectoryName + "\\" + file.Name, file.DirectoryName + "\\" + fileName);
                             }
 
-                            if (file.Name.IndexOf("pdf") != -1)
+                            
+                            if (IsFilePdf(fileName))
                             {
                                 filesAndFoldersList.Add(new DirectoryBrowsingModel
                                 {
@@ -250,11 +251,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         var fileName = file.Name;
 
-                        filesAndFoldersList.Add(new DirectoryBrowsingModel
+                        if (IsFilePdf(fileName))
                         {
-                            FileUrl = folderNameforDirectorySearch + "/" + file.Name,
-                            FileName = file.Name
-                        });
+                            filesAndFoldersList.Add(new DirectoryBrowsingModel
+                            {
+                                FileUrl = folderNameforDirectorySearch + "/" + file.Name,
+                                FileName = file.Name
+                            });
+                        }
                     }
                 }
                 else
@@ -344,6 +348,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //}
             #endregion Get the files in subdirectories
             return filesAndFoldersList;
+        }
+
+        private bool IsFilePdf(string fileName)
+        {
+            if (fileName.IndexOf("pdf") != -1)
+                return true;
+            return false;
         }
 
         [HttpPost]
