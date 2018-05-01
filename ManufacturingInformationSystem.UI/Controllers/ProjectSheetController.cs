@@ -491,6 +491,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 c.SOLDFS,
                 c.EstimatedCost,
                 ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
+                ProductionOrdersStatusId = c.ProductionOrdersStatusId,
                 JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
                 c.Notes,
                 c.MFGNotes,
@@ -922,7 +923,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
 
+        public JsonResult GetProductionOrderStatus()
+        {
+            return Json(new { success = true, data = this._commonService.GetAllProductionOrderStatus().ToList() }, JsonRequestBehavior.AllowGet);            
+        }
 
+        public JsonResult GetJobCard()
+        {
+            return Json(new { success = true, data = this._commonService.GetAllJobCard().ToList() }, JsonRequestBehavior.AllowGet);              
+        }
 
         #region Details
 
