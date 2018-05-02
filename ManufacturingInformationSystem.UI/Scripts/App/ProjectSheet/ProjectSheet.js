@@ -1,4 +1,4 @@
-﻿/// <reference path="../../jquery-2.1.1.min.js" />
+﻿// <reference path="../../jquery-2.1.1.min.js" />
 
 
 if (!window.app) {
@@ -474,8 +474,8 @@ window.app.projectSheet = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        //var button= '<span><i class="fa fa-plus"></i></span>'
-                        var button = '<span></span>'
+                        var button= '<span><i class="fa fa-plus"></i></span> <span class="icon-minus"><i class="fa fa-minus"></i></span>'
+                        // var button = '<span></span>'
                         return button;
                     }
                 },
@@ -803,7 +803,7 @@ window.app.projectSheet = (function ($) {
         tableStyles();
     },
     renderProductionStatusDropDown = function (table, iDisplayIndex, aData) {
-        var selectInput = $('<select>');
+        var selectInput = $('<select class="form-control" style=" appearance: menulist; -moz-appearance: menulist; -webkit-appearance: menulist;">');
         var dropdownDataSource = [{ Id: null, Name: '' }].concat(productionOrderStatuses.map(function (item) {
             return {
                 Id: item.Id,
@@ -853,7 +853,7 @@ window.app.projectSheet = (function ($) {
         //});
     },
     renderJobCardDropDown = function (table, iDisplayIndex, aData) {
-        var selectInput = $('<select>');
+        var selectInput = $('<select class="form-control" style=" appearance: menulist; -moz-appearance: menulist; -webkit-appearance: menulist;">');
         //selectInput.addClass("form-control");
         var dropdownDataSource = [{ Id: null, Name: '' }].concat(jobCardStatuses.map(function (item) {
             return {

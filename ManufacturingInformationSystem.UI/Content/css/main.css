@@ -352,13 +352,17 @@ tbody td .btn {
     /*min-width: 80px;*/
     text-align: left;
 }
-
-td.details-control {
-    background: url('../../Content/img/project-sheet-detail-images/details-control-expand.png') no-repeat center center !important;
-    cursor: pointer;
+tr td span.icon-minus {
+    display: none;
 }
-tr.shown td.details-control {
-    background: url('../../Content/img/project-sheet-detail-images/details-control-collapse.png') no-repeat center center !important;
+tr.shown td span.icon-minus {
+    display: block;
+}
+tr.shown td span:first-child {
+    display: none;
+}
+td.details-control span {
+    cursor: pointer;
 }
 
 .btn.delete {
