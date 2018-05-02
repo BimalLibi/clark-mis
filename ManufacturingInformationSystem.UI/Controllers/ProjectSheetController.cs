@@ -1043,6 +1043,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private ValidationDTO ValidatePlannedSetDate(ProjectSheet entity)
         {
             var result = new ValidationDTO();
+            result.Output = true;
             
             if(_projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == entity.Id).Any())
             {

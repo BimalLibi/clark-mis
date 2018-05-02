@@ -380,18 +380,18 @@ namespace Service.Pattern.Service
                     {
                         model.PlannedSetDate = entity.PlannedSetDate.Value;
                     }
-                    //else
-                    //{
-                    //    model.PlannedSetDate = null;
-                    //}
+                    else
+                    {
+                        model.PlannedSetDate = null;
+                    }
                     if (entity.PlannedOfflineDate.HasValue)
                     {
                         model.PlannedOfflineDate = entity.PlannedOfflineDate.Value;
                     }
-                    //else
-                    //{
-                    //    model.PlannedOfflineDate = null;
-                    //}
+                    else
+                    {
+                        model.PlannedOfflineDate = null;
+                    }
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
                     model.TruckModelId = entity.TruckModelId;
