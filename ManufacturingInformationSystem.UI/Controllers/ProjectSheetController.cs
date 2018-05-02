@@ -493,9 +493,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
                 ProductionOrdersStatusId = c.ProductionOrdersStatusId,
                 JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
-                c.Notes,
-                c.MFGNotes,
+                JobCardId = c.JobCardId,
+                //c.Notes,
+                //c.MFGNotes,
                 c.BarcodeNumber,
+                Notes = c.Notes ?? string.Empty,
+                MFGNotes = c.MFGNotes ?? string.Empty,
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
                 CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
@@ -503,6 +506,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
                 // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
                 IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
+                ECOComment = c.ECOComment ?? string.Empty
+                //ECOComment = string.Empty
             });
 
             return Json(new
@@ -666,17 +671,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult SetSequence(Guid id, int sequence)
         {
+            var result = new ValidationDTO();
             var _project = _projectSheetService.GetById(id);
             var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
             //if (_sequenceMigrationService.CheckSequenceMigrationExist())
             //{
+            if(!IsSequenceNumberEditable(_project))
+            {
+                return Json(new { success = false, message = "Sequence Number is not editable for this project." }, JsonRequestBehavior.AllowGet);
+            }
             if (sequence == 0)
             {
                 //var _project = _projectSheetService.GetById(id);
                 var isProjectSet = _project.ActualSetDate;
                 if (isProjectSet == null)
                 {
-                    var result = _projectSheetService.SetSequenceOrder(id, sequence);
+                    result = _projectSheetService.SetSequenceOrder(id, sequence);
                     if (result.Output)
                     {
                         //, processStageId);
@@ -705,7 +715,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
             if (data.Count == 0)
             {
-                var result = _projectSheetService.SetSequenceOrder(id, sequence);
+                result = _projectSheetService.SetSequenceOrder(id, sequence);
                 if (result.Output)
                 {
                     var _data = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
@@ -718,17 +728,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
                 }
-
-                //if (result.Output)
-                //{
-                //    notificationService.broadcastProjectScheduled("Set Station", _project.ProjectNumber, monthlyOfflineGoals, data);
-                //    notificationService.broadcastProjectScheduled("Offline Station", _project.ProjectNumber, monthlyOfflineGoals, data);
-                //    return Json(new { success = true, message = "Sequence has been set." }, JsonRequestBehavior.AllowGet);
-                //}
-                //else
-                //{
-                //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
-                //}
             }
             else
             {
@@ -779,6 +778,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //    return Json(new { success = false, message = "Error occured. Please try your query a while later." }, JsonRequestBehavior.AllowGet);
             //}
             #endregion
+        }
+
+        private bool IsSequenceNumberEditable(ProjectSheet entity)
+        {
+            //q.CurrentStation.ProcessingStageId
+            var processingStage = entity.CurrentStationId != null ? entity.CurrentStation.ProcessingStageId !=null ? entity.CurrentStation.ProcessingStage.Name :string.Empty : string.Empty;
+            if (entity.PlannedSetDate.HasValue && entity.PlannedOfflineDate.HasValue && !processingStage.Equals("Completion Station"))
+                return true;
+            return false;
         }
 
         private List<dynamic> GetDateTypeList()
@@ -925,13 +933,176 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         public JsonResult GetProductionOrderStatus()
         {
-            return Json(new { success = true, data = this._commonService.GetAllProductionOrderStatus().ToList() }, JsonRequestBehavior.AllowGet);            
+            var result = this._commonService.GetAllProductionOrderStatus().ToList();
+            //var result = this._commonService.GetAllProductionOrderStatus().Select(p => new ProductionOrdersStatus
+            //{
+            //    Id = p.Id,
+            //    Name = p.Name,
+            //    Caption = p.Caption
+            //}).ToList();
+            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);            
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetProductionOrdersStatus(ProjectSheet model)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                result = _projectSheetService.SaveProductionOrdersStatus(model);
+                if (result.Output)
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." });
+            }
         }
 
         public JsonResult GetJobCard()
         {
-            return Json(new { success = true, data = this._commonService.GetAllJobCard().ToList() }, JsonRequestBehavior.AllowGet);              
+            var result = this._commonService.GetAllJobCard().ToList();
+            //var result = this._commonService.GetAllJobCard().Select(j => new JobCard
+            //{
+            //    Id = j.Id,
+            //    Name = j.Name,
+            //    Caption = j.Caption
+            //}).ToList();
+            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);              
         }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetJobCard(ProjectSheet model)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                result = _projectSheetService.SaveJobCard(model);
+                if (result.Output)
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." });
+            }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        public JsonResult SetPlannedSetDate(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                var model = _projectSheetService.GetById(entity.Id);
+                model.PlannedSetDate = entity.PlannedSetDate;
+
+                result = ValidatePlannedSetDate(model);
+                if (result.Output)
+                {
+                    model.PlannedOfflineDate = GetPlannedOfflineDate(model.TruckModel.TruckModelCategory.Name, model.PlannedSetDate.Value);
+
+                    result = _projectSheetService.SavePlannedSetDate(model);
+                    if (result.Output)
+                    {
+                        return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+                else
+                {
+                    return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The query cannot be processed because of error." });
+            }
+        }
+
+        private ValidationDTO ValidatePlannedSetDate(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+            
+            if(_projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == entity.Id).Any())
+            {
+                result.Output = false;
+                result.Message = "Planned set date can't not be edited for this project. This project has already been scanned.";
+            }
+            if (IsHoliday(entity.PlannedSetDate.Value))
+            {
+                result.Output = false;
+                result.Message = "Date selected for Planned Set date is a holiday. Please select another date.";
+            }
+            return result;
+        }
+
+        private bool IsHoliday(DateTime date)
+        {
+            var holidayDateList = _commonService.GetHolidayList();
+            int day = (int)date.DayOfWeek;
+            if (day == 6 || day == 0 || holidayDateList.Contains(date.ToString("MM/dd/yyyy")))
+                return true;
+            return false;
+        }
+
+        private DateTime GetPlannedOfflineDate(string truckModelCategoryName, DateTime plannedOfflineDate)
+        {
+            int noOfDaysToAdd = GetOfflineDaysCount(truckModelCategoryName);
+
+            var holidayDateList = _commonService.GetHolidayList();
+
+            for (int i = 0; i < noOfDaysToAdd; i++)
+            {
+                plannedOfflineDate = plannedOfflineDate.AddDays(1);
+                if (holidayDateList.Contains(plannedOfflineDate.ToString("MM/dd/yyyy")))
+                    plannedOfflineDate = plannedOfflineDate.AddDays(1);
+                if ((int)plannedOfflineDate.DayOfWeek == 6)
+                    plannedOfflineDate = plannedOfflineDate.AddDays(1);
+                if ((int)plannedOfflineDate.DayOfWeek == 0)
+                    plannedOfflineDate = plannedOfflineDate.AddDays(1);
+            }
+            return plannedOfflineDate;
+        }
+
+        private int GetOfflineDaysCount(string truckModelCategoryName)
+        {
+            var configurations = this._commonService.GetAllConfiguration();
+            if (truckModelCategoryName == "hvline")
+            {
+                return int.Parse(configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue);
+            }
+            else if (truckModelCategoryName == "lvline")
+            {
+                return int.Parse(configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineOfflineDays".ToLower())).KeyValue);
+            }
+            else
+            {
+                return int.Parse(configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineOfflineDays".ToLower())).KeyValue);
+            }
+        }
+
+
 
         #region Details
 

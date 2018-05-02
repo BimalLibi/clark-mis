@@ -41,6 +41,7 @@ namespace Service.Pattern.Service
         private readonly IScanStatusRepository _scanStatusRepo;
         private readonly IMISImportRepository _misImportRepo;
         private readonly IApplicationConfigRepository _applicationConfigRepository;
+        private readonly ICommonService _commonService;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -58,7 +59,8 @@ namespace Service.Pattern.Service
             IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
             IScanStatusRepository scanStatusRepo,
             IMISImportRepository _misImportRepo,
-            IApplicationConfigRepository applicationConfigRepository
+            IApplicationConfigRepository applicationConfigRepository,
+            ICommonService commonService
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -77,6 +79,8 @@ namespace Service.Pattern.Service
             this._scanStatusRepo = scanStatusRepo;
             this._misImportRepo = _misImportRepo;
             this._applicationConfigRepository = applicationConfigRepository;
+
+            this._commonService = commonService;
         }
 
         #endregion
@@ -376,18 +380,18 @@ namespace Service.Pattern.Service
                     {
                         model.PlannedSetDate = entity.PlannedSetDate.Value;
                     }
-                    else
-                    {
-                        model.PlannedSetDate = null;
-                    }
+                    //else
+                    //{
+                    //    model.PlannedSetDate = null;
+                    //}
                     if (entity.PlannedOfflineDate.HasValue)
                     {
                         model.PlannedOfflineDate = entity.PlannedOfflineDate.Value;
                     }
-                    else
-                    {
-                        model.PlannedOfflineDate = null;
-                    }
+                    //else
+                    //{
+                    //    model.PlannedOfflineDate = null;
+                    //}
                     model.ProductionCompleteDate = entity.ProductionCompleteDate;
                     model.ProjectCloseDate = entity.ProjectCloseDate;
                     model.TruckModelId = entity.TruckModelId;
@@ -488,6 +492,95 @@ namespace Service.Pattern.Service
 
                 }
                 result.Message = result.Output ? message : "The query cannnot be processed because of error.";
+                return result;
+            }
+            catch
+            {
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
+            }
+        }
+
+        public ValidationDTO SaveProductionOrdersStatus(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+            var message = "";
+
+            try
+            {
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                model.ProductionOrdersStatusId = entity.ProductionOrdersStatusId;
+                _projectSheetRepository.Update(model);
+
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    result.Message = "Production Order Status updated successfully";
+                }
+                else
+                {
+                    result.Message = "Failed to update production order status. Pleasse try again later.";
+                }
+                return result;
+            }
+            catch
+            {
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
+            }
+        }
+
+        public ValidationDTO SaveJobCard(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                model.JobCardId = entity.JobCardId;
+                _projectSheetRepository.Update(model);
+
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    result.Message = "Job Card updated successfully";
+                }
+                else
+                {
+                    result.Message = "Failed to update job card. Pleasse try again later.";
+                }
+                return result;
+            }
+            catch
+            {
+                result.Output = false;
+                result.Message = "The query cannnot be processed because of error.";
+                return result;
+            }
+        }
+
+        public ValidationDTO SavePlannedSetDate(ProjectSheet entity)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+                model.PlannedSetDate = entity.PlannedSetDate;
+                model.PlannedOfflineDate = entity.PlannedOfflineDate;
+
+                _projectSheetRepository.Update(model);
+
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    result.Message = "Planned Set Date updated successfully";
+                }
+                else
+                {
+                    result.Message = "Failed to update planned set date. Pleasse try again later.";
+                }
                 return result;
             }
             catch

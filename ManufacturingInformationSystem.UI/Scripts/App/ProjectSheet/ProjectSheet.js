@@ -16,12 +16,39 @@ window.app.projectSheet = (function ($) {
     var productionOrderStatuses = [];
     var jobCardStatuses = [];
     var isDropdownEditorShown = false;
+    var arrHolidayDate = [];
 
     var onDocumentReady = function () {
         initEvent();
         initUI();
     },
     initEvent = function () {
+        $.get('/ProjectSheet/GetHolidayList', function (response) {
+            $.each(response, function (index, val) {
+                arrHolidayDate.push(val);
+            });
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            errorBox(message);
+            return false;
+        });
+
+        $('#table-list tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).closest('tr');
+            var row = table.row(tr);
+
+            if (row.child.isShown()) {
+                // This row is already open - close it
+                row.child.hide();
+                tr.removeClass('shown');
+            }
+            else {
+                // Open this row
+                row.child(format(row.data())).show();
+                tr.addClass('shown');
+            }
+        });
+
         $(document).on('click', '.search', fnSearch);
         $(document).on('click', '#reset', fnReset);
         $(document).on('click', '.createTruckModel', fnCreate);
@@ -137,6 +164,25 @@ window.app.projectSheet = (function ($) {
         $(document).on('change', '#datatable_wrapper .truckCat', fnSearch);
         $(document).on('click', '#table-list .btnSync', fnSync);
 
+
+    },
+
+    format = function( d ) {
+        // `d` is the original data object for the row
+        return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'+
+            '<tr>'+
+                '<td>Notes:</td>'+
+                '<td>'+d.Notes+'</td>'+
+            '</tr>'+
+            '<tr>'+
+                '<td>MFG Notes:</td>'+
+                '<td>'+d.MFGNotes+'</td>'+
+            '</tr>'+
+            '<tr>'+
+                '<td>ESQ/ECO Comments:</td>'+
+                '<td>' + d.ECOComment + '</td>' +
+            '</tr>'+
+        '</table>';
     },
 
     initUI = function () {
@@ -421,8 +467,21 @@ window.app.projectSheet = (function ($) {
                     }
                 },
                 {
-                    "mData": null,
+                    "mData": 'Id',
+                    //"width":'250px',
                     "aTargets": [1],
+                    "className": 'details-control',
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+                        //var button= '<span><i class="fa fa-plus"></i></span>'
+                        var button = '<span></span>'
+                        return button;
+                    }
+                },
+                {
+                    "mData": null,
+                    "aTargets": [2],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
@@ -442,7 +501,7 @@ window.app.projectSheet = (function ($) {
                 },
                 {
                     "mData": 'SequenceNumber',
-                    "aTargets": [2],
+                    "aTargets": [3],
                     "bSortable": true,
                     "bSearchable": false
                 },
@@ -450,17 +509,17 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ProjectNumber',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [3]
+                    "aTargets": [4]
                 },
                 {
                     "mData": 'SerialNumber',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [4]
+                    "aTargets": [5]
                 },
                 {
                     "mData": null,
-                    "aTargets": [5],
+                    "aTargets": [6],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
@@ -477,17 +536,17 @@ window.app.projectSheet = (function ($) {
                     "mData": 'PlannedSetDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [6]
+                    "aTargets": [7]
                 },
                 {
                     "mData": 'ActualSetDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [7]
+                    "aTargets": [8]
                 },
                 {
                     "mData": 'PlannedOfflineDate',
-                    "aTargets": [8],
+                    "aTargets": [9],
                     "bSortable": true,
                     "bSearchable": false
                 },
@@ -495,43 +554,43 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ActualOfflineDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [9]
+                    "aTargets": [10]
                 },
                 {
                     "mData": 'ProductionCompleteDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [10]
+                    "aTargets": [11]
                 },
                 {
                     "mData": 'ProjectCloseDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [11]
+                    "aTargets": [12]
                 },
                 {
                     "mData": 'PromiseDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [12]
+                    "aTargets": [13]
                 },
                 {
                     "mData": 'TruckModel',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [13]
+                    "aTargets": [14]
                 },
                 {
                     "mData": 'SOLDFS',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [14]
+                    "aTargets": [15]
                 },
                 {
                     "mData": 'EstimatedCost',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [15],
+                    "aTargets": [16],
                     "mRender": function (data, type, full) {
                         var dd = "";
                         if (data != null || data != undefined) {
@@ -551,46 +610,52 @@ window.app.projectSheet = (function ($) {
                     "mData": 'ProductionOrdersStatus',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [16],
+                    "aTargets": [17],
                     "name": 'ProductionOrdersStatus'
                 },
                 {
                     "mData": 'JobCard',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [17],
+                    "aTargets": [18],
                     "name": 'JobCard'
                 },
                 {
                     "mData": 'BarcodeNumber',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [18]
+                    "aTargets": [19]
                 },
                 {
                     "mData": 'CurrentStation',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [19]
+                    "aTargets": [20]
                 },
                 {
                     "mData": 'CurrentStationDate',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [20]
-                },
-                {
-                    "mData": 'Notes',
-                    "bSearchable": false,
-                    "bSortable": true,
                     "aTargets": [21]
                 },
-                {
-                    "mData": 'MFGNotes',
-                    "bSearchable": false,
-                    "bSortable": true,
-                    "aTargets": [22]
-                }
+                //{
+                //    "mData": 'Notes',
+                //    "bSearchable": false,
+                //    "bSortable": true,
+                //    "aTargets": [22]
+                //},
+                //{
+                //    "mData": 'MFGNotes',
+                //    "bSearchable": false,
+                //    "bSortable": true,
+                //    "aTargets": [23]
+                //},
+                //{
+                //    "mData": 'ECOComment',
+                //    "bSearchable": false,
+                //    "bSortable": true,
+                //    "aTargets": [24]
+                //}
             ],
             //"lengthMenu": [1,2,3,4,10, 25, 50],
             "fnDrawCallback": function (oSettings) {
@@ -618,6 +683,7 @@ window.app.projectSheet = (function ($) {
                     $(nRow).removeClass('highlight');
                 }
                 renderProductionStatusDropDown(table, iDisplayIndex, aData);
+                renderJobCardDropDown(table, iDisplayIndex, aData);
             },
             "order": [[5, 'asc']],
             select: {
@@ -666,6 +732,7 @@ window.app.projectSheet = (function ($) {
                                     var isSuccess = response.success;
                                     var message = response.message;
                                     if (isSuccess == true) {
+                                        successBox(message);
                                         refreshGrid();
                                     } else {
                                         table.cell(indexes[0]).nodes().to$().html(oldValue);
@@ -695,6 +762,7 @@ window.app.projectSheet = (function ($) {
                                     var isSuccess = response.success;
                                     var message = response.message;
                                     if (isSuccess == true) {
+                                        successBox(message);
                                         refreshGrid();
                                     } else {
                                         table.cell(indexes[0]).nodes().to$().html(oldValue);
@@ -753,9 +821,58 @@ window.app.projectSheet = (function ($) {
                 var isSuccess = response.success;
                 var message = response.message;
                 if (isSuccess == true) {
+                    successBox(message);
                     refreshGrid();
                 } else {
                     selectInput.val(aData.ProductionOrdersStatusId);
+                    if (message.toLowerCase().indexOf("error") != -1) {
+                        errorBox(message);
+                    } else {
+                        $('#loadingDiv').hide();
+                        warningBox(message);
+                    }
+                }
+            }).fail(function (err) {
+                selectInput.val(aData.ProductionOrdersStatusId);
+                var message = "Error occurred. Query cannot be processed.";
+                errorBox(message);
+                return false;
+            })
+        });
+
+        //selectInput.select2({
+        //    placeholder: "Select",
+        //    width: "100%"
+        //});
+    },
+    renderJobCardDropDown = function (table, iDisplayIndex, aData) {
+        var selectInput = $('<select>');
+        //selectInput.addClass("form-control");
+        var dropdownDataSource = [{ Id: null, Name: '' }].concat(jobCardStatuses.map(function (item) {
+            return {
+                Id: item.Id,
+                Name: item.Caption
+            }
+        }));
+        $.each(dropdownDataSource, function (index, value) {
+            var $option = $('<option>').attr('value', value.Id).text(value.Name);
+            if (aData['JobCardId'] == value.Id) {
+                $option.attr("selected", "selected");
+            }
+            selectInput.append($option);
+        })
+        var targetElement = table.cell(iDisplayIndex, "JobCard:name").nodes().to$();
+        targetElement.html(selectInput);
+        selectInput.on('change', function (e) {
+            var selectControl = $(this);
+            $.when(fnSetJobCardInline(aData.Id, selectControl.val())).done(function (response) {
+                var isSuccess = response.success;
+                var message = response.message;
+                if (isSuccess == true) {
+                    successBox(message);
+                    refreshGrid();
+                } else {
+                    selectInput.val(aData.JobCardId);
                     if (message.toLowerCase().indexOf("error") != -1) {
                         errorBox(message);
                     } else {
@@ -892,7 +1009,7 @@ window.app.projectSheet = (function ($) {
 
         return defer.promise();
     },
-    fnSetProductionOrdersStatusInline = function (id, productionOrdersStatus) {
+    fnSetProductionOrdersStatusInline = function (id, productionOrdersStatusId) {
         var url = '/ProjectSheet/SetProductionOrdersStatus';
         var defer = $.Deferred();
         $.ajax({
@@ -900,7 +1017,25 @@ window.app.projectSheet = (function ($) {
             type: 'post',
             data: {
                 id: id,
-                productionOrdersStatus: productionOrdersStatus
+                productionOrdersStatusId: productionOrdersStatusId
+            }
+        }).done(function (response) {
+            defer.resolve(response);
+        }).fail(function (err) {
+            defer.reject(err);
+        });
+
+        return defer.promise();
+    },
+    fnSetJobCardInline = function (id, jobCardId) {
+        var url = '/ProjectSheet/SetJobCard';
+        var defer = $.Deferred();
+        $.ajax({
+            url: url,
+            type: 'post',
+            data: {
+                id: id,
+                jobCardId: jobCardId
             }
         }).done(function (response) {
             defer.resolve(response);

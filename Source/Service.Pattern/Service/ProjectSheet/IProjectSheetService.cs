@@ -42,7 +42,8 @@ namespace Service.Pattern.Service
         //ImportTimeStampAndDateFromLogAndComments
         ValidationDTO ImportTimeStampAndDateFromLogs();
         ValidationDTO SaveESQECO(ProjectSheet entity);
-
-
+        ValidationDTO SaveProductionOrdersStatus(ProjectSheet entity);
+        ValidationDTO SaveJobCard(ProjectSheet entity);
+        ValidationDTO SavePlannedSetDate(ProjectSheet entity);
     }
 }

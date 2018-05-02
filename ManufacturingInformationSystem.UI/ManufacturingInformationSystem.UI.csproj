@@ -1287,6 +1287,8 @@
     <Content Include="Content\img\project-sheet-detail-images\CBOM-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\CBOM.png" />
     <Content Include="Content\img\project-sheet-detail-images\clark-monster-vehicle.png" />
+    <Content Include="Content\img\project-sheet-detail-images\details-control-collapse.png" />
+    <Content Include="Content\img\project-sheet-detail-images\details-control-expand.png" />
     <Content Include="Content\img\project-sheet-detail-images\home-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\location-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list-hover.png" />
@@ -2454,12 +2456,12 @@
     <Content Include="Views\AndOnStationBulb\Index.cshtml" />
     <Content Include="Views\AndOnStationBulb\Create.cshtml" />
     <Content Include="Views\ExcelMigration\Index.cshtml" />
-    <Content Include="Views\Master\Index.cshtml" />
     <Content Include="Views\AndOnInteractiveUI\Index.cshtml" />
     <Content Include="Views\SequenceMigration\Resequence.cshtml" />
     <Content Include="Views\EngineerProcessSheetSnapShot\AddCommentView.cshtml" />
     <Content Include="Views\EngineerProcessSheetSnapShot\_EQSECOComment.cshtml" />
     <Content Include="Views\SequenceMigration\ConfirmResequence.cshtml" />
+    <Content Include="Views\Master\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2477,6 +2479,7 @@
     <Folder Include="logs\" />
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
+    <Folder Include="Views\ExcelMigration\Master\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

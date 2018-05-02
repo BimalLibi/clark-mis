@@ -252,6 +252,7 @@ table.dataTable tbody tr td:last-child {
     background-color: rgb(208, 223, 237);
 }
 
+
 #AndOnReportTable {
     width: 1000px;
     padding: 30px 30px 0;
@@ -350,6 +351,14 @@ tbody td .btn {
     margin: 0 0 5px;
     /*min-width: 80px;*/
     text-align: left;
+}
+
+td.details-control {
+    background: url('../../Content/img/project-sheet-detail-images/details-control-expand.png') no-repeat center center !important;
+    cursor: pointer;
+}
+tr.shown td.details-control {
+    background: url('../../Content/img/project-sheet-detail-images/details-control-collapse.png') no-repeat center center !important;
 }
 
 .btn.delete {
