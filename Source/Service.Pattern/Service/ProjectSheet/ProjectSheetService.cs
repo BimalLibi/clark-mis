@@ -386,13 +386,27 @@ namespace Service.Pattern.Service
 
                     //update only manual Entry fields
                     // model.SequenceNumber = _projectSheetRepository.GetAllQueryable().Max(x => x.SequenceNumber) + 1;//.OrderByDescending(x => x.SequenceNumber).FirstOrDefault().SequenceNumber+1;
-                    if (entity.PlannedSetDate.HasValue)
+
+                    var isScanned = _projectSheetStationScanLogRepository.TableAsNoTracking.Any(x => x.ProjectSheetId == model.Id);
+                    bool isDisplayed = false;
+                    if (_projectSheetScheduleRepository.TableAsNoTracking.Any(x => x.ProjectSheetId == model.Id))
                     {
-                        model.PlannedSetDate = entity.PlannedSetDate.Value;
+                        isDisplayed = _projectSheetScheduleRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetId == model.Id).IsDisplayed;
                     }
-                    else
+
+                    //ViewBag.IsPlannedDateEditable = (isDisplayed || isScanned) ? false : true;
+                    //if (!_projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == model.Id).Any())
+                    if(!isDisplayed || !isScanned)
                     {
-                        model.PlannedSetDate = null;
+                        if (entity.PlannedSetDate.HasValue)
+                        {
+                            model.PlannedSetDate = entity.PlannedSetDate.Value;
+                        }
+                        else
+                        {
+                            model.PlannedSetDate = null;
+                        }
+                        
                     }
                     if (entity.PlannedOfflineDate.HasValue)
                     {

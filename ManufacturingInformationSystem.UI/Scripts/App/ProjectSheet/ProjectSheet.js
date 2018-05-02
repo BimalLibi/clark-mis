@@ -735,19 +735,21 @@ window.app.projectSheet = (function ($) {
                                         successBox(message);
                                         refreshGrid();
                                     } else {
-                                        table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                        //table.cell(indexes[0]).nodes().to$().html(oldValue);
                                         if (message.toLowerCase().indexOf("error") != -1) {
                                             errorBox(message);
+                                            refreshGrid();
                                         } else {
                                             $('#loadingDiv').hide();
                                             warningBox(message);
+                                            refreshGrid();
                                         }
                                     }
                                 }).fail(function (err) {
-                                    table.cell(indexes[0]).nodes().to$().html(oldValue);
+                                    //table.cell(indexes[0]).nodes().to$().html(oldValue);
                                     var message = "Error occurred. Query cannot be processed.";
                                     errorBox(message);
-                                    return false;
+                                    //return false;
                                 })
                             });
                             break;
@@ -768,9 +770,11 @@ window.app.projectSheet = (function ($) {
                                         table.cell(indexes[0]).nodes().to$().html(oldValue);
                                         if (message.toLowerCase().indexOf("error") != -1) {
                                             errorBox(message);
+                                            refreshGrid();
                                         } else {
                                             $('#loadingDiv').hide();
                                             warningBox(message);
+                                            refreshGrid();
                                         }
                                     }
                                 }).fail(function (err) {
@@ -827,15 +831,18 @@ window.app.projectSheet = (function ($) {
                     selectInput.val(aData.ProductionOrdersStatusId);
                     if (message.toLowerCase().indexOf("error") != -1) {
                         errorBox(message);
+                        refreshGrid();
                     } else {
                         $('#loadingDiv').hide();
                         warningBox(message);
+                        refreshGrid();
                     }
                 }
             }).fail(function (err) {
                 selectInput.val(aData.ProductionOrdersStatusId);
                 var message = "Error occurred. Query cannot be processed.";
                 errorBox(message);
+                refreshGrid();
                 return false;
             })
         });
@@ -875,15 +882,18 @@ window.app.projectSheet = (function ($) {
                     selectInput.val(aData.JobCardId);
                     if (message.toLowerCase().indexOf("error") != -1) {
                         errorBox(message);
+                        refreshGrid();
                     } else {
                         $('#loadingDiv').hide();
                         warningBox(message);
+                        refreshGrid();
                     }
                 }
             }).fail(function (err) {
                 selectInput.val(aData.ProductionOrdersStatusId);
                 var message = "Error occurred. Query cannot be processed.";
                 errorBox(message);
+                refreshGrid();
                 return false;
             })
         });
@@ -1244,7 +1254,7 @@ window.app.projectSheet = (function ($) {
         $('#warning-box-2 .mb-content').html(message);
         $('#warning-box-2').addClass('open');
 
-        $('#warning-box .btn-Ok').attr("data-id", projectId);
+        //$('#warning-box .btn-Ok').attr("data-id", projectId);
     };
     warningBoxForSchedule = function (message) {
         $('#warning-box .mb-content').empty();

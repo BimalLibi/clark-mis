@@ -558,8 +558,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             ViewBag.SoldFs = new SelectList(SoldFs, "Text", "Value");
 
+            //var isScanned = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any();
+            //bool isDisplayed = false;
+            //if(_projectSheetScheduleService.GetAllProjectSheetSchedule().Any(x => x.ProjectSheetId == Id))
+            //{
+            //    isDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == Id).IsDisplayed;
+            //}
 
-            ViewBag.IsPlannedDateEditable = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == Id).Any() ? false : true;
+            //ViewBag.IsPlannedDateEditable = (isDisplayed || isScanned) ? false : true;
+
+            ViewBag.IsPlannedDateEditable = IsPlannedSetDateEditable(Id);
 
             var configurations = this._commonService.GetAllConfiguration();
             ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue;
@@ -1040,15 +1048,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        private bool IsPlannedSetDateEditable(Guid id)
+        {
+            //id => ProjectSheetId
+            var result = new ValidationDTO();
+            var isScanned = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == id).Any();
+            bool isDisplayed = false;
+            if (_projectSheetScheduleService.GetAllProjectSheetSchedule().Any(x => x.ProjectSheetId == id))
+            {
+                isDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == id).IsDisplayed;
+            }
+
+            return (isDisplayed || isScanned) ? false : true;
+        }
+
         private ValidationDTO ValidatePlannedSetDate(ProjectSheet entity)
         {
             var result = new ValidationDTO();
             result.Output = true;
-            
-            if(_projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == entity.Id).Any())
+            if (!IsPlannedSetDateEditable(entity.Id))
             {
                 result.Output = false;
-                result.Message = "Planned set date can't not be edited for this project. This project has already been scanned.";
+                result.Message = "Planned set date can't not be edited for this project. This project has already been schreduled.";
             }
             if (IsHoliday(entity.PlannedSetDate.Value))
             {

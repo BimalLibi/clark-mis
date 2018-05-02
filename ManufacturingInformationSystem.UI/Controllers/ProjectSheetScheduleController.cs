@@ -132,6 +132,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
+                if (entity.IsDisplayed)
+                {
+                    var projectSheet = _projectSheetService.GetById(entity.ProjectSheetId);
+                    if (!projectSheet.PlannedSetDate.HasValue)
+                    {
+                        return Json(new { success = false, message = "Can't Schedule the project. Planned Set Date is not set in the respective project sheet." }, JsonRequestBehavior.AllowGet);
+
+                    }
+                }
                 var result = _projectSheetScheduleService.SaveProjectSchedule(entity);
                 if (result.Output)
                 {
