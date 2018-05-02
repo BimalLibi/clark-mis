@@ -13,7 +13,11 @@ namespace ManufacturingInformationSystem.Entities.Model
     public class ProjectImported
     {
         public string ProjectNumber { get; set; }
+        //For Project Sheet Import
         public string TruckModel { get; set; }
+
+        //For Project Sheet Sync
+        public string Truck_Model { get; set; }
         public DateTime PlannedStartDate { get; set; }
         public string SRNumber { get; set; }
 

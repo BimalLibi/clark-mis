@@ -305,9 +305,19 @@ namespace Service.Pattern.Service
                     result.Message = String.Format("Project-{0} is not available. in BAAN", projectSheetFromMISDB.ProjectNumber);
                     return result;
                 }
+
+                var truckModel = _truckModelRepo.GetAllQueryable().FirstOrDefault((x => x.Name.ToLower().Trim() == projectSheetFromBAANDB.Truck_Model.Trim().ToLower()));
+                if (truckModel == null)
+                {
+                    result.Output = false;
+                    result.Message = String.Format("Truck Model-{0} is not available. in MIS", projectSheetFromBAANDB.Truck_Model);
+                    return result;
+                }
+                
                 projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
                 projectSheetFromMISDB.EstimatedCost = Math.Round(Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString()), 2);
                 projectSheetFromMISDB.SOLDFS = projectSheetFromBAANDB.SOLD_FS;
+                projectSheetFromMISDB.TruckModelId = truckModel.Id;
 
                 if (!string.IsNullOrWhiteSpace(projectSheetFromBAANDB.SerialNumber))
                 {
