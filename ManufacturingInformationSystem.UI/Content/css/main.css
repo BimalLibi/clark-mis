@@ -1171,3 +1171,31 @@ table#table-list-commentlog.table tbody tr td {
 .success-pop h3 {
     line-height: 26px;
 }
+.table-notes-holder {
+    width: 800px;
+    margin-left: 9%;
+    background-color: #ffffff;
+}
+.table-notes-holder tr {
+    background-color: transparent !important;
+}
+.title-notes {
+    font-size: 14px;
+    display: block;
+    font-weight: 600;
+    margin: 2.5px 0 3px;
+}
+.content-notes {
+    min-height: 40px;
+    display: block;
+    margin: 0 0 2.5px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    line-height: 20px;
+    font-size: 13px;
+}
+.editable-td i.fa.fa-pencil {
+    float: right;
+    margin: 3px -15px 0 0;
+}

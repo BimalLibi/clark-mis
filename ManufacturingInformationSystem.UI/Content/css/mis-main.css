@@ -691,7 +691,6 @@ header h1 {
 }
 
 .status-head {
-    /* width: 30%; */
     width: 45%;
     display: flex;
     float: right;
@@ -707,7 +706,21 @@ header h1 {
 .status-head span:last-child {
     margin: 0;
 }
-
+@media(min-width: 1200px) {
+    .status-head {
+        width: 35%;
+    }
+}
+@media(min-width: 1600px) {
+    .status-head {
+        width: 54%;
+    }
+}
+@media(min-width: 1800px) {
+    .status-head {
+        width: 45%;
+    }
+}
 @media (max-width:479px) {
     .list-header {
         font-size: 9px;
@@ -800,24 +813,6 @@ header h1 {
     width: 70%;
 }
 
-@media (min-width:768px) {
-    .listing-wrapper ul li span {
-        /*line-height: 40px;*/
-    }
-}
-
-@media(min-width:780px) {
-    /*.listing-wrapper ul li{
-         font-size: 18px;
-    }*/
-}
-
-@media(min-width:1024px) {
-    /*.listing-wrapper ul li{
-        font-size: 24px;
-    }*/
-}
-
 @media(min-width:1200px) {
     .listing-wrapper ul li {
         font-size: 25px;
@@ -836,7 +831,12 @@ header h1 {
     color: #0b87bf;
     text-align: center;
 }
-
+@media(min-width: 1200px) and (max-width: 1365px) {
+    .sequence-number,
+    .sequence-number + span {
+        margin: 11px 20px 0 0;
+    }
+}
 .eco {
     width: 22px;
     height: 100%;
@@ -973,17 +973,22 @@ header h1 {
 
 @media(min-width:768px) {
     .listing-wrapper ul li {
-        /* min-height: 70px;
-        font-size: 30px; */
         min-height: 40px;
         font-size: 18px;
     }
 }
-
+@media(min-width: 1200px){
+    .listing-wrapper ul li {
+        min-height: 64px;
+        font-size: 20px;
+    }
+}
 @media(min-width:1366px) {
+    .listing-wrapper ul li {
+        min-height: 40px;
+        font-size: 18px;
+    }
     .total-ongoing-status .counts span {
-        /* width: 80px;
-        height: 80px; */
         width: 50px;
         height: 50px;
     }
@@ -1272,7 +1277,7 @@ bottom: auto;
 }
 
 .lateProject {
-    color: red;
+    color: #da0808;
 }
 
 .card {
@@ -1787,8 +1792,11 @@ table.table tbody tr:nth-of-type(2n) {
 .td-pdf-link a i {
     margin: 0 5px 0 0;
     color: rgb(255, 0, 0);
+    font-size: 18px;
 }
-
+.support-file-directory i.fa.fa-folder-open {
+    color: #deb12b;
+}
 .td-pdf-link a:hover {
     color: rgb(36, 154, 223);
     cursor: pointer;
@@ -2259,12 +2267,27 @@ figure.division1 {
     float: right;
 }
 
+@media(min-width: 1200px) {
+    .status-group {
+        width: 35% !important;
+    }
+}
 @media (min-width:1330px) {
     .status-group {
+        width: 45% !important;
         min-height: 20px;
     }
 }
-
+@media(min-width: 1600px) {
+    .status-group {
+        width: 54% !important;
+    }
+}
+@media(min-width: 1800px) {
+    .status-group {
+        width: 45% !important;
+    }
+}
 .status-group span {
     width: 20%;
     height: 23px;
@@ -2380,12 +2403,28 @@ figure.division1 {
         padding: 2.8% 0;
     }
 }
+@media(min-width: 1200px) {
+    .status-group span {
+        padding: 4.5% 0;
+    }
+}
 @media (min-width: 1366px) {
     .status-group span {
         padding: 4.7% 0;
     }
 }
-
+@media(min-width: 1600px) {
+    .status-group span {
+        margin: -4% 2% 0 1%;
+        padding: 5% 0;
+    }
+}
+@media(min-width: 1800px) {
+    .status-group span {
+        margin: -2% 2% 0 1%;
+        padding: 4.7% 0;
+    }
+}
 /* =============== Start Variant Option =============== */
 
 .variant-option-seq-no {

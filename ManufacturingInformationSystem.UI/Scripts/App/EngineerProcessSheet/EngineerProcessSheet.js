@@ -383,7 +383,15 @@ window.app.engineerProjectSheet = (function ($) {
             if ($('.button-wrapper .variant-option').hasClass('active')) {
                 tableHeight = tableHeight - 20;
             }
-            var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 180;//to fixed scroll going down issue
+            if ($('.button-wrapper .support-files').hasClass('active')) {
+                if (getParameterByName("pageName") == "scan") {
+                    tableHeight = tableHeight - 70;
+                } else {
+                    tableHeight = tableHeight - 120;
+                }
+                
+            }
+            var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
                 size: '24px',
                 //color: '#ffffff',
