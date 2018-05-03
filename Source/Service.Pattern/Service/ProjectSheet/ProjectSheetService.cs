@@ -394,9 +394,9 @@ namespace Service.Pattern.Service
                         isDisplayed = _projectSheetScheduleRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetId == model.Id).IsDisplayed;
                     }
 
-                    //ViewBag.IsPlannedDateEditable = (isDisplayed || isScanned) ? false : true;
+                    var isPlannedDateEditable = (isDisplayed || isScanned) ? false : true;
                     //if (!_projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == model.Id).Any())
-                    if(!isDisplayed || !isScanned)
+                    if(isPlannedDateEditable)
                     {
                         if (entity.PlannedSetDate.HasValue)
                         {
