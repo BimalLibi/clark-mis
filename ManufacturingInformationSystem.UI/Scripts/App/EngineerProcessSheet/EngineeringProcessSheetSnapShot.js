@@ -544,8 +544,8 @@
         });
     };
     function AddDummyDataToArr(arr) {
-        var pageSize = 6;
-        if (arr.length < 4) {
+        var pageSize = 9;
+        if (arr.length < 9) {
             var maxDummyData = pageSize - arr.length;
             for (var i = 0; i < maxDummyData; i++) {
                 arr.push({
