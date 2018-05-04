@@ -927,7 +927,7 @@ window.app.projectSheet = (function ($) {
                 inputGroupDiv.addClass('date');
 
                 var input = $('<input>');
-                input.addClass('form-control');
+                input.addClass('form-control inline-datepicker');
                 input.attr('readonly', '');
 
                 var span = $('<span>');

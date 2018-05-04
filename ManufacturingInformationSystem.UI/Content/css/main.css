@@ -1200,6 +1200,10 @@ table#table-list-commentlog.table tbody tr td {
     margin: 3px -15px 0 0;
 }
 
+.inline-datepicker {
+    width: 90px !important;
+}
+
 .dataTables_info .select-info {
     display: none;
 }
