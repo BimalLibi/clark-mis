@@ -3828,9 +3828,10 @@ button.swal2-cancel {
     }
 }
 
+#frm-ChangeIssueLevel .form-col-3,
 #add-comment-form .form-col-3 {
-        margin: 0 0 15px;
-    }
+    margin: 0 0 15px;
+}
 
 .passcode-input {
     position: relative;
