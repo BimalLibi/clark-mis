@@ -506,6 +506,7 @@ window.app.andonlocationmap = (function ($) {
                         qa: locationData.filter(function (el) { return el.LocationName == 'qa'; })[0],
                         tupaint: locationData.filter(function (el) { return el.LocationName == 'T/UPaint'; })[0],
                         mod: locationData.filter(function (el) { return el.LocationName == 'mod'; })[0],
+                        material: locationData.filter(function (el) { return el.LocationName == 'material'; })[0],
                     }
                 }
             })

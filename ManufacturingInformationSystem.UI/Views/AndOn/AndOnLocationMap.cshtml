@@ -64,6 +64,7 @@
                 </div>
             </div>
             <!-- location row end -->
+
             <!-- location row start -->
             <div class="location-row clearfix">
                 <div class="single-volume left-align">
@@ -112,7 +113,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="empty-align"></div>
+                <div class="single-volume">
+                    <div class="grid-wrap">
+                        <div class="grid-title">
+                            <span>Material</span>
+                        </div>
+                        <station-item v-cloak v-for="stationitem in location.material.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
+                        <div class="ribbon-wrap" v-if="location.material.FullCycleCount!=0">
+                            <div class="ribbon ribbon-left">
+                                <span v-cloak>{{location.material.FullCycleCount}}</span>
+                            </div>
+                            <div class="ribbon ribbon-right">
+                                <span v-cloak>{{location.material.Duration}}</span>
+                            </div>
+                        </div>
+                        <div class="grid-title-bottom" v-if="location.cl3.FullCycleCountForLastIssueLevelRed!=0">
+                            <span v-cloak>{{location.material.FullCycleCountForLastIssueLevelRed}}</span>
+                            <span v-cloak>{{location.material.DurationForLastIssueLevelRed}}</span>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="empty-align"></div>*@
                 <div class="single-volume">
                     <div class="grid-wrap">
                         <div class="grid-title">
@@ -136,6 +157,7 @@
                 </div>
             </div>
             <!-- location row end -->
+
             <!-- location row start -->
             <div class="location-row clearfix">
                 <div class="col-8">
