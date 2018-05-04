@@ -815,7 +815,7 @@ td.fixed-content {
 /* ======================= End Table Drop Down ======================= */
 
 /* ======================= Start Loader ======================= */
-
+#updatingDiv,
 #loadingDiv {
     width: 100% !important;
     height: 100% !important;
@@ -826,6 +826,7 @@ td.fixed-content {
     top: 0;
 }
 
+#updatingDiv i,
 #loadingDiv i {
     position: fixed;
     left: 50%;
@@ -837,7 +838,14 @@ td.fixed-content {
     -o-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
 }
-
+.loading-text {
+    position: absolute;
+    color: #fff;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 50px 0 0 25px;
+}
 /* ======================= End Loader ======================= */
 
 span.error {

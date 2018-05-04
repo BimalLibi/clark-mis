@@ -401,8 +401,8 @@ window.app.projectSheet = (function ($) {
                 });
                 return false;
             });
-        }
-    tableStyles = function () {
+        },
+        tableStyles = function () {
         $('.dataTables_filter input').addClass("input-small");
         $('.dataTables_filter input').parent().parent().parent().addClass("text-right");
         $('.dataTables_length select').addClass("select2-wrapper span12");
@@ -733,10 +733,9 @@ window.app.projectSheet = (function ($) {
                                         if (newValue == oldValue) {
                                             return;
                                         }
-                                        //showSavingLoader();
+                                        showSavingLoader();
                                         $.when(fnSetSequenceInline(rowData[0].Id, newValue)).done(function (response) {
-                                            //hideSavingLoader();
-                                            //$('#loadingDiv').html('');
+                                            hideSavingLoader();
                                             var isSuccess = response.success;
                                             var message = response.message;
                                             if (isSuccess == true) {
@@ -753,6 +752,7 @@ window.app.projectSheet = (function ($) {
                                                 }
                                             }
                                         }).fail(function (err) {
+                                            hideSavingLoader();
                                             //table.cell(indexes[0]).nodes().to$().html(oldValue);
                                             var message = "Error occurred. Query cannot be processed.";
                                             errorBox(message);
@@ -767,7 +767,9 @@ window.app.projectSheet = (function ($) {
                                         if (newValue == oldValue) {
                                             return;
                                         }
+                                        showSavingLoader();
                                         $.when(fnSetPlannedSetDateInline(rowData[0].Id, newValue)).done(function (response) {
+                                            hideSavingLoader();
                                             var isSuccess = response.success;
                                             var message = response.message;
                                             if (isSuccess == true) {
@@ -778,17 +780,17 @@ window.app.projectSheet = (function ($) {
                                                     errorBox(message);
                                                     refreshGrid();
                                                 } else {
-                                                    $('#loadingDiv').hide();
                                                     warningBox(message);
                                                     refreshGrid();
                                                 }
                                             }
                                         }).fail(function (err) {
+                                            hideSavingLoader();
                                             table.cell(indexes[0]).nodes().to$().html(oldValue);
                                             var message = "Error occurred. Query cannot be processed.";
                                             errorBox(message);
                                             return false;
-                                        })
+                                        });
                                     });
                                     break;
                                 default:
@@ -827,7 +829,9 @@ window.app.projectSheet = (function ($) {
             targetElement.html(selectInput);
             selectInput.on('change', function (e) {
                 var selectControl = $(this);
+                showSavingLoader();
                 $.when(fnSetProductionOrdersStatusInline(aData.Id, selectControl.val())).done(function (response) {
+                    hideSavingLoader();
                     var isSuccess = response.success;
                     var message = response.message;
                     if (isSuccess == true) {
@@ -844,6 +848,7 @@ window.app.projectSheet = (function ($) {
                         }
                     }
                 }).fail(function (err) {
+                    hideSavingLoader();
                     selectInput.val(aData.ProductionOrdersStatusId);
                     var message = "Error occurred. Query cannot be processed.";
                     errorBox(message);
@@ -877,7 +882,9 @@ window.app.projectSheet = (function ($) {
             targetElement.html(selectInput);
             selectInput.on('change', function (e) {
                 var selectControl = $(this);
+                showSavingLoader();
                 $.when(fnSetJobCardInline(aData.Id, selectControl.val())).done(function (response) {
+                    hideSavingLoader();
                     var isSuccess = response.success;
                     var message = response.message;
                     if (isSuccess == true) {
@@ -894,6 +901,7 @@ window.app.projectSheet = (function ($) {
                         }
                     }
                 }).fail(function (err) {
+                    hideSavingLoader();
                     selectInput.val(aData.ProductionOrdersStatusId);
                     var message = "Error occurred. Query cannot be processed.";
                     errorBox(message);
@@ -996,7 +1004,8 @@ window.app.projectSheet = (function ($) {
                 data: {
                     id: id,
                     sequence: sequenceNumber
-                }
+                },
+                global: false
             }).done(function (response) {
                 defer.resolve(response);
             }).fail(function (err) {
@@ -1179,6 +1188,7 @@ window.app.projectSheet = (function ($) {
 
         },
         fnSaveSchedule = function (entity, previousValue) {
+            showSavingLoader();
             $.ajax({
                 url: '/ProjectSheetSchedule/SaveSchedule',
                 type: 'POST',
@@ -1186,6 +1196,7 @@ window.app.projectSheet = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
+                hideSavingLoader();
                 var message = "<p>" + response.message + "</p>";
                 if (response.success) {
                     //refreshGrid();
@@ -1205,6 +1216,7 @@ window.app.projectSheet = (function ($) {
                     }
                 }
             }).fail(function (response) {
+                hideSavingLoader();
                 errorBox("<p>" + response.message + "</p>");
             });
         },
@@ -1285,6 +1297,7 @@ window.app.projectSheet = (function ($) {
         support = { transitions: Modernizr.csstransitions };
 
     fnEnableESQECO = function (entity, previousValue) {
+        showSavingLoader();
         $.ajax({
             url: '/ProjectSheet/EnableESQECO',
             type: 'POST',
@@ -1292,6 +1305,7 @@ window.app.projectSheet = (function ($) {
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {
+            hideSavingLoader();
             var message = "<p>" + response.message + "</p>";
             if (response.success) {
 
@@ -1311,6 +1325,7 @@ window.app.projectSheet = (function ($) {
                 }
             }
         }).fail(function (response) {
+            hideSavingLoader();
             errorBox("<p>" + response.message + "</p>");
         });
     };
@@ -1340,16 +1355,18 @@ window.app.projectSheet = (function ($) {
         });
     };
 
-    var showSavingLoader = function() {
-        $('#loadingDiv').html('');
-        $('body').append($('<div id = "loadingDiv"><i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Saving...</span>'));
-        $('#loadingDiv').css("width", $('body').width());
-        $('#loadingDiv').css("height", $('body').height());
-        $('#loadingDiv').show();
+    var showSavingLoader = function () {
+        //$('#updatingDiv').html('');
+        if ($('#updatingDiv').length == 0) {
+            $('body').append($('<div id = "updatingDiv"><i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="loading-text">Updating...</span>'));
+        }
+        $('#updatingDiv').css("width", $('body').width());
+        $('#updatingDiv').css("height", $('body').height());
+        $('#updatingDiv').show();
     };
 
     var hideSavingLoader = function () {
-        $('#loadingDiv').show();
+        $('#updatingDiv').hide();
     };
 
     function toggleOverlay() {
@@ -1375,9 +1392,9 @@ window.app.projectSheet = (function ($) {
         }
     }
 
-    
 
-    
+
+
     return {
         onDocumentReady: onDocumentReady,
     };
