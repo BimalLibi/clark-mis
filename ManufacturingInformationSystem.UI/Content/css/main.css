@@ -1199,3 +1199,7 @@ table#table-list-commentlog.table tbody tr td {
     float: right;
     margin: 3px -15px 0 0;
 }
+
+.dataTables_info .select-info {
+    display: none;
+}
