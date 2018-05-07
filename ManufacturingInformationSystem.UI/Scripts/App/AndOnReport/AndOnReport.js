@@ -7,6 +7,7 @@ if (!window.app) {
 window.app.andonreport = (function ($) {
     var view = $('#table-list-role');
     var $andOnCommentModal = $("#andon-comment-modal");
+    var $adnOnCommentEditSave = $('#btn-edit-comment');
 
     $(window).resize(function () {
         //setTimeout(function () {
@@ -80,9 +81,11 @@ window.app.andonreport = (function ($) {
             $.when(fnGetComment($(this).attr("data-id")))
                 .done(function (response) {
                     if (response) {
-                        $andOnCommentModal.html("");
-                        $andOnCommentModal.html(response);
-                        $andOnCommentModal.show();
+                        $andOnCommentModal.find(".modal-body").html("");
+                        $andOnCommentModal.find(".modal-body").html(response);
+                        $andOnCommentModal.modal({
+                            backdrop: 'static'
+                        });
                     }
                 })
                 .fail(function (err) {
@@ -97,24 +100,38 @@ window.app.andonreport = (function ($) {
                 });
         });
 
-        $(document).off("click", ".btn-edit-comment");
-        $(document).on("click", ".btn-edit-comment", function (e) {
+        $adnOnCommentEditSave.off("click");
+        $adnOnCommentEditSave.on("click", function (e) {
             e.preventDefault();
             var data = {
                 Id: $(document).find("#Id").val(),
                 AndOnCategoryId: $(document).find("#AndOnCategory").val(),
                 Comments: $(document).find("#Comments").val()
             };
+            
+            if (data.AndOnCategoryId === "") {
+                var message = "AndOn Category is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                swal({
+                    html: message,
+                    timer: 5000,
+                    showConfirmButton: false
+                });
+                return;
+            }
+
+            if (!data.Comments) {
+                var message = "AndOn Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                swal({
+                    html: message,
+                    timer: 5000,
+                    showConfirmButton: false
+                });
+                return;
+            }
 
             fnEditAndOnComment(data);
-        });
+        })
 
-        $(document).off("click", ".btn-cancel-comment");
-        $(document).on("click", ".btn-cancel-comment", function (e) {
-            e.preventDefault();
-            $andOnCommentModal.html("");
-            $andOnCommentModal.hide();
-        });
 
         $("#btnExportCommentLog").on("click", function (e) {
             e.preventDefault();
@@ -131,8 +148,8 @@ window.app.andonreport = (function ($) {
                 refreshGridCommentLog();
                 
                 if (response.success) {
-                    $andOnCommentModal.html("");
-                    $andOnCommentModal.hide();
+                    $andOnCommentModal.find(".modal-body").html("");
+                    $andOnCommentModal.modal("hide");
                 }
 
                 message = response.data;
