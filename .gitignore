@@ -129,7 +129,7 @@ publish/
 #*.pubxml
 
 # NuGet Packages Directory
-packages/*
+#packages/*
 ## TODO: If the tool you use requires repositories.config
 ## uncomment the next line
 #!packages/repositories.config
@@ -187,3 +187,8 @@ FakesAssemblies/
 GeneratedArtifacts/
 _Pvt_Extensions/
 ModelManifest.xml
+
+/ManufacturingInformationSystem.UI/Properties/PublishProfiles/
+/ManufacturingInformationSystem.UI/logs/
+/ManufacturingInformationSystem.UI/Scripts/_references.js
+/ManufacturingInformationSystem.UI/resources/
