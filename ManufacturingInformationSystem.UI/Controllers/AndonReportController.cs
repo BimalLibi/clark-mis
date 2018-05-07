@@ -363,6 +363,32 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("CommentLog", result);
         }
 
+        public ActionResult GetAndonComment(Guid id)
+        {
+            //AndOnEventDTO model = new AndOnEventDTO();
+            //AndOnEventDTO model = _andOnReportService.
+            //AndOnEvent model = _andOnReportService.GetAllQueryable().Where(s => s.Id == id).FirstOrDefault();
+
+            var model = _andOnReportService.GetById(id);
+
+            ViewBag.color = _commonService.GetAllAndOnColor().ToList();
+
+            //var andOnCategorites = _commonService.GetAllAndOnCategories().AsEnumerable();
+            //ViewBag.AndOnCategory = _commonService.GetAllAndOnCategories().ToList();
+            var andOnCategories = _commonService.GetAllAndOnCategories().ToList();
+
+            ViewBag.AndOnCategoryId = new SelectList(_commonService.GetAllAndOnCategories().ToList(), "Id", "Name", model.AndOnCategoryId).OrderBy(o => o.Text);
+
+            //ViewBag.AndOnCategory = _commonService.GetAllAndOnCategories().ToList();
+
+            return View("_GetAndOnComment", model);
+        }
+
+        public JsonResult EditAndOnComment(AndOnEvent entity)
+        {
+            var result = _andOnReportService.UpdateAndOnComment(entity);
+            return Json(new { success = true, data = result.Message }, JsonRequestBehavior.AllowGet);
+        }
 
         [HttpGet]
         public ActionResult EditCommentLog(Guid id, string comment)

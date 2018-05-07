@@ -1006,6 +1006,7 @@
     <Content Include="assets\plugins\datatables\dataTables.responsive.css" />
     <Content Include="assets\plugins\datatables\dataTables.responsive.js" />
     <Content Include="assets\plugins\datatables\dataTables.responsive.min.js" />
+    <Content Include="assets\plugins\datatables\dataTables.select.min.js" />
     <Content Include="assets\plugins\datatables\jquery.dataTables.min.js" />
     <Content Include="assets\plugins\datatables\jszip.min.js" />
     <Content Include="assets\plugins\datatables\pdfmake.min.js" />
@@ -2462,6 +2463,7 @@
     <Content Include="Views\EngineerProcessSheetSnapShot\_EQSECOComment.cshtml" />
     <Content Include="Views\SequenceMigration\ConfirmResequence.cshtml" />
     <Content Include="Views\Master\Index.cshtml" />
+    <Content Include="Views\AndonReport\_GetAndOnComment.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

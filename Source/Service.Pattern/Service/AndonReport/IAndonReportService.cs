@@ -16,5 +16,7 @@ namespace Service.Pattern.Service
         ChartData GetAllAndOnStationReportForChart(DateTime startDate, DateTime endDate, Guid? issueLevelId);
         IQueryable<AndOnEventDTO> GetAllCommentLogEvent(DateTime startDate, DateTime endDate, Guid? issueLevelId, Guid? categoryId);
         ValidationDTO UpdateCommentLogEvent(Guid id, string comment);
+        AndOnEvent GetById(Guid id);
+        ValidationDTO UpdateAndOnComment(AndOnEvent entity);
     }
 }

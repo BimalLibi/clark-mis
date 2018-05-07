@@ -235,6 +235,25 @@ namespace Service.Pattern.Service
 
         }
 
+        public AndOnEvent GetById(Guid id)
+        {
+            //return _projectSheetRepository.Find(id);
+            return _andOnEventRepository.Find(id);
+        }
+
+        public ValidationDTO UpdateAndOnComment(AndOnEvent entity)
+        {
+            var result = new ValidationDTO();
+            AndOnEvent andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
+            andOnEvent.Comments = entity.Comments;
+            andOnEvent.AndOnCategoryId = entity.AndOnCategoryId;
+            _andOnEventRepository.Update(andOnEvent);
+            _unitOfWork.Commit();
+
+            result.Message = "Sucessfully Updated Comment";
+            return result;
+        }
+
         #endregion
 
     }

@@ -6,6 +6,7 @@ if (!window.app) {
 }
 window.app.andonreport = (function ($) {
     var view = $('#table-list-role');
+    var $andOnCommentModal = $("#andon-comment-modal");
 
     $(window).resize(function () {
         //setTimeout(function () {
@@ -68,10 +69,53 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             refreshGridCommentLog();
         });
-        $(document).on("click", ".btnEditCommentLog", function (e) {
+        //$(document).on("click", ".btnEditCommentLog", function (e) {
+        //    e.preventDefault();
+        //    fnEditCommentLog($(this).attr("data-id"), $(this).attr("data-comment"));
+        //});
+        
+        $(document).off("click", ".btnEditCommentLog");
+        $(document).on("click", ".btnEditCommentLog", function(e) {
             e.preventDefault();
-            fnEditCommentLog($(this).attr("data-id"), $(this).attr("data-comment"));
+            $.when(fnGetComment($(this).attr("data-id")))
+                .done(function (response) {
+                    if (response) {
+                        $andOnCommentModal.html("");
+                        $andOnCommentModal.html(response);
+                        $andOnCommentModal.show();
+                    }
+                })
+                .fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    swal({
+                        text: message,
+                        showCancelButton: true,
+                        cancelButtonClass: 'btn-secondary waves-effect',
+                        confirmButtonClass: 'btn-danger waves-effect waves-light'
+                    });
+                    return false;
+                });
         });
+
+        $(document).off("click", ".btn-edit-comment");
+        $(document).on("click", ".btn-edit-comment", function (e) {
+            e.preventDefault();
+            var data = {
+                Id: $(document).find("#Id").val(),
+                AndOnCategoryId: $(document).find("#AndOnCategory").val(),
+                Comments: $(document).find("#Comments").val()
+            };
+
+            fnEditAndOnComment(data);
+        });
+
+        $(document).off("click", ".btn-cancel-comment");
+        $(document).on("click", ".btn-cancel-comment", function (e) {
+            e.preventDefault();
+            $andOnCommentModal.html("");
+            $andOnCommentModal.hide();
+        });
+
         $("#btnExportCommentLog").on("click", function (e) {
             e.preventDefault();
             fnAndOnReportCommentLogExport();
@@ -79,6 +123,63 @@ window.app.andonreport = (function ($) {
         $("#btnSearchCommentLog").trigger("click");
     },
 
+    fnEditAndOnComment = function (data) {
+        console.log(data);
+        var url = "/AndonReport/EditAndonComment";
+        $.post(url, data)
+            .done(function (response) {
+                refreshGridCommentLog();
+                
+                if (response.success) {
+                    $andOnCommentModal.html("");
+                    $andOnCommentModal.hide();
+                }
+
+                message = response.data;
+
+                buttonClass = response.success == true ? "btn-success" : "btn-danger";
+
+                swal({
+                    text: message,
+
+                    showCancelButton: false,
+                    confirmButtonClass: buttonClass,
+                    confirmButtonText: 'Ok',
+                    closeOnConfirm: response
+                }).then(function (isConfirm) {
+                    //if (response.success) {
+                    //    window.location.href = "/ECRReview/Index";
+                    //}
+
+                });
+            })
+            .fail(function(err) {
+                var message = "Error occurred. Query cannot be processed.";
+                swal({
+                    text: message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
+                return false;
+            });
+    },
+
+    fnGetComment = function(id) {
+        if (id == "") {
+            return;
+        }
+        var $deferred = $.Deferred();
+        var url = "/AndonReport/GetAndonComment";
+        var data = { id: id };
+        $.get(url, data)
+            .done(function (response) {
+                $deferred.resolve(response);
+            }).fail(function(err){
+                $deferred.reject(err);
+            });
+        return $deferred.promise();
+    },
 
     fnEditCommentLog = function (id, comment) {
         //comment = 'test';
