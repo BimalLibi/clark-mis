@@ -31,6 +31,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ManufacturingInformationSystem.Console", "ManufacturingInformationSystem.Console\ManufacturingInformationSystem.Console.csproj", "{1F0ACCCB-88C2-40B5-8492-8CCEBF6D56C6}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{1E596D16-710F-4FBC-AC36-89083329B0F9}"
+	ProjectSection(SolutionItems) = preProject
+		readme.md = readme.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lib", "Lib", "{82AACD0D-6F38-42FE-9486-076C66D1A31B}"
 	ProjectSection(SolutionItems) = preProject
