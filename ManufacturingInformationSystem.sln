@@ -30,6 +30,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{16744B
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ManufacturingInformationSystem.Console", "ManufacturingInformationSystem.Console\ManufacturingInformationSystem.Console.csproj", "{1F0ACCCB-88C2-40B5-8492-8CCEBF6D56C6}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{1E596D16-710F-4FBC-AC36-89083329B0F9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lib", "Lib", "{82AACD0D-6F38-42FE-9486-076C66D1A31B}"
+	ProjectSection(SolutionItems) = preProject
+		Lib\Microsoft.Practices.ServiceLocation.dll = Lib\Microsoft.Practices.ServiceLocation.dll
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -104,5 +111,6 @@ Global
 		{6E682A14-C872-4813-B620-76E108DEA683} = {5C828FEA-6263-4EC5-A8DA-BD2C4289A38A}
 		{F68A1D19-93FB-47C1-A22B-42BEA3E4FD8C} = {5C828FEA-6263-4EC5-A8DA-BD2C4289A38A}
 		{DB0C4458-FC8E-41B9-A795-4626F19A7ADE} = {5C828FEA-6263-4EC5-A8DA-BD2C4289A38A}
+		{82AACD0D-6F38-42FE-9486-076C66D1A31B} = {1E596D16-710F-4FBC-AC36-89083329B0F9}
 	EndGlobalSection
 EndGlobal
