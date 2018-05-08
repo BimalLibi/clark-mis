@@ -331,6 +331,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IssueEndTime = q.IssueEndTime,
                 AndonCategory = q.AndOnCategory,
                 AndonIssueLevel = q.AndOnIssueLevel,
+                Duration = TimeSpan.FromMilliseconds(q.Duration).TotalMinutes.ToString("#.##"),
                 Comment = q.Comments
             }).ToList();
             var products = new System.Data.DataTable("AndOnCommentLogReport");
@@ -343,7 +344,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             products.Columns.Add("Comment");
             foreach(var item in list)
             {
-                products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, (item.IssueEndTime - item.IssueStartTime).Value.TotalMinutes.ToString("#.##"), item.AndonCategory, item.AndonIssueLevel, item.Comment);
+                products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, item.Duration, item.AndonCategory, item.AndonIssueLevel, item.Comment);
+                //products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, (item.IssueEndTime - item.IssueStartTime).Value.TotalMinutes.ToString("#.##"), item.AndonCategory, item.AndonIssueLevel, item.Comment);
             }
             grid.DataSource = products;
             grid.DataBind();
