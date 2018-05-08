@@ -711,6 +711,11 @@ header h1 {
         width: 35%;
     }
 }
+@media(min-width: 1330px) {
+    .status-head {
+        width: 45%;
+    }
+}
 @media(min-width: 1600px) {
     .status-head {
         width: 54%;
@@ -782,7 +787,7 @@ header h1 {
     min-height: 50px;
     width: 100%;
     display: block;
-    padding: 10px 15px 10px 24px;
+    padding: 8.2px 15px 8.2px 24px;
     border-bottom: 4px solid rgb(140, 139, 139);
     border-top: 4px solid rgb(255, 255, 255);
     background: rgb(235, 235, 236);
@@ -980,13 +985,13 @@ header h1 {
 @media(min-width: 1200px){
     .listing-wrapper ul li {
         min-height: 64px;
-        font-size: 20px;
+        font-size: 22px;
     }
 }
 @media(min-width:1366px) {
     .listing-wrapper ul li {
         min-height: 40px;
-        font-size: 18px;
+        font-size: 20px;
     }
     .total-ongoing-status .counts span {
         width: 50px;
@@ -2406,6 +2411,7 @@ figure.division1 {
 @media(min-width: 1200px) {
     .status-group span {
         padding: 4.5% 0;
+        margin: 0 2% 0 1%;
     }
 }
 @media (min-width: 1366px) {
@@ -2415,8 +2421,8 @@ figure.division1 {
 }
 @media(min-width: 1600px) {
     .status-group span {
-        margin: -4% 2% 0 1%;
-        padding: 5% 0;
+        margin: -2.5% 2% 0 1%;
+        padding: 4.5% 0;
     }
 }
 @media(min-width: 1800px) {
