@@ -105,25 +105,36 @@ window.app.andonreport = (function ($) {
             e.preventDefault();
             var data = {
                 Id: $(document).find("#Id").val(),
+                AndOnIssueLevelId: $(document).find("#AndOnIssueLevel").val(),
                 AndOnCategoryId: $(document).find("#AndOnCategory").val(),
                 Comments: $(document).find("#Comments").val()
             };
-            
-            if (data.AndOnCategoryId === "") {
-                var message = "AndOn Category is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+
+            if (data.AndOnIssueLevelId === "") {
+                var message = "Andon Issue level is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                 swal({
                     html: message,
-                    timer: 5000,
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+                return;
+            }
+            
+            if (data.AndOnCategoryId === "") {
+                var message = "Andon Category is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                swal({
+                    html: message,
+                    timer: 3000,
                     showConfirmButton: false
                 });
                 return;
             }
 
             if (!data.Comments) {
-                var message = "AndOn Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                var message = "Andon Comment is required. <br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                 swal({
                     html: message,
-                    timer: 5000,
+                    timer: 3000,
                     showConfirmButton: false
                 });
                 return;
@@ -141,7 +152,6 @@ window.app.andonreport = (function ($) {
     },
 
     fnEditAndOnComment = function (data) {
-        console.log(data);
         var url = "/AndonReport/EditAndonComment";
         $.post(url, data)
             .done(function (response) {

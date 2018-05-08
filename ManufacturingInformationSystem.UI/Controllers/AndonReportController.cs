@@ -367,7 +367,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var model = _andOnReportService.GetById(id);
 
+            var issueLevels = _commonService.GetAllAndOnColor().Where(q => q.IssueLevelOrder != 1).ToList();
+
             ViewBag.color = _commonService.GetAllAndOnColor().ToList();
+
+            ViewBag.AndOnIssueLevelId = new SelectList(issueLevels, "Id", "IssueLevelName", model.AndOnIssueLevelId);//.OrderBy(o => o.Text);
 
             ViewBag.AndOnCategoryId = new SelectList(_commonService.GetAllAndOnCategories().ToList(), "Id", "Name", model.AndOnCategoryId).OrderBy(o => o.Text);
 
@@ -378,13 +382,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (String.IsNullOrEmpty(entity.Comments))
             {
-                return Json(new { success = false, data = "AndOn Comment is required" }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, data = "Andon Comment is required" }, JsonRequestBehavior.AllowGet);
             }
 
             if(entity.AndOnCategoryId == null || entity.AndOnCategoryId==Guid.Empty)
             {
-                return Json(new { success = false, data = "AndOn Category is required" }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, data = "Andon Category is required" }, JsonRequestBehavior.AllowGet);
             }
+
+            if (entity.AndOnIssueLevelId == null || entity.AndOnCategoryId == Guid.Empty)
+            {
+                return Json(new { success = false, data = "Andon Issue Level is required" }, JsonRequestBehavior.AllowGet);
+            }
+
             var result = _andOnReportService.UpdateAndOnComment(entity);
             return Json(new { success = true, data = result.Message }, JsonRequestBehavior.AllowGet);
         }

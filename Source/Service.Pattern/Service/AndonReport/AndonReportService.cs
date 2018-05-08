@@ -246,6 +246,7 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             AndOnEvent andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
             andOnEvent.Comments = entity.Comments;
+            andOnEvent.AndOnIssueLevelId = entity.AndOnIssueLevelId;
             andOnEvent.AndOnCategoryId = entity.AndOnCategoryId;
             _andOnEventRepository.Update(andOnEvent);
             _unitOfWork.Commit();
