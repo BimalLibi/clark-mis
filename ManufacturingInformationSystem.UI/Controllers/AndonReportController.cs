@@ -74,7 +74,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             products.Columns.Add("Total");
             products.Columns.Add();
-            products.Rows.Add("Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)");
+            products.Rows.Add("Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)", "Occurance", "Duration(min)");
             string stationCode = string.Empty;
             int a = result.CategoryList.Count();
             List<String> rowsData = new List<String>();
@@ -120,7 +120,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             rowsData.Add("");
                         }
 
-                        products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
+                        products.Rows.Add(stationCode, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9], rowsData[10], rowsData[11]);
                     }
                 }
 
@@ -157,7 +157,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     rowsData.Add("");
                     rowsData.Add("");
                 }
-                products.Rows.Add(locationName, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
+                products.Rows.Add(locationName, rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9], rowsData[10], rowsData[11]);
             }
             rowsData = new List<String>();
             foreach (var cat in result.CategoryList)
@@ -194,7 +194,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 rowsData.Add("");
                 rowsData.Add("");
             }
-            products.Rows.Add("Grand Total", rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9]);
+            products.Rows.Add("Grand Total", rowsData[0], rowsData[1], rowsData[2], rowsData[3], rowsData[4], rowsData[5], rowsData[6], rowsData[7], rowsData[8], rowsData[9], rowsData[10], rowsData[11]);
             var grid = new GridView();
 
             grid.DataSource = products;
