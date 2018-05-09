@@ -1069,7 +1069,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (!IsPlannedSetDateEditable(entity.Id))
             {
                 result.Output = false;
-                result.Message = "Planned set date can't not be edited for this project. This project has already been schreduled.";
+                result.Message = "Planned set date can't not be edited for this project. This project has already been scheduled.";
             }
             if (IsHoliday(entity.PlannedSetDate.Value))
             {

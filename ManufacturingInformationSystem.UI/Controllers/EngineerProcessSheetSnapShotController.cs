@@ -261,14 +261,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         }
                     }
                 }
-                else
-                {
-                    filesAndFoldersList.Add(new DirectoryBrowsingModel
-                    {
-                        FileUrl = folderNameforDirectorySearch,
-                        FileName = ""
-                    });
-                }
+                //else
+                //{
+                //    filesAndFoldersList.Add(new DirectoryBrowsingModel
+                //    {
+                //        FileUrl = "",
+                //        FileName = ""
+                //    });
+                //}
             }
 
             return filesAndFoldersList;

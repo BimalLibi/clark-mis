@@ -269,7 +269,7 @@ window.app.engineerProjectSheet = (function ($) {
             currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);
-            if (page === "Support Files") fnGenerateBreadCrumbs();
+            if (page === "Support Files") fnGenerateBreadCrumbs(folderPath);
             if (getParameterByName("pageName") == "scan") {
                 if (page != undefined && page != "Home") {
                     currentPage = 1;
@@ -806,57 +806,81 @@ window.app.engineerProjectSheet = (function ($) {
         fnGetData(url, projectSheetId, "Support Files", folderPath);
     };
 
-    var fnGenerateBreadCrumbs = function () {
-        var fileUrl = $(".table-detail tr").last().attr("data-url");
-        if (fileUrl) {
-            var truckFamilyName = $("#truckFamilyName").val();
-            var subString = fileUrl.substr(fileUrl.indexOf(truckFamilyName)-1);
+    var fnGenerateBreadCrumbs = function (folderPath) {
+        var truckFamilyName = $("#truckFamilyName").val();
+        var dataUrl = "";
+        if (folderPath) {
+            var breadcrumbs = folderPath.split("/");
 
-            var dataUrl = "";
+            for (i = 0; i < breadcrumbs.length; i++) {
+                var breadcrumbName = breadcrumbs[i];
 
-            if ($(".table-detail tr").last().find("a").text() == " ") {
-                var breadcrumbs = subString.split("/");
-
-                for (i = 0; i < breadcrumbs.length; i++) {
-                    var breadcrumbName = breadcrumbs[i];
-
-                    if (i !== breadcrumbs.length - 1) {
+                if (i !== breadcrumbs.length - 1) {
+                    if (breadcrumbs[i] != "") {
                         dataUrl += "/" + breadcrumbs[i];
 
                         $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
                         $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
                         $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
-                    } else {
-                        $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
                     }
-                }
-
-                $(".table2 tbody tr").remove();
-                $(".table2 tbody").append("<tr><td>" + "No Records Found" + "</td></tr>");
-                $(".table2 tbody").find("td").addClass("no-records");
-            } else {
-                if (!folderLocationUrl) {
-                    //Need to show truck family name only in breadcrumb
-                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
                 } else {
-                    var breadcrumbs = subString.split("/");
-
-                    for (i = 0; i < breadcrumbs.length - 1; i++) {
-                        var breadcrumbName = breadcrumbs[i];
-
-                        if (i !== breadcrumbs.length - 2) {
-                            dataUrl += "/" + breadcrumbs[i];
-
-                            $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
-                            $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
-                            $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
-                        } else {
-                            $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
-                        }
-                    }
+                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
                 }
             }
+        } else {
+            $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
         }
+
+        //var fileUrl = $(".table-detail tr").last().attr("data-url");
+        //if (fileUrl) {
+        //    var truckFamilyName = $("#truckFamilyName").val();
+        //    var subString = fileUrl.substr(fileUrl.indexOf(truckFamilyName)-1);
+
+        //    var dataUrl = "";
+
+        //    if ($(".table-detail tr").last().find("a").text() == " ") {
+        //        var breadcrumbs = subString.split("/");
+
+        //        for (i = 0; i < breadcrumbs.length; i++) {
+        //            var breadcrumbName = breadcrumbs[i];
+
+        //            if (i !== breadcrumbs.length - 1) {
+        //                dataUrl += "/" + breadcrumbs[i];
+
+        //                $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
+        //                $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+        //                $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+        //            } else {
+        //                $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+        //            }
+        //        }
+
+        //        $(".table2 tbody tr").remove();
+        //        $(".table2 tbody").append("<tr><td>" + "No Records Found" + "</td></tr>");
+        //        $(".table2 tbody").find("td").addClass("no-records");
+        //    } else {
+        //        if (!folderLocationUrl) {
+        //            //Need to show truck family name only in breadcrumb
+        //            $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
+        //        } else {
+        //            var breadcrumbs = subString.split("/");
+
+        //            for (i = 0; i < breadcrumbs.length - 1; i++) {
+        //                var breadcrumbName = breadcrumbs[i];
+
+        //                if (i !== breadcrumbs.length - 2) {
+        //                    dataUrl += "/" + breadcrumbs[i];
+
+        //                    $(".table-detail .breadcrumb-wrapper ol").append("<li><a>" + breadcrumbName + "</a></li>");
+        //                    $(".table-detail .breadcrumb-wrapper ol li:last").attr("class", "support-file-directory-breadcrumb");
+        //                    $(".table-detail .breadcrumb-wrapper ol li:last").attr("data-url", dataUrl);
+        //                } else {
+        //                    $(".table-detail .breadcrumb-wrapper ol").append("<li>" + breadcrumbName + "</li>");
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
         
     };
 
