@@ -251,7 +251,7 @@ namespace Service.Pattern.Service
             _andOnEventRepository.Update(andOnEvent);
             _unitOfWork.Commit();
 
-            result.Message = "Sucessfully Updated Comment";
+            result.Message = "Andon Event Sucessfully Updated";
             return result;
         }
 
