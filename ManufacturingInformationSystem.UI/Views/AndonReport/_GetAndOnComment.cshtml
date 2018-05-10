@@ -14,7 +14,7 @@
             @Html.HiddenFor(model => model.Id)
 
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-5">
                     <div class="form-group">
                         @Html.LabelFor(model => model.AndOnIssueLevel, "AndOn Issue Level", new { @class = "" })
                         @Html.DropDownListFor(m => m.AndOnIssueLevelId, null, "--Select AndOn Issue Level--", new { @class = "form-control type-dropdown valid", @id = "AndOnIssueLevel" })
@@ -24,7 +24,7 @@
             </div>
 
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-5">
                     <div class="form-group">
                         @Html.LabelFor(model => model.AndOnCategory, "AndOn Category", new { @class = "" })
                         @Html.DropDownListFor(m => m.AndOnCategoryId, null, "--Select AndOn Category--", new { @class = "form-control type-dropdown valid", @id = "AndOnCategory" })

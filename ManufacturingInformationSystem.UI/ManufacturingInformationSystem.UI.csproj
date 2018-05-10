@@ -1387,6 +1387,8 @@
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.eot" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.ttf" />
     <Content Include="Scripts\FullscreenOverlayStyles\fonts\codropsicons\codropsicons.woff" />
+    <Content Include="Configurations\appSettings.config" />
+    <Content Include="Configurations\connectionStrings.config" />
     <None Include="job_scheduling_data_2_0.xsd">
       <SubType>Designer</SubType>
     </None>
