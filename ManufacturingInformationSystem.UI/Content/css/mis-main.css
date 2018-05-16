@@ -718,7 +718,7 @@ header h1 {
 }
 @media(min-width: 1600px) {
     .status-head {
-        width: 54%;
+        width: 50%;
     }
 }
 @media(min-width: 1800px) {
@@ -2285,7 +2285,7 @@ figure.division1 {
 }
 @media(min-width: 1600px) {
     .status-group {
-        width: 54% !important;
+        width: 50% !important;
     }
 }
 @media(min-width: 1800px) {
@@ -2422,7 +2422,7 @@ figure.division1 {
 @media(min-width: 1600px) {
     .status-group span {
         margin: -2.5% 2% 0 1%;
-        padding: 4.5% 0;
+        padding: 4.99% 0;
     }
 }
 @media(min-width: 1800px) {

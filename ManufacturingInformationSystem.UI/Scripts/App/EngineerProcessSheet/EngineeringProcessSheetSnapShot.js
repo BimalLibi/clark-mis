@@ -192,6 +192,9 @@
         if (windowWidth >= 1400) {
             _height = "405px"
         }
+        if (windowWidth >= 1600) {
+            _height = "500px"
+        }
         if (windowWidth >= 1920) {
             _height = "546px"
         }
@@ -249,6 +252,9 @@
             var _height = '314px';
             if (windowWidth >= 1400) {
                 _height = "405px"
+            }
+            if (windowWidth >= 1600) {
+                _height = "500px"
             }
             if (windowWidth >= 1920) {
                 _height = "546px"
@@ -544,8 +550,8 @@
         });
     };
     function AddDummyDataToArr(arr) {
-        var pageSize = 9;
-        if (arr.length < 9) {
+        var pageSize = 11;
+        if (arr.length < 11) {
             var maxDummyData = pageSize - arr.length;
             for (var i = 0; i < maxDummyData; i++) {
                 arr.push({
