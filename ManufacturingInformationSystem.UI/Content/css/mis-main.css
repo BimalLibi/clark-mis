@@ -718,7 +718,7 @@ header h1 {
 }
 @media(min-width: 1600px) {
     .status-head {
-        width: 50%;
+        width: 45%;
     }
 }
 @media(min-width: 1800px) {
@@ -2285,7 +2285,7 @@ figure.division1 {
 }
 @media(min-width: 1600px) {
     .status-group {
-        width: 50% !important;
+        width: 45% !important;
     }
 }
 @media(min-width: 1800px) {
@@ -2397,7 +2397,7 @@ figure.division1 {
         width: calc(100% / 6);
         margin: -2% 2% 0 1%;
         padding: 3.7% 0;
-        border: 4px solid rgb(178, 178, 178);
+        border: 3px solid rgb(178, 178, 178);
         border-radius: 5px;
         box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.3) inset, 0 5px 4px 0 rgba(255, 255, 255, 0.3);
         background-color: rgb(193, 193, 193);
@@ -2422,7 +2422,7 @@ figure.division1 {
 @media(min-width: 1600px) {
     .status-group span {
         margin: -2.5% 2% 0 1%;
-        padding: 4.99% 0;
+        padding: 5.5% 0;
     }
 }
 @media(min-width: 1800px) {
