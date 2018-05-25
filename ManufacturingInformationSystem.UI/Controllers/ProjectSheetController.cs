@@ -1566,6 +1566,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
+        [CustomAuthorize(Module = "ProjectSheetManagement")]
+        [HttpPost]
+        public ActionResult DeleteMISImportProjects(List<ProjectImported> model)
+        {
+            try
+            {
+                var result = _projectSheetService.DeleteProjectSheet(model);
+
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "The querry cannot be processed because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         #endregion
 
         #region ExportToExcel

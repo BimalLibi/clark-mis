@@ -267,6 +267,63 @@ namespace Service.Pattern.Service
             }
         }
 
+
+        public ValidationDTO DeleteProjectSheet(List<ProjectImported> entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                List<string> _notDeletedProject = new List<string>();
+                foreach(var item in entity)
+                {
+                    var deleteMISImportProjectEvent = new DeleteMISImportProjectEvent()
+                    {
+                        ProjectNumber = item.ProjectNumber
+                    };
+                    _unitOfWork.AddEvent(deleteMISImportProjectEvent);
+                    result.Output = _unitOfWork.Commit();
+                    if (!result.Output)
+                    {
+                        _notDeletedProject.Add(item.ProjectNumber);
+                    }
+                }
+
+                if (_notDeletedProject.Count > 0)
+                {
+                    result.Output = false;
+                    result.Message = string.Format("Unable to delete the following projects: {0}", string.Join(",", _notDeletedProject));
+                }
+                else
+                {
+                    result.Output = true;
+                    result.Message = "Projectsheet successfully deleted";
+                }
+
+                return result;
+            }
+            catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+            {
+                foreach (var eve in ex.EntityValidationErrors)
+                {
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        var a = ve.PropertyName;
+                        var b = ve.ErrorMessage;
+                    }
+                }
+                // _unitOfWork.Rollback();
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
         public List<ProjectImported> GetProjectFromBAAN(out int totalCount, int displayStart, int take, DateTime? fromDate, DateTime? toDate)
         {
             var rowStart = displayStart + 1;

@@ -26,6 +26,8 @@ window.app.ImportProject = (function ($) {
             refreshGrid(null,null);
         })
         $(document).on('click', '.btn-import', fnImportProject);
+        $(document).off('click', '.btn-delete');
+        $(document).on('click', '.btn-delete', fnDeleteProject);
         $(document).on('click', '#table-list .choose-project', function () {
             var $this = $(this);
             if ($this.prop('checked')) {
@@ -84,7 +86,7 @@ window.app.ImportProject = (function ($) {
         var model = [];
         if ($('#table-list tbody .choose-project:checked').length == 0) {
             $('.btn-import').removeAttr('disabled');
-            warningBox("<p>Please select atleast one project to import.</p>")
+            warningBox("<p>Please select at least one project to import.</p>")
             return;
         }
         $('#table-list tbody .choose-project:checked').each(function (index, elem) {
@@ -110,6 +112,41 @@ window.app.ImportProject = (function ($) {
             }
         }).fail(function (response) {
             $('.btn-import').removeAttr('disabled');
+            errorBox(response.message);
+        });
+        },
+    fnDeleteProject = function (e) {
+        e.preventDefault();
+        $('.btn-delete').attr('disabled', '');
+        var model = [];
+        if ($('#table-list tbody .choose-project:checked').length == 0) {
+            $('.btn-delete').removeAttr('disabled');
+            warningBox("<p>Please select at least one project to delete.</p>")
+            return;
+        }
+        $('#table-list tbody .choose-project:checked').each(function (index, elem) {
+            var project = JSON.parse($(elem).attr('data-project'));
+            model.push(project);
+        });
+
+        $.ajax({
+            url: '/ProjectSheet/DeleteMISImportProjects',
+            type: 'POST',
+            data: JSON.stringify(model),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            $('.btn-delete').removeAttr('disabled');
+            if (response.success) {
+                $('.select-all').prop('checked', false);
+                selectedRowIndex = [];
+                successBox(response.message);
+                //refreshGrid();
+            } else {
+                errorBox(response.message);
+            }
+        }).fail(function (response) {
+            $('.btn-delete').removeAttr('disabled');
             errorBox(response.message);
         });
     },
