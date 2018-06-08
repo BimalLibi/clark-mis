@@ -36,6 +36,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public IEnumerable<StationDTO> stations { get; set; }
 
         public DateTime? promiseDate { get; set; }
+        public bool isProjectCritical { get; set; }
+        public bool isProjectPastPromiseDate { get; set; }
     }
 
     public class ProjectSetOfflineGoals

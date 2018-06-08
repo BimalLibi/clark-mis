@@ -47,7 +47,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                                  x.isECO,
                                  actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                                  actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
-                                 stations =x.stations
+                                isProjectCritical = x.isProjectCritical || false,
+                                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
+                stations =x.stations
                              }).ToList();
             var _offlineGoals=offlineGoals.Select(x=> new 
                              {
@@ -62,7 +64,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                                  x.isECO,
                                  actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                                  actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
-                                 stations =x.stations
+                                isProjectCritical = x.isProjectCritical || false,
+                                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
+                stations =x.stations
                              }).ToList();
 
             Clients.All.broadcastStationChangeEvent(_setGoals, _offlineGoals, mthOfflineGoals);

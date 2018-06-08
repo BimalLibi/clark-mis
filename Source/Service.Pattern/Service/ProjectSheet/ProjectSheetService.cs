@@ -1275,6 +1275,7 @@ namespace Service.Pattern.Service
 
         public ProjectGoalsDTO GetGoalsByIds(List<Guid> ids)
         {
+            int criticalProjectDaysCount = int.Parse(_applicationConfigRepository.GetAllQueryable().FirstOrDefault(x => x.KeySystemName == "CriticalProjectDaysCount").KeyValue);
             //var processStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Id == processStageId);
             var _listDTO = new ProjectGoalsDTO();
             _listDTO.plannedSetGoals = new List<ProjectGoals>();
@@ -1316,6 +1317,8 @@ namespace Service.Pattern.Service
                              isECO = ps.IsECO == true ? true : false,
                              actualSetDate = (DateTime?)pss.ProjectSheet.ActualSetDate ?? null,
                              actualOfflineDate = (DateTime?)pss.ProjectSheet.ActualOfflineDate ?? null,
+                             promiseDate = (DateTime?)pss.ProjectSheet.PromiseDate ?? null,
+                             projectSheetId = pss.ProjectSheetId,
                              //pss.ProjectSheetId,
                              stations =
                              (j.ProjectSheetScanSnapShotList.Select(st => new StationDTO()
@@ -1332,15 +1335,31 @@ namespace Service.Pattern.Service
                              )).Where(y => y.name != "Closed Station")
                          }).ToList();
 
-
+            var data = query.Select(x => new ProjectGoals
+            {
+                name = x.name,
+                classLine = x.classLine,
+                model = x.model,
+                sequenceNumber = x.sequenceNumber,
+                plannedDate = x.plannedDate,
+                currentStation = x.currentStation,
+                projectNumber = x.projectNumber,
+                isDisplayed = x.isDisplayed,
+                isECO = x.isECO,
+                actualSetDate = x.actualSetDate,
+                actualOfflineDate = x.actualOfflineDate,
+                isProjectCritical = x.promiseDate != null ? IsProjectCritical(x.promiseDate.Value, x.projectSheetId, criticalProjectDaysCount) : false,
+                isProjectPastPromiseDate = x.promiseDate != null ? IsProjectPastPromiseDate(x.promiseDate.Value, x.projectSheetId) : false,
+                stations = x.stations
+            }).ToList();
 
             //if (processStage.Name == "Set Station")
             //{
-            _listDTO.plannedSetGoals = query;
+            _listDTO.plannedSetGoals = data;
             //}
             //else
             //{
-            _listDTO.plannedOfflineGoals = query;
+            _listDTO.plannedOfflineGoals = data;
             // }
             return _listDTO;
         }
