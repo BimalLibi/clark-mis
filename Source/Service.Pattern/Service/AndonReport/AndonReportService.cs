@@ -271,7 +271,7 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
-                    result.Message = "Failed to Updatet the AndOn Event";
+                    result.Message = "Failed to Update the AndOn Event";
                 }
             }
             return result;
