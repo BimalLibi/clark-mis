@@ -638,6 +638,7 @@ namespace Service.Pattern
                 newEvent.AndOnCategoryId = item.AndOnCategoryId;
                 newEvent.AndOnIssueLevelId = item.AndOnIssueLevelId;
                 newEvent.AndOnStationId = item.AndOnStationId;
+                newEvent.Comments = item.Comments;
                 newEvent.CreatedDate = DateTime.Now;
                 newEvent.ModifiedDate = DateTime.Now;
                 newEvent.ParentAndOnEventId = item.Id;

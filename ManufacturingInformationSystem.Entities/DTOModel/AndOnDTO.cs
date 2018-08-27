@@ -175,8 +175,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid AndOnStationId { get; set; }
 
         public string AndOnStation { get; set; }
+        public bool IsEditable { get; set; }
+        public bool IsResolved { get; set; }
 
-       
+
         public string Comments { get; set; }
 
         public Int64 Duration { get; set; }

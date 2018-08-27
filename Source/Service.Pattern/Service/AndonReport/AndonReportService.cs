@@ -200,7 +200,8 @@ namespace Service.Pattern.Service
                 IssueEndTime = s.IssueEndTime,
                 Id = s.AndOnEventId,
                 Comments = s.Comments,
-                Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value)
+                Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value),
+                IsEditable = (!s.IsResolved && s.IssueEndTime < DateTime.Today) ? false : true
             }).OrderByDescending(q => q.IssueStartTime).AsQueryable();
             return result;
         }
@@ -245,13 +246,34 @@ namespace Service.Pattern.Service
         {
             var result = new ValidationDTO();
             AndOnEvent andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
-            andOnEvent.Comments = entity.Comments;
-            andOnEvent.AndOnIssueLevelId = entity.AndOnIssueLevelId;
-            andOnEvent.AndOnCategoryId = entity.AndOnCategoryId;
-            _andOnEventRepository.Update(andOnEvent);
-            _unitOfWork.Commit();
 
-            result.Message = "Andon Event Sucessfully Updated";
+            //var isEditable = _andOnEventRepository.GetAllQueryable().Where(q => !q.IsResolved && q.ParentAndOnEventId.Value.Equals(andOnEvent.Id)).Any();
+            var editable = _andOnEventRepository.GetAllQueryable().Where(q =>
+                !q.IsResolved.Value
+                && q.ParentAndOnEventId.Value.Equals(andOnEvent.Id)
+            ).Any();
+
+            if(_andOnEventRepository.GetAllQueryable().Where(q=>!q.IsResolved.Value && q.ParentAndOnEventId.Value.Equals(andOnEvent.Id)).Any())
+            {
+                result.Output = false;
+                result.Message = "AndOn Event can't be edited.";
+            }
+            else
+            {
+                andOnEvent.Comments = entity.Comments;
+                andOnEvent.AndOnIssueLevelId = entity.AndOnIssueLevelId;
+                andOnEvent.AndOnCategoryId = entity.AndOnCategoryId;
+                _andOnEventRepository.Update(andOnEvent);
+                result.Output = _unitOfWork.Commit();
+                if (result.Output)
+                {
+                    result.Message = "Andon Event Sucessfully Updated";
+                }
+                else
+                {
+                    result.Message = "Failed to Updatet the AndOn Event";
+                }
+            }
             return result;
         }
 
