@@ -411,10 +411,14 @@ window.app.andonreport = (function ($) {
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
-                        var button = '<button class="btn btn-primary no-border btnEditCommentLog"  data-id="' + data + '" data-comment=" ' + full.Comments + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        var buttons = '';
+                        if (full.IsEditable) {
+                            buttons = '<button class="btn btn-primary no-border btnEditCommentLog"  data-id="' + data + '" data-comment=" ' + full.Comments + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
+                        }
+                        //var button = '<button class="btn btn-primary no-border btnEditCommentLog"  data-id="' + data + '" hidden="' + full.IsEdiable + '" data-comment=" ' + full.Comments + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';// +
                         //button += '<button class="btn btn-success no-border btnUserCreatePasscode" data-moduleId="' + data + '" title="Generate Passcode"><i class="fa fa-pencil"></i>&nbsp Generate Passcode</button> ';
                         //button += '<button class="btn btn-success no-border btnUserSetPasscode" data-moduleId="' + data + '" title="Set Passcode"><i class="fa fa-pencil"></i>&nbsp Set Passcode</button> ';
-                        return button;
+                        return buttons;
                     }
                 }
             ],

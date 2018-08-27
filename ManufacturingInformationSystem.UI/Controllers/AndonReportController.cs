@@ -298,9 +298,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //    }
             //}
 
-            var displayedUserList = filteredEventList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+            var displayedEventList = filteredEventList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
-            var data = displayedUserList.Select(c => new
+            var data = displayedEventList.Select(c => new
             {
                 Id = c.Id,
                 AndOnCategory = c.AndOnCategory,
@@ -308,7 +308,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Comments = c.Comments,
                 IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy HH:mm:ss"),
                 AndOnIssueLevel = c.AndOnIssueLevel,             
-                Duartion = TimeSpan.FromMilliseconds(c.Duration).TotalMinutes.ToString("#.##")
+                Duartion = TimeSpan.FromMilliseconds(c.Duration).TotalMinutes.ToString("#.##"),
+                IsEditable = c.IsEditable
             });
             return Json(new
             {

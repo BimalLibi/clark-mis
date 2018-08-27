@@ -176,7 +176,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public string AndOnStation { get; set; }
         public bool IsEditable { get; set; }
-        public bool IsResolved { get; set; }
 
 
         public string Comments { get; set; }
