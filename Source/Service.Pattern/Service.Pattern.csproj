@@ -144,6 +144,7 @@
     <Compile Include="Service\Service\Service.cs" />
     <Compile Include="Service\UserProfile\IUserProfileService.cs" />
     <Compile Include="Service\UserProfile\UserProfileService.cs" />
+    <Compile Include="Utilities\Log.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ManufacturingInformationSystem.Entities\ManufacturingInformationSystem.Entities.csproj">
