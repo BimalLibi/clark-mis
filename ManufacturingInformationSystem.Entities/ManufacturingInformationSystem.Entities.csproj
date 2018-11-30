@@ -89,6 +89,7 @@
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
+    <Compile Include="DTOModel\PickListItemsDTO.cs" />
     <Compile Include="DTOModel\ProjectGoalsDTO.cs" />
     <Compile Include="DTOModel\EngineerProjectSheetDTO.cs" />
     <Compile Include="DTOModel\ProjectImported.cs" />
@@ -100,6 +101,16 @@
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
     <Compile Include="Enum\SoundAlertLevelEnum.cs" />
+    <Compile Include="Model\ProjectSheetQualityModuleDetail.cs" />
+    <Compile Include="Model\ProjectSheetQualityModule.cs" />
+    <Compile Include="Model\ProjectSheetQualityModuleDetailPickList.cs" />
+    <Compile Include="Model\QualityCheckResult.cs" />
+    <Compile Include="Model\TruckFamilyQualityModuleQuestionRange.cs" />
+    <Compile Include="Model\TruckFamilyQualityModuleQuestion.cs" />
+    <Compile Include="Model\QAPicklist.cs" />
+    <Compile Include="Model\PickListType.cs" />
+    <Compile Include="Model\QAQuestionSeverity.cs" />
+    <Compile Include="Model\QAQuestionCategory.cs" />
     <Compile Include="Model\AndOnEventStoppage.cs" />
     <Compile Include="Model\AndOnStationBulb.cs" />
     <Compile Include="Model\MISShiftEvent.cs" />
@@ -131,6 +142,8 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Model\ProjectSheetStationScanLog.cs" />
+    <Compile Include="Model\QualityModule.cs" />
+    <Compile Include="Model\QuestionType.cs" />
     <Compile Include="Model\Reason.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -138,6 +151,8 @@
     <Compile Include="Model\ProjectSheetStationScanSnapShot.cs" />
     <Compile Include="Model\ConfigurationNumberOfDays.cs" />
     <Compile Include="Model\SequenceMigration.cs" />
+    <Compile Include="Model\AdjustmentRootCause.cs" />
+    <Compile Include="Model\TruckFamilyQualityModuleQuestionSet.cs" />
     <Compile Include="Model\TruckModelCategory.cs" />
     <Compile Include="Model\Station.cs" />
     <Compile Include="Model\TruckModel.cs" />

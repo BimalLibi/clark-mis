@@ -47,9 +47,15 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<ApplicationModule> ApplicationModule { get; set; }
         public virtual DbSet<ApplicationRoleModule> ApplicationRoleModule { get; set; }
         public virtual DbSet<ApplicationUserModule> ApplicationUserModule { get; set; }
-        //public virtual DbSet<UserType> UserType { get; set; }
-        //public virtual DbSet<ApplicationUserType> ApplicationUserType { get; set; }
-        public virtual DbSet<TruckModel> TruckModel { get; set; }
+
+
+        public virtual DbSet<UserType> UserType { get; set; }
+        public virtual DbSet<ApplicationUserType> ApplicationUserType { get; set; }
+
+
+
+        public virtual DbSet<TruckModel> TruckModel { get; set; }        
+
         public virtual DbSet<Station> ECRType { get; set; }
         public virtual DbSet<ECRStatus> ECRStatus { get; set; }
         public virtual DbSet<BlacklistPasscode> BlacklistPasscode { get; set; }
@@ -82,6 +88,25 @@ namespace ManufacturingInformationSystem.Data
         public DbSet<AndOnEventStoppage> AndOnEventStoppage { get; set; }
 
         public DbSet<SequenceMigration> SequenceMigration { get; set; }
+        public virtual DbSet<AdjustmentRootCause> AdjustmentRootCause { get; set; }
+
+        public virtual DbSet<QAQuestionCategory> QAQuestionCategory { get; set; }
+        public virtual DbSet<QAQuestionSeverity> QAQuestionSeverity { get; set; }
+        public virtual DbSet<QAPicklist> QAPicklist { get; set; }
+        public virtual DbSet<PickListType> PickListType { get; set; }
+
+
+        public virtual DbSet<QuestionType> QuestionTypeRepository { get; set; }
+        public virtual DbSet<QualityModule> QualityModuleRepository { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestionSet> TruckFamilyQualityModuleQuestionSetRepository { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestion> TruckFamilyQualityModuleQuestionRepository { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestionRange> TruckFamilyQualityModuleQuestionRangeRepository { get; set; }
+        public virtual DbSet<QualityCheckResult> QualityCheckResultRepository { get; set; }
+        public virtual DbSet<ProjectSheetQualityModule> ProjectSheetQualityModuleRepository { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetailRepository { get; set; }
+
+        public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickListRepository { get; set; }
+
 
     }
 }
