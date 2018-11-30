@@ -8,7 +8,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class PickListItemsDTO
     {
-        public List<PickListDto> Items { get; set; } = new List<PickListDto>();
+        public List<PickListDto> Items { get; set; }
 
      }
 
