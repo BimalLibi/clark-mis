@@ -11,14 +11,14 @@
 
             <div class="profile-data">
                 @{ var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
-                 var user = userIdentity == null ? string.Empty : userIdentity.Value;
-                <div class="profile-data-name">Welcome @user</div>
+                    var user = userIdentity == null ? string.Empty : userIdentity.Value;
+                    <div class="profile-data-name">Welcome @user</div>
                 }
             </div>
         </div>
     </li>
     <li class="xn-title"></li>
-    <li  id="dashboard">
+    <li id="dashboard">
         <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
     </li>
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
@@ -29,6 +29,7 @@
             </a>
         </li>
     }
+
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
     {
         <li class="has_sub" id="truck">
@@ -40,6 +41,22 @@
             </a>
         </li>
     }
+
+    <!-----QA Question Category Management----->
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
+    {
+        <li class="has_sub" id="arcause">
+            <a href="/QAQuestionCategory/Index" class="w waves-effect parentMenu">
+                <span class="img-icon">
+                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                </span>
+                <span class="xn-text"> QA Question Category Management </span>
+            </a>
+        </li>
+    }
+
+   
+
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
     {
         <li class="has_sub" id="stationMgmt">
@@ -74,7 +91,7 @@
             </a>
         </li>
     }
-    
+
     <li>
         <a href="/EngineerProcessSheetSnapshot" target="_blank" class="w waves-effect parentMenu">
             <span class="fa fa-tablet"></span><span class="xn-text"> Interactive UI </span>
