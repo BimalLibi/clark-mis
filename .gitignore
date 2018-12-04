@@ -192,3 +192,5 @@ ModelManifest.xml
 /ManufacturingInformationSystem.UI/logs/
 /ManufacturingInformationSystem.UI/Scripts/_references.js
 /ManufacturingInformationSystem.UI/resources/
+/.vs
+/packages/Newtonsoft.Json.11.0.2

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.31101.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.106
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ManufacturingInformationSystem.UI", "ManufacturingInformationSystem.UI\ManufacturingInformationSystem.UI.csproj", "{05045E92-7F9B-4609-992C-CC0EDC90440A}"
 EndProject
@@ -115,5 +115,8 @@ Global
 		{F68A1D19-93FB-47C1-A22B-42BEA3E4FD8C} = {5C828FEA-6263-4EC5-A8DA-BD2C4289A38A}
 		{DB0C4458-FC8E-41B9-A795-4626F19A7ADE} = {5C828FEA-6263-4EC5-A8DA-BD2C4289A38A}
 		{82AACD0D-6F38-42FE-9486-076C66D1A31B} = {1E596D16-710F-4FBC-AC36-89083329B0F9}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3AFBD5D4-2DD9-4BA2-BBE6-EF8DEDA95A9A}
 	EndGlobalSection
 EndGlobal

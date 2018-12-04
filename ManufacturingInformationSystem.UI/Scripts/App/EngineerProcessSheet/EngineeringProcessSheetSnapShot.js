@@ -78,6 +78,7 @@
         }
 
     });
+
     $.connection.hub.logging = true;
     $.connection.hub.start();
 
@@ -271,6 +272,7 @@
             })
         });
     }
+
     var organize = function (xs, key) {
         return xs.reduce(function (rv, x) {
             (rv[x[key]] = rv[x[key]] || []).push(x);
@@ -543,6 +545,7 @@
     //        }
     //    }
     //})
+
     function getColorForBlink() {
         return $.ajax({//Planned SET GOALS
             type: "GET",

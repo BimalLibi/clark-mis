@@ -84,6 +84,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="Repositories\IPickListTypeRepository.cs" />
+    <Compile Include="Repositories\IQAPicklistRepository.cs" />
+    <Compile Include="Repositories\IQAQuestionSeverityRepository.cs" />
+    <Compile Include="Repositories\IQAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\IAndOnStationBulbRepository.cs" />
     <Compile Include="Repositories\ISequenceMigrationRepository.cs" />
@@ -93,6 +97,7 @@
     <Compile Include="Repositories\IAndOnStationStatusRepository.cs" />
     <Compile Include="Repositories\IAndOnStationRepository.cs" />
     <Compile Include="Repositories\ICellProviderRepository.cs" />
+    <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />
     <Compile Include="Repositories\IAndOnCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnIssueLevelRepository.cs" />

@@ -40,6 +40,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '#searchProjectNumber', fnGetSearchData);
         $(document).on('click', '#back', fnBack);
         $(document).on('click', '#addComment', fnAddComment);
+        $(document).on('click', '#btnLogin', fnLogin);
         $(document).on('click', '#detail-planned-goals .btn-details', fnLoadData);
 
         $(document).on('click', '#add-comment-form #btnSaveComment', fnSaveComment);
@@ -639,6 +640,37 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
 
+    var fnLogin = function (e) {
+
+       // alert("Hello");
+        e.preventDefault();
+        var currentStateId = '#' + 'passcode-page';
+
+
+        projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
+        isReasonVisible = $(this).attr("data-is-reason-visible");
+
+        $('#loginPassCode').val('');
+
+        $('#detail-planned-goals').removeClass("open");
+        $('#detail-planned-goals').addClass("close");
+
+        overlay = document.querySelector('#Login-passcode-overlay');
+        toggleOverlay();
+
+        if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
+            isSearchResult = true;
+            $('#Login-passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
+        } else {
+            isSearchResult = false;
+            $('#Login-passcode-overlay').find('#back').attr('data-url', "detail-page");
+        }
+        $('#Login-passcode-overlay').find('#back').attr('state-for', currentStateId);
+
+
+    };
+
+
     var fnValidatePassCode = function (passcodeArg, $sender) {
         //fnValidatePassCode = function () {
         //passcode = $passcode.val();
@@ -655,7 +687,8 @@ window.app.engineerProjectSheet = (function ($) {
                     fnGetReasonsForComment();
                 } else {
                     console.log("Failure");
-                    var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    var message = response.message +
+                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
                         timer: 10000,
