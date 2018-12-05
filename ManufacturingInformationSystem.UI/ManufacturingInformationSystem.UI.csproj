@@ -2380,7 +2380,6 @@
     <Content Include="Views\AndonReport\_GetAndOnComment.cshtml" />
     <Content Include="Views\QAQuestionCategory\Form.cshtml" />
     <Content Include="Views\QAQuestionCategory\Index.cshtml" />
-    <Content Include="Views\EngineerProcessSheetSnapShot\Login.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

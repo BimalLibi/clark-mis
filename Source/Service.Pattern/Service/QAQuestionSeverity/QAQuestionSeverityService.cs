@@ -56,8 +56,7 @@ namespace Service.Pattern.Service
                 {
                     var allData = _qaQuestionSeverityRepository.GetAllQueryable();
 
-                    //to be updated..........
-                    var maxDisplayOrder = 1; //allData.Max(s => s.DisplayOrder);
+                    var maxDisplayOrder = allData.Max(s => s.DisplayOrder);
 
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
                     entity.Id = Guid.NewGuid();
