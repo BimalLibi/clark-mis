@@ -219,9 +219,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
-    <Compile Include="Controllers\QAQuestionSeverityController.cs" />
     <Compile Include="Controllers\QAQuestionCategoryController.cs" />
-    <Compile Include="Controllers\QAPicklistController.cs" />
     <Compile Include="Controllers\AndOnInteractiveUIController.cs" />
     <Compile Include="Controllers\MasterController.cs" />
     <Compile Include="Controllers\AndonReportController.cs" />
@@ -237,7 +235,6 @@
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
     <Compile Include="Controllers\StationController.cs" />
-    <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
     <Compile Include="CustomAttribute\CustomAuthorizeAttribute.cs" />
@@ -262,7 +259,6 @@
     <Compile Include="Models\BulbTriggerJobScheduler.cs" />
     <Compile Include="Models\DirectoryBrowsingModel.cs" />
     <Compile Include="Models\jQueryDataTableParamModel.cs" />
-    <Compile Include="Models\QAPickListViewModel.cs" />
     <Compile Include="Models\RequestQuoteViewModel.cs" />
     <Compile Include="Models\SoundTriggerJobClass.cs" />
     <Compile Include="Models\SoundTriggerJobScheduler.cs" />
@@ -1247,14 +1243,8 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
-    <Content Include="Scripts\App\QAPicklist\Reorder.js" />
-    <Content Include="Scripts\App\QAQuestionSeverity\Create.js" />
-    <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
     <Content Include="Scripts\App\QAQuestionCategory\Create.js" />
     <Content Include="Scripts\App\QAQuestionCategory\QAQuestionCategory.js" />
-    <Content Include="Scripts\App\QAPicklist\QAPicklist.js" />
-    <Content Include="Scripts\App\QAPicklist\Create.js" />
-    <Content Include="Scripts\App\AdjustmentRootCause\Reorder.js" />
     <Content Include="Scripts\App\AndOnInteractiveUI\andoninteractiveUI.js" />
     <Content Include="Scripts\App\Master\master.js" />
     <Content Include="Scripts\App\AndOnReport\AndOnReport.js" />
@@ -1276,8 +1266,6 @@
     <Content Include="Scripts\App\Station\Station.js" />
     <Content Include="Scripts\App\ProjectSheet\Create.js" />
     <Content Include="Scripts\App\ProjectSheet\ProjectSheet.js" />
-    <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
-    <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\TruckModel\Create.js" />
     <Content Include="Scripts\App\TruckModel\TruckModel.js" />
     <Content Include="Scripts\App\UserManagement\UserCreate.js" />
@@ -2385,16 +2373,8 @@
     <Content Include="Views\SequenceMigration\ConfirmResequence.cshtml" />
     <Content Include="Views\Master\Index.cshtml" />
     <Content Include="Views\AndonReport\_GetAndOnComment.cshtml" />
-    <Content Include="Views\AdjustmentRootCause\Form.cshtml" />
-    <Content Include="Views\AdjustmentRootCause\Index.cshtml" />
-    <Content Include="Views\AdjustmentRootCause\Reorder.cshtml" />
-    <Content Include="Views\QAPicklist\Form.cshtml" />
-    <Content Include="Views\QAPicklist\Index.cshtml" />
     <Content Include="Views\QAQuestionCategory\Form.cshtml" />
     <Content Include="Views\QAQuestionCategory\Index.cshtml" />
-    <Content Include="Views\QAQuestionSeverity\Form.cshtml" />
-    <Content Include="Views\QAQuestionSeverity\Index.cshtml" />
-    <Content Include="Views\QAPicklist\Reorder.cshtml" />
     <Content Include="Views\EngineerProcessSheetSnapShot\Login.cshtml" />
   </ItemGroup>
   <ItemGroup>

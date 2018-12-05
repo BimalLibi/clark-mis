@@ -44,9 +44,9 @@ window.app.qaQuestionCategoryCreate = (function ($) {
         $.ajax({
             type: 'POST',
             url: '/QAQuestionCategory/Save',
-            contentType: "application/json; charset=utf-8",
+            //contentType: "application/json; charset=utf-8",
             data: form.serialize(), //JSON.stringify(model),
-            dataType: "json"
+            //dataType: "json"
         }).done(function (response) {
             message = response.message;
 
@@ -67,7 +67,8 @@ window.app.qaQuestionCategoryCreate = (function ($) {
                 //notification(message, "error");
             }
 
-        }).fail(function (err) {
+            }).fail(function (err) {
+                console.log(err);
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
             //notification(message, "error");

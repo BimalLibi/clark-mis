@@ -97,10 +97,6 @@
     <Compile Include="CustomHelper.cs" />
     <Compile Include="EventHandler\DeleteMISImportProjectEventHandler.cs" />
     <Compile Include="Events\DeleteMISImportProjectEvent.cs" />
-    <Compile Include="Service\QAPicklist\IQAPicklistService.cs" />
-    <Compile Include="Service\QAPicklist\QAPicklistService.cs" />
-    <Compile Include="Service\QAQuestionSeverity\IQAQuestionCategoryService.cs" />
-    <Compile Include="Service\QAQuestionSeverity\QAQuestionCategoryService.cs" />
     <Compile Include="Service\QAQuestionCategory\QAQuestionCategoryService.cs" />
     <Compile Include="Service\QAQuestionCategory\IQAQuestionCategoryService.cs" />
     <Compile Include="Service\AndOnBulbService\AndOnBulbService.cs" />
@@ -133,8 +129,6 @@
     <Compile Include="Service\Station\StationService.cs" />
     <Compile Include="Service\ProjectSheetScanLog\IProjectSheetStationScanLogService.cs" />
     <Compile Include="Service\ProjectSheetScanLog\ProjectSheetStationScanLogService.cs" />
-    <Compile Include="Service\AdjustmentRootCause\IAdjustmentRootCauseService.cs" />
-    <Compile Include="Service\AdjustmentRootCause\AdjustmentRootCauseService.cs" />
     <Compile Include="Service\PickListType\IPickListTypeService.cs" />
     <Compile Include="Service\PickListType\PickListTypeService.cs" />
     <Compile Include="Service\TruckModelCategory\ITruckModelCategoryService.cs" />
