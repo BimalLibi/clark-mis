@@ -231,6 +231,7 @@
     <Compile Include="Controllers\ProcessSheetSnapShotController.cs" />
     <Compile Include="Controllers\ProjectSheetController.cs" />
     <Compile Include="Controllers\ProjectSheetScheduleController.cs" />
+    <Compile Include="Controllers\QAQuestionSeverityController.cs" />
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
@@ -1260,6 +1261,8 @@
     <Content Include="Scripts\App\ProcessSheetSnapShot\ProcessSheetSnapShot.js" />
     <Content Include="Scripts\App\ProjectSheetSchedule\ProjectSheetSchedule.js" />
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
+    <Content Include="Scripts\App\QAQuestionSeverity\Create.js" />
+    <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
     <Content Include="Scripts\App\Station\Create.js" />
@@ -2287,6 +2290,8 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\QAQuestionSeverity\Form.cshtml" />
+    <Content Include="Views\QAQuestionSeverity\Index.cshtml" />
     <Content Include="Views\Shared\SearchForm.cshtml" />
     <Content Include="Views\Shared\TagWithExistingECOForm.cshtml" />
     <Content Include="Views\Shared\_Layout-Dashboard_Old.cshtml" />

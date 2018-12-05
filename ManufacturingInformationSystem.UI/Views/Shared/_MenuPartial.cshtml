@@ -55,7 +55,19 @@
         </li>
     }
 
-   
+    <!-----QA Question Severity Management----->
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement"))
+    {
+        <li class="has_sub" id="arcause">
+            <a href="/QAQuestionSeverity/Index" class="w waves-effect parentMenu">
+                <span class="img-icon">
+                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                </span>
+                <span class="xn-text"> QA Question Severity Management </span>
+            </a>
+        </li>
+    }
+
 
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
     {

@@ -117,6 +117,8 @@
     <Compile Include="Service\ProjectSheetSchedule\ProjectSheetScheduleService.cs" />
     <Compile Include="Service\ProjectSheet\IProjectSheetService.cs" />
     <Compile Include="Service\ProjectSheet\ProjectSheetService.cs" />
+    <Compile Include="Service\QAQuestionSeverity\IQAQuestionSeverityService.cs" />
+    <Compile Include="Service\QAQuestionSeverity\QAQuestionSeverityService.cs" />
     <Compile Include="Service\RoleManagement\IRoleManagementService.cs" />
     <Compile Include="Service\RoleManagement\RoleManagementService.cs" />
     <Compile Include="Service\BlacklistPasscode\IBlacklistPasscodeService.cs" />
@@ -129,8 +131,6 @@
     <Compile Include="Service\Station\StationService.cs" />
     <Compile Include="Service\ProjectSheetScanLog\IProjectSheetStationScanLogService.cs" />
     <Compile Include="Service\ProjectSheetScanLog\ProjectSheetStationScanLogService.cs" />
-    <Compile Include="Service\PickListType\IPickListTypeService.cs" />
-    <Compile Include="Service\PickListType\PickListTypeService.cs" />
     <Compile Include="Service\TruckModelCategory\ITruckModelCategoryService.cs" />
     <Compile Include="Service\TruckModelCategory\TruckModelCategoryService.cs" />
     <Compile Include="Service\TruckModel\ITruckModelService.cs" />

@@ -76,7 +76,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
-    <Compile Include="Repositories\PickListTypeRepository.cs" />
     <Compile Include="Repositories\QAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\AndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\AndOnStationBulbRepository.cs" />
@@ -86,6 +85,7 @@
     <Compile Include="Repositories\AndOnStationStatusRepository.cs" />
     <Compile Include="Repositories\AndOnStationRepository.cs" />
     <Compile Include="Repositories\CellProviderRepository.cs" />
+    <Compile Include="Repositories\QAQuestionSeverityRepository.cs" />
     <Compile Include="Repositories\SequenceMigrationRepository.cs" />
     <Compile Include="Repositories\UserNotificationMatrixRepository.cs" />
     <Compile Include="Repositories\AndOnCategoryRepository.cs" />

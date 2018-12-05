@@ -1,0 +1,81 @@
+﻿@model ManufacturingInformationSystem.Entities.Model.QAQuestionSeverity
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    //ViewBag.Title = "Truck Model";
+    ViewBag.Title = Model.Id == Guid.Empty ? "Create QA Question Category" : "Edit QA Question Category";
+    var isActive = "";
+
+    if (Model.IsActive == true)
+    {
+        isActive = "checked";
+    }
+    
+
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/AdjustmentRootCause">QA Question Severity Management</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        <form id="QAQuestionSeverityForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><strong></strong></h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.Hidden("Id", Model.Id)
+                                    <label for="Name">Name<span class="text-danger">*</span></label>
+                                    @*<input type="text" name="Name" parsley-trigger="change" required="" class="form-control" id="Name"
+                                           data-val-length-max="20" placeholder="Name"
+                                           value="@Model.Name" data-parsley-id="4">*@
+                                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control",@placeholder="Name",@id="Name"})
+                                    @Html.ValidationMessageFor(q => q.Name, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+
+                                
+
+                            </div>
+                        </div>
+                       
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <label for="isActive">Is Active</label>
+                                    <input type="checkbox" id="active" class="form-check IsActive" @isActive />
+                                    @Html.HiddenFor(model => model.IsActive)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary btn-submit ">Submit</button>
+                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
+                        Cancel
+                    </button>
+                    
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+@section scripts{
+
+    <script src="~/Scripts/App/QAQuestionSeverity/Create.js"></script>
+}
+

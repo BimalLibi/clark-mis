@@ -84,10 +84,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
-    <Compile Include="Repositories\IPickListTypeRepository.cs" />
     <Compile Include="Repositories\IQAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\IAndOnStationBulbRepository.cs" />
+    <Compile Include="Repositories\IQAQuestionSeverityRepository.cs" />
     <Compile Include="Repositories\ISequenceMigrationRepository.cs" />
     <Compile Include="Repositories\IMISShiftEventRepository.cs" />
     <Compile Include="Repositories\IAndOnEventRepository.cs" />
