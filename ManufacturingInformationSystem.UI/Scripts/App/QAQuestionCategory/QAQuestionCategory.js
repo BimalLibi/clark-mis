@@ -88,15 +88,15 @@ window.app.qaQuestionCategory = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 },
-                 {
-                     "mData": 'displayOrder',
-                     "bSearchable": false,
-                     "bSortable": false,
-                     "aTargets": [3]
-                 },
+                 //{
+                 //    "mData": 'displayOrder',
+                 //    "bSearchable": false,
+                 //    "bSortable": false,
+                 //    "aTargets": [3]
+                 //},
                 {
                     "mData": 'Id',
-                    "aTargets": [4],
+                    "aTargets": [3],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {

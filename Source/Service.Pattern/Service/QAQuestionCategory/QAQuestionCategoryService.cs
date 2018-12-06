@@ -56,7 +56,7 @@ namespace Service.Pattern.Service
                 {
                     var allData = _qaQuestionCategoryRepository.GetAllQueryable();
 
-                    var maxDisplayOrder = allData.Max(s => s.DisplayOrder);
+                    var maxDisplayOrder = allData.Any() ? allData.Max(s => s.DisplayOrder) : 0;
 
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
                     entity.Id = Guid.NewGuid();
