@@ -84,6 +84,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
+    <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
     <Compile Include="Repositories\IQAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\IAndOnStationBulbRepository.cs" />
