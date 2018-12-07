@@ -219,6 +219,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
     <Compile Include="Controllers\QAQuestionCategoryController.cs" />
     <Compile Include="Controllers\AndOnInteractiveUIController.cs" />
     <Compile Include="Controllers\MasterController.cs" />
@@ -1244,6 +1245,8 @@
     <Content Include="HubCollection\StockTicker.html" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\ajaxloader.js" />
+    <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
+    <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
     <Content Include="Scripts\App\QAQuestionCategory\Create.js" />
     <Content Include="Scripts\App\QAQuestionCategory\QAQuestionCategory.js" />
     <Content Include="Scripts\App\AndOnInteractiveUI\andoninteractiveUI.js" />
@@ -2380,6 +2383,9 @@
     <Content Include="Views\AndonReport\_GetAndOnComment.cshtml" />
     <Content Include="Views\QAQuestionCategory\Form.cshtml" />
     <Content Include="Views\QAQuestionCategory\Index.cshtml" />
+    <Content Include="Views\AdjustmentRootCause\Form.cshtml" />
+    <Content Include="Views\AdjustmentRootCause\Index.cshtml" />
+    <Content Include="Views\AdjustmentRootCause\Reorder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

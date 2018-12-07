@@ -58,7 +58,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<QAQuestionCategory, string>> orderingFunction = (c => sortColumnIndex == 1 ? c.Name : c.Name);
+            Expression<Func<QAQuestionCategory, DateTime>> orderingFunction = (c => sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate);
 
             var sortDirection = Request["sSortDir_0"];
 

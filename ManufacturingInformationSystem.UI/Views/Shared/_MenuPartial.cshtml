@@ -68,6 +68,18 @@
         </li>
     }
 
+    <!-----AdjustmentRootCause----->
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement"))
+    {
+        <li class="has_sub" id="arcause">
+            <a href="/AdjustmentRootCause/Index" class="w waves-effect parentMenu">
+                <span class="img-icon">
+                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                </span>
+                <span class="xn-text"> Adjustment Root Cause Management </span>
+            </a>
+        </li>
+    }
 
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
     {

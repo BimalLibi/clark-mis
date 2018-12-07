@@ -1,0 +1,68 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Adjustment Root Cause Management";
+        
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+<div class="row">
+    <div class="col-md-12">
+
+        <!-- START DEFAULT DATATABLE -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createAdjustmentRootCause add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add Adjustment Root Cause
+                            </a>
+                        </div>
+                    </li>
+                    
+                </ul>
+
+            </div>
+
+            <div class="panel-body">
+
+                @*<div id="datatable_wrapper" class="dataTables_wrapper form-inline dt-bootstrap4 no-footer">
+                <div class="col-md-12 table-responsive">
+                </div>
+            </div>*@
+
+                <table id="table-list" class="table table-striped datatable_simples"  style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>Display Order</th>
+                            @*<th>S.No.</th>*@
+                            <th>Name</th>
+                            <th>Is Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sortable"></tbody>
+                </table>
+
+            </div>
+            <div class="panel-footer text-right">
+                <button class="btn btn-primary btn-submit ">Save Display Order</button>
+                <button type="button" class="btn btn-default btnCancel btn-uniform ">
+                    Cancel
+                </button>
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/AdjustmentRootCause/AdjustmentRootCause.js"></script>
+}
+
