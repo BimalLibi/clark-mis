@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\QAPicklistController.cs" />
     <Compile Include="Controllers\QAQuestionCategoryController.cs" />
     <Compile Include="Controllers\AndOnInteractiveUIController.cs" />
     <Compile Include="Controllers\MasterController.cs" />
@@ -1247,6 +1248,9 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\QAPicklist\Create.js" />
+    <Content Include="Scripts\App\QAPicklist\QAPicklist.js" />
+    <Content Include="Scripts\App\QAPicklist\Reorder.js" />
     <Content Include="Scripts\App\QAQuestionCategory\Create.js" />
     <Content Include="Scripts\App\QAQuestionCategory\QAQuestionCategory.js" />
     <Content Include="Scripts\App\AndOnInteractiveUI\andoninteractiveUI.js" />
@@ -2303,7 +2307,6 @@
     </Content>
     <Content Include="Views\Shared\_LayoutLogin.cshtml" />
     <Content Include="Views\Shared\_Layout_.cshtml" />
-    <Content Include="Views\TruckModel\Form.cshtml" />
     <Content Include="Views\TruckModel\Index.cshtml" />
     <Content Include="Views\UserManagement\CreateUser.cshtml" />
     <Content Include="Views\UserManagement\EditUser.cshtml" />
@@ -2386,6 +2389,10 @@
     <Content Include="Views\AdjustmentRootCause\Form.cshtml" />
     <Content Include="Views\AdjustmentRootCause\Index.cshtml" />
     <Content Include="Views\AdjustmentRootCause\Reorder.cshtml" />
+    <Content Include="Views\QAPicklist\Form.cshtml" />
+    <Content Include="Views\QAPicklist\Index.cshtml" />
+    <Content Include="Views\QAPicklist\Reorder.cshtml" />
+    <Content Include="Views\TruckModel\Form.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

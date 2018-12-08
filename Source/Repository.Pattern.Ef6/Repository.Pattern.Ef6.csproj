@@ -77,6 +77,8 @@
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
     <Compile Include="Repositories\AdjustmentRootCauseRepository.cs" />
+    <Compile Include="Repositories\PickListTypeRepository.cs" />
+    <Compile Include="Repositories\QAPicklistRepository.cs" />
     <Compile Include="Repositories\QAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\AndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\AndOnStationBulbRepository.cs" />

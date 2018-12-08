@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Reorder QA Picklist";
+        
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+<div class="row">
+    <div class="col-md-12">
+        <form id="ReorderForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+            <!-- START DEFAULT DATATABLE -->
+            <div class="panel panel-default">
+                <div class="panel-heading">
+
+                    <div class="col-xs-12 col-sm-3 col-md-4">
+                        <div class="col-md-12">
+                            <label>Pick List Type<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownList("models", @ViewBag.pickListTypes as SelectList, "--Select PickList Types--", htmlAttributes: new { @class = "ddlPickListTypes", @id = "ddl" })
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+
+                <div class="panel-body">
+                    <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                        <thead>
+                            <tr>
+                                <th>Display Order</th>
+                                <th>Name</th>
+                                <th>PickList Type</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="sortable" style="height:25px;cursor:pointer;"></tbody>
+                    </table>
+
+                </div>
+            </div>
+            <div class="panel-footer text-right">
+                <button class="btn btn-primary btn-submit ">Save Reordering</button>
+                <button type="button" class="btn btn-default btnCancel btn-uniform ">
+                    Cancel
+                </button>
+
+            </div>
+</form>
+</div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/QAPicklist/Reorder.js"></script>
+}
+

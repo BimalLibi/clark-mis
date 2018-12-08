@@ -81,6 +81,21 @@
         </li>
     }
 
+
+    <!-----QA Picklist Management----->
+    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
+    {
+        <li class="has_sub" id="arcause">
+            <a href="/QAPicklist/Index" class="w waves-effect parentMenu">
+                <span class="img-icon">
+                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                </span>
+                <span class="xn-text"> QA Picklist Management </span>
+            </a>
+        </li>
+    }
+
+
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
     {
         <li class="has_sub" id="stationMgmt">
