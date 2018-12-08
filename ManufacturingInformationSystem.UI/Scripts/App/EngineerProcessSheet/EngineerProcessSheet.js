@@ -25,6 +25,9 @@ window.app.engineerProjectSheet = (function ($) {
 
     var $passcode = $(document).find('.passcode-wrapper #passcode');
     var $passcodeOnly = $(document).find('.passcode-wrapper #passcodeOnly');
+    var $loginPasscode = $(document).find('.passcode-wrapper #loginPasscode');
+    var $loginPasscodeOnly = $(document).find('.passcode-wrapper #loginPasscodeOnly');
+
 
     var onDocumentReady = function () {
         ajaxLoader();
@@ -120,9 +123,19 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $passcode.keypress(function (e) {
+            alert('hello');
             if (e.which === 13) {
                 //passcode = $passcode.val();
                 fnValidatePassCode($passcode.val(), $passcode);
+                //fnValidatePassCode();
+            }
+        });
+
+        $loginPasscode.keypress(function (e) {
+            alert('hello');
+            if (e.which === 13) {
+                //passcode = $loginPasscode.val();
+                fnValidateLoginPassCode($loginPasscode.val(), $loginPasscode);
                 //fnValidatePassCode();
             }
         });
@@ -134,9 +147,18 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $passcodeOnly.keypress(function (e) {
+            alert('hello1');
             if (e.which === 13) {
                 //passcode = $passcodeOnly.val();
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
+            }
+        });
+
+        $loginPasscodeOnly.keypress(function (e) {
+            alert('hello1');
+            if (e.which === 13) {
+                //passcode = $passcodeOnly.val();
+                fnValidateLoginPassCode($loginPasscodeOnly.val(), $loginPasscodeOnly);
             }
         });
 
@@ -513,7 +535,14 @@ window.app.engineerProjectSheet = (function ($) {
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
-        }
+        } else if ($(this).attr('data-url') == "goto-detail-page") {
+            $("#loginPasscode").val("");
+            $('#login-passcode-overlay').removeClass("open");
+            $('#detail-planned-goals').removeClass("close");
+            $('#detail-planned-goals').addClass("open");
+            overlay = document.querySelector('#detail-planned-goals');
+
+        }     
 
         $('html, body').removeClass('noScroll');
 
@@ -588,6 +617,7 @@ window.app.engineerProjectSheet = (function ($) {
         return decodeURIComponent(results[2].replace(/\+/g, " "));
     };
 
+
     function toggleOverlay() {
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
@@ -611,10 +641,11 @@ window.app.engineerProjectSheet = (function ($) {
         }
     }
 
+
+
     var fnAddComment = function (e) {
         e.preventDefault();
         var currentStateId = '#' + 'passcode-page';
-
 
         projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
         isReasonVisible = $(this).attr("data-is-reason-visible");
@@ -627,7 +658,7 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
 
-        if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
+        if ($('#detail-planned-goals #back').attr('data-url') == "search-page"){
             isSearchResult = true;
             $('#passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
         } else {
@@ -639,33 +670,31 @@ window.app.engineerProjectSheet = (function ($) {
 
     };
 
-
+   ///---For QA Login------
     var fnLogin = function (e) {
 
-       // alert("Hello");
         e.preventDefault();
-        var currentStateId = '#' + 'passcode-page';
+        var currentStateId = '#' + 'lpasscode-page';
 
-
-        projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
-        isReasonVisible = $(this).attr("data-is-reason-visible");
+        //projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
+        //isReasonVisible = $(this).attr("data-is-reason-visible");
 
         $('#loginPassCode').val('');
 
         $('#detail-planned-goals').removeClass("open");
         $('#detail-planned-goals').addClass("close");
 
-        overlay = document.querySelector('#Login-passcode-overlay');
+        overlay = document.querySelector('#login-passcode-overlay');
         toggleOverlay();
 
         if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
             isSearchResult = true;
-            $('#Login-passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
+            $('#login-passcode-overlay').find('#back1').attr('data-url', "search-planned-goals");
         } else {
             isSearchResult = false;
-            $('#Login-passcode-overlay').find('#back').attr('data-url', "detail-page");
+            $('#login-passcode-overlay').find('#back').attr('data-url', "goto-detail-page");
         }
-        $('#Login-passcode-overlay').find('#back').attr('state-for', currentStateId);
+        $('#login-passcode-overlay').find('#back').attr('state-for', currentStateId);
 
 
     };
@@ -685,6 +714,35 @@ window.app.engineerProjectSheet = (function ($) {
                     $sender.val("");
                     //$passcode.val("");
                     fnGetReasonsForComment();
+                } else {
+                    console.log("Failure");
+                    var message = response.message +
+                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    swal({
+                        html: message,
+                        timer: 10000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+    };
+
+
+    ///-----For QA Login------
+    var fnValidateLoginPassCode = function (passcodeArg, $sender) {
+        //fnValidatePassCode = function () {
+        //passcode = $passcode.val();
+        passcodeValue = passcodeArg;
+        if (passcodeValue == "") {
+            return;
+        }
+        $.post('/EngineerProcessSheetSnapShot/ValidateLoginPasscode', { passCode: passcodeValue })
+            //$.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcode })
+            .done(function (response) {
+                if (response.success) {
+                    $sender.val("");
+                    //$passcode.val("");
+                   // fnGetReasonsForComment();---------
                 } else {
                     console.log("Failure");
                     var message = response.message +

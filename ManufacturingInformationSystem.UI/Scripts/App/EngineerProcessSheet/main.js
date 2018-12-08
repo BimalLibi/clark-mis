@@ -3,6 +3,8 @@
    ========================================================================== */
 var $j = jQuery;
 
+
+///----Search Project Number-----
 $j(function(){
 
     var dials = $j(".dials ol li");
@@ -162,7 +164,7 @@ $j(function(){
     });
 });
 
-
+///----Comment...Login ------
 $j(function () {
 
     var dials = $j(".passcode-dials ol li");
@@ -173,7 +175,6 @@ $j(function () {
     var $passcode = $(document).find('.passcode-wrapper #passcode');
 
     dials.click(function () {
-
         index = dials.index(this);
 
         if (index == 9) {
@@ -203,8 +204,7 @@ $j(function () {
             ////passcode = $passcode.val();
             ////fnValidatePassCode($passcode.val(), $passcode);
             //fnValidatePassCode();
-
-            $(window).trigger("app.engineerProjectSheet.validatePasscode", [{
+            $(window).trigger("app.engineerProjectSheet.validatePasscode", [{                
                 passcode: $passcode.val(),
                 sender: $passcode
             }]);
@@ -304,4 +304,66 @@ $j(function () {
     //    $j(document).off("keydown", handlePasscodeKeyDown);
     //});
     
+});
+
+///----For QA Login -----
+$j(function () {
+
+    var dials = $j(".passcode-dials ol li");
+    var index;
+    var number = $j(".passcode-keypad-wrapper #loginPasscode");
+    var passcodeLength = $j("#passcodeLength").val();
+    var total;
+    var $passcode = $(document).find('.passcode-wrapper #loginPasscode');
+
+    dials.click(function () {
+        //alert('dial funct');
+        index = dials.index(this);
+
+        if (index == 9) {
+            ////window.app.Scan.pageIdleInterval();
+            number.val(number.val() + "*");
+
+        } else if (index == 10) {
+            //window.app.Scan.pageIdleInterval();
+            number.val(number.val() + "0");
+
+        } else if (index == 11) {
+            //window.app.Scan.pageIdleInterval();
+            number.val(number.val() + "#");
+
+        } else if (index == 12) {
+            //window.app.Scan.pageIdleInterval();
+            number.val("");
+
+        } else if (index == 13) {
+            //window.app.Scan.pageIdleInterval();
+            total = number.val();
+            total = total.slice(0, -1);
+            number.val("").val(total);
+
+        } else if (index == 14) {//when done is click
+            ////var $passcode = $(document).find('.passcode-wrapper #passcode');
+            ////passcode = $passcode.val();
+            ////fnValidatePassCode($passcode.val(), $passcode);
+            //fnValidatePassCode();
+
+            $(window).trigger("app.engineerProjectSheet.validateLoginPasscode", [{ 
+                passcode: $passcode.val(),
+                sender: $passcode
+            }]);
+
+        } else {
+            //window.app.Scan.pageIdleInterval();
+            var value = index + 1;
+            var dataLength = number.val().length;
+            if (dataLength < parseInt(passcodeLength)) {
+                number.val(number.val() + value);
+            }
+
+        }
+    });
+
+   
+
 });
