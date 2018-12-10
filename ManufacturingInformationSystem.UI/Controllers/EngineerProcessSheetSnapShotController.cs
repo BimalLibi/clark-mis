@@ -362,8 +362,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
-            //var userCanComment = false;
+            //var role = _userManagementService.GetApplicationUserRole(user.Id);
+            //var urole = _userManagementService.GetUserInfoById(user.Id);
+           
 
+            
+
+            //var userCanComment = false;
             //if (user != null && user.Id != Guid.Empty)
             //{
             //    using (ApplicationDBContext ctx = new ApplicationDBContext())
@@ -373,8 +378,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //                      on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
             //                      where applicationUserRole.UserId == user.Id
             //                      select applicationRoleModule.ApplicationModule.Name).ToList())
-            //                      .Union(
-            //                    ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
+            //              .Union(
+            //            ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
 
             //        userCanComment = query.Where(x => x == "AddComment").Any();
             //    }
@@ -384,6 +389,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //{
             //    return Json(new { success = false, message = "You are not authorized to comment at stations." }, JsonRequestBehavior.AllowGet);
             //}
+
             if (user == null || user.Id == Guid.Empty)
             {
                 return Json(new { success = false, message = "Invalid Passcode!!!" }, JsonRequestBehavior.AllowGet);
@@ -395,9 +401,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 return Json(new { success = false, message = "Invalid Passcode!!" }, JsonRequestBehavior.AllowGet);
             }
+            return Json(new {
+                success = true,
+                name = user.FullName,
+                userId = user.Id,
+                username = user.UserName,
 
-            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+            }, JsonRequestBehavior.AllowGet);
+            
         }
+
+
+
 
         public ActionResult GetReasonsForComment(Guid projectSheetId)
         {

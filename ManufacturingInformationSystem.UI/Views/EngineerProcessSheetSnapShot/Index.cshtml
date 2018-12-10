@@ -2,7 +2,7 @@
     ViewBag.Title = "Goals";
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
     bool isScanRedirectionAvailable = ViewBag.ScanButtonAvailable;
-
+    var auser = ViewBag.User;
 }
 @section css {
     @*<link href="~/Content/bootstrap.min.css" media="screen,projection" type="text/css" rel="stylesheet" />*@
@@ -641,7 +641,12 @@
         <div class="container">
             <div class="clearfix hero-section detail-page ">
                 <button id="btnLogin" class=" " type="button">Log In</button>
-                
+
+                <div class="profile-data">
+                    <div class="profile-data-name" style="color:white;" id="loggdInUser">
+                        <label id="test"></label>
+                    </div>
+                </div>
             </div>
             <div class="header-gradient"><span id="projectSheetData"></span></div>
 

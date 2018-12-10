@@ -516,14 +516,8 @@ window.app.engineerProjectSheet = (function ($) {
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
-        } else if ($(this).attr('data-url') == "goto-detail-page") {
-            $("#loginPasscode").val("");
-            $('#login-passcode-overlay').removeClass("open");
-            $('#detail-planned-goals').removeClass("close");
-            $('#detail-planned-goals').addClass("open");
-            overlay = document.querySelector('#detail-planned-goals');
-
-        } else if ($(this).attr('data-url') == "qa-login-page") {
+        } 
+        else if ($(this).attr('data-url') == "qa-login-page") {
             $("#passcode").val("");
             $('#passcode-overlay').removeClass("open");
             $('#detail-planned-goals').removeClass("close");
@@ -662,7 +656,6 @@ window.app.engineerProjectSheet = (function ($) {
 
         e.preventDefault();
         var currentStateId = '#' + 'login-passcode-page';
-        isReasonVisible = $(this).attr("data-is-reason-visible");
 
         $('#passCode').val('');
 
@@ -693,8 +686,8 @@ window.app.engineerProjectSheet = (function ($) {
                     $sender.val("");
                     //$passcode.val("");
                     var mode = $sender.parents('#passcode-overlay').find('#back').attr('data-url');
-                    if (mode == 'qa-login-page') {
-                        $(window).trigger('app.engineerProjectSheet.loggedIn');
+                    if (mode == 'qa-login-page') {            
+                        $(window).trigger('app.engineerProjectSheet.loggedIn', response);
                     } else {
                         fnGetReasonsForComment();
                     }
@@ -877,6 +870,8 @@ window.app.engineerProjectSheet = (function ($) {
             $(".table-detail .breadcrumb-wrapper ol").append("<li>" + truckFamilyName + "</li>");
         }
 
+
+
         //var fileUrl = $(".table-detail tr").last().attr("data-url");
         //if (fileUrl) {
         //    var truckFamilyName = $("#truckFamilyName").val();
@@ -927,16 +922,20 @@ window.app.engineerProjectSheet = (function ($) {
         //        }
         //    }
         //}
-        
-    };
 
+       
+    };
     var onLoggedIn = function (e, args) {
         $("#passcode").val("");
         $('#passcode-overlay').removeClass("open");
         $('#detail-planned-goals').removeClass("close");
         $('#detail-planned-goals').addClass("open");
         overlay = document.querySelector('#detail-planned-goals');
-    }
+
+        $('#test').text(args.name);
+    };
+
+    
 
     return {
         onDocumentReady: onDocumentReady,
