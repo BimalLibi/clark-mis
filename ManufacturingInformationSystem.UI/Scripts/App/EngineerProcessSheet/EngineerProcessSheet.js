@@ -123,7 +123,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $passcode.keypress(function (e) {
-            alert('hello');
             if (e.which === 13) {
                 //passcode = $passcode.val();
                 fnValidatePassCode($passcode.val(), $passcode);
@@ -132,7 +131,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $loginPasscode.keypress(function (e) {
-            alert('hello');
             if (e.which === 13) {
                 //passcode = $loginPasscode.val();
                 fnValidateLoginPassCode($loginPasscode.val(), $loginPasscode);
@@ -147,7 +145,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $passcodeOnly.keypress(function (e) {
-            alert('hello1');
             if (e.which === 13) {
                 //passcode = $passcodeOnly.val();
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
@@ -155,7 +152,6 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
         $loginPasscodeOnly.keypress(function (e) {
-            alert('hello1');
             if (e.which === 13) {
                 //passcode = $passcodeOnly.val();
                 fnValidateLoginPassCode($loginPasscodeOnly.val(), $loginPasscodeOnly);
@@ -542,6 +538,12 @@ window.app.engineerProjectSheet = (function ($) {
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
 
+        } else if ($(this).attr('data-url') == "qa-login-page") {
+            $("#passcode").val("");
+            $('#passcode-overlay').removeClass("open");
+            $('#detail-planned-goals').removeClass("close");
+            $('#detail-planned-goals').addClass("open");
+            overlay = document.querySelector('#detail-planned-goals');
         }     
 
         $('html, body').removeClass('noScroll');
@@ -674,27 +676,19 @@ window.app.engineerProjectSheet = (function ($) {
     var fnLogin = function (e) {
 
         e.preventDefault();
-        var currentStateId = '#' + 'lpasscode-page';
+        var currentStateId = '#' + 'login-passcode-page';
+        isReasonVisible = $(this).attr("data-is-reason-visible");
 
-        //projectSheetStationScanLogId = $(this).attr("data-scan-log-id");
-        //isReasonVisible = $(this).attr("data-is-reason-visible");
-
-        $('#loginPassCode').val('');
+        $('#passCode').val('');
 
         $('#detail-planned-goals').removeClass("open");
         $('#detail-planned-goals').addClass("close");
 
-        overlay = document.querySelector('#login-passcode-overlay');
+        overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
 
-        if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
-            isSearchResult = true;
-            $('#login-passcode-overlay').find('#back1').attr('data-url', "search-planned-goals");
-        } else {
-            isSearchResult = false;
-            $('#login-passcode-overlay').find('#back').attr('data-url', "goto-detail-page");
-        }
-        $('#login-passcode-overlay').find('#back').attr('state-for', currentStateId);
+        $('#passcode-overlay').find('#back').attr('data-url', "qa-login-page");
+        $('#passcode-overlay').find('#back').attr('state-for', currentStateId);
 
 
     };
