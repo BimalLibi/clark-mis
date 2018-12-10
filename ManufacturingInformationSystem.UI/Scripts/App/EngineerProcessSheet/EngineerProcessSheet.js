@@ -25,8 +25,6 @@ window.app.engineerProjectSheet = (function ($) {
 
     var $passcode = $(document).find('.passcode-wrapper #passcode');
     var $passcodeOnly = $(document).find('.passcode-wrapper #passcodeOnly');
-    var $loginPasscode = $(document).find('.passcode-wrapper #loginPasscode');
-    var $loginPasscodeOnly = $(document).find('.passcode-wrapper #loginPasscodeOnly');
 
 
     var onDocumentReady = function () {
@@ -129,15 +127,7 @@ window.app.engineerProjectSheet = (function ($) {
                 //fnValidatePassCode();
             }
         });
-
-        $loginPasscode.keypress(function (e) {
-            if (e.which === 13) {
-                //passcode = $loginPasscode.val();
-                fnValidateLoginPassCode($loginPasscode.val(), $loginPasscode);
-                //fnValidatePassCode();
-            }
-        });
-
+        
         $(document).on('click', '#validate-passcode-mobile-view', function (e) {
             e.preventDefault();
             //passcode = $passcodeOnly.val();
@@ -150,15 +140,7 @@ window.app.engineerProjectSheet = (function ($) {
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
             }
         });
-
-        $loginPasscodeOnly.keypress(function (e) {
-            if (e.which === 13) {
-                //passcode = $passcodeOnly.val();
-                fnValidateLoginPassCode($loginPasscodeOnly.val(), $loginPasscodeOnly);
-            }
-        });
-
-
+               
         $(document).keypress(function (e) {
             if (e.which == 13) {
                 //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
@@ -708,35 +690,6 @@ window.app.engineerProjectSheet = (function ($) {
                     $sender.val("");
                     //$passcode.val("");
                     fnGetReasonsForComment();
-                } else {
-                    console.log("Failure");
-                    var message = response.message +
-                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                    swal({
-                        html: message,
-                        timer: 10000,
-                        showConfirmButton: false
-                    });
-                }
-            });
-    };
-
-
-    ///-----For QA Login------
-    var fnValidateLoginPassCode = function (passcodeArg, $sender) {
-        //fnValidatePassCode = function () {
-        //passcode = $passcode.val();
-        passcodeValue = passcodeArg;
-        if (passcodeValue == "") {
-            return;
-        }
-        $.post('/EngineerProcessSheetSnapShot/ValidateLoginPasscode', { passCode: passcodeValue })
-            //$.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcode })
-            .done(function (response) {
-                if (response.success) {
-                    $sender.val("");
-                    //$passcode.val("");
-                   // fnGetReasonsForComment();---------
                 } else {
                     console.log("Failure");
                     var message = response.message +
