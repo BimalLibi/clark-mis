@@ -149,6 +149,9 @@ window.app.engineerProjectSheet = (function ($) {
         });
 
 
+        $(window).off('app.engineerProjectSheet.loggedIn', onLoggedIn);
+        $(window).on('app.engineerProjectSheet.loggedIn', onLoggedIn);
+
 
         $(window).resize(function () {
             var windowWidth = $(window).width();
@@ -689,7 +692,12 @@ window.app.engineerProjectSheet = (function ($) {
                 if (response.success) {
                     $sender.val("");
                     //$passcode.val("");
-                    fnGetReasonsForComment();
+                    var mode = $sender.parents('#passcode-overlay').find('#back').attr('data-url');
+                    if (mode == 'qa-login-page') {
+                        $(window).trigger('app.engineerProjectSheet.loggedIn');
+                    } else {
+                        fnGetReasonsForComment();
+                    }
                 } else {
                     console.log("Failure");
                     var message = response.message +
@@ -921,6 +929,14 @@ window.app.engineerProjectSheet = (function ($) {
         //}
         
     };
+
+    var onLoggedIn = function (e, args) {
+        $("#passcode").val("");
+        $('#passcode-overlay').removeClass("open");
+        $('#detail-planned-goals').removeClass("close");
+        $('#detail-planned-goals').addClass("open");
+        overlay = document.querySelector('#detail-planned-goals');
+    }
 
     return {
         onDocumentReady: onDocumentReady,
