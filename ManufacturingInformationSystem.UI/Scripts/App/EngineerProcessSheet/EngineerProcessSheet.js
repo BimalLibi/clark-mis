@@ -6,6 +6,7 @@ if (!window.app) {
 }
 
 window.app.engineerProjectSheet = (function ($) {
+    var loggedInUser = {};
     var overlay;
     var data = [];
     var $articles = $('.articles');
@@ -29,8 +30,10 @@ window.app.engineerProjectSheet = (function ($) {
 
     var onDocumentReady = function () {
         ajaxLoader();
-
         initEvent();
+        $('#btnLogOut').hide();
+        $('#loggedInLbl').hide();
+        $('#loggedInUser').hide();
     };
     var initEvent = function () {
         $(".pagination-Popup").hide();
@@ -42,6 +45,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '#back', fnBack);
         $(document).on('click', '#addComment', fnAddComment);
         $(document).on('click', '#btnLogin', fnLogin);
+        $(document).on('click', '#btnLogOut', fnLogOut);
         $(document).on('click', '#detail-planned-goals .btn-details', fnLoadData);
 
         $(document).on('click', '#add-comment-form #btnSaveComment', fnSaveComment);
@@ -114,7 +118,7 @@ window.app.engineerProjectSheet = (function ($) {
             fnGetSearchData();
         });
 
-        $(window).on("app.engineerProjectSheet.validatePasscode", function (e, args) {
+        $(window).on("app.engineerProjectSheet.validatePasscode", function (e, args) { 
             e.preventDefault();
             //passcode = args.passcode;
             fnValidatePassCode(args.passcode, args.sender);
@@ -523,7 +527,16 @@ window.app.engineerProjectSheet = (function ($) {
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
-        }     
+        }    
+        else if ($(this).attr('data-url') == "loggedin-page") {
+            //$("#passcode").val("");
+            //$('#passcode-overlay').removeClass("open");
+            //$('#detail-planned-goals').removeClass("close");
+            //$('#detail-planned-goals').addClass("open");
+            //overlay = document.querySelector('#detail-planned-goals');
+            fnLogOut();
+            toggleOverlay();
+        }  
 
         $('html, body').removeClass('noScroll');
 
@@ -687,12 +700,11 @@ window.app.engineerProjectSheet = (function ($) {
                     //$passcode.val("");
                     var mode = $sender.parents('#passcode-overlay').find('#back').attr('data-url');
                     if (mode == 'qa-login-page') {            
-                        $(window).trigger('app.engineerProjectSheet.loggedIn', response);
+                        $(window).trigger('app.engineerProjectSheet.loggedIn', response); //way to pass parameter in trigger
                     } else {
                         fnGetReasonsForComment();
                     }
                 } else {
-                    console.log("Failure");
                     var message = response.message +
                         "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
@@ -770,7 +782,6 @@ window.app.engineerProjectSheet = (function ($) {
         $.post("/EngineerProcessSheetSnapShot/AddComment", { projectScanLogId: projectSheetStationScanLogId, comment: comment, reasonId: selectedReasonId, passcode: passcodeValue })
             .done(function (response) {
                 if (response.success) {
-                    console.log("success");
                     projectSheetStationScanLogId = "";
                     passcodeValue = "";
                     $("#add-comment-form #comment").val('');
@@ -787,7 +798,6 @@ window.app.engineerProjectSheet = (function ($) {
                     fnGetProjectDetail();
 
                 } else {
-                    console.log("Failure");
                     var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
@@ -932,9 +942,27 @@ window.app.engineerProjectSheet = (function ($) {
         $('#detail-planned-goals').addClass("open");
         overlay = document.querySelector('#detail-planned-goals');
 
-        $('#test').text(args.name);
+        loggedInUser = {
+            name: args.name,
+            username: args.username,
+            userId: args.userId,
+            modules: args.modules.slice(0)
+        };
+        $('#loggedInUser').text(args.name);
+        $('#loggedInLbl').show();
+        $('#btnLogin').hide();
+        $('#btnLogOut').show();
+        $('#detail-planned-goals').find('#back').attr('data-url', "loggedin-page");
+        $('#loggedInUser').show();
     };
 
+    var fnLogOut = function () {
+        loggedInUser = {};
+        $('#btnLogin').show();
+        $('#btnLogOut').hide();
+        $('#loggedInLbl').hide();
+        $('#loggedInUser').hide();
+    };
     
 
     return {
