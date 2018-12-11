@@ -18,15 +18,32 @@ window.app.reorderQAPicklist = (function ($) {
     },
         initEvent = function () {
 
+            $('#ddl').select2({
+                placeholder: "Select Picklist Type",
+                width: "100%",
+                allowClear: true
+            }); 
             $(document).on('click', '.btn-submit', fnSave);
             $(document).on('click', '.btnCancel', function () {
                 document.location.href = "/QAPicklist/Reorder";
                
             });
+            $(document).on('click', '.btn-goBack', function () {
+                document.location.href = "/QAPicklist";
 
+            });
             $('#ddl').change(function () {
+                
                 var listId = document.getElementById("ddl").value;
-                refreshGridFilter(listId);
+                if (listId !== "") {
+                    $('.btn-submit').show();
+                    refreshGridFilter(listId);
+                }
+                else {
+                    $('.btn-submit').hide();
+                    resetId = '00000000-0000-0000-0000-000000000000'; // to empty table while no any type is choosen.
+                    refreshGridFilter(resetId);
+                }
             });
            
             //??????????
@@ -46,7 +63,8 @@ window.app.reorderQAPicklist = (function ($) {
         },
 
         initUI = function () {
-            refreshGrid();
+            //refreshGrid();
+            $('.btn-submit').hide();
         },
 
         fnReorder = function () {

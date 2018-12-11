@@ -10,7 +10,10 @@ window.app.qaPicklistCreate = (function ($) {
         initUI();
     },
         initEvent = function () {
-            
+            $('#PickListType').select2({
+                placeholder: "Select Picklist",
+                width: "100%"
+            }); 
         
     },
         initUI = function () {           

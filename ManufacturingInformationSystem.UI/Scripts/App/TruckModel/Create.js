@@ -13,6 +13,7 @@ window.app.truckModelCreate = (function ($) {
         $('#TruckModelCategory').select2({
             placeholder: "Select a Category",
             width: "100%"
+            
         });
     },
     initUI = function () {

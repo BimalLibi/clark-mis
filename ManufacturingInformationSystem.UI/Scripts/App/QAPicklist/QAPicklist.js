@@ -16,11 +16,16 @@ window.app.qaPicklist = (function ($) {
         initUI();
     },
         initEvent = function () {
+            $('#ddl').select2({
+                placeholder: "Select Picklist Type",
+                width: "100%",
+                allowClear: true
+            }); 
             $(document).on('click', '.createQAPicklist', fnCreate);
             $(document).on('click', '.reorderQAPicklist', fnReorder);
             $(document).on('click', '.btnQAPicklistEdit', fnEdit);
             $(document).on('click', '.btnDelete', fnConfirmDelete);
-
+            
             $('#ddl').change(function () {
                 var listId = document.getElementById("ddl").value;
                 if (listId==="") {

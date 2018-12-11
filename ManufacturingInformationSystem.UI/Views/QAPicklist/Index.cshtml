@@ -1,11 +1,11 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "QA Picklist Management";
-
+   // var _pickListType = (IEnumerable<SelectListItem>)ViewBag.pickListTypes;
 }
  
 
-   @section breadCrumb{
+    @section breadCrumb{
         <ul class="breadcrumb">
             <li><a href="/Home/Index">Home</a></li>
             <li class="active">@ViewBag.Title</li>
@@ -19,31 +19,32 @@
                 <div class="panel-heading">
 
                     <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="col-md-12">
+                                <label>Pick List Type<span class="text-danger">*</span></label>
+                                <div class="btn-group bootstrap-select form-control">
+                                    @Html.DropDownList("models", @ViewBag.pickListTypes as SelectList, "--Select PickList Types--", htmlAttributes: new { @class = "dropdown-toggle", @id = "ddl" })
+                                </div>
+                            </div>
+                    </div>
+
+                    @*<div class="col-xs-12 col-sm-3 col-md-4">
                         <div class="col-md-12">
                             <label>Pick List Type<span class="text-danger">*</span></label>
                             <div class="btn-group bootstrap-select form-control">
-                                @Html.DropDownList("models", @ViewBag.pickListTypes as SelectList, "--Select PickList Types--", htmlAttributes: new { @class = "ddlPickListTypes", @id = "ddl" })
-                            </div>
-                        </div>
-                    </div>
-
-                    @*<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-                         <div class="form-group">
-                            <div class="col-xs-12">
-                                <a class="ddlPl">
-                                    <label class="control-label " for="dateType">PickList Types</label>
-                                    @Html.DropDownList("models", @ViewBag.pickListTypes as SelectList, "--Select PickList Types--", htmlAttributes: new { @class = "ddlPickListTypes", @id = "ddl" })
-                                </a>
+                                @Html.DropDownListFor(q => q.PicklistTypeId, _pickListType, "--Select PickList Type--", new { @class = "dropdown-toggle", @required = "required", @id = "ddl" })
+                                @Html.ValidationMessageFor(q => q.PicklistTypeId, "", htmlAttributes: new { @class = "text-danger" })
                             </div>
                         </div>
                     </div>*@
+
+
 
 
                     <ul class="panel-controls">
                         <li>
                             <div class="col-sm-6 add-btn-container">
                                 <a class="btn btn-success createQAPicklist add-btn" href="#" title="Add New">
-                                    <i class="fa fa-plus"></i> Add QAPicklist
+                                    <i class="fa fa-plus"></i> Add QA Picklist
                                 </a>
                             </div>
                         </li>
@@ -54,7 +55,7 @@
                         <li>
                             <div class="col-sm-6 add-btn-container">
                                 <a class="btn btn-success reorderQAPicklist add-btn" href="#" title="Add New">
-                                    <i class="fa fa-plus"></i> Reorder QAPicklist
+                                    <i class="fa fa-plus"></i> Reorder QA Picklist
                                 </a>
                             </div>
                         </li>
@@ -65,7 +66,7 @@
 
                 <div class="panel-body">
 
-                   
+
                     <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
                         <thead>
                             <tr>
