@@ -32,7 +32,7 @@ window.app.qaPicklist = (function ($) {
                      refreshGrid();
                 }
                 else {
-                    refreshGridFilter(listId);
+                    refreshGrid(listId);
                 }
                 
             });
@@ -72,7 +72,7 @@ window.app.qaPicklist = (function ($) {
             $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
             $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
         },
-        refreshGrid = function () {
+        refreshGrid = function (pickListTypeId) {
             var table = view.DataTable({
                 "orderSequence": ["desc"],
                 "bProcessing": false,
@@ -82,7 +82,7 @@ window.app.qaPicklist = (function ($) {
                 //"responsive": true,
                 "bServerSide": true,
                 "scrollX": true,
-                "sAjaxSource": "/QAPicklist/GetAllQAPicklist",
+                "sAjaxSource": pickListTypeId ? "/QAPicklist/GetAllQAPicklist/" + pickListTypeId : "/QAPicklist/GetAllQAPicklist",
                 "pagingType": "simple_numbers",
                 "aoColumnDefs": [
                     {
@@ -110,96 +110,6 @@ window.app.qaPicklist = (function ($) {
                         "bSortable": false,
                         "aTargets": [2]
                     },
-                    {
-                        "mData": 'Id',
-                        "aTargets": [4],
-                        "bSortable": false,
-                        "bSearchable": false,
-                        "mRender": function (data, type, full) {
-                            return '<button class="btn btn-primary no-border btnQAPicklistEdit" data-Id="' + data
-                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ' +
-                                '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button>';
-                        }
-                    }
-                ],
-
-                "fnDrawCallback": function (oSettings) {
-                    $(oSettings.aoColumns[0].nTh).attr("class", "");
-
-                },
-                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                    $('.page-content').css('height', $('.page-container').height());
-                },
-                "oLanguage": {
-                    "sLengthMenu": "_MENU_ ",
-                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-                },
-                "createdRow": function (row, data, index) {
-                    var pageInfo = table.page.info();
-                    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-                }
-
-            });
-            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-            table.on('search.dt', function () {
-                var regex = /\<(.*?)/;
-                var searchValue = table.search();
-                if (regex.test(searchValue)) {
-                    $('.dataTables_filter input[type="search"]').val("");
-                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                    table.search("");
-                }
-            });
-            tableStyles();
-        },
-        refreshGridFilter = function (Id) {
-            var table = view.DataTable({
-                "orderSequence": ["desc"],
-                "bProcessing": false,
-                "sPagination": true,
-                "bAutoWidth": false,
-                "destroy": true,
-                //"responsive": true,
-                "bServerSide": true,
-                "scrollX": true,
-                //"scrollY": 400,
-                //"scrollCollapse": true,
-                "sAjaxSource": "/QAPicklist/DdlFilter/"+Id,
-                "pagingType": "simple_numbers",
-                "aoColumnDefs": [
-                    {
-                        "mData": null,
-                        "aTargets": [0],
-                        "bSortable": false,
-                        "bSearchable": false
-                    },
-                    {
-                        "mData": 'Name',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [1]
-                    },
-
-                    {
-                        "mData": 'IsActive',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [3]
-                    },
-                    {
-                        "mData": 'PickListType',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [2]
-                    },
-
-                    //{
-                    //    "mData": 'displayOrder',
-                    //    "bSearchable": false,
-                    //    "bSortable": false,
-                    //    "aTargets": [4]
-                    //},
                     {
                         "mData": 'Id',
                         "aTargets": [4],

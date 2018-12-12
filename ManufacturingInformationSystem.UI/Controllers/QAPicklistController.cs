@@ -43,13 +43,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Index()
         {
             var configurations = this._commonService.GetAllConfiguration();
-            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().ToList(), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().OrderBy(c=>c.Name).ToList(), "Id", "Name");
             return View();
         }
 
         [HttpGet]
         [CustomAuthorize(Module = "QAPicklistManagement")]
-        public JsonResult GetAllQAPicklist(jQueryDataTableParamModel param)
+        public JsonResult GetAllQAPicklist(Guid? Id, jQueryDataTableParamModel param)
         {
             var qaPicklist = this._qaPicklistService.GetAllQAPicklist();
             IQueryable<QAPicklist> filteredQAPicklist;
@@ -60,6 +60,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             else
             {
                 filteredQAPicklist = qaPicklist;
+            }
+
+            if(Id != null)
+            {
+                filteredQAPicklist = filteredQAPicklist.Where(c => c.PicklistTypeId == Id.Value);
             }
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
@@ -98,7 +103,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "QAPicklistManagement")]
-        public JsonResult DdlFilter(Guid? id)
+        public JsonResult FilterByPicklistTypeId(Guid? id)
         { 
             IQueryable<QAPicklist> filteredQAPicklist;
             IQueryable<QAPicklist> qaPicklist;
@@ -108,7 +113,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             else
             {
-                qaPicklist = _qaPicklistService.GetAllQAPicklist();
+                qaPicklist = _qaPicklistService.GetAllQAPicklist().Where(c=> false);
                 filteredQAPicklist = qaPicklist;
             }          
 
@@ -146,57 +151,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 aaData = result,
             }, JsonRequestBehavior.AllowGet);
         }
-                
-        [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
-        public JsonResult AllReorderQAPicklist(jQueryDataTableParamModel param)
-        {
-            var qaPicklist = this._qaPicklistService.GetAllQAPicklist().Where(c => c.IsActive == true).AsQueryable();
-            IQueryable<QAPicklist> filteredQAPicklist;
-            if (!string.IsNullOrEmpty(param.sSearch))
-            {
-                filteredQAPicklist = qaPicklist.Where(c => c.Name.ToLower().Contains(param.sSearch.ToLower()));
-            }
-            else
-            {
-                filteredQAPicklist = qaPicklist; //.Where(c => c.IsActive = true).AsQueryable();
-            }
-
-            var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
-
-            Expression<Func<QAPicklist, int>> orderingFunction = (c => sortColumnIndex == 1 ? c.DisplayOrder : c.DisplayOrder);
-
-
-            var sortDirection = Request["sSortDir_0"];
-
-            if (sortDirection == "asc")
-            {
-                filteredQAPicklist = filteredQAPicklist.OrderBy(orderingFunction).AsQueryable();
-            }
-            else
-            {
-                filteredQAPicklist = filteredQAPicklist.OrderByDescending(orderingFunction).AsQueryable();
-            }
-
-
-            var result = filteredQAPicklist.Select(c => new
-            {
-                Id = c.Id,
-                Name = c.Name,
-                displayOrder = c.DisplayOrder,
-                PickListType = c.PicklistType.Name,
-                IsActive = c.IsActive,
-            });
-            return Json(new
-            {
-                param.sEcho,
-                iTotalRecords = qaPicklist.Count(),
-                iTotalDisplayRecords = filteredQAPicklist.Count(),
-                aaData = result,
-            }, JsonRequestBehavior.AllowGet);
-        }
-
-
+               
         [HttpGet]
         [CustomAuthorize(Module = "QAPicklistManagement")]
         public ActionResult Create()
@@ -211,7 +166,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Reorder()
         {
             QAPicklist obj = new QAPicklist();
-            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().ToList(), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().OrderBy(c=> c.Name).ToList(), "Id", "Name");
             return View("Reorder", obj);
         }
 
@@ -259,14 +214,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // [HttpPost]
         [AcceptVerbs(HttpVerbs.Post)]
         [CustomAuthorize(Module = "QAPicklistManagement")]
-        public JsonResult UpdateReorder(PickListItemsDTO model)
+        public JsonResult UpdateOrder(PickListItemsDTO model)
         {
             var result = new ValidationDTO();
-
-            result = _qaPicklistService.EditReorder(model);
-
-            return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
-
+            if (!ModelState.IsValid)
+            {
+                result.Message = "Empty Records cannot be reordered.";
+                return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            try
+            {
+                
+                result = _qaPicklistService.EditReorder(model);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch(Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
 
@@ -284,21 +249,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [HttpPost]
-        [CustomAuthorize(Module = "NumberofDaysConfiguration")]
-        public JsonResult UpdateConfigOfflineNumberOfDays(string keySystemName, int day)
-        {
-            if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
-            {
-                var data = _commonService.UpdateConfigOfflineNumberOfDays(keySystemName, day);
-
-                return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
-            }
-            else
-            {
-                return Json(new { success = false, message = "You are not authorized to change the configuration days." }, JsonRequestBehavior.AllowGet);
-            }
-        }
     }
 
     

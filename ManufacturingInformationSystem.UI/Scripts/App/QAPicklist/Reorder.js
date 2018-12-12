@@ -36,7 +36,7 @@ window.app.reorderQAPicklist = (function ($) {
 
             //});
             $('#ddl').change(function () {                
-                var listId = document.getElementById("ddl").value;
+                var listId = $("#ddl").val();
                 if (listId !== "") {
                     $('.btn-submit').show();
                     refreshGridFilter(listId);
@@ -60,12 +60,11 @@ window.app.reorderQAPicklist = (function ($) {
             });
             $("#success-box").find(".mb-control-close").on('click', function (e){
                 e.preventDefault();
-                refreshGrid();
+                refreshGridFilter($("#ddl").val());
             });
         },
 
         initUI = function () {
-            //refreshGrid();
             $('.btn-submit').hide();
         },
 
@@ -79,9 +78,8 @@ window.app.reorderQAPicklist = (function ($) {
 
         fnSave = function (e) {
             e.preventDefault();
-            $('#ddl').prop('selectedIndex', 0);
+            //$('#ddl').prop('selectedIndex', 0);
             jQuery.ajaxSettings.traditional = false;
-            
             var table = $("table tbody");
             var dataArray = {};
             var arrayItem = [];
@@ -92,11 +90,12 @@ window.app.reorderQAPicklist = (function ($) {
                     dorder = $tds.eq(0).text();
                 arrayItem.push({ Name: name, Type: type, DisplayOrder: dorder });
             });
+           // var id=$()
             dataArray.Items = arrayItem;
 
             $.ajax({
                 type: 'POST',
-                url: '/QAPicklist/UpdateReorder',
+                url: '/QAPicklist/UpdateOrder',
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify({ model: dataArray}),
                 dataType: "json"
@@ -110,8 +109,8 @@ window.app.reorderQAPicklist = (function ($) {
                     
                     //setTimeout(function () {
                     //    $('#success-box').removeClass('open');
-                    //window.location.href = "/QAPicklist/Index";
-                    document.location.href = "/QAPicklist";
+                    //window.location.href = "/QAPicklist/Reorder";
+                    //document.location.href = "/QAPicklist";
                     //}, 1000);
                 } else {
                     if (message.toLowerCase().indexOf("error") != -1) {
@@ -149,68 +148,6 @@ window.app.reorderQAPicklist = (function ($) {
             $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
             $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
         },
-        refreshGrid = function () {
-            var table = view.DataTable({
-                "bProcessing": false,
-                "bAutoWidth": false,
-                "bPaginate": false,
-                "searching": false,
-                "destroy": true,
-                //"responsive": true,
-                "bServerSide": true,
-                "scrollX": true,
-                "sAjaxSource": "/QAPicklist/AllReorderQAPicklist",
-                "aoColumnDefs": [ 
-                    {
-                        "mData": 'displayOrder',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [0]
-                    },
-                    {
-                        "mData": 'Name',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [1]
-                    },
-                    {
-                        "mData": 'PickListType',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [2]
-                    }
-                    
-                ],
-
-                "fnDrawCallback": function (oSettings) {
-                    $(oSettings.aoColumns[0].nTh).attr("class", "");
-
-                },
-                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                    $('.page-content').css('height', $('.page-container').height());
-                },
-                "oLanguage": {
-                    "sLengthMenu": "_MENU_ ",
-                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-                //},
-                //"createdRow": function (row, data, index) {
-                //    var pageInfo = table.page.info();
-                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-                }
-
-            });
-            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-            table.on('search.dt', function () {
-                var regex = /\<(.*?)/;
-                var searchValue = table.search();
-                if (regex.test(searchValue)) {
-                    $('.dataTables_filter input[type="search"]').val("");
-                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                    table.search("");
-                }
-            });
-            tableStyles();
-        },
 
         refreshGridFilter = function (Id) {
             var table = view.DataTable({
@@ -222,7 +159,7 @@ window.app.reorderQAPicklist = (function ($) {
                 "destroy": true,
                 "bServerSide": true,
                 "scrollX": true,
-                "sAjaxSource": "/QAPicklist/DdlFilter/" + Id,
+                "sAjaxSource": "/QAPicklist/FilterByPicklistTypeId/" + Id,
                 //"pagingType": "simple_numbers",
                 //"responsive": true,
                 "aoColumnDefs": [

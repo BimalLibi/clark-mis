@@ -20,14 +20,14 @@
                     <ul class="panel-controls">
                         <li>
                             <div class="col-sm-6 add-btn-container">
-                                <button class="btn btn-primary btn-goBack">Back</button>
+                                <button type="button" class="btn btn-primary btnBack">Back</button>
                             </div>
                         </li>
 
                     </ul>
                     <div class="col-xs-12 col-sm-3 col-md-4">
                         <div class="col-md-12">
-                            <label>Pick List Type<span class="text-danger">*</span></label>
+                            <label>Filter By Pick List Type<span class="text-danger">*</span></label>
                             <div class="btn-group bootstrap-select form-control">
                                 @Html.DropDownList("models", @ViewBag.pickListTypes as SelectList, "--Select PickList Types--", htmlAttributes: new { @class = "ddlPickListTypes", @id = "ddl" })
                             </div>
@@ -54,7 +54,7 @@
                 </div>
             </div>
             <div class="panel-footer text-right">
-                <button id="saveReorder" class="btn btn-primary btn-submit">Save Reordering</button>
+                <button id="saveReorder" class="btn btn-primary btn-submit">Save Display Order</button>
                 <button type="button" class="btn btn-default btnCancel btn-uniform ">
                     Cancel
                 </button>
