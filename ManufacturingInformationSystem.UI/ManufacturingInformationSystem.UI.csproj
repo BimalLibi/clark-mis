@@ -2388,7 +2388,6 @@
     <Content Include="Views\QAQuestionCategory\Index.cshtml" />
     <Content Include="Views\AdjustmentRootCause\Form.cshtml" />
     <Content Include="Views\AdjustmentRootCause\Index.cshtml" />
-    <Content Include="Views\AdjustmentRootCause\Reorder.cshtml" />
     <Content Include="Views\QAPicklist\Form.cshtml" />
     <Content Include="Views\QAPicklist\Index.cshtml" />
     <Content Include="Views\QAPicklist\Reorder.cshtml" />
