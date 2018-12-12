@@ -163,6 +163,8 @@ window.app.qaPicklist = (function ($) {
                 //"responsive": true,
                 "bServerSide": true,
                 "scrollX": true,
+                //"scrollY": 400,
+                //"scrollCollapse": true,
                 "sAjaxSource": "/QAPicklist/DdlFilter/"+Id,
                 "pagingType": "simple_numbers",
                 "aoColumnDefs": [

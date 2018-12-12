@@ -25,15 +25,17 @@ window.app.reorderQAPicklist = (function ($) {
             }); 
             $(document).on('click', '.btn-submit', fnSave);
             $(document).on('click', '.btnCancel', function () {
-                document.location.href = "/QAPicklist/Reorder";
-               
+                document.location.href = "/QAPicklist/Reorder";               
             });
-            $(document).on('click', '.btn-goBack', function () {
+            $(document).on('click', '.btnBack', function () {
                 document.location.href = "/QAPicklist";
-
             });
-            $('#ddl').change(function () {
-                
+
+            //$(document).on('click', 'btn-goBack', function () {
+            //    document.location.href = "/QAPicklist/Create";
+
+            //});
+            $('#ddl').change(function () {                
                 var listId = document.getElementById("ddl").value;
                 if (listId !== "") {
                     $('.btn-submit').show();
@@ -41,7 +43,7 @@ window.app.reorderQAPicklist = (function ($) {
                 }
                 else {
                     $('.btn-submit').hide();
-                    resetId = '00000000-0000-0000-0000-000000000000'; // to empty table while no any type is choosen.
+                    resetId = '00000000-0000-0000-0000-000000000000'; // to empty table while no any picklist type is choosen.
                     refreshGridFilter(resetId);
                 }
             });
@@ -91,7 +93,6 @@ window.app.reorderQAPicklist = (function ($) {
                 arrayItem.push({ Name: name, Type: type, DisplayOrder: dorder });
             });
             dataArray.Items = arrayItem;
-            console.log(dataArray);
 
             $.ajax({
                 type: 'POST',
@@ -109,7 +110,8 @@ window.app.reorderQAPicklist = (function ($) {
                     
                     //setTimeout(function () {
                     //    $('#success-box').removeClass('open');
-                    //    window.location.href = "/TruckModel/Index";
+                    //window.location.href = "/QAPicklist/Index";
+                    document.location.href = "/QAPicklist";
                     //}, 1000);
                 } else {
                     if (message.toLowerCase().indexOf("error") != -1) {
@@ -129,6 +131,8 @@ window.app.reorderQAPicklist = (function ($) {
                 return false;
             });
            },
+
+
 
         //??????
         initValidation = function (frmDialog) {

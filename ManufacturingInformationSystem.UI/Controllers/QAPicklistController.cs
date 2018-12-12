@@ -39,7 +39,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         
         // GET: /Truck Model/
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public ActionResult Index()
         {
             var configurations = this._commonService.GetAllConfiguration();
@@ -48,7 +48,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public JsonResult GetAllQAPicklist(jQueryDataTableParamModel param)
         {
             var qaPicklist = this._qaPicklistService.GetAllQAPicklist();
@@ -97,7 +97,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public JsonResult DdlFilter(Guid? id)
         { 
             IQueryable<QAPicklist> filteredQAPicklist;
@@ -198,7 +198,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public ActionResult Create()
         {
             QAPicklist obj = new QAPicklist();
@@ -207,7 +207,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public ActionResult Reorder()
         {
             QAPicklist obj = new QAPicklist();
@@ -216,7 +216,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public ActionResult Edit(Guid id)
         {
             var query = this._qaPicklistService.GetById(id);
@@ -227,7 +227,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         [HttpPost]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public JsonResult Save(QAPicklist model)
         {
             var result = new ValidationDTO();
@@ -258,7 +258,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         // [HttpPost]
         [AcceptVerbs(HttpVerbs.Post)]
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public JsonResult UpdateReorder(PickListItemsDTO model)
         {
             var result = new ValidationDTO();
@@ -270,7 +270,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
 
-        [CustomAuthorize(Module = "TruckModel")]
+        [CustomAuthorize(Module = "QAPicklistManagement")]
         public JsonResult Delete(Guid Id)
         {
             try
