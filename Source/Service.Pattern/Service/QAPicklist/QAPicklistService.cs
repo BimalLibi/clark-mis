@@ -59,12 +59,10 @@ namespace Service.Pattern.Service
                 {
                     var allData = _qaPicklistRepository.GetAllQueryable();
 
-                    //to be updated..........
-                    var maxDisplayOrder = 1; //allData.Max(s => s.DisplayOrder);
+                    var maxDisplayOrder = allData.Any() ? allData.Max(s => s.DisplayOrder) : 0; 
 
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
                     entity.Id = Guid.NewGuid();
-                    //entity.PicklistTypeId=
                     entity.DisplayOrder = maxDisplayOrder + 1;
                     entity.CreatedBy = loggedInUser;
                     entity.CreatedDate = DateTime.Now;
@@ -133,7 +131,8 @@ namespace Service.Pattern.Service
                 return res;
             }
 
-            if (_qaPicklistRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Name == entity.Name).Any())
+            //if (_qaPicklistRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Name == entity.Name).Any())
+            if (_qaPicklistRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Name == entity.Name && q.PicklistTypeId == entity.PicklistTypeId).Any())
             {
                 res.Output = false;
                 res.Message = "Name cannot be duplicate";
@@ -163,11 +162,9 @@ namespace Service.Pattern.Service
  
         public ValidationDTO EditReorder(PickListItemsDTO entity)
         {        
-            
             var result = new ValidationDTO();
             try
             {
-
                 testList ted = new testList();
                 ted.testItems = new List<test>();
                

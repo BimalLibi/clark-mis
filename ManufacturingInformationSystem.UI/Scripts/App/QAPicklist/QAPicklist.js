@@ -175,7 +175,7 @@ window.app.qaPicklist = (function ($) {
         e.preventDefault();
         var id = $(this).attr("data-Id");
         var param = { id: id };
-        var message = '<p>Are you sure you want to delete this Adjustment Root Cause?</p>';
+        var message = '<p>Are you sure you want to delete this QA PickList?</p>';
         warningBox(message, param);
     },
     fnDelete = function (id) {
@@ -201,10 +201,10 @@ window.app.qaPicklist = (function ($) {
             // notification(message, error);
             return false;
         });
+                      
+        },
 
 
-       
-    },
     notification = function (message, type) {
         var notify = noty({
             text: message,
@@ -213,7 +213,8 @@ window.app.qaPicklist = (function ($) {
         });
 
         notify.setTimeout(2000);
-    },
+        },
+
     errorBox = function (message) {
         $('#error-box .mb-content').empty();
         $('#error-box .mb-content').html(message);

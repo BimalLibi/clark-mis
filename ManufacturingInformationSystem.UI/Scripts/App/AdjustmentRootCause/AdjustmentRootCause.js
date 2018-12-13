@@ -42,11 +42,7 @@ window.app.adjustmentRootCause = (function ($) {
             e.preventDefault();
             refreshGrid();
         });
-
-        //$('#table-list').on('draw.dt', function () {
-            //    alert('Hello....');
-            //});
-       
+                           
         },
 
 
