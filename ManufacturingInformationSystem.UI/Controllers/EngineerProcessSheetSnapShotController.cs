@@ -361,14 +361,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ValidatePasscode(string passCode)
         {
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
-
-            ApplicationDBContext dbc = new ApplicationDBContext();
-            var modules = ((from applicationRoleModule in dbc.ApplicationRoleModule.AsNoTracking()
-                         join applicationUserRole in dbc.ApplicationUserRole.AsNoTracking()
-                         on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
-                         where applicationUserRole.UserId == user.Id
-                         select applicationRoleModule.ApplicationModule.Name).ToList());
-
+            List<string> modules = new List<string>();
+            if (user != null && user.Id != Guid.Empty)
+            {
+                ApplicationDBContext dbc = new ApplicationDBContext();
+                modules = ((from applicationRoleModule in dbc.ApplicationRoleModule.AsNoTracking()
+                            join applicationUserRole in dbc.ApplicationUserRole.AsNoTracking()
+                            on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
+                            where applicationUserRole.UserId == user.Id
+                            select applicationRoleModule.ApplicationModule.Name).ToList());
+            }
 
             if (user == null || user.Id == Guid.Empty)
             {
