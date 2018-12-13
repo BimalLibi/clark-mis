@@ -58,7 +58,6 @@ namespace Service.Pattern.Service
                 if (result.Output)
                 {
                     var allData = _qaPicklistRepository.GetAllQueryable().Where(c=>c.PicklistTypeId == entity.PicklistTypeId);
-
                     var maxDisplayOrder = allData.Any() ? allData.Max(s => s.DisplayOrder) : 0; 
 
                     var loggedInUser = _authenticationHelper.LoggedInUserID;

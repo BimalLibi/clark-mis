@@ -237,7 +237,6 @@
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
-    <Compile Include="Controllers\TruckFamilyQuestionManagementController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
