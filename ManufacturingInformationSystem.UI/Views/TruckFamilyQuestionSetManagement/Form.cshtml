@@ -1,0 +1,63 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.TruckFamilyQuestionSetDTO
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Model.Quality1 == Guid.Empty ? "Create Truck Family Name" : "Edit Truck Family Name";
+    //var isActive = "";
+
+    //if (Model.IsActive == true)
+    //{
+    //    isActive = "checked";
+    //}
+    // var _processingStage = (IEnumerable<SelectListItem>)ViewBag.ProcessingStage;
+}
+
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/Station">Station Management</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form id="TruckFamilyQuestionSetForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><strong></strong></h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.Hidden("Quality1", Model.Quality1)
+                                    @Html.Hidden("Quality2", Model.Quality2)
+
+                                    <label for="Name">Truck Family Name<span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(model => model.TruckFamily, new { @class = "form-control", @placeholder = "Truck Family Name", @id = "TruckFamily" })
+                                    @Html.ValidationMessageFor(q => q.TruckFamily, "", htmlAttributes: new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary btn-submit">Submit</button>
+                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
+                        Cancel
+                    </button>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/TruckFamilyQuestionSetManagement/Create.js"></script>
+}
+

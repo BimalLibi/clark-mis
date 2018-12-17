@@ -98,6 +98,8 @@
     <Compile Include="Repositories\IAndOnStationStatusRepository.cs" />
     <Compile Include="Repositories\IAndOnStationRepository.cs" />
     <Compile Include="Repositories\ICellProviderRepository.cs" />
+    <Compile Include="Repositories\IQualityModuleRepository.cs" />
+    <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />
     <Compile Include="Repositories\IAndOnCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnIssueLevelRepository.cs" />

@@ -1,0 +1,588 @@
+﻿using ManufacturingInformationSystem.Entities.Model;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using Repository.Identity;
+using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
+using Repository.Pattern.UnitOfWork;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+using System.Data.Entity.Infrastructure;
+using System.Data.Entity;
+using Newtonsoft.Json;
+
+namespace Service.Pattern.Service
+{
+    public class TruckFamilyQuestionSetManagementService : ITruckFamilyQuestionSetManagementService
+    {
+        #region Initialization
+
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUnitOfWorkAsync _unitOfWork;
+
+        private readonly IStationRepository _stationRepository;
+
+        private readonly IQualityModuleRepository _qualityModuleRepository;
+        private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
+        private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IApplicationUserRepository _applicationUserRepository;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepo;
+        private readonly IScanStatusRepository _scanStatusRepo;
+        private readonly IProcessingStageRepository _processStageRepo;
+        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
+
+
+        public TruckFamilyQuestionSetManagementService(
+            IUnitOfWorkAsync unitOfWork,
+            IAuthenticationHelper authenticationHelper,
+
+            IStationRepository stationRepository,
+
+            IQualityModuleRepository qualityModuleRepository,
+            ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
+            IProjectSheetRepository projectSheetRepository,
+            IApplicationUserRepository applicationUserRepository,
+            IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
+            IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
+            IScanStatusRepository scanStatusRepo,
+            IProcessingStageRepository processStageRepo,
+            IProjectSheetScheduleRepository projectSheetScheduleRepo
+            )
+        {
+            this._authenticationHelper = authenticationHelper;
+            this._unitOfWork = unitOfWork;
+            _stationRepository = stationRepository;
+
+            _qualityModuleRepository = qualityModuleRepository;
+            _truckFamilyQuestionSetManagementRepository = truckFamilyQuestionSetManagementRepository;
+            _projectSheetRepository = projectSheetRepository;
+            _applicationUserRepository = applicationUserRepository;
+            _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
+            this._projectSheetStationScanSnapShotRepo = projectSheetStationScanSnapShotRepo;
+            this._scanStatusRepo = scanStatusRepo;
+            this._processStageRepo = processStageRepo;
+            this._projectSheetScheduleRepo = projectSheetScheduleRepo;
+        }
+
+        #endregion
+
+        #region Sation
+        public List<TruckFamilyQuestionSetDTO> GetAllTruckFamily()
+        {
+            var allTruckFamily = this._truckFamilyQuestionSetManagementRepository.TableAsNoTracking.ToList();
+            var distinctFamily = allTruckFamily.Select(s => s.TruckFamily).Distinct().ToList();
+            List<TruckFamilyQuestionSetDTO> truckFamilylist = new List<TruckFamilyQuestionSetDTO>();
+
+            foreach (var family in distinctFamily)
+            {
+                TruckFamilyQuestionSetDTO truckFamily = new TruckFamilyQuestionSetDTO();
+                var familyIds = allTruckFamily.Where(s => s.TruckFamily == family).Select(p => p.Id).ToList();
+                foreach (var fid in familyIds)
+                {
+                    List<string> quality = new List<string>();
+                    quality = ((from truckFamilyQuestionSet in _truckFamilyQuestionSetManagementRepository.TableAsNoTracking
+                                join qualityModule in _qualityModuleRepository.TableAsNoTracking 
+                                on truckFamilyQuestionSet.QualityModuleId equals qualityModule.Id
+                                where truckFamilyQuestionSet.Id == fid
+                                select qualityModule.Name).ToList());
+
+                    if (quality[0] == "Quality Module1")
+                    {
+                        truckFamily.Quality1 = fid;
+                    }
+                    else if (quality[0] == "Quality Module2")
+                    {
+                        truckFamily.Quality2 = fid;
+                    }
+
+                }
+                truckFamily.TruckFamily = family;
+                truckFamilylist.Add(truckFamily);
+            }
+
+            // return _truckFamilyQuestionSetManagementRepository.TableAsNoTracking;
+            return truckFamilylist;
+        }
+
+        public bool CheckBarCodeExist(string barCode, string barcodeNumber)
+        {
+            bool exist = false;
+            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
+
+            if (query.Count > 0)
+            {
+                exist = true;
+            }
+
+            return exist;
+        }
+
+        public bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode)
+        {
+            try
+            {
+                var ok=true;
+                var _projectAssemblyLine = projectBarcode.Split('-')[0].ToLower();
+                var _station = stationBarcode.Split('-')[0].ToLower();
+
+               if(_projectAssemblyLine != _station){
+                   ok=false;
+               }
+
+               return ok;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+        public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
+        {
+            //bool exist = false;
+            var result = new ValidationDTO();
+            result.Output = false;
+            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b=>b.CreatedDate).FirstOrDefault();
+            if (query != null)
+            {
+                result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+            }
+            return result;
+        }
+
+        public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectId).FirstOrDefault();
+                if (processingStage == "Set Station")
+                {
+                    model.ActualSetDate = DateTime.Now;
+                }
+                else if (processingStage == "Offline Station")
+                {
+                    model.ActualOfflineDate = DateTime.Now;
+                }
+                else if (processingStage == "Completion Station")
+                {
+                    model.ProductionCompleteDate = DateTime.Now;
+                }
+                else if (processingStage == "Closed Station")
+                {
+                    model.ProjectCloseDate = DateTime.Now;
+                }
+
+                model.CurrentStationId = stationId;
+                model.CurrentStationDate = DateTime.Now;
+                model.ModifiedDate = DateTime.Now;
+                model.ModifiedBy = userId;
+
+                _projectSheetRepository.Update(model);
+                var objProjectSheetStationScanLog = new ProjectSheetStationScanLog();
+                objProjectSheetStationScanLog.Id = Guid.NewGuid();
+                objProjectSheetStationScanLog.ProjectSheetId = projectId;
+                objProjectSheetStationScanLog.StationId = stationId;
+                objProjectSheetStationScanLog.ScannedById = userId;
+                objProjectSheetStationScanLog.ScannedDate = DateTime.Now;
+
+                _projectSheetStationScanLogRepository.Insert(objProjectSheetStationScanLog);
+
+                #region ProjectSheetStationScanlogSnapShot
+
+                var allScanLog = _projectSheetStationScanLogRepository.GetAllQueryable().Where(x => x.ProjectSheetId == projectId).OrderByDescending(cs => cs.ScannedDate).ToList();
+                // allScanLog.AddRange(_projectSheetStationScanLogRepository.TableLocal.ToList());
+                var _allScanLog = _projectSheetStationScanLogRepository.TableLocal.ToList().OrderByDescending(cc => cc.ScannedDate);
+                var _currentStageSequenceNumber = _processStageRepo.TableAsNoTracking.FirstOrDefault(y => y.Name == processingStage).SequenceNumber;
+                var _isThisJumpedStation = _allScanLog.Where(x => x.Station.ProcessingStage.SequenceNumber > _currentStageSequenceNumber).Any();
+                var _scanStatus = _scanStatusRepo.TableAsNoTracking.ToList();
+                var _previousAndCurrentScannedStages = _allScanLog.Select(x => x.Station.ProcessingStage).Distinct();
+
+                var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                var isLastStage = false;//use for broadcast
+                //var _previousAndCurrentStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <= _currentStageSequenceNumber).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                if (processingStage == lastStage.Name)//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
+                {
+                    isLastStage = true;
+                    foreach (var item in _previousAndCurrentScannedStages)
+                    {
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id, item.SequenceNumber, userId);
+
+                    }
+                    //unschedule project when scanned at completed stage
+                    var unscheduleProject = _projectSheetScheduleRepo.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == projectId);
+                    unscheduleProject.IsDisplayed = false;
+                    unscheduleProject.ModifiedDate = DateTime.Now;
+                    unscheduleProject.ModifiedBy = userId;
+                    _projectSheetScheduleRepo.Update(unscheduleProject);
+                }
+                else if (_isThisJumpedStation)//jumped to previous station
+                {
+                    //If project reverts back to previous station then the destination station becomes orange and source station and station in between becomes red.
+                    //var allStages = _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Completion Station").OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                    var allScannedStages = _previousAndCurrentScannedStages.Where(x => x.Name != lastStage.Name).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                    var currentStage = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == processingStage);
+                    foreach (var item in allScannedStages)
+                    {
+                        var scanStatusId = Guid.Empty;
+                        if (item.SequenceNumber > currentStage.SequenceNumber)//all station from source and in between station becomes RED(Problem)
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                        }
+                        else if (item.SequenceNumber == currentStage.SequenceNumber)//Current Station(Destination) becomes ORANGE(InProcess)
+                        {
+                            var count = 0;
+                            var isConsecutiveScan = this.IsConsecutiveScan(processingStage, _allScanLog.ToList(), out count);
+                            if (!isConsecutiveScan)//since no consecutive scan color is orange
+                            {
+                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                            }
+                            else
+                            {
+                                scanStatusId = ((count % 2) != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                            }
+                        }
+                        else //all Previouse station are resolves GREEN
+                        {
+                            scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
+                        }
+                        this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber, userId);
+                    }
+                }
+                else
+                {
+                    /*bool isConsecutiveScan = false;
+                    var count = 0;
+                    //check if last scan is current station
+                    foreach (var __ in _allScanLog.ToList())
+                    {
+                        if (__.Station.ProcessingStage.Name == processingStage) //check if last scanned station is current sation
+                        {
+                            //if (DbFunctions.TruncateTime(__.ScannedDate) == DbFunctions.TruncateTime(DateTime.Now))
+                            //{
+                            count++;
+                            isConsecutiveScan = true;
+                            //}
+                        }
+                        else
+                        {
+                            // isConsecutiveScan = false;
+                            break;
+                        }
+                    }*/
+
+                    if (_allScanLog.Count() == 0)
+                    {
+                        var scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                        var firstStage = _processStageRepo.TableAsNoTracking.OrderBy(x => x.SequenceNumber).FirstOrDefault();
+                        this.InsertToProjectSheetStationScanSnapShot(firstStage.Id, objProjectSheetStationScanLog.Id, scanStatusId, firstStage.SequenceNumber, userId);
+                    }
+                    else
+                    {
+                        var count = 0;
+                        var isConsecutiveScan=this.IsConsecutiveScan(processingStage, _allScanLog.ToList(),out count);
+                        foreach (var item in _previousAndCurrentScannedStages)
+                        {
+                            var scanStatusId = Guid.Empty;
+                            if (item.Name == processingStage)//check if it is current station or not
+                            {
+                                //check if oddScan or even scan
+                                if (!isConsecutiveScan)//since no consecutive scan color is orange
+                                {
+                                    scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id;
+                                }
+                                else
+                                {
+                                    scanStatusId = ((count % 2) != 0) ? _scanStatus.FirstOrDefault(x => x.Name == "InProcess").Id : _scanStatus.FirstOrDefault(x => x.Name == "Problem").Id;
+                                }
+                            }
+                            else
+                            {
+                                scanStatusId = _scanStatus.FirstOrDefault(x => x.Name == "Resolved").Id;
+                            }
+                            this.InsertToProjectSheetStationScanSnapShot(item.Id, objProjectSheetStationScanLog.Id, scanStatusId, item.SequenceNumber, userId);
+                        }
+                    }
+                }
+
+                #endregion
+
+                result.Output = _unitOfWork.Commit();
+                if (!result.Output)
+                {
+                    result.Message = "The process cannot be continued because of error.";
+                    return result;
+                }
+
+                //signalR
+
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Id != lastStage.Id)
+                         select new StationDTO()
+                         {
+                             name = x.Name,
+                             status = "NoAction",
+                             color = "",
+                             orderNumber = x.SequenceNumber
+                         });
+
+                var _plannedSetGoals = new List<ProjectGoals>();
+                var _plannedOfflineGoals = new List<ProjectGoals>();
+                //var _plannedGoals = new List<ProjectGoals>();
+
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId,isLastStage))
+                {
+                    var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
+                                   {
+                                       name = st.ProcessingStage.Name,
+                                       status = st.ScanStatus.Name,
+                                       color = st.ScanStatus.ColorCode,
+                                       orderNumber = st.ProcessingStage.SequenceNumber
+                                   }).Concat(
+                                       (from a in c
+                                        where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
+                                         .Contains(a.name)
+                                        select a)
+                                   ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
+                    var _goalsSet = new ProjectGoals()
+                               {
+                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                                   model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                                   sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                                   plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
+                                   currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                                   projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                                   isDisplayed = true,
+                                   actualSetDate = (DateTime?)model.ActualSetDate?? null,
+                                   actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                                   //pss.ProjectSheetId,
+                                   stations = _obj
+                               };
+
+                    var _goalsOffline = new ProjectGoals()
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedOfflineDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
+
+
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedSetGoals.Add(_goalsSet);
+                    //}
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedOfflineGoals.Add(_goalsOffline);
+                    //_plannedGoals.Add(_goals);
+
+                    //}
+                }
+                ProjectGoalsDTO _dto = new ProjectGoalsDTO()
+                {
+                    plannedSetGoals = _plannedSetGoals,
+                    plannedOfflineGoals = _plannedOfflineGoals,
+                    //plannedGoals=_plannedGoals
+                };
+
+                result.Message = "Station Successfully Updated";
+                result.Data = JsonConvert.SerializeObject(_dto);
+
+                return result;
+            }
+            catch (DbUpdateException ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog,out int count)
+        {
+            bool isConsecutiveScan = false;
+            count = 0;
+            foreach (var __ in _allScanLog)
+            {
+                if (__.Station.ProcessingStage.Name == processingStage) //check if last scanned station is current sation
+                {
+                    count++;
+                    isConsecutiveScan = true;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            return isConsecutiveScan;
+        }
+
+        private bool IsThisProjectScheduled(Guid projectSheetId,bool isLastStage)
+        {
+            if (isLastStage)
+            {
+                return true;
+            }
+            //return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => DbFunctions.TruncateTime(x.ScheduledDate) == DbFunctions.TruncateTime(DateTime.Now) && x.ProjectSheetId == projectSheetId && x.ProcessingStage.Name == processStageName).Any();
+            return _projectSheetScheduleRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId && x.IsDisplayed).Any();
+        }
+
+        private void InsertToProjectSheetStationScanSnapShot(Guid processingStageId, Guid projectSheetStationScanLogId, Guid scanStatus, int sequenceNumber, Guid userID)
+        {
+            var entity = new ProjectSheetStationScanSnapShot();
+            entity.CreatedBy = userID;
+            entity.CreatedDate = DateTime.Now;
+            entity.Id = Guid.NewGuid();
+            entity.ProcessingStageId = processingStageId;
+            entity.ProjectSheetStationScanLogId = projectSheetStationScanLogId;
+            entity.SequenceNumber = sequenceNumber;
+            entity.ScanStatusId = scanStatus;
+
+            _projectSheetStationScanSnapShotRepo.Insert(entity);
+        }
+
+
+        public TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id)
+        {
+            var tid =  _truckFamilyQuestionSetManagementRepository.Find(Quality1Id);
+            // TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
+            TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
+            obj.Quality1 = Quality1Id;
+            obj.Quality2 = Quality2Id;
+            obj.TruckFamily = tid.TruckFamily;
+            return obj;
+            // return _truckFamilyQuestionSetManagementRepository.Find(id);
+        }
+        public ValidationDTO Create(TruckFamilyQuestionSetDTO entity)
+        {
+            var qualityModules = _qualityModuleRepository.GetAllQueryable().Select(s => s.Id).ToList();
+            var result = new ValidationDTO();
+            try
+            {
+                result = ValidateStation(entity);
+                if (result.Output)
+                {
+                    foreach (var item in qualityModules)
+                    {
+                        TruckFamilyQualityModuleQuestionSet model = new TruckFamilyQualityModuleQuestionSet();
+                        var loggedInUser = _authenticationHelper.LoggedInUserID;
+                        model.Id = Guid.NewGuid();
+                        model.TruckFamily = entity.TruckFamily;
+                        model.QualityModuleId = item;
+                        model.CreatedBy = loggedInUser;
+                        model.CreatedDate = DateTime.Now;
+                        model.ModifiedDate = DateTime.Now;
+                        model.ModifiedBy = loggedInUser;
+
+                        _truckFamilyQuestionSetManagementRepository.Insert(model);
+                        result.Output = _unitOfWork.Commit();
+                    }
+                    result.Message = "Truck Family Created Successfully.";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+        public ValidationDTO Edit(TruckFamilyQuestionSetDTO entity)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                Guid [] truckFamilyIds= {entity.Quality1,entity.Quality2 };
+                result = ValidateStation(entity);
+                if (result.Output)
+                {
+                    foreach (var item in truckFamilyIds)
+                    {
+                        var model = _truckFamilyQuestionSetManagementRepository.GetAllQueryable().Where(s => s.Id == item).FirstOrDefault();
+                        model.TruckFamily = entity.TruckFamily;
+
+                        _truckFamilyQuestionSetManagementRepository.Update(model);
+                        result.Output = _unitOfWork.Commit();
+                    }
+                    result.Message = "Truck Family Name Successfully Updated";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+        private ValidationDTO ValidateStation(TruckFamilyQuestionSetDTO entity)
+        {
+            var res = new ValidationDTO();
+            if (string.IsNullOrEmpty(entity.TruckFamily))
+            {
+                res.Output = false;
+                res.Message = "Truck Family field is required";
+                return res;
+            }
+
+            //Check the duplicate condition..
+            if (_truckFamilyQuestionSetManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Quality1 && q.TruckFamily == entity.TruckFamily).Any())
+            {
+                res.Output = false;
+                res.Message = "Name cannot be duplicate";
+                return res;
+            }
+
+
+            res.Output = true;
+            return res;
+        }
+        public ValidationDTO Delete(Guid id)
+        {
+            var ok = new ValidationDTO();
+            try
+            {
+                //var entity = _stationRepository.TableAsNoTracking;
+
+                _stationRepository.Delete(id);
+                ok.Output = _unitOfWork.Commit();
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                ok.Output = false;
+                ok.Message = "Cannot delete this station because of dependencies.";
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                ok.Output = false;
+                ok.Message = ex.Message;
+                return ok;
+            }
+        }
+
+        #endregion
+
+    }
+}

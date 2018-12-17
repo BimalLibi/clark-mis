@@ -1,0 +1,52 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Truck Family Question Set Management";
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        <!-- START DEFAULT DATATABLE -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createTruckFamily add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add Truck Family
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="panel-body">
+                <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Truck Family</th>
+                            <th>Quality 1</th>
+                            <th>Quality 2</th>
+                            @*<th>Is Active</th>*@
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/TruckFamilyQuestionSetManagement/TruckFamilyQuestionSetManagement.js"></script>
+}
+

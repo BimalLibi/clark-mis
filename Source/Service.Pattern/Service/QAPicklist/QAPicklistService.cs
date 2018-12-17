@@ -211,7 +211,18 @@ namespace Service.Pattern.Service
         {
             throw new NotImplementedException();
         }
-                       
+
+
+        public class testList
+        {
+            public List<test> testItems { get; set; }
+        }
+
+        public class test
+        {
+            public string Type { get; set; }
+            public int count { get; set; }
+        }
 
         #endregion
 
@@ -219,15 +230,5 @@ namespace Service.Pattern.Service
     }
 
    
-    public class testList
-    {
-        public List<test> testItems { get; set; }
-    }
-
-    public class test
-    {
-        public string Type { get; set; }
-        public int count { get; set; }
-    }
 
 }

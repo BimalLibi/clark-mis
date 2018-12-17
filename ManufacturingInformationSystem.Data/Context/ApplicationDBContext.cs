@@ -96,16 +96,16 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<PickListType> PickListType { get; set; }
 
 
-        public virtual DbSet<QuestionType> QuestionTypeRepository { get; set; }
-        public virtual DbSet<QualityModule> QualityModuleRepository { get; set; }
-        public virtual DbSet<TruckFamilyQualityModuleQuestionSet> TruckFamilyQualityModuleQuestionSetRepository { get; set; }
-        public virtual DbSet<TruckFamilyQualityModuleQuestion> TruckFamilyQualityModuleQuestionRepository { get; set; }
-        public virtual DbSet<TruckFamilyQualityModuleQuestionRange> TruckFamilyQualityModuleQuestionRangeRepository { get; set; }
-        public virtual DbSet<QualityCheckResult> QualityCheckResultRepository { get; set; }
-        public virtual DbSet<ProjectSheetQualityModule> ProjectSheetQualityModuleRepository { get; set; }
-        public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetailRepository { get; set; }
+        public virtual DbSet<QuestionType> QuestionType { get; set; }
+        public virtual DbSet<QualityModule> QualityModule { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestionSet> TruckFamilyQualityModuleQuestionSet { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestion> TruckFamilyQualityModuleQuestion { get; set; }
+        public virtual DbSet<TruckFamilyQualityModuleQuestionRange> TruckFamilyQualityModuleQuestionRange { get; set; }
+        public virtual DbSet<QualityCheckResult> QualityCheckResult { get; set; }
+        public virtual DbSet<ProjectSheetQualityModule> ProjectSheetQualityModule { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetail { get; set; }
 
-        public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickListRepository { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickList { get; set; }
 
 
     }

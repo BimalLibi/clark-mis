@@ -238,6 +238,7 @@
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
     <Compile Include="Controllers\StationController.cs" />
+    <Compile Include="Controllers\TruckFamilyQuestionSetManagementController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
     <Compile Include="CustomAttribute\CustomAuthorizeAttribute.cs" />
@@ -1272,6 +1273,8 @@
     <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
+    <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
+    <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\TruckFamilyQuestionSetManagement.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />
     <Content Include="Scripts\App\ProjectSheet\Create.js" />
@@ -2392,6 +2395,8 @@
     <Content Include="Views\QAPicklist\Index.cshtml" />
     <Content Include="Views\QAPicklist\Reorder.cshtml" />
     <Content Include="Views\TruckModel\Form.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionSetManagement\Form.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionSetManagement\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
