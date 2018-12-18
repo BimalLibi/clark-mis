@@ -1413,9 +1413,18 @@ bottom: auto;
 right: 90px;
 }
 }*/
+#btnLogin, #btnLogOut{
+    padding: 10px 15px;
+    border: none;
+    background-color: #e53030;
+    color: #ffffff;
+    border-radius: 5px;
+    margin-top: 50px;
+    font-size:16px;
+}
 
 .button-wrapper {
-    margin: 80px 0 10px 0;
+    margin: 20px 0 10px 0;
 }
 
 .btn-details {
@@ -1437,6 +1446,30 @@ right: 90px;
     text-transform: uppercase;
     z-index: 999;
     cursor: pointer;
+}
+.quality1,.quality2{
+
+    border-radius: 50px;
+    margin-left: 50px;
+    background-image: url(../img/project-sheet-detail-images/Variant-option.png);
+}
+.quality2{
+    margin-left: 5px;
+}
+.quality1:hover{
+    background: rgba(0, 0, 0, 0) 
+    linear-gradient(to bottom, rgb(248, 165, 168) 0%, rgb(191, 31, 31) 100%)
+     repeat scroll 0 0;
+    box-shadow: 0 0 0 6px rgb(249, 249, 249);
+    height: 40px;   
+}
+.quality2:hover{
+    background: rgba(0, 0, 0, 0) 
+    linear-gradient(to bottom, rgb(252, 254, 128) 0%, rgb(248, 235, 17) 100%)
+     repeat scroll 0 0;
+     color: #000000;
+     box-shadow: 0 0 0 6px rgb(249, 249, 249);
+     height: 40px;
 }
 
 .project-no-search {
