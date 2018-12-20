@@ -5,51 +5,118 @@ if (!window.app) {
     window.app = {};
 }
 window.app.StationCreate = (function ($) {
+    var view = $('#table-list');
     var onDocumentReady = function () {
         initEvent();
         initUI();
         $('#pickListRow').hide();
+        refreshGrid();
     },
-    initEvent = function () {
-        $('#Category').select2({
-            placeholder: "Select a Category",
-            width: "100%"
-        });
-        $('#QuestionType').select2({
-            placeholder: "Select a Question Type",
-            width: "100%"
-        });
-        $('#Severity').select2({
-            placeholder: "Select a Severity",
-            width: "100%"
-        });
+        initEvent = function () {
+            $('#Category').select2({
+                placeholder: "Select a Category",
+                width: "100%"
+            });
+            $('#QuestionType').select2({
+                placeholder: "Select a Question Type",
+                width: "100%"
+            });
+            $('#Severity').select2({
+                placeholder: "Select a Severity",
+                width: "100%"
+            });
 
-        $('#PicklistType').select2({
-            placeholder: "Select a Severity",
-            width: "100%"
-        });
+            $('#PicklistType').select2({
+                placeholder: "Select a Severity",
+                width: "100%"
+            });
 
-        $("#QuestionType").change(function () {
-            var pickList = this.value;
-            //var firstDropVal = $('#pick option:selected').val();
-            $('panel-body').add('#pickListRow');
-            if (pickList === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
-                $('#pickListRow').show();
-            } else {
-                $('#pickListRow').hide();
-            }
-        });
-    },
-    initUI = function () {
-        $(document).on('click', '.btn-submit', fnSave);
-        $(document).on('click', '.btnCancel', function () {
-            window.location.href = "/TruckFamilyQuestionSetManagement";
-        });
-        $("#success-box").find(".mb-control-close").on('click', function (e) {
-            e.preventDefault();
-            document.location.href = "/TruckFamilyQuestionSetManagement/Index";
-        });
-    },
+            $("#QuestionType").change(function () {
+                var pickList = this.value;
+                //var firstDropVal = $('#pick option:selected').val();
+                $('panel-body').add('#pickListRow');
+                if (pickList === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
+                    $('#pickListRow').show();
+                } else {
+                    $('#pickListRow').hide();
+                }
+            });
+        },
+        initUI = function () {
+            $(document).on('click', '.btn-submit', fnSave);
+            $(document).on('click', '.btnCancel', function () {
+                window.location.href = "/TruckFamilyQuestionSetManagement";
+            });
+            $("#success-box").find(".mb-control-close").on('click', function (e) {
+                e.preventDefault();
+                $("#table-list").load();
+                refreshGrid();
+                $('#StationForm').empty();
+                resetElements();
+            });
+        },
+
+
+        resetElements = function () {
+            $('#StationForm')[0].reset();
+           // $('Question').val('');
+        },
+
+        refreshGrid = function () {
+            var table = view.DataTable({
+                "orderSequence": ["desc"],
+                "bProcessing": false,
+                "bPaginate": false,
+                "bAutoWidth": false,
+                "searching": false,
+                "destroy": true,
+                "bServerSide": true,
+                "scrollX": true,
+                "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllQuestion",
+                "sPagination": false,
+                //"pagingType": "simple_numbers",
+                //"responsive": true,
+                "aoColumnDefs": [                    
+                    
+                    {
+                        "mData": 'Question',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [0]
+                    }
+
+                   
+                ],
+
+                "fnDrawCallback": function (oSettings) {
+                    $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+                },
+                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                    $('.page-content').css('height', $('.page-container').height());
+                },
+                "oLanguage": {
+                    "sLengthMenu": "_MENU_ ",
+                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+                }
+                //"createdRow": function (row, data, index) {
+                //    var pageInfo = table.page.info();
+                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+                //}
+
+            });
+            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+            table.on('search.dt', function () {
+                var regex = /\<(.*?)/;
+                var searchValue = table.search();
+                if (regex.test(searchValue)) {
+                    $('.dataTables_filter input[type="search"]').val("");
+                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                    table.search("");
+                }
+            });
+            tableStyles();
+        },
     fnSave = function (e) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
@@ -68,6 +135,7 @@ window.app.StationCreate = (function ($) {
             message = response.message;
             if (response.success) {
                 notification(message, "success");
+
                 //setTimeout(function () {
                 //    $('#success-box').removeClass('open');
                 //    window.location.href = "/Station/Index";
@@ -86,7 +154,8 @@ window.app.StationCreate = (function ($) {
             errorBox(message);
             return false;
         });
-    },
+            },
+
         notification = function (message, type) {
             if (type.toLowerCase() == "error") {
                 $('#error-box .mb-content').empty();

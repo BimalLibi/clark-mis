@@ -53,25 +53,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "StationManagement")]
-        public JsonResult GetAllStation(jQueryDataTableParamModel param)
+        public JsonResult GetAllQuestion(jQueryDataTableParamModel param)
         {
-            var station = this._stationService.GetAllStation();
-            IQueryable<Station> filteredStation;
+            var question = this._truckFamilyQuestionManagementService.GetAllQuestion();
+            IQueryable<TruckFamilyQualityModuleQuestion> filteredStation;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
-                filteredStation = station.Where(c => c.Name.ToLower().Contains(param.sSearch.ToLower()) ||
-                             c.Caption.ToLower().Contains(param.sSearch.ToLower())
+                filteredStation = question.Where(c => c.Question.ToLower().Contains(param.sSearch.ToLower())
                          );
             }
             else
             {
-                filteredStation = station;
+                filteredStation = question;
             }
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<Station, string>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.Name : c.Name
+            Expression<Func<TruckFamilyQualityModuleQuestion, int>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.SequenceNumber : c.SequenceNumber
                 );
 
             var sortDirection = Request["sSortDir_0"];
@@ -85,21 +84,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
             }
 
-            var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
+            //var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
-            var result = displayedTruckModelList.Select(c => new
+            var result = filteredStation.Select(c => new
             {
-                Id = c.Id,
-                Name = c.Name,
-                Caption = c.Caption,
-                IsActive = c.IsActive,
-                Barcode=c.BarCode,
-                MainStation=c.ProcessingStage.Caption
+                Question = c.Question
+               
+                
             });
             return Json(new
             {
                 param.sEcho,
-                iTotalRecords = station.Count(),
+                //iTotalRecords = station.Count(),
                 iTotalDisplayRecords = filteredStation.Count(),
                 aaData = result.ToList(),
             }, JsonRequestBehavior.AllowGet);

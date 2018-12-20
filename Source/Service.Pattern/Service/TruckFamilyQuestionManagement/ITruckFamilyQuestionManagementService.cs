@@ -12,7 +12,7 @@ namespace Service.Pattern.Service
 {
     public interface ITruckFamilyQuestionManagementService
     {
-        List<TruckFamilyQuestionSetDTO> GetAllTruckFamily();
+        IQueryable<TruckFamilyQualityModuleQuestion> GetAllQuestion();
         IQueryable<QuestionType> GetAllQuestionType();
         IQueryable<QAQuestionCategory> GetAllQAQuestionCategory();
         IQueryable<QAQuestionSeverity> GetAllQAQuestionSeverity();

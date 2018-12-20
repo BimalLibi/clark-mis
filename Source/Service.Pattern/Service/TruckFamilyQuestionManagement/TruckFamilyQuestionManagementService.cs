@@ -97,41 +97,9 @@ namespace Service.Pattern.Service
         {
             return _qaQuestionSeverityRepository.TableAsNoTracking;
         }
-        public List<TruckFamilyQuestionSetDTO> GetAllTruckFamily()
+        public IQueryable<TruckFamilyQualityModuleQuestion> GetAllQuestion()
         {
-            //var allTruckFamily = this._truckFamilyQuestionManagementRepository.TableAsNoTracking.ToList();
-            //var distinctFamily = allTruckFamily.Select(s => s.TruckFamily).Distinct().ToList();
-            //List<TruckFamilyQuestionSetDTO> truckFamilylist = new List<TruckFamilyQuestionSetDTO>();
-
-            //foreach (var family in distinctFamily)
-            //{
-            //    TruckFamilyQuestionSetDTO truckFamily = new TruckFamilyQuestionSetDTO();
-            //    var familyIds = allTruckFamily.Where(s => s.TruckFamily == family).Select(p => p.Id).ToList();
-            //    foreach (var fid in familyIds)
-            //    {
-            //        List<string> quality = new List<string>();
-            //        quality = ((from truckFamilyQuestionSet in _truckFamilyQuestionManagementRepository.TableAsNoTracking
-            //                    join qualityModule in _qualityModuleRepository.TableAsNoTracking 
-            //                    on truckFamilyQuestionSet.QualityModuleId equals qualityModule.Id
-            //                    where truckFamilyQuestionSet.Id == fid
-            //                    select qualityModule.Name).ToList());
-
-            //        if (quality[0] == "Quality Module1")
-            //        {
-            //            truckFamily.Quality1 = fid;
-            //        }
-            //        else if (quality[0] == "Quality Module2")
-            //        {
-            //            truckFamily.Quality2 = fid;
-            //        }
-
-            //    }
-            //    truckFamily.TruckFamily = family;
-            //    truckFamilylist.Add(truckFamily);
-            //}
-            List<TruckFamilyQuestionSetDTO> truckFamilylist = new List<TruckFamilyQuestionSetDTO>();
-            // return _truckFamilyQuestionSetManagementRepository.TableAsNoTracking;
-            return truckFamilylist;
+            return _truckFamilyQuestionManagementRepository.TableAsNoTracking;
         }
 
         public bool CheckBarCodeExist(string barCode, string barcodeNumber)
