@@ -33,12 +33,17 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int SequenceNumber { get; set; }
         [Required]
         public bool IsActive { get; set; }
+        [ForeignKey("QAQuestionCategory")]
+        public Guid CategoryId { get; set; }
+        public virtual QAQuestionCategory QAQuestionCategory { get; set; }
+        [ForeignKey("QAQuestionSeverity")]
+        public Guid SeverityId { get; set; }
+        public virtual QAQuestionSeverity QAQuestionSeverity { get; set; }
 
         [ForeignKey("PickListType")]
-        public Guid PicklistTypeId { get; set; }
+        public Guid? PicklistTypeId { get; set; }
         public virtual PickListType PickListType { get; set; }
         public bool IsRangePerModel { get; set; }
-
 
         [ForeignKey("CreatedByUser")]
         [Required]

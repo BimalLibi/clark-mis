@@ -123,6 +123,8 @@
     <Compile Include="Service\ProjectSheetSchedule\ProjectSheetScheduleService.cs" />
     <Compile Include="Service\ProjectSheet\IProjectSheetService.cs" />
     <Compile Include="Service\ProjectSheet\ProjectSheetService.cs" />
+    <Compile Include="Service\QuestionType\IQuestionTypeService.cs" />
+    <Compile Include="Service\QuestionType\QuestionTypeService.cs" />
     <Compile Include="Service\QAQuestionSeverity\IQAQuestionSeverityService.cs" />
     <Compile Include="Service\QAQuestionSeverity\QAQuestionSeverityService.cs" />
     <Compile Include="Service\RoleManagement\IRoleManagementService.cs" />
@@ -133,6 +135,8 @@
     <Compile Include="Service\Andon\AndOnService.cs" />
     <Compile Include="Service\SequenceMigration\ISequenceMigrationService.cs" />
     <Compile Include="Service\SequenceMigration\SequenceMigrationService.cs" />
+    <Compile Include="Service\TruckFamilyQuestionManagement\ITruckFamilyQuestionManagementService.cs" />
+    <Compile Include="Service\TruckFamilyQuestionManagement\TruckFamilyQuestionManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionSetManagement\ITruckFamilyQuestionSetManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionSetManagement\TruckFamilyQuestionSetManagementService.cs" />
     <Compile Include="Service\Station\IStationService.cs" />

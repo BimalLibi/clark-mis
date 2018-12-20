@@ -237,6 +237,7 @@
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
+    <Compile Include="Controllers\TruckFamilyQuestionManagementController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionSetManagementController.cs" />
     <Compile Include="Controllers\TruckModelController.cs" />
@@ -1199,6 +1200,8 @@
     <Content Include="Content\img\project-sheet-detail-images\location-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list.png" />
+    <Content Include="Content\img\project-sheet-detail-images\quality1-hover.png" />
+    <Content Include="Content\img\project-sheet-detail-images\quality2-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\search-icon.png" />
     <Content Include="Content\img\project-sheet-detail-images\search.png" />
     <Content Include="Content\img\project-sheet-detail-images\select-hover.png" />
@@ -1273,6 +1276,8 @@
     <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
+    <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
+    <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\TruckFamilyQuestionSetManagement.js" />
     <Content Include="Scripts\App\Station\Create.js" />
@@ -2397,6 +2402,7 @@
     <Content Include="Views\TruckModel\Form.cshtml" />
     <Content Include="Views\TruckFamilyQuestionSetManagement\Form.cshtml" />
     <Content Include="Views\TruckFamilyQuestionSetManagement\Index.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\Form.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

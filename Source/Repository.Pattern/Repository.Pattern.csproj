@@ -87,6 +87,7 @@
     <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />
     <Compile Include="Repositories\IQAPicklistRepository.cs" />
+    <Compile Include="Repositories\IQuestionTypeRepository.cs" />
     <Compile Include="Repositories\IQAQuestionCategoryRepository.cs" />
     <Compile Include="Repositories\IAndOnEventStoppageRepository.cs" />
     <Compile Include="Repositories\IAndOnStationBulbRepository.cs" />
@@ -99,6 +100,7 @@
     <Compile Include="Repositories\IAndOnStationRepository.cs" />
     <Compile Include="Repositories\ICellProviderRepository.cs" />
     <Compile Include="Repositories\IQualityModuleRepository.cs" />
+    <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />
     <Compile Include="Repositories\IAndOnCategoryRepository.cs" />

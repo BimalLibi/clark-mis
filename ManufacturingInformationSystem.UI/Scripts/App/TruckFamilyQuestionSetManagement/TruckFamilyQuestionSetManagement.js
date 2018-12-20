@@ -16,6 +16,7 @@ window.app.TruckFamilyQuestionSetManagement = (function ($) {
         $(document).on('click', '.createTruckFamily', fnCreate);
         $(document).on('click', '.btnTruckFamilyEdit', fnEdit);
         $(document).on('click', '.btnDelete', fnConfirmDelete);
+        $(document).on('click', '.hrefClick', fnHrefClick);
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
             $('#warning-box').removeClass('open');
@@ -77,7 +78,7 @@ window.app.TruckFamilyQuestionSetManagement = (function ($) {
                     "bSortable": false,
                     "aTargets": [2],
                     "mRender": function (data, type, row) {
-                        data = '<a href="/ManageQuestions/' + data + '">' + 'Manage Questions' + '</a>';
+                        data = '<a href="" class="hrefClick" data-Id="' + data + '">' + 'Manage Questions' + '</a>';
                         return data;
                     }
                 
@@ -88,7 +89,7 @@ window.app.TruckFamilyQuestionSetManagement = (function ($) {
                        "bSortable": false,
                        "aTargets": [3],
                        "mRender": function (data, type, row) {
-                           data = '<a href="/ManageQuestions/' + data + '">' + 'Manage Questions' + '</a>';
+                           data = '<a href="" class="hrefClick" data-Id="' + data + '">' + 'Manage Questions' + '</a>';
                            return data;
                        }
                    },
@@ -138,7 +139,15 @@ window.app.TruckFamilyQuestionSetManagement = (function ($) {
         e.preventDefault();
         var url = "/TruckFamilyQuestionSetManagement/Create";
         window.location.href = url;
-    },
+        },
+
+        fnHrefClick = function (e) {
+            e.preventDefault();
+            var id = $(this).attr('data-Id');
+            var url = "/TruckFamilyQuestionManagement/Create/"+id;
+            window.location.href = url;
+        },
+
     fnEdit = function (e) {
         e.preventDefault();
         var quality1Id = $(this).attr('data-Quality1Id');
@@ -149,14 +158,14 @@ window.app.TruckFamilyQuestionSetManagement = (function ($) {
         e.preventDefault();
         var id = $(this).attr("data-Id");
         var param = { id: id };
-        var message = '<p>Are you sure you want to delete this station?</p>';
+        var message = '<p>Are you sure you want to delete this Question Set?</p>';
         warningBox(message, param);
     },
     fnDelete = function (id) {
         var url = '/Station/Delete';
         $.ajax({
             type: 'POST',
-            url: '/Station/Delete?Id=' + id,
+            url: '/TruckFamilyQuestionSetManagement/Delete?Id=' + id,
             contentType: "application/json; charset=utf-8",
             dataType: "json"
         }).done(function (response) {

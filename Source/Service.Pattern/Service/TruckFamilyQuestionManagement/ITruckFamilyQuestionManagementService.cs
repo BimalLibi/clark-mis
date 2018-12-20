@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
+using Repository.Identity;
+using System.Web;
+
+namespace Service.Pattern.Service
+{
+    public interface ITruckFamilyQuestionManagementService
+    {
+        List<TruckFamilyQuestionSetDTO> GetAllTruckFamily();
+        IQueryable<QuestionType> GetAllQuestionType();
+        IQueryable<QAQuestionCategory> GetAllQAQuestionCategory();
+        IQueryable<QAQuestionSeverity> GetAllQAQuestionSeverity();
+        bool CheckBarCodeExist(string barCode, string barcodeNumber);
+        ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId);
+        TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id);
+        ValidationDTO Edit(TruckFamilyQualityModuleQuestion entity);
+        ValidationDTO Create(TruckFamilyQualityModuleQuestion entity);
+        ValidationDTO Delete(Guid id);
+
+        bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
+    }
+}

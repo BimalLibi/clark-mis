@@ -242,6 +242,14 @@
     <Compile Include="Migrations\201811300648530_QAQualityModuleTables.Designer.cs">
       <DependentUpon>201811300648530_QAQualityModuleTables.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201812191640424_qaQuestionModelUpdate.cs" />
+    <Compile Include="Migrations\201812191640424_qaQuestionModelUpdate.Designer.cs">
+      <DependentUpon>201812191640424_qaQuestionModelUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201812200055035_picklistId_nullable_inQuestionTbl.cs" />
+    <Compile Include="Migrations\201812200055035_picklistId_nullable_inQuestionTbl.Designer.cs">
+      <DependentUpon>201812200055035_picklistId_nullable_inQuestionTbl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -402,6 +410,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201811300648530_QAQualityModuleTables.resx">
       <DependentUpon>201811300648530_QAQualityModuleTables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201812191640424_qaQuestionModelUpdate.resx">
+      <DependentUpon>201812191640424_qaQuestionModelUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201812200055035_picklistId_nullable_inQuestionTbl.resx">
+      <DependentUpon>201812200055035_picklistId_nullable_inQuestionTbl.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
