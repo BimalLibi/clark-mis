@@ -1424,23 +1424,26 @@ right: 90px;
     margin-top: 50px;
     font-size:16px;
 }
+#btnLogOut{
+    margin-left: 20px;
+}
 #detail-planned-goals .hero-section{
     display: flex;
 }
 #detail-planned-goals .profile-data{
     margin-top: 61px;
-    margin-left: 20px;
 }
 .profile-data-name label{
     font-size: 16px;
     padding: 11px 0 11px 15px;
     background-color: #3db82f;
     border-radius: 5px 0 0 5px;
+    font-weight: normal;
 }
 .profile-data-name #loggedInUser{
-    padding: 11px 15px 11px 0;
+    padding: 11px 15px 11px 10px;
     border-radius: 0 5px 5px 0;
-    margin-left: -4px;
+    margin-left: -5px;
 }
 .button-wrapper {
     margin: 20px 0 10px 0;
@@ -1632,13 +1635,10 @@ right: 90px;
     background-image: url(../img/project-sheet-detail-images/Variant-option.png);
 }
 
-.quality1:hover{
-    background-image: url(../img/project-sheet-detail-images/quality1-hover.png);   
+.quality1:hover,.quality2:hover{
+    background-image: url(../img/project-sheet-detail-images/CBOM-hover.png);   
 }
-.quality2:hover{
-    background-image: url(../img/project-sheet-detail-images/quality2-hover.png);
-    color: #000000;
-}
+
 .quality1::after {
     content: '';
     width: 27px;
