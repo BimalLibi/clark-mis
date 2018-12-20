@@ -4,7 +4,7 @@
 if (!window.app) {
     window.app = {};
 }
-window.app.StationCreate = (function ($) {
+window.app.QuestionCreate = (function ($) {
     var view = $('#table-list');
     var onDocumentReady = function () {
         initEvent();
@@ -33,7 +33,6 @@ window.app.StationCreate = (function ($) {
 
             $("#QuestionType").change(function () {
                 var pickList = this.value;
-                //var firstDropVal = $('#pick option:selected').val();
                 $('panel-body').add('#pickListRow');
                 if (pickList === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
                     $('#pickListRow').show();
@@ -51,15 +50,17 @@ window.app.StationCreate = (function ($) {
                 e.preventDefault();
                 $("#table-list").load();
                 refreshGrid();
-                $('#StationForm').empty();
                 resetElements();
             });
         },
 
 
         resetElements = function () {
-            $('#StationForm')[0].reset();
-           // $('Question').val('');
+            $('#CreateQuestionForm')[0].reset();
+            $('#Category').select2("val", "");
+            $('#QuestionType').select2("val", "");
+            $('#Severity').select2("val", "");
+            $('#PicklistType').select2("val", "");
         },
 
         refreshGrid = function () {
@@ -72,7 +73,7 @@ window.app.StationCreate = (function ($) {
                 "destroy": true,
                 "bServerSide": true,
                 "scrollX": true,
-                "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllQuestion",
+                "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllQuestion?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val(),
                 "sPagination": false,
                 //"pagingType": "simple_numbers",
                 //"responsive": true,
@@ -115,13 +116,13 @@ window.app.StationCreate = (function ($) {
                     table.search("");
                 }
             });
-            tableStyles();
+           // tableStyles();
         },
     fnSave = function (e) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
 
-        var form = $("#StationForm");
+        var form = $("#CreateQuestionForm");
         if (!form.valid()) {
             return;
         }
@@ -183,4 +184,4 @@ window.app.StationCreate = (function ($) {
 
 }(jQuery));
 
-jQuery(app.StationCreate.onDocumentReady);
+jQuery(app.QuestionCreate.onDocumentReady);

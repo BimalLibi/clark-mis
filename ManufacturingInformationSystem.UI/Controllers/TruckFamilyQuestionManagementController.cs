@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.Data;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
@@ -24,6 +25,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQuestionTypeService _questionTypeService;
         private readonly IPickListTypeService _pickListType;
         private readonly ITruckFamilyQuestionManagementService _truckFamilyQuestionManagementService;
+        private readonly ITruckFamilyQuestionSetManagementService _truckFamilyQuestionSetManagementService;
         public TruckFamilyQuestionManagementController(IAuthenticationHelper authenticationHelper,
             IStationService stationService,
             IQAQuestionCategoryService qaQuestionCategoryService,
@@ -31,6 +33,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQuestionTypeService questionTypeService,
             IPickListTypeService pickListType,
             ITruckFamilyQuestionManagementService truckFamilyQuestionManagementService,
+            ITruckFamilyQuestionSetManagementService truckFamilyQuestionSetManagementService,
             IProcessingStageService processingStageService)
         {
             _authenticationHelper = authenticationHelper;
@@ -40,9 +43,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _qaQuestionSeverityService = qaQuestionSeverityService;
             _questionTypeService = questionTypeService;
             _truckFamilyQuestionManagementService = truckFamilyQuestionManagementService;
+            _truckFamilyQuestionSetManagementService = truckFamilyQuestionSetManagementService;
             _pickListType = pickListType;
         }
-        //
+
         // GET: /Station/
         [CustomAuthorize(Module = "StationManagement")]
         public ActionResult Index()
@@ -53,18 +57,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "StationManagement")]
-        public JsonResult GetAllQuestion(jQueryDataTableParamModel param)
+        public JsonResult GetAllQuestion(jQueryDataTableParamModel param, Guid truckFamilyQualityModuleQuestionSetId)
         {
-            var question = this._truckFamilyQuestionManagementService.GetAllQuestion();
+            var question = this._truckFamilyQuestionManagementService.GetAllQuestion().Where(c=>c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
+
             IQueryable<TruckFamilyQualityModuleQuestion> filteredStation;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
-                filteredStation = question.Where(c => c.Question.ToLower().Contains(param.sSearch.ToLower())
-                         );
+                filteredStation = question.Where(c => c.Question.ToLower().Contains(param.sSearch.ToLower()));
             }
             else
             {
                 filteredStation = question;
+
             }
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
@@ -106,7 +111,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create(Guid id)
         {
             TruckFamilyQualityModuleQuestion obj = new TruckFamilyQualityModuleQuestion();
+            ApplicationDBContext dbc = new ApplicationDBContext();
+            var moduleName = (from truckModelQuestionSet in dbc.TruckFamilyQualityModuleQuestionSet
+                              join qualityModule in dbc.QualityModule
+                              on truckModelQuestionSet.QualityModuleId equals qualityModule.Id
+                              where truckModelQuestionSet.Id == id
+                              select qualityModule.Name).ToList();
+
+            var TruckFamilyName = (from truckModelQuestionSet in dbc.TruckFamilyQualityModuleQuestionSet
+                              join qualityModule in dbc.QualityModule
+                              on truckModelQuestionSet.QualityModuleId equals qualityModule.Id
+                              where truckModelQuestionSet.Id == id
+                              select truckModelQuestionSet.TruckFamily).ToList();
+
             ViewBag.QuestionSetId = id;
+            ViewBag.ModuleName = moduleName[0].ToString();
+            ViewBag.TruckFamilyName = TruckFamilyName[0].ToString();
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");

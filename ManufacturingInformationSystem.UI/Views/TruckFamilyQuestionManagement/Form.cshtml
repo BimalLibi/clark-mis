@@ -13,26 +13,33 @@
     var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
     var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
     var _questionSetId = ViewBag.QuestionSetId;
+   // var _moduleName= ViewBag.ModuleName;
+   // var _truckFamilyName= ViewBag.TruckFamilyName;
 }
 
 @section breadCrumb{
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
-        <li><a href="/Station">Question Management</a></li>
+        <li><a href="/TruckFamilyQuestionSetManagement">Truck Family Question Set Management</a></li>
         <li class="active">@ViewBag.Title</li>
     </ul>
 }
 
 <div class="row">
     <div class="col-md-12">
-        <form id="StationForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+
+        <label for="Name">Truck Family:<span class="text-danger">@ViewBag.TruckFamilyName</span></label>
+        <label for="Name" style="margin-left:100px;"><span class="text-danger">@ViewBag.ModuleName</span></label>
+        <form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
             <div class="panel panel-default" style="width:50%;float:left;">
                 <div class="panel-heading">
                     <h3 class="panel-title"><strong></strong></h3>
+
+
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-xs-12 col-sm-3 col-md-4">
+                        <div class="col-xs-12 col-sm-3 col-md-12">
                             <div class="form-group">
                                 <div class="col-md-12">
 
@@ -117,7 +124,7 @@
                 </div>
 
                 <div class="panel-footer text-left">
-                    <button class="btn btn-primary btn-submit">Submit</button>
+                    <button class="btn btn-primary btn-submit">Save</button>
                     <button type="button" class="btn btn-default btnCancel btn-uniform ">
                         Cancel
                     </button>
