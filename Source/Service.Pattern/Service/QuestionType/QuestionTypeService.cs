@@ -96,7 +96,7 @@ namespace Service.Pattern.Service
                     var model = _qaQuestionSeverityRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
-                    model.Name = entity.Name;
+                    //model.Name = entity.Name;
                     model.IsActive = entity.IsActive;
 
                     _qaQuestionSeverityRepository.Update(model);
@@ -124,19 +124,19 @@ namespace Service.Pattern.Service
             //    return res;
             //}
 
-            if (string.IsNullOrEmpty(entity.Name))
-            {
-                res.Output = false;
-                res.Message = "Name field is required..";
-                return res;
-            }
+            //if (string.IsNullOrEmpty(entity.Name.ToString()))
+            //{
+            //    res.Output = false;
+            //    res.Message = "Name field is required..";
+            //    return res;
+            //}
 
-            if (_qaQuestionSeverityRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Name == entity.Name).Any())
-            {
-                res.Output = false;
-                res.Message = "Name cannot be duplicate";
-                return res;
-            }
+            //if (_qaQuestionSeverityRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Name == entity.Name).Any())
+            //{
+            //    res.Output = false;
+            //    res.Message = "Name cannot be duplicate";
+            //    return res;
+            //}
             
             res.Output = true;
             return res;

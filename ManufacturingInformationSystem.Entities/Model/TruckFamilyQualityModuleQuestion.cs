@@ -43,7 +43,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [ForeignKey("PickListType")]
         public Guid? PicklistTypeId { get; set; }
         public virtual PickListType PickListType { get; set; }
-        public bool IsRangePerModel { get; set; }
+        public bool? IsRangePerModel { get; set; }
 
         [ForeignKey("CreatedByUser")]
         [Required]

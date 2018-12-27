@@ -100,6 +100,7 @@
     <Compile Include="Repositories\IAndOnStationRepository.cs" />
     <Compile Include="Repositories\ICellProviderRepository.cs" />
     <Compile Include="Repositories\IQualityModuleRepository.cs" />
+    <Compile Include="Repositories\IStationRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />
@@ -121,7 +122,7 @@
     <Compile Include="Repositories\IApplicationConfigRepository.cs" />
     <Compile Include="Repositories\IScanStatusRepository.cs" />
     <Compile Include="Repositories\IProjectSheetStationScanSnapShotRepository.cs" />
-    <Compile Include="Repositories\IStationRepository.cs" />
+    <Compile Include="Repositories\ITruckFamilyQualityModuleQuestionRangeRepository.cs" />
     <Compile Include="Repositories\ITruckModelCategoryRepository.cs" />
     <Compile Include="Repositories\IProjectSheetRepository.cs" />
     <Compile Include="Repositories\ITruckModelRepository.cs" />

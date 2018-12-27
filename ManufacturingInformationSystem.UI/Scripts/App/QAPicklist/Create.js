@@ -87,7 +87,10 @@ window.app.qaPicklistCreate = (function ($) {
             $('#warning-box').addClass('open');
 
             $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-        },
+
+        };
+
+        
         notification = function (message, type) {
             if (type.toLowerCase() == "error") {
                 $('#error-box .mb-content').empty();

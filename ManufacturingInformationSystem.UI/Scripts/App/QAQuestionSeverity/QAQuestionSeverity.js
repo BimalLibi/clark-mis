@@ -175,41 +175,40 @@ window.app.qaQuestionSeverity = (function ($) {
             message = response.message;
 
             if (response.success) {
-                successBox(message);
-                // refreshGrid();
+                notification(message, 'success');
                 
             } else {
-                errorBox(message);
+                notification(message, error);
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            errorBox(message);
-            // notification(message, error);
+            notification(message, error);
             return false;
         });
 
+    },
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
 
-        
-    },
-    notification = function (message, type) {
-        var notify = noty({
-            text: message,
-            layout: 'topCenter',
-            type: type
-        });
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
+        };
 
-        notify.setTimeout(2000);
-    },
-    errorBox = function (message) {
-        $('#error-box .mb-content').empty();
-        $('#error-box .mb-content').html(message);
-        $('#error-box').addClass('open');
-    },
-    successBox = function (message) {
-        $('#success-box .mb-content').empty();
-        $('#success-box .mb-content').html(message);
-        $('#success-box').addClass('open');
-    },
     warningBox = function (message, param) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);

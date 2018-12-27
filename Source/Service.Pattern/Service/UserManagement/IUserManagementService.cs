@@ -12,6 +12,7 @@ namespace Service.Pattern.Service
     public interface IUserManagementService
     {
         List<UserManagementDTO> GetAllUser();
+        List<string> GetUserModules(Guid id);
         bool EditUser(UserDTO model);
         bool CreateUser(UserDTO model, string password);
         bool CreatePassCode(Guid id, string passCode);

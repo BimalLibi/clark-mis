@@ -18,11 +18,13 @@ namespace Service.Pattern.Service
         IQueryable<QAQuestionSeverity> GetAllQAQuestionSeverity();
         bool CheckBarCodeExist(string barCode, string barcodeNumber);
         ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId);
-        TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id);
-        ValidationDTO Edit(TruckFamilyQualityModuleQuestion entity);
-        ValidationDTO Create(TruckFamilyQualityModuleQuestion entity);
+        //TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id);
+        List<QAModuleDTO> GetFamilyModule(Guid id);
+        TruckFamilyQualityModuleQuestion GetById(Guid id);
+        ValidationDTO Edit(QuestionDTO entity);
+        ValidationDTO Create(QuestionDTO entity);
         ValidationDTO Delete(Guid id);
-
+        ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId);
         bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
     }
 }

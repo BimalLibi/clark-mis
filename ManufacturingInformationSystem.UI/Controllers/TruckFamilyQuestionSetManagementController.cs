@@ -31,7 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
         //
         // GET: /Station/
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Index()
         {
             ViewBag.Title = "Truck Family Question Set Management";
@@ -39,7 +39,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetAllTruckFamily(jQueryDataTableParamModel param)
         {
             //var truckFamily = this._truckFamilyQuestionSetManagementService.GetAllTruckFamily().ToList();
@@ -90,7 +90,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Create()
         {
             TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
@@ -98,7 +98,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Edit(Guid Quality1Id, Guid Quality2Id)
         {
             var query = this._truckFamilyQuestionSetManagementService.GetById(Quality1Id,Quality2Id);
@@ -106,7 +106,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Save(TruckFamilyQuestionSetDTO model)
         {
             var result = new ValidationDTO();
@@ -134,7 +134,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Delete(Guid Id)
         {
             try

@@ -42,10 +42,12 @@
         </li>
     }
 
+
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement") ||
         ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement") ||
         ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement") ||
-        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement"))
+        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement") ||
+        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
     {
 
         <li class="has_sub xn-openable">
@@ -58,7 +60,7 @@
                 {
                     <li class="has_sub" id="arcause">
                         <a href="/QAQuestionCategory/Index" class="w waves-effect">
-                            <span class="xn-text"> Question Category Management</span>
+                            <span class="xn-text"> QA Category Management</span>
                         </a>
                     </li>
                 }
@@ -67,7 +69,7 @@
                 {
                     <li class="has_sub" id="arcause">
                         <a href="/QAQuestionSeverity/Index" class="w waves-effect">
-                            <span class="xn-text">  Question Severity Management </span>
+                            <span class="xn-text">  QA Severity Management </span>
                         </a>
                     </li>
                 }
@@ -90,22 +92,24 @@
                         </a>
                     </li>
                 }
+
+                <!-------TruckFamilyQuestionSetManagement------>
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
+                {
+                    <li class="has_sub" id="TruckFamilyQuestionSetManagement">
+                        <a href="/TruckFamilyQuestionSetManagement/Index" class="w waves-effect ">
+                            <span class="xn-text"> QA Question Management </span>
+                        </a>
+                    </li>
+                }
             </ul>
         </li>
 
     }
 
-    <!-------TruckFamilyQuestionSetManagement------>
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement"))
-    {
-        <li class="has_sub" id="TruckFamilyQuestionSetManagement">
-            <a href="/TruckFamilyQuestionSetManagement/Index" class="w waves-effect parentMenu">
-                <span class="fa fa-wrench"></span><span class="xn-text"> Truck Family Question Set Management </span>
-            </a>
-        </li>
-    }
 
-    
+
+
 
 
 

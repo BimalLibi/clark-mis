@@ -29,6 +29,7 @@ namespace Service.Pattern.Service
 
         private readonly IQualityModuleRepository _qualityModuleRepository;
         private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
+        private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
         private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
@@ -39,6 +40,7 @@ namespace Service.Pattern.Service
         private readonly IQAQuestionCategoryRepository _qaQuestionCategoryRepository;
         private readonly IQAQuestionSeverityRepository _qaQuestionSeverityRepository;
         private readonly IQuestionTypeRepository _questionTypeRepository;
+        private readonly ITruckFamilyQualityModuleQuestionRangeRepository _truckFamilyQualityModuleQuestionRangeRepository;
 
 
         public TruckFamilyQuestionManagementService(
@@ -49,6 +51,7 @@ namespace Service.Pattern.Service
 
             IQualityModuleRepository qualityModuleRepository,
             ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository,
+             ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
             IProjectSheetRepository projectSheetRepository,
             IApplicationUserRepository applicationUserRepository,
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
@@ -58,7 +61,8 @@ namespace Service.Pattern.Service
             IProjectSheetScheduleRepository projectSheetScheduleRepo,
             IQAQuestionCategoryRepository qaQuestionCategoryRepository,
            IQAQuestionSeverityRepository qaQuestionSeverityRepository,
-           IQuestionTypeRepository questionTypeRepository
+           IQuestionTypeRepository questionTypeRepository,
+            ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -67,6 +71,7 @@ namespace Service.Pattern.Service
 
             _qualityModuleRepository = qualityModuleRepository;
             _truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
+            _truckFamilyQuestionSetManagementRepository = truckFamilyQuestionSetManagementRepository;
             _projectSheetRepository = projectSheetRepository;
             _applicationUserRepository = applicationUserRepository;
             _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
@@ -77,6 +82,7 @@ namespace Service.Pattern.Service
             this._qaQuestionCategoryRepository = qaQuestionCategoryRepository;
             this._qaQuestionSeverityRepository = qaQuestionSeverityRepository;
             this._questionTypeRepository = questionTypeRepository;
+            _truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
         }
 
         #endregion
@@ -449,39 +455,131 @@ namespace Service.Pattern.Service
 
             _projectSheetStationScanSnapShotRepo.Insert(entity);
         }
-
-
-        public TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id)
-        {
-            var tid = _truckFamilyQuestionManagementRepository.Find(Quality1Id);
-            // TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
-            TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
-            obj.Quality1 = Quality1Id;
-            obj.Quality2 = Quality2Id;
-           // obj.TruckFamily = tid.TruckFamily;
-            return obj;
-            // return _truckFamilyQuestionSetManagementRepository.Find(id);
-        }
-
-        public ValidationDTO Create(TruckFamilyQualityModuleQuestion entity)
+                      
+        public ValidationDTO EditReorder(QAQuestionListDTO entity,Guid questionSetId)
         {
             var result = new ValidationDTO();
             try
+            {             
+                var questions = entity.Items.Select(x => x.Question).ToList();
+                int count = 1;
+                foreach (var question in questions)
+                {                    
+                    var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Question == question).FirstOrDefault();
+                    model.SequenceNumber = count;
+                    _truckFamilyQuestionManagementRepository.Update(model);
+                    count++;
+                }
+
+                result.Output = _unitOfWork.Commit();
+                result.Message = "Reordering of Question Successfully Updated";
+                return result;
+
+            }
+            catch (Exception ex)
             {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+        public List<QAModuleDTO> GetFamilyModule(Guid Id)
+        {
+            var familyModule = (from questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
+                                join qualityModule in _qualityModuleRepository.GetAllQueryable()
+                                on questionSet.QualityModuleId equals qualityModule.Id
+                                where questionSet.Id == Id
+                                select new QAModuleDTO
+                                {
+                                    TruckFamily = questionSet.TruckFamily,
+                                    ModuleName = qualityModule.Name
+                                }).ToList();
+
+            return familyModule;
+        }
+
+        public TruckFamilyQualityModuleQuestion GetById(Guid id)
+        {
+            return _truckFamilyQuestionManagementRepository.Find(id);
+        }
+
+        public ValidationDTO Create(QuestionDTO entity)
+        {
+            var result = new ValidationDTO();
+            
+            try
+            {
+                
                 result = ValidateQualityModuleQuestion(entity);
+                TruckFamilyQualityModuleQuestion tfQuestion = new TruckFamilyQualityModuleQuestion();
+                
                 if (result.Output)
                 {
-                    var allData = _truckFamilyQuestionManagementRepository.GetAllQueryable();
-                    var maxDisplayOrder = allData.Any() ? allData.Max(s => s.SequenceNumber) : 0;
+
+                    var allData = _truckFamilyQuestionManagementRepository.GetAllQueryable().
+                        Where(c => c.TruckFamilyQualityModuleQuestionSetId == entity.TruckFamilyQualityModuleQuestionSetId)
+                        .Select(s => s.SequenceNumber);
+                    var maxSequenceNo = allData.Any() ? allData.Max() : 0;
                     var loggedInUser = _authenticationHelper.LoggedInUserID;
 
-                    entity.Id = Guid.NewGuid();
-                    entity.SequenceNumber = maxDisplayOrder + 1;
-                    entity.CreatedBy = loggedInUser;
-                    entity.CreatedDate = DateTime.Now;
-                    entity.ModifiedDate = DateTime.Now;
-                    entity.ModifiedBy = loggedInUser;
-                    _truckFamilyQuestionManagementRepository.Insert(entity);
+                    tfQuestion.Id = Guid.NewGuid();
+                    tfQuestion.SequenceNumber = maxSequenceNo + 1;
+                    tfQuestion.CreatedBy = loggedInUser;
+                    tfQuestion.CreatedDate = DateTime.Now;
+                    tfQuestion.ModifiedDate = DateTime.Now;
+                    tfQuestion.ModifiedBy = loggedInUser;
+                    tfQuestion.TruckFamilyQualityModuleQuestionSetId = entity.TruckFamilyQualityModuleQuestionSetId;
+                    tfQuestion.Question = entity.Question;
+                    tfQuestion.QuestionTypeId = entity.QuestionTypeId;
+                    tfQuestion.CategoryId = entity.CategoryId;
+                    tfQuestion.SeverityId = entity.SeverityId;
+                    if (entity.PicklistTypeId != new Guid("00000000-0000-0000-0000-000000000000"))
+                    {
+                        tfQuestion.PicklistTypeId = entity.PicklistTypeId;
+                    }
+                    else {
+                        tfQuestion.PicklistTypeId = null;
+                    }
+                    
+                    tfQuestion.IsActive = entity.QuestionIsActive;
+                    tfQuestion.IsRangePerModel = entity.IsRangePerModel;
+
+                    if (entity.QuestionRanges is null)
+                    {
+                        TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
+                        tfQuestionRange.Id = Guid.NewGuid();
+                        tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
+                        tfQuestionRange.LowerLimit = entity.LowerLimit;
+                        tfQuestionRange.UpperLimit = entity.UpperLimit;
+                        tfQuestionRange.IsActive = entity.IsAciveRange;
+                        tfQuestionRange.CreatedBy = loggedInUser;
+                        tfQuestionRange.CreatedDate = DateTime.Now;
+                        tfQuestionRange.ModifiedDate = DateTime.Now;
+                        tfQuestionRange.ModifiedBy = loggedInUser;
+                        _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestionRange);
+                    }
+                    else
+                    {
+                        foreach (var item in entity.QuestionRanges)
+                        {
+                            TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
+                            tfQuestionRange.Id = Guid.NewGuid();
+                            tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
+                            tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
+                            tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
+                            tfQuestionRange.IsActive = item.IsActiveRange;
+                            tfQuestionRange.CreatedBy = loggedInUser;
+                            tfQuestionRange.CreatedDate = DateTime.Now;
+                            tfQuestionRange.ModifiedDate = DateTime.Now;
+                            tfQuestionRange.ModifiedBy = loggedInUser;
+                            tfQuestionRange.TruckModelId = item.TruckModelId;
+                            _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestionRange);
+                        }
+                    }
+                                       
+
+                    _truckFamilyQuestionManagementRepository.Insert(tfQuestion);                 
 
                     result.Output = _unitOfWork.Commit();
                     result.Message = "Truck Family Quality Module Question Successfully Created.";
@@ -498,7 +596,7 @@ namespace Service.Pattern.Service
         }
 
 
-        public ValidationDTO Edit(TruckFamilyQualityModuleQuestion entity)
+        public ValidationDTO Edit(QuestionDTO entity)
         {
             var result = new ValidationDTO();
             try
@@ -509,12 +607,16 @@ namespace Service.Pattern.Service
                     var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Id == entity.Id).FirstOrDefault();
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
-                    //model.Name = entity.Name;
-                    model.IsActive = entity.IsActive;
+                    model.Question = entity.Question;
+                    model.QuestionTypeId = entity.QuestionTypeId;
+                   // model.IsActive = entity.IsActive;
+                    model.PicklistTypeId = entity.PicklistTypeId;
+                    model.CategoryId = entity.CategoryId;
+                    model.SeverityId = entity.SeverityId;
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();
-                    result.Message = "QA Picklist Successfully Updated";
+                    result.Message = "QA Question Successfully Updated";
                 }
 
                 return result;
@@ -528,7 +630,7 @@ namespace Service.Pattern.Service
         }
 
 
-        private ValidationDTO ValidateQualityModuleQuestion(TruckFamilyQualityModuleQuestion entity)
+        private ValidationDTO ValidateQualityModuleQuestion(QuestionDTO entity)
         {
             var res = new ValidationDTO();
             if (string.IsNullOrEmpty(entity.Question))
@@ -545,6 +647,36 @@ namespace Service.Pattern.Service
                 res.Message = "Name cannot be duplicate";
                 return res;
             }
+            
+            if (entity.LowerLimit>entity.UpperLimit)
+            {
+                res.Output = false;
+                res.Message = "Lower limit should always be less than Upper limit.";
+                return res;
+            }
+
+            isRangeObjectNull rangeObj = new isRangeObjectNull();
+            if (entity.QuestionRanges is null)
+            {
+                rangeObj.isObjNull = true;
+            }
+            else
+            {
+                rangeObj.isObjNull = false;
+            }
+            if (rangeObj.isObjNull == false)
+            {
+                foreach(var item in entity.QuestionRanges)
+                {
+                    if (Convert.ToInt32(item.LowerLimit)  > Convert.ToInt32(item.UpperLimit) )
+                    {
+                        res.Message = "Lower limit should always be less than Upper limit.";
+                        return res;
+                    }
+                }               
+                
+            }
+
 
 
             res.Output = true;

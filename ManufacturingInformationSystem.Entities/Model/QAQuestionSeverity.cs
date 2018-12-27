@@ -16,9 +16,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         [Required]
         public Guid Id { get; set; }
 
-        [StringLength(100)]
-        [Required(ErrorMessage="This field is required")]
-        public string Name { get; set; }       
+        [Required(ErrorMessage = "This field is required")]
+        public int Name { get; set; }
         public bool IsActive { get; set; }
         public int DisplayOrder { get; set; }
 

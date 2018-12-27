@@ -250,6 +250,18 @@
     <Compile Include="Migrations\201812200055035_picklistId_nullable_inQuestionTbl.Designer.cs">
       <DependentUpon>201812200055035_picklistId_nullable_inQuestionTbl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201812210938258_droppingSeverityName.cs" />
+    <Compile Include="Migrations\201812210938258_droppingSeverityName.Designer.cs">
+      <DependentUpon>201812210938258_droppingSeverityName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201812210945129_addSeverity-intName.cs" />
+    <Compile Include="Migrations\201812210945129_addSeverity-intName.Designer.cs">
+      <DependentUpon>201812210945129_addSeverity-intName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201812241944358_questionRange_truckmodelIdNullable.cs" />
+    <Compile Include="Migrations\201812241944358_questionRange_truckmodelIdNullable.Designer.cs">
+      <DependentUpon>201812241944358_questionRange_truckmodelIdNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -416,6 +428,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201812200055035_picklistId_nullable_inQuestionTbl.resx">
       <DependentUpon>201812200055035_picklistId_nullable_inQuestionTbl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201812210938258_droppingSeverityName.resx">
+      <DependentUpon>201812210938258_droppingSeverityName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201812210945129_addSeverity-intName.resx">
+      <DependentUpon>201812210945129_addSeverity-intName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201812241944358_questionRange_truckmodelIdNullable.resx">
+      <DependentUpon>201812241944358_questionRange_truckmodelIdNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

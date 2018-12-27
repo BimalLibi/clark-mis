@@ -2,7 +2,7 @@
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
     //ViewBag.Title = "Truck Model";
-    ViewBag.Title = Model.Id == Guid.Empty ? "Create QA Question Category" : "Edit QA Question Category";
+    ViewBag.Title = Model.Id == Guid.Empty ? "Create QA Category" : "Edit QA Category";
     var isActive = "";
 
     if (Model.IsActive == true)
@@ -15,7 +15,7 @@
 @section breadCrumb{
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
-        <li><a href="/AdjustmentRootCause">QA Question Category Management</a></li>
+        <li><a href="/QAQuestionCategory">QA Category Management</a></li>
         <li class="active">@ViewBag.Title</li>
     </ul>
 }

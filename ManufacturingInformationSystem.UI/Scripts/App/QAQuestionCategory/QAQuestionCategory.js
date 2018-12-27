@@ -164,7 +164,7 @@ window.app.qaQuestionCategory = (function ($) {
         var param = { id: id };
         var message = '<p>Are you sure you want to delete this QA Question Category?</p>';
         warningBox(message, param);
-    },
+        },
     fnDelete = function (id) {
 
         $.ajax({
@@ -176,59 +176,39 @@ window.app.qaQuestionCategory = (function ($) {
             message = response.message;
 
             if (response.success) {
-                successBox(message);
-                // refreshGrid();
-                
+                notification(message, 'success');
             } else {
-                errorBox(message);
+                notification(message, 'warning');
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            errorBox(message);
-            // notification(message, error);
+            notification(message, error);
             return false;
         });
 
-
-        //noty({
-        //    text: 'Are you sure you want to delete this item?',
-        //    layout: 'topCenter',
-        //    buttons: [
-        //            {
-        //                addClass: 'btn btn-success btn-clean', text: 'Ok', onClick: function ($noty) {
-        //                    $noty.close();
-
-                         
-
-        //                }
-        //            },
-        //            {
-        //                addClass: 'btn btn-danger btn-clean', text: 'Cancel', onClick: function ($noty) {
-        //                    $noty.close();
-        //                }
-        //            }
-        //    ]
-        //});
     },
-    notification = function (message, type) {
-        var notify = noty({
-            text: message,
-            layout: 'topCenter',
-            type: type
-        });
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
 
-        notify.setTimeout(2000);
-    },
-    errorBox = function (message) {
-        $('#error-box .mb-content').empty();
-        $('#error-box .mb-content').html(message);
-        $('#error-box').addClass('open');
-    },
-    successBox = function (message) {
-        $('#success-box .mb-content').empty();
-        $('#success-box .mb-content').html(message);
-        $('#success-box').addClass('open');
-    },
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
+        };
+
     warningBox = function (message, param) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);

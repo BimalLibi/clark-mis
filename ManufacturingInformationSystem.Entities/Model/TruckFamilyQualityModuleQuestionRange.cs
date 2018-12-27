@@ -27,7 +27,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public bool IsActive { get; set; }
         
         [ForeignKey("TruckModel")]
-        public Guid TruckModelId { get; set; }
+        public Guid? TruckModelId { get; set; }
         public virtual TruckModel TruckModel { get; set; }
 
 

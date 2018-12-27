@@ -19,6 +19,7 @@ namespace Service.Pattern.Service
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IApplicationUserRepository _applicationUserRepository;
         private readonly IApplicationUserRoleRepository _applicationUserRoleRepository;
+        private readonly IApplicationRoleModuleRepository _applicationRoleModuleRepository;
         private readonly IApplicationRoleRepository _applicationRoleRepository;
         private readonly IApplicationModuleRepository _applicationModuleRepository;
         private readonly IStoredProcedureRepository _storedProcedureRepository;
@@ -31,7 +32,8 @@ namespace Service.Pattern.Service
             IUnitOfWorkAsync unitOfWork,
             IApplicationUserRepository applicationUserRepository,
             IApplicationUserRoleRepository applicationUserRoleRepository,
-            IApplicationRoleRepository applicationRoleRepository,
+            IApplicationRoleModuleRepository applicationRoleModuleRepository,
+             IApplicationRoleRepository applicationRoleRepository,
             IApplicationModuleRepository applicationModuleRepository,
             IStoredProcedureRepository storedProcedureRepository,
             IAuthenticationHelper authenticationHelper,
@@ -45,6 +47,7 @@ namespace Service.Pattern.Service
             this._unitOfWork = unitOfWork;
             this._applicationUserRepository = applicationUserRepository;
             this._applicationUserRoleRepository = applicationUserRoleRepository;
+            this._applicationRoleModuleRepository = applicationRoleModuleRepository;
             this._applicationRoleRepository = applicationRoleRepository;
             this._applicationModuleRepository = applicationModuleRepository;
             this._storedProcedureRepository = storedProcedureRepository;
@@ -82,6 +85,17 @@ namespace Service.Pattern.Service
 
 
             return objUserMgmnt;
+        }
+
+        public List<string> GetUserModules(Guid id)
+        {
+         var modules = ((from arm in _applicationRoleModuleRepository.GetAllQueryable()
+                        join aur in _applicationUserRoleRepository.GetAllQueryable()
+                        on arm.ApplicationRoleId equals aur.RoleId
+                        where aur.UserId == id
+                        select arm.ApplicationModule.Name).ToList());
+            return modules;
+            
         }
         public UserDTO GetUserInfoById(Guid id)
         {

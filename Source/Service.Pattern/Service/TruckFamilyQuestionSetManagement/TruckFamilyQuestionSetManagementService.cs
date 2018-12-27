@@ -462,13 +462,11 @@ namespace Service.Pattern.Service
         public TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id)
         {
             var tid =  _truckFamilyQuestionSetManagementRepository.Find(Quality1Id);
-            // TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
             TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
             obj.Quality1 = Quality1Id;
             obj.Quality2 = Quality2Id;
             obj.TruckFamily = tid.TruckFamily;
             return obj;
-            // return _truckFamilyQuestionSetManagementRepository.Find(id);
         }
         public ValidationDTO Create(TruckFamilyQuestionSetDTO entity)
         {

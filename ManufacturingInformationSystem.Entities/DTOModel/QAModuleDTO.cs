@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ManufacturingInformationSystem.Entities.DTOModel
+{
+    public class QAModuleDTO
+    {
+        public string TruckFamily { get; set; }
+        public string ModuleName { get; set; }
+
+    }
+
+    public class QAQuestionListDTO
+    {
+        public List<QAQuestionDTO> Items { get; set; }
+
+    }
+    public class QAQuestionDTO
+    {
+        public string Question { get; set; }
+    }
+
+    public class QuestionDTO
+    {
+        public Guid Id { get; set; }
+
+        public Guid TruckFamilyQualityModuleQuestionSetId { get; set; }
+
+        public string Question { get; set; }
+
+        public Guid QuestionTypeId { get; set; }
+        public bool QuestionIsActive { get; set; }
+        public Guid CategoryId { get; set; }
+        public Guid SeverityId { get; set; }
+        public Guid PicklistTypeId { get; set; }
+        public bool IsRangePerModel { get; set; }
+        public int UpperLimit { get; set; }
+        public int  LowerLimit { get; set; }
+        public bool IsAciveRange { get; set; }
+        public List<QuestionRange> QuestionRanges { get; set; }
+    }
+
+    public class QuestionRange
+    {
+        public Guid TruckModelId { get; set; }
+        public string ModelName { get; set; }
+        public bool IsActiveRange { get; set; }
+        public string UpperLimit { get; set; }
+        public string LowerLimit { get; set; }
+
+    }
+    public class isRangeObjectNull
+    {
+        public bool isObjNull { get; set; } 
+    }
+}

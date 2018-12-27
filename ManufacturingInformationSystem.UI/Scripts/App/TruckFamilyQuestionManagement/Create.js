@@ -8,10 +8,13 @@ window.app.QuestionCreate = (function ($) {
     var view = $('#table-list');
     var onDocumentReady = function () {
         initEvent();
-        initUI();
+        initUI(); 
         $('#pickListRow').hide();
+        $('#rangePerModelRow').hide();
+        fnReorder();
         refreshGrid();
     },
+        
         initEvent = function () {
             $('#Category').select2({
                 placeholder: "Select a Category",
@@ -31,26 +34,104 @@ window.app.QuestionCreate = (function ($) {
                 width: "100%"
             });
 
-            $("#QuestionType").change(function () {
+
+            $("#QuestionType").off('change');
+            $("#QuestionType").on('change', function () {
                 var pickList = this.value;
                 $('panel-body').add('#pickListRow');
                 if (pickList === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
                     $('#pickListRow').show();
-                } else {
+                    $('#rangePerModelRow').hide();
+                }
+                else if (pickList === '697eae3c-efde-4b9e-8cea-311f173a1e7b') {
+                    $('#rangePerModelRow').show();
                     $('#pickListRow').hide();
                 }
+                else {
+                    $('#pickListRow').hide();
+                    $('#rangePerModelRow').hide();
+                }
+            });
+
+            $('#RangeCheck :checkbox').change(function () {
+                if (this.checked) {
+                    var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
+                    $.ajax({
+                        url: url
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#IsRangePerModel");
+                        initEvent();
+                    });
+                } else {
+                    var newUrl = "/TruckFamilyQuestionManagement/AllModelRange?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
+                    $.ajax({
+                        url: newUrl
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#notIsRangePerModel");
+                        initEvent();
+
+                    });
+
+                }  
+
+
+                //if (this.checked) {
+                //    $("#PerModelRange").removeClass("range-per-model-hide");
+                //    $("#notIsRangePerModel").addClass("range-per-model-hide");
+                //} else {
+                //    $("#PerModelRange").addClass("range-per-model-hide");
+                //    $("#notIsRangePerModel").removeClass("range-per-model-hide");
+                //}
             });
         },
+
         initUI = function () {
             $(document).on('click', '.btn-submit', fnSave);
             $(document).on('click', '.btnCancel', function () {
+                resetElements();
+            });
+            $(document).on('click', '.btnEdit', fnEdit);
+            $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TruckFamilyQuestionSetManagement";
             });
+            $(document).on('click', '.btn-reorder', saveReorder);
+
             $("#success-box").find(".mb-control-close").on('click', function (e) {
                 e.preventDefault();
-                $("#table-list").load();
-                refreshGrid();
+               // $("#table-list").load();
+               // refreshGrid();
                 resetElements();
+            });
+        },
+
+        fnEdit = function (e) {
+            e.preventDefault();
+            var questionId = $(this).attr('data-Id');
+            var url = "/TruckFamilyQuestionManagement/Edit?questionId=" + questionId + "&questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
+            //window.location.href = url;
+            $.ajax({
+                url: url
+            }).done(function (response) {
+                $('#editNewPanel').html(response);
+                $.validator.unobtrusive.parse("#CreateQuestionForm");
+                initEvent();
+
+            });
+        },
+
+        fnIsRangePerModel = function (e) {
+            e.preventDefault();
+            //var questionId = $(this).attr('data-Id');
+            var url = "/TruckFamilyQuestionManagement/IsRangePerModel";
+            $.ajax({
+                url: url
+            }).done(function (response) {
+                $('#PerModelRange').html(response);
+                $.validator.unobtrusive.parse("#IsRangePerModel");
+                initEvent();
+
             });
         },
 
@@ -61,6 +142,14 @@ window.app.QuestionCreate = (function ($) {
             $('#QuestionType').select2("val", "");
             $('#Severity').select2("val", "");
             $('#PicklistType').select2("val", "");
+        },
+
+        fnReorder = function () {
+            $('#questionTable').sortable({
+                placeholder: 'placeholder',
+                axis: 'y',
+                opacity: '0.5'
+            });
         },
 
         refreshGrid = function () {
@@ -78,12 +167,27 @@ window.app.QuestionCreate = (function ($) {
                 //"pagingType": "simple_numbers",
                 //"responsive": true,
                 "aoColumnDefs": [                    
-                    
+                    //{
+                    //    "mData": 'Sequence',
+                    //    "bSearchable": false,
+                    //    "bSortable": false,
+                    //    "aTargets": [0]
+                    //},
                     {
                         "mData": 'Question',
                         "bSearchable": false,
                         "bSortable": false,
                         "aTargets": [0]
+                    },
+                    {
+                        "mData": 'Id',
+                        "aTargets": [1],
+                        "bSortable": false,
+                        "bSearchable": false,
+                        "mRender": function (data, type, full) {
+                            return '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                        }
                     }
 
                    
@@ -118,16 +222,21 @@ window.app.QuestionCreate = (function ($) {
             });
            // tableStyles();
         },
-    fnSave = function (e) {
+
+        fnSave = function (e) {
         e.preventDefault();
         jQuery.ajaxSettings.traditional = false;
 
         var form = $("#CreateQuestionForm");
         if (!form.valid()) {
             return;
-        }
+            } 
         var isActive = $('#active').prop('checked');
-        $('#IsActive').val(isActive);
+            $('#QuestionIsActive').val(isActive);
+            var forAllModel = $('#isAllModelRangeActive').prop('checked');
+            $('#IsAciveRange').val(forAllModel);
+            var perModel = $('#isRangePerModelactive').prop('checked');
+            $('#IsActiveRange').val(perModel);
         $.ajax({
             type: 'POST',
             url: '/TruckFamilyQuestionManagement/Save',
@@ -136,11 +245,6 @@ window.app.QuestionCreate = (function ($) {
             message = response.message;
             if (response.success) {
                 notification(message, "success");
-
-                //setTimeout(function () {
-                //    $('#success-box').removeClass('open');
-                //    window.location.href = "/Station/Index";
-                //}, 1000);
             } else {
                 if (message.toLowerCase().indexOf("error") != -1) {
                     notification(message, "error");
@@ -148,14 +252,67 @@ window.app.QuestionCreate = (function ($) {
                     $('#loadingDiv').hide();
                     notification(message, "warning");
                 }
-                //notification(message, "error");
             }
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             errorBox(message);
             return false;
         });
-            },
+        },
+
+        saveReorder = function (e) {
+            e.preventDefault();
+            jQuery.ajaxSettings.traditional = false;
+            var table = $("table tbody");
+            var dataArray = {};
+            var arrayItem = [];
+            table.find('tr').each(function (i) {
+                var $tds = $(this).find('td'),
+                    question = $tds.eq(0).text();
+                arrayItem.push({ Question: question }); 
+            });
+            dataArray.Items = arrayItem;
+
+            $.ajax({
+                type: 'POST',
+                url: '/TruckFamilyQuestionManagement/UpdateOrder?questionSetId=' + $('#TruckFamilyQualityModuleQuestionSetId').val(),
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ model: dataArray}),
+                dataType: "json"
+
+            }).done(function (response) {
+
+                message = response.message;
+                console.log(response);
+                if (response.success) {
+                    notification(message, "success");
+
+                } else {
+                    if (message.toLowerCase().indexOf("error") != -1) {
+                        errorBox(message);
+                    } else {
+                        $('#loadingDiv').hide();
+                        warningBox(message);
+                    }
+
+                }
+
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                notification(message, "error");
+                return false;
+            });
+        },
+
+        warningBox = function (message, param) {
+            $('#warning-box .mb-content').empty();
+            $('#warning-box .mb-content').html(message);
+            $('#warning-box').addClass('open');
+
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
+        };
+
 
         notification = function (message, type) {
             if (type.toLowerCase() == "error") {

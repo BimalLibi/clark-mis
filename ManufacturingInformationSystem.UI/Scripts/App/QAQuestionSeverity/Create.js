@@ -51,7 +51,7 @@ window.app.qaQuestionSeverityCreate = (function ($) {
             message = response.message;
 
             if (response.success) {
-                successBox(message);
+                notification(message, "success");
                 //setTimeout(function () {
                 //    $('#success-box').removeClass('open');
                 //    window.location.href = "/TruckModel/Index";
@@ -61,7 +61,7 @@ window.app.qaQuestionSeverityCreate = (function ($) {
                     errorBox(message);
                 } else {
                     $('#loadingDiv').hide();
-                    warningBox(message);
+                    notification(message, "warning");
                 }
                 
                 //notification(message, "error");
@@ -69,38 +69,42 @@ window.app.qaQuestionSeverityCreate = (function ($) {
 
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
-            errorBox(message);
-            //notification(message, "error");
+            notification(message, "error");
             return false;
         });
     },
 
-    notification = function (message, type) {
-            var notify = noty({
-                text: message,
-                layout: 'topCenter',
-                type: type
-            })
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
 
-            notify.setTimeout(2000);
-        },
-    errorBox = function (message) {
-        $('#error-box .mb-content').empty();
-        $('#error-box .mb-content').html(message);
-        $('#error-box').addClass('open');
-    },
-    successBox = function (message) {
-        $('#success-box .mb-content').empty();
-        $('#success-box .mb-content').html(message);
-        $('#success-box').addClass('open');
-    },
-    warningBox = function (message) {
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
+        };
+
+    warningBox = function (message, param) {
         $('#warning-box .mb-content').empty();
         $('#warning-box .mb-content').html(message);
         $('#warning-box').addClass('open');
 
         $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
     };
+
     return {
         onDocumentReady: onDocumentReady,
     };

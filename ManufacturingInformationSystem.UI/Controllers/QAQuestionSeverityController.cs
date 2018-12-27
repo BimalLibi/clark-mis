@@ -49,7 +49,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQueryable<QAQuestionSeverity> filteredQAQuestionSeverity;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
-                filteredQAQuestionSeverity = qaQuestionSeverity.Where(c => c.Name.ToLower().Contains(param.sSearch.ToLower()) );
+                filteredQAQuestionSeverity = qaQuestionSeverity;//.Where(c => c.Name.Contains(param.sSearch.ToLower()) );
             }
             else
             {
@@ -58,7 +58,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<QAQuestionSeverity, DateTime>> orderingFunction = (c => sortColumnIndex == 1 ? c.CreatedDate : c.CreatedDate);
+            Expression<Func<QAQuestionSeverity, int>> orderingFunction = (c => sortColumnIndex == 1 ? c.Name : c.Name);
 
             var sortDirection = Request["sSortDir_0"];
 

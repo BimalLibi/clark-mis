@@ -1,0 +1,67 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+@{
+    Layout = null;
+   // ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+
+    //var isActiveQuestion = "";
+    //var isActiveRange = "";
+    //if (Model.QuestionIsActive == true)
+    //{
+    //    isActiveQuestion = "checked";
+    //}
+    //if (Model.IsRangePerModel == true)
+    //{
+    //    isActiveRange = "checked";
+    //}
+
+    var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
+    var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;
+    var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
+    var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
+    var _truckModels = (IEnumerable<SelectListItem>)ViewBag.truckModels;
+
+    var _questionId = ViewBag.QuestionId;
+    var _questionSetId = ViewBag.QuestionSetId;
+}
+
+<div id="IsRangePerModel">
+    @{
+        var truckModelIndex = 0;
+    }
+    @foreach (var item in _truckModels)
+    {
+    <div class="row">
+        <input type="hidden" name="QuestionRanges[@truckModelIndex].TruckModelId" value="@item.Value" />
+        <label for="Name">Model :<span class="text-danger">@item.Text</span></label>
+        <div class="col-xs-12 col-sm-3 col-md-2">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <label for="Name">Min<span class="text-danger">*</span></label>
+                    <input name="QuestionRanges[@truckModelIndex].LowerLimit" />
+                    @ViewBag.Test
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-3 col-md-2">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <label for="Name">Max<span class="text-danger">*</span></label>
+                    <input name="QuestionRanges[@truckModelIndex].UpperLimit" />
+                    
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <label for="active">Is Active Range</label>
+            <input type="checkbox" id="isRangePerModelactive" name="QuestionRanges[@truckModelIndex].IsActiveRange" class="form-check IsActive" style="margin-left:-12px" />
+           
+        </div>
+
+    </div>
+        truckModelIndex++;
+    }
+
+</div>
+

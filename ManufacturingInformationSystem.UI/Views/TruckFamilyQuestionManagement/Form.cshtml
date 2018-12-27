@@ -1,153 +1,55 @@
-﻿@model ManufacturingInformationSystem.Entities.Model.TruckFamilyQualityModuleQuestion
-@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
-    var isActive = "";
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+    @{
+        Layout = "~/Views/Shared/_Layout.cshtml";
+        ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+        //var isActive = "";
 
-    if (Model.IsActive == true)
-    {
-        isActive = "checked";
+        //if (Model.RangeIsActive == true)
+        //{
+        //    isActive = "checked";
+        //}
+
     }
-    var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
-    var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;
-    var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
-    var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
-    var _questionSetId = ViewBag.QuestionSetId;
-   // var _moduleName= ViewBag.ModuleName;
-   // var _truckFamilyName= ViewBag.TruckFamilyName;
-}
 
-@section breadCrumb{
-    <ul class="breadcrumb">
-        <li><a href="/Home/Index">Home</a></li>
-        <li><a href="/TruckFamilyQuestionSetManagement">Truck Family Question Set Management</a></li>
-        <li class="active">@ViewBag.Title</li>
-    </ul>
-}
+    @section breadCrumb{
+        <ul class="breadcrumb">
+            <li><a href="/Home/Index">Home</a></li>
+            <li><a href="/TruckFamilyQuestionSetManagement">Truck Family Question Set Management</a></li>
+            <li class="active">@ViewBag.Title</li>
+        </ul>
+    }
 
-<div class="row">
-    <div class="col-md-12">
+    <div class="row">
+        <div class="col-md-12">
 
-        <label for="Name">Truck Family:<span class="text-danger">@ViewBag.TruckFamilyName</span></label>
-        <label for="Name" style="margin-left:100px;"><span class="text-danger">@ViewBag.ModuleName</span></label>
-        <form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
-            <div class="panel panel-default" style="width:50%;float:left;">
-                <div class="panel-heading">
-                    <h3 class="panel-title"><strong></strong></h3>
+            <label for="Name" style="margin-right:0px;">  Truck Family:<span class="text-danger">@ViewBag.TruckFamilyName</span></label>
+            <label for="Name" style="margin-left:100px;"><span class="text-danger">@ViewBag.ModuleName</span></label>
+            <button type="button" class="btn btn-default btnAdd btn-uniform " style="margin-left:160px; margin-bottom:5px;">
+                Add New Question
+            </button>
+            <button class="btn btn-primary btnBack" style="float:right;margin-bottom:5px;">Back</button>
+            <div id="editNewPanel">
 
+                @{Html.RenderPartial("subForm", Model); }
 
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-3 col-md-12">
-                            <div class="form-group">
-                                <div class="col-md-12">
-
-                                    @Html.HiddenFor(model => model.TruckFamilyQualityModuleQuestionSetId, new { @Value = _questionSetId })
-                                    <label for="Name">Question<span class="text-danger">*</span></label>
-                                    @Html.TextBoxFor(model => model.Question, new { @class = "form-control", @placeholder = "Question", @id = "Question" })
-                                    @Html.ValidationMessageFor(q => q.Question, "", htmlAttributes: new { @class = "text-danger" })
-
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-3 col-md-4">
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <label>Category<span class="text-danger">*</span></label>
-                                    <div class="btn-group bootstrap-select form-control">
-                                        @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Main Station--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })
-                                        @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-3 col-md-4">
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <label>Question Type<span class="text-danger">*</span></label>
-                                    <div class="btn-group bootstrap-select form-control">
-                                        @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "QuestionType" })
-                                        @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="row">
-
-                        <label for="active">Is Active</label>
-                        <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActive />
-                        @Html.HiddenFor(model => model.IsActive)
-
-
-                        <div class="col-xs-12 col-sm-3 col-md-4">
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <label>Severity Level<span class="text-danger">*</span></label>
-                                    <div class="btn-group bootstrap-select form-control">
-                                        @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity" })
-                                        @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="row" id="pickListRow">
-                        <div class="col-xs-12 col-sm-3 col-md-4">
-                            <div class="form-group">
-                                <div class="col-md-12 abc">
-                                    <label>PickList Type<span class="text-danger">*</span></label>
-                                    <div class="btn-group bootstrap-select form-control">
-                                        @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType" })
-                                        @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="panel-footer text-left">
-                    <button class="btn btn-primary btn-submit">Save</button>
-                    <button type="button" class="btn btn-default btnCancel btn-uniform ">
-                        Cancel
-                    </button>
-
-                </div>
             </div>
 
+            <!--Questions Table-->
             <div style="width:50%;float:right;height:600px;">
                 <table id="table-list" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
                     <thead>
                         <tr>
-                            <th>Question</th>
+                            <th>Questions</th>
                         </tr>
                     </thead>
-                    <tbody id="sortable"></tbody>
+                    <tbody id="questionTable"></tbody>
                 </table>
-
+                <button class="btn btn-primary btn-reorder">Reorder</button>
             </div>
-        </form>
+        </div>
     </div>
-</div>
 
-@section scripts{
-    <script src="~/Scripts/App/TruckFamilyQuestionManagement/Create.js"></script>
-}
+    @section scripts{
+        <script src="~/Scripts/App/TruckFamilyQuestionManagement/Create.js"></script>
+    }
 

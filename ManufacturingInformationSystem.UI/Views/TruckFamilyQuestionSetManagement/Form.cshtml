@@ -1,7 +1,7 @@
 ﻿@model ManufacturingInformationSystem.Entities.DTOModel.TruckFamilyQuestionSetDTO
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = Model.Quality1 == Guid.Empty ? "Create Truck Family Name" : "Edit Truck Family Name";
+    ViewBag.Title = Model.Quality1 == Guid.Empty ? "Create QA Question Set" : "Edit QA Question Set";
     //var isActive = "";
 
     //if (Model.IsActive == true)
@@ -14,7 +14,7 @@
 @section breadCrumb{
     <ul class="breadcrumb">
         <li><a href="/Home/Index">Home</a></li>
-        <li><a href="/Station">Station Management</a></li>
+        <li><a href="/TruckFamilyQuestionSetManagement">QA Question Management</a></li>
         <li class="active">@ViewBag.Title</li>
     </ul>
 }

@@ -26,13 +26,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IPickListTypeService _pickListType;
         private readonly ITruckFamilyQuestionManagementService _truckFamilyQuestionManagementService;
         private readonly ITruckFamilyQuestionSetManagementService _truckFamilyQuestionSetManagementService;
+        private readonly ITruckModelService _truckModelService;
         public TruckFamilyQuestionManagementController(IAuthenticationHelper authenticationHelper,
             IStationService stationService,
             IQAQuestionCategoryService qaQuestionCategoryService,
             IQAQuestionSeverityService qaQuestionSeverityService,
             IQuestionTypeService questionTypeService,
             IPickListTypeService pickListType,
-            ITruckFamilyQuestionManagementService truckFamilyQuestionManagementService,
+            ITruckModelService truckModelService,
+        ITruckFamilyQuestionManagementService truckFamilyQuestionManagementService,
             ITruckFamilyQuestionSetManagementService truckFamilyQuestionSetManagementService,
             IProcessingStageService processingStageService)
         {
@@ -45,10 +47,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _truckFamilyQuestionManagementService = truckFamilyQuestionManagementService;
             _truckFamilyQuestionSetManagementService = truckFamilyQuestionSetManagementService;
             _pickListType = pickListType;
+            _truckModelService = truckModelService;
         }
 
-        // GET: /Station/
-        [CustomAuthorize(Module = "StationManagement")]
+        // GET: /
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Index()
         {
             ViewBag.Title = "Station";
@@ -56,10 +59,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetAllQuestion(jQueryDataTableParamModel param, Guid truckFamilyQualityModuleQuestionSetId)
         {
-            var question = this._truckFamilyQuestionManagementService.GetAllQuestion().Where(c=>c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
+            var question = this._truckFamilyQuestionManagementService.GetAllQuestion()
+                .Where(c=>c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
 
             IQueryable<TruckFamilyQualityModuleQuestion> filteredStation;
             if (!string.IsNullOrEmpty(param.sSearch))
@@ -93,8 +97,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var result = filteredStation.Select(c => new
             {
+                Id=c.Id,
                 Question = c.Question
-               
+                //Sequence=c.SequenceNumber
                 
             });
             return Json(new
@@ -106,53 +111,107 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }, JsonRequestBehavior.AllowGet);
         }
 
+        // [HttpPost]
+        [AcceptVerbs(HttpVerbs.Post)]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult UpdateOrder(QAQuestionListDTO model, Guid questionSetId)
+        {
+            var result = new ValidationDTO();
+            if (!ModelState.IsValid)
+            {
+                result.Message = "Empty Records cannot be reordered.";
+                return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            try
+            {
+
+                result = _truckFamilyQuestionManagementService.EditReorder(model,questionSetId);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Create(Guid id)
         {
-            TruckFamilyQualityModuleQuestion obj = new TruckFamilyQualityModuleQuestion();
-            ApplicationDBContext dbc = new ApplicationDBContext();
-            var moduleName = (from truckModelQuestionSet in dbc.TruckFamilyQualityModuleQuestionSet
-                              join qualityModule in dbc.QualityModule
-                              on truckModelQuestionSet.QualityModuleId equals qualityModule.Id
-                              where truckModelQuestionSet.Id == id
-                              select qualityModule.Name).ToList();
+            QuestionDTO obj = new QuestionDTO();
+            var familyModule = this._truckFamilyQuestionManagementService.GetFamilyModule(id).ToList();
 
-            var TruckFamilyName = (from truckModelQuestionSet in dbc.TruckFamilyQualityModuleQuestionSet
-                              join qualityModule in dbc.QualityModule
-                              on truckModelQuestionSet.QualityModuleId equals qualityModule.Id
-                              where truckModelQuestionSet.Id == id
-                              select truckModelQuestionSet.TruckFamily).ToList();
+            string truckFamily = familyModule[0].TruckFamily.ToString().Trim();
+            var data = _truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).ToList();
+            ViewBag.truckModels = new SelectList(data, "Id", "Name");
 
             ViewBag.QuestionSetId = id;
-            ViewBag.ModuleName = moduleName[0].ToString();
-            ViewBag.TruckFamilyName = TruckFamilyName[0].ToString();
+            ViewBag.TruckFamilyName = familyModule[0].TruckFamily;
+            ViewBag.ModuleName = familyModule[0].ModuleName;
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            
             return View("Form",obj);
         }
 
         [HttpGet]
-        [CustomAuthorize(Module = "StationManagement")]
-        public ActionResult Edit(Guid id)
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public ActionResult Edit(Guid questionId, Guid questionSetId)
         {
-            var query = this._stationService.GetById(id);
-            ViewBag.ProcessingStage = new SelectList(_processingStageService.GetAllProcessingStage().OrderBy(x => x.Name), "Id", "Caption");
-            ViewBag.Title = "Station";
-            ViewBag.Title = "Edit Station";
-            return View("Form", query);
+            var query = this._truckFamilyQuestionManagementService.GetById(questionId);
+            ViewBag.QuestionId = questionId;
+            ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            return View("subForm", query);
         }
 
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public ActionResult IsRangePerModel(Guid questionSetId)
+        {
+            QuestionDTO obj = new QuestionDTO();
+            var familyModule = this._truckFamilyQuestionManagementService.GetFamilyModule(questionSetId).ToList();
+            //ViewBag.rangeChecked = "checked";
+            string truckFamily = familyModule[0].TruckFamily.ToString().Trim();
+            var data = _truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).ToList();
+            ViewBag.truckModels = new SelectList(data, "Id", "Name");
+            ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            return View("perModelRange", obj);
+        }
+
+
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public ActionResult AllModelRange(Guid questionSetId)
+        {
+            QuestionDTO obj = new QuestionDTO();
+            var familyModule = this._truckFamilyQuestionManagementService.GetFamilyModule(questionSetId).ToList();
+            string truckFamily = familyModule[0].TruckFamily.ToString().Trim();
+            var data = _truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).ToList();
+            ViewBag.truckModels = new SelectList(data, "Id", "Name");
+            ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            return View("allModelRange", obj);
+        }
+
+
         [HttpPost]
-        [CustomAuthorize(Module = "StationManagement")]
-        public JsonResult Save(TruckFamilyQualityModuleQuestion model)
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult Save(QuestionDTO model)
         {
             var result = new ValidationDTO();
             //if (!ModelState.IsValid)
             //{
-                
+
             //    result.Message = "Please enter all the required(*) fields.";
             //    return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
             //}
@@ -174,7 +233,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [CustomAuthorize(Module = "StationManagement")]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Delete(Guid Id)
         {
             try

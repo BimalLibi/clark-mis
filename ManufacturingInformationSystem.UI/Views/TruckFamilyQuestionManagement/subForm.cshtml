@@ -1,0 +1,154 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+@{
+    Layout = null;
+    ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+    var isActiveQuestion = "";
+    var isActiveRange = "";
+
+    if (Model.QuestionIsActive == true)
+    {
+        isActiveQuestion = "checked";
+    }
+    if (Model.IsRangePerModel == true)
+    {
+        isActiveRange = "checked";
+    }
+
+
+    var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
+    var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;
+    var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
+    var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
+    var _truckModels = (IEnumerable<SelectListItem>)ViewBag.truckModels;
+
+    var _questionId = ViewBag.QuestionId;
+    var _questionSetId = ViewBag.QuestionSetId;
+}
+@*<style>
+    .range-per-model-hide{
+       
+    }
+</style>*@
+
+
+<form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+    <div class="panel panel-default" style="width:50%;float:left;">
+        <div class="panel-heading">
+            <h3 class="panel-title"><strong></strong></h3>
+
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            @Html.HiddenFor(model => model.TruckFamilyQualityModuleQuestionSetId, new { @Value = _questionSetId })
+                            @Html.HiddenFor(model => model.Id, new { @Value = _questionId })
+                            <label for="Name">Question<span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(model => model.Question, new { @class = "form-control", @placeholder = "Question", @id = "Question" })
+                            @Html.ValidationMessageFor(q => q.Question, "", htmlAttributes: new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-4">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label>Category<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-3 col-md-4">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label>Question Type<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Question Type--", new { @class = "dropdown-toggle", @id = "QuestionType" })
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <label for="active">Is Active</label>
+                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion />
+                @Html.HiddenFor(model => model.QuestionIsActive)
+
+
+                <div class="col-xs-12 col-sm-3 col-md-4">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label>Severity Level<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity" })
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div class="row" id="pickListRow">
+                <div class="col-xs-12 col-sm-3 col-md-4">
+                    <div class="form-group">
+                        <div class="col-md-12 abc">
+                            <label>PickList Type<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType" })
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Range Per Model----->
+            <div class="row" id="rangePerModelRow">
+                <div id="RangeCheck"class="row">
+                    <label for="active">Is Range Per Model</label>
+                    <input type="checkbox" id="isRangePerModelactive" name="isRangePerModelactive" class="form-check IsActive" style="margin-left:-12px" />
+                    @Html.HiddenFor(model => model.IsRangePerModel)
+                </div>
+
+                <div id="questionRange" class="range-per-model-hide">
+                    @if(Model.IsRangePerModel)
+                    {
+                        Html.RenderPartial("perModelRange", Model);
+                    } else
+                    {
+                        Html.RenderPartial("allModelRange", Model);
+                    }
+                </div>                               
+            </div>
+
+        </div>
+
+        <div class="panel-footer text-left">
+            <button class="btn btn-primary btn-submit">Save</button>
+            <button type="button" class="btn btn-default btnCancel btn-uniform">
+                Cancel
+            </button>
+        </div>
+    </div>
+</form>
+

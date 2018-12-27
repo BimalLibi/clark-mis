@@ -114,14 +114,8 @@ namespace Service.Pattern.Service
         private ValidationDTO ValidateQAQuestionSeverity(QAQuestionSeverity entity)
         {
             var res = new ValidationDTO();
-            //if(string.IsNullOrEmpty(entity.Caption))
-            //{
-            //    res.Output = false;
-            //    res.Message = "Caption field is required";
-            //    return res;
-            //}
-
-            if (string.IsNullOrEmpty(entity.Name))
+            
+            if (string.IsNullOrEmpty(entity.Name.ToString()))
             {
                 res.Output = false;
                 res.Message = "Name field is required..";
