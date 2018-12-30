@@ -86,6 +86,8 @@
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />
+    <Compile Include="Repositories\IProjectSheetQualityModuleDetailRepository.cs" />
+    <Compile Include="Repositories\IProjectSheetQualityModuleDetailPickListRepository.cs" />
     <Compile Include="Repositories\IQAPicklistRepository.cs" />
     <Compile Include="Repositories\IQuestionTypeRepository.cs" />
     <Compile Include="Repositories\IQAQuestionCategoryRepository.cs" />
@@ -101,6 +103,7 @@
     <Compile Include="Repositories\ICellProviderRepository.cs" />
     <Compile Include="Repositories\IQualityModuleRepository.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />
+    <Compile Include="Repositories\IProjectSheetQualityModuleRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />

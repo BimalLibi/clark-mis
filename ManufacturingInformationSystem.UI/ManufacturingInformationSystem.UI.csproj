@@ -234,6 +234,7 @@
     <Compile Include="Controllers\ProjectSheetController.cs" />
     <Compile Include="Controllers\ProjectSheetScheduleController.cs" />
     <Compile Include="Controllers\QAQuestionSeverityController.cs" />
+    <Compile Include="Controllers\QualityModuleWorkflowController.cs" />
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
@@ -243,6 +244,7 @@
     <Compile Include="Controllers\TruckModelController.cs" />
     <Compile Include="Controllers\UserManagementController.cs" />
     <Compile Include="CustomAttribute\CustomAuthorizeAttribute.cs" />
+    <Compile Include="CustomAttribute\UserIdAuthorizeAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -264,9 +266,16 @@
     <Compile Include="Models\BulbTriggerJobScheduler.cs" />
     <Compile Include="Models\DirectoryBrowsingModel.cs" />
     <Compile Include="Models\jQueryDataTableParamModel.cs" />
+    <Compile Include="Models\ApproveProjectSheetQualityProcessRequest.cs" />
+    <Compile Include="Models\MarkQuestionAsVerifiedRequest.cs" />
+    <Compile Include="Models\MarkQuestionAsNotFixedRequest.cs" />
+    <Compile Include="Models\MarkQuestionAsFixedRequest.cs" />
+    <Compile Include="Models\MarkQuestionAsInRepairRequest.cs" />
     <Compile Include="Models\RequestQuoteViewModel.cs" />
+    <Compile Include="Models\SkipQuestionRequest.cs" />
     <Compile Include="Models\SoundTriggerJobClass.cs" />
     <Compile Include="Models\SoundTriggerJobScheduler.cs" />
+    <Compile Include="Models\StartProjectSheetQualityProcessRequest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Utility\ApplicationExtensions.cs" />
@@ -2424,6 +2433,7 @@
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
     <Folder Include="Views\ExcelMigration\Master\" />
+    <Folder Include="Views\QualityModuleWorkflow\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

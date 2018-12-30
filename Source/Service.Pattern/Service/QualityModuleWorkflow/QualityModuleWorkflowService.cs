@@ -1,0 +1,524 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
+using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
+using Repository.Pattern.UnitOfWork;
+
+namespace Service.Pattern.Service
+{
+    public class QualityModuleWorkflowService : IQualityModuleWorkflowService
+    {
+        #region Initialization       
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUnitOfWorkAsync _unitOfWork;
+
+        private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
+        private readonly IProjectSheetQualityModuleDetailPickListRepository _projectSheetQualityModuleDetailPickListRepository;
+        private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
+        private readonly ITruckFamilyQualityModuleQuestionRangeRepository _truckFamilyQualityModuleQuestionRangeRepository;
+        private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
+        private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly ITruckModelRepository _truckModelRepository;
+
+        public QualityModuleWorkflowService(
+                        IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
+                        IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
+                        IProjectSheetQualityModuleDetailPickListRepository projectSheetQualityModuleDetailPickListRepository,
+                        ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository,
+                        ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository,
+                        ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
+                        IProjectSheetRepository projectSheetRepository,
+                        ITruckModelRepository truckModelRepository,
+                        IAuthenticationHelper authenticationHelper,
+                        IUnitOfWorkAsync unitOfWork
+            )
+        {
+            this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
+            this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
+            this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
+            this._truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
+            this._truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
+            this._truckFamilyQuestionSetManagementRepository = truckFamilyQuestionSetManagementRepository;
+            this._projectSheetRepository = projectSheetRepository;
+            this._truckModelRepository = truckModelRepository;
+            this._authenticationHelper = authenticationHelper;
+            this._unitOfWork = unitOfWork;
+        }
+        #endregion
+
+        #region Implementation
+        public ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestions(string projectNumber, Guid qualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.ProjectSheet.ProjectNumber == projectNumber && c.QualityModuleId == qualityModuleId).FirstOrDefault();
+            if (projectSheetQualityModule == null)
+            {
+                return null;
+            }
+            else
+            {
+                var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO()
+                {
+                    Id = projectSheetQualityModule.Id,
+                    ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
+                    ProjectSheetId = projectSheetQualityModule.ProjectSheetId,
+                    QualityModuleId = projectSheetQualityModule.QualityModuleId,
+                    QualityModuleName = projectSheetQualityModule.QualityModule.Name
+                };
+                List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
+                PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
+                projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
+
+                return projectSheetQualityModuleDTO;
+            }
+        }
+
+        public ProjectSheetQualityModuleQuestionDTO SkipQuestion(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            projectSheetQualityModuleDetail.IsSkipped = true;
+            projectSheetQualityModuleDetail.QualityInspectorId = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+
+        public ProcessSheetQualityModuleValidationDTO CanQualityProcessBeStarted(string projectNumber, Guid qualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.ProjectSheet.ProjectNumber == projectNumber && c.QualityModuleId == qualityModuleId).FirstOrDefault();
+            // check if quality process has already been started.
+            if (projectSheetQualityModule != null)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Quality process cannot be started."
+                };
+            }
+
+            // TODO: check if quality process can be started or not (ie if the project number has already gone past set station but has not gone past completed station)
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+        public ProjectSheetQualityModuleDTO StartQualityProcess(string projectNumber, Guid qualityModuleId)
+        {
+            var truckFamilyQuestionSets = (from truckFamilyQuestionSetManagementItem in this._truckFamilyQuestionSetManagementRepository.TableAsNoTracking
+                                           join truckFamilyQuestionManagementItem in this._truckFamilyQuestionManagementRepository.TableAsNoTracking
+                                               on truckFamilyQuestionSetManagementItem.Id equals truckFamilyQuestionManagementItem.TruckFamilyQualityModuleQuestionSetId
+                                           join truckModelItem in this._truckModelRepository.TableAsNoTracking
+                                               on truckFamilyQuestionSetManagementItem.TruckFamily equals truckModelItem.TruckFamilyName
+                                           join projectSheetItem in this._projectSheetRepository.TableAsNoTracking
+                                               on truckModelItem.Id equals projectSheetItem.TruckModelId
+                                           where
+                                               projectSheetItem.ProjectNumber == projectNumber
+                                               &&
+                                               truckFamilyQuestionSetManagementItem.QualityModuleId == qualityModuleId
+                                               &&
+                                               truckFamilyQuestionManagementItem.IsActive
+                                           orderby truckFamilyQuestionManagementItem.SequenceNumber
+                                           select new
+                                           {
+                                               truckFamilyQuestionManagementItem = truckFamilyQuestionManagementItem,
+                                               projectSheetItem = projectSheetItem
+                                           }).ToList();
+
+            // TODO: Ensure the above query returns result
+            var truckFamilyQualityModuleQuestionSetId = truckFamilyQuestionSets.First().truckFamilyQuestionManagementItem.TruckFamilyQualityModuleQuestionSetId;
+            var truckFamilyQuestionSetRanges = this._truckFamilyQualityModuleQuestionRangeRepository
+                .TableAsNoTracking
+                .Where(c =>
+                    c.TruckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionSet.Id == truckFamilyQualityModuleQuestionSetId
+                    &&
+                    c.IsActive
+                    ).ToList();
+
+            ProjectSheetQualityModule projectSheetQualityModule = new ProjectSheetQualityModule()
+            {
+                CreatedBy = this._authenticationHelper.LoggedInUserID,
+                CreatedDate = DateTime.Now,
+                Id = Guid.NewGuid(),
+                ProjectSheetId = truckFamilyQuestionSets.First().projectSheetItem.Id,
+                QualityModuleId = qualityModuleId,
+                // remove following optional fields after making nullable
+                FinalApprovalDoneDateTime = DateTime.Now
+
+            };
+
+            this._projectSheetQualityModuleRepository.Insert(projectSheetQualityModule);
+
+            var currentSequenceNumber = 0;
+            foreach (var truckFamilyQuestionSetItem in truckFamilyQuestionSets)
+            {
+                var requiresRange = false;
+                var truckFamilyQualityModuleQuestionRangeId = Guid.Parse("11C3E0C6-5862-437B-9529-99A795922D98"); // Guid.Empty; modify this line after making truckFamilyQualityModuleQuestionRangeId nullable
+
+                if (truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.QuestionType.Name.Contains("Range"))
+                {
+                    requiresRange = true;
+                    if (truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.IsRangePerModel.Value)
+                    {
+                        truckFamilyQualityModuleQuestionRangeId = truckFamilyQuestionSetRanges.Where(c => c.IsActive
+                        && c.TruckFamilyQualityModuleQuestionId == truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.Id
+                        && c.TruckModelId == truckFamilyQuestionSetItem.projectSheetItem.TruckModelId
+                        ).First().Id;
+                    }
+                    else
+                    {
+                        truckFamilyQualityModuleQuestionRangeId = truckFamilyQuestionSetRanges.Where(c => c.IsActive
+                        && c.TruckFamilyQualityModuleQuestionId == truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.Id).First().Id;
+                    }
+                }
+
+                ProjectSheetQualityModuleDetail projectSheetQualityModuleDetail = new ProjectSheetQualityModuleDetail()
+                {
+                    CreatedBy = this._authenticationHelper.LoggedInUserID,
+                    CreatedDate = DateTime.Now,
+                    Id = Guid.NewGuid(),
+                    ProjectSheetQualityModuleId = projectSheetQualityModule.Id,
+                    SequenceNumber = ++currentSequenceNumber,
+                    TruckFamilyQualityModuleQuestionId = truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.Id,
+                    TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId :
+                        truckFamilyQualityModuleQuestionRangeId, // needs to be changed to (Guid?)null      
+
+                    // remove below this line after making them nullable
+                    FailedValue = 0,
+                    FixedDateTime = DateTime.Now,
+                    HadIssue = false,
+                    InputValue = 0,
+                    InspectedDateTime = DateTime.Now,
+                    IsFixed = false,
+                    IsSkipped = false,
+                    IsVerified = false,
+                    QualityCheckResultId = Guid.Parse("84875E4A-D370-42D7-9815-9E8883406423"),
+                    QualityInspectorId = this._authenticationHelper.LoggedInUserID,
+                    QualityRepairPersonId = this._authenticationHelper.LoggedInUserID,
+                    VerifiedById = this._authenticationHelper.LoggedInUserID,
+                    VerifiedDateTime = DateTime.Now,
+                    RepairPersonAssignedDateTime = DateTime.Now
+                };
+
+                this._projectSheetQualityModuleDetailRepository.Insert(projectSheetQualityModuleDetail);
+            }
+
+            this._unitOfWork.Commit();
+
+            return this.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
+        }
+
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeSkipped(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            // Question can be skipped if the question has not been answered
+            if (projectSheetQualityModuleDetail.IsSkipped)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be skipped."
+                };
+            }
+
+            // TODO: Question cannot be skipped if the question has already been skipped
+
+            // TODO: Question cannot be skipped if the quality process has been approved
+
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleQuestionDTO GetQuestion(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).Select(c => new
+            {
+                c.Id,
+                c.ProjectSheetQualityModuleId
+            }).First();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            projectSheetQualityModuleDetail.QualityRepairPersonId = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = DateTime.Now;
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsInRepair(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            // Question can be marked as in repair if the question has been answered as failed
+            if(!projectSheetQualityModuleDetail.HadIssue)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as in repair because the question does not have any issue."
+                };
+            }
+
+            // Question cannot be marked as in repair if the question has been fixed
+            if (projectSheetQualityModuleDetail.IsFixed)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as in repair because the question is already fixed."
+                };
+            }
+
+            // Question cannot be marked as in repair if the question has been verified
+            if (projectSheetQualityModuleDetail.IsVerified)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as in repair because the question is already verified."
+                };
+            }
+
+            // TODO: Question cannot be marked as in repair if the quality process has been approved 
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsFixed(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            projectSheetQualityModuleDetail.QualityRepairPersonId = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.IsFixed = true;
+            projectSheetQualityModuleDetail.FixedDateTime = DateTime.Now;
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsFixed(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            // TODO: Question can be marked as fixed if the question is marked as in repair
+
+            // Question cannot be marked as fixed if the question is already marked as fixed
+            if(projectSheetQualityModuleDetail.IsFixed)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as fixed because its already marked as fixed."
+                };
+            }
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotFixed(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+                        
+            // TODO: Question can be marked as not fixed if the question is marked as fixed
+            if (!projectSheetQualityModuleDetail.IsFixed)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as not fixed because its not marked as fixed."
+                };
+            }
+
+            // TODO: Question cannot be marked as not fixed if the question is verified
+            if (projectSheetQualityModuleDetail.IsVerified)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as not fixed because its already been verified."
+                };
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotFixed(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            projectSheetQualityModuleDetail.IsFixed = false;
+            projectSheetQualityModuleDetail.FixedDateTime = DateTime.Now; // set fixeddatetime as null
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsVerified(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            // Question can be marked as verified if the question is marked as fixed
+            if (!projectSheetQualityModuleDetail.IsFixed)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as verified because its not marked as fixed."
+                };
+            }
+
+            // Question cannot be marked as verified if the question is already marked as verified
+            if (projectSheetQualityModuleDetail.IsVerified)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as verified because its already marked as verified."
+                };
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId)
+        {            
+            // TODO: Quality process can be approved if all the questions have passed
+
+            // TODO: Quality process cannot be approved if it has already been approved
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
+            projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID.ToString(); // need to modify after changing data type
+            projectSheetQualityModule.FinalApprovalDoneDateTime = DateTime.Now;
+            projectSheetQualityModule.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModule.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
+            this._unitOfWork.Commit();
+
+            return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
+        }
+        #endregion
+
+        #region Private Methods
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="projectSheetQualityModuleId"></param>
+        /// <param name="projectSheetQualityModuleDetailId"></param>
+        /// <returns></returns>
+        private IQueryable<ProjectSheetQualityModuleQuestionDTO> GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(
+            Guid projectSheetQualityModuleId
+            )
+        {
+            return this._projectSheetQualityModuleDetailRepository
+                                .TableAsNoTracking
+                                .Where(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId)
+                                .Select(c => new ProjectSheetQualityModuleQuestionDTO()
+                                {
+                                    AdjustmentRootCauseId = Guid.NewGuid(), //c.AdjustmentRootCauseId, //this needs to be modified
+                                    Comment = c.Comment,
+                                    FailedValue = c.FailedValue,
+                                    FixedDateTime = c.FixedDateTime,
+                                    HadIssue = c.HadIssue,
+                                    Id = c.Id,
+                                    InputValue = c.InputValue,
+                                    InspectedDateTime = c.InspectedDateTime,
+                                    IsFixed = c.IsFixed,
+                                    IsSkipped = c.IsSkipped,
+                                    IsVerified = c.IsVerified,
+                                    LowerLimit = c.TruckFamilyQualityModuleQuestionRange != null ? c.TruckFamilyQualityModuleQuestionRange.LowerLimit : (decimal?)null,
+                                    PickListTypeId = c.TruckFamilyQualityModuleQuestion.PicklistTypeId,
+                                    ProjectSheetQualityModuleId = c.ProjectSheetQualityModuleId,
+                                    //ProjectSheetQualityModuleQuestionPickListDTOs =
+                                    QualityCheckResultId = c.QualityCheckResultId,
+                                    QualityCheckResultName = c.QualityCheckResult != null ? c.QualityCheckResult.Name : "",
+                                    QualityInspectorId = c.QualityInspectorId,
+                                    QualityInspectorName = c.QualityInspector != null ? c.QualityInspector.UserName : "",
+                                    QualityRepairPersonId = c.QualityRepairPersonId,
+                                    QualityRepairPersonName = c.QualityRepairPerson != null ? c.QualityRepairPerson.UserName : "",
+                                    Question = c.TruckFamilyQualityModuleQuestion.Question,
+                                    RepairPersonAssignedDateTime = c.RepairPersonAssignedDateTime,
+                                    SequenceNumber = c.SequenceNumber,
+                                    TruckFamilyQualityModuleQuestionId = c.TruckFamilyQualityModuleQuestionId,
+                                    TruckFamilyQualityModuleQuestionRangeId = c.TruckFamilyQualityModuleQuestionRangeId,
+                                    UpperLimit = c.TruckFamilyQualityModuleQuestionRange != null ? c.TruckFamilyQualityModuleQuestionRange.UpperLimit : (decimal?)null,
+                                    VerifiedById = c.VerifiedById,
+                                    VerifiedByName = c.VerifiedBy != null ? c.VerifiedBy.UserName : "",
+                                    VerifiedDateTime = c.VerifiedDateTime
+                                });
+
+        }
+
+        private void PopulatePicklistOptionsForQuestions(Guid projectSheetQualityModuleId, List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails)
+        {
+            var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository
+                            .TableAsNoTracking
+                            .Where(c => c.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id == projectSheetQualityModuleId).ToList();
+
+            foreach (var projectSheetQualityModuleQuestionDTO in projectSheetQualityModuleDetails)
+            {
+                projectSheetQualityModuleQuestionDTO.ProjectSheetQualityModuleQuestionPickListDTOs = projectSheetQualityModuleDetailPickLists.Select(c => new ProjectSheetQualityModuleQuestionPickListDTO()
+                {
+                    PickListId = c.PickListId,
+                    PicklistName = c.PickList.Name
+                }).ToList();
+            }
+        }
+                
+
+        #endregion
+    }
+}
