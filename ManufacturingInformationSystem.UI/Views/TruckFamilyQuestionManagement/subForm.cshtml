@@ -33,14 +33,8 @@
 
 
 <form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
-    <div class="panel panel-default" style="width:50%;float:left;">
-        <div class="panel-heading">
-            <h3 class="panel-title"><strong></strong></h3>
-
-        </div>
-        <div class="panel-body">
             <div class="row">
-                <div class="col-xs-12 col-sm-3 col-md-12">
+                <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="form-group">
                         <div class="col-md-12">
                             @Html.HiddenFor(model => model.TruckFamilyQualityModuleQuestionSetId, new { @Value = _questionSetId })
@@ -56,7 +50,7 @@
             </div>
 
             <div class="row">
-                <div class="col-xs-12 col-sm-3 col-md-4">
+                <div class="col-xs-12 col-sm-6">
                     <div class="form-group">
                         <div class="col-md-12">
                             <label>Category<span class="text-danger">*</span></label>
@@ -67,33 +61,7 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
-
-
-            <div class="row">
-                <div class="col-xs-12 col-sm-3 col-md-4">
-                    <div class="form-group">
-                        <div class="col-md-12">
-                            <label>Question Type<span class="text-danger">*</span></label>
-                            <div class="btn-group bootstrap-select form-control">
-                                @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Question Type--", new { @class = "dropdown-toggle", @id = "QuestionType" })
-                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="row">
-
-                <label for="active">Is Active</label>
-                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion />
-                @Html.HiddenFor(model => model.QuestionIsActive)
-
-
-                <div class="col-xs-12 col-sm-3 col-md-4">
+                <div class="col-xs-12 col-sm-6">
                     <div class="form-group">
                         <div class="col-md-12">
                             <label>Severity Level<span class="text-danger">*</span></label>
@@ -108,8 +76,29 @@
             </div>
 
 
+            <div class="row">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label>Question Type<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Question Type--", new { @class = "dropdown-toggle", @id = "QuestionType" })
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+<div class="col-xs-12 col-sm-6">
+
+                <label for="active">Is Active</label>
+                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion />
+                @Html.HiddenFor(model => model.QuestionIsActive)
+                </div>
+            </div>
+
+
             <div class="row" id="pickListRow">
-                <div class="col-xs-12 col-sm-3 col-md-4">
+                <div class="col-xs-12 col-sm-6">
                     <div class="form-group">
                         <div class="col-md-12 abc">
                             <label>PickList Type<span class="text-danger">*</span></label>
@@ -142,15 +131,9 @@
                     }
                 </div>
             </div>
-
-        </div>
-
-        <div class="panel-footer text-left">
             <button class="btn btn-primary btn-submit">Save</button>
             <button type="button" class="btn btn-default btnCancel btn-uniform">
                 Cancel
             </button>
-        </div>
-    </div>
 </form>
 

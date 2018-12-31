@@ -1215,3 +1215,38 @@ table#table-list-commentlog.table tbody tr td {
 .dataTables_info .select-info {
     display: none;
 }
+.well {
+    background-color: #fff;
+    box-shadow: none;
+    padding: 15px;
+}
+.col-left #table-list_wrapper, .col-right #CreateQuestionForm {
+    margin-top: 15px;
+}
+.mg-bottom15 {
+    margin-bottom: 15px;
+}
+.col-left #table-list_wrapper .col-md-12 {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+.drag-question-table tbody tr {
+    cursor: grab;
+}
+.drag-question-table tbody tr td:first-child {
+    position: relative;
+    padding-left: 35px;
+}
+ 
+.drag-question-table tbody tr td:first-child:before {
+    content: "\f039";
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    text-decoration: inherit;
+    font-size: 14px;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+}

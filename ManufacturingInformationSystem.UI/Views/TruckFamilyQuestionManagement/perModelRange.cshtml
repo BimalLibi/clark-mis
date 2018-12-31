@@ -33,27 +33,27 @@
     <div class="row">
         <input type="hidden" name="QuestionRanges[@truckModelIndex].TruckModelId" value="@item.Value" />
         <label for="Name">Model :<span class="text-danger">@item.Text</span></label>
-        <div class="col-xs-12 col-sm-3 col-md-2">
+        <div class="col-xs-12 col-sm-4 col-md-4">
             <div class="form-group">
                 <div class="col-md-12">
                     <label for="Name">Min<span class="text-danger">*</span></label>
-                    <input name="QuestionRanges[@truckModelIndex].LowerLimit" />
+                    <input name="QuestionRanges[@truckModelIndex].LowerLimit" class="form-control" />
                     @ViewBag.Test
                 </div>
             </div>
         </div>
 
-        <div class="col-xs-12 col-sm-3 col-md-2">
+        <div class="col-xs-12 col-sm-4 col-md-4">
             <div class="form-group">
                 <div class="col-md-12">
                     <label for="Name">Max<span class="text-danger">*</span></label>
-                    <input name="QuestionRanges[@truckModelIndex].UpperLimit" />
+                    <input name="QuestionRanges[@truckModelIndex].UpperLimit" class="form-control" />
                     
                 </div>
             </div>
         </div>
 
-        <div>
+        <div class="hidden">
             <label for="active">Is Active Range</label>
             <input type="checkbox" id="isRangePerModelactive" name="QuestionRanges[@truckModelIndex].IsActiveRange" class="form-check IsActive" style="margin-left:-12px" />
            
