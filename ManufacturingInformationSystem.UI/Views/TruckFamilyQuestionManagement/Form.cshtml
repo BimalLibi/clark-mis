@@ -1,55 +1,55 @@
-﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
-    @{
-        Layout = "~/Views/Shared/_Layout.cshtml";
-        ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
-        //var isActive = "";
+﻿ @model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+    //var isActive = "";
 
-        //if (Model.RangeIsActive == true)
-        //{
-        //    isActive = "checked";
-        //}
+    //if (Model.RangeIsActive == true)
+    //{
+    //    isActive = "checked";
+    //}
 
-    }
+}
 
-    @section breadCrumb{
-        <ul class="breadcrumb">
-            <li><a href="/Home/Index">Home</a></li>
-            <li><a href="/TruckFamilyQuestionSetManagement">Truck Family Question Set Management</a></li>
-            <li class="active">@ViewBag.Title</li>
-        </ul>
-    }
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/TruckFamilyQuestionSetManagement">Truck Family Question Set Management</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
 
-    <div class="row">
-        <div class="col-md-12">
+<div class="row">
+    <div class="col-md-12">
 
-            <label for="Name" style="margin-right:0px;">  Truck Family:<span class="text-danger">@ViewBag.TruckFamilyName</span></label>
-            <label for="Name" style="margin-left:100px;"><span class="text-danger">@ViewBag.ModuleName</span></label>
-            <button type="button" class="btn btn-default btnAdd btn-uniform " style="margin-left:160px; margin-bottom:5px;">
-                Add New Question
-            </button>
-            <button class="btn btn-primary btnBack" style="float:right;margin-bottom:5px;">Back</button>
-            <div id="editNewPanel">
+        <label for="Name" style="margin-right:0px;">  Truck Family:<span class="text-danger">@ViewBag.TruckFamilyName</span></label>
+        <label for="Name" style="margin-left:100px;"><span class="text-danger">@ViewBag.ModuleName</span></label>
+        <button type="button" class="btn btn-default btnAdd btn-uniform " style="margin-left:160px; margin-bottom:5px;">
+            Add New Question
+        </button>
+        <button class="btn btn-primary btnBack" style="float:right;margin-bottom:5px;">Back</button>
+        <div id="editNewPanel">
 
-                @{Html.RenderPartial("subForm", Model); }
+            @{Html.RenderPartial("subForm", Model); }
 
-            </div>
+        </div>
 
-            <!--Questions Table-->
-            <div style="width:50%;float:right;height:600px;">
-                <table id="table-list" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
-                    <thead>
-                        <tr>
-                            <th>Questions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="questionTable"></tbody>
-                </table>
-                <button class="btn btn-primary btn-reorder">Reorder</button>
-            </div>
+        <!--Questions Table-->
+        <div style="width:50%;float:right;height:600px;">
+            <table id="table-list" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+                <thead>
+                    <tr>
+                        <th>Questions</th>
+                    </tr>
+                </thead>
+                <tbody id="questionTable"></tbody>
+            </table>
+            <button class="btn btn-primary btn-reorder">Reorder</button>
         </div>
     </div>
+</div>
 
-    @section scripts{
-        <script src="~/Scripts/App/TruckFamilyQuestionManagement/Create.js"></script>
-    }
+@section scripts{
+    <script src="~/Scripts/App/TruckFamilyQuestionManagement/Create.js"></script>
+}
 

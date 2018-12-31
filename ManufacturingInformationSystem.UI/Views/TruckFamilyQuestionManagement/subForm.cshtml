@@ -3,15 +3,16 @@
     Layout = null;
     ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
     var isActiveQuestion = "";
-    var isActiveRange = "";
+    var isRangePerModel = "";
 
     if (Model.QuestionIsActive == true)
+
     {
         isActiveQuestion = "checked";
     }
     if (Model.IsRangePerModel == true)
     {
-        isActiveRange = "checked";
+        isRangePerModel = "checked";
     }
 
 
@@ -106,7 +107,7 @@
 
             </div>
 
-            
+
             <div class="row" id="pickListRow">
                 <div class="col-xs-12 col-sm-3 col-md-4">
                     <div class="form-group">
@@ -124,21 +125,22 @@
 
             <!-- Range Per Model----->
             <div class="row" id="rangePerModelRow">
-                <div id="RangeCheck"class="row">
+                <div id="RangeCheck" class="row">
                     <label for="active">Is Range Per Model</label>
-                    <input type="checkbox" id="isRangePerModelactive" name="isRangePerModelactive" class="form-check IsActive" style="margin-left:-12px" />
+                    <input type="checkbox" id="isRangePerModelactive" name="isRangePerModelactive" class="form-check IsActive" style="margin-left:-12px" @isRangePerModel />
                     @Html.HiddenFor(model => model.IsRangePerModel)
                 </div>
 
                 <div id="questionRange" class="range-per-model-hide">
-                    @if(Model.IsRangePerModel)
+                    @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
                     {
                         Html.RenderPartial("perModelRange", Model);
-                    } else
+                    }
+                    else
                     {
                         Html.RenderPartial("allModelRange", Model);
                     }
-                </div>                               
+                </div>
             </div>
 
         </div>

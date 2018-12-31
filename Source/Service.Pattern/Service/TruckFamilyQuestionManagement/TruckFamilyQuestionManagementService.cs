@@ -501,7 +501,7 @@ namespace Service.Pattern.Service
 
         public TruckFamilyQualityModuleQuestion GetById(Guid id)
         {
-            return _truckFamilyQuestionManagementRepository.Find(id);
+            return _truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(x => x.Id == id).FirstOrDefault();
         }
 
         public ValidationDTO Create(QuestionDTO entity)
@@ -596,6 +596,106 @@ namespace Service.Pattern.Service
         }
 
 
+        public ValidationDTO CreateRangeForAllModel(QuestionDTO entity)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+
+                result = ValidateQualityModuleQuestion(entity);
+                TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
+
+                if (result.Output)
+                {
+                    var allData = _truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().
+                        Where(c => c.TruckFamilyQualityModuleQuestionId == entity.Id);
+                    foreach(var item in allData)
+                    {
+                        item.IsActive = false;
+                        _truckFamilyQualityModuleQuestionRangeRepository.Update(item);
+                    }
+
+                    var loggedInUser = _authenticationHelper.LoggedInUserID;
+                    tfQuestion.Id = Guid.NewGuid();
+                    tfQuestion.CreatedBy = loggedInUser;
+                    tfQuestion.CreatedDate = DateTime.Now;
+                    tfQuestion.ModifiedDate = DateTime.Now;
+                    tfQuestion.ModifiedBy = loggedInUser;
+
+                    tfQuestion.TruckFamilyQualityModuleQuestionId = entity.Id;
+                    tfQuestion.UpperLimit = entity.UpperLimit;
+                    tfQuestion.LowerLimit = entity.LowerLimit;
+                    tfQuestion.IsActive = true;
+
+                    
+                    _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestion);
+
+                    result.Output = _unitOfWork.Commit();
+                    result.Message = "Question Range Successfully Added.";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+        public ValidationDTO CreateRangePerModel(QuestionDTO entity)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+
+                result = ValidateQualityModuleQuestion(entity);
+                TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
+
+                if (result.Output)
+                {
+                    var allData = _truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().
+                        Where(c => c.TruckFamilyQualityModuleQuestionId == entity.Id && c.TruckModelId==entity.TruckModelId);
+                    foreach (var item in allData)
+                    {
+                        item.IsActive = false;
+                        _truckFamilyQualityModuleQuestionRangeRepository.Update(item);
+                    }
+
+                    var loggedInUser = _authenticationHelper.LoggedInUserID;
+                    tfQuestion.Id = Guid.NewGuid();
+                    tfQuestion.CreatedBy = loggedInUser;
+                    tfQuestion.CreatedDate = DateTime.Now;
+                    tfQuestion.ModifiedDate = DateTime.Now;
+                    tfQuestion.ModifiedBy = loggedInUser;
+
+                    tfQuestion.TruckFamilyQualityModuleQuestionId = entity.Id;
+                    tfQuestion.TruckModelId = entity.TruckModelId;
+                    tfQuestion.UpperLimit = entity.UpperLimit;
+                    tfQuestion.LowerLimit = entity.LowerLimit;
+                    tfQuestion.IsActive = true;
+
+
+                    _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestion);
+
+                    result.Output = _unitOfWork.Commit();
+                    result.Message = "Question Range Successfully Added.";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+
         public ValidationDTO Edit(QuestionDTO entity)
         {
             var result = new ValidationDTO();
@@ -636,7 +736,7 @@ namespace Service.Pattern.Service
             if (string.IsNullOrEmpty(entity.Question))
             {
                 res.Output = false;
-                res.Message = "Truck Family field is required";
+                res.Message = "Question field is required";
                 return res;
             }
 

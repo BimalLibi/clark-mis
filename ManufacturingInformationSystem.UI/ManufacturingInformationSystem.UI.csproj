@@ -1276,6 +1276,7 @@
     <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
+    <Content Include="Scripts\App\TruckFamilyQuestionManagement\allModelEdit.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
@@ -2406,6 +2407,9 @@
     <Content Include="Views\TruckFamilyQuestionManagement\subForm.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\perModelRange.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\allModelRange.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\subFormEdit.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\allModelRangeEdit.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\perModelRangeEdit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

@@ -1,0 +1,101 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+@{
+    Layout = null;
+    // ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+
+    //var isActiveQuestion = "";
+    //var isActiveRange = "";
+    //if (Model.QuestionIsActive == true)
+    //{
+    //    isActiveQuestion = "checked";
+    //}
+    //if (Model.IsRangePerModel == true)
+    //{
+    //    isActiveRange = "checked";
+    //}
+
+    var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
+    var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;
+    var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
+    var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
+    var _truckModels = (IEnumerable<SelectListItem>)ViewBag.truckModels;
+    var _truckModelsDdl = (IEnumerable<SelectListItem>)ViewBag.truckModelDdl;
+
+    var _questionId = ViewBag.QuestionId;
+    var _questionSetId = ViewBag.QuestionSetId;
+}
+
+<div id="IsRangePerModel">
+
+
+    <div style="width:70%;float:left;height:auto;">
+        <table id="tableForAllModel" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+            <thead>
+                <tr>
+                    <th>Truck Model</th>
+                    <th>Lower Limit</th>
+                    <th>Upper Limit</th>
+                    <th>Is Active</th>
+                </tr>
+            </thead>
+            <tbody id="questionTable"></tbody>
+        </table>
+    </div>
+
+
+    <div style="clear:both;"></div>
+    <div id="forAllModelx">
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-3 col-md-4">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <label>Truck Model<span class="text-danger">*</span></label>
+                        <div class="btn-group bootstrap-select form-control">
+                            @Html.DropDownListFor(q => q.TruckModelId, _truckModelsDdl, "--Select Truck Model--", new { @class = "dropdown-toggle", @required = "required", @id = "TruckModel" })
+                            @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        @Html.HiddenFor(model => model.Id, new { @Value = _questionId })
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <label for="Name">Min<span class="text-danger">*</span></label>
+                    @Html.TextBoxFor(model => model.LowerLimit, new { @class = "form-control", @placeholder = "Minimum Range", @id = "MinRange" })
+                    @Html.ValidationMessageFor(q => q.LowerLimit, "", htmlAttributes: new { @class = "text-danger" })
+
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3 col-md-4">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <label for="Name">Max<span class="text-danger">*</span></label>
+                    @Html.TextBoxFor(model => model.UpperLimit, new { @class = "form-control", @placeholder = "Maximum Range", @id = "MaxRange" })
+                    @Html.ValidationMessageFor(q => q.UpperLimit, "", htmlAttributes: new { @class = "text-danger" })
+
+                    @*<label for="Name">Max<span class="text-danger">*</span></label>
+                    <input name="model.UpperLimit" />*@
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel-footer text-left">
+        <button class="btn btn-primary btn_RangePerModel">Save Range</button>
+        <button type="button" class="btn btn-default btnCancel_RangePerModel btn-uniform">
+            Cancel
+        </button>
+    </div>
+
+
+
+</div>
+

@@ -22,6 +22,8 @@ namespace Service.Pattern.Service
         List<QAModuleDTO> GetFamilyModule(Guid id);
         TruckFamilyQualityModuleQuestion GetById(Guid id);
         ValidationDTO Edit(QuestionDTO entity);
+        ValidationDTO CreateRangeForAllModel(QuestionDTO entity);
+        ValidationDTO CreateRangePerModel(QuestionDTO entity);
         ValidationDTO Create(QuestionDTO entity);
         ValidationDTO Delete(Guid id);
         ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId);

@@ -35,21 +35,22 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool QuestionIsActive { get; set; }
         public Guid CategoryId { get; set; }
         public Guid SeverityId { get; set; }
-        public Guid PicklistTypeId { get; set; }
-        public bool IsRangePerModel { get; set; }
+        public Guid? PicklistTypeId { get; set; }
+        public bool? IsRangePerModel { get; set; }
         public int UpperLimit { get; set; }
         public int  LowerLimit { get; set; }
         public bool IsAciveRange { get; set; }
-        public List<QuestionRange> QuestionRanges { get; set; }
+        public Guid TruckModelId { get; set; }
+        public List<QuestionRangeDTO> QuestionRanges { get; set; }
     }
 
-    public class QuestionRange
+    public class QuestionRangeDTO
     {
         public Guid TruckModelId { get; set; }
         public string ModelName { get; set; }
         public bool IsActiveRange { get; set; }
-        public string UpperLimit { get; set; }
-        public string LowerLimit { get; set; }
+        public int UpperLimit { get; set; }
+        public int LowerLimit { get; set; }
 
     }
     public class isRangeObjectNull

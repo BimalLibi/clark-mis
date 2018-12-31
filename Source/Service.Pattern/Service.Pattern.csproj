@@ -135,6 +135,8 @@
     <Compile Include="Service\Andon\AndOnService.cs" />
     <Compile Include="Service\SequenceMigration\ISequenceMigrationService.cs" />
     <Compile Include="Service\SequenceMigration\SequenceMigrationService.cs" />
+    <Compile Include="Service\TruckFamilyQualityModuleQuestionRange\ITruckFamilyQualityModuleQuestionRangeService.cs" />
+    <Compile Include="Service\TruckFamilyQualityModuleQuestionRange\TruckFamilyQualityModuleQuestionRangeService.cs" />
     <Compile Include="Service\TruckFamilyQuestionManagement\ITruckFamilyQuestionManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionManagement\TruckFamilyQuestionManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionSetManagement\ITruckFamilyQuestionSetManagementService.cs" />
