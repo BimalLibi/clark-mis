@@ -87,7 +87,9 @@
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
+    <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\QAModuleDTO.cs" />
+    <Compile Include="DTOModel\ProjectSheetQualityModuleDTO.cs" />
     <Compile Include="DTOModel\TruckFamilyQuestionSetDTO.cs" />
     <Compile Include="DTOModel\PickListItemsDTO.cs" />
     <Compile Include="DTOModel\ProjectGoalsDTO.cs" />

@@ -16,7 +16,7 @@ namespace ManufacturingInformationSystem.UI.Utility
     {
         private Guid GetLoggedInUserId()
         {
-            return HttpContext.Current.User.Identity.GetUserId<Guid>();
+            return HttpContext.Current.User.Identity.GetUserId<Guid>();   
         }
 
         private string GetLoggedInUserName()

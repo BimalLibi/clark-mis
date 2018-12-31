@@ -78,6 +78,8 @@
     <Compile Include="QueryObject.cs" />
     <Compile Include="Repositories\AdjustmentRootCauseRepository.cs" />
     <Compile Include="Repositories\PickListTypeRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetQualityModuleDetailRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetQualityModuleDetailPickListRepository.cs" />
     <Compile Include="Repositories\QAPicklistRepository.cs" />
     <Compile Include="Repositories\QuestionTypeRepository.cs" />
     <Compile Include="Repositories\QAQuestionCategoryRepository.cs" />
@@ -92,6 +94,7 @@
     <Compile Include="Repositories\QAQuestionSeverityRepository.cs" />
     <Compile Include="Repositories\SequenceMigrationRepository.cs" />
     <Compile Include="Repositories\QualityModuleRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetQualityModuleRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQualityModuleQuestionRangeRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQuestionSetManagementRepository.cs" />

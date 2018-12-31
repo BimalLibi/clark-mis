@@ -1,0 +1,345 @@
+﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.Models;
+using Repository.Pattern.Infrastructure.Core;
+using Service.Pattern.Service;
+using Service.Pattern.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace ManufacturingInformationSystem.UI.Controllers
+{
+    public class QualityModuleWorkflowController : Controller
+    {
+        #region Initialization
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IQualityModuleWorkflowService _qualityModuleWorkflowService;
+        public QualityModuleWorkflowController(
+                IQualityModuleWorkflowService qualityModuleWorkflowService,
+                IAuthenticationHelper authenticationHelper
+            )
+        {
+            this._qualityModuleWorkflowService = qualityModuleWorkflowService;
+            this._authenticationHelper = authenticationHelper;
+        }
+        #endregion
+
+        // GET: QualityModuleWorkflow
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        public JsonResult GetProjectSheetQualityModuleQuestions(string projectNumber, Guid qualityModuleId)
+        {
+            try
+            {
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
+                if (projectSheetQualityModuleDTO == null)
+                {
+                    return Json(new
+                    {
+                        success = false,    
+                        message = "Quality process for this quality module has not been started for the project.",
+                        hasQualityModuleStarted = false
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new
+                    {
+                        success = true,
+                        hasQualityModuleStarted = true,
+                        data = projectSheetQualityModuleDTO
+                    }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult StartProjectSheetQualityProcess(StartProjectSheetQualityProcessRequest startProjectSheetQualityProcessRequest)
+        {
+            try
+            {
+                // TODO: check if qualityModuleId is valid
+
+                // TODO: check if project number is valid
+
+                // TODO: check if quality module questions have been setup for the truck family which the project number belongs to
+
+                // TODO: Check if quality process can be started 
+                var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeStarted(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId)
+                    }, JsonRequestBehavior.AllowGet);
+                }                              
+
+
+                // start the quality process
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.StartQualityProcess(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Quality process started successfully.",
+                    data = projectSheetQualityModuleDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult SkipQuestion(SkipQuestionRequest skipQuestionRequest)
+        {
+            try
+            {
+                // TODO: Check if question can be skipped or not
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeSkipped(skipQuestionRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId) 
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Skip Question
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.SkipQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Question skipped.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult MarkQuestionAsInRepair(MarkQuestionAsInRepairRequest markQuestionAsInRepairRequest)
+        {
+            try
+            {
+                // TODO: Check if Question can be marked as in repair      
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsInRepair(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as in repair
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsInRepair(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Question marked as in repair.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult MarkQuestionAsFixed(MarkQuestionAsFixedRequest markQuestionAsFixedRequest)
+        {
+            try
+            {
+                // TODO: Check if question can be marked as fixed
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as fixed
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Question marked as fixed.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize( Module = "")]
+        [HttpPost]
+        public JsonResult MarkQuestionAsNotFixed(MarkQuestionAsNotFixedRequest markQuestionAsNotFixedRequest)
+        {
+            try
+            {
+                // TODO: Check if question can be marked as not fixed
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsNotFixed(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as not fixed
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotFixed(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Question marked as not fixed.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult MarkQuestionAsVerified(MarkQuestionAsVerifiedRequest markQuestionAsVerifiedRequest)
+        {
+            try
+            {
+                // TODO: Check if question can be marked as verified
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsVerified(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as verified
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Question marked as verified.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult ApproveProjectSheetQualityProcess(ApproveProjectSheetQualityProcessRequest approveProjectSheetQualityProcessRequest)
+        {
+            try
+            {
+                // TODO: Check if quality process can be approved
+                var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Approve project sheet quality process 
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Quality process approved successfully.",
+                    data = projectSheetQualityModuleDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+    }
+}

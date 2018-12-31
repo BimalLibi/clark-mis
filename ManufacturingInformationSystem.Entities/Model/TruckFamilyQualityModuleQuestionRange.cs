@@ -15,10 +15,10 @@ namespace ManufacturingInformationSystem.Entities.Model
     {
         [Required]
         public Guid Id { get; set; }
-        [ForeignKey("Question")]
+        [ForeignKey("TruckFamilyQualityModuleQuestion")]
         [Required]
         public Guid TruckFamilyQualityModuleQuestionId { get; set; }
-        public virtual TruckFamilyQualityModuleQuestion Question { get; set; }
+        public virtual TruckFamilyQualityModuleQuestion TruckFamilyQualityModuleQuestion { get; set; }
         [Required]
         public int UpperLimit { get; set; }
         [Required]
