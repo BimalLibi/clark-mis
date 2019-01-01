@@ -1283,6 +1283,7 @@
     <Content Include="Scripts\App\ProjectSheet\ImportProject.js" />
     <Content Include="Scripts\App\QAQuestionSeverity\Create.js" />
     <Content Include="Scripts\App\QAQuestionSeverity\QAQuestionSeverity.js" />
+    <Content Include="Scripts\App\QualityModuleWorkflow\QualityModule.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
@@ -2418,6 +2419,7 @@
     <Content Include="Views\TruckFamilyQuestionManagement\subFormEdit.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\allModelRangeEdit.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\perModelRangeEdit.cshtml" />
+    <Content Include="Views\QualityModuleWorkflow\_QualityModule.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2436,7 +2438,6 @@
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
     <Folder Include="Views\ExcelMigration\Master\" />
-    <Folder Include="Views\QualityModuleWorkflow\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

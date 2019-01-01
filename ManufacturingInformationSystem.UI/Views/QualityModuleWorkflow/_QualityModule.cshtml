@@ -1,0 +1,25 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ProjectSheetQualityModuleDTO
+@{
+    Layout = null;
+}
+
+<input type="hidden" id="quality-ProjectSheetQualityModuleId" value="@Model.Id" />
+<input type="hidden" id="quality-ProjectNumber" value="@Model.ProjectNumber" />
+<input type="hidden" id="quality-ProjectSheetId" value="@Model.ProjectSheetId" />
+<input type="hidden" id="quality-QualityModuleId" value="@Model.QualityModuleId" />
+<input type="hidden" id="quality-QualityModuleName" value="@Model.QualityModuleName" />
+<div class="row quality-module" id="quality-module">
+    <div class="col-md-6">
+        <div class="quality-summary">
+            <div></div>
+        </div>
+        <div class="quality-current-question">
+            <quality-summary></quality-summary>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="quality-pending-question">
+
+        </div>
+    </div>
+</div>

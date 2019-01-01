@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
@@ -341,5 +342,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        
+        public ActionResult GetQualityModule1(string projectSheetId)
+        {
+            var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
+            return PartialView("_QualityModule", projectSheetQualityModuleDTO);
+        }
+        public ActionResult GetQualityModule2(string projectSheetId)
+        {
+            var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
+            return PartialView("_QualityModule", projectSheetQualityModuleDTO);
+        }
     }
 }

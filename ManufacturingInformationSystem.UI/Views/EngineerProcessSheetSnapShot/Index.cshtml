@@ -639,15 +639,15 @@
 <div id="detail-planned-goals" class="overlay overlay-scale">
     <div class="main-wrapper">
         <div class="container">
-            <div class="clearfix hero-section detail-page ">
-            <div class="profile-data">
+            <div class="clearfix hero-section detail-page">
+                <div class="profile-data interactive-ui-login hidden">
                     <div class="profile-data-name" style="color:white;" id="">
                         <label id="loggedInLbl">LoggedIn User :</label> <label id="loggedInUser"></label>
                     </div>
                 </div>
-                <button id="btnLogin" class=" " type="button">Log In</button>
-                <button id="btnLogOut" class=" " type="button">Log Out</button>
-                
+                <button id="btnLogin" class=" interactive-ui-login hidden" type="button">Log In</button>
+                <button id="btnLogOut" class=" interactive-ui-login hidden" type="button">Log Out</button>
+
             </div>
             <div class="header-gradient"><span id="projectSheetData"></span></div>
 
@@ -657,13 +657,13 @@
 
             <input type="hidden" id="projectSheetId" value="" />
             <div class="button-wrapper">
-                <button class="btn-details home " type="button">Home</button>
-                <button class="btn-details variant-option " type="button">Variant Option</button>
-                <button class="btn-details cbom" type="button">CBOM</button>
-                <button class="btn-details pick-list" type="button">Pick List</button>
-                <button class="btn-details support-files" type="button">Support Files</button>
-                <button class="btn-details quality1" type="button">Quality 1</button>
-                <button class="btn-details quality2" type="button">Quality 2</button>
+                <button class="btn-details home " type="button" data-tab="Home">Home</button>
+                <button class="btn-details variant-option " type="button" data-tab="Variant Option">Variant Option</button>
+                <button class="btn-details cbom" type="button" data-tab="CBOM">CBOM</button>
+                <button class="btn-details pick-list" type="button" data-tab="Pick List">Pick List</button>
+                <button class="btn-details support-files" type="button" data-tab="Support Files">Support Files</button>
+                <button class="btn-details quality1" type="button" data-tab="Quality 1">Quality 1</button>
+                <button class="btn-details quality2" type="button" data-tab="Quality 2">Quality 2</button>
                 <div class="pagination-Popup">
                     <div class="prev">
                         <button>Prev</button>
@@ -817,69 +817,69 @@
 
 @* Pin Overlay For LOG IN ------Commented to  Avoid conflict with AddComment Login. *@
 @*<div id="login-passcode-overlay" class="overlay overlay-scale">
-    <div class="main-wrapper">
-        <div class="clearfix hero-section detail-page">
-            <input type="button" id="back" value="Back" data-url="qa-login-page" state-for="" class="back-button" />
-            <div class="wrapper">
-                <div class="passcode-wrapper">
-                    <div class="passcode-wrap">
-                        <div class="content-box-1">
-                            <label for="loginPasscodeOnly" class="search-label1">Enter Passcode</label>
-                            <div class="passcode-input">
+        <div class="main-wrapper">
+            <div class="clearfix hero-section detail-page">
+                <input type="button" id="back" value="Back" data-url="qa-login-page" state-for="" class="back-button" />
+                <div class="wrapper">
+                    <div class="passcode-wrapper">
+                        <div class="passcode-wrap">
+                            <div class="content-box-1">
+                                <label for="loginPasscodeOnly" class="search-label1">Enter Passcode</label>
+                                <div class="passcode-input">
 
-                                <input type="password" class="form-control number" id="loginPasscodeOnly" name="loginPasscodeOnly" value="" />
-                                <input type="button" id="validate-login-passcode-mobile-view" class="passcode-submit-button" value="Validate Passcode" />
+                                    <input type="password" class="form-control number" id="loginPasscodeOnly" name="loginPasscodeOnly" value="" />
+                                    <input type="button" id="validate-login-passcode-mobile-view" class="passcode-submit-button" value="Validate Passcode" />
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="content-box">
-                        <div class="row">
-                            <div class="passcode-overlay-title">
-                                <label for="passcode">Enter Passcode</label>
-                            </div>
-                            <div class="form-group dialpad-passcode">
-                                <div class="dialpad compact">
-                                    <div class="passcode-keypad-wrapper">
+                        <div class="content-box">
+                            <div class="row">
+                                <div class="passcode-overlay-title">
+                                    <label for="passcode">Enter Passcode</label>
+                                </div>
+                                <div class="form-group dialpad-passcode">
+                                    <div class="dialpad compact">
+                                        <div class="passcode-keypad-wrapper">
 
-                                        <input type="password" class="form-control number" id="loginPasscode" name="loginPasscode" value="" />
-                                        <div class="passcode-dials">
-                                            <ol>
-                                                <li class="digits"><p><strong>1</strong></p></li>
-                                                <li class="digits"><p><strong>2</strong></p></li>
-                                                <li class="digits"><p><strong>3</strong></p></li>
-                                                <li class="digits"><p><strong>4</strong></p></li>
-                                                <li class="digits"><p><strong>5</strong></p></li>
-                                                <li class="digits"><p><strong>6</strong></p></li>
-                                                <li class="digits"><p><strong>7</strong></p></li>
-                                                <li class="digits"><p><strong>8</strong></p></li>
-                                                <li class="digits"><p><strong>9</strong></p></li>
-                                                <li class="digits"><p><strong>*</strong></p></li>
-                                                <li class="digits"><p><strong>0</strong></p></li>
-                                                <li class="digits"><p><strong>#</strong></p></li>
-                                                <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
-                                                <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                                                <li class="digits passcode-pad-action">
-                                                    <p>
-                                                        <strong><i class="fa fa-sign-in"></i></strong> <sup>
-                                                            Done
-                                                        </sup>
-                                                    </p>
-                                                </li>
-                                            </ol>
+                                            <input type="password" class="form-control number" id="loginPasscode" name="loginPasscode" value="" />
+                                            <div class="passcode-dials">
+                                                <ol>
+                                                    <li class="digits"><p><strong>1</strong></p></li>
+                                                    <li class="digits"><p><strong>2</strong></p></li>
+                                                    <li class="digits"><p><strong>3</strong></p></li>
+                                                    <li class="digits"><p><strong>4</strong></p></li>
+                                                    <li class="digits"><p><strong>5</strong></p></li>
+                                                    <li class="digits"><p><strong>6</strong></p></li>
+                                                    <li class="digits"><p><strong>7</strong></p></li>
+                                                    <li class="digits"><p><strong>8</strong></p></li>
+                                                    <li class="digits"><p><strong>9</strong></p></li>
+                                                    <li class="digits"><p><strong>*</strong></p></li>
+                                                    <li class="digits"><p><strong>0</strong></p></li>
+                                                    <li class="digits"><p><strong>#</strong></p></li>
+                                                    <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                                    <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                                    <li class="digits passcode-pad-action">
+                                                        <p>
+                                                            <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                                Done
+                                                            </sup>
+                                                        </p>
+                                                    </li>
+                                                </ol>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+
                     </div>
-
-
                 </div>
-            </div>
 
+            </div>
         </div>
-    </div>
-</div>*@
+    </div>*@
 
 <div id="andOnLocationMap" class="overlay overlay-scale"></div>
 <div id="andOnPopUp" class="modal"></div>
@@ -921,10 +921,10 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
+    <script src='~/Scripts/App/QualityModuleWorkflow/QualityModule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-
 }
 
 @*<div class="passcode-wrap">

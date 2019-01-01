@@ -208,16 +208,18 @@ window.app.engineerProjectSheet = (function ($) {
 
     var fnLoadData = function (e) {
         e.preventDefault();
-        var detailOption = $(this).text();
+        var detailOption = $(this).attr("data-tab");
         var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
         var url = "";
-
+        $(".interactive-ui-login").addClass("hidden");
         if (detailOption == "Variant Option") {
             url = "/EngineerProcessSheetSnapShot/GetVariantOptionsByProjectSheet";
             $(this).parent().find('.cbom').removeClass("active");
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Home") {
             url = "/EngineerProcessSheetSnapShot/Detail?projectNumber=" + projectSheetId;
@@ -225,6 +227,8 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.cbom').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "CBOM") {
             url = "/EngineerProcessSheetSnapShot/GetCBOMByProjectSheet";
@@ -232,6 +236,8 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Pick List") {
             url = "/EngineerProcessSheetSnapShot/GetPickListByProjectSheet";
@@ -239,6 +245,8 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.variant-option').removeClass("active");
             $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Support Files") {
             url = "/EngineerProcessSheetSnapShot/GetSupportListByProjectSheet";
@@ -246,6 +254,26 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
             $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
+            $(this).addClass('active');
+        } else if (detailOption == "Quality 1") {
+            url = "/QualityModuleWorkflow/GetQualityModule1?projectNumber=" + projectSheetId;
+            $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality2').removeClass("active");
+            $(this).addClass('active');
+        } else if (detailOption == "Quality 2") {
+            url = "/QualityModuleWorkflow/GetQualityModule2?projectNumber=" + projectSheetId;
+            $(this).parent().find('.cbom').removeClass("active");
+            $(this).parent().find('.home').removeClass("active");
+            $(this).parent().find('.pick-list').removeClass("active");
+            $(this).parent().find('.variant-option').removeClass("active");
+            $(this).parent().find('.support-files').removeClass("active");
+            $(this).parent().find('.quality1').removeClass("active");
             $(this).addClass('active');
         }
 
@@ -256,6 +284,14 @@ window.app.engineerProjectSheet = (function ($) {
                 }).done(function (response) {
                     $(".division1 img").attr("src", response);
                 });
+            }
+
+            if (detailOption == "Quality 1") {
+                $(".interactive-ui-login").removeClass("hidden");
+            }
+
+            if (detailOption == "Quality 2") {
+                $(".interactive-ui-login").removeClass("hidden");
             }
         });
     };

@@ -1639,6 +1639,10 @@ right: 90px;
     background-image: url(../img/project-sheet-detail-images/CBOM-hover.png);   
 }
 
+.quality1.active, .quality2.active {
+    background-image: url(../img/project-sheet-detail-images/CBOM-hover.png);
+}
+
 .quality1::after {
     content: '';
     width: 27px;
@@ -1650,6 +1654,10 @@ right: 90px;
 }
 
 /*hover for the support tab*/
+
+.interactive-ui-login.hidden {
+    visibility: hidden !important;
+}
 
 /***/
 
