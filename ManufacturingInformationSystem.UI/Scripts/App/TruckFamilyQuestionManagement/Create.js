@@ -216,7 +216,7 @@ window.app.QuestionCreate = (function ($) {
             $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TruckFamilyQuestionSetManagement";
             });
-            $(document).on('click', '.btn-reorder', saveReorder);
+            $(document).on('click', '.btn-reorder', startReorder);
 
             $(document).off('click', '.btnAdd');
             $(document).on('click', '.btnAdd', function (e) {
@@ -256,6 +256,7 @@ window.app.QuestionCreate = (function ($) {
                                 }
                                 $("#projects-in-production").html('');
                                 $("#projects-in-production").append(projectListItem);
+                                projectInProductionModal.data("operation", "CHANGE-QUESTION-STATUS");
                                 projectInProductionModal.modal({ backdrop: 'static' });
                             }
                         } else {
@@ -265,7 +266,7 @@ window.app.QuestionCreate = (function ($) {
                                 $('#loadingDiv').hide();
                                 warningBox(message);
                             }
-                        }                        
+                        }
                     }
                 }).fail(function (err) {
                     var message = "Error occurred. Query cannot be processed.";
@@ -285,10 +286,28 @@ window.app.QuestionCreate = (function ($) {
                         projectSheetIds.push($(value).data("project-id"));
                     }
                 })
-                fnChangeQuestionStatus({
-                    Id: id,
-                    ProjectSheetIds: projectSheetIds
-                });
+
+                var operation = projectInProductionModal.data("operation");
+                if (operation == "CHANGE-QUESTION-STATUS") {
+                    fnChangeQuestionStatus({
+                        Id: id,
+                        ProjectSheetIds: projectSheetIds
+                    });
+                } else if (operation == "REORDER") {
+                    var table = $("#table-list tbody");
+                    var dataArray = {};
+                    var arrayItem = [];
+                    table.find('tr').each(function (i) {
+                        var $ids = $(this).find('.btnEdit'),
+                            question = $ids.data("id");
+                        arrayItem.push({
+                            QuestionId: question
+                        });
+                    });
+                    dataArray.Items = arrayItem;
+                    dataArray.ProjectSheetIds = projectSheetIds;
+                    saveReorder(dataArray);
+                }
             });
 
             $("#success-box").find(".mb-control-close").on('click', function (e) {
@@ -393,7 +412,7 @@ window.app.QuestionCreate = (function ($) {
                 return false;
             });;
         }
-        resetElements = function () {
+    resetElements = function () {
         $('#CreateQuestionForm')[0].reset();
         $('#Category').select2("val", "");
         $('#QuestionType').select2("val", "");
@@ -690,10 +709,10 @@ window.app.QuestionCreate = (function ($) {
 
         },
 
-        saveReorder = function (e) {
+        startReorder = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
-            var table = $("table tbody");
+            var table = $("#table-list tbody");
             var dataArray = {};
             var arrayItem = [];
             table.find('tr').each(function (i) {
@@ -706,6 +725,51 @@ window.app.QuestionCreate = (function ($) {
             dataArray.Items = arrayItem;
 
             $.ajax({
+                url: '/TruckFamilyQuestionManagement/GetProjectsInProductions',
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: JSON.stringify({
+                    QuestionIds: arrayItem.map(function (item) {
+                        return item.QuestionId
+                    })
+                })
+            }).done(function (response) {
+                message = response.message;
+                if (response) {
+                    if (response.success) {
+                        if (response.data.length == 0) {
+                            saveReorder(dataArray);
+                        } else {
+                            var projectListItem = "";
+                            for (var item in response.data) {
+                                projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
+                            }
+                            $("#projects-in-production").html('');
+                            $("#projects-in-production").append(projectListItem);
+
+                            projectInProductionModal.data("operation", "REORDER");
+                            projectInProductionModal.modal({ backdrop: 'static' });
+                        }
+                    } else {
+                        if (message.toLowerCase().indexOf("error") != -1) {
+                            errorBox(message);
+                        } else {
+                            $('#loadingDiv').hide();
+                            warningBox(message);
+                        }
+                    }
+                }
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                //notification(message, error);
+                errorBox(message);
+                return false;
+            });            
+        },
+
+        saveReorder = function (dataArray) {
+            $.ajax({
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/UpdateOrder?questionSetId=' + $('#TruckFamilyQualityModuleQuestionSetId').val(),
                 contentType: "application/json; charset=utf-8",
@@ -717,6 +781,7 @@ window.app.QuestionCreate = (function ($) {
                 message = response.message;
                 console.log(response);
                 if (response.success) {
+                    projectInProductionModal.modal('hide');
                     notification(message, "success");
 
                 } else {
@@ -734,13 +799,13 @@ window.app.QuestionCreate = (function ($) {
                 notification(message, "error");
                 return false;
             });
-        },
+        }
 
-        errorBox = function (message) {
-            $('#error-box .mb-content').empty();
-            $('#error-box .mb-content').html(message);
-            $('#error-box').addClass('open');
-        },
+    errorBox = function (message) {
+        $('#error-box .mb-content').empty();
+        $('#error-box .mb-content').html(message);
+        $('#error-box').addClass('open');
+    },
         successBox = function (message) {
             $('#success-box .mb-content').empty();
             $('#success-box .mb-content').html(message);

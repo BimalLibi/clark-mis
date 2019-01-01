@@ -852,11 +852,14 @@ namespace Service.Pattern.Service
             var projectSheets = new List<ProjectSheet>();
             foreach(var item in result)
             {
-                projectSheets.Add(new ProjectSheet()
+                if (!projectSheets.Where(c => c.Id == item.Id).Any())
                 {
-                    ProjectNumber = item.ProjectNumber,
-                    Id = item.Id
-                });
+                    projectSheets.Add(new ProjectSheet()
+                    {
+                        ProjectNumber = item.ProjectNumber,
+                        Id = item.Id
+                    });
+                }
             }
 
             return projectSheets;
