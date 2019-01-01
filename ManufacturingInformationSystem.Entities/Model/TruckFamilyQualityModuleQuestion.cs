@@ -56,6 +56,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         [Required]
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
+
+        public virtual ICollection<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetails { get; set; }
+
         [NotMapped]
         public ObjectState ObjectState
         {

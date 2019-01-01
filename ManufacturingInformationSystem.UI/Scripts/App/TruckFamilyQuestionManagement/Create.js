@@ -168,6 +168,25 @@ window.app.QuestionCreate = (function ($) {
                 loadEditQuestionSection(questionId, questionSetId);
             })
 
+            $(document).on('click', '.btnDelete', function (e) {
+                e.preventDefault();
+                e.preventDefault();
+                var id = $(this).attr("data-Id");
+                var param = { id: id };
+                var message = '<p>Are you sure you want to delete this question?</p>';
+                warningBox(message, param);
+            })
+
+            $(document).on('click', '#warning-box .btn-Ok', function (e) {
+                e.preventDefault();
+                $('#warning-box').removeClass('open');
+                var obj = $(this).data('param');
+                var params = JSON.parse(obj)
+
+                fnDelete(params.id);
+                $(this).data('param', "");
+            });
+
             $(document).on('click', '.btnEdit', fnEdit);
             $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TruckFamilyQuestionSetManagement";
@@ -187,7 +206,29 @@ window.app.QuestionCreate = (function ($) {
                 renderAddMode();
             });
         },
+        fnDelete = function (id) {
+            $.ajax({
+                type: 'POST',
+                url: '/TruckFamilyQuestionManagement/Delete?Id=' + id,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (response) {
+                message = response.message;
 
+                if (response.success) {
+                    successBox(message);
+                    //refreshGrid();
+                } else {
+                    errorBox(message);
+                }
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                //notification(message, error);
+                errorBox(message);
+                return false;
+            });
+
+        },
         renderAddMode = function () {
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
             var url = "/TruckFamilyQuestionManagement/RenderAddMode?id=" + questionSetId;
@@ -225,13 +266,13 @@ window.app.QuestionCreate = (function ($) {
                 $('#QuestionType').trigger('change');
             });
         }
-        resetElements = function () {
-            $('#CreateQuestionForm')[0].reset();
-            $('#Category').select2("val", "");
-            $('#QuestionType').select2("val", "");
-            $('#Severity').select2("val", "");
-            $('#PicklistType').select2("val", "");
-        },
+    resetElements = function () {
+        $('#CreateQuestionForm')[0].reset();
+        $('#Category').select2("val", "");
+        $('#QuestionType').select2("val", "");
+        $('#Severity').select2("val", "");
+        $('#PicklistType').select2("val", "");
+    },
 
         fnReorder = function () {
             $('#questionTable').sortable({
@@ -274,8 +315,15 @@ window.app.QuestionCreate = (function ($) {
                         "bSortable": false,
                         "bSearchable": false,
                         "mRender": function (data, type, full) {
-                            return '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+                            var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
                                 + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+
+                            if (!full.HasBeenReferenced) {
+                                actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                            }
+
+                            return actionButton;
                         }
                     }
 
@@ -333,7 +381,7 @@ window.app.QuestionCreate = (function ($) {
                     "bSortable": false,
                     "aTargets": [2]
                 }];
-            } else if(rangeType == 'permodel') {
+            } else if (rangeType == 'permodel') {
                 aoColumnDefs = [{
                     "mData": 'TruckModel',
                     "bSearchable": false,
@@ -557,6 +605,17 @@ window.app.QuestionCreate = (function ($) {
                 notification(message, "error");
                 return false;
             });
+        },
+
+        errorBox = function (message) {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        },
+        successBox = function (message) {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
         },
 
         warningBox = function (message, param) {

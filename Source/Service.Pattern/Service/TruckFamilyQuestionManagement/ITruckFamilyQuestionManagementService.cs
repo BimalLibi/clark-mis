@@ -16,9 +16,6 @@ namespace Service.Pattern.Service
         IQueryable<QuestionType> GetAllQuestionType();
         IQueryable<QAQuestionCategory> GetAllQAQuestionCategory();
         IQueryable<QAQuestionSeverity> GetAllQAQuestionSeverity();
-        bool CheckBarCodeExist(string barCode, string barcodeNumber);
-        ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId);
-        //TruckFamilyQuestionSetDTO GetById(Guid Quality1Id, Guid Quality2Id);
         List<QAModuleDTO> GetFamilyModule(Guid id);
         TruckFamilyQualityModuleQuestion GetById(Guid id);
         ValidationDTO Edit(QuestionDTO entity);
@@ -27,6 +24,5 @@ namespace Service.Pattern.Service
         ValidationDTO Create(QuestionDTO entity);
         ValidationDTO Delete(Guid id);
         ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId);
-        bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
     }
 }

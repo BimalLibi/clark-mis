@@ -24,9 +24,7 @@ namespace Service.Pattern.Service
 
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
-
-        private readonly IStationRepository _stationRepository;
-
+        
         private readonly IQualityModuleRepository _qualityModuleRepository;
         private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
         private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
@@ -46,9 +44,6 @@ namespace Service.Pattern.Service
         public TruckFamilyQuestionManagementService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
-
-            IStationRepository stationRepository,
-
             IQualityModuleRepository qualityModuleRepository,
             ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository,
              ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
@@ -67,7 +62,6 @@ namespace Service.Pattern.Service
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
-            _stationRepository = stationRepository;
 
             _qualityModuleRepository = qualityModuleRepository;
             _truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
@@ -107,54 +101,7 @@ namespace Service.Pattern.Service
         {
             return _truckFamilyQuestionManagementRepository.TableAsNoTracking;
         }
-
-        public bool CheckBarCodeExist(string barCode, string barcodeNumber)
-        {
-            bool exist = false;
-            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).ToList();
-
-            if (query.Count > 0)
-            {
-                exist = true;
-            }
-
-            return exist;
-        }
-
-        public bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode)
-        {
-            try
-            {
-                var ok=true;
-                var _projectAssemblyLine = projectBarcode.Split('-')[0].ToLower();
-                var _station = stationBarcode.Split('-')[0].ToLower();
-
-               if(_projectAssemblyLine != _station){
-                   ok=false;
-               }
-
-               return ok;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
-        public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
-        {
-            //bool exist = false;
-            var result = new ValidationDTO();
-            result.Output = false;
-            var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
-            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b=>b.CreatedDate).FirstOrDefault();
-            if (query != null)
-            {
-                result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
-            }
-            return result;
-        }
-
+        
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();
@@ -790,14 +737,22 @@ namespace Service.Pattern.Service
             {
                 //var entity = _stationRepository.TableAsNoTracking;
 
-                _stationRepository.Delete(id);
+                var truckFamilyQualityModuleQuestionRanges =this._truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().Where(c => c.TruckFamilyQualityModuleQuestionId == id).ToList();
+
+                foreach(var truckFamilyQualityModuleQuestionRange in truckFamilyQualityModuleQuestionRanges)
+                {
+                    this._truckFamilyQualityModuleQuestionRangeRepository.Delete(truckFamilyQualityModuleQuestionRange);
+                }
+
+                this._truckFamilyQuestionManagementRepository.Delete(id);
                 ok.Output = _unitOfWork.Commit();
+                ok.Message = "Question deleted successfully.";
                 return ok;
             }
             catch (DbUpdateException ex)
             {
                 ok.Output = false;
-                ok.Message = "Cannot delete this station because of dependencies.";
+                ok.Message = "Cannot delete this question because of dependencies.";
                 return ok;
             }
             catch (Exception ex)

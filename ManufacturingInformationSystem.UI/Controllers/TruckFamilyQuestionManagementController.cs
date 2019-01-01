@@ -18,7 +18,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class TruckFamilyQuestionManagementController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;
-        private readonly IStationService _stationService;
         private readonly IProcessingStageService _processingStageService;
         private readonly IQAQuestionCategoryService _qaQuestionCategoryService;
         private readonly IQAQuestionSeverityService _qaQuestionSeverityService;
@@ -29,7 +28,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ITruckFamilyQualityModuleQuestionRangeService _truckFamilyQualityModuleQuestionRangeService;
         private readonly ITruckModelService _truckModelService;
         public TruckFamilyQuestionManagementController(IAuthenticationHelper authenticationHelper,
-            IStationService stationService,
             IQAQuestionCategoryService qaQuestionCategoryService,
             IQAQuestionSeverityService qaQuestionSeverityService,
             IQuestionTypeService questionTypeService,
@@ -41,7 +39,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProcessingStageService processingStageService)
         {
             _authenticationHelper = authenticationHelper;
-            _stationService = stationService;
             _processingStageService = processingStageService;
             _qaQuestionCategoryService = qaQuestionCategoryService;
             _qaQuestionSeverityService = qaQuestionSeverityService;
@@ -101,7 +98,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = filteredStation.Select(c => new
             {
                 Id=c.Id,
-                Question = c.Question
+                Question = c.Question,
+                HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any()
                 //Sequence=c.SequenceNumber
                 
             });
@@ -267,7 +265,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 PicklistTypeId = query.PicklistTypeId,
                 QuestionTypeId = query.QuestionTypeId,
                 QuestionIsActive = query.IsActive,
-                IsRangePerModel = query.IsRangePerModel
+                IsRangePerModel = query.IsRangePerModel,
+                HasBeenReferenced = query.ProjectSheetQualityModuleDetails.Any()
         });
         }
 
@@ -420,7 +419,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = _stationService.Delete(Id);
+                var result = this._truckFamilyQuestionManagementService.Delete(Id);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch(Exception ex)

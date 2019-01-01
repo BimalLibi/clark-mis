@@ -41,6 +41,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int  LowerLimit { get; set; }
         public Guid TruckModelId { get; set; }
         public List<QuestionRangeDTO> QuestionRanges { get; set; }
+        public bool HasBeenReferenced { get; set; }
     }
 
     public class QuestionRangeDTO
