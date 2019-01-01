@@ -218,6 +218,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "QAQuestionManagement")]
+        public ActionResult RenderAddMode(Guid id)
+        {
+            QuestionDTO obj = new QuestionDTO();
+            var familyModule = this._truckFamilyQuestionManagementService.GetFamilyModule(id).ToList();
+
+            string truckFamily = familyModule[0].TruckFamily.ToString().Trim();
+            var data = _truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).ToList();
+            ViewBag.truckModels = new SelectList(data, "Id", "Name");
+
+            ViewBag.QuestionSetId = id;
+            ViewBag.TruckFamilyName = familyModule[0].TruckFamily;
+            ViewBag.ModuleName = familyModule[0].ModuleName;
+            ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+
+            return View("subForm", obj);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Edit(Guid questionId, Guid questionSetId)
         {
             var query = this._truckFamilyQuestionManagementService.GetById(questionId);

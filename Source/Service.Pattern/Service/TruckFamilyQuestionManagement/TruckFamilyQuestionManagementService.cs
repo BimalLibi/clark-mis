@@ -708,8 +708,6 @@ namespace Service.Pattern.Service
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
                     model.Question = entity.Question;
-                    model.QuestionTypeId = entity.QuestionTypeId;
-                   // model.IsActive = entity.IsActive;
                     model.PicklistTypeId = entity.PicklistTypeId;
                     model.CategoryId = entity.CategoryId;
                     model.SeverityId = entity.SeverityId;

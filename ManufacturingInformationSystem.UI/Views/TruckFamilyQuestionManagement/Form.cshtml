@@ -1,5 +1,7 @@
-﻿ @model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
 @{
+    /**/
+
     Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
     //var isActive = "";
@@ -26,37 +28,27 @@
         <button class="btn btn-primary btnBack" style="float:right;margin-bottom:5px;">Back</button>
     </div>
 
-        <!--Questions Table-->
-        <div class="col-md-6 col-sm-12">
+    <!--Questions Table-->
+    <div class="col-md-6 col-sm-12">
         <div class="well">
             <div class="row">
                 <div class="col-sm-12 col-left">
-            <button class="btn btn-primary btn-reorder">Reorder</button>
-            <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
-                <thead>
-                    <tr>
-                        <th>Questions</th>
-                    </tr>
-                </thead>
-                <tbody id="questionTable"></tbody>
-            </table>
-            </div>
+                    <button class="btn btn-primary btn-reorder">Reorder</button>
+                    <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+                        <thead>
+                            <tr>
+                                <th>Questions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="questionTable"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
-        </div>
-        <div id="editNewPanel" class="col-md-6 col-sm-12">
-            <div class="well">
-        <button type="button" class="btn btn-success btnAdd btn-uniform ">
-            Add New Question
-        </button>
-<div class="row">
-                <div class="col-sm-12 col-right">
-            @{Html.RenderPartial("subForm", Model); }
-            </div>
-            </div>
-            </div>
-
-        </div>
+    </div>
+    <div id="editNewPanel" class="col-md-6 col-sm-12">
+        @{Html.RenderPartial("subForm", Model); }
+    </div>
 </div>
 
 @section scripts{
