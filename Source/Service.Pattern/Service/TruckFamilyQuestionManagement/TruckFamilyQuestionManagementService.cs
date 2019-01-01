@@ -545,36 +545,39 @@ namespace Service.Pattern.Service
                     tfQuestion.IsActive = entity.QuestionIsActive;
                     tfQuestion.IsRangePerModel = entity.IsRangePerModel;
 
-                    if (entity.QuestionRanges is null)
+                    if (tfQuestion.IsRangePerModel.HasValue)
                     {
-                        TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
-                        tfQuestionRange.Id = Guid.NewGuid();
-                        tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
-                        tfQuestionRange.LowerLimit = entity.LowerLimit;
-                        tfQuestionRange.UpperLimit = entity.UpperLimit;
-                        tfQuestionRange.IsActive = entity.IsAciveRange;
-                        tfQuestionRange.CreatedBy = loggedInUser;
-                        tfQuestionRange.CreatedDate = DateTime.Now;
-                        tfQuestionRange.ModifiedDate = DateTime.Now;
-                        tfQuestionRange.ModifiedBy = loggedInUser;
-                        _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestionRange);
-                    }
-                    else
-                    {
-                        foreach (var item in entity.QuestionRanges)
+                        if (entity.QuestionRanges is null)
                         {
                             TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
                             tfQuestionRange.Id = Guid.NewGuid();
                             tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
-                            tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
-                            tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
-                            tfQuestionRange.IsActive = item.IsActiveRange;
+                            tfQuestionRange.LowerLimit = entity.LowerLimit;
+                            tfQuestionRange.UpperLimit = entity.UpperLimit;
+                            tfQuestionRange.IsActive = true;
                             tfQuestionRange.CreatedBy = loggedInUser;
                             tfQuestionRange.CreatedDate = DateTime.Now;
                             tfQuestionRange.ModifiedDate = DateTime.Now;
                             tfQuestionRange.ModifiedBy = loggedInUser;
-                            tfQuestionRange.TruckModelId = item.TruckModelId;
                             _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestionRange);
+                        }
+                        else
+                        {
+                            foreach (var item in entity.QuestionRanges)
+                            {
+                                TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
+                                tfQuestionRange.Id = Guid.NewGuid();
+                                tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
+                                tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
+                                tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
+                                tfQuestionRange.IsActive = item.IsActiveRange;
+                                tfQuestionRange.CreatedBy = loggedInUser;
+                                tfQuestionRange.CreatedDate = DateTime.Now;
+                                tfQuestionRange.ModifiedDate = DateTime.Now;
+                                tfQuestionRange.ModifiedBy = loggedInUser;
+                                tfQuestionRange.TruckModelId = item.TruckModelId;
+                                _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestionRange);
+                            }
                         }
                     }
                                        

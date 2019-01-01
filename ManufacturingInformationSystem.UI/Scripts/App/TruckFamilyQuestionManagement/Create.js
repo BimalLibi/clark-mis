@@ -5,6 +5,10 @@ if (!window.app) {
     window.app = {};
 }
 window.app.QuestionCreate = (function ($) {
+    var PASS_FAIL_QUESTION_TYPE_ID = '697EAE3C-EFDE-4B9E-8CEA-311F173A1E9B'.toLowerCase();
+    var PASS_FAIL_WITH_PICKLIST_QUESTION_TYPE_ID = '697eae3c-efde-4b9e-8cea-391f177a1e9b';
+    var INPUT_VALUE_WITH_RANGE = '697eae3c-efde-4b9e-8cea-311f173a1e7b';
+
     var view = $('#table-list');
     var views = null;
     var onDocumentReady = function () {
@@ -41,6 +45,15 @@ window.app.QuestionCreate = (function ($) {
                 width: "100%"
             });
 
+            if ($('#TruckModel').hasClass("select2-hidden-accessible")) {
+                $('#TruckModel').select2('destroy');
+            }
+            $('#TruckModel').select2({
+                placeholder: "Select a TruckModel",
+                width: "100%"
+            });
+            
+
             if ($('#PicklistType').hasClass("select2-hidden-accessible")) {
                 $('#PicklistType').select2('destroy');
             }
@@ -53,15 +66,22 @@ window.app.QuestionCreate = (function ($) {
             $("#QuestionType").change(function (e) {
                 e.preventDefault();
                 var questionType = $(this).val();
-                if (questionType === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
+                if (questionType === PASS_FAIL_WITH_PICKLIST_QUESTION_TYPE_ID) {
                     $('#pickListRow').show();
                     $('#rangePerModelRow').hide();
-                } else if (questionType === '697eae3c-efde-4b9e-8cea-311f173a1e7b') {
+                    $('#questionRange').html('');
+                } else if (questionType === INPUT_VALUE_WITH_RANGE) {
                     $('#rangePerModelRow').show();
                     $('#pickListRow').hide();
+                    $('#RangeCheck :checkbox').trigger('change');
+                } else if (questionType === PASS_FAIL_QUESTION_TYPE_ID) {
+                    $('#pickListRow').hide();
+                    $('#rangePerModelRow').hide();
+                    $('#questionRange').html('');
                 } else {
                     $('#pickListRow').hide();
                     $('#rangePerModelRow').hide();
+                    $('#questionRange').html('');
                 }
             });
             $('#RangeCheck :checkbox').off('change');
@@ -168,7 +188,7 @@ window.app.QuestionCreate = (function ($) {
             }).done(function (response) {
                 $('#editNewPanel').html(response);
                 $.validator.unobtrusive.parse("#CreateQuestionForm");
-                initEvent();  
+                initEvent();
                 resetElements();
             })
         },
@@ -184,8 +204,11 @@ window.app.QuestionCreate = (function ($) {
                 $('#editNewPanel').html(response);
                 $.validator.unobtrusive.parse("#CreateQuestionForm");
                 views = $('#tableForAllModel');
-                refreshGrid1(questionId);
-                initEvent();  
+                if ($('#tableForAllModel').length != 0) {
+                    refreshRangeGrid(questionId, $('#tableForAllModel').attr('data-rangetype'));
+                }
+
+                initEvent();
                 $('#QuestionType').trigger('change');
             });
             //refreshGrid();
@@ -222,7 +245,7 @@ window.app.QuestionCreate = (function ($) {
                 "sPagination": false,
                 //"pagingType": "simple_numbers",
                 //"responsive": true,
-                "aoColumnDefs": [                    
+                "aoColumnDefs": [
                     //{
                     //    "mData": 'Sequence',
                     //    "bSearchable": false,
@@ -244,79 +267,6 @@ window.app.QuestionCreate = (function ($) {
                             return '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
                                 + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
                         }
-                    }
-
-                   
-                ],
-
-                "fnDrawCallback": function (oSettings) {
-                    $(oSettings.aoColumns[0].nTh).attr("class", "");
-
-                },
-                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                    $('.page-content').css('height', $('.page-container').height());
-                },
-                "oLanguage": {
-                    "sLengthMenu": "_MENU_ ",
-                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-                }
-                //"createdRow": function (row, data, index) {
-                //    var pageInfo = table.page.info();
-                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-                //}
-
-            });
-            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-            table.on('search.dt', function () {
-                var regex = /\<(.*?)/;
-                var searchValue = table.search();
-                if (regex.test(searchValue)) {
-                    $('.dataTables_filter input[type="search"]').val("");
-                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                    table.search("");
-                }
-            });
-           // tableStyles();
-        },
-
-        refreshGrid1 = function (questionId) {
-            var table = views.DataTable({
-                "orderSequence": ["desc"],
-                "bProcessing": false,
-                "bPaginate": false,
-                "bAutoWidth": false,
-                "searching": false,
-                "destroy": true,
-                "bServerSide": true,
-                "scrollX": true,
-                "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllRange?questionId=" + questionId,
-                "sPagination": false,
-                //"pagingType": "simple_numbers",
-                //"responsive": true,
-                "aoColumnDefs": [
-                    {
-                        "mData": 'TruckModel',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [0]
-                    },
-                    {
-                        "mData": 'LowerLimit',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [1]
-                    },
-                    {
-                        "mData": 'UpperLimit',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [2]
-                    },
-                    {
-                        "mData": 'IsActive',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [3]
                     }
 
 
@@ -351,7 +301,101 @@ window.app.QuestionCreate = (function ($) {
             });
             // tableStyles();
         },
-        
+
+        refreshRangeGrid = function (questionId, rangeType) {
+            var aoColumnDefs = [];
+            if (rangeType == 'allmodel') {
+                aoColumnDefs = [{
+                    "mData": 'LowerLimit',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [0]
+                },
+                {
+                    "mData": 'UpperLimit',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'IsActive',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [2]
+                }];
+            } else if(rangeType == 'permodel') {
+                aoColumnDefs = [{
+                    "mData": 'TruckModel',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [0]
+                },
+                {
+                    "mData": 'LowerLimit',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'UpperLimit',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [2]
+                },
+                {
+                    "mData": 'IsActive',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [3]
+                }];
+            }
+            var table = views.DataTable({
+                "orderSequence": ["desc"],
+                "bProcessing": false,
+                "bPaginate": false,
+                "bAutoWidth": false,
+                "searching": false,
+                "destroy": true,
+                "bServerSide": true,
+                "scrollX": true,
+                "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllRange?questionId=" + questionId,
+                "sPagination": false,
+                //"pagingType": "simple_numbers",
+                //"responsive": true,
+                "aoColumnDefs": aoColumnDefs,
+
+                "fnDrawCallback": function (oSettings) {
+                    $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+                },
+                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                    $('.page-content').css('height', $('.page-container').height());
+                },
+                "oLanguage": {
+                    "sLengthMenu": "_MENU_ ",
+                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+                }
+                //"createdRow": function (row, data, index) {
+                //    var pageInfo = table.page.info();
+                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+                //}
+
+            });
+            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+            table.on('search.dt', function () {
+                var regex = /\<(.*?)/;
+                var searchValue = table.search();
+                if (regex.test(searchValue)) {
+                    $('.dataTables_filter input[type="search"]').val("");
+                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                    table.search("");
+                }
+            });
+            // tableStyles();
+
+            $('body').css('height', 'auto');
+        },
+
         fnSave = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
@@ -362,10 +406,16 @@ window.app.QuestionCreate = (function ($) {
             }
             var isActive = $('#active').prop('checked');
             $('#QuestionIsActive').val(isActive);
-            var forAllModel = $('#isAllModelRangeActive').prop('checked');
-            $('#IsAciveRange').val(forAllModel);
-            var perModel = $('#isRangePerModelactive').prop('checked');
-            $('#IsActiveRange').val(perModel);
+
+            var questionType = $("#QuestionType").val();
+
+            if (questionType == INPUT_VALUE_WITH_RANGE) {
+                var isRangePerModelActive = $('#isRangePerModelactive').prop('checked');
+                $('#IsRangePerModel').val(isRangePerModelActive);
+            } else {
+                $('#IsRangePerModel').val('');
+            }
+
             $.ajax({
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/Save',
@@ -401,7 +451,7 @@ window.app.QuestionCreate = (function ($) {
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/AddRangeForAllModel',
                 data: form.serialize()
-                
+
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
@@ -418,8 +468,8 @@ window.app.QuestionCreate = (function ($) {
                 var message = "Error occurred. Query cannot be processed.";
                 errorBox(message);
                 return false;
-                });
-           
+            });
+
         },
 
         savePerModel = function (e) {
@@ -464,7 +514,7 @@ window.app.QuestionCreate = (function ($) {
             table.find('tr').each(function (i) {
                 var $tds = $(this).find('td'),
                     question = $tds.eq(0).text();
-                arrayItem.push({ Question: question }); 
+                arrayItem.push({ Question: question });
             });
             dataArray.Items = arrayItem;
 
@@ -472,7 +522,7 @@ window.app.QuestionCreate = (function ($) {
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/UpdateOrder?questionSetId=' + $('#TruckFamilyQualityModuleQuestionSetId').val(),
                 contentType: "application/json; charset=utf-8",
-                data: JSON.stringify({ model: dataArray}),
+                data: JSON.stringify({ model: dataArray }),
                 dataType: "json"
 
             }).done(function (response) {
@@ -509,27 +559,27 @@ window.app.QuestionCreate = (function ($) {
         };
 
 
-        notification = function (message, type) {
-            if (type.toLowerCase() == "error") {
-                $('#error-box .mb-content').empty();
-                $('#error-box .mb-content').html(message);
-                $('#error-box').addClass('open');
-            } else if (type.toLowerCase() == "success") {
-                $('#success-box .mb-content').empty();
-                $('#success-box .mb-content').html(message);
-                $('#success-box').addClass('open');
-            } else if (type.toLowerCase() == "warning") {
-                $('#warning-box-2 .mb-content').empty();
-                $('#warning-box-2 .mb-content').html(message);
-                $('#warning-box-2').addClass('open');
-            } else if (type.toLowerCase() == "addsuccess") {
-                $('#addsuccess-box .mb-content').empty();
-                $('#addsuccess-box .mb-content').html(message);
-                $('#addsuccess-box').addClass('open');
+    notification = function (message, type) {
+        if (type.toLowerCase() == "error") {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        } else if (type.toLowerCase() == "success") {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        } else if (type.toLowerCase() == "warning") {
+            $('#warning-box-2 .mb-content').empty();
+            $('#warning-box-2 .mb-content').html(message);
+            $('#warning-box-2').addClass('open');
+        } else if (type.toLowerCase() == "addsuccess") {
+            $('#addsuccess-box .mb-content').empty();
+            $('#addsuccess-box .mb-content').html(message);
+            $('#addsuccess-box').addClass('open');
 
-                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-            }
-        };
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        }
+    };
     return {
         onDocumentReady: onDocumentReady,
     };

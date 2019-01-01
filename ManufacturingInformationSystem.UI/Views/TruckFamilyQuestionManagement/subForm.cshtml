@@ -136,7 +136,7 @@
                 {
                     Html.RenderPartial("perModelRange", Model);
                 }
-                else
+                else if(Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
                 {
                     Html.RenderPartial("allModelRange", Model);
                 }

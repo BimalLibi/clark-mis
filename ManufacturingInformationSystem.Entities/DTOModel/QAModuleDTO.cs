@@ -39,14 +39,13 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool? IsRangePerModel { get; set; }
         public int UpperLimit { get; set; }
         public int  LowerLimit { get; set; }
-        public bool IsAciveRange { get; set; }
         public Guid TruckModelId { get; set; }
         public List<QuestionRangeDTO> QuestionRanges { get; set; }
     }
 
     public class QuestionRangeDTO
     {
-        public Guid TruckModelId { get; set; }
+        public Guid? TruckModelId { get; set; }
         public string ModelName { get; set; }
         public bool IsActiveRange { get; set; }
         public int UpperLimit { get; set; }

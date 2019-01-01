@@ -111,13 +111,11 @@ namespace Service.Pattern.Service
         {
            
             var range = from question in _truckFamilyQualityModuleQuestionRangeRepository.Queryable()
-                        join truckModel in _truckModelRepository.Queryable()
-                        on question.TruckModelId equals truckModel.Id
                         where question.TruckFamilyQualityModuleQuestionId == questionId
                         select new QuestionRangeDTO
                         {
-                            TruckModelId = truckModel.Id,
-                            ModelName = truckModel.Name,
+                            TruckModelId = question.TruckModel != null ? question.TruckModel.Id : (Guid?)null,
+                            ModelName = question.TruckModel != null ? question.TruckModel.Name : null,
                             UpperLimit = question.UpperLimit,
                             LowerLimit = question.LowerLimit,
                             IsActiveRange = question.IsActive
@@ -569,7 +567,7 @@ namespace Service.Pattern.Service
                         tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
                         tfQuestionRange.LowerLimit = entity.LowerLimit;
                         tfQuestionRange.UpperLimit = entity.UpperLimit;
-                        tfQuestionRange.IsActive = entity.IsAciveRange;
+                        tfQuestionRange.IsActive = true;
                         tfQuestionRange.CreatedBy = loggedInUser;
                         tfQuestionRange.CreatedDate = DateTime.Now;
                         tfQuestionRange.ModifiedDate = DateTime.Now;
@@ -585,7 +583,7 @@ namespace Service.Pattern.Service
                             tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
                             tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
                             tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
-                            tfQuestionRange.IsActive = item.IsActiveRange;
+                            tfQuestionRange.IsActive = true;
                             tfQuestionRange.CreatedBy = loggedInUser;
                             tfQuestionRange.CreatedDate = DateTime.Now;
                             tfQuestionRange.ModifiedDate = DateTime.Now;

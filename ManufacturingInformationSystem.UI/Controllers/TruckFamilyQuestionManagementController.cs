@@ -160,7 +160,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 UpperLimit=c.UpperLimit,
                 LowerLimit=c.LowerLimit,
                 IsActive=c.IsActiveRange               
-            });
+            }).ToList();
             return Json(new
             {
                 param.sEcho,
