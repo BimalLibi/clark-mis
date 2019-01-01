@@ -25,9 +25,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid QualityModuleId { get; set; }
         public virtual QualityModule QualityModule { get; set; }
 
-        [StringLength(100)]
-        public string FinalApprovalDoneBy { get; set; }
-        public DateTime FinalApprovalDoneDateTime { get; set; }
+        [ForeignKey("FinalApprovalDoneByUser")]
+        public Guid? FinalApprovalDoneBy { get; set; }
+        public ApplicationUser FinalApprovalDoneByUser { get; set; }
+        public DateTime? FinalApprovalDoneDateTime { get; set; }
 
 
         [ForeignKey("CreatedByUser")]

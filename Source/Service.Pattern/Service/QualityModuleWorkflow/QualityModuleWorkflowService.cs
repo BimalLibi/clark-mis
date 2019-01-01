@@ -223,7 +223,8 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be skipped if the question has not been answered
-            if (projectSheetQualityModuleDetail.IsSkipped)
+
+            if (projectSheetQualityModuleDetail.IsSkipped.HasValue && projectSheetQualityModuleDetail.IsSkipped.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -275,7 +276,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be marked as in repair if the question has been answered as failed
-            if(!projectSheetQualityModuleDetail.HadIssue)
+            if(!projectSheetQualityModuleDetail.HadIssue.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -285,7 +286,7 @@ namespace Service.Pattern.Service
             }
 
             // Question cannot be marked as in repair if the question has been fixed
-            if (projectSheetQualityModuleDetail.IsFixed)
+            if (projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsSkipped.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -295,7 +296,7 @@ namespace Service.Pattern.Service
             }
 
             // Question cannot be marked as in repair if the question has been verified
-            if (projectSheetQualityModuleDetail.IsVerified)
+            if (projectSheetQualityModuleDetail.IsVerified.HasValue && projectSheetQualityModuleDetail.IsVerified.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -333,7 +334,7 @@ namespace Service.Pattern.Service
             // TODO: Question can be marked as fixed if the question is marked as in repair
 
             // Question cannot be marked as fixed if the question is already marked as fixed
-            if(projectSheetQualityModuleDetail.IsFixed)
+            if(projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsFixed.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -351,7 +352,9 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
                         
             // TODO: Question can be marked as not fixed if the question is marked as fixed
-            if (!projectSheetQualityModuleDetail.IsFixed)
+            if (!projectSheetQualityModuleDetail.IsFixed.HasValue 
+                || !projectSheetQualityModuleDetail.IsFixed.Value
+                )
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -361,7 +364,7 @@ namespace Service.Pattern.Service
             }
 
             // TODO: Question cannot be marked as not fixed if the question is verified
-            if (projectSheetQualityModuleDetail.IsVerified)
+            if (projectSheetQualityModuleDetail.IsVerified.HasValue && projectSheetQualityModuleDetail.IsVerified.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -395,7 +398,9 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be marked as verified if the question is marked as fixed
-            if (!projectSheetQualityModuleDetail.IsFixed)
+            if (!projectSheetQualityModuleDetail.IsFixed.HasValue 
+                && !projectSheetQualityModuleDetail.IsFixed.Value
+                )
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -405,7 +410,7 @@ namespace Service.Pattern.Service
             }
 
             // Question cannot be marked as verified if the question is already marked as verified
-            if (projectSheetQualityModuleDetail.IsVerified)
+            if (projectSheetQualityModuleDetail.IsVerified.HasValue && projectSheetQualityModuleDetail.IsVerified.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -440,7 +445,7 @@ namespace Service.Pattern.Service
         public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId)
         {
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
-            projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID.ToString(); // need to modify after changing data type
+            projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID; // need to modify after changing data type
             projectSheetQualityModule.FinalApprovalDoneDateTime = DateTime.Now;
             projectSheetQualityModule.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModule.ModifiedDate = DateTime.Now;

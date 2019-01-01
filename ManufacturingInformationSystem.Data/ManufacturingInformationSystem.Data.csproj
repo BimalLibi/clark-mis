@@ -262,6 +262,10 @@
     <Compile Include="Migrations\201812241944358_questionRange_truckmodelIdNullable.Designer.cs">
       <DependentUpon>201812241944358_questionRange_truckmodelIdNullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901011328422_ProjectSheetQualityModuleDetailNullableFields.cs" />
+    <Compile Include="Migrations\201901011328422_ProjectSheetQualityModuleDetailNullableFields.Designer.cs">
+      <DependentUpon>201901011328422_ProjectSheetQualityModuleDetailNullableFields.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -437,6 +441,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201812241944358_questionRange_truckmodelIdNullable.resx">
       <DependentUpon>201812241944358_questionRange_truckmodelIdNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901011328422_ProjectSheetQualityModuleDetailNullableFields.resx">
+      <DependentUpon>201901011328422_ProjectSheetQualityModuleDetailNullableFields.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

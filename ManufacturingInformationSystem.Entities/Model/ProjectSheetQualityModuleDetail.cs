@@ -21,12 +21,12 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid ProjectSheetQualityModuleId { get; set; }
         public virtual ProjectSheetQualityModule ProjectSheetQualityModule { get; set; }
 
-       [ForeignKey("TruckFamilyQualityModuleQuestion")]
+        [ForeignKey("TruckFamilyQualityModuleQuestion")]
         [Required]
         public Guid TruckFamilyQualityModuleQuestionId { get; set; }
         public virtual TruckFamilyQualityModuleQuestion TruckFamilyQualityModuleQuestion { get; set; }
         [ForeignKey("QualityCheckResult")]
-        public Guid QualityCheckResultId { get; set; }
+        public Guid? QualityCheckResultId { get; set; }
         public virtual QualityCheckResult QualityCheckResult { get; set; }
         [Required]
         public int SequenceNumber { get; set; }
@@ -38,29 +38,34 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string Comment { get; set; }
 
         [ForeignKey("QualityInspector")]
-        public Guid QualityInspectorId { get; set; }
+        public Guid? QualityInspectorId { get; set; }
         public virtual ApplicationUser QualityInspector { get; set; }
-        public DateTime InspectedDateTime { get; set; }
+        public DateTime? InspectedDateTime { get; set; }
         [ForeignKey("QualityRepairPerson")]
-        public Guid QualityRepairPersonId { get; set; }
+        public Guid? QualityRepairPersonId { get; set; }
         public virtual ApplicationUser QualityRepairPerson { get; set; }
-        public DateTime RepairPersonAssignedDateTime { get; set; }
-        public int InputValue { get; set; }
-        public int FailedValue { get; set; }
+        public DateTime? RepairPersonAssignedDateTime { get; set; }
 
-        public bool HadIssue { get; set; }
-        public bool IsSkipped { get; set; }
-        public bool IsFixed { get; set; }
-        public DateTime FixedDateTime { get; set; }
-        public string AdjustmentRootCauseId { get; set; }
-        public bool IsVerified { get; set; }
+
+        public decimal? InputValue { get; set; }
+        public decimal? FailedValue { get; set; }
+
+        public bool? HadIssue { get; set; }
+        public bool? IsSkipped { get; set; }
+        public bool? IsFixed { get; set; }
+        public DateTime? FixedDateTime { get; set; }
+        [ForeignKey("AdjustmentRootCause")]
+        public Guid? AdjustmentRootCauseId { get; set; }
+        public virtual AdjustmentRootCause AdjustmentRootCause { get; set; }
+
+        public bool? IsVerified { get; set; }
 
         [ForeignKey("VerifiedBy")]
         public Guid VerifiedById { get; set; }
         public virtual ApplicationUser VerifiedBy { get; set; }
-        public DateTime VerifiedDateTime { get; set; }
-       
-                
+        public DateTime? VerifiedDateTime { get; set; }
+
+
         [ForeignKey("CreatedByUser")]
         [Required]
         public Guid CreatedBy { get; set; }
