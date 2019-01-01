@@ -193,7 +193,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                 if(continueWithAnotherOperation)
                 {
-                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds); 
+                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds);
+                    result.Output = result.Output && applyQuestionChangeToProjectsResult.Output;
+                    if(applyQuestionChangeToProjectsResult.Output)
+                    {
+                        result.Message += " " + applyQuestionChangeToProjectsResult.Message;
+                    } else
+                    {
+                        result.Message = applyQuestionChangeToProjectsResult.Message;
+                    }
                 }
 
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
