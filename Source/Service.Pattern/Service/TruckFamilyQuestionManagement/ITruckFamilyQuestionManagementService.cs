@@ -23,6 +23,10 @@ namespace Service.Pattern.Service
         ValidationDTO CreateRangePerModel(QuestionDTO entity);
         ValidationDTO Create(QuestionDTO entity);
         ValidationDTO Delete(Guid id);
-        ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId);
+        ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId, bool continueWithAnotherOperation = false);
+
+        ValidationDTO ChangeQuestionStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false);
+        ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds);
+        List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds);
     }
 }

@@ -20,7 +20,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     }
     public class QAQuestionDTO
     {
-        public string Question { get; set; }
+        public Guid QuestionId { get; set; }
     }
 
     public class QuestionDTO

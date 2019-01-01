@@ -470,34 +470,6 @@ namespace Service.Pattern.Service
 
             _projectSheetStationScanSnapShotRepo.Insert(entity);
         }
-                      
-        public ValidationDTO EditReorder(QAQuestionListDTO entity,Guid questionSetId)
-        {
-            var result = new ValidationDTO();
-            try
-            {             
-                var questions = entity.Items.Select(x => x.Question).ToList();
-                int count = 1;
-                foreach (var question in questions)
-                {                    
-                    var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Question == question).FirstOrDefault();
-                    model.SequenceNumber = count;
-                    _truckFamilyQuestionManagementRepository.Update(model);
-                    count++;
-                }
-
-                result.Output = _unitOfWork.Commit();
-                result.Message = "Reordering of Question Successfully Updated";
-                return result;
-
-            }
-            catch (Exception ex)
-            {
-                result.Output = false;
-                result.Message = ex.Message;
-                return result;
-            }
-        }
 
         public List<QAModuleDTO> GetFamilyModule(Guid Id)
         {

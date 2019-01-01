@@ -24,7 +24,6 @@ namespace Service.Pattern.Service
         ValidationDTO Edit(QuestionDTO entity);
         ValidationDTO Create(QuestionDTO entity);
         ValidationDTO Delete(Guid id);
-        ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId);
         bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
     }
 }

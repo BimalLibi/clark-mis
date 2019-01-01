@@ -15,6 +15,7 @@ using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using Newtonsoft.Json;
+using Service.Pattern.Utilities;
 
 namespace Service.Pattern.Service
 {
@@ -39,6 +40,7 @@ namespace Service.Pattern.Service
         private readonly IQAQuestionSeverityRepository _qaQuestionSeverityRepository;
         private readonly IQuestionTypeRepository _questionTypeRepository;
         private readonly ITruckFamilyQualityModuleQuestionRangeRepository _truckFamilyQualityModuleQuestionRangeRepository;
+        private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
 
 
         public TruckFamilyQuestionManagementService(
@@ -57,7 +59,8 @@ namespace Service.Pattern.Service
             IQAQuestionCategoryRepository qaQuestionCategoryRepository,
            IQAQuestionSeverityRepository qaQuestionSeverityRepository,
            IQuestionTypeRepository questionTypeRepository,
-            ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository
+            ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository,
+            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -77,6 +80,7 @@ namespace Service.Pattern.Service
             this._qaQuestionSeverityRepository = qaQuestionSeverityRepository;
             this._questionTypeRepository = questionTypeRepository;
             _truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
+            this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
         }
 
         #endregion
@@ -403,22 +407,27 @@ namespace Service.Pattern.Service
             _projectSheetStationScanSnapShotRepo.Insert(entity);
         }
                       
-        public ValidationDTO EditReorder(QAQuestionListDTO entity,Guid questionSetId)
+        public ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId, bool continueWithAnotherOperation = false)
         {
             var result = new ValidationDTO();
             try
             {             
-                var questions = entity.Items.Select(x => x.Question).ToList();
+                var questions = entity.Items.Select(x => x.QuestionId).ToList();
                 int count = 1;
                 foreach (var question in questions)
                 {                    
-                    var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Question == question).FirstOrDefault();
+                    var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Id == question).FirstOrDefault();
                     model.SequenceNumber = count;
                     _truckFamilyQuestionManagementRepository.Update(model);
                     count++;
                 }
 
-                result.Output = _unitOfWork.Commit();
+                if(!continueWithAnotherOperation)
+                {
+                    _unitOfWork.Commit();
+                }
+
+                result.Output = true; 
                 result.Message = "Reordering of Question Successfully Updated";
                 return result;
 
@@ -761,6 +770,96 @@ namespace Service.Pattern.Service
                 ok.Message = ex.Message;
                 return ok;
             }
+        }
+
+        public ValidationDTO ChangeQuestionStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false)
+        {
+            var ok = new ValidationDTO();
+            try
+            {
+                var truckFamilyQuestionManagement = this._truckFamilyQuestionManagementRepository.GetAllQueryable().Where(c => c.Id == truckFamilyQualityModuleQuestionId).First();
+                truckFamilyQuestionManagement.IsActive = !truckFamilyQuestionManagement.IsActive;
+                truckFamilyQuestionManagement.ModifiedDate = DateTime.Now;
+                truckFamilyQuestionManagement.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+
+                this._truckFamilyQuestionManagementRepository.Update(truckFamilyQuestionManagement);
+                if (!continueWithAnotherOperation)
+                {
+                    this._unitOfWork.Commit();
+                }
+                ok.Output = true;
+                ok.Message = "Question status changed successfully.";
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = "Cannot modify this question because of error.";
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = ex.Message;
+                return ok;
+            }
+
+        }
+
+        public ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        {
+            var ok = new ValidationDTO();
+            try
+            {
+                this._unitOfWork.Commit();
+
+                ok.Output = true;
+                ok.Message = "Current question set applied successfully.";
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = "Cannot apply question set because of error.";
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = ex.Message;
+                return ok;
+            }
+        }
+
+        public List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds)
+        {
+            var result = this._projectSheetQualityModuleDetailRepository
+                .GetAllQueryable()
+                .Where(c => 
+                    truckFamilyQualityModuleQuestionIds.Contains(c.TruckFamilyQualityModuleQuestionId)
+                    //&&
+                    //c.ProjectSheetQualityModule.FinalApprovalDoneBy == ""
+                    )
+                .Select(c => new 
+                {
+                    ProjectNumber = c.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
+                    Id = c.ProjectSheetQualityModule.ProjectSheet.Id
+                }).ToList();
+            var projectSheets = new List<ProjectSheet>();
+            foreach(var item in result)
+            {
+                projectSheets.Add(new ProjectSheet()
+                {
+                    ProjectNumber = item.ProjectNumber,
+                    Id = item.Id
+                });
+            }
+
+            return projectSheets;
         }
 
         #endregion

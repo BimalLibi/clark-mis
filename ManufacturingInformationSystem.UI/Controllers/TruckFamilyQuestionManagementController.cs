@@ -172,7 +172,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // [HttpPost]
         [AcceptVerbs(HttpVerbs.Post)]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult UpdateOrder(QAQuestionListDTO model, Guid questionSetId)
+        public JsonResult UpdateOrder(QAQuestionListDTO model, Guid questionSetId, List<Guid> ProjectSheetIds)
         {
             var result = new ValidationDTO();
             if (!ModelState.IsValid)
@@ -180,10 +180,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 result.Message = "Empty Records cannot be reordered.";
                 return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
+
             try
             {
+                if(ProjectSheetIds == null)
+                {
+                    ProjectSheetIds = new List<Guid>();
+                }
 
-                result = _truckFamilyQuestionManagementService.EditReorder(model,questionSetId);
+                bool continueWithAnotherOperation = ProjectSheetIds.Any();
+                result = _truckFamilyQuestionManagementService.EditReorder(model, questionSetId, continueWithAnotherOperation);
+
+                if(continueWithAnotherOperation)
+                {
+                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds); 
+                }
+
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -413,7 +425,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
-
+                
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Delete(Guid Id)
         {
@@ -428,13 +440,61 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult ChangeStatus(Guid Id, List<Guid> ProjectSheetIds)
+        {
+            try
+            {
+                if(ProjectSheetIds == null)
+                {
+                    ProjectSheetIds = new List<Guid>();
+                }
+                var continueWithAnotherOperation = ProjectSheetIds.Any();
+                var changeStatusResult = this._truckFamilyQuestionManagementService.ChangeQuestionStatus(Id, continueWithAnotherOperation);
+                ValidationDTO result = new ValidationDTO();
+                result.Output = true;
+                result.Message = "";
+                if(continueWithAnotherOperation)
+                {
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { Id }).ToList(), ProjectSheetIds);
+                }
+                return Json(new
+                {
+                    success = result.Output && changeStatusResult.Output, message = (changeStatusResult.Output ? changeStatusResult.Message : "") + "\n" + result.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult GetProjectsInProductions(List<Guid> QuestionIds)
+        {
+            try
+            {
+                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsOnProduction(QuestionIds);
+                return Json(new
+                {
+                    success = true,
+                    data = projectSheets
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
         //[HttpGet]
         //[CustomAuthorize(Module = "QAQuestionManagement")]
         //public ActionResult LoadGrid()
         //{
 
         //    return View("allModelRangeEdit");
-            
+
         //}
 
 
