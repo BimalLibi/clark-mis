@@ -49,8 +49,9 @@ window.app.QuestionCreate = (function ($) {
                 width: "100%"
             });
 
-            $("#QuestionType").off('change');
-            $("#QuestionType").on('change', function () {
+            //$("#QuestionType").off('change');
+            $("#QuestionType").change(function (e) {
+                e.preventDefault();
                 var questionType = $(this).val();
                 if (questionType === '697eae3c-efde-4b9e-8cea-391f177a1e9b') {
                     $('#pickListRow').show();

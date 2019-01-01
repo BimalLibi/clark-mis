@@ -86,7 +86,7 @@
                     <div class="col-md-12">
                         <label>Question Type<span class="text-danger">*</span></label>
                         <div class="btn-group bootstrap-select form-control">
-                            @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Question Type--", new { @class = "dropdown-toggle", @id = "QuestionType", disabled = "true" })
+                            @Html.DropDownListFor(q => q.QuestionTypeId, _questionType, "--Select Question Type--", new { @class = "dropdown-toggle", @id = "QuestionType", disabled = "disabled" })
                             @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
                         </div>
                     </div>
