@@ -8,6 +8,7 @@ window.app.QuestionCreate = (function ($) {
     var PASS_FAIL_QUESTION_TYPE_ID = '697EAE3C-EFDE-4B9E-8CEA-311F173A1E9B'.toLowerCase();
     var PASS_FAIL_WITH_PICKLIST_QUESTION_TYPE_ID = '697eae3c-efde-4b9e-8cea-391f177a1e9b';
     var INPUT_VALUE_WITH_RANGE = '697eae3c-efde-4b9e-8cea-311f173a1e7b';
+    var PASS_FAIL_WITH_INPUTBOX = '697eae3c-efde-4b9e-8cea-391f177a1e9a';
 
     var view = $('#table-list');
     var views = null;
@@ -52,7 +53,7 @@ window.app.QuestionCreate = (function ($) {
                 placeholder: "Select a TruckModel",
                 width: "100%"
             });
-            
+
 
             if ($('#PicklistType').hasClass("select2-hidden-accessible")) {
                 $('#PicklistType').select2('destroy');
@@ -74,7 +75,7 @@ window.app.QuestionCreate = (function ($) {
                     $('#rangePerModelRow').show();
                     $('#pickListRow').hide();
                     $('#RangeCheck :checkbox').trigger('change');
-                } else if (questionType === PASS_FAIL_QUESTION_TYPE_ID) {
+                } else if (questionType === PASS_FAIL_QUESTION_TYPE_ID || questionType === PASS_FAIL_WITH_INPUTBOX) {
                     $('#pickListRow').hide();
                     $('#rangePerModelRow').hide();
                     $('#questionRange').html('');
@@ -157,9 +158,16 @@ window.app.QuestionCreate = (function ($) {
             $(document).on('click', '.btn-submit', fnSave);
             $(document).on('click', '.btn_RangeForAllModel', saveForAllModel);
             $(document).on('click', '.btn_RangePerModel', savePerModel);
-            $(document).on('click', '.btnCancel', function () {
+            $(document).on('click', '.btnCancel', function (e) {
                 resetElements();
             });
+            $(document).on('click', '.btnCancelEdit', function (e) {
+                e.preventDefault();
+                var questionId = $("#editQuestionId").val();
+                var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
+                loadEditQuestionSection(questionId, questionSetId);
+            })
+
             $(document).on('click', '.btnEdit', fnEdit);
             $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TruckFamilyQuestionSetManagement";
@@ -197,6 +205,11 @@ window.app.QuestionCreate = (function ($) {
             e.preventDefault();
             var questionId = $(this).attr('data-Id');
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
+            loadEditQuestionSection(questionId, questionSetId);
+            //refreshGrid();
+
+        },
+        loadEditQuestionSection = function (questionId, questionSetId) {
             var url = "/TruckFamilyQuestionManagement/Edit?questionId=" + questionId + "&questionSetId=" + questionSetId;
             $.ajax({
                 url: url
@@ -211,10 +224,7 @@ window.app.QuestionCreate = (function ($) {
                 initEvent();
                 $('#QuestionType').trigger('change');
             });
-            //refreshGrid();
-
-        },
-
+        }
         resetElements = function () {
             $('#CreateQuestionForm')[0].reset();
             $('#Category').select2("val", "");
