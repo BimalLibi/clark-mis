@@ -36,6 +36,13 @@ namespace ManufacturingInformationSystem.Data
             modelBuilder.Entity<ApplicationUserRole>().ToTable("ApplicationUserRole");
             modelBuilder.Entity<ApplicationUserLogin>().ToTable("ApplicationUserLogin");
             modelBuilder.Entity<ApplicationUserClaim>().ToTable("ApplicationUserClaim");
+
+            modelBuilder.Entity<ProjectSheetQualityModuleDetail>()
+                .Property(p => p.InputValue)
+                .HasPrecision(20, 4);
+            modelBuilder.Entity<ProjectSheetQualityModuleDetail>()
+                .Property(p => p.FailedValue)
+                .HasPrecision(20, 4);
         }
 
         public static ApplicationDBContext Create()

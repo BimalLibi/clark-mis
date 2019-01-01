@@ -266,6 +266,10 @@
     <Compile Include="Migrations\201901011328422_ProjectSheetQualityModuleDetailNullableFields.Designer.cs">
       <DependentUpon>201901011328422_ProjectSheetQualityModuleDetailNullableFields.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.cs" />
+    <Compile Include="Migrations\201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.Designer.cs">
+      <DependentUpon>201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -444,6 +448,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901011328422_ProjectSheetQualityModuleDetailNullableFields.resx">
       <DependentUpon>201901011328422_ProjectSheetQualityModuleDetailNullableFields.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.resx">
+      <DependentUpon>201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
