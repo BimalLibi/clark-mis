@@ -145,6 +145,12 @@ window.app.QuestionCreate = (function ($) {
             });
             $(document).on('click', '.btn-reorder', saveReorder);
 
+            $(document).off('click', '.btnAdd');
+            $(document).on('click', '.btnAdd', function (e) {
+                e.preventDefault();
+                renderAddMode();
+            })
+
             $("#success-box").find(".mb-control-close").on('click', function (e) {
                 e.preventDefault();
                 $("#table-list").load();
@@ -184,7 +190,6 @@ window.app.QuestionCreate = (function ($) {
             //refreshGrid();
 
         },
-        
 
         resetElements = function () {
             $('#CreateQuestionForm')[0].reset();

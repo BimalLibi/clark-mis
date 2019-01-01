@@ -28,9 +28,16 @@
 
 <form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
     <div class="well">
-        <button type="button" class="btn btn-success btnAdd btn-uniform mg-bottom15">
-            Add New Question
-        </button>
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-6">
+                <button type="button" class="btn btn-success btnAdd mg-bottom15">
+                    Add New Question
+                </button>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6">
+                Edit Mode
+            </div>
+        </div>
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12">
                 <div class="form-group">
@@ -89,7 +96,7 @@
             <div class="col-xs-12 col-sm-6">
 
                 <label for="active">Is Active</label>
-                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled/>
+                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled />
                 @Html.HiddenFor(model => model.QuestionIsActive)
 
 
@@ -141,6 +148,6 @@
             </div>
         </div>
     }
-    </form>
+</form>
 
 
