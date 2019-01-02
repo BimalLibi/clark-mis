@@ -597,7 +597,6 @@
     <Content Include="admin-asset\js\plugins\codemirror\mode\smarty\smarty.js" />
     <Content Include="admin-asset\js\plugins\codemirror\mode\solr\solr.js" />
     <Content Include="admin-asset\js\plugins\codemirror\mode\sparql\sparql.js" />
-    <Content Include="admin-asset\js\plugins\codemirror\mode\sql\sql.js" />
     <Content Include="admin-asset\js\plugins\codemirror\mode\stex\stex.js" />
     <Content Include="admin-asset\js\plugins\codemirror\mode\stex\test.js" />
     <Content Include="admin-asset\js\plugins\codemirror\mode\tcl\tcl.js" />
@@ -815,8 +814,6 @@
     <Content Include="admin-asset\js\plugins\nvd3\src\interactiveLayer.js" />
     <Content Include="admin-asset\js\plugins\nvd3\src\intro.js" />
     <Content Include="admin-asset\js\plugins\nvd3\src\models\axis.js" />
-    <Content Include="admin-asset\js\plugins\nvd3\src\models\backup\bullet.js" />
-    <Content Include="admin-asset\js\plugins\nvd3\src\models\backup\bulletChart.js" />
     <Content Include="admin-asset\js\plugins\nvd3\src\models\boilerplate.js" />
     <Content Include="admin-asset\js\plugins\nvd3\src\models\bullet.js" />
     <Content Include="admin-asset\js\plugins\nvd3\src\models\bulletChart.js" />
@@ -1151,6 +1148,10 @@
     <Content Include="Content\img\dashboard-icons\ECR-request-review.svg" />
     <Content Include="Content\img\dashboard-icons\Engineering-change-request-hover.svg" />
     <Content Include="Content\img\dashboard-icons\Engineering-change-request.svg" />
+    <Content Include="Content\img\dashboard-icons\ico-cancel.png" />
+    <Content Include="Content\img\dashboard-icons\ico-left-arrow.png" />
+    <Content Include="Content\img\dashboard-icons\ico-tick.png" />
+    <Content Include="Content\img\dashboard-icons\ico-user.svg" />
     <Content Include="Content\img\favicon.ico" />
     <Content Include="Content\img\icon-bulb.png" />
     <Content Include="Content\img\icon-change-password-active.svg" />
@@ -1429,6 +1430,7 @@
     </None>
     <None Include="Properties\PublishProfiles\ClarkMIS_Prod.pubxml" />
     <None Include="Properties\PublishProfiles\CMIS_PhaseIII_Branch_Dev.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\FullscreenOverlayStyles\css\demo.css" />
     <Content Include="Scripts\FullscreenOverlayStyles\css\normalize.css" />
@@ -1595,7 +1597,6 @@
     <Content Include="Scripts\js\plugins\codemirror\mode\smarty\smarty.js" />
     <Content Include="Scripts\js\plugins\codemirror\mode\solr\solr.js" />
     <Content Include="Scripts\js\plugins\codemirror\mode\sparql\sparql.js" />
-    <Content Include="Scripts\js\plugins\codemirror\mode\sql\sql.js" />
     <Content Include="Scripts\js\plugins\codemirror\mode\stex\stex.js" />
     <Content Include="Scripts\js\plugins\codemirror\mode\stex\test.js" />
     <Content Include="Scripts\js\plugins\codemirror\mode\tcl\tcl.js" />
@@ -1830,8 +1831,6 @@
     <Content Include="Scripts\js\plugins\nvd3\src\interactiveLayer.js" />
     <Content Include="Scripts\js\plugins\nvd3\src\intro.js" />
     <Content Include="Scripts\js\plugins\nvd3\src\models\axis.js" />
-    <Content Include="Scripts\js\plugins\nvd3\src\models\backup\bullet.js" />
-    <Content Include="Scripts\js\plugins\nvd3\src\models\backup\bulletChart.js" />
     <Content Include="Scripts\js\plugins\nvd3\src\models\boilerplate.js" />
     <Content Include="Scripts\js\plugins\nvd3\src\models\bullet.js" />
     <Content Include="Scripts\js\plugins\nvd3\src\models\bulletChart.js" />
@@ -2298,7 +2297,6 @@
     <Content Include="Scripts\velocity.ui.js" />
     <Content Include="Scripts\vmd.min.js" />
     <Content Include="Scripts\vue.min.js" />
-    <Content Include="Scripts\_references.js" />
     <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
     <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
     <Content Include="Views\Account\ForgotPassword.cshtml" />
