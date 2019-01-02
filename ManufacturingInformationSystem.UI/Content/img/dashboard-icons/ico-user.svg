@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <clipPath id="clip-path">
+      <circle id="Ellipse_4" data-name="Ellipse 4" cx="12" cy="12" r="12" transform="translate(955 354)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_1" data-name="Mask Group 1" transform="translate(-955 -354)" clip-path="url(#clip-path)">
+    <rect id="Rectangle_11" data-name="Rectangle 11" width="31.385" height="32.308" transform="translate(952.231 350.308)" fill="#3171c4"/>
+    <g id="man-user" transform="translate(959.556 359.425)">
+      <path id="Path_1" data-name="Path 1" d="M11.109,9.574c2.176,0,3.941-2.143,3.941-4.787S14.471,0,11.109,0,7.168,2.143,7.168,4.787,8.933,9.574,11.109,9.574Z" transform="translate(-3.665)" fill="#fff"/>
+      <path id="Path_2" data-name="Path 2" d="M2.874,20.68c0-.161,0-.045,0,0Z" transform="translate(-2.873 -3.797)" fill="#fff"/>
+      <path id="Path_3" data-name="Path 3" d="M21.126,20.82c0-.044,0-.306,0,0Z" transform="translate(-6.238 -3.811)" fill="#fff"/>
+      <path id="Path_4" data-name="Path 4" d="M17.753,18.936c-.073-4.605-.674-5.918-5.277-6.748a2.759,2.759,0,0,1-2.158.826,2.759,2.759,0,0,1-2.158-.826c-4.552.822-5.19,2.114-5.274,6.6-.007.366-.01.385-.011.343,0,.08,0,.227,0,.484,0,0,1.1,2.209,7.443,2.209s7.443-2.209,7.443-2.209c0-.165,0-.28,0-.358A2.962,2.962,0,0,1,17.753,18.936Z" transform="translate(-2.873 -2.247)" fill="#fff"/>
+    </g>
+  </g>
+</svg>
