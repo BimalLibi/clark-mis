@@ -35,7 +35,7 @@
                 </button>
             </div>
             <div class="col-xs-6 col-sm-6 col-md-6">
-                Edit Mode
+                <h3 class="text-right">Edit Mode</h3>
             </div>
         </div>
         <div class="row">
@@ -109,11 +109,16 @@
             </div>
 
             <div class="col-xs-12 col-sm-6">
-
-                <label for="active">Is Active</label>
-                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled />
-                @Html.HiddenFor(model => model.QuestionIsActive)
-                <button class="btn btn-default btnChangeQuestionStatus">Change Status</button>
+                <div class="row">
+                    <div class="col-xs-6">
+                                <label for="active">Is Active</label>
+                                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled />
+                                @Html.HiddenFor(model => model.QuestionIsActive)
+                                </div>
+                    <div class="col-xs-6">
+                        <button class="btn btn-success btnChangeQuestionStatus">Change Status</button>
+                    </div>
+                </div>                
             </div>
 
         </div>
