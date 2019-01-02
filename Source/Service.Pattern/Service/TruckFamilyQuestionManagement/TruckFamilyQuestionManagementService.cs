@@ -503,7 +503,7 @@ namespace Service.Pattern.Service
 
                     if (tfQuestion.IsRangePerModel.HasValue)
                     {
-                        if (entity.QuestionRanges is null)
+                        if (entity.QuestionRanges == null)
                         {
                             TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
                             tfQuestionRange.Id = Guid.NewGuid();
@@ -713,7 +713,7 @@ namespace Service.Pattern.Service
             }
 
             isRangeObjectNull rangeObj = new isRangeObjectNull();
-            if (entity.QuestionRanges is null)
+            if (entity.QuestionRanges == null)
             {
                 rangeObj.isObjNull = true;
             }
