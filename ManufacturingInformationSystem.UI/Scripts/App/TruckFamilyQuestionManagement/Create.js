@@ -425,21 +425,31 @@ window.app.QuestionCreate = (function ($) {
                 //"pagingType": "simple_numbers",
                 //"responsive": true,
                 "aoColumnDefs": [
-                    //{
-                    //    "mData": 'Sequence',
-                    //    "bSearchable": false,
-                    //    "bSortable": false,
-                    //    "aTargets": [0]
-                    //},
                     {
-                        "mData": 'Question',
+                        "mData": 'Sequence',
                         "bSearchable": false,
                         "bSortable": false,
                         "aTargets": [0]
                     },
                     {
+                        "mData": 'Question',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [1]
+                    },
+                    {
+                        "mData": 'IsActive',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [2],
+                        "mRender": function (data, type, full) {
+                            var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                            return isActiveCell;
+                        }
+                    },
+                    {
                         "mData": 'Id',
-                        "aTargets": [1],
+                        "aTargets": [3],
                         "bSortable": false,
                         "bSearchable": false,
                         "mRender": function (data, type, full) {

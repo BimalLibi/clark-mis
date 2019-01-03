@@ -99,8 +99,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 Id=c.Id,
                 Question = c.Question,
-                HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any()
-                //Sequence=c.SequenceNumber
+                HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
+                IsActive = c.IsActive,
+                Sequence=c.SequenceNumber
                 
             });
             return Json(new
