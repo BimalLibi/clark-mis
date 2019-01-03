@@ -119,15 +119,6 @@ window.app.QuestionCreate = (function ($) {
                     });;
 
                 }
-
-
-                //if (this.checked) {
-                //    $("#PerModelRange").removeClass("range-per-model-hide");
-                //    $("#notIsRangePerModel").addClass("range-per-model-hide");
-                //} else {
-                //    $("#PerModelRange").addClass("range-per-model-hide");
-                //    $("#notIsRangePerModel").removeClass("range-per-model-hide");
-                //}
             });
 
             $('#RangeCheckEdit :checkbox').off('change');
@@ -163,15 +154,6 @@ window.app.QuestionCreate = (function ($) {
                     });;
 
                 }
-
-
-                //if (this.checked) {
-                //    $("#PerModelRange").removeClass("range-per-model-hide");
-                //    $("#notIsRangePerModel").addClass("range-per-model-hide");
-                //} else {
-                //    $("#PerModelRange").addClass("range-per-model-hide");
-                //    $("#notIsRangePerModel").removeClass("range-per-model-hide");
-                //}
             });
         },
 
@@ -525,7 +507,11 @@ window.app.QuestionCreate = (function ($) {
                     "mData": 'IsActive',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [2]
+                    "aTargets": [2],
+                    "mRender": function (data, type, full) {
+                        var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                        return isActiveCell;
+                    }
                 }];
             } else if (rangeType == 'permodel') {
                 aoColumnDefs = [{
@@ -550,7 +536,11 @@ window.app.QuestionCreate = (function ($) {
                     "mData": 'IsActive',
                     "bSearchable": false,
                     "bSortable": false,
-                    "aTargets": [3]
+                    "aTargets": [3],
+                    "mRender": function (data, type, full) {
+                        var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                        return isActiveCell;
+                    }
                 }];
             }
             var table = views.DataTable({

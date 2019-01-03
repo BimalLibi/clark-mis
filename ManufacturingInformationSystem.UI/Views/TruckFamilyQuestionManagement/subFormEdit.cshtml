@@ -67,7 +67,7 @@
                             }
                             else
                             {
-                                @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })                      
+                                @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })
                             }
                             @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
                         </div>
@@ -81,7 +81,7 @@
                         <div class="btn-group bootstrap-select form-control">
                             @if (Model.HasBeenReferenced)
                             {
-                                @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity", disabled="disabled" })
+                                @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity", disabled = "disabled" })
                             }
                             else
                             {
@@ -111,14 +111,14 @@
             <div class="col-xs-12 col-sm-6">
                 <div class="row">
                     <div class="col-xs-6">
-                                <label for="active">Is Active</label>
-                                <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled />
-                                @Html.HiddenFor(model => model.QuestionIsActive)
-                                </div>
+                        <label for="active">Is Active</label>
+                        <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion disabled />
+                        @Html.HiddenFor(model => model.QuestionIsActive)
+                    </div>
                     <div class="col-xs-6">
                         <button class="btn btn-success btnChangeQuestionStatus">Change Status</button>
                     </div>
-                </div>                
+                </div>
             </div>
 
         </div>
@@ -131,7 +131,7 @@
                         <div class="btn-group bootstrap-select form-control">
                             @if (Model.HasBeenReferenced)
                             {
-                                @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType", disabled="disabled" })
+                                @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType", disabled = "disabled" })
                             }
                             else
                             {
@@ -167,6 +167,21 @@
                     else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
                     {
                         Html.RenderPartial("allModelRangeEdit", Model);
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="well">
+            <div class="row" id="rangePerModelRow">
+                <div id="questionRange" class="range-per-model-hide">
+                    @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
+                    {
+                        Html.RenderPartial("perModelRangeTable", Model);
+                    }
+                    else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
+                    {
+                        Html.RenderPartial("allModelRangeTable", Model);
                     }
                 </div>
             </div>

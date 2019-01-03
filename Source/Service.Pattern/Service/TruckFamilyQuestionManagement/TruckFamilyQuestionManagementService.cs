@@ -526,7 +526,7 @@ namespace Service.Pattern.Service
                                 tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
                                 tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
                                 tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
-                                tfQuestionRange.IsActive = item.IsActiveRange;
+                                tfQuestionRange.IsActive = true;
                                 tfQuestionRange.CreatedBy = loggedInUser;
                                 tfQuestionRange.CreatedDate = DateTime.Now;
                                 tfQuestionRange.ModifiedDate = DateTime.Now;

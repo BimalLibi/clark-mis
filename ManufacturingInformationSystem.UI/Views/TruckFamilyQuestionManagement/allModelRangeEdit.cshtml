@@ -34,19 +34,6 @@
 
 
 <div id="notIsRangePerModel" class="range-per-model-hide">
-
-    <!--Range Table-->
-    <table id="tableForAllModel" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info" data-rangetype="allmodel">
-        <thead>
-            <tr>
-                <th>Lower Limit</th>
-                <th>Upper Limit</th>
-                <th>Is Active</th>
-            </tr>
-        </thead>
-        <tbody id="questionTable"></tbody>
-    </table>
-    <div style="clear:both;"></div>
     <div id="forAllModelx">
         @Html.HiddenFor(model => model.Id, new { @Value = _questionId })
         <div class="col-xs-12 col-sm-3 col-md-4">
@@ -75,13 +62,9 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <button class="btn btn-primary btn_RangeForAllModel">Save Range</button>
-            <button type="button" class="btn btn-default btnCancel_RangeForAllModel btn-uniform">
-                Cancel
-            </button>
+            <button class="btn btn-primary btn_RangeForAllModel">Add Range</button>
         </div>
     </div>
-
 </div>
 
 

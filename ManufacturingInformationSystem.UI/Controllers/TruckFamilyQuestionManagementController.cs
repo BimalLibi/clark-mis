@@ -135,19 +135,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
 
-            Expression<Func<QuestionRangeDTO, int>> orderingFunction = (c =>
-                sortColumnIndex == 1 ? c.UpperLimit : c.UpperLimit
+            Expression<Func<QuestionRangeDTO, bool>> orderingFunction = (c =>
+                c.IsActiveRange
                 );
 
             var sortDirection = Request["sSortDir_0"];
 
             if (sortDirection == "asc")
             {
-                filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
+                filteredStation = filteredStation.OrderBy(orderingFunction).ThenBy(c=>c.ModelName).AsQueryable();
             }
             else
             {
-                filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
+                filteredStation = filteredStation.OrderByDescending(orderingFunction).ThenByDescending(c => c.ModelName).AsQueryable();
             }
 
             //var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();

@@ -1,0 +1,50 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionDTO
+@{
+    Layout = null;
+    ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
+    //var isActiveQuestion = "";
+    var isActiveRange = "";
+
+    //if (Model.QuestionIsActive == true)
+    //{
+    //    isActiveQuestion = "checked";
+    //}
+    if (Model.IsRangePerModel == true)
+    {
+        isActiveRange = "checked";
+    }
+
+
+    var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
+    var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;
+    var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
+    var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
+    var _truckModels = (IEnumerable<SelectListItem>)ViewBag.truckModels;
+
+    var _questionId = ViewBag.QuestionId;
+    var _questionSetId = ViewBag.QuestionSetId;
+}
+@*<style>
+        .range-per-model-hide{
+            display : none;
+        }
+    </style>*@
+
+
+
+
+<div class="range-per-model-hide">
+    <!--Range Table-->
+    <table id="tableForAllModel" class="table table-striped datatable_simples" style="cursor: pointer;" role="grid" aria-describedby="datatable_info" data-rangetype="allmodel">
+        <thead>
+            <tr>
+                <th>Lower Limit</th>
+                <th>Upper Limit</th>
+                <th>Is Active</th>
+            </tr>
+        </thead>
+        <tbody id="questionTable"></tbody>
+    </table>
+</div>
+
+

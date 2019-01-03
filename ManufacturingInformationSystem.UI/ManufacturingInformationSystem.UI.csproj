@@ -2418,6 +2418,8 @@
     <Content Include="Views\TruckFamilyQuestionManagement\allModelRangeEdit.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\perModelRangeEdit.cshtml" />
     <Content Include="Views\QualityModuleWorkflow\_QualityModule.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\allModelRangeTable.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\perModelRangeTable.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
