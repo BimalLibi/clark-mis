@@ -43,7 +43,9 @@ a:hover {
     position: relative;
     margin-bottom: 15px !important;
 }
-
+.pad-0 {
+    padding: 0 !important;
+}
 label {
     max-width: 100%;
     margin-bottom: 5px;
@@ -1249,4 +1251,20 @@ table#table-list-commentlog.table tbody tr td {
     top: 50%;
     left: 15px;
     transform: translateY(-50%);
+}
+#IsRangePerModel>.model-row {
+    padding: 12px 10px;
+    background-color: #e7eef5;
+}
+#IsRangePerModel>.model-row:nth-child(odd) {
+    background-color: #f1f5f9;
+}
+#IsRangePerModel>.model-row:last-child {
+    margin-bottom: 15px;
+}
+.flex-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
 }

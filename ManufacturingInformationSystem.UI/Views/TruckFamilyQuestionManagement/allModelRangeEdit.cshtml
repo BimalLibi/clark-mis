@@ -36,25 +36,29 @@
 <div id="notIsRangePerModel" class="range-per-model-hide">
     <div id="forAllModelx">
         @Html.HiddenFor(model => model.Id, new { @Value = _questionId })
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <div class="col-md-12">
-                    <label for="Name">Min<span class="text-danger">*</span></label>
-                    @Html.TextBoxFor(model => model.LowerLimit, new { @class = "form-control", @placeholder = "Minimum Range", @id = "MinRange" })
-                    @Html.ValidationMessageFor(q => q.LowerLimit, "", htmlAttributes: new { @class = "text-danger" })
+        <div class="col-xs-12 col-sm-6 pad-0">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label for="Name">Min<span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(model => model.LowerLimit, new { @class = "form-control", @placeholder = "Minimum Range", @id = "MinRange" })
+                            @Html.ValidationMessageFor(q => q.LowerLimit, "", htmlAttributes: new { @class = "text-danger" })
 
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-3 col-md-4">
-            <div class="form-group">
-                <div class="col-md-12">
-                    <label for="Name">Max<span class="text-danger">*</span></label>
-                    @Html.TextBoxFor(model => model.UpperLimit, new { @class = "form-control", @placeholder = "Maximum Range", @id = "MaxRange" })
-                    @Html.ValidationMessageFor(q => q.UpperLimit, "", htmlAttributes: new { @class = "text-danger" })
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label for="Name">Max<span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(model => model.UpperLimit, new { @class = "form-control", @placeholder = "Maximum Range", @id = "MaxRange" })
+                            @Html.ValidationMessageFor(q => q.UpperLimit, "", htmlAttributes: new { @class = "text-danger" })
 
-                    @*<label for="Name">Max<span class="text-danger">*</span></label>
-                        <input name="model.UpperLimit" />*@
+                            @*<label for="Name">Max<span class="text-danger">*</span></label>
+                                <input name="model.UpperLimit" />*@
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
