@@ -541,6 +541,7 @@ namespace Service.Pattern.Service
                     _truckFamilyQuestionManagementRepository.Insert(tfQuestion);                 
 
                     result.Output = _unitOfWork.Commit();
+                    result.DataId = tfQuestion.Id;
                     result.Message = "Truck Family Quality Module Question Successfully Created.";
                 }
 
@@ -562,7 +563,7 @@ namespace Service.Pattern.Service
             try
             {
 
-                result = ValidateQualityModuleQuestion(entity);
+                result = ValidateQualityModuleQuestion(entity, true);
                 TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
 
                 if (result.Output)
@@ -611,7 +612,7 @@ namespace Service.Pattern.Service
             try
             {
 
-                result = ValidateQualityModuleQuestion(entity);
+                result = ValidateQualityModuleQuestion(entity, true);
                 TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
 
                 if (result.Output)
@@ -673,6 +674,7 @@ namespace Service.Pattern.Service
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();
+                    result.DataId = entity.Id;
                     result.Message = "QA Question Successfully Updated";
                 }
 
@@ -687,10 +689,10 @@ namespace Service.Pattern.Service
         }
 
 
-        private ValidationDTO ValidateQualityModuleQuestion(QuestionDTO entity)
+        private ValidationDTO ValidateQualityModuleQuestion(QuestionDTO entity, bool validateRangeOnly = false)
         {
             var res = new ValidationDTO();
-            if (string.IsNullOrEmpty(entity.Question))
+            if (!validateRangeOnly && string.IsNullOrEmpty(entity.Question))
             {
                 res.Output = false;
                 res.Message = "Question field is required";
@@ -698,7 +700,9 @@ namespace Service.Pattern.Service
             }
 
             //Check the duplicate condition..
-            if (_truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Id && q.Question == entity.Question).Any())
+            if (!validateRangeOnly && _truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Id 
+                && q.Question == entity.Question
+                && q.TruckFamilyQualityModuleQuestionSetId == entity.TruckFamilyQualityModuleQuestionSetId).Any())
             {
                 res.Output = false;
                 res.Message = "Name cannot be duplicate";

@@ -142,14 +142,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortDirection = Request["sSortDir_0"];
 
-            if (sortDirection == "asc")
-            {
-                filteredStation = filteredStation.OrderBy(orderingFunction).ThenBy(c=>c.ModelName).AsQueryable();
-            }
-            else
-            {
-                filteredStation = filteredStation.OrderByDescending(orderingFunction).ThenByDescending(c => c.ModelName).AsQueryable();
-            }
+            
+            filteredStation = filteredStation.OrderByDescending(orderingFunction).ThenByDescending(c => c.ModelName).AsQueryable();
+            
 
             //var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
@@ -370,7 +365,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     result = _truckFamilyQuestionManagementService.Edit(model);
                 }
-                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = result.Output, message = result.Message, id = result.DataId }, JsonRequestBehavior.AllowGet);
             }
             catch(Exception ex)
             {

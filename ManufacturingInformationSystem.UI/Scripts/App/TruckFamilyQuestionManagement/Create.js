@@ -11,6 +11,8 @@ window.app.QuestionCreate = (function ($) {
     var PASS_FAIL_WITH_INPUTBOX = '697eae3c-efde-4b9e-8cea-391f177a1e9a';
     var projectInProductionModal = $('#ProjectInProductionModal');
 
+    var lastQuestionId = '';
+
     var view = $('#table-list');
     var views = null;
     var onDocumentReady = function () {
@@ -296,7 +298,13 @@ window.app.QuestionCreate = (function ($) {
                 e.preventDefault();
                 $("#table-list").load();
                 refreshGrid();
-                renderAddMode();
+                if (lastQuestionId) {
+                    var questionId = lastQuestionId;
+                    var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
+                    loadEditQuestionSection(questionId, questionSetId);
+                } else {
+                    renderAddMode();
+                }
             });
         },
         fnDelete = function (id) {
@@ -309,6 +317,7 @@ window.app.QuestionCreate = (function ($) {
                 message = response.message;
 
                 if (response.success) {
+                    lastQuestionId = '';
                     successBox(message);
                     //refreshGrid();
                 } else {
@@ -348,6 +357,7 @@ window.app.QuestionCreate = (function ($) {
 
         },
         renderAddMode = function () {
+            lastQuestionId = '';
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
             var url = "/TruckFamilyQuestionManagement/RenderAddMode?id=" + questionSetId;
             $.ajax({
@@ -378,6 +388,7 @@ window.app.QuestionCreate = (function ($) {
             $.ajax({
                 url: url
             }).done(function (response) {
+                lastQuestionId = questionId;
                 $('#editNewPanel').html(response);
                 $.validator.unobtrusive.parse("#CreateQuestionForm");
                 views = $('#tableForAllModel');
@@ -596,8 +607,6 @@ window.app.QuestionCreate = (function ($) {
                 }
             });
             // tableStyles();
-
-            $('body').css('height', 'auto');
         },
 
         fnSave = function (e) {
@@ -627,6 +636,7 @@ window.app.QuestionCreate = (function ($) {
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
+                    lastQuestionId = response.id;
                     notification(message, "success");
                 } else {
                     if (message.toLowerCase().indexOf("error") != -1) {
@@ -647,7 +657,7 @@ window.app.QuestionCreate = (function ($) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
 
-            var form = $("#CreateQuestionForm");
+            var form = $("#ManageRangeForm");
             //if (!form.valid()) {
             //    return;
             //}
@@ -680,7 +690,7 @@ window.app.QuestionCreate = (function ($) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
 
-            var form = $("#CreateQuestionForm");
+            var form = $("#ManageRangeForm");
             //if (!form.valid()) {
             //    return;
             //}

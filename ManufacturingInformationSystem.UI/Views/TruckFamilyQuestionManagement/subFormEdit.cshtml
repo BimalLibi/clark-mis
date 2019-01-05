@@ -149,8 +149,11 @@
             Cancel
         </button>
     </div>
+</form>
+<form id="ManageRangeForm" data-parsley-validate="" novalidate="" class="form-horizontal">
     @if (Model.IsRangePerModel.HasValue)
     {
+        <input type="hidden" name="Id" value="@_questionId" />
         <div class="well">
             <div class="row" id="rangePerModelRow">
                 <div id="RangeCheckEdit" class="row">
@@ -188,5 +191,4 @@
         </div>
     }
 </form>
-
 
