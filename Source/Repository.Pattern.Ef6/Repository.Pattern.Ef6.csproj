@@ -77,6 +77,7 @@
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
     <Compile Include="Repositories\AdjustmentRootCauseRepository.cs" />
+    <Compile Include="Repositories\QualityCheckResultRepository.cs" />
     <Compile Include="Repositories\PickListTypeRepository.cs" />
     <Compile Include="Repositories\ProjectSheetQualityModuleDetailRepository.cs" />
     <Compile Include="Repositories\ProjectSheetQualityModuleDetailPickListRepository.cs" />

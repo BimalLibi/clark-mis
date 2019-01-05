@@ -28,6 +28,8 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId);
         List<QAPicklist> GetActivePickList();
         List<AdjustmentRootCause> GetActiveAdjustmentRootCauses();
-
+        ProcessSheetQualityModuleValidationDTO CanAnswerBeRecorded(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO RecordAnswer(RecordAnswerDTO recordAnswerDTO);
+        ProcessSheetQualityModuleValidationDTO ValidateAnswer(RecordAnswerDTO recordAnswerDTO);
     }
 }

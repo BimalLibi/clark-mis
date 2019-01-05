@@ -79,6 +79,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Constants\QualityCheckResultConstants.cs" />
+    <Compile Include="Constants\QuestionTypeConstants.cs" />
     <Compile Include="DTOModel\AndOnBulbDTO.cs" />
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
     <Compile Include="DTOModel\AndOnDTO.cs" />
@@ -90,6 +92,7 @@
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\QAModuleDTO.cs" />
     <Compile Include="DTOModel\ProjectSheetQualityModuleDTO.cs" />
+    <Compile Include="DTOModel\RecordAnswerDTO.cs" />
     <Compile Include="DTOModel\TruckFamilyQuestionSetDTO.cs" />
     <Compile Include="DTOModel\PickListItemsDTO.cs" />
     <Compile Include="DTOModel\ProjectGoalsDTO.cs" />

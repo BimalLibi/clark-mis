@@ -342,6 +342,67 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult RecordAnswer(RecordAnswerRequest recordAnswerRequest)
+        {
+            try
+            {
+                // TODO: Check if quality process can be approved
+                var validationResult = this._qualityModuleWorkflowService.CanAnswerBeRecorded(recordAnswerRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(recordAnswerRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                var recordAnswerDTO = new RecordAnswerDTO()
+                {
+                    Comment = recordAnswerRequest.Comment,
+                    EnteredValue = recordAnswerRequest.EnteredValue,
+                    ProjectSheetQualityModuleDetailId = recordAnswerRequest.ProjectSheetQualityModuleDetailId,
+                    QualityCheckResultId = recordAnswerRequest.QualityCheckResultId,
+                    PicklistIds = recordAnswerRequest.PicklistIds
+                };
+
+                // Validate Answer
+                validationResult = this._qualityModuleWorkflowService.ValidateAnswer(recordAnswerDTO);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(recordAnswerRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Record Answer
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.RecordAnswer(recordAnswerDTO);
+
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Question has been answered.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         public JsonResult GetAllPickList()
         {
             try

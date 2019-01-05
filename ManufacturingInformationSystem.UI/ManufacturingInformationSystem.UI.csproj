@@ -271,6 +271,7 @@
     <Compile Include="Models\MarkQuestionAsNotFixedRequest.cs" />
     <Compile Include="Models\MarkQuestionAsFixedRequest.cs" />
     <Compile Include="Models\MarkQuestionAsInRepairRequest.cs" />
+    <Compile Include="Models\RecordAnswerRequest.cs" />
     <Compile Include="Models\RequestQuoteViewModel.cs" />
     <Compile Include="Models\SkipQuestionRequest.cs" />
     <Compile Include="Models\SoundTriggerJobClass.cs" />

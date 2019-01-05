@@ -85,6 +85,7 @@
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
+    <Compile Include="Repositories\IQualityCheckResultRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />
     <Compile Include="Repositories\IProjectSheetQualityModuleDetailRepository.cs" />
     <Compile Include="Repositories\IProjectSheetQualityModuleDetailPickListRepository.cs" />
