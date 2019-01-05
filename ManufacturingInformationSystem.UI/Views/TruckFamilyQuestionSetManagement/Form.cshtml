@@ -9,6 +9,7 @@
     //    isActive = "checked";
     //}
     // var _processingStage = (IEnumerable<SelectListItem>)ViewBag.ProcessingStage;
+    var TruckFamiliesSelectList = (IEnumerable<SelectListItem>)ViewBag.TruckFamiliesSelectList;
 }
 
 @section breadCrumb{
@@ -35,7 +36,7 @@
                                     @Html.Hidden("Quality2", Model.Quality2)
 
                                     <label for="Name">Truck Family Name<span class="text-danger">*</span></label>
-                                    @Html.TextBoxFor(model => model.TruckFamily, new { @class = "form-control", @placeholder = "Truck Family Name", @id = "TruckFamily" })
+                                    @Html.DropDownListFor(q => q.TruckFamily, TruckFamiliesSelectList, "--Select Truck Family--", new { @class = "dropdown-toggle", @required = "required", @id = "TruckFamily" })
                                     @Html.ValidationMessageFor(q => q.TruckFamily, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

@@ -474,7 +474,7 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             try
             {
-                result = ValidateStation(entity);
+                result = ValidateTruckFamilyQuestionSet(entity);
                 if (result.Output)
                 {
                     foreach (var item in qualityModules)
@@ -510,7 +510,7 @@ namespace Service.Pattern.Service
             try
             {
                 Guid [] truckFamilyIds= {entity.Quality1,entity.Quality2 };
-                result = ValidateStation(entity);
+                result = ValidateTruckFamilyQuestionSet(entity);
                 if (result.Output)
                 {
                     foreach (var item in truckFamilyIds)
@@ -533,7 +533,7 @@ namespace Service.Pattern.Service
                 return result;
             }
         }
-        private ValidationDTO ValidateStation(TruckFamilyQuestionSetDTO entity)
+        private ValidationDTO ValidateTruckFamilyQuestionSet(TruckFamilyQuestionSetDTO entity)
         {
             var res = new ValidationDTO();
             if (string.IsNullOrEmpty(entity.TruckFamily))
@@ -544,7 +544,7 @@ namespace Service.Pattern.Service
             }
 
             //Check the duplicate condition..
-            if (_truckFamilyQuestionSetManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Quality1 && q.TruckFamily == entity.TruckFamily).Any())
+            if (_truckFamilyQuestionSetManagementRepository.TableAsNoTracking.Where(q => !(q.Id == entity.Quality1 || q.Id == entity.Quality2) && q.TruckFamily == entity.TruckFamily).Any())
             {
                 res.Output = false;
                 res.Message = "Name cannot be duplicate";

@@ -14,6 +14,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid QualityModuleId { get; set; }
         public string QualityModuleName { get; set; }
 
+        public DateTime? FinalApprovalDoneDateTime { get; set; }
+        public string FinalApprovalDoneBy { get; set; }
+
         public List<ProjectSheetQualityModuleQuestionDTO> ProjectSheetQualityModuleDetailDTOs { get; set; }
     }
 
@@ -49,6 +52,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid? VerifiedById { get; set; }
         public string VerifiedByName { get; set; }
         public DateTime? VerifiedDateTime { get; set; }
+        public string QuestionType { get; set; }
+        public Guid QuestionTypeId { get; set; }
+
         public List<ProjectSheetQualityModuleQuestionPickListDTO> ProjectSheetQualityModuleQuestionPickListDTOs { get; set; }
     }
 

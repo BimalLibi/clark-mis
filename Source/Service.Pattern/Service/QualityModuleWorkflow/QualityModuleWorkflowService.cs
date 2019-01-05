@@ -25,6 +25,8 @@ namespace Service.Pattern.Service
         private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
         private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly ITruckModelRepository _truckModelRepository;
+        private readonly IQAPicklistRepository _qAPicklistRepository;
+        private readonly IAdjustmentRootCauseRepository _adjustmentRootCauseRepository;
 
         public QualityModuleWorkflowService(
                         IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
@@ -35,7 +37,9 @@ namespace Service.Pattern.Service
                         ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
                         IProjectSheetRepository projectSheetRepository,
                         ITruckModelRepository truckModelRepository,
-                        IAuthenticationHelper authenticationHelper,
+                        IAuthenticationHelper authenticationHelper, 
+                        IQAPicklistRepository qAPicklistRepository,
+                        IAdjustmentRootCauseRepository adjustmentRootCauseRepository,
                         IUnitOfWorkAsync unitOfWork
             )
         {
@@ -45,8 +49,10 @@ namespace Service.Pattern.Service
             this._truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
             this._truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
             this._truckFamilyQuestionSetManagementRepository = truckFamilyQuestionSetManagementRepository;
+            this._qAPicklistRepository = qAPicklistRepository;
             this._projectSheetRepository = projectSheetRepository;
             this._truckModelRepository = truckModelRepository;
+            this._adjustmentRootCauseRepository = adjustmentRootCauseRepository;
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
         }
@@ -68,7 +74,9 @@ namespace Service.Pattern.Service
                     ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
                     ProjectSheetId = projectSheetQualityModule.ProjectSheetId,
                     QualityModuleId = projectSheetQualityModule.QualityModuleId,
-                    QualityModuleName = projectSheetQualityModule.QualityModule.Name
+                    QualityModuleName = projectSheetQualityModule.QualityModule.Name ,
+                    FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
+                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
                 PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
@@ -152,10 +160,7 @@ namespace Service.Pattern.Service
                 CreatedDate = DateTime.Now,
                 Id = Guid.NewGuid(),
                 ProjectSheetId = truckFamilyQuestionSets.First().projectSheetItem.Id,
-                QualityModuleId = qualityModuleId,
-                // remove following optional fields after making nullable
-                FinalApprovalDoneDateTime = DateTime.Now
-
+                QualityModuleId = qualityModuleId
             };
 
             this._projectSheetQualityModuleRepository.Insert(projectSheetQualityModule);
@@ -164,8 +169,7 @@ namespace Service.Pattern.Service
             foreach (var truckFamilyQuestionSetItem in truckFamilyQuestionSets)
             {
                 var requiresRange = false;
-                var truckFamilyQualityModuleQuestionRangeId = Guid.Parse("11C3E0C6-5862-437B-9529-99A795922D98"); // Guid.Empty; modify this line after making truckFamilyQualityModuleQuestionRangeId nullable
-
+                var truckFamilyQualityModuleQuestionRangeId = Guid.Empty; 
                 if (truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.QuestionType.Name.Contains("Range"))
                 {
                     requiresRange = true;
@@ -192,23 +196,7 @@ namespace Service.Pattern.Service
                     SequenceNumber = ++currentSequenceNumber,
                     TruckFamilyQualityModuleQuestionId = truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.Id,
                     TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId :
-                        truckFamilyQualityModuleQuestionRangeId, // needs to be changed to (Guid?)null      
-
-                    // remove below this line after making them nullable
-                    FailedValue = 0,
-                    FixedDateTime = DateTime.Now,
-                    HadIssue = false,
-                    InputValue = 0,
-                    InspectedDateTime = DateTime.Now,
-                    IsFixed = false,
-                    IsSkipped = false,
-                    IsVerified = false,
-                    QualityCheckResultId = Guid.Parse("84875E4A-D370-42D7-9815-9E8883406423"),
-                    QualityInspectorId = this._authenticationHelper.LoggedInUserID,
-                    QualityRepairPersonId = this._authenticationHelper.LoggedInUserID,
-                    VerifiedById = this._authenticationHelper.LoggedInUserID,
-                    VerifiedDateTime = DateTime.Now,
-                    RepairPersonAssignedDateTime = DateTime.Now
+                        (Guid?)null                          
                 };
 
                 this._projectSheetQualityModuleDetailRepository.Insert(projectSheetQualityModuleDetail);
@@ -473,7 +461,7 @@ namespace Service.Pattern.Service
                                 .Where(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId)
                                 .Select(c => new ProjectSheetQualityModuleQuestionDTO()
                                 {
-                                    AdjustmentRootCauseId = Guid.NewGuid(), //c.AdjustmentRootCauseId, //this needs to be modified
+                                    AdjustmentRootCauseId = c.AdjustmentRootCauseId,
                                     Comment = c.Comment,
                                     FailedValue = c.FailedValue,
                                     FixedDateTime = c.FixedDateTime,
@@ -502,7 +490,9 @@ namespace Service.Pattern.Service
                                     UpperLimit = c.TruckFamilyQualityModuleQuestionRange != null ? c.TruckFamilyQualityModuleQuestionRange.UpperLimit : (decimal?)null,
                                     VerifiedById = c.VerifiedById,
                                     VerifiedByName = c.VerifiedBy != null ? c.VerifiedBy.UserName : "",
-                                    VerifiedDateTime = c.VerifiedDateTime
+                                    VerifiedDateTime = c.VerifiedDateTime,
+                                    QuestionType = c.TruckFamilyQualityModuleQuestion.QuestionType.Name,
+                                    QuestionTypeId = c.TruckFamilyQualityModuleQuestion.QuestionTypeId
                                 });
 
         }
@@ -522,7 +512,19 @@ namespace Service.Pattern.Service
                 }).ToList();
             }
         }
-                
+
+        public List<QAPicklist> GetActivePickList()
+        {
+            return this._qAPicklistRepository.TableAsNoTracking.Where(c => c.IsActive)
+                .OrderBy(c => c.DisplayOrder)
+                .ToList();
+        }
+
+        public List<AdjustmentRootCause> GetActiveAdjustmentRootCauses()
+        {
+            return this._adjustmentRootCauseRepository.TableAsNoTracking.OrderBy(c => c.DisplayOrder).Where(c => c.IsActive).ToList();
+        }
+
 
         #endregion
     }

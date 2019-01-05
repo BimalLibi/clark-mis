@@ -10,8 +10,8 @@ window.app.TruckFamilyQuestionSetCreate = (function ($) {
         initUI();
     },
     initEvent = function () {
-        $('#ProcessingStage').select2({
-            placeholder: "Select a Main Station",
+        $('#TruckFamily').select2({
+            placeholder: "Select Truck Family",
             width: "100%"
         });
     },

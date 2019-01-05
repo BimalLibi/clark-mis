@@ -228,7 +228,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [UserIdAuthorize( Module = "")]
+        [UserIdAuthorize(Module = "")]
         [HttpPost]
         public JsonResult MarkQuestionAsNotFixed(MarkQuestionAsNotFixedRequest markQuestionAsNotFixedRequest)
         {
@@ -342,7 +342,58 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        
+        public JsonResult GetAllPickList()
+        {
+            try
+            {                
+                return Json(new
+                {
+                    success = true,
+                    message = "QA picklist loaded successfully.",
+                    data = this._qualityModuleWorkflowService.GetActivePickList().Select(c=> new {
+                        Id = c.Id,
+                        Name = c.Name,
+                        PicklistTypeId = c.PicklistTypeId,
+                        DisplayOrder = c.DisplayOrder
+                    })
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+        public JsonResult GetAllAdjustmentRootCauses()
+        {
+            try
+            {
+                return Json(new
+                {
+                    success = true,
+                    message = "Adjustment root causes loaded successfully.",
+                    data = this._qualityModuleWorkflowService.GetActiveAdjustmentRootCauses().Select(c => new {
+                        Id = c.Id,
+                        Name = c.Name,
+                        DisplayOrder = c.DisplayOrder
+                    })
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         public ActionResult GetQualityModule1(string projectSheetId)
         {
             var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();

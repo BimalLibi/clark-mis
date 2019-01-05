@@ -32,7 +32,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int SequenceNumber { get; set; }
 
         [ForeignKey("TruckFamilyQualityModuleQuestionRange")]
-        public Guid TruckFamilyQualityModuleQuestionRangeId { get; set; }
+        public Guid? TruckFamilyQualityModuleQuestionRangeId { get; set; }
         public virtual TruckFamilyQualityModuleQuestionRange TruckFamilyQualityModuleQuestionRange { get; set; }
 
         public string Comment { get; set; }
@@ -61,7 +61,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public bool? IsVerified { get; set; }
 
         [ForeignKey("VerifiedBy")]
-        public Guid VerifiedById { get; set; }
+        public Guid? VerifiedById { get; set; }
         public virtual ApplicationUser VerifiedBy { get; set; }
         public DateTime? VerifiedDateTime { get; set; }
 

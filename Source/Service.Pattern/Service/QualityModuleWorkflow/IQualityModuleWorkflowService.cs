@@ -26,5 +26,8 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId);
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId);
+        List<QAPicklist> GetActivePickList();
+        List<AdjustmentRootCause> GetActiveAdjustmentRootCauses();
+
     }
 }

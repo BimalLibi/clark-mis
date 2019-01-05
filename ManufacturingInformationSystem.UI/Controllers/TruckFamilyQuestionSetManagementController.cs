@@ -20,14 +20,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly ITruckFamilyQuestionSetManagementService _truckFamilyQuestionSetManagementService;
         private readonly IProcessingStageService _processingStageService;
+        private readonly ITruckFamilyService _truckFamilyService;
 
         public TruckFamilyQuestionSetManagementController(IAuthenticationHelper authenticationHelper,
             ITruckFamilyQuestionSetManagementService truckFamilyQuestionSetManagementService,
-            IProcessingStageService processingStageService)
+            IProcessingStageService processingStageService,
+            ITruckFamilyService truckFamilyService)
         {
             _authenticationHelper = authenticationHelper;
             _truckFamilyQuestionSetManagementService = truckFamilyQuestionSetManagementService;
             _processingStageService = processingStageService;
+            this._truckFamilyService = truckFamilyService;
         }
         //
         // GET: /Station/
@@ -94,6 +97,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create()
         {
             TruckFamilyQuestionSetDTO obj = new TruckFamilyQuestionSetDTO();
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c=> new {
+                Name = c
+            }), "Name", "Name");
             return View("Form", obj);
         }
 
@@ -101,7 +107,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult Edit(Guid Quality1Id, Guid Quality2Id)
         {
-            var query = this._truckFamilyQuestionSetManagementService.GetById(Quality1Id,Quality2Id);
+            var query = this._truckFamilyQuestionSetManagementService.GetById(Quality1Id, Quality2Id);
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new {
+                Name = c
+            }), "Name", "Name");
             return View("Form", query);
         }
 

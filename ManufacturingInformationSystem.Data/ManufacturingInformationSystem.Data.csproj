@@ -270,6 +270,14 @@
     <Compile Include="Migrations\201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.Designer.cs">
       <DependentUpon>201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901050446170_MakesVerifiedByNullable.cs" />
+    <Compile Include="Migrations\201901050446170_MakesVerifiedByNullable.Designer.cs">
+      <DependentUpon>201901050446170_MakesVerifiedByNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.cs" />
+    <Compile Include="Migrations\201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.Designer.cs">
+      <DependentUpon>201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -451,6 +459,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.resx">
       <DependentUpon>201901011336049_ProjectSheetQualityModuleDetailDecimalPrecision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901050446170_MakesVerifiedByNullable.resx">
+      <DependentUpon>201901050446170_MakesVerifiedByNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.resx">
+      <DependentUpon>201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
