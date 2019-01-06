@@ -209,7 +209,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Mark question as fixed
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId, markQuestionAsFixedRequest.AdjustmentRootCauseId);
                 return Json(new
                 {
                     success = true,

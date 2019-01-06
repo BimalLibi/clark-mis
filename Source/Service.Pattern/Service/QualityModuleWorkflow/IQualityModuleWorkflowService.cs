@@ -18,7 +18,7 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQuestionBeSkipped(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsInRepair(Guid projectSheetQualityModuleDetailId);
-        ProjectSheetQualityModuleQuestionDTO MarkQuestionAsFixed(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO MarkQuestionAsFixed(Guid projectSheetQualityModuleDetailId, Guid adjustmentRootCauseId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsFixed(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotFixed(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotFixed(Guid projectSheetQualityModuleDetailId);

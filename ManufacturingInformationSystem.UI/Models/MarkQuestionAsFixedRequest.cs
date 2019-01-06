@@ -8,5 +8,6 @@ namespace ManufacturingInformationSystem.UI.Models
     public class MarkQuestionAsFixedRequest
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public Guid AdjustmentRootCauseId { get; set; }
     }
 }
