@@ -73,14 +73,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult StartProjectSheetQualityProcess(StartProjectSheetQualityProcessRequest startProjectSheetQualityProcessRequest)
         {
             try
-            {
-                // TODO: check if qualityModuleId is valid
-
-                // TODO: check if project number is valid
-
-                // TODO: check if quality module questions have been setup for the truck family which the project number belongs to
-
-                // TODO: Check if quality process can be started 
+            {                
+                // Check if quality process can be started 
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeStarted(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId);
                 if (!validationResult.IsValid)
                 {
@@ -119,7 +113,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if question can be skipped or not
+                // Check if question can be skipped or not
                 var validationResult = this._qualityModuleWorkflowService.CanQuestionBeSkipped(skipQuestionRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {
@@ -158,7 +152,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if Question can be marked as in repair      
+                // Check if Question can be marked as in repair      
                 var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsInRepair(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {
@@ -196,7 +190,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if question can be marked as fixed
+                // Check if question can be marked as fixed
                 var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {
@@ -234,7 +228,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if question can be marked as not fixed
+                // Check if question can be marked as not fixed
                 var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsNotFixed(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {
@@ -272,7 +266,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if question can be marked as verified
+                // Check if question can be marked as verified
                 var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsVerified(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {
@@ -310,7 +304,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if quality process can be approved
+                // Check if quality process can be approved
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
                 if (!validationResult.IsValid)
                 {
@@ -348,7 +342,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                // TODO: Check if quality process can be approved
+                // Check if quality process can be approved
                 var validationResult = this._qualityModuleWorkflowService.CanAnswerBeRecorded(recordAnswerRequest.ProjectSheetQualityModuleDetailId);
                 if (!validationResult.IsValid)
                 {

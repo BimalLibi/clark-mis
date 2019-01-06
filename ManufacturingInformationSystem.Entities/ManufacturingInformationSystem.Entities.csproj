@@ -79,6 +79,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Constants\ProcessingStageConstants.cs" />
     <Compile Include="Constants\QualityCheckResultConstants.cs" />
     <Compile Include="Constants\QuestionTypeConstants.cs" />
     <Compile Include="DTOModel\AndOnBulbDTO.cs" />

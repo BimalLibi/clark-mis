@@ -29,6 +29,7 @@ namespace Service.Pattern.Service
         private readonly IQAPicklistRepository _qAPicklistRepository;
         private readonly IAdjustmentRootCauseRepository _adjustmentRootCauseRepository;
         private readonly IQualityCheckResultRepository _qualityCheckResultRepository;
+        private readonly IProcessingStageRepository _processingStageRepository;
 
         public QualityModuleWorkflowService(
                         IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
@@ -43,6 +44,7 @@ namespace Service.Pattern.Service
                         IQAPicklistRepository qAPicklistRepository,
                         IAdjustmentRootCauseRepository adjustmentRootCauseRepository,
                         IQualityCheckResultRepository qualityCheckResultRepository,
+                        IProcessingStageRepository processingStageRepository,
                         IUnitOfWorkAsync unitOfWork
             )
         {
@@ -58,6 +60,7 @@ namespace Service.Pattern.Service
             this._adjustmentRootCauseRepository = adjustmentRootCauseRepository;
             this._authenticationHelper = authenticationHelper;
             this._qualityCheckResultRepository = qualityCheckResultRepository;
+            this._processingStageRepository = processingStageRepository;
             this._unitOfWork = unitOfWork;
         }
         #endregion
@@ -185,11 +188,32 @@ namespace Service.Pattern.Service
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Quality process cannot be started."
+                    ValidationMessage = "Quality process cannot be started because the process has already been started."
                 };
             }
 
             // TODO: check if quality process can be started or not (ie if the project number has already gone past set station but has not gone past completed station)
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(c => c.ProjectNumber == projectNumber && c.CurrentStationId.HasValue).FirstOrDefault();
+            if(projectSheet == null)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Quality process cannot be started because the project has not been scanned in any station."
+                };
+            }
+            
+            if(this._processingStageRepository.TableAsNoTracking.Where(c=>c.Name == ProcessingStageConstants.QA_PROCESSING_STAGE).First().SequenceNumber 
+                < projectSheet.CurrentStation.ProcessingStage.SequenceNumber
+                )
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Quality process cannot be started because the project has gone past quality station."
+                };
+            }
+            
 
             return new ProcessSheetQualityModuleValidationDTO()
             {
@@ -218,7 +242,12 @@ namespace Service.Pattern.Service
                                                projectSheetItem = projectSheetItem
                                            }).ToList();
 
-            // TODO: Ensure the above query returns result
+            if(truckFamilyQuestionSets.Count() == 0)
+            {
+                throw new Exception("Questions has not been setup for this truck family and quality module.");
+            }
+
+            // Ensure the above query returns result
             var truckFamilyQualityModuleQuestionSetId = truckFamilyQuestionSets.First().truckFamilyQuestionManagementItem.TruckFamilyQualityModuleQuestionSetId;
             var truckFamilyQuestionSetRanges = this._truckFamilyQualityModuleQuestionRangeRepository
                 .TableAsNoTracking
@@ -397,7 +426,15 @@ namespace Service.Pattern.Service
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsFixed(Guid projectSheetQualityModuleDetailId)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-            // TODO: Question can be marked as fixed if the question is marked as in repair
+            // Question can be marked as fixed if the question is marked as in repair
+            if(!projectSheetQualityModuleDetail.QualityRepairPersonId.HasValue)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as fixed because its not in repair."
+                };
+            }
 
             // Question cannot be marked as fixed if the question is already marked as fixed
             if(projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsFixed.Value)
@@ -429,7 +466,7 @@ namespace Service.Pattern.Service
                 };
             }
 
-            // TODO: Question cannot be marked as not fixed if the question is verified
+            // Question cannot be marked as not fixed if the question is verified
             if (projectSheetQualityModuleDetail.IsVerified.HasValue && projectSheetQualityModuleDetail.IsVerified.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
