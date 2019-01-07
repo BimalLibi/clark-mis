@@ -126,7 +126,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Skip Question
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.SkipQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.SkipQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId, skipQuestionRequest.Comment);
 
                 return Json(new
                 {
@@ -165,7 +165,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Mark question as in repair
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsInRepair(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsInRepair(markQuestionAsInRepairRequest.ProjectSheetQualityModuleDetailId, markQuestionAsInRepairRequest.Comment);
                 return Json(new
                 {
                     success = true,
@@ -203,7 +203,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Mark question as fixed
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId, markQuestionAsFixedRequest.AdjustmentRootCauseId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsFixed(markQuestionAsFixedRequest.ProjectSheetQualityModuleDetailId, markQuestionAsFixedRequest.AdjustmentRootCauseId, markQuestionAsFixedRequest.Comment);
                 return Json(new
                 {
                     success = true,
@@ -241,7 +241,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Mark question as not fixed
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotFixed(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotFixed(markQuestionAsNotFixedRequest.ProjectSheetQualityModuleDetailId, markQuestionAsNotFixedRequest.Comment);
                 return Json(new
                 {
                     success = true,
@@ -279,7 +279,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Mark question as verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(
+                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
+                    markQuestionAsVerifiedRequest.Comment,
+                    markQuestionAsVerifiedRequest.EnteredValue,
+                    markQuestionAsVerifiedRequest.PicklistIds
+                    );
                 return Json(new
                 {
                     success = true,

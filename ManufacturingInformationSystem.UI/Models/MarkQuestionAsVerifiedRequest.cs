@@ -8,5 +8,8 @@ namespace ManufacturingInformationSystem.UI.Models
     public class MarkQuestionAsVerifiedRequest
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public string Comment { get; set; }
+        public decimal? EnteredValue { get; set; }
+        public List<Guid> PicklistIds { get; set; }
     }
 }

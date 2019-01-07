@@ -9,5 +9,6 @@ namespace ManufacturingInformationSystem.UI.Models
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
         public Guid AdjustmentRootCauseId { get; set; }
+        public string Comment { get; set; }
     }
 }

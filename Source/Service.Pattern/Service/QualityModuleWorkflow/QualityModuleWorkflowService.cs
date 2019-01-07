@@ -163,13 +163,14 @@ namespace Service.Pattern.Service
             }
         }
 
-        public ProjectSheetQualityModuleQuestionDTO SkipQuestion(Guid projectSheetQualityModuleDetailId)
+        public ProjectSheetQualityModuleQuestionDTO SkipQuestion(Guid projectSheetQualityModuleDetailId, string comment)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             projectSheetQualityModuleDetail.IsSkipped = true;
             projectSheetQualityModuleDetail.QualityInspectorId = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = comment;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
@@ -351,13 +352,14 @@ namespace Service.Pattern.Service
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
-        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId)
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId, string comment)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             projectSheetQualityModuleDetail.QualityRepairPersonId = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = DateTime.Now;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = comment;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
@@ -405,7 +407,7 @@ namespace Service.Pattern.Service
                 IsValid = true
             };
         }
-        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsFixed(Guid projectSheetQualityModuleDetailId, Guid adjustmentRootCauseId)
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsFixed(Guid projectSheetQualityModuleDetailId, Guid adjustmentRootCauseId, string comment)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             projectSheetQualityModuleDetail.QualityRepairPersonId = this._authenticationHelper.LoggedInUserID;
@@ -414,6 +416,7 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.AdjustmentRootCauseId = adjustmentRootCauseId;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = comment;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
@@ -482,7 +485,7 @@ namespace Service.Pattern.Service
             };
         }
 
-        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotFixed(Guid projectSheetQualityModuleDetailId)
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotFixed(Guid projectSheetQualityModuleDetailId, string comment)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             projectSheetQualityModuleDetail.IsFixed = false;
@@ -490,6 +493,7 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.AdjustmentRootCauseId = null;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = comment;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
@@ -529,7 +533,7 @@ namespace Service.Pattern.Service
             };
         }
 
-        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId)
+        public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds)
         {
             var qualityCheckResults = this._qualityCheckResultRepository.TableAsNoTracking.ToList();
 
@@ -538,9 +542,56 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.VerifiedDateTime = DateTime.Now;
             projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
-
+            projectSheetQualityModuleDetail.Comment = comment;
+            
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            // set value by question type
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
+            {
+
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
+            {
+                var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetail.Id).ToList();
+                foreach(var projectSheetQualityModuleDetailPickList in projectSheetQualityModuleDetailPickLists)
+                {
+                    this._projectSheetQualityModuleDetailPickListRepository.Delete(projectSheetQualityModuleDetailPickList.Id);
+                }
+
+                foreach (var pickListId in picklistIds)
+                {
+                    var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
+                    projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
+                    projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
+                    projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
+                    projectSheetQualityModuleDetailPickList.PickListId = pickListId;
+                    projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
+                    this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                }
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
+            {
+                projectSheetQualityModuleDetail.InputValue = enteredValue;                
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.INPUT_VALUE_WITH_RANGE)
+            {
+                var upperLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.UpperLimit;
+                var lowerLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.LowerLimit;
+
+                if (enteredValue.Value >= lowerLimit && enteredValue.Value <= upperLimit)
+                {
+                    projectSheetQualityModuleDetail.InputValue = enteredValue;                    
+                }
+                else
+                {
+                    throw new Exception("New values do not fall between lower and upper limit.");
+                }
+            }
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();

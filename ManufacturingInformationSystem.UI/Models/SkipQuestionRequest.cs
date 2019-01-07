@@ -8,5 +8,6 @@ namespace ManufacturingInformationSystem.UI.Models
     public class SkipQuestionRequest
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public string Comment { get; set; }
     }
 }
