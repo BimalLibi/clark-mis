@@ -80,6 +80,9 @@
 }
 
 <input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
+<input type="hidden" id="quality-module-1-id" value="@ViewBag.QualityModule1Id" />
+<input type="hidden" id="quality-module-2-id" value="@ViewBag.QualityModule2Id" />
+
 <div class="header-btn-wrapper">
     @if (isScanRedirectionAvailable)
     {
@@ -882,6 +885,7 @@
     </div>*@
 
 <div id="andOnLocationMap" class="overlay overlay-scale"></div>
+<div id="qualityModule" class="overlay overlay-scale"></div>
 <div id="andOnPopUp" class="modal"></div>
 <div id="commentPopUp" class="modal"></div>
 
@@ -921,7 +925,7 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
-    <script src='~/Scripts/App/QualityModuleWorkflow/QualityModule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    @*<script src='~/Scripts/App/QualityModuleWorkflow/QualityModule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>*@
     <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>

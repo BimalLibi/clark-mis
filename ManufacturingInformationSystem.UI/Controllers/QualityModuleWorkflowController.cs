@@ -17,12 +17,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
         #region Initialization
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IQualityModuleWorkflowService _qualityModuleWorkflowService;
+        private readonly IQualityModuleService _qualityModuleService;
+        private readonly IProjectSheetService _projectSheetService;
+
         public QualityModuleWorkflowController(
                 IQualityModuleWorkflowService qualityModuleWorkflowService,
+                IQualityModuleService qualityModuleService,
+                IProjectSheetService projectSheetService,
                 IAuthenticationHelper authenticationHelper
             )
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
+            this._qualityModuleService = qualityModuleService;
+            this._projectSheetService = projectSheetService;
             this._authenticationHelper = authenticationHelper;
         }
         #endregion
@@ -454,14 +461,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        public ActionResult GetQualityModule1(string projectSheetId)
+        public ActionResult GetQualityModule1(string projectNumber, Guid qualityModuleId)
         {
             var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
             return PartialView("_QualityModule", projectSheetQualityModuleDTO);
         }
-        public ActionResult GetQualityModule2(string projectSheetId)
+        public ActionResult GetQualityModule2(string projectNumber, Guid qualityModuleId)
         {
+            //var qualityModule = this._qualityModuleService.GetByName("Quality Module2");
+
             var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
+            //projectSheetQualityModuleDTO.ProjectNumber = projectNumber;
+            //projectSheetQualityModuleDTO.QualityModuleId = qualityModule.Id;
+            //projectSheetQualityModuleDTO.QualityModuleName = qualityModule.Name;
             return PartialView("_QualityModule", projectSheetQualityModuleDTO);
         }
     }

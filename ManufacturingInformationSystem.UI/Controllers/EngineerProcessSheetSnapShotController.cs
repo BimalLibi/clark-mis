@@ -27,6 +27,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ITruckModelCategoryService _truckModelCategoryService;
         private readonly IUserManagementService _userManagementService;
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
+        private readonly IQualityModuleService _qualityModuleService;
 
         public EngineerProcessSheetSnapShotController(IAuthenticationHelper authenticationHelper,
             IEngineerProjectSheetDetailService engineerProjectSheetDetailService,
@@ -39,7 +40,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProcessingStageService processStageService,
             ITruckModelCategoryService truckModelCategoryService,
             IUserManagementService userManagementService,
-            IBlacklistPasscodeService blacklistPasscodeService)
+            IBlacklistPasscodeService blacklistPasscodeService,
+            IQualityModuleService qualityModuleService)
         {
             _authenticationHelper = authenticationHelper;
             _engineerProjectSheetDetailService = engineerProjectSheetDetailService;
@@ -53,6 +55,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _truckModelCategoryService = truckModelCategoryService;
             _userManagementService = userManagementService;
             _blacklistPasscodeService = blacklistPasscodeService;
+            _qualityModuleService = qualityModuleService;
         }
         //
         // GET: /EngineerProcessSheetSnapShot/
@@ -68,6 +71,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 isScanPageButtonAvailable = true;
             }
+
+            var qualityModules = _qualityModuleService.GetAll();
+            ViewBag.QualityModule1Id = qualityModules.Where(x => x.Name.Equals("Quality Module1")).FirstOrDefault().Id;
+            ViewBag.QualityModule2Id = qualityModules.Where(x => x.Name.Equals("Quality Module2")).FirstOrDefault().Id;
+
             ViewBag.ScanButtonAvailable = isScanPageButtonAvailable;
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
