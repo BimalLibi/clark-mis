@@ -210,6 +210,9 @@ window.app.engineerProjectSheet = (function ($) {
         e.preventDefault();
         var detailOption = $(this).attr("data-tab");
         var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+        var qualityModuleId1 = $('#quality-module-1-id').val();
+        var qualityModuleId2 = $('#quality-module-2-id').val();
+
         var url = "";
         $(".interactive-ui-login").addClass("hidden");
         if (detailOption == "Variant Option") {
@@ -258,7 +261,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Quality 1") {
-            url = "/QualityModuleWorkflow/GetQualityModule1?projectNumber=" + projectSheetId;
+            url = "/QualityModuleWorkflow/GetQualityModule1?projectNumber=" + projectSheetId + "&qualityModuleId=" + qualityModuleId1;
             $(this).parent().find('.cbom').removeClass("active");
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
@@ -267,7 +270,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(this).parent().find('.quality2').removeClass("active");
             $(this).addClass('active');
         } else if (detailOption == "Quality 2") {
-            url = "/QualityModuleWorkflow/GetQualityModule2?projectNumber=" + projectSheetId;
+            url = "/QualityModuleWorkflow/GetQualityModule2?projectNumber=" + projectSheetId + "&qualityModuleId=" + qualityModuleId2;
             $(this).parent().find('.cbom').removeClass("active");
             $(this).parent().find('.home').removeClass("active");
             $(this).parent().find('.pick-list').removeClass("active");
@@ -532,6 +535,8 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).find('.pick-list').removeClass("active");
         $(document).find('.variant-option').removeClass("active");
         $(document).find('.home').removeClass("active");
+        $(document).find('.quality1').removeClass("active");
+        $(document).find('.quality2').removeClass("active");
 
 
         if ($(this).attr('data-url') == "first-page") {
@@ -998,6 +1003,7 @@ window.app.engineerProjectSheet = (function ($) {
         $('#btnLogOut').hide();
         $('#loggedInLbl').hide();
         $('#loggedInUser').hide();
+        $(window).trigger('app.engineerProjectSheet.onLogOut');
     };
     
 
