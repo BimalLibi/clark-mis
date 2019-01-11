@@ -92,6 +92,7 @@
     };
 
     var fnUpdateVueProps = function (model) {
+        debugger;
         var projectInfo = {
             projectsheetid: model.data.ProjectSheetId,
             projectnumber: model.data.ProjectNumber

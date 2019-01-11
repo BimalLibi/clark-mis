@@ -89,6 +89,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         success = false,
                         message = validationResult.ValidationMessage,
+                        hasQualityModuleStarted = false,
                         data = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
                 }                              
@@ -100,6 +101,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = true,
                     message = "Quality process started successfully.",
+                    hasQualityModuleStarted = true,
                     data = projectSheetQualityModuleDTO
                 }, JsonRequestBehavior.AllowGet);
             }
@@ -109,6 +111,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = false,
+                    hasQualityModuleStarted = false,
                     message = "The process cannot be continued because of error."
                 }, JsonRequestBehavior.AllowGet);
             }
