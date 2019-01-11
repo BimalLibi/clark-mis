@@ -6,7 +6,6 @@
 <div class="table-detail">
     <div id="quality-module-app">
         <div style="color: white;">
-            <p> Is User Logged In? {{ isuserloggedin }}               |                         Username: {{ user.username || 'User not logged in' }}</p>
         </div>
         <div class="row table-group quality-module table-group" id="quality-module">
             <div class="col-xs-12 col-sm-12">
@@ -42,8 +41,8 @@
                                                          :maxindex="summaryinfo.questionsCount"
                                                          :isuserloggedin="isuserloggedin"
                                                          v-if="currentquestionindex === i+1"
-                                                         v-on:onsave="save(obj)"
-                                                         v-on:onchangequestion="changequestion">
+                                                         v-on:onchangequestion="changequestion"
+                                                         v-on:onsave="save">
                                 </quality-module-question>
                             </div>
                         </div>

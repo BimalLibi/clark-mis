@@ -1,17 +1,15 @@
 ﻿window.app.qualityModule = (function ($) {
-    var vm;
-    var btnContainer$ = $('.form-btn-wrap');
+    var vm; // Variable to store Vue Instance
 
-    var loggedInUser;
-
-    var qualityModule$ = $('#qualitymoduleapp');
+    var qualityModuleApp$ = $('#quality-module-app');
 
     // Stores the Response Object from API
     var model = {};
     var qualityModuleTitle = '';
 
     var detailPlannedGoals$ = $('#detail-planned-goals');
-
+    
+    // Set Headers for AJAX Request
     var setHeaders = function () {
         if (vm.isuserloggedin) {
             $.ajaxSetup({
@@ -26,6 +24,8 @@
 
     };
 
+    // Common method for AJAX GET Request 
+    // Returns Promise
     var getRequest = function (url) {
         setHeaders();
         var $d = $.Deferred();
@@ -39,6 +39,8 @@
         return $d.promise();
     };
 
+    // Common method for AJAX POST Request 
+    // Returns Promise
     var postRequest = function (url, model) {
         setHeaders();
         var $d = $.Deferred();
@@ -52,12 +54,12 @@
         return $d.promise();
     };
 
-    // Returns ProjectNumber
+    // Returns ProjectNumber From UI
     var fnGetProjectNumber = function () {
         return detailPlannedGoals$.find('#projectSheetId').val();
     };
 
-    // Retrieve the QualityModuleId
+    // Retrieve the QualityModuleId From UI 
     var fnGetQualityModuleId = function () {
         var qualityModuleId = '';
 
@@ -92,26 +94,38 @@
     };
 
     var fnUpdateVueProps = function (model) {
-        debugger;
-        var projectInfo = {
-            projectsheetid: model.data.ProjectSheetId,
-            projectnumber: model.data.ProjectNumber
-        };
+        console.log('Before Update');
+        console.log(vm);
+        if (!model.data.QuestionTypeId) {
+            var projectInfo = {
+                projectsheetid: model.data.ProjectSheetId,
+                projectnumber: model.data.ProjectNumber
+            };
 
-        vm.projectinfo = Object.assign({}, vm.projectinfo, projectInfo);
+            vm.projectinfo = Object.assign({}, vm.projectinfo, projectInfo);
 
-        var qualityModuleInfo = {
-            hasqualitymodulestarted: model.hasQualityModuleStarted,
-            projectsheetqualitymoduledetailid: '',
-            qualitymoduleid: model.data.QualityModuleId,
-            qualitymodulename: model.data.QualityModuleName,
-            finalapproveddate: model.data.FinalApprovalDoneDateTime,
-            finalapprovedby: model.data.FinalApprovalDoneBy
-        };
+            var qualityModuleInfo = {
+                hasqualitymodulestarted: model.hasQualityModuleStarted || vm.qualitymoduleinfo.hasqualitymodulestarted,
+                projectsheetqualitymoduledetailid: '',
+                qualitymoduleid: model.data.QualityModuleId,
+                qualitymodulename: model.data.QualityModuleName,
+                finalapproveddate: model.data.FinalApprovalDoneDateTime,
+                finalapprovedby: model.data.FinalApprovalDoneBy
+            };
 
-        vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
+            vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
 
-        vm.questions = Object.assign([], vm.questions, model.data.ProjectSheetQualityModuleDetailDTOs);
+            vm.questions = Object.assign([], vm.questions, model.data.ProjectSheetQualityModuleDetailDTOs);
+        } else {
+            // Model is for the Record Answer 
+            vm.questions = vm.questions.map(function (item) {
+                if (item.Id === model.data.Id) {
+                    item = Object.assign({}, item, model.data);
+                }
+                return item;
+            });
+        }
+        
 
         var summaryInfo = {
             questionsCount: fnGetQuestionsCount(vm.questions),
@@ -121,6 +135,9 @@
         };
 
         vm.summaryinfo = Object.assign([], vm.summaryinfo, summaryInfo);
+
+        console.log('After Vue Prop Update');
+        console.log(vm);
     };
 
     var fnGetQualityModuleQuestions = function () {
@@ -179,11 +196,14 @@
         createVueComponents();
         createVueInstance();
         fnGetQualityModuleQuestions();
+
+        // Popup Keyboard Test
+        //qualityModuleApp$.find('#keyboard').keyboard();
     };
 
     // Vue Part Starts
     var createVueComponents = function () {
-        // Not Used Anymore
+        // Not Used Now
         Vue.component('quality-module-container', {
             props: ['isuserloggedin', 'user'],
             template: `
@@ -238,7 +258,7 @@
                         :questiontype="question.QuestionType" 
                         :question="question"
                         :isuserloggedin="isuserloggedin"
-                        :enteredvalue="question.EnteredValue"
+                        :enteredvalue="enteredvalue"
                         v-on:onInputChange="onInputChange">
                     </quality-module-question-type>
 
@@ -267,29 +287,27 @@
             `,
             data: function () {
                 return {
-                    ProjectSheetQualityModuleDetailId: this.question.Id,
-                    QualityCheckResultId: this.question.QualityCheckResultId,
-                    inputvalue: this.question.EnteredValue,
+                    projectsheetqualitymoduledetailid: this.question.Id,
+                    qualitycheckresultid: this.question.QualityCheckResultId,
+                    enteredvalue: this.question.EnteredValue,
                     comment: this.question.Comment,
-                    PicklistIds: this.question.PicklistIds
+                    picklistids: this.question.PicklistIds
                 };
             },
             methods: {
                 onInputChange: function (param) {
-                    this.inputValue = param;
+                    this.enteredvalue = param;
                 },
                 submit: function (event) {
                     console.log('Submit');
-                    ////var data = {
-                    ////    ProjectSheetQualityModuleDetailId: this.ProjectSheetQualityModuleDetailId,
-                    ////    QualityCheckResultId: this.QualityCheckResultId,
-                    ////    inputvalue: this.inputValue,
-                    ////    comment: this.comment,
-                    ////    PicklistIds: this.PicklistIds
-                    ////};
-                    ////save(JSON.stringify(data));
-                    //fnSave(data);
-                    ////this.$emit('onsave', JSON.stringify(data));
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        QualityCheckResultId: this.qualitycheckresultid,
+                        PicklistIds: this.picklistids,
+                        EnteredValue: this.enteredvalue,
+                        Comment: this.comment
+                    };
+                    this.$emit('onsave', entity);
                 },
                 nextQuestion: function (event) {
                     this.index = this.index + 1;
@@ -308,9 +326,8 @@
             props: ['questiontype', "enteredvalue", "isuserloggedin"],
             template: `
                 <div>
-                    {{questiontype}}
                     <div v-show="questiontype == 'Input Value with Range'" :key="questiontype">
-                        <input type="text" class="form-control" v-model="enteredvalue" :disabled="!isuserloggedin"  v-on:change="onInputChange"/>
+                        <input type="text" class="form-control" id="keyboard" v-model="enteredvalue" :disabled="!isuserloggedin"  v-on:change="onInputChange"/>
                     </div>
 
                     <div v-show="questiontype == 'Pass / Fail'" :key="questiontype">
@@ -413,16 +430,7 @@
                 }
             },
             methods: {
-                onQuestionTypeChange: function (event) {
-                    this.currentquestionindex = +event.target.value;
-                    console.log(this.currentquestionindex);
-                },
-                changequestion: function (index) {
-                    this.currentquestionindex = index;
-                    console.log(this.currentquestionindex);
-                },
                 startqualityinspection: function (event) {
-                    debugger;
                     var qualityModuleId = fnGetQualityModuleId();
                     var projectNumber = fnGetProjectNumber();
 
@@ -433,7 +441,6 @@
                     };
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
-                            debugger;
                             if (res.success) {
                                 fnUpdateVueProps(res);
                             } else {
@@ -441,10 +448,24 @@
                             }
                         })
                         .fail(function (err) {
-                            if (!loggedInUser) {
-                                errorBox('User should be logged in');
-                            }
                             console.log(err);
+                        });
+                },
+                onQuestionTypeChange: function (event) {
+                    this.currentquestionindex = +event.target.value;
+                },
+                changequestion: function (index) {
+                    this.currentquestionindex = index;
+                },
+                save: function (entity) {
+                    var url = '/QualityModuleWorkflow/RecordAnswer';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            debugger;
+                            fnUpdateVueProps(res);
+                        })
+                        .fail(function (err) {
+                            console.log('Error has occurred');
                         });
                 }
             }
