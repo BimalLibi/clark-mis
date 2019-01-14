@@ -8,7 +8,7 @@
     var qualityModuleTitle = '';
 
     var detailPlannedGoals$ = $('#detail-planned-goals');
-    
+
     // Set Headers for AJAX Request
     var setHeaders = function () {
         if (vm.isuserloggedin) {
@@ -94,8 +94,6 @@
     };
 
     var fnUpdateVueProps = function (model) {
-        console.log('Before Update');
-        console.log(vm);
         if (!model.data.QuestionTypeId) {
             var projectInfo = {
                 projectsheetid: model.data.ProjectSheetId,
@@ -135,9 +133,6 @@
         };
 
         vm.summaryinfo = Object.assign([], vm.summaryinfo, summaryInfo);
-
-        console.log('After Vue Prop Update');
-        console.log(vm);
     };
 
     var fnGetQualityModuleQuestions = function () {
@@ -147,8 +142,6 @@
         var url = '/QualityModuleWorkflow/GetProjectSheetQualityModuleQuestions?projectNumber=' + projectNumber + '&qualityModuleId=' + qualityModuleId;
         getRequest(url)
             .then(function (res) {
-                console.log(vm);
-
                 if (res.success) {
                     fnUpdateVueProps(res);
                 }
@@ -193,6 +186,7 @@
 
     var initUI = function () {
         var qualityModuleId = fnGetQualityModuleId();
+        
         createVueComponents();
         createVueInstance();
         fnGetQualityModuleQuestions();
@@ -325,26 +319,31 @@
         Vue.component('quality-module-question-type', {
             props: ['questiontype', "enteredvalue", "isuserloggedin"],
             template: `
-                <div>
-                    <div v-show="questiontype == 'Input Value with Range'" :key="questiontype">
+                <div v-cloak>
+                    <div v-if="questiontype == 'Input Value with Range'" :key="questiontype">
                         <input type="text" class="form-control" id="keyboard" v-model="enteredvalue" :disabled="!isuserloggedin"  v-on:change="onInputChange"/>
                     </div>
 
-                    <div v-show="questiontype == 'Pass / Fail'" :key="questiontype">
+                    <div v-if="questiontype == 'Pass / Fail'" :key="questiontype" v-cloak>
                         <pass-fail-question-type></pass-fail-question-type>
                     </div>
 
-                    <div v-show="questiontype == 'Pass / Fail with Input Box'" :key="questiontype">
+                    <div v-if="questiontype == 'Pass / Fail with Input Box'" :key="questiontype">
                         <pass-fail-question-type></pass-fail-question-type>
                         <input type="number" class="form-control" :disabled="!isuserloggedin"  v-model="enteredvalue" />
                     </div>
 
-                    <div v-show="questiontype == 'Pass / Fail - Pick Multiple'" :key="questiontype">
+                    <div v-if="questiontype == 'Pass / Fail - Pick Multiple'" :key="questiontype">
                         <pass-fail-question-type></pass-fail-question-type>
                         <!-- Need to show multi select dropdown -->
                     </div>
                 </div>
             `,
+            data: function () {
+                return {
+                    qualitycheckresults: []
+                };
+            },
             methods: {
                 onInputChange: function (event) {
                     this.$emit('onInputChange', event.target.value);
@@ -359,10 +358,10 @@
         });
 
         Vue.component('pass-fail-question-type', {
-            props: [],
+            props: ['selected'],
             template: `
-                <div>
-                    <button class="btn btn-green">
+                <div v-cloak>
+                    <button class="btn btn-green" v-on:click="onPassFailChange" value="pass">
                         <span> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
                         Pass
                     </button>
@@ -374,11 +373,14 @@
             `,
             data: function () {
                 return {
-                    selected: false
+                    qualitycheckresults: this.getQualityCheckResults
                 };
             },
-            method: {
-
+            methods: {
+                onPassFailChange: function (event) {
+                    debugger;
+                    this.$emit('onInputChange', event.target.value);
+                }
             }
         });
     };
@@ -461,7 +463,6 @@
                     var url = '/QualityModuleWorkflow/RecordAnswer';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
-                            debugger;
                             fnUpdateVueProps(res);
                         })
                         .fail(function (err) {
