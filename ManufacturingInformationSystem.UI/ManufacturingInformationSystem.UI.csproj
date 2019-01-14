@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\QualityCheckResultController.cs" />
     <Compile Include="Controllers\QAPicklistController.cs" />
     <Compile Include="Controllers\QAQuestionCategoryController.cs" />
     <Compile Include="Controllers\AndOnInteractiveUIController.cs" />

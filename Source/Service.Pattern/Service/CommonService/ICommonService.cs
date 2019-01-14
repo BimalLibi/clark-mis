@@ -31,5 +31,7 @@ namespace Service.Pattern.Service
         List<UserNotificationMatrixDTO> GetUserNotificationMatrix(Guid issueId, Guid? categoryId, Guid lineId);
         ValidationDTO StartShiftSchedular();
         ValidationDTO EndShiftSchedular();
+
+        IQueryable<QualityCheckResult> GetQualityCheckResults();
     }
 }

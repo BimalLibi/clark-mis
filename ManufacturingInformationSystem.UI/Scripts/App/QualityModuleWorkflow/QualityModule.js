@@ -54,6 +54,19 @@
         return $d.promise();
     };
 
+    var fnGetQualityCheckResultOptions = function () {
+        var url = '/QualityCheckResult/GetQualityCheckResults';
+        getRequest(url)
+            .then(function (response) {
+                vm.qualitycheckresultoptions = response.data.map(function (item) {
+                    return item;
+                });
+            })
+            .fail(function (error) {
+                console.log('Error Retrieving Quality Check Result Options');
+            });
+    };
+
     // Returns ProjectNumber From UI
     var fnGetProjectNumber = function () {
         return detailPlannedGoals$.find('#projectSheetId').val();
@@ -190,6 +203,7 @@
         createVueComponents();
         createVueInstance();
         fnGetQualityModuleQuestions();
+        fnGetQualityCheckResultOptions();
 
         // Popup Keyboard Test
         //qualityModuleApp$.find('#keyboard').keyboard();
@@ -243,20 +257,25 @@
         });
 
         Vue.component('quality-module-question', {
-            props: ['question', "index", "maxindex", 'isuserloggedin'],
+            props: ['question', "index", "maxindex", 'isuserloggedin', 'qualitycheckresultoptions'],
             template: `
                 <div class="grid-body">
                     <label>{{question.Question}}</label>
 
                     <quality-module-question-type 
-                        :questiontype="question.QuestionType" 
-                        :question="question"
                         :isuserloggedin="isuserloggedin"
+                        :questiontype="question.QuestionType" 
                         :enteredvalue="enteredvalue"
-                        v-on:onInputChange="onInputChange">
+                        :qualitycheckresultid="qualitycheckresultid"
+                        :qualitycheckresultoptions="qualitycheckresultoptions"
+                        v-on:onInputChange="onInputChange"
+                        v-on:onPassFailChange="onPassFailChange">
                     </quality-module-question-type>
 
-                    <textarea class="form-control" placeholder="Type Comment Here" :disabled="!isuserloggedin"  v-model="comment"></textarea>
+                    <textarea class="form-control" placeholder="Type Comment Here" 
+                        :disabled="!isuserloggedin" 
+                        v-model="comment">
+                    </textarea>
 
                     <div class="form-btn-wrap" >
                         <button class="btn btn-grey btn-prev"
@@ -292,6 +311,9 @@
                 onInputChange: function (param) {
                     this.enteredvalue = param;
                 },
+                onPassFailChange: function (qualitycheckresultid) {
+                    this.qualitycheckresultid = qualitycheckresultid;
+                },
                 submit: function (event) {
                     console.log('Submit');
                     var entity = {
@@ -317,69 +339,75 @@
         });
 
         Vue.component('quality-module-question-type', {
-            props: ['questiontype', "enteredvalue", "isuserloggedin"],
+            props: ['questiontype', "enteredvalue", "isuserloggedin", "qualitycheckresultoptions", "qualitycheckresultid"],
             template: `
-                <div v-cloak>
+                <div>
                     <div v-if="questiontype == 'Input Value with Range'" :key="questiontype">
-                        <input type="text" class="form-control" id="keyboard" v-model="enteredvalue" :disabled="!isuserloggedin"  v-on:change="onInputChange"/>
+                        <input type="text" class="form-control" id="keyboard" 
+                            v-model="enteredvalue" :disabled="!isuserloggedin" 
+                            v-on:change="onInputChange" />
                     </div>
 
                     <div v-if="questiontype == 'Pass / Fail'" :key="questiontype" v-cloak>
-                        <pass-fail-question-type></pass-fail-question-type>
+                        <pass-fail-question-type 
+                            :isuserloggedin="isuserloggedin"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :qualitycheckresultid="qualitycheckresultid"
+                            v-on:onPassFailChange="onPassFailChange">
+                        </pass-fail-question-type>
                     </div>
 
                     <div v-if="questiontype == 'Pass / Fail with Input Box'" :key="questiontype">
-                        <pass-fail-question-type></pass-fail-question-type>
-                        <input type="number" class="form-control" :disabled="!isuserloggedin"  v-model="enteredvalue" />
+                        <pass-fail-question-type 
+                            :isuserloggedin="isuserloggedin"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :qualitycheckresultid="qualitycheckresultid"
+                            v-on:onPassFailChange="onPassFailChange">
+                        </pass-fail-question-type>
+                        <input type="number" class="form-control" 
+                            :disabled="!isuserloggedin" 
+                            v-model="enteredvalue" 
+                            v-on:change="onInputChange" />
                     </div>
 
                     <div v-if="questiontype == 'Pass / Fail - Pick Multiple'" :key="questiontype">
-                        <pass-fail-question-type></pass-fail-question-type>
+                        <pass-fail-question-type 
+                            :isuserloggedin="isuserloggedin"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :qualitycheckresultid="qualitycheckresultid"
+                            v-on:onPassFailChange="onPassFailChange">
+                        </pass-fail-question-type>
                         <!-- Need to show multi select dropdown -->
                     </div>
                 </div>
             `,
-            data: function () {
-                return {
-                    qualitycheckresults: []
-                };
-            },
             methods: {
                 onInputChange: function (event) {
                     this.$emit('onInputChange', event.target.value);
-                }
-            },
-            watch: {
-                questiontype: function () {
-                    //var test = this.questiontype;
-                    debugger;
+                },
+                onPassFailChange: function (qualitycheckresultid) {
+                    this.$emit('onPassFailChange', qualitycheckresultid);
                 }
             }
         });
 
         Vue.component('pass-fail-question-type', {
-            props: ['selected'],
+            props: ['qualitycheckresultoptions', 'qualitycheckresultid', 'isuserloggedin'],
             template: `
-                <div v-cloak>
-                    <button class="btn btn-green" v-on:click="onPassFailChange" value="pass">
-                        <span> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
-                        Pass
-                    </button>
-                    <button class="btn btn-red">
-                        <span> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
-                        Fail
-                    </button>
+                <div>
+                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+                        <button class="btn" v-on:click="onPassFailChange" 
+                            :value="item.Id"
+                            :disabled="!isuserloggedin">
+                            {{ item.Name }}
+                        </button>
+                    </div>
                 </div>
             `,
-            data: function () {
-                return {
-                    qualitycheckresults: this.getQualityCheckResults
-                };
-            },
             methods: {
                 onPassFailChange: function (event) {
-                    debugger;
-                    this.$emit('onInputChange', event.target.value);
+                    this.qualitycheckresultid = event.currentTarget.value;
+                    this.$emit('onPassFailChange', this.qualitycheckresultid);
                 }
             }
         });
@@ -408,6 +436,7 @@
                     finalapproveddate: '',
                     finalapprovedby: ''
                 },
+                qualitycheckresultoptions: [],
                 questions: [],
                 summaryinfo: {
                     questionsCount: 0,

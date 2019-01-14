@@ -40,6 +40,7 @@
                                                          :index="i"
                                                          :maxindex="summaryinfo.questionsCount"
                                                          :isuserloggedin="isuserloggedin"
+                                                         :qualitycheckresultoptions="qualitycheckresultoptions"
                                                          v-if="currentquestionindex === i+1"
                                                          v-on:onchangequestion="changequestion"
                                                          v-on:onsave="save">
@@ -48,8 +49,8 @@
                         </div>
 
                         <div class="form-btn-wrap" v-else v-cloak>
-                            <button class="btn btn-blue" 
-                                    id="btn-start-quality-inspection" 
+                            <button class="btn btn-blue"
+                                    id="btn-start-quality-inspection"
                                     :disabled="!isuserloggedin"
                                     v-on:click="startqualityinspection">
                                 Start Quality Inspection
@@ -64,6 +65,3 @@
 </div>
 
 <script src="~/Scripts/App/QualityModuleWorkflow/QualityModule.js"></script>
-
-
-

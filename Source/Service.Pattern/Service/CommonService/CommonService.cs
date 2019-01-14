@@ -52,6 +52,8 @@ namespace Service.Pattern
         private readonly IAndOnStationBulbRepository _andOnStationbulbRepository;
         private readonly IAndOnEventStoppageRepository _andOnEventStoppageRepository;
         private readonly IAndOnBulbService _andOnBulbService;
+        private readonly IQualityCheckResultRepository _qualityResultCheckRepository;
+
         public CommonService(IApplicationUserRepository applicationUserRepository,
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
@@ -77,7 +79,8 @@ namespace Service.Pattern
              IAndOnService andOnService,
             IAndOnStationBulbRepository andOnStationBulbRepository,
             IAndOnEventStoppageRepository andOnEventStoppageRepository,
-            IAndOnBulbService andOnBulbService
+            IAndOnBulbService andOnBulbService,
+            IQualityCheckResultRepository qualityResultCheckRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -106,6 +109,7 @@ namespace Service.Pattern
             this._andOnStationbulbRepository = andOnStationBulbRepository;
             this._andOnEventStoppageRepository = andOnEventStoppageRepository;
             this._andOnBulbService = andOnBulbService;
+            this._qualityResultCheckRepository = qualityResultCheckRepository;
         }
 
         public IQueryable<ApplicationConfig> GetAllConfiguration()
@@ -127,6 +131,10 @@ namespace Service.Pattern
             return this._reasonRepo.TableAsNoTracking;
         }
 
+        public IQueryable<QualityCheckResult> GetQualityCheckResults()
+        {
+            return this._qualityResultCheckRepository.TableAsNoTracking;
+        }
         public List<string> GetHolidayList()
         {
             string conString = WebConfigurationManager.ConnectionStrings["HolidayDataConStr"].ConnectionString;
