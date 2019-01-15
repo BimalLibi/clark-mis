@@ -63,7 +63,26 @@
                 });
             })
             .fail(function (error) {
-                console.log('Error Retrieving Quality Check Result Options');
+                var message = 'Error Retrieving Quality Check Result Options';
+                swal({
+                    text: message
+                });
+            });
+    };
+
+    var fnGetPicklistOptions = function () {
+        var url = '/QualityModuleWorkflow/GetAllPickList';
+        getRequest(url)
+            .then(function (response) {
+                vm.picklistoptions = response.data.map(function (item) {
+                    return item;
+                });
+            })
+            .fail(function (error) {
+                var message = 'Error Retrieving Quality Check Result Options';
+                swal({
+                    text: message
+                });
             });
     };
 
@@ -160,7 +179,10 @@
                 }
             })
             .fail(function (err) {
-                console.log(err);
+                var message = 'Error Retrieving Quality Module Questions';
+                swal({
+                    text: message
+                });
             });
     };
 
@@ -204,6 +226,7 @@
         createVueInstance();
         fnGetQualityModuleQuestions();
         fnGetQualityCheckResultOptions();
+        fnGetPicklistOptions();
 
         // Popup Keyboard Test
         //qualityModuleApp$.find('#keyboard').keyboard();
@@ -257,24 +280,27 @@
         });
 
         Vue.component('quality-module-question', {
-            props: ['question', "index", "maxindex", 'isuserloggedin', 'qualitycheckresultoptions'],
+            props: ['question', "index", "maxindex", 'isuserloggedin', 'qualitycheckresultoptions', 'picklistoptions'],
             template: `
                 <div class="grid-body">
                     <label>{{question.Question}}</label>
 
                     <quality-module-question-type 
                         :isuserloggedin="isuserloggedin"
-                        :questiontype="question.QuestionType" 
-                        :enteredvalue="enteredvalue"
-                        :qualitycheckresultid="qualitycheckresultid"
+                        :isanswered="isanswered"
+                        :question="question"
                         :qualitycheckresultoptions="qualitycheckresultoptions"
+                        :picklistoptions="picklistoptions"
                         v-on:onInputChange="onInputChange"
-                        v-on:onPassFailChange="onPassFailChange">
+                        v-on:onPassFailChange="onPassFailChange"
+                        v-on:onPicklistSelect="onPicklistSelect">
                     </quality-module-question-type>
 
                     <textarea class="form-control" placeholder="Type Comment Here" 
-                        :disabled="!isuserloggedin" 
-                        v-model="comment">
+                        :disabled="!isuserloggedin || isanswered" 
+                        ref="comment"
+                        v-model="comment"
+                        v-on:focus="onFocus">
                     </textarea>
 
                     <div class="form-btn-wrap" >
@@ -285,7 +311,7 @@
                         </button>
 
                         <button type="submit" class="btn btn-blue" 
-                            :disabled="!isuserloggedin" 
+                            :disabled="!isuserloggedin || isanswered" 
                             v-on:click.prevent="submit" >
                             Submit
                         </button>
@@ -298,6 +324,15 @@
                     </div>
                 </div>
             `,
+            computed: {
+                isanswered: function () {
+                    //this.$emit('questionstatus', {
+                    //    isanswered: this.question.QualityInspectorId !== null,
+                    //    hadissue: this.question.HadIssue
+                    //});
+                    return this.question.QualityInspectorId !== null;
+                }
+            },
             data: function () {
                 return {
                     projectsheetqualitymoduledetailid: this.question.Id,
@@ -308,14 +343,19 @@
                 };
             },
             methods: {
+                onFocus: function (event) {
+                    $(event.target).keyboard();
+                },
                 onInputChange: function (param) {
                     this.enteredvalue = param;
                 },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.qualitycheckresultid = qualitycheckresultid;
                 },
+                onPicklistSelect: function (picklistids) {
+                    this.picklistids = picklistids;
+                },
                 submit: function (event) {
-                    console.log('Submit');
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
@@ -339,66 +379,172 @@
         });
 
         Vue.component('quality-module-question-type', {
-            props: ['questiontype', "enteredvalue", "isuserloggedin", "qualitycheckresultoptions", "qualitycheckresultid"],
+            props: ["isuserloggedin", "isanswered", "question", "qualitycheckresultoptions", "picklistoptions"],
             template: `
                 <div>
-                    <div v-if="questiontype == 'Input Value with Range'" :key="questiontype">
+                    <div v-if="question.QuestionType == 'Input Value with Range'" :key="question.QuestionType">
                         <input type="text" class="form-control" id="keyboard" 
-                            v-model="enteredvalue" :disabled="!isuserloggedin" 
-                            v-on:change="onInputChange" />
+                            v-model="enteredvalue" 
+                            :disabled="!isuserloggedin || isanswered" 
+                            v-on:change="onInputChange" 
+                            v-on:focus="onFocus" />
                     </div>
 
-                    <div v-if="questiontype == 'Pass / Fail'" :key="questiontype" v-cloak>
+                    <div v-if="question.QuestionType == 'Pass / Fail'" :key="question.QuestionType" v-cloak>
                         <pass-fail-question-type 
                             :isuserloggedin="isuserloggedin"
-                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
                     </div>
 
-                    <div v-if="questiontype == 'Pass / Fail with Input Box'" :key="questiontype">
+                    <div v-if="question.QuestionType == 'Pass / Fail with Input Box'" :key="question.QuestionType">
                         <pass-fail-question-type 
                             :isuserloggedin="isuserloggedin"
-                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
                         <input type="number" class="form-control" 
-                            :disabled="!isuserloggedin" 
-                            v-model="enteredvalue" 
+                            :disabled="!isuserloggedin || isanswered" 
+                            v-model="enteredvalue"
+                            v-on:focus="onFocus"
                             v-on:change="onInputChange" />
                     </div>
 
-                    <div v-if="questiontype == 'Pass / Fail - Pick Multiple'" :key="questiontype">
-                        <pass-fail-question-type 
+                    <div v-if="question.QuestionType == 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
+                        <pass-fail-pick-multiple 
                             :isuserloggedin="isuserloggedin"
-                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
-                            v-on:onPassFailChange="onPassFailChange">
-                        </pass-fail-question-type>
-                        <!-- Need to show multi select dropdown -->
+                            :picklisttypeid="question.PickListTypeId"
+                            :selectedpicklists="question.ProjectSheetQualityModuleQuestionPickListDTOs"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :picklistoptions="picklistoptions"
+                            v-on:onPassFailChange="onPassFailChange"
+                            v-on:onPicklistSelect="onPicklistSelect">
+                        </pass-fail-pick-multiple>
                     </div>
+                    
                 </div>
             `,
+            computed: {
+                enteredvalue: function () {
+                    if (this.question.HadIssue) {
+                        return this.question.FailedValue;
+                    } else if (!this.question.HadIssue) {
+                        return this.question.InputValue;
+                    } else {
+                        return '';
+                    }
+                },
+                qualitycheckresultid: function () {
+                    return this.question.QualityCheckResultId || '';
+                }
+            },
             methods: {
                 onInputChange: function (event) {
                     this.$emit('onInputChange', event.target.value);
                 },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.$emit('onPassFailChange', qualitycheckresultid);
+                },
+                onPicklistSelect: function (picklistids) {
+                    this.$emit('onPicklistSelect', picklistids);
+                },
+                onFocus: function (event) {
+                    $(event.target).keyboard();
+                }
+            }
+        });
+
+        Vue.component('pass-fail-pick-multiple', {
+            props: ['isuserloggedin', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
+            template: `
+                <div>
+                    <div>
+                        <pass-fail-question-type 
+                            :isuserloggedin="isuserloggedin"
+                            :isanswered="isanswered"
+                            :qualitycheckresultid="qualitycheckresultid"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            v-on:onPassFailChange="onPassFailChange">
+                        </pass-fail-question-type>
+                        <button 
+                            :disabled="!isuserloggedin || isanswered"
+                            v-on:click="showpicklist = !showpicklist">Pick</button>
+
+                        <div v-if="showpicklist">
+                            <h3>Picklists</h3>
+                            <button v-for="item in picklists" 
+                                :key="item.Id" 
+                                :value="item.Id"
+                                :class="selected(item.Id)"
+                                v-on:click="onPicklistSelect">
+                                {{ item.Name }}
+                            </button>
+                        </div>
+                        <div v-if="selectedpicklists.length">
+                            <h3>Selected Picklists</h3>
+                            <p v-for="item in selectedpicklists">
+                                {{ item.PicklistName }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            data: function () {
+                return {
+                    showpicklist: false,
+                    picklistids: []
+                };
+            },
+            computed: {
+                picklists: function () {
+                    var this$ = this;
+                    return this.picklistoptions.filter(function (item) {
+                        return item.PicklistTypeId === this$.picklisttypeid;
+                    });
+                }
+            },
+            methods: {
+                onPassFailChange: function (qualitycheckresultid) {
+                    this.$emit('onPassFailChange', qualitycheckresultid);
+                },
+                onPicklistSelect: function (event) {
+                    var picklistid = event.currentTarget.value;
+                    var index = this.picklistids.indexOf(picklistid);
+                    if (index === -1) {
+                        this.picklistids.push(picklistid);
+                    } else {
+                        this.picklistids.splice(index, 1);
+                    }
+                    this.$emit('onPicklistSelect', this.picklistids);
+                },
+                selected: function (picklistid) {
+                    return {
+                        selected: this.picklistids.includes(picklistid)
+                    };
                 }
             }
         });
 
         Vue.component('pass-fail-question-type', {
-            props: ['qualitycheckresultoptions', 'qualitycheckresultid', 'isuserloggedin'],
+            props: ['isuserloggedin', 'isanswered', 'qualitycheckresultid', 'qualitycheckresultoptions'],
             template: `
                 <div>
                     <div v-for="item in qualitycheckresultoptions" :key="item.Id">
-                        <button class="btn" v-on:click="onPassFailChange" 
+                        <button 
                             :value="item.Id"
-                            :disabled="!isuserloggedin">
+                            :class="{
+                                'btn': true,
+                                'selected': (qualitycheckresultid === item.Id)
+                            }"
+                            :disabled="!isuserloggedin || isanswered" 
+                            v-on:click="onPassFailChange">
                             {{ item.Name }}
                         </button>
                     </div>
@@ -437,6 +583,7 @@
                     finalapprovedby: ''
                 },
                 qualitycheckresultoptions: [],
+                picklistoptions: [],
                 questions: [],
                 summaryinfo: {
                     questionsCount: 0,
@@ -474,12 +621,16 @@
                         .then(function (res) {
                             if (res.success) {
                                 fnUpdateVueProps(res);
-                            } else {
-                                console.log(res.message);
-                            }
+                            } 
+                            swal({
+                                text: res.message
+                            });
                         })
                         .fail(function (err) {
-                            console.log(err);
+                            var message = 'Error Starting Quality Inspection';
+                            swal({
+                                text: message
+                            });
                         });
                 },
                 onQuestionTypeChange: function (event) {
@@ -493,9 +644,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             fnUpdateVueProps(res);
+                            swal({
+                                text: res.message
+                            });
                         })
                         .fail(function (err) {
-                            console.log('Error has occurred');
+                            var message = 'Error Saving Answer';
+                            swal({
+                                text: message
+                            });
                         });
                 }
             }
