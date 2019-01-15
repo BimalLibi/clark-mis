@@ -127,6 +127,7 @@
     };
 
     var fnUpdateVueProps = function (model) {
+        debugger;
         if (!model.data.QuestionTypeId) {
             var projectInfo = {
                 projectsheetid: model.data.ProjectSheetId,
@@ -481,7 +482,7 @@
                             :disabled="!isuserloggedin || isanswered"
                             v-on:click="showpicklist = !showpicklist">Pick</button>
 
-                        <div v-if="showpicklist">
+                        <div v-if="showpicklist && !isanswered">
                             <h3>Picklists</h3>
                             <button v-for="item in picklists" 
                                 :key="item.Id" 
@@ -652,7 +653,9 @@
                     var url = '/QualityModuleWorkflow/RecordAnswer';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
-                            fnUpdateVueProps(res);
+                            if (res.success) {
+                                fnUpdateVueProps(res);
+                            }
                             swal({
                                 text: res.message
                             });
