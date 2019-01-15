@@ -997,6 +997,10 @@ window.app.engineerProjectSheet = (function ($) {
         $('#loggedInUser').show();
     };
 
+    var getLoggedInUser = function () {
+        return loggedInUser;
+    };
+
     var fnLogOut = function () {
         loggedInUser = {};
         $('#btnLogin').show();
@@ -1009,6 +1013,7 @@ window.app.engineerProjectSheet = (function ($) {
 
     return {
         onDocumentReady: onDocumentReady,
+        getLoggedInUser: getLoggedInUser
     };
 }(jQuery));
 

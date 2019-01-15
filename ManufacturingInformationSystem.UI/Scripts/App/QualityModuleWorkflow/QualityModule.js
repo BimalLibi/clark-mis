@@ -222,7 +222,7 @@
 
     var initUI = function () {
         var qualityModuleId = fnGetQualityModuleId();
-        
+
         createVueComponents();
         createVueInstance();
         fnGetQualityModuleQuestions();
@@ -299,7 +299,7 @@
 
                     <textarea class="form-control" placeholder="Type Comment Here" 
                         :disabled="!isuserloggedin || isanswered" 
-                        ref="comment"
+                        id="comment"
                         v-model="comment"
                         v-on:focus="onFocus">
                     </textarea>
@@ -361,8 +361,10 @@
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
                         PicklistIds: this.picklistids,
-                        EnteredValue: this.enteredvalue,
-                        Comment: this.comment
+                        //EnteredValue: this.enteredvalue,
+                        EnteredValue: $('#enteredvalue').val(),
+                        Comment: $('#comment').val()
+                        //Comment: this.comment
                     };
                     this.$emit('onsave', entity);
                 },
@@ -384,7 +386,7 @@
             template: `
                 <div>
                     <div v-if="question.QuestionType == 'Input Value with Range'" :key="question.QuestionType">
-                        <input type="text" class="form-control" id="keyboard" 
+                        <input type="text" class="form-control" id="enteredvalue" 
                             v-model="enteredvalue" 
                             :disabled="!isuserloggedin || isanswered" 
                             v-on:change="onInputChange" 
@@ -410,6 +412,7 @@
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
                         <input type="number" class="form-control" 
+                            id="enteredvalue"
                             :disabled="!isuserloggedin || isanswered" 
                             v-model="enteredvalue"
                             v-on:focus="onFocus"
@@ -488,6 +491,7 @@
                                 {{ item.Name }}
                             </button>
                         </div>
+
                         <div v-if="selectedpicklists.length">
                             <h3>Selected Picklists</h3>
                             <p v-for="item in selectedpicklists">
@@ -659,9 +663,16 @@
                                 text: message
                             });
                         });
-                },
-                onanswerchanged: function (obj) {
-                    console.log(obj);
+                }
+            },
+            created: function () {
+                var user = app.engineerProjectSheet.getLoggedInUser();
+                if (Object.keys(user).length) {
+                    this.isuserloggedin = true;
+                    this.user = Object.assign({}, this.user, user);
+                } else {
+                    this.isuserloggedin = false;
+                    console.log('no user');
                 }
             }
         });
