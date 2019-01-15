@@ -11,6 +11,7 @@
 
     // Set Headers for AJAX Request
     var setHeaders = function () {
+        //var loggedinuser = app.engineerProjectSheet.();
         if (vm.isuserloggedin) {
             $.ajaxSetup({
                 beforeSend: function (xhr) {
@@ -326,10 +327,10 @@
             `,
             computed: {
                 isanswered: function () {
-                    //this.$emit('questionstatus', {
-                    //    isanswered: this.question.QualityInspectorId !== null,
-                    //    hadissue: this.question.HadIssue
-                    //});
+                    this.$emit('onAnswerStatusChanged', {
+                        isanswered: this.question.QualityInspectorId !== null,
+                        hadissue: this.question.HadIssue
+                    });
                     return this.question.QualityInspectorId !== null;
                 }
             },
@@ -541,11 +542,15 @@
                             :value="item.Id"
                             :class="{
                                 'btn': true,
+                                'btn-green': (item.Name === 'Passed'),
+                                'btn-red': (item.Name === 'Failed'),
                                 'selected': (qualitycheckresultid === item.Id)
                             }"
                             :disabled="!isuserloggedin || isanswered" 
                             v-on:click="onPassFailChange">
-                            {{ item.Name }}
+                                <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
+                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
                         </button>
                     </div>
                 </div>
@@ -654,6 +659,9 @@
                                 text: message
                             });
                         });
+                },
+                onanswerchanged: function (obj) {
+                    console.log(obj);
                 }
             }
         });
