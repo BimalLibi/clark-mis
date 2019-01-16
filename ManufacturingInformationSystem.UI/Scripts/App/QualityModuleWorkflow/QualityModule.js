@@ -385,7 +385,7 @@
             props: ["isuserloggedin", "isanswered", "question", "qualitycheckresultoptions", "picklistoptions"],
             template: `
                 <div>
-                    <div v-if="question.QuestionType == 'Input Value with Range'" :key="question.QuestionType">
+                    <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
                         <input type="text" class="form-control" id="enteredvalue" 
                             v-model="enteredvalue" 
                             :disabled="!isuserloggedin || isanswered" 
@@ -393,7 +393,7 @@
                             v-on:focus="onFocus" />
                     </div>
 
-                    <div v-if="question.QuestionType == 'Pass / Fail'" :key="question.QuestionType" v-cloak>
+                    <div v-if="question.QuestionType === 'Pass / Fail'" :key="question.QuestionType" v-cloak>
                         <pass-fail-question-type 
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
@@ -403,7 +403,7 @@
                         </pass-fail-question-type>
                     </div>
 
-                    <div v-if="question.QuestionType == 'Pass / Fail with Input Box'" :key="question.QuestionType">
+                    <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType">
                         <pass-fail-question-type 
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
@@ -419,7 +419,7 @@
                             v-on:change="onInputChange" />
                     </div>
 
-                    <div v-if="question.QuestionType == 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
+                    <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
                         <pass-fail-pick-multiple 
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
@@ -573,66 +573,74 @@
         Vue.component('issues', {
             props: ['isuserloggedin', 'questions', 'user'],
             template: `
-<div>
-    <div v-if="failedquestions.length">
-        <div class="grid-well" v-for="item in failedquestions" v-cloak>
-            <div class="question-title-wrap">
-                <h4 class="question-title">{{ item.Question }}</h4>
-            </div>
-            <div class="flex-grid">
-                <div class="content-left">
-                    <textarea class="form-control" placeholder="Type Comment Here" 
-                        :disabled="!isuserloggedin" 
-                        id="comment"
-                        v-model="comment">
-                    </textarea>
-                    <div class="flex-grid">
-                        <div class="user-detail-left">
-                            <label>QA Inspector</label>
-                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
-                            {{ item.QualityInspectorName }}
-                        </div>
-                        <div class="user-detail-right">
-                            <label>Repair Person</label> 
-                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
-                            {{ item.QualityRepairPersonName }}
-                        </div>
-                    </div>
-                </div>
-                <div class="content-right">
-                    <div class="status flex-grid">
-                        <span class="label label-red">{{ item.QualityCheckResultName }}</span>
-                        <span class="label label-blue">{{ getInspectionDate(item.InspectedDateTime) }}</span>
-                    </div>
-                    <p>Repair Status</p>
-                    <div class="flex-label-wrap">
-                        <label class="switch" >
-                            <input type="checkbox" 
-                                :disabled="!isuserloggedin || !isqarepairuser" 
-                                v-on:change="onRepaired">
-                            <span class="slider round"></span>
-                        </label> <small>Repaired</small>
-                    </div>
-                    <p>QA Inspector Verify</p>
-                    <div class="flex-label-wrap">
-                        <label class="switch">
-                            <input type="checkbox" 
-                                :disabled="!isuserloggedin" 
-                                v-on:change="onVerified">
-                            <span class="slider round red"></span>
-                        </label> <small>Not Verified</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                <div>
+                    <div v-if="failedquestions.length">
+                        <div class="grid-well" v-for="item in failedquestions" v-cloak>
+                            <div class="question-title-wrap">
+                                <h4 class="question-title">{{ item.Question }}</h4>
 
-    <div v-else class="grid-well" v-cloak>
-        <div class="question-title-wrap">
-            <h4 class="question-title">No Issues Found</h4>
-        </div>
-    </div
-</div>
+                                <issue-type v-if="item.QuestionType !== 'Pass / Fail'" 
+                                    :isuserloggedin='isuserloggedin' 
+                                    :question="item">
+                                </issue-type>
+
+                            </div>
+                            <div class="flex-grid">
+                                <div class="content-left">
+                                    <textarea class="form-control" placeholder="Type Comment Here" 
+                                        :disabled="!isuserloggedin" 
+                                        id="issue-comment"
+                                        :value="item.Comment"
+                                        v-on:focus="onFocus">
+                                    </textarea>
+                                    <div class="flex-grid">
+                                        <div class="user-detail-left">
+                                            <label>QA Inspector</label>
+                                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
+                                            {{ item.QualityInspectorName }}
+                                        </div>
+                                        <div class="user-detail-right">
+                                            <label>Repair Person</label> 
+                                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                            {{ item.QualityRepairPersonName }}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-right">
+                                    <div class="status flex-grid">
+                                        <span class="label label-red">{{ item.QualityCheckResultName }}</span>
+                                        <span class="label label-blue">{{ getInspectionDate(item.InspectedDateTime) }}</span>
+                                    </div>
+                                    <p>Repair Status</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch" >
+                                            <input type="checkbox" 
+                                                :disabled="!isuserloggedin || !isqarepairuser"
+                                                :value="isRepaired(item)"
+                                                v-on:change="onRepaired">
+                                            <span class="slider round"></span>
+                                        </label> <small>Repaired</small>
+                                    </div>
+                                    <p>QA Inspector Verify</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch">
+                                            <input type="checkbox" 
+                                                :disabled="!isuserloggedin" 
+                                                v-on:change="onVerified">
+                                            <span class="slider round red"></span>
+                                        </label> <small>Not Verified</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-else class="grid-well" v-cloak>
+                        <div class="question-title-wrap">
+                            <h4 class="question-title">No Issues Found</h4>
+                        </div>
+                    </div
+                </div>
             `,
             data: function () {
                 return {
@@ -659,25 +667,77 @@
                 },
                 getInspectionDate: function (str) {
                     if (str) {
-                        var len = str.len;
-                        var dateStr = str.substring(2, len - 2);
+                        var len = str.length;
+                        var dateStr = str.substring(6, len - 2);
                         var date = new Date(+dateStr);
 
                         var year = date.getFullYear();
                         var month = date.getMonth() + 1;
                         var day = date.getDate();
-
-                        return `${day / month / year}`;
-                        //return day + '/' + month + '/' + year;
+                        return day + '/' + month + '/' + year;
                     }
+                },
+                isRepaired: function (question) {
+                    return question.QualityRepairPersonId !== null;
                 },
                 onRepaired: function (event) {
                     console.log('ysys');
                     //this.$emit('onInputChange', event.target.value);
                 },
-                
                 onVerified: function (event) {
                     console.log('Verified');
+                }
+            }
+        });
+
+        Vue.component('issue-type', {
+            props: ['isuserloggedin', 'question'],
+            template: `
+                 <div>
+                    <div v-if="hasinput" :key="question.QuestionType">
+                        <div>
+                            Old Value <span class="badge old-value">{{ question.FailedValue }}</span>
+                        </div>
+                        <div>
+                            New Value 
+                            <span class="badge new-value">
+                                <input type="text" class="form-control"
+                                    :disabled="!isuserloggedin" 
+                                    v-on:change="onInputChange"
+                                    v-on:focus="onFocus" />
+                            </span>
+                        </div>
+                    </div>
+
+                    <div v-else-if="ispickemultiple">
+                        <h3>Pick Multiple</h3>
+                    </div>
+                </div>
+            `,
+            computed: {
+                hasinput: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Input Value with Range' || this.question.QuestionType === 'Pass / Fail with Input Box';
+                    } else {
+                        return false;
+                    }
+                },
+                ispickemultiple: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Pass / Fail - Pick Multiple';
+                    } else {
+                        return false;
+                    }
+                }
+            },
+            methods: {
+                onFocus: function (event) {
+                    $(event.target).keyboard({
+                        layout: 'num'
+                    });
+                },
+                onInputChange: function (event) {
+                    console.log('Input Change');
                 }
             }
         });
