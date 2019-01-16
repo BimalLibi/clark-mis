@@ -389,7 +389,7 @@
                         <input type="text" class="form-control" id="enteredvalue" 
                             v-model="enteredvalue" 
                             :disabled="!isuserloggedin || isanswered" 
-                            v-on:change="onInputChange" 
+                            v-on:change="onInputChange"
                             v-on:focus="onFocus" />
                     </div>
 
@@ -602,19 +602,23 @@
                 <div class="content-right">
                     <div class="status flex-grid">
                         <span class="label label-red">{{ item.QualityCheckResultName }}</span>
-                        <span class="label label-blue">{{ item.InspectedDateTime }}</span>
+                        <span class="label label-blue">{{ getInspectionDate(item.InspectedDateTime) }}</span>
                     </div>
                     <p>Repair Status</p>
                     <div class="flex-label-wrap">
                         <label class="switch" >
-                            <input type="checkbox">
+                            <input type="checkbox" 
+                                :disabled="!isuserloggedin || !isqarepairuser" 
+                                v-on:change="onRepaired">
                             <span class="slider round"></span>
                         </label> <small>Repaired</small>
                     </div>
                     <p>QA Inspector Verify</p>
                     <div class="flex-label-wrap">
                         <label class="switch">
-                            <input type="checkbox">
+                            <input type="checkbox" 
+                                :disabled="!isuserloggedin" 
+                                v-on:change="onVerified">
                             <span class="slider round red"></span>
                         </label> <small>Not Verified</small>
                     </div>
@@ -642,23 +646,38 @@
                     });
                 },
                 isqarepairuser: function () {
-                    return user && user.modules.includes('QARepair');
+                    if (this.user) {
+                        return this.user.modules.includes('QARepair');
+                    } else {
+                        return false;
+                    }
                 }
             },
-            method: {
+            methods: {
                 onFocus: function (event) {
                     $(event.target).keyboard();
                 },
                 getInspectionDate: function (str) {
-                    var len = str.len;
-                    var dateStr = str.substring(2, len - 2);
-                    var date = new Date(+dateStr);
+                    if (str) {
+                        var len = str.len;
+                        var dateStr = str.substring(2, len - 2);
+                        var date = new Date(+dateStr);
 
-                    var year = date.getFullYear();
-                    var month = date.getMonth() + 1;
-                    var day = date.getDate();
+                        var year = date.getFullYear();
+                        var month = date.getMonth() + 1;
+                        var day = date.getDate();
 
-                    return `${day/month/year}`;
+                        return `${day / month / year}`;
+                        //return day + '/' + month + '/' + year;
+                    }
+                },
+                onRepaired: function (event) {
+                    console.log('ysys');
+                    //this.$emit('onInputChange', event.target.value);
+                },
+                
+                onVerified: function (event) {
+                    console.log('Verified');
                 }
             }
         });
