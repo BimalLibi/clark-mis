@@ -638,8 +638,6 @@
             props: ['isuserloggedin', 'question', 'user', 'adjustmentrootcauses'],
             template: `
                 <div>
-{{ ischeckedinrepair }}
-{{ isrepaired }}
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
 
