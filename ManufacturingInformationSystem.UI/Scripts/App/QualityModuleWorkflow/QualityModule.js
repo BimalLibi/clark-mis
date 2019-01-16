@@ -638,6 +638,8 @@
             props: ['isuserloggedin', 'question', 'user', 'adjustmentrootcauses'],
             template: `
                 <div>
+{{ ischeckedinrepair }}
+{{ isrepaired }}
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
 
@@ -653,7 +655,7 @@
                             <textarea class="form-control" placeholder="Type Comment Here" 
                                 :disabled="!isuserloggedin" 
                                 id="issue-comment"
-                                :value="question.Comment"
+                                :value="comment"
                                 v-on:focus="onFocus">
                             </textarea>
                             <div class="flex-grid">
@@ -675,12 +677,22 @@
                                 <span class="label label-red">{{ question.QualityCheckResultName }}</span>
                                 <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
                             </div>
+
                             <p>Repair Status</p>
                             <div class="flex-label-wrap">
                                 <label class="switch" >
                                     <input type="checkbox" 
                                         :disabled="!isuserloggedin || !isqarepairuser"
-                                        :value="isRepaired(question)"
+                                        :value="ischeckedinrepair"
+                                        v-on:change="checkinrepair">
+                                    <span class="slider round"></span>
+                                </label> <small>{{ ischeckedinrepair ? 'Checked in Repair' : 'Not Checked In' }}</small>
+                            </div>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox" 
+                                        :disabled="isreparicheckboxdisabled"
+                                        :value="isrepaired"
                                         v-on:change="repair">
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
@@ -691,12 +703,22 @@
                                 <label class="switch">
                                     <input type="checkbox" 
                                         :disabled="!isuserloggedin" 
-                                        v-on:change="onVerified">
+                                        v-on:change="verify">
                                     <span class="slider round red"></span>
                                 </label> <small>Not Verified</small>
                             </div>
                         </div>
                     </div>
+
+                    <adjustment-root-cause-modal
+                        :show="showmodal"
+                        :isuserloggedin="isuserloggedin"
+                        :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        :comment="comment"
+                        :adjustmentrootcauses="adjustmentrootcauses"
+                        v-on:close="showmodal = false">
+                    </adjustment-root-cause-modal>
+
                 </div>
             `,
             data: function () {
@@ -705,7 +727,8 @@
                     qualitycheckresultid: this.question.QualityCheckResultId,
                     enteredvalue: this.question.EnteredValue,
                     comment: this.question.Comment,
-                    picklistids: this.question.PicklistIds
+                    picklistids: this.question.PicklistIds,
+                    showmodal: false
                 };
             },
             computed: {
@@ -714,6 +737,28 @@
                         return item.HadIssue;
                     });
                 },
+                hasinputquestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Input Value with Range' || this.question.QuestionType === 'Pass / Fail with Input Box';
+                    } else {
+                        return false;
+                    }
+                },
+                ispickmultiplequestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Pass / Fail - Pick Multiple';
+                    } else {
+                        return false;
+                    }
+                },
+                ispassfailquestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Pass / Fail'
+                    } else {
+                        return false;
+                    }
+                    
+                },
                 isqarepairuser: function () {
                     if (this.user) {
                         return this.user.modules.includes('QARepair');
@@ -721,8 +766,17 @@
                         return false;
                     }
                 },
-                isrepaired: function () {
+                ischeckedinrepair: function () {
                     return this.question.QualityRepairPersonId !== null;
+                },
+                isreparicheckboxdisabled: function () {
+                    return !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair;
+                },
+                isverfiedcheckboxdisabled: function () {
+                    return !this.isuserloggedin || !this.question.IsFixed;
+                },
+                isrepaired: function () {
+                    return this.question.IsFixed;
                 }
             },
             methods: {
@@ -749,22 +803,59 @@
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
                 },
-                isRepaired: function (question) {
-                    return this.question.QualityRepairPersonId !== null;
-                },
-                repair: function (event) {
+                checkinrepair: function () {
+                    this.ischeckedinrepair = !this.ischeckedinrepair;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
-                        QualityCheckResultId: this.qualitycheckresultid,
-                        PicklistIds: this.picklistids,
-                        EnteredValue: this.enteredvalue,
                         Comment: this.comment
                     };
-                    debugger;
-                    this.$emit('onRepair', entity);
+                    var url = '/QualityModuleWorkflow/MarkQuestionAsInRepair';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                fnUpdateVueProps(res);
+                            }
+                            swal({
+                                text: res.message
+                            });
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Fixing Issue';
+                            swal({
+                                text: message
+                            });
+                        });
                 },
-                onVerified: function (event) {
-                    console.log('Verified');
+                repair: function (event) {
+                    // need to show modal only on right time
+                    this.showmodal = true;
+                },
+                verify: function (event) {
+                    if(this.question.Quest)
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment,
+                        EnteredValue: this.enteredvalue,
+                        PicklistIds: []
+                    };
+                    if (!this.ispickmultiplequestion) {
+                        var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
+                        postRequest(url, JSON.stringify(entity))
+                            .then(function (res) {
+                                if (res.success) {
+                                    fnUpdateVueProps(res);
+                                }
+                                swal({
+                                    text: res.message
+                                });
+                            })
+                            .fail(function (err) {
+                                var message = 'Error Fixing Issue';
+                                swal({
+                                    text: message
+                                });
+                            });
+                    }
                 }
             }
         });
@@ -825,6 +916,76 @@
                             this$.$emit('onInputChange', this$.enteredvalue);
                         }
                     });
+                }
+            }
+        });
+
+
+        Vue.component('adjustment-root-cause-modal', {
+            props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid', 'comment', 'adjustmentrootcauses'],
+            template: `
+                <transition name="modal">
+                    <div class="modal-mask" v-show="show">
+                        <div class="modal-container">
+                            <div class="issue-modal-header">
+                                <h3 class="text-center">Adjustment Root Cause</h3>
+                            </div>
+                            <div class="issue-modal-body">
+                                <div class="pick-wrap">
+                                    <button v-for="item in adjustmentrootcauses" class="btn" 
+                                        :key="item.Id" 
+                                        :value="item.Id"
+                                        :class="{'selected': (item.Id === selectedcauseid)}"
+                                        v-on:click="onAdjustmentRootCauseSelect">
+        
+                                        {{ item.Name }}
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="modal-footer text-right">
+                                <button class="modal-default-button" v-on:click="fixIssue()">
+                                    Fix Issue
+                                </button>
+                                <button class="modal-default-button" v-on:click="$emit('close')">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </transition>
+            `,
+            data: function () {
+                return {
+                    selectedcauseid: ''
+                };
+            },
+            methods: {
+                fixIssue: function () {
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        AdjustmentRootCauseId: this.selectedcauseid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/MarkQuestionAsFixed';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                fnUpdateVueProps(res);
+                            }
+                            swal({
+                                text: res.message
+                            });
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Fixing Issue';
+                            swal({
+                                text: message
+                            });
+                        });
+                    
+                },
+                onAdjustmentRootCauseSelect: function (event) {
+                    this.selectedcauseid = event.target.value;
                 }
             }
         });
