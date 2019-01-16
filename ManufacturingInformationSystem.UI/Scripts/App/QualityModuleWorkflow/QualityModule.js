@@ -127,7 +127,6 @@
     };
 
     var fnUpdateVueProps = function (model) {
-        debugger;
         if (!model.data.QuestionTypeId) {
             var projectInfo = {
                 projectsheetid: model.data.ProjectSheetId,
@@ -147,7 +146,9 @@
 
             vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
 
-            vm.questions = Object.assign([], vm.questions, model.data.ProjectSheetQualityModuleDetailDTOs);
+            vm.questions = model.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
+                return item;
+            });
         } else {
             // Model is for the Record Answer 
             vm.questions = vm.questions.map(function (item) {
@@ -271,7 +272,6 @@
                     </div>
                 </div>
             `
-
         });
 
         // Not Used Now
@@ -328,11 +328,10 @@
             `,
             computed: {
                 isanswered: function () {
-                    this.$emit('onAnswerStatusChanged', {
-                        isanswered: this.question.QualityInspectorId !== null,
-                        hadissue: this.question.HadIssue
-                    });
                     return this.question.QualityInspectorId !== null;
+                },
+                hadissue: function () {
+                    return this.question.HadIssue;
                 }
             },
             data: function () {
@@ -461,7 +460,9 @@
                     this.$emit('onPicklistSelect', picklistids);
                 },
                 onFocus: function (event) {
-                    $(event.target).keyboard();
+                    $(event.target).keyboard({
+                        layout: 'num'
+                    });
                 }
             }
         });
@@ -567,6 +568,119 @@
                 }
             }
         });
+
+        // Issues Components
+        Vue.component('issues', {
+            props: ['isuserloggedin', 'questions', 'user'],
+            template: `
+<div>
+    <div v-if="failedquestions.length">
+        <div class="grid-well" v-for="item in failedquestions" v-cloak>
+            <div class="question-title-wrap">
+                <h4 class="question-title">{{ item.Question }}</h4>
+            </div>
+            <div class="flex-grid">
+                <div class="content-left">
+                    <textarea class="form-control" placeholder="Type Comment Here" 
+                        :disabled="!isuserloggedin" 
+                        id="comment"
+                        v-model="comment">
+                    </textarea>
+                    <div class="flex-grid">
+                        <div class="user-detail-left">
+                            <label>QA Inspector</label>
+                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
+                            {{ item.QualityInspectorName }}
+                        </div>
+                        <div class="user-detail-right">
+                            <label>Repair Person</label> 
+                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                            {{ item.QualityRepairPersonName }}
+                        </div>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="status flex-grid">
+                        <span class="label label-red">{{ item.QualityCheckResultName }}</span>
+                        <span class="label label-blue">{{ item.InspectedDateTime }}</span>
+                    </div>
+                    <p>Repair Status</p>
+                    <div class="flex-label-wrap">
+                        <label class="switch" >
+                            <input type="checkbox">
+                            <span class="slider round"></span>
+                        </label> <small>Repaired</small>
+                    </div>
+                    <p>QA Inspector Verify</p>
+                    <div class="flex-label-wrap">
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider round red"></span>
+                        </label> <small>Not Verified</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-else class="grid-well" v-cloak>
+        <div class="question-title-wrap">
+            <h4 class="question-title">No Issues Found</h4>
+        </div>
+    </div
+</div>
+            `,
+            data: function () {
+                return {
+                    comment: ''
+                };
+            },
+            computed: {
+                failedquestions: function () {
+                    return this.questions.filter(function (item) {
+                        return item.HadIssue;
+                    });
+                },
+                isqarepairuser: function () {
+                    return user && user.modules.includes('QARepair');
+                }
+            },
+            method: {
+                onFocus: function (event) {
+                    $(event.target).keyboard();
+                },
+                getInspectionDate: function (str) {
+                    var len = str.len;
+                    var dateStr = str.substring(2, len - 2);
+                    var date = new Date(+dateStr);
+
+                    var year = date.getFullYear();
+                    var month = date.getMonth() + 1;
+                    var day = date.getDate();
+
+                    return `${day/month/year}`;
+                }
+            }
+        });
+
+        // Skipped Questions Components
+        Vue.component('skipped-questions', {
+            props: [],
+            data: function () {
+                skippedquestions: []
+            },
+            template: `
+                <div>
+                    <div v-if="skippedquestions.length">
+                    </div>
+                    <div v-else class="grid-well" v-cloak>
+                        <div class="question-title-wrap">
+                            <h4 class="question-title">No Skipped Questions</h4>
+                        </div>
+                    </div>
+                </div>
+            `
+        });
     };
 
     var createVueInstance = function () {
@@ -601,7 +715,8 @@
                     issuesCount: 0,
                     resolvedIssuesCount: 0
                 },
-                currentquestionindex: 1
+                currentquestionindex: 1,
+                isIssuesSection: true,
             },
             computed: {
                 questionsCount: function () {
@@ -615,6 +730,23 @@
                 },
                 resolvedIssuesCount: function () {
                     return 4;
+                },
+                isanswered: function () {
+                    var obj = this.questions[this.currentquestionindex - 1];
+                    if (obj) {
+                        return this.questions[this.currentquestionindex - 1].QualityInspectorId !== null;
+                    } else {
+                        return false;
+                    }
+                    
+                },
+                hadissue: function () {
+                    var obj = this.questions[this.currentquestionindex - 1];
+                    if (obj) {
+                        return this.questions[this.currentquestionindex - 1].HadIssue;
+                    } else {
+                        return false;
+                    }
                 }
             },
             methods: {
@@ -675,7 +807,6 @@
                     this.user = Object.assign({}, this.user, user);
                 } else {
                     this.isuserloggedin = false;
-                    console.log('no user');
                 }
             }
         });

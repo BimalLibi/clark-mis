@@ -18,8 +18,12 @@
                     </quality-module-summary>
 
                     @* Current Question *@
-                    <div class="grid-well quality-current-question">
-                        <div class="grid-header">
+                    <div :class="['grid-well','quality-current-question']">
+                        <div :class="{
+                            'grid-header': true,
+                            'success': (isanswered && !hadissue),
+                            'fail': (isanswered && hadissue)
+                         }">
                             <div class="col-md-6">
                                 <h3 v-cloak>{{ qualitymoduleinfo.qualitymodulename }}</h3>
                             </div>
@@ -59,8 +63,120 @@
                     </div>
                 </div>
             </div>
+            @*<quality-module-container></quality-module-container>*@
+
+            @* Skipped Questions and Issues Found  *@
+            <div class="col-xs-12 col-sm-12">
+                <div class="quality-pending-question fixed-height grid-right">
+                    <nav class="tab-nav">
+                        <a href="javascript:;" :class="{'active': isIssuesSection}" v-on:click="isIssuesSection = true">Issues Found</a>
+                        <a href="javascript:;" :class="{'active': !isIssuesSection}" v-on:click="isIssuesSection = false">Skipped Questions</a>
+                    </nav>
+
+                    <div class="tab-content">
+                        <issues v-if="isIssuesSection"
+                                :isuserloggedin="isuserloggedin"
+                                :user="user"
+                                :questions="questions"
+                                >
+                        </issues>
+                        <skipped-questions v-else></skipped-questions>
+
+                        @*<h1>Static Data</h1>
+                        <div class="grid-well">
+                            <div class="question-title-wrap">
+                                <h4 class="question-title">20. Does the Head lights turn on?</h4>
+                            </div>
+                            <div class="flex-grid">
+                                <div class="content-left">
+                                    <textarea class="form-control" placeholder="Type Comment Here"></textarea>
+                                    <div class="flex-grid">
+                                        <div class="user-detail-left">
+                                            <label>QA Inspector</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> Joe Smith
+                                        </div>
+                                        <div class="user-detail-right">
+                                            <label>Repair Person</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                            <select>
+                                                <option>Animesh Shrestha</option>
+                                                <option>Nischal Shrestha</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-right">
+                                    <div class="status flex-grid">
+                                        <span class="label label-red">FAIL</span>
+                                        <span class="label label-blue">1/2/2018</span>
+                                    </div>
+                                    <p>Repair Status</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider round"></span>
+                                        </label> <small>Repaired</small>
+                                    </div>
+                                    <p>QA Inspector Verify</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider round red"></span>
+                                        </label> <small>Not Verified</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-well">
+                            <div class="question-title-wrap">
+                                <h4 class="question-title">22. Value of Torqure 1?</h4>
+                                <div>
+                                    Old Value <span class="badge old-value">12</span>
+                                </div>
+                                <div>
+                                    New Value <span class="badge new-value">8</span>
+                                </div>
+                            </div>
+                            <div class="flex-grid">
+                                <div class="content-left">
+                                    <textarea class="form-control" placeholder="Type Comment Here"></textarea>
+                                    <div class="flex-grid">
+                                        <div class="user-detail-left">
+                                            <label>QA Inspector</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> Joe Smith
+                                        </div>
+                                        <div class="user-detail-right">
+                                            <label>Repair Person</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                            <select>
+                                                <option>Animesh Shrestha</option>
+                                                <option>Nischal Shrestha</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content-right">
+                                    <div class="status flex-grid">
+                                        <span class="label label-red">FAIL</span>
+                                        <span class="label label-blue">1/2/2018</span>
+                                    </div>
+                                    <p>Repair Status</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider round"></span>
+                                        </label> <small>Repaired</small>
+                                    </div>
+                                    <p>QA Inspector Verify</p>
+                                    <div class="flex-label-wrap">
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="slider round red"></span>
+                                        </label> <small>Not Verified</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
         </div>
-        @*<quality-module-container></quality-module-container>*@
     </div>
 </div>
 
