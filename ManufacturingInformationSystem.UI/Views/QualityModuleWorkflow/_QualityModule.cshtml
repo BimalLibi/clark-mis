@@ -43,11 +43,17 @@
                                                          :index="i"
                                                          :maxindex="summaryinfo.questionsCount"
                                                          :isuserloggedin="isuserloggedin"
+                                                         :areallanswersvalid="areallanswersvalid"
+                                                         :projectnumber="projectinfo.projectnumber"
+                                                         :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                         :isqualityinspectionapproved="isqualityinspectionapproved"
                                                          :qualitycheckresultoptions="qualitycheckresultoptions"
                                                          :picklistoptions="picklistoptions"
                                                          v-if="currentquestionindex === i+1"
                                                          v-on:onchangequestion="changequestion"
-                                                         v-on:onsave="save">
+                                                         v-on:onsave="save"
+                                                         v-on:onapprove="approve">
+                                                            
                                 </quality-module-question>
                             </div>
                         </div>
@@ -81,7 +87,8 @@
                                     <issues v-if="isIssuesSection"
                                             :isuserloggedin="isuserloggedin"
                                             :user="user"
-                                            :question="item">
+                                            :question="item"
+                                            :adjustmentrootcauses="adjustmentrootcauses">
                                     </issues>
                                 </div>
                             </div>

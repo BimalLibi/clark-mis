@@ -42,6 +42,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
+        public JsonResult GetAdjustmentRootCauses()
+        {
+            var result = this._adjustmentRootCauseService.GetAllAdjustmentRootCause().ToList();
+
+            return Json(new
+            {
+                data = result,
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpGet]
         [CustomAuthorize(Module = "AdjustmentRootCauseManagement")]
         public JsonResult GetAllAdjustmentRootCause(jQueryDataTableParamModel param)
         {

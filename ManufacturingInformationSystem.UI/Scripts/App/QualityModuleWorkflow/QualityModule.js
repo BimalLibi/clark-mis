@@ -86,6 +86,22 @@
                 });
             });
     };
+    
+    var fnGetAdjustmentRootCauseOptions = function () {
+        var url = '/AdjustmentRootCause/GetAdjustmentRootCauses';
+        getRequest(url)
+            .then(function (response) {
+                vm.adjustmentrootcauses = response.data.map(function (item) {
+                    return item;
+                });
+            })
+            .fail(function (error) {
+                var message = 'Error Retrieving Adjustment Root Causes Options';
+                swal({
+                    text: message
+                });
+            });
+    };
 
     // Returns ProjectNumber From UI
     var fnGetProjectNumber = function () {
@@ -230,6 +246,7 @@
         fnGetQualityModuleQuestions();
         fnGetQualityCheckResultOptions();
         fnGetPicklistOptions();
+        fnGetAdjustmentRootCauseOptions();
 
         // Popup Keyboard Test
         //qualityModuleApp$.find('#keyboard').keyboard();
@@ -282,47 +299,76 @@
         });
 
         Vue.component('quality-module-question', {
-            props: ['question', "index", "maxindex", 'isuserloggedin', 'qualitycheckresultoptions', 'picklistoptions'],
+            props: [
+                'isuserloggedin', 'question', "index", "maxindex",
+                'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
+                'qualitycheckresultoptions', 'picklistoptions'],
             template: `
                 <div class="grid-body">
-                    <label>{{question.Question}}</label>
+                    <div v-if="!areallanswersvalid">
+                        <label>{{question.Question}}</label>
 
-                    <quality-module-question-type 
-                        :isuserloggedin="isuserloggedin"
-                        :isanswered="isanswered"
-                        :question="question"
-                        :qualitycheckresultoptions="qualitycheckresultoptions"
-                        :picklistoptions="picklistoptions"
-                        v-on:onInputChange="onInputChange"
-                        v-on:onPassFailChange="onPassFailChange"
-                        v-on:onPicklistSelect="onPicklistSelect">
-                    </quality-module-question-type>
+                        <quality-module-question-type 
+                            :isuserloggedin="isuserloggedin"
+                            :isanswered="isanswered"
+                            :question="question"
+                            :qualitycheckresultoptions="qualitycheckresultoptions"
+                            :picklistoptions="picklistoptions"
+                            v-on:onInputChange="onInputChange"
+                            v-on:onPassFailChange="onPassFailChange"
+                            v-on:onPicklistSelect="onPicklistSelect">
+                        </quality-module-question-type>
 
-                    <textarea class="form-control" placeholder="Type Comment Here" 
-                        :disabled="!isuserloggedin || isanswered" 
-                        id="comment"
-                        v-model="comment"
-                        v-on:focus="onFocus">
-                    </textarea>
-
-                    <div class="form-btn-wrap" >
-                        <button class="btn btn-grey btn-prev"
-                            :disabled="index === 0"
-                            v-on:click="previousQuestion">
-                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png"  />
-                        </button>
-
-                        <button type="submit" class="btn btn-blue" 
+                        <textarea class="form-control" placeholder="Type Comment Here" 
                             :disabled="!isuserloggedin || isanswered" 
-                            v-on:click.prevent="submit" >
-                            Submit
-                        </button>
+                            id="comment"
+                            v-model="comment"
+                            v-on:focus="onFocus">
+                        </textarea>
 
-                        <button class="btn btn-grey" 
-                            :disabled="index+1 === maxindex"
-                            v-on:click="nextQuestion">
-                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
-                        </button>
+                        <div class="form-btn-wrap" >
+                            <button class="btn btn-grey btn-prev"
+                                :disabled="index === 0"
+                                v-on:click="previousQuestion">
+                                <img src="/Content/img/dashboard-icons/ico-left-arrow.png"  />
+                            </button>
+
+                            <button type="submit" class="btn btn-blue" 
+                                :disabled="!isuserloggedin || isanswered" 
+                                v-on:click.prevent="submit" >
+                                Submit
+                            </button>
+
+                            <button class="btn btn-grey" 
+                                :disabled="index+1 === maxindex"
+                                v-on:click="nextQuestion">
+                                <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                            </button>
+                        </div>
+                    </div>
+
+                    <div v-else-if="areallanswersvalid && !isqualityinspectionapproved">
+                        <div class="message-wrap">
+	                       <p>
+		                       <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
+	                       </p>
+	                       <p>Please click approved button below to proceed with final approval of {{ qualitymodulename }}.</p>
+                       </div>
+                        <div class="form-btn-wrap" >
+                            <button type="submit" class="btn btn-blue" 
+                                :disabled="!isuserloggedin" 
+                                v-on:click.prevent="approve" >
+                                Approve
+                            </button>
+                        </div>
+                    </div>
+
+                    <div v-else>
+                        <div class="message-wrap">
+	                        <p>
+		                        <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
+	                        </p>
+                        </div>
                     </div>
                 </div>
             `,
@@ -367,6 +413,12 @@
                         //Comment: this.comment
                     };
                     this.$emit('onsave', entity);
+                },
+                approve: function (event) {
+                    var entity = {
+                        ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
+                    };
+                    this.$emit('onapprove', entity);
                 },
                 nextQuestion: function (event) {
                     this.index = this.index + 1;
@@ -583,7 +635,7 @@
 
         // Issues Components
         Vue.component('issues', {
-            props: ['isuserloggedin', 'question', 'user'],
+            props: ['isuserloggedin', 'question', 'user', 'adjustmentrootcauses'],
             template: `
                 <div>
                     <div class="question-title-wrap">
@@ -617,6 +669,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="content-right">
                             <div class="status flex-grid">
                                 <span class="label label-red">{{ question.QualityCheckResultName }}</span>
@@ -630,20 +683,21 @@
                                         :value="isRepaired(question)"
                                         v-on:change="repair">
                                     <span class="slider round"></span>
-                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
-            </div>
-            <p>QA Inspector Verify</p>
-            <div class="flex-label-wrap">
-                <label class="switch">
-                    <input type="checkbox" 
-                        :disabled="!isuserloggedin" 
-                        v-on:change="onVerified">
-                    <span class="slider round red"></span>
-                </label> <small>Not Verified</small>
-            </div>
-        </div>
-    </div>
-</div>
+                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+                            </div>
+
+                            <p>QA Inspector Verify</p>
+                            <div class="flex-label-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" 
+                                        :disabled="!isuserloggedin" 
+                                        v-on:change="onVerified">
+                                    <span class="slider round red"></span>
+                                </label> <small>Not Verified</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             `,
             data: function () {
                 return {
@@ -822,6 +876,7 @@
                 },
                 qualitycheckresultoptions: [],
                 picklistoptions: [],
+                adjustmentrootcauses: [],
                 questions: [],
                 summaryinfo: {
                     questionsCount: 0,
@@ -830,7 +885,7 @@
                     resolvedIssuesCount: 0
                 },
                 currentquestionindex: 1,
-                isIssuesSection: true,
+                isIssuesSection: true
             },
             computed: {
                 questionsCount: function () {
@@ -866,6 +921,19 @@
                     return this.questions.filter(function (item) {
                         return item.HadIssue;
                     });
+                },
+                areallanswersvalid: function () {
+                    var correctAnswersCount = 0;
+                    var result = this.questions.map(function (item) {
+                        if (item.QualityInspectorId !== null && !item.HadIssue) {
+                            correctAnswersCount++;
+                        }
+                    }).length === correctAnswersCount;
+
+                    return result;
+                },
+                isqualityinspectionapproved: function () {
+                    return this.qualitymoduleinfo.finalapproveddate !== null;
                 }
             },
             methods: {
@@ -913,6 +981,24 @@
                         })
                         .fail(function (err) {
                             var message = 'Error Saving Answer';
+                            swal({
+                                text: message
+                            });
+                        });
+                },
+                approve: function (entity) {
+                    var url = '/QualityModuleWorkflow/ApproveProjectSheetQualityProcess';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                fnUpdateVueProps(res);
+                            }
+                            swal({
+                                text: res.message
+                            });
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Approving Quality Inspection Process';
                             swal({
                                 text: message
                             });

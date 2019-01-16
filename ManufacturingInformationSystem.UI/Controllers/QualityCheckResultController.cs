@@ -31,11 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         public JsonResult GetQualityCheckResults()
         {
-
             var result = this._commonService.GetQualityCheckResults().ToList();
-            //return qualityResultChecklists;
-
-            //return this._commonService.GetQualityCheckResults().ToList();
 
             return Json(new
             {
