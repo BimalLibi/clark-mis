@@ -667,7 +667,9 @@
         Vue.component('skipped-questions', {
             props: [],
             data: function () {
-                skippedquestions: []
+                return {
+                    skippedquestions: []
+                };
             },
             template: `
                 <div>
