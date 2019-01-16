@@ -395,6 +395,7 @@
 
                     <div v-if="question.QuestionType === 'Pass / Fail'" :key="question.QuestionType" v-cloak>
                         <pass-fail-question-type 
+                            class="pass-fail-question"
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
@@ -405,6 +406,7 @@
 
                     <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType">
                         <pass-fail-question-type 
+                            class="pass-fail-question"
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
@@ -421,6 +423,7 @@
 
                     <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
                         <pass-fail-pick-multiple 
+                            class="pass-fail-pick-multiple"
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
@@ -472,20 +475,29 @@
             template: `
                 <div>
                     <div>
-                        <pass-fail-question-type 
+                        <pass-fail-question-type
+                            class="pass-fail-question"
                             :isuserloggedin="isuserloggedin"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
                             :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
+                        
                         <button 
-                            :disabled="!isuserloggedin || isanswered"
-                            v-on:click="showpicklist = !showpicklist">Pick</button>
+                            :class="{
+                                'btn': true,
+                                'btn-blue': true
+                            }"
+                            :disabled="!isuserloggedin || isanswered" 
+                            v-on:click="showpicklist = !showpicklist">
+                                <span> <img src="/Content/img/dashboard-icons/pick.png" /> </span>
+                                Pick
+                        </button>
 
-                        <div v-if="showpicklist && !isanswered">
+                        <div v-if="showpicklist && !isanswered" class="pick-wrap">
                             <h3>Picklists</h3>
-                            <button v-for="item in picklists" 
+                            <button v-for="item in picklists" class="btn" 
                                 :key="item.Id" 
                                 :value="item.Id"
                                 :class="selected(item.Id)"
@@ -707,13 +719,13 @@
             props: ['isuserloggedin', 'question'],
             template: `
                  <div>
-                    <div v-if="hasinput" :key="question.QuestionType">
+                    <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
                         <div>
                             Old Value <span class="badge old-value">{{ question.FailedValue }}</span>
                         </div>
                         <div>
                             New Value 
-                            <span class="badge new-value">
+                            <span class="new-value">
                                 <input type="text" 
                                     class="form-control"
                                     :disabled="!isuserloggedin" 
