@@ -571,80 +571,75 @@
 
         // Issues Components
         Vue.component('issues', {
-            props: ['isuserloggedin', 'questions', 'user'],
+            props: ['isuserloggedin', 'question', 'user'],
             template: `
                 <div>
-                    <div v-if="failedquestions.length">
-                        <div class="grid-well" v-for="item in failedquestions" v-cloak>
-                            <div class="question-title-wrap">
-                                <h4 class="question-title">{{ item.Question }}</h4>
+                    <div class="question-title-wrap">
+                        <h4 class="question-title">{{ question.Question }}</h4>
 
-                                <issue-type v-if="item.QuestionType !== 'Pass / Fail'" 
-                                    :isuserloggedin='isuserloggedin' 
-                                    :question="item">
-                                </issue-type>
+                        <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
+                            :isuserloggedin='isuserloggedin' 
+                            :question="question"
+                            v-on:onInputChange="onInputChange">
+                        </issue-type>
 
-                            </div>
-                            <div class="flex-grid">
-                                <div class="content-left">
-                                    <textarea class="form-control" placeholder="Type Comment Here" 
-                                        :disabled="!isuserloggedin" 
-                                        id="issue-comment"
-                                        :value="item.Comment"
-                                        v-on:focus="onFocus">
-                                    </textarea>
-                                    <div class="flex-grid">
-                                        <div class="user-detail-left">
-                                            <label>QA Inspector</label>
-                                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
-                                            {{ item.QualityInspectorName }}
-                                        </div>
-                                        <div class="user-detail-right">
-                                            <label>Repair Person</label> 
-                                            <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
-                                            {{ item.QualityRepairPersonName }}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="content-right">
-                                    <div class="status flex-grid">
-                                        <span class="label label-red">{{ item.QualityCheckResultName }}</span>
-                                        <span class="label label-blue">{{ getInspectionDate(item.InspectedDateTime) }}</span>
-                                    </div>
-                                    <p>Repair Status</p>
-                                    <div class="flex-label-wrap">
-                                        <label class="switch" >
-                                            <input type="checkbox" 
-                                                :disabled="!isuserloggedin || !isqarepairuser"
-                                                :value="isRepaired(item)"
-                                                v-on:change="onRepaired">
-                                            <span class="slider round"></span>
-                                        </label> <small>Repaired</small>
-                                    </div>
-                                    <p>QA Inspector Verify</p>
-                                    <div class="flex-label-wrap">
-                                        <label class="switch">
-                                            <input type="checkbox" 
-                                                :disabled="!isuserloggedin" 
-                                                v-on:change="onVerified">
-                                            <span class="slider round red"></span>
-                                        </label> <small>Not Verified</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-
-                    <div v-else class="grid-well" v-cloak>
-                        <div class="question-title-wrap">
-                            <h4 class="question-title">No Issues Found</h4>
+                    <div class="flex-grid">
+                        <div class="content-left">
+                            <textarea class="form-control" placeholder="Type Comment Here" 
+                                :disabled="!isuserloggedin" 
+                                id="issue-comment"
+                                :value="question.Comment"
+                                v-on:focus="onFocus">
+                            </textarea>
+                            <div class="flex-grid">
+                                <div class="user-detail-left">
+                                    <label>QA Inspector</label>
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
+                                    {{ question.QualityInspectorName }}
+                                </div>
+                                <div class="user-detail-right">
+                                    <label>Repair Person</label> 
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                    {{ question.QualityRepairPersonName }}
+                                </div>
+                            </div>
                         </div>
-                    </div
-                </div>
+                        <div class="content-right">
+                            <div class="status flex-grid">
+                                <span class="label label-red">{{ question.QualityCheckResultName }}</span>
+                                <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
+                            </div>
+                            <p>Repair Status</p>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox" 
+                                        :disabled="!isuserloggedin || !isqarepairuser"
+                                        :value="isRepaired(question)"
+                                        v-on:change="repair">
+                                    <span class="slider round"></span>
+                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+            </div>
+            <p>QA Inspector Verify</p>
+            <div class="flex-label-wrap">
+                <label class="switch">
+                    <input type="checkbox" 
+                        :disabled="!isuserloggedin" 
+                        v-on:change="onVerified">
+                    <span class="slider round red"></span>
+                </label> <small>Not Verified</small>
+            </div>
+        </div>
+    </div>
+</div>
             `,
             data: function () {
                 return {
-                    comment: ''
+                    projectsheetqualitymoduledetailid: this.question.Id,
+                    qualitycheckresultid: this.question.QualityCheckResultId,
+                    enteredvalue: this.question.EnteredValue,
+                    comment: this.question.Comment,
+                    picklistids: this.question.PicklistIds
                 };
             },
             computed: {
@@ -659,12 +654,12 @@
                     } else {
                         return false;
                     }
+                },
+                isrepaired: function () {
+                    return this.question.QualityRepairPersonId !== null;
                 }
             },
             methods: {
-                onFocus: function (event) {
-                    $(event.target).keyboard();
-                },
                 getInspectionDate: function (str) {
                     if (str) {
                         var len = str.length;
@@ -677,12 +672,30 @@
                         return day + '/' + month + '/' + year;
                     }
                 },
-                isRepaired: function (question) {
-                    return question.QualityRepairPersonId !== null;
+                onFocus: function (event) {
+                    var this$ = this;
+                    $(event.target).keyboard({
+                        beforeClose: function (e, keyboard, el) {
+                            this$.comment = e.target.value;
+                        }
+                    });
                 },
-                onRepaired: function (event) {
-                    console.log('ysys');
-                    //this.$emit('onInputChange', event.target.value);
+                onInputChange: function (enteredvalue) {
+                    this.enteredvalue = enteredvalue;
+                },
+                isRepaired: function (question) {
+                    return this.question.QualityRepairPersonId !== null;
+                },
+                repair: function (event) {
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        QualityCheckResultId: this.qualitycheckresultid,
+                        PicklistIds: this.picklistids,
+                        EnteredValue: this.enteredvalue,
+                        Comment: this.comment
+                    };
+                    debugger;
+                    this.$emit('onRepair', entity);
                 },
                 onVerified: function (event) {
                     console.log('Verified');
@@ -701,9 +714,10 @@
                         <div>
                             New Value 
                             <span class="badge new-value">
-                                <input type="text" class="form-control"
+                                <input type="text" 
+                                    class="form-control"
                                     :disabled="!isuserloggedin" 
-                                    v-on:change="onInputChange"
+                                    v-model="enteredvalue"
                                     v-on:focus="onFocus" />
                             </span>
                         </div>
@@ -714,6 +728,11 @@
                     </div>
                 </div>
             `,
+            data: function () {
+                return {
+                    enteredvalue: ''
+                };
+            },
             computed: {
                 hasinput: function () {
                     if (this.question) {
@@ -732,12 +751,14 @@
             },
             methods: {
                 onFocus: function (event) {
+                    var this$ = this;
                     $(event.target).keyboard({
-                        layout: 'num'
+                        layout: 'num',
+                        beforeClose: function (e, keyboard, el) {
+                            this$.enteredvalue = e.target.value;
+                            this$.$emit('onInputChange', this$.enteredvalue);
+                        }
                     });
-                },
-                onInputChange: function (event) {
-                    console.log('Input Change');
                 }
             }
         });
@@ -828,6 +849,11 @@
                     } else {
                         return false;
                     }
+                },
+                failedquestions: function () {
+                    return this.questions.filter(function (item) {
+                        return item.HadIssue;
+                    });
                 }
             },
             methods: {
