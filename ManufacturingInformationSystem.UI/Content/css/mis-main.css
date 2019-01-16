@@ -3953,21 +3953,23 @@ td.td-pdf-link {
     min-height: 1;
 }*/
 
-.form-styled {
-  position: relative;
-  display: block;
-  float: right;
-  padding: 0.9em 1.25em;
-  width: 100%;
-  background-color: rgba(53, 53, 53, 0.81);
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  color: #777;
-  box-shadow: none;
-  outline: none;
-  border: none;
-  resize: none;
-  color: #fff;
+.form-styled,
+.ui-keyboard textarea,
+.ui-keyboard input {
+    position: relative;
+    display: block;
+    float: right;
+    padding: 0.9em 1.25em;
+    width: 100%;
+    background-color: rgba(53, 53, 53, 0.81);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #777;
+    box-shadow: none;
+    outline: none;
+    border: none;
+    resize: none;
+    color: #fff;
 }
 
 .form-styled input::-webkit-input-placeholder {
@@ -4002,9 +4004,11 @@ textarea.form-styled:-ms-input-placeholder {
   color: #fff !important;
 }
 
-textarea.form-styled {
-  min-height: 120px;
-  margin: 0 0 20px;
+textarea.form-styled,
+.ui-keyboard textarea,
+.ui-keyboard input {
+    min-height: 120px;
+    margin: 0 0 20px;
 }
 
 .btn-confirm,
@@ -4090,20 +4094,20 @@ button.swal2-cancel {
   letter-spacing: 1px;
 }
 
-#comment_keyboard {
-  width: 100%;
-  top: auto;
-  bottom: 0;
-  left: calc(50% - 8px);
-  background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
-  background-size: cover;
-  background-position: center;
-  padding: 40px 20px;
-  -webkit-transform: translateX(-50%);
-  -moz-transform: translateX(-50%);
-  -ms-transform: translateX(-50%);
-  -o-transform: translateX(-50%);
-  transform: translateX(-50%);
+#comment_keyboard, .ui-keyboard {
+    width: 100%;
+    top: auto !important;
+    bottom: 0 !important;
+    left: calc(50% - 8px) !important;
+    background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
 }
 
 #btnSaveComment {
@@ -4124,7 +4128,7 @@ button.swal2-cancel {
 }
 
 @media (min-width: 1400px) {
-  #comment_keyboard {
+  #comment_keyboard, .ui-keyboard {
     left: 50%;
     top: calc(50% + -90px);
   }
