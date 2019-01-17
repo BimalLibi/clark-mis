@@ -151,7 +151,7 @@ namespace Service.Pattern.Service
                     ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
                     ProjectSheetId = projectSheetQualityModule.ProjectSheetId,
                     QualityModuleId = projectSheetQualityModule.QualityModuleId,
-                    QualityModuleName = projectSheetQualityModule.QualityModule.Name ,
+                    QualityModuleName = projectSheetQualityModule.QualityModule.Caption,
                     FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
                     FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
                 };

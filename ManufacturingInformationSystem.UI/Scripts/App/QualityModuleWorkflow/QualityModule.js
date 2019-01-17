@@ -117,10 +117,10 @@
 
         if (qualityModule1IsActive) {
             qualityModuleId = $('#quality-module-1-id').val();
-            qualityModuleTitle = 'Quality Module1';
+            qualityModuleTitle = 'Quality';
         } else if (qualityModule2IsActive) {
             qualityModuleId = $('#quality-module-2-id').val();
-            qualityModuleTitle = 'Quality Module2';
+            qualityModuleTitle = 'Final Quality';
         }
 
         return qualityModuleId;
@@ -352,7 +352,7 @@
 	                       <p>
 		                       <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
 	                       </p>
-	                       <p>Please click approved button below to proceed with final approval of {{ qualitymodulename }}.</p>
+	                       <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
                        </div>
                         <div class="form-btn-wrap" >
                             <button type="submit" class="btn btn-blue" 
