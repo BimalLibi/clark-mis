@@ -126,22 +126,6 @@
         return qualityModuleId;
     };
 
-    var fnGetQuestionsCount = function (entity) {
-        return entity.length || 0;
-    };
-
-    var fnGetCorrectAnswersCount = function (entity) {
-        return entity.filter(x => x.QualityInspectorId).length || 0;
-    };
-
-    var fnGetIssuesCount = function (entity) {
-        return entity.filter(x => x.HadIssue && !x.IsFixed).length || 0;
-    };
-
-    var fnGetResolvedIssuesCount = function (entity) {
-        return entity.filter(x => x.HadIssue && x.IsVerified).length || 0;
-    };
-
     var fnUpdateVueProps = function (model) {
         if (!model.data.QuestionTypeId) {
             var projectInfo = {
@@ -174,16 +158,6 @@
                 return item;
             });
         }
-        
-
-        var summaryInfo = {
-            questionsCount: fnGetQuestionsCount(vm.questions),
-            correctAnswersCount: fnGetCorrectAnswersCount(vm.questions),
-            issuesCount: fnGetIssuesCount(vm.questions),
-            resolvedIssuesCount: fnGetResolvedIssuesCount(vm.questions)
-        };
-
-        vm.summaryinfo = Object.assign([], vm.summaryinfo, summaryInfo);
     };
 
     var fnGetQualityModuleQuestions = function () {
@@ -268,24 +242,24 @@
         });
 
         Vue.component('quality-module-summary', {
-            props: ['summaryinfo', 'questionsCount', 'correctAnswersCount', 'issuesCount', 'resolvedIssuesCount'],
+            props: ['questionscount', 'correctanswerscount', 'issuescount', 'resolvedissuescount'],
             template: `
                 <div class="grid-well quality-summary">
                     <div class="quality-success">
                         <label>Total Questions</label>
-                        <div class="badge" v-cloak>{{ summaryinfo.questionsCount }}</div>
+                        <div class="badge" v-cloak>{{ questionscount }}</div>
                     </div>
                     <div class="quality-success">
                         <label>Answered</label>
-                        <div class="badge" v-cloak>{{ summaryinfo.correctAnswersCount }}</div>
+                        <div class="badge" v-cloak>{{ correctanswerscount }}</div>
                     </div>
                     <div class="quality-primary">
                         <label>Issues Found</label>
-                        <div class="badge" v-cloak>{{ summaryinfo.issuesCount }}</div>
+                        <div class="badge" v-cloak>{{ issuescount }}</div>
                     </div>
                     <div class="quality-primary">
                         <label>Issues Resolved</label>
-                        <div class="badge" v-cloak>{{ summaryinfo.resolvedIssuesCount }}</div>
+                        <div class="badge" v-cloak>{{ resolvedissuescount }}</div>
                     </div>
                 </div>
             `
@@ -1037,26 +1011,20 @@
                 picklistoptions: [],
                 adjustmentrootcauses: [],
                 questions: [],
-                summaryinfo: {
-                    questionsCount: 0,
-                    correctAnswersCount: 0,
-                    issuesCount: 0,
-                    resolvedIssuesCount: 0
-                },
                 currentquestionindex: 1,
                 isIssuesSection: true
             },
             computed: {
-                questionsCount: function () {
+                questionscount: function () {
                     return this.questions.length || 0;
                 },
-                correctAnswersCount: function () {
+                correctanswerscount: function () {
                     return this.questions.filter(x => x.QualityInspectorId).length || 0;
                 },
-                issuesCount: function () {
+                issuescount: function () {
                     return this.questions.filter(x => x.HadIssue && !x.IsFixed).length || 0;
                 },
-                resolvedIssuesCount: function () {
+                resolvedissuescount: function () {
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
                 },
                 isanswered: function () {
