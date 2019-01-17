@@ -40,6 +40,24 @@
         return $d.promise();
     };
 
+    var swalAlert = function (message, type) {
+        swal({
+            text: message,
+            timer: 2000,
+            showConfirmButton: false
+        });
+    };
+
+    var swalNotify = function (message, type) {
+        swal({
+            text: message,
+            position: 'top-end',
+            timer: 2000,
+            showConfirmButton: false,
+            toast: true
+        });
+    };
+
     // Common method for AJAX POST Request 
     // Returns Promise
     var postRequest = function (url, model) {
@@ -65,9 +83,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                swal({
-                    text: message
-                });
+                swalAlert(message, 'error');
             });
     };
 
@@ -81,9 +97,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                swal({
-                    text: message
-                });
+                swalAlert(message, 'error');
             });
     };
     
@@ -97,9 +111,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Adjustment Root Causes Options';
-                swal({
-                    text: message
-                });
+                swalAlert(message, 'error');
             });
     };
 
@@ -128,6 +140,7 @@
 
     var fnUpdateVueProps = function (model) {
         if (!model.data.QuestionTypeId) {
+            // When model.data is an array of questions
             var projectInfo = {
                 projectsheetid: model.data.ProjectSheetId,
                 projectnumber: model.data.ProjectNumber
@@ -169,13 +182,11 @@
             .then(function (res) {
                 if (res.success) {
                     fnUpdateVueProps(res);
-                }
+                } 
             })
             .fail(function (err) {
                 var message = 'Error Retrieving Quality Module Questions';
-                swal({
-                    text: message
-                });
+                swalAlert(message, 'error');
             });
     };
 
@@ -221,9 +232,6 @@
         fnGetQualityCheckResultOptions();
         fnGetPicklistOptions();
         fnGetAdjustmentRootCauseOptions();
-
-        // Popup Keyboard Test
-        //qualityModuleApp$.find('#keyboard').keyboard();
     };
 
     // Vue Part Starts
@@ -785,17 +793,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                swalNotify(res.message, 'success');
                                 fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message, 'error');
                             }
-                            swal({
-                                text: res.message
-                            });
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            swal({
-                                text: message
-                            });
+                            swalAlert(message, 'error');
                         });
                 },
                 repair: function (event) {
@@ -815,17 +821,15 @@
                         postRequest(url, JSON.stringify(entity))
                             .then(function (res) {
                                 if (res.success) {
+                                    swalNotify(res.message, 'success');
                                     fnUpdateVueProps(res);
+                                } else {
+                                    swalAlert(res.message, 'error');
                                 }
-                                swal({
-                                    text: res.message
-                                });
                             })
                             .fail(function (err) {
                                 var message = 'Error Fixing Issue';
-                                swal({
-                                    text: message
-                                });
+                                swalAlert(res.message, 'error');
                             });
                     }
                 }
@@ -916,7 +920,7 @@
                             </div>
                             <div class="modal-footer text-right">
                                 <button class="modal-default-button" v-on:click="fixIssue()">
-                                    Fix Issue
+                                    OK
                                 </button>
                                 <button class="modal-default-button" v-on:click="$emit('close')">
                                     Cancel
@@ -942,17 +946,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                swalNotify(res.message, 'success');
                                 fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message, 'error');
                             }
-                            swal({
-                                text: res.message
-                            });
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            swal({
-                                text: message
-                            });
+                            swalAlert(message, 'error');
                         });
                     
                 },
@@ -1004,8 +1006,8 @@
                     projectsheetqualitymoduledetailid: '',
                     qualitymoduleid: '',
                     qualitymodulename: qualityModuleTitle,
-                    finalapproveddate: '',
-                    finalapprovedby: ''
+                    finalapproveddate: null,
+                    finalapprovedby: null
                 },
                 qualitycheckresultoptions: [],
                 picklistoptions: [],
@@ -1076,17 +1078,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                swalNotify(res.message, 'success');
                                 fnUpdateVueProps(res);
-                            } 
-                            swal({
-                                text: res.message
-                            });
+                            } else {
+                                swalAlert(res.message, 'error');
+                            }
                         })
                         .fail(function (err) {
                             var message = 'Error Starting Quality Inspection';
-                            swal({
-                                text: message
-                            });
+                            swalAlert(message, 'error');
                         });
                 },
                 onQuestionTypeChange: function (event) {
@@ -1100,17 +1100,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                swalNotify(res.message, 'success');
                                 fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message, 'error');
                             }
-                            swal({
-                                text: res.message
-                            });
                         })
                         .fail(function (err) {
                             var message = 'Error Saving Answer';
-                            swal({
-                                text: message
-                            });
+                            swalAlert(message, 'error');
                         });
                 },
                 approve: function (entity) {
@@ -1118,17 +1116,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                swalNotify(res.message, 'success');
                                 fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message, 'error');
                             }
-                            swal({
-                                text: res.message
-                            });
                         })
                         .fail(function (err) {
                             var message = 'Error Approving Quality Inspection Process';
-                            swal({
-                                text: message
-                            });
+                            swalAlert(message, 'error');
                         });
                 }
             },
