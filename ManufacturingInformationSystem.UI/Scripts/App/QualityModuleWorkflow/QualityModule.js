@@ -131,7 +131,7 @@
     };
 
     var fnGetCorrectAnswersCount = function (entity) {
-        return entity.filter(x => x.QualityInspectorId && !x.HadIssue).length || 0;
+        return entity.filter(x => x.QualityInspectorId).length || 0;
     };
 
     var fnGetIssuesCount = function (entity) {
@@ -139,7 +139,7 @@
     };
 
     var fnGetResolvedIssuesCount = function (entity) {
-        return entity.filter(x => x.HadIssue && x.IsFixed).length || 0;
+        return entity.filter(x => x.HadIssue && x.IsVerified).length || 0;
     };
 
     var fnUpdateVueProps = function (model) {
@@ -1048,16 +1048,16 @@
             },
             computed: {
                 questionsCount: function () {
-                    return 1;
+                    return this.questions.length || 0;
                 },
                 correctAnswersCount: function () {
-                    return 2;
+                    return this.questions.filter(x => x.QualityInspectorId).length || 0;
                 },
                 issuesCount: function () {
-                    return 3;
+                    return this.questions.filter(x => x.HadIssue && !x.IsFixed).length || 0;
                 },
                 resolvedIssuesCount: function () {
-                    return 4;
+                    return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
                 },
                 isanswered: function () {
                     var obj = this.questions[this.currentquestionindex - 1];
