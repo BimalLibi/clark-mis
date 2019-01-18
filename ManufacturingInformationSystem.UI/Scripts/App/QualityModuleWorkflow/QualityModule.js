@@ -9,6 +9,45 @@
 
     var detailPlannedGoals$ = $('#detail-planned-goals');
 
+    var toastOptions = toastr.options = {
+        "closeButton": false,
+        "debug": false,
+        "newestOnTop": true,
+        "progressBar": false,
+        "positionClass": "toast-bottom-right",
+        "preventDuplicates": true,
+        "onclick": null,
+        "showDuration": "300",
+        "hideDuration": "1000",
+        "timeOut": "5000",
+        "extendedTimeOut": "1000",
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+    };
+
+    var showToast = function (message, type) {
+        if (type === 'error') {
+            showAlertToast(message);
+        } else if (type === 'success') {
+            showSuccessToast(message);
+        } else if (type === 'warn') {
+            showWarnToast(message);
+        }
+    }
+    var showAlertToast = function (message) {
+        toastr.error(message);
+    };
+
+    var showWarnToast = function (message) {
+        toastr.warn(message);
+    };
+
+    var showSuccessToast = function (message) {
+        toastr.success(message);
+    };
+
     // Set Headers for AJAX Request
     var setHeaders = function () {
         //var loggedinuser = app.engineerProjectSheet.();
@@ -40,24 +79,6 @@
         return $d.promise();
     };
 
-    var swalAlert = function (message, type) {
-        swal({
-            text: message,
-            timer: 2000,
-            showConfirmButton: false
-        });
-    };
-
-    var swalNotify = function (message, type) {
-        swal({
-            text: message,
-            position: 'top-end',
-            timer: 2000,
-            showConfirmButton: false,
-            toast: true
-        });
-    };
-
     // Common method for AJAX POST Request 
     // Returns Promise
     var postRequest = function (url, model) {
@@ -83,7 +104,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                swalAlert(message, 'error');
+                showAlertToast(message, 'error');
             });
     };
 
@@ -97,7 +118,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                swalAlert(message, 'error');
+                showToast(message, 'error');
             });
     };
     
@@ -111,7 +132,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Adjustment Root Causes Options';
-                swalAlert(message, 'error');
+                showAlertToast(message, 'error');
             });
     };
 
@@ -186,7 +207,7 @@
             })
             .fail(function (err) {
                 var message = 'Error Retrieving Quality Module Questions';
-                swalAlert(message, 'error');
+                showToast(message, 'error');
             });
     };
 
@@ -793,15 +814,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                swalNotify(res.message, 'success');
+                                showSuccessToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message, 'error');
+                                showAlertToast(res.message, 'error');
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            swalAlert(message, 'error');
+                            showAlertToast(message, 'error');
                         });
                 },
                 repair: function (event) {
@@ -821,15 +842,15 @@
                         postRequest(url, JSON.stringify(entity))
                             .then(function (res) {
                                 if (res.success) {
-                                    swalNotify(res.message, 'success');
+                                    showSuccessToast(res.message, 'success');
                                     fnUpdateVueProps(res);
                                 } else {
-                                    swalAlert(res.message, 'error');
+                                    showAlertToast(res.message, 'error');
                                 }
                             })
                             .fail(function (err) {
                                 var message = 'Error Fixing Issue';
-                                swalAlert(res.message, 'error');
+                                showAlertToast(res.message, 'error');
                             });
                     }
                 }
@@ -946,15 +967,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                swalNotify(res.message, 'success');
+                                showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message, 'error');
+                                showToast(res.message, 'warn');
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            swalAlert(message, 'error');
+                            showToast(message, 'error');
                         });
                     
                 },
@@ -1078,15 +1099,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                swalNotify(res.message, 'success');
+                                showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message, 'error');
+                                showToast(res.message, 'warn');
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Starting Quality Inspection';
-                            swalAlert(message, 'error');
+                            showToast(message, 'error');
                         });
                 },
                 onQuestionTypeChange: function (event) {
@@ -1100,15 +1121,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                swalNotify(res.message, 'success');
+                                showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message, 'error');
+                                showToast(res.message, 'warn');
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Saving Answer';
-                            swalAlert(message, 'error');
+                            showToast(message, 'error');
                         });
                 },
                 approve: function (entity) {
@@ -1116,15 +1137,15 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                swalNotify(res.message, 'success');
+                                showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message, 'error');
+                                showToast(res.message, 'error');
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Approving Quality Inspection Process';
-                            swalAlert(message, 'error');
+                            showToast(message, 'error');
                         });
                 }
             },

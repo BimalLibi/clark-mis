@@ -3,6 +3,9 @@
     Layout = null;
 }
 
+<head>
+    <link href="~/assets/plugins/toastr/toastr.min.css" rel="stylesheet" />
+</head>
 <div class="table-detail">
     <div id="quality-module-app">
         @*<p style="color: white">{{ isuserloggedin }} | {{ user.username || 'User Not Logged In' }}</p>*@
@@ -52,7 +55,7 @@
                                                          v-on:onchangequestion="changequestion"
                                                          v-on:onsave="save"
                                                          v-on:onapprove="approve">
-                                                            
+
                                 </quality-module-question>
                             </div>
                         </div>
@@ -107,56 +110,6 @@
 
                         @* Skipped Questions Section *@
                         <skipped-questions v-else></skipped-questions>
-
-                        @*<h1>Static Data</h1>
-                            <div class="grid-well">
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">22. Value of Torqure 1?</h4>
-                                    <div>
-                                        Old Value <span class="badge old-value">12</span>
-                                    </div>
-                                    <div>
-                                        New Value <span class="badge new-value">8</span>
-                                    </div>
-                                </div>
-                                <div class="flex-grid">
-                                    <div class="content-left">
-                                        <textarea class="form-control" placeholder="Type Comment Here"></textarea>
-                                        <div class="flex-grid">
-                                            <div class="user-detail-left">
-                                                <label>QA Inspector</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> Joe Smith
-                                            </div>
-                                            <div class="user-detail-right">
-                                                <label>Repair Person</label> <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
-                                                <select>
-                                                    <option>Animesh Shrestha</option>
-                                                    <option>Nischal Shrestha</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="content-right">
-                                        <div class="status flex-grid">
-                                            <span class="label label-red">FAIL</span>
-                                            <span class="label label-blue">1/2/2018</span>
-                                        </div>
-                                        <p>Repair Status</p>
-                                        <div class="flex-label-wrap">
-                                            <label class="switch">
-                                                <input type="checkbox">
-                                                <span class="slider round"></span>
-                                            </label> <small>Repaired</small>
-                                        </div>
-                                        <p>QA Inspector Verify</p>
-                                        <div class="flex-label-wrap">
-                                            <label class="switch">
-                                                <input type="checkbox">
-                                                <span class="slider round red"></span>
-                                            </label> <small>Not Verified</small>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>*@
                     </div>
                 </div>
             </div>
@@ -164,4 +117,5 @@
     </div>
 </div>
 
+<script src="~/assets/plugins/toastr/toastr.min.js"></script>
 <script src="~/Scripts/App/QualityModuleWorkflow/QualityModule.js"></script>
