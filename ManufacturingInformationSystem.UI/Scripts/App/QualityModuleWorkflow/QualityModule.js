@@ -458,7 +458,6 @@
                     this.qualitycheckresultid = qualitycheckresultid;
                 },
                 onPicklistSelect: function (ids) {
-                    debugger;
                     this.picklistids = ids.map(function (item) {
                         return item;
                     });
@@ -505,7 +504,6 @@
                     }
                 },
                 submit: function (event) {
-                    debugger;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
@@ -537,7 +535,6 @@
                     if (this.index < this.maxindex) {
                         this.$emit('onchangequestion', this.index + 1);
                     }
-                    
                 },
                 previousQuestion: function (event) {
                     this.index = this.index - 1;
@@ -629,7 +626,6 @@
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },
                 onPicklistSelect: function (picklistids) {
-                    debugger;
                     this.$emit('onPicklistSelect', picklistids);
                 },
                 onFocus: function (event) {
