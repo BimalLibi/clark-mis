@@ -4346,6 +4346,7 @@ button.swal2-cancel {
     margin-top: 10px;
 }
 .pick-wrap h3 {
+    width: 100%;
     margin-bottom: 5px;
     font-weight: bold;
 }

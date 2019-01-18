@@ -551,7 +551,6 @@
                 <div>
                     <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
                         <input type="text" class="form-control" id="enteredvalue" 
-                            v-model="enteredvalue" 
                             :disabled="!isuserloggedin || isanswered" 
                             v-model="inputvalue"
                             v-on:focus="onFocus" />
@@ -654,7 +653,7 @@
                         v-on:onPassFailChange="onPassFailChange">
                     </pass-fail-question-type>
 
-                    <div v-if="showpicklist" class="pick-wrap">
+                    <div v-if="showpicklist || isanswered" class="pick-wrap">
                         <h3>Picklists</h3>
                         <button v-for="item in picklists" class="btn" 
                             :key="item.Id" 
@@ -669,7 +668,7 @@
             data: function () {
                 return {
                     showpicklist: false,
-                    picklistids: []
+                    picklistids: this.getselectedpicklistids()
                 };
             },
             computed: {
@@ -686,6 +685,11 @@
                 }
             },
             methods: {
+                getselectedpicklistids: function () {
+                    return this.selectedpicklists.map(function (item) {
+                        return item.PickListId;
+                    });
+                },
                 onPassFailChange: function (qualitycheckresultid) {
                     // Toggle the visibility of Picklists
                     (qualitycheckresultid === this.failedqualitycheckresultid) ? this.showpicklist = true : this.showpicklist = false;
@@ -723,7 +727,7 @@
                                 'selected': (qualitycheckresultid === item.Id)
                             }"
                             :disabled="!isuserloggedin || isanswered" 
-                            v-on:click="onPassFailChange">
+                            v-on:click.prevent="onPassFailChange">
                                 <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
                                 <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
                                 {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
