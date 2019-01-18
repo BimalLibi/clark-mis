@@ -769,23 +769,29 @@ namespace Service.Pattern.Service
         public ProcessSheetQualityModuleValidationDTO ValidateAnswer(RecordAnswerDTO recordAnswerDTO)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).First();
-            
-            if(projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
+            var passedQualityCheckResultId = this._qualityCheckResultRepository.TableAsNoTracking.Where(c => c.Name == QualityCheckResultConstants.FAILED).First().Id;
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
             {
                 // no op
             }
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
-                // check if picklist is provided or not
-                if(recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                // check if the QualityCheckResult is Failed
+                if(recordAnswerDTO.QualityCheckResultId == passedQualityCheckResultId)
                 {
-                    return new ProcessSheetQualityModuleValidationDTO()
+                    // check if picklist is provided or not
+                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
                     {
-                        IsValid = false,
-                        ValidationMessage = "At least one picklist is required."
-                    };
+                        return new ProcessSheetQualityModuleValidationDTO()
+                        {
+                            IsValid = false,
+                            ValidationMessage = "At least one picklist is required."
+                        };
+                    }
                 }
+               
             }
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
