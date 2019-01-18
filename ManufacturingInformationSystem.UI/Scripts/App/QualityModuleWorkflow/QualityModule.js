@@ -305,84 +305,77 @@
             props: [
                 'isuserloggedin', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
-                'qualitycheckresultoptions', 'picklistoptions'],
+                'qualitycheckresultoptions', 'picklistoptions'
+            ],
             template: `
                 <div class="grid-body">
-                    <div v-if="!areallanswersvalid">
+                    <div v-if="index < maxindex">
                         <label>{{question.Question}}</label>
 
-                        <quality-module-question-type 
-                            :isuserloggedin="isuserloggedin"
-                            :isanswered="isanswered"
-                            :question="question"
-                            :qualitycheckresultoptions="qualitycheckresultoptions"
-                            :picklistoptions="picklistoptions"
-                            v-on:onInputChange="onInputChange"
-                            v-on:onPassFailChange="onPassFailChange"
-                            v-on:onPicklistSelect="onPicklistSelect">
+                        <quality-module-question-type :isuserloggedin="isuserloggedin"
+                                                      :isanswered="isanswered"
+                                                      :question="question"
+                                                      :qualitycheckresultoptions="qualitycheckresultoptions"
+                                                      :picklistoptions="picklistoptions"
+                                                      v-on:onInputChange="onInputChange"
+                                                      v-on:onPassFailChange="onPassFailChange"
+                                                      v-on:onPicklistSelect="onPicklistSelect">
                         </quality-module-question-type>
 
-                        <textarea class="form-control" placeholder="Type Comment Here" 
-                            :disabled="!isuserloggedin || isanswered" 
-                            id="comment"
-                            v-model="comment"
-                            v-on:focus="onFocus">
+                        <textarea class="form-control" placeholder="Type Comment Here"
+                                  :disabled="!isuserloggedin || isanswered"
+                                  id="comment"
+                                  v-model="comment"
+                                  v-on:focus="onFocus">
                         </textarea>
+                    </div>
 
-                        <div class="form-btn-wrap" >
-                            <button class="btn btn-grey btn-prev"
+                    <div v-if="areallanswersvalid && index === maxindex">
+                        <div class="message-wrap">
+                            <p>
+                                <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
+                            </p>
+                            <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
+                        </div>
+                    </div>
+
+                    <div v-if="areallanswersvalid && isqualityinspectionapproved && index === maxindex+1">
+                        <div class="message-wrap">
+                            <p>
+                                <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-btn-wrap">
+                        <button class="btn btn-grey btn-prev"
                                 :disabled="index === 0"
                                 v-on:click="previousQuestion">
-                                <img src="/Content/img/dashboard-icons/ico-left-arrow.png"  />
-                            </button>
+                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                        </button>
 
-                            <button type="submit" class="btn btn-blue" 
-                                :disabled="!isuserloggedin || isanswered" 
-                                v-on:click.prevent="submit" >
-                                Submit
-                            </button>
+                        <button type="submit" class="btn btn-blue"
+                                v-if="index < maxindex"
+                                :disabled="!isuserloggedin || isanswered"
+                                v-on:click.prevent="submit">
+                            Submit
+                        </button>
 
-                            <button class="btn btn-grey" 
-                                :disabled="index+1 === maxindex"
+                        <button type="submit" class="btn btn-blue"
+                                v-if="index >= maxindex"
+                                :disabled="!isuserloggedin || isqualityinspectionapproved"
+                                v-on:click.prevent="approve">
+                            {{ getApproveButtonText }}
+                        </button>
+
+                        <button class="btn btn-grey"
+                                :disabled="isnextbuttondisabled"
                                 v-on:click="nextQuestion">
-                                <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
-                            </button>
-                        </div>
-                    </div>
-
-                    <div v-else-if="areallanswersvalid && !isqualityinspectionapproved">
-                        <div class="message-wrap">
-	                       <p>
-		                       <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
-	                       </p>
-	                       <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
-                       </div>
-                        <div class="form-btn-wrap" >
-                            <button type="submit" class="btn btn-blue" 
-                                :disabled="!isuserloggedin" 
-                                v-on:click.prevent="approve" >
-                                Approve
-                            </button>
-                        </div>
-                    </div>
-
-                    <div v-else>
-                        <div class="message-wrap">
-	                        <p>
-		                        <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
-	                        </p>
-                        </div>
+                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                        </button>
                     </div>
                 </div>
             `,
-            computed: {
-                isanswered: function () {
-                    return this.question.QualityInspectorId !== null;
-                },
-                hadissue: function () {
-                    return this.question.HadIssue;
-                }
-            },
             data: function () {
                 return {
                     projectsheetqualitymoduledetailid: this.question.Id,
@@ -391,6 +384,39 @@
                     comment: this.question.Comment,
                     picklistids: this.question.PicklistIds
                 };
+            },
+            computed: {
+                isanswered: function () {
+                    return this.question.QualityInspectorId !== null;
+                },
+                hadissue: function () {
+                    return this.question.HadIssue;
+                },
+                localmaxindex: function () {
+                    if (!this.areallanswersvalid) {
+                        return this.maxindex;
+                    }
+                    if (this.areallanswersvalid && !this.isqualityinspectionapproved) {
+                        return this.maxindex + 1;
+                    }
+                    if (this.areallanswersvalid && this.isqualityinspectionapproved) {
+                        return this.maxindex + 2;
+                    }
+                },
+                isnextbuttondisabled: function() {
+                    if (!this.areallanswersvalid) {
+                        return this.index + 1 === this.maxindex;
+                    }
+                    if (this.areallanswersvalid && !this.isqualityinspectionapproved) {
+                        return this.index + 1 === this.maxindex + 1;
+                    }
+                    if (this.areallanswersvalid && this.isqualityinspectionapproved) {
+                        return this.index + 1 === this.maxindex + 2;
+                    }
+                },
+                getApproveButtonText: function () {
+                    return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
+                }
             },
             methods: {
                 onFocus: function (event) {
@@ -425,13 +451,19 @@
                 },
                 nextQuestion: function (event) {
                     this.index = this.index + 1;
-                    if (this.index >= this.maxindex) {
-                        this.index = this.maxindex - 1;
+                    if (this.index >= this.localmaxindex) {
+                        this.index = this.localmaxindex - 1;
                     }
-                    this.$emit('onchangequestion', this.index + 1);
+                    if (this.index < this.maxindex) {
+                        this.$emit('onchangequestion', this.index + 1);
+                    }
+                    
                 },
                 previousQuestion: function (event) {
-                    this.$emit('onchangequestion', this.index);
+                    this.index = this.index - 1;
+                    if (this.index < this.maxindex) {
+                        this.$emit('onchangequestion', this.index + 1);
+                    }
                 }
             }
         });
@@ -1137,9 +1169,11 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                this.currentquestionindex = this.questionscount + 2;
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
+                                this.currentquestionindex = this.questionscount + 1;
                                 showToast(res.message, 'error');
                             }
                         })
