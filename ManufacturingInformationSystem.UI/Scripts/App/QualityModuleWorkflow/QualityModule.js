@@ -330,7 +330,7 @@
                         </textarea>
                     </div>
 
-                    <div v-if="areallanswersvalid && index === maxindex">
+                    <div v-if="areallanswersvalid && !isqualityinspectionapproved && index === maxindex">
                         <div class="message-wrap">
                             <p>
                                 <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
@@ -339,7 +339,7 @@
                         </div>
                     </div>
 
-                    <div v-if="areallanswersvalid && isqualityinspectionapproved && index === maxindex+1">
+                    <div v-if="areallanswersvalid && isqualityinspectionapproved && index === maxindex">
                         <div class="message-wrap">
                             <p>
                                 <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
@@ -395,12 +395,8 @@
                 localmaxindex: function () {
                     if (!this.areallanswersvalid) {
                         return this.maxindex;
-                    }
-                    if (this.areallanswersvalid && !this.isqualityinspectionapproved) {
+                    } else {
                         return this.maxindex + 1;
-                    }
-                    if (this.areallanswersvalid && this.isqualityinspectionapproved) {
-                        return this.maxindex + 2;
                     }
                 },
                 isnextbuttondisabled: function() {
