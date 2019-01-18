@@ -35,17 +35,26 @@
         } else if (type === 'warn') {
             showWarnToast(message);
         }
-    }
+    };
     var showAlertToast = function (message) {
         toastr.error(message);
     };
 
     var showWarnToast = function (message) {
-        toastr.warn(message);
+        toastr.warning(message);
     };
 
     var showSuccessToast = function (message) {
         toastr.success(message);
+    };
+
+    var swalAlert = function (message) {
+        swal({
+            type: 'error',
+            text: message,
+            timer: 3000,
+            showConfirmButton: false
+        });
     };
 
     // Set Headers for AJAX Request
@@ -104,7 +113,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                showAlertToast(message, 'error');
+                swalAlert(message);
             });
     };
 
@@ -118,7 +127,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Quality Check Result Options';
-                showToast(message, 'error');
+                swalAlert(message);
             });
     };
     
@@ -132,7 +141,7 @@
             })
             .fail(function (error) {
                 var message = 'Error Retrieving Adjustment Root Causes Options';
-                showAlertToast(message, 'error');
+                swalAlert(message);
             });
     };
 
@@ -182,6 +191,8 @@
 
             vm.questions = model.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
                 return item;
+            }).sort(function (a, b) {
+                return a.SequenceNumber - b.SequenceNumber;
             });
         } else {
             // Model is for the Record Answer 
@@ -207,7 +218,7 @@
             })
             .fail(function (err) {
                 var message = 'Error Retrieving Quality Module Questions';
-                showToast(message, 'error');
+                swalAlert(message);
             });
     };
 
@@ -324,6 +335,7 @@
 
                         <textarea class="form-control" placeholder="Type Comment Here"
                                   :disabled="!isuserloggedin || isanswered"
+                                  :isrequired="iscommentrequired"
                                   id="comment"
                                   v-model="comment"
                                   v-on:focus="onFocus">
@@ -382,7 +394,9 @@
                     qualitycheckresultid: this.question.QualityCheckResultId,
                     enteredvalue: this.question.EnteredValue,
                     comment: this.question.Comment,
-                    picklistids: this.question.PicklistIds
+                    picklistids: this.getselectedpicklists(),
+                    iscommentrequired: false,
+                    ispicklistrequired: false
                 };
             },
             computed: {
@@ -412,32 +426,102 @@
                 },
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
+                },
+                passedqualitycheckresultid: function () {
+                    return this.qualitycheckresultoptions.filter(function (item) {
+                        return item.Name === 'Passed';
+                    })[0].Id;
                 }
             },
             methods: {
-                onFocus: function (event) {
-                    $(event.target).keyboard();
+                getselectedpicklists: function () {
+                    if (this.question.ProjectSheetQualityModuleQuestionPickListDTOs.length) {
+                        return this.question.ProjectSheetQualityModuleQuestionPickListDTOs.map(function (item) {
+                            return item.PickListId;
+                        });
+                    } else {
+                        return [];
+                    }
                 },
-                onInputChange: function (param) {
-                    this.enteredvalue = param;
+                onFocus: function (event) {
+                    var this$ = this;
+                    $(event.target).keyboard({
+                        beforeClose: function (e, keyboard, el) {
+                            this$.comment = e.target.value;
+                        }
+                    });
+                },
+                onInputChange: function (inputValue) {
+                    this.enteredvalue = inputValue;
                 },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.qualitycheckresultid = qualitycheckresultid;
                 },
-                onPicklistSelect: function (picklistids) {
-                    this.picklistids = picklistids;
+                onPicklistSelect: function (ids) {
+                    debugger;
+                    this.picklistids = ids.map(function (item) {
+                        return item;
+                    });
+                },
+                validateAnswer: function () {
+                    this.iscommentrequired = false;
+                    this.ispicklistrequired = false;
+                    switch (this.question.QuestionType) {
+                        case 'Input Value with Range':
+                            if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
+                                this.iscommentrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                            }
+                            break;
+                        case 'Pass / Fail':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                            }
+                            break;
+                        case 'Pass / Fail with Input Box':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                            }
+                            break;
+                        case 'Pass / Fail - Pick Multiple':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                this.ispicklistrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                                this.ispicklistrequired = true;
+                            }
+                            break;
+
+                    }
                 },
                 submit: function (event) {
+                    debugger;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
                         PicklistIds: this.picklistids,
-                        //EnteredValue: this.enteredvalue,
-                        EnteredValue: $('#enteredvalue').val(),
-                        Comment: $('#comment').val()
-                        //Comment: this.comment
+                        EnteredValue: this.enteredvalue,
+                        Comment: this.comment
                     };
-                    this.$emit('onsave', entity);
+                    this.validateAnswer();
+
+                    if (this.iscommentrequired && !entity.Comment) {
+                        swalAlert('Comment is required');
+                    } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                        swalAlert('Select at least one Picklist');
+                    } else {
+                        this.$emit('onsave', entity);
+                    }
                 },
                 approve: function (event) {
                     var entity = {
@@ -472,7 +556,7 @@
                         <input type="text" class="form-control" id="enteredvalue" 
                             v-model="enteredvalue" 
                             :disabled="!isuserloggedin || isanswered" 
-                            v-on:change="onInputChange"
+                            v-model="inputvalue"
                             v-on:focus="onFocus" />
                     </div>
 
@@ -496,12 +580,12 @@
                             :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
+
                         <input type="number" class="form-control" 
                             id="enteredvalue"
                             :disabled="!isuserloggedin || isanswered" 
-                            v-model="enteredvalue"
-                            v-on:focus="onFocus"
-                            v-on:change="onInputChange" />
+                            v-model="inputvalue"
+                            v-on:focus="onFocus" />
                     </div>
 
                     <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
@@ -521,8 +605,18 @@
                     
                 </div>
             `,
+            data: function () {
+                return {
+                    inputvalue: this.getInputValue()
+                };
+            },
             computed: {
-                enteredvalue: function () {
+                qualitycheckresultid: function () {
+                    return this.question.QualityCheckResultId || '';
+                }
+            },
+            methods: {
+                getInputValue: function () {
                     if (this.question.HadIssue) {
                         return this.question.FailedValue;
                     } else if (!this.question.HadIssue) {
@@ -531,23 +625,21 @@
                         return '';
                     }
                 },
-                qualitycheckresultid: function () {
-                    return this.question.QualityCheckResultId || '';
-                }
-            },
-            methods: {
-                onInputChange: function (event) {
-                    this.$emit('onInputChange', event.target.value);
-                },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },
                 onPicklistSelect: function (picklistids) {
+                    debugger;
                     this.$emit('onPicklistSelect', picklistids);
                 },
                 onFocus: function (event) {
+                    var this$ = this;
                     $(event.target).keyboard({
-                        layout: 'num'
+                        layout: 'num',
+                        beforeClose: function (e, keyboard, el) {
+                            this$.inputvalue = e.target.value;
+                            this$.$emit('onInputChange', this$.inputvalue);
+                        }
                     });
                 }
             }
@@ -557,44 +649,24 @@
             props: ['isuserloggedin', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
             template: `
                 <div>
-                    <div>
-                        <pass-fail-question-type
-                            class="pass-fail-question"
-                            :isuserloggedin="isuserloggedin"
-                            :isanswered="isanswered"
-                            :qualitycheckresultid="qualitycheckresultid"
-                            :qualitycheckresultoptions="qualitycheckresultoptions"
-                            v-on:onPassFailChange="onPassFailChange">
-                        </pass-fail-question-type>
-                        
-                        <button 
-                            :class="{
-                                'btn': true,
-                                'btn-blue': true
-                            }"
-                            :disabled="!isuserloggedin || isanswered" 
-                            v-on:click="showpicklist = !showpicklist">
-                                <span> <img src="/Content/img/dashboard-icons/pick.png" /> </span>
-                                Pick
+                    <pass-fail-question-type
+                        class="pass-fail-question"
+                        :isuserloggedin="isuserloggedin"
+                        :isanswered="isanswered"
+                        :qualitycheckresultid="qualitycheckresultid"
+                        :qualitycheckresultoptions="qualitycheckresultoptions"
+                        v-on:onPassFailChange="onPassFailChange">
+                    </pass-fail-question-type>
+
+                    <div v-if="showpicklist" class="pick-wrap">
+                        <h3>Picklists</h3>
+                        <button v-for="item in picklists" class="btn" 
+                            :key="item.Id" 
+                            :value="item.Id"
+                            :class="selected(item.Id)"
+                            v-on:click="onPicklistSelect">
+                            {{ item.Name }}
                         </button>
-
-                        <div v-if="showpicklist && !isanswered" class="pick-wrap">
-                            <h3>Picklists</h3>
-                            <button v-for="item in picklists" class="btn" 
-                                :key="item.Id" 
-                                :value="item.Id"
-                                :class="selected(item.Id)"
-                                v-on:click="onPicklistSelect">
-                                {{ item.Name }}
-                            </button>
-                        </div>
-
-                        <div v-if="selectedpicklists.length">
-                            <h3>Selected Picklists</h3>
-                            <p v-for="item in selectedpicklists">
-                                {{ item.PicklistName }}
-                            </p>
-                        </div>
                     </div>
                 </div>
             `,
@@ -605,6 +677,11 @@
                 };
             },
             computed: {
+                failedqualitycheckresultid: function () {
+                    return this.qualitycheckresultoptions.filter(function (item) {
+                        return item.Name === 'Failed';
+                    })[0].Id;
+                },
                 picklists: function () {
                     var this$ = this;
                     return this.picklistoptions.filter(function (item) {
@@ -614,6 +691,8 @@
             },
             methods: {
                 onPassFailChange: function (qualitycheckresultid) {
+                    // Toggle the visibility of Picklists
+                    (qualitycheckresultid === this.failedqualitycheckresultid) ? this.showpicklist = true : this.showpicklist = false;
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },
                 onPicklistSelect: function (event) {
@@ -671,13 +750,6 @@
                 <div>
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
-
-                        <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
-                            :isuserloggedin='isuserloggedin' 
-                            :question="question"
-                            v-on:onInputChange="onInputChange">
-                        </issue-type>
-
                     </div>
                     <div class="flex-grid">
                         <div class="content-left">
@@ -687,6 +759,13 @@
                                 :value="comment"
                                 v-on:focus="onFocus">
                             </textarea>
+
+                            <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
+                                :isuserloggedin='isuserloggedin' 
+                                :question="question"
+                                v-on:onInputChange="onInputChange">
+                            </issue-type>
+
                             <div class="flex-grid">
                                 <div class="user-detail-left">
                                     <label>QA Inspector</label>
@@ -782,7 +861,7 @@
                 },
                 ispassfailquestion: function () {
                     if (this.question) {
-                        return this.question.QuestionType === 'Pass / Fail'
+                        return this.question.QuestionType === 'Pass / Fail';
                     } else {
                         return false;
                     }
@@ -845,12 +924,12 @@
                                 showSuccessToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                showAlertToast(res.message, 'error');
+                                swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            showAlertToast(message, 'error');
+                            swalAlert(message);
                         });
                 },
                 repair: function (event) {
@@ -873,12 +952,12 @@
                                     showSuccessToast(res.message, 'success');
                                     fnUpdateVueProps(res);
                                 } else {
-                                    showAlertToast(res.message, 'error');
+                                    swalAlert(res.message);
                                 }
                             })
                             .fail(function (err) {
                                 var message = 'Error Fixing Issue';
-                                showAlertToast(res.message, 'error');
+                                swalAlert(message);
                             });
                     }
                 }
@@ -998,12 +1077,12 @@
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                showToast(res.message, 'warn');
+                                swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Fixing Issue';
-                            showToast(message, 'error');
+                            swalAlert(message);
                         });
                     
                 },
@@ -1130,12 +1209,12 @@
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                showToast(res.message, 'warn');
+                                swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Starting Quality Inspection';
-                            showToast(message, 'error');
+                            swalAlert(message);
                         });
                 },
                 onQuestionTypeChange: function (event) {
@@ -1152,12 +1231,12 @@
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                showToast(res.message, 'warn');
+                                swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Saving Answer';
-                            showToast(message, 'error');
+                            swalAlert(message);
                         });
                 },
                 approve: function (entity) {
@@ -1170,12 +1249,12 @@
                                 fnUpdateVueProps(res);
                             } else {
                                 this.currentquestionindex = this.questionscount + 1;
-                                showToast(res.message, 'error');
+                                swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
                             var message = 'Error Approving Quality Inspection Process';
-                            showToast(message, 'error');
+                            swalAlert(message);
                         });
                 }
             },
