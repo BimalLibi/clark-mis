@@ -663,6 +663,10 @@
                             $.keyboard.caret(keyboard.$preview, start, end);
                             // enable/disable decimal key as needed
                             keyboard.checkDecimal();
+                        },
+                        beforeClose: function (e, keyboard, el) {
+                            this$.inputvalue = e.target.value;
+                            this$.$emit('onInputChange', this$.inputvalue);
                         }
                     });
 
@@ -829,6 +833,7 @@
                                     <input type="checkbox" 
                                         :disabled="!isuserloggedin || !isqarepairuser"
                                         :value="ischeckedinrepair"
+                                        :checked="ischeckedinrepair"
                                         v-on:change="checkinrepair">
                                     <span class="slider round"></span>
                                 </label> <small>{{ ischeckedinrepair ? 'Checked in Repair' : 'Not Checked In' }}</small>
@@ -838,6 +843,7 @@
                                     <input type="checkbox" 
                                         :disabled="isreparicheckboxdisabled"
                                         :value="isrepaired"
+                                        :checked="isrepaired"
                                         v-on:change="repair">
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
@@ -861,7 +867,7 @@
                         :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
                         :comment="comment"
                         :adjustmentrootcauses="adjustmentrootcauses"
-                        v-on:close="showmodal = false">
+                        v-on:close="onmodalclose">
                     </adjustment-root-cause-modal>
 
                 </div>
@@ -970,8 +976,38 @@
                         });
                 },
                 repair: function (event) {
-                    // need to show modal only on right time
-                    this.showmodal = true;
+                    if (event.target.checked) {
+                        this.isrepaired = true;
+                        this.showmodal = true;
+                    } else {
+                        this.markquestionasnotfixed();
+                    }
+                },
+                markquestionasnotfixed: function () {
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/MarkQuestionAsNotFixed';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Marking Issue as Not Fixed';
+                            swalAlert(message);
+                        });
+                },
+                onmodalclose: function (isprimaryaction) {
+                    if (!isprimaryaction) {
+                        this.isrepaired = false;
+                    }
+                    this.showmodal = false;
                 },
                 verify: function (event) {
                     if(this.question.Quest)
@@ -1022,7 +1058,15 @@
                     </div>
 
                     <div v-else-if="ispickemultiple">
-                        <h3>Pick Multiple</h3>
+                        <div class="pick-wrap">
+                            <h3>Selected Picklists</h3>
+                            <button v-for="item in this.question.ProjectSheetQualityModuleQuestionPickListDTOs" class="btn" 
+                                :disabled="true"
+                                :key="item.PickListId" 
+                                :value="item.PickListId">
+                                {{ item.PicklistName }}
+                            </button>
+                        </div>
                     </div>
                 </div>
             `,
@@ -1050,13 +1094,54 @@
             methods: {
                 onFocus: function (event) {
                     var this$ = this;
+                    var maxInteger = 8,
+                        maxFractional = 4,
+
+                        regex = new RegExp(`([+-]?\\d{${maxInteger}}(?:\\.\\d{0,${maxFractional}})?)`);
                     $(event.target).keyboard({
-                        layout: 'num',
+                        layout: 'custom',
+                        customLayout: {
+                            'normal': [
+                                '7 8 9 {b}',
+                                '4 5 6 {clear}',
+                                '1 2 3 {c}',
+                                '0 {dec} {empty} {a}'
+                            ]
+                        },
+                        restrictInput: true,
+                        change: function (e, keyboard, el) {
+                            var change,
+                                val = keyboard.$preview.val().replace(/[^\d-.]/g, ''),
+                                c = $.keyboard.caret(keyboard.$preview),
+                                start = c.start,
+                                end = c.end,
+                                restrict = val.match(regex);
+                            if (restrict) {
+                                restrict = restrict.slice(1).join('');
+                            } else {
+                                restrict = val;
+                            }
+                            keyboard.$preview.val(restrict);
+                            change = restrict.length - val.length;
+                            start += change;
+                            end += change;
+                            $.keyboard.caret(keyboard.$preview, start, end);
+                            // enable/disable decimal key as needed
+                            keyboard.checkDecimal();
+                        },
                         beforeClose: function (e, keyboard, el) {
-                            this$.enteredvalue = e.target.value;
-                            this$.$emit('onInputChange', this$.enteredvalue);
+                            this$.inputvalue = e.target.value;
+                            this$.$emit('onInputChange', this$.inputvalue);
                         }
                     });
+
+                    //$(event.target).keyboard({
+                    //    layout: 'num',
+                    //    beforeClose: function (e, keyboard, el) {
+                    //        this$.inputvalue = e.target.value;
+                    //        this$.$emit('onInputChange', this$.inputvalue);
+                    //    }
+                    //});
                 }
             }
         });
@@ -1087,7 +1172,7 @@
                                 <button class="modal-default-button" v-on:click="fixIssue()">
                                     OK
                                 </button>
-                                <button class="modal-default-button" v-on:click="$emit('close')">
+                                <button class="modal-default-button" v-on:click="close">
                                     Cancel
                                 </button>
                             </div>
@@ -1102,6 +1187,7 @@
             },
             methods: {
                 fixIssue: function () {
+                    var this$ = this;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         AdjustmentRootCauseId: this.selectedcauseid,
@@ -1112,6 +1198,7 @@
                         .then(function (res) {
                             if (res.success) {
                                 showToast(res.message, 'success');
+                                this$.$emit('close', true);
                                 fnUpdateVueProps(res);
                             } else {
                                 swalAlert(res.message);
@@ -1125,6 +1212,9 @@
                 },
                 onAdjustmentRootCauseSelect: function (event) {
                     this.selectedcauseid = event.target.value;
+                },
+                close: function (event) {
+                    this.$emit('close', false);
                 }
             }
         });
