@@ -962,7 +962,7 @@
                     return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || this.ischeckedinrepair;
                 },
                 isreparicheckboxdisabled: function () {
-                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || !this.ischeckedinrepair;
+                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || !this.ischeckedinrepair || this.isverified;
                 },
                 isverfiedcheckboxdisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || !this.isrepaired || this.isverified;
