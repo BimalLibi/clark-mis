@@ -586,6 +586,7 @@ window.app.engineerProjectSheet = (function ($) {
     var fnDetail = function (e) {
         e.preventDefault();
         //var projectNumber = $(this).attr('data-id');
+        $(".interactive-ui-login").addClass("hidden");
         projectNumber = $(this).attr('data-id');
         var currentStateId = '#' + $(this).parent().attr('state-for');
 
