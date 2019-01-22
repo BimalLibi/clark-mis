@@ -1288,23 +1288,12 @@
 
         // Skipped Questions Components
         Vue.component('skipped-questions', {
-            props: [],
-            data: function () {
-                return {
-                    skippedquestions: []
-                };
-            },
+            props: ['isuserloggedin', 'question', 'user'],
             template: `
-                    <div>
-                        <div v-if="skippedquestions.length">
-                        </div>
-                        <div v-else class="grid-well" v-cloak>
-                            <div class="question-title-wrap">
-                                <h4 class="question-title">No Skipped Questions</h4>
-                            </div>
-                        </div>
-                    </div>
-                `
+                <div class="question-title-wrap">
+                    <h4 class="question-title">{{ question.Question }}</h4>
+                </div>
+            `
         });
 };
 
@@ -1371,6 +1360,11 @@ var createVueInstance = function () {
             failedquestions: function () {
                 return this.questions.filter(function (item) {
                     return item.HadIssue;
+                });
+            },
+            unansweredquestions: function () {
+                return this.questions.filter(function (item) {
+                    return item.QualityInspectorId === null;
                 });
             },
             areallanswersvalid: function () {

@@ -83,11 +83,10 @@
 
                     <div class="tab-content">
                         @* Issues Section *@
-                        <div>
+                        <div v-if="isIssuesSection">
                             <div v-if="failedquestions.length">
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
-                                    <issues v-if="isIssuesSection"
-                                            :isuserloggedin="isuserloggedin"
+                                    <issues :isuserloggedin="isuserloggedin"
                                             :user="user"
                                             :question="item"
                                             :adjustmentrootcauses="adjustmentrootcauses">
@@ -101,15 +100,34 @@
                                 </div>
                             </div>
                         </div>
+                        
                         @*<issues v-if="isIssuesSection"
-                                    :isuserloggedin="isuserloggedin"
-                                    :user="user"
-                                    :questions="questions"
-                                    >
-                            </issues>*@
+                                :isuserloggedin="isuserloggedin"
+                                :user="user"
+                                :questions="questions"
+                                >
+                        </issues>*@
 
                         @* Skipped Questions Section *@
-                        <skipped-questions v-else></skipped-questions>
+                        <div v-else="!isIssuesSection">
+                            <div v-if="unansweredquestions.length">
+                                <div class="grid-well" v-for="item in unansweredquestions" v-cloak>
+                                    <skipped-questions :isuserloggedin="isuserloggedin"
+                                                       :user="user"
+                                                       :question="item">
+                                    </skipped-questions>
+                                </div>
+                            </div>
+
+                            <div v-else class="grid-well" v-cloak>
+                                <div class="question-title-wrap">
+                                    <h4 class="question-title">No Skipped Questions</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        @*<skipped-questions v-else></skipped-questions>*@
                     </div>
                 </div>
             </div>
