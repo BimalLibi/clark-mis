@@ -799,7 +799,7 @@
 
         // Issues Components
         Vue.component('issues', {
-            props: ['isuserloggedin', 'question', 'user', 'adjustmentrootcauses'],
+            props: ['isuserloggedin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
                 <div>
                     <div class="question-title-wrap">
@@ -808,14 +808,14 @@
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Type Comment Here" 
-                                :disabled="!isuserloggedin" 
+                                :disabled="areinputsandcommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
                             </textarea>
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
-                                :isuserloggedin='isuserloggedin' 
+                                :areinputsandcommentdisabled='areinputsandcommentdisabled' 
                                 :question="question"
                                 v-on:onInputChange="onInputChange">
                             </issue-type>
@@ -938,6 +938,17 @@
                         return false;
                     }
                 },
+                isuservalidqualityinspector: function () {
+                    if (this.user) {
+                        if (this.qualitymodulename === 'Quality Offline') {
+                            return this.user.modules.includes('QualityInspection1');
+                        } else if (this.qualitymodulename === 'Final Quality') {
+                            return this.user.modules.includes('QualityInspection2');
+                        }
+                    } else {
+                        return false;
+                    }
+                },
                 ischeckedinrepair: function () {
                     return this.question.QualityRepairPersonId !== null;
                 },
@@ -948,13 +959,16 @@
                     return this.question.IsVerified;
                 },
                 ischeckindisabled: function () {
-                    return !this.isuserloggedin || !this.isqarepairuser || this.ischeckedinrepair;
+                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || this.ischeckedinrepair;
                 },
                 isreparicheckboxdisabled: function () {
-                    return !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair;
+                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || !this.ischeckedinrepair;
                 },
                 isverfiedcheckboxdisabled: function () {
-                    return !this.isuserloggedin || !this.isrepaired || this.isverified;
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector || !this.isrepaired || this.isverified;
+                },
+                areinputsandcommentdisabled: function () {
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector;
                 }
             },
             methods: {
@@ -1118,7 +1132,7 @@
         });
 
         Vue.component('issue-type', {
-            props: ['isuserloggedin', 'question'],
+            props: ['areinputsandcommentdisabled', 'question'],
             template: `
                      <div>
                         <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
@@ -1130,7 +1144,7 @@
                                 <span class="new-value">
                                     <input type="text" 
                                         class="form-control"
-                                        :disabled="!isuserloggedin" 
+                                        :disabled="areinputsandcommentdisabled" 
                                         v-model="enteredvalue"
                                         v-on:focus="onFocus" />
                                 </span>
