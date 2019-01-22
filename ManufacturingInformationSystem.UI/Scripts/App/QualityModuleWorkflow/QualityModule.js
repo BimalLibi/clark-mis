@@ -233,6 +233,7 @@
                 modules: res.modules
             };
             vm.user = Object.assign({}, vm.user, userInfo);
+            console.log(vm.user);
         }
     };
 
@@ -314,7 +315,7 @@
 
         Vue.component('quality-module-question', {
             props: [
-                'isuserloggedin', 'question', "index", "maxindex",
+                'isuserloggedin', 'user', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
                 'qualitycheckresultoptions', 'picklistoptions'
             ],
@@ -323,7 +324,7 @@
                     <div v-if="index < maxindex">
                         <label>{{question.Question}}</label>
 
-                        <quality-module-question-type :isuserloggedin="isuserloggedin"
+                        <quality-module-question-type :areinputsandbuttondisabled="areinputsandbuttondisabled"
                                                       :isanswered="isanswered"
                                                       :question="question"
                                                       :qualitycheckresultoptions="qualitycheckresultoptions"
@@ -334,7 +335,7 @@
                         </quality-module-question-type>
 
                         <textarea class="form-control" placeholder="Type Comment Here"
-                                  :disabled="!isuserloggedin || isanswered"
+                                  :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   id="comment"
                                   v-model="comment"
@@ -368,7 +369,7 @@
 
                         <button type="submit" class="btn btn-blue"
                                 v-if="index < maxindex"
-                                :disabled="!isuserloggedin || isanswered"
+                                :disabled="areinputsandbuttondisabled"
                                 v-on:click.prevent="submit">
                             Submit
                         </button>
@@ -413,6 +414,17 @@
                         return this.maxindex + 1;
                     }
                 },
+                isuservalidqualityinspector: function () {
+                    if (this.user) {
+                        if (this.qualitymodulename=== 'Quality Offline') {
+                            return this.user.modules.includes('QualityInspection1');
+                        } else if (this.qualitymodulename === 'Final Quality') {
+                            return this.user.modules.includes('QualityInspection2');
+                        }
+                    } else {
+                        return false;
+                    }
+                },
                 isnextbuttondisabled: function () {
                     if (!this.areallanswersvalid) {
                         return this.index + 1 === this.maxindex;
@@ -423,6 +435,9 @@
                     if (this.areallanswersvalid && this.isqualityinspectionapproved) {
                         return this.index + 1 === this.maxindex + 2;
                     }
+                },
+                areinputsandbuttondisabled: function () {
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector || this.isanswered;
                 },
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
@@ -546,12 +561,12 @@
         });
 
         Vue.component('quality-module-question-type', {
-            props: ["isuserloggedin", "isanswered", "question", "qualitycheckresultoptions", "picklistoptions"],
+            props: ["areinputsandbuttondisabled", "isanswered", "question", "qualitycheckresultoptions", "picklistoptions"],
             template: `
                 <div>
                     <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
                         <input type="text" class="form-control" id="enteredvalue" 
-                            :disabled="!isuserloggedin || isanswered" 
+                            :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
                             v-on:focus="onFocus" />
                     </div>
@@ -559,8 +574,7 @@
                     <div v-if="question.QuestionType === 'Pass / Fail'" :key="question.QuestionType" v-cloak>
                         <pass-fail-question-type 
                             class="pass-fail-question"
-                            :isuserloggedin="isuserloggedin"
-                            :isanswered="isanswered"
+                            :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :qualitycheckresultid="qualitycheckresultid"
                             :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
@@ -570,8 +584,7 @@
                     <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType">
                         <pass-fail-question-type 
                             class="pass-fail-question"
-                            :isuserloggedin="isuserloggedin"
-                            :isanswered="isanswered"
+                            :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :qualitycheckresultid="qualitycheckresultid"
                             :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
@@ -579,7 +592,7 @@
 
                         <input type="number" class="form-control" 
                             id="enteredvalue"
-                            :disabled="!isuserloggedin || isanswered" 
+                            :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
                             v-on:focus="onFocus" />
                     </div>
@@ -587,7 +600,7 @@
                     <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
                         <pass-fail-pick-multiple 
                             class="pass-fail-pick-multiple"
-                            :isuserloggedin="isuserloggedin"
+                            :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
                             :picklisttypeid="question.PickListTypeId"
@@ -682,13 +695,12 @@
         });
 
         Vue.component('pass-fail-pick-multiple', {
-            props: ['isuserloggedin', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
+            props: ['areinputsandbuttondisabled', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
             template: `
                 <div>
                     <pass-fail-question-type
                         class="pass-fail-question"
-                        :isuserloggedin="isuserloggedin"
-                        :isanswered="isanswered"
+                        :areinputsandbuttondisabled="areinputsandbuttondisabled"
                         :qualitycheckresultid="qualitycheckresultid"
                         :qualitycheckresultoptions="qualitycheckresultoptions"
                         v-on:onPassFailChange="onPassFailChange">
@@ -700,6 +712,7 @@
                             :key="item.Id" 
                             :value="item.Id"
                             :class="selected(item.Id)"
+                            :disabled="areinputsandbuttondisabled"
                             v-on:click="onPicklistSelect">
                             {{ item.Name }}
                         </button>
@@ -755,7 +768,7 @@
         });
 
         Vue.component('pass-fail-question-type', {
-            props: ['isuserloggedin', 'isanswered', 'qualitycheckresultid', 'qualitycheckresultoptions'],
+            props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions'],
             template: `
                 <div>
                     <div v-for="item in qualitycheckresultoptions" :key="item.Id">
@@ -767,7 +780,7 @@
                                 'btn-red': (item.Name === 'Failed'),
                                 'selected': (qualitycheckresultid === item.Id)
                             }"
-                            :disabled="!isuserloggedin || isanswered" 
+                            :disabled="areinputsandbuttondisabled" 
                             v-on:click.prevent="onPassFailChange">
                                 <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
                                 <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
@@ -1291,18 +1304,12 @@
             props: ['isuserloggedin', 'question', 'user'],
             template: `
                 <div class="question-title-wrap" 
-                        :disabled="isquestiondisabled"
                         v-on:click.prevent="answer">
                     <h4 class="question-title">
                         {{ question.Question }}
                     </h4>
                 </div>
             `,
-            computed: {
-                isquestiondisabled: function () {
-                    return !this.isuserloggedin;
-                }
-            },
             methods: {
                 answer: function (event) {
                     this.$emit('onskippedquestionselect', this.question);
@@ -1473,6 +1480,7 @@ var createVueInstance = function () {
             } else {
                 this.isuserloggedin = false;
             }
+            console.log(user);
         }
     });
 };
