@@ -1290,10 +1290,24 @@
         Vue.component('skipped-questions', {
             props: ['isuserloggedin', 'question', 'user'],
             template: `
-                <div class="question-title-wrap">
-                    <h4 class="question-title">{{ question.Question }}</h4>
+                <div class="question-title-wrap" 
+                        :disabled="isquestiondisabled"
+                        v-on:click.prevent="answer">
+                    <h4 class="question-title">
+                        {{ question.Question }}
+                    </h4>
                 </div>
-            `
+            `,
+            computed: {
+                isquestiondisabled: function () {
+                    return !this.isuserloggedin;
+                }
+            },
+            methods: {
+                answer: function (event) {
+                    this.$emit('onskippedquestionselect', this.question);
+                }
+            }
         });
 };
 
@@ -1410,6 +1424,11 @@ var createVueInstance = function () {
             },
             changequestion: function (index) {
                 this.currentquestionindex = index;
+            },
+            onskippedquestionselect: function (entity) {
+                this.currentquestionindex = this.questions.findIndex(function (item) {
+                    return item.Id === entity.Id;
+                }) + 1;
             },
             save: function (entity) {
                 var url = '/QualityModuleWorkflow/RecordAnswer';

@@ -114,7 +114,8 @@
                                 <div class="grid-well" v-for="item in unansweredquestions" v-cloak>
                                     <skipped-questions :isuserloggedin="isuserloggedin"
                                                        :user="user"
-                                                       :question="item">
+                                                       :question="item"
+                                                       v-on:onskippedquestionselect="onskippedquestionselect">
                                     </skipped-questions>
                                 </div>
                             </div>
