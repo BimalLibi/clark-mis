@@ -4510,7 +4510,7 @@ nav.tab-nav a:last-child {
 .question-title-wrap .badge {
     border-radius: 5px;
     border: 1px solid #000;
-    width: 30px;
+    width: 41px;
     height: 30px;
     display: inline-flex;
     justify-content: center;
@@ -4520,7 +4520,7 @@ nav.tab-nav a:last-child {
 
 .question-title-wrap input {
     border-radius: 5px;
-    width: 30px;
+    width: 41px;
     height: 30px;
     font-size: 18px;
     box-shadow: none !important;
@@ -4543,6 +4543,10 @@ nav.tab-nav a:last-child {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.flex-badge span {
+    margin-left: 5px;
 }
 
 .question-title-wrap .badge.old-value {

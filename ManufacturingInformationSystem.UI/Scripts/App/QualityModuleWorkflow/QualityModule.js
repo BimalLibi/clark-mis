@@ -1133,7 +1133,7 @@
         Vue.component('issue-type', {
             props: ['areinputsandcommentdisabled', 'question'],
             template: `
-                     <div>
+                     <div :class="['question-title-wrap']">
                         <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
                             <div>
                                 Old Value <span class="badge old-value">{{ question.FailedValue }}</span>
