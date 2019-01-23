@@ -708,7 +708,6 @@ window.app.engineerProjectSheet = (function ($) {
 
    ///---For QA Login------
     var fnLogin = function (e) {
-
         e.preventDefault();
         var currentStateId = '#' + 'login-passcode-page';
 
@@ -731,11 +730,14 @@ window.app.engineerProjectSheet = (function ($) {
         //fnValidatePassCode = function () {
         //passcode = $passcode.val();
         passcodeValue = passcodeArg;
-        if (passcodeValue == "") {
+        if (passcodeValue === "") {
             return;
         }
-        $.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcodeValue })
-        //$.post('/EngineerProcessSheetSnapShot/ValidatePasscode', { passCode: passcode })
+        var model = {
+            passCode: passcodeValue
+        };
+
+        $.post('/EngineerProcessSheetSnapShot/ValidatePasscode?passCode=' + passcodeValue)
             .done(function (response) {
                 if (response.success) {
                     $sender.val("");

@@ -233,7 +233,6 @@
                 modules: res.modules
             };
             vm.user = Object.assign({}, vm.user, userInfo);
-            console.log(vm.user);
         }
     };
 
@@ -594,7 +593,7 @@
                             id="enteredvalue"
                             :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
-                            v-on:focus="onFocus" />
+                            v-on:focus.prevent="onFocus" />
                     </div>
 
                     <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
@@ -683,13 +682,13 @@
                         }
                     });
 
-                    //$(event.target).keyboard({
-                    //    layout: 'num',
-                    //    beforeClose: function (e, keyboard, el) {
-                    //        this$.inputvalue = e.target.value;
-                    //        this$.$emit('onInputChange', this$.inputvalue);
-                    //    }
-                    //});
+                    ////$(event.target).keyboard({
+                    ////    layout: 'num',
+                    ////    beforeClose: function (e, keyboard, el) {
+                    ////        this$.inputvalue = e.target.value;
+                    ////        this$.$emit('onInputChange', this$.inputvalue);
+                    ////    }
+                    ////});
                 }
             }
         });
@@ -1246,9 +1245,9 @@
             template: `
                     <transition name="modal">
                         <div class="modal-mask" v-show="show">
-                            <div class="modal-container">
+                            <div class="modal-container content-modal">
                                 <div class="issue-modal-header">
-                                    <h3 class="text-center">Adjustment Root Cause</h3>
+                                    <h3 class="text-center label-border form-label"">Adjustment Root Cause</h3>
                                 </div>
                                 <div class="issue-modal-body">
                                     <div class="pick-wrap">
@@ -1262,11 +1261,11 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="modal-footer text-right">
-                                    <button class="modal-default-button" v-on:click="fixIssue()">
+                                <div class="modal-footer">
+                                    <button class="modal-default-button adjustment-btn-confirm" v-on:click="fixIssue()">
                                         OK
                                     </button>
-                                    <button class="modal-default-button" v-on:click="close">
+                                    <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
                                         Cancel
                                     </button>
                                 </div>
@@ -1332,181 +1331,180 @@
         });
 };
 
-var createVueInstance = function () {
-    vm = new Vue({
-        el: '#quality-module-app',
-        data: {
-            isuserloggedin: false,
-            user: {
-                name: '',
-                username: '',
-                userId: '',
-                modules: []
+    var createVueInstance = function () {
+        vm = new Vue({
+            el: '#quality-module-app',
+            data: {
+                isuserloggedin: false,
+                user: {
+                    name: '',
+                    username: '',
+                    userId: '',
+                    modules: []
+                },
+                projectinfo: {
+                    projectsheetid: '',
+                    projectnumber: ''
+                },
+                qualitymoduleinfo: {
+                    hasqualitymodulestarted: false,
+                    projectsheetqualitymoduledetailid: '',
+                    qualitymoduleid: '',
+                    qualitymodulename: qualityModuleTitle,
+                    finalapproveddate: null,
+                    finalapprovedby: null
+                },
+                qualitycheckresultoptions: [],
+                picklistoptions: [],
+                adjustmentrootcauses: [],
+                questions: [],
+                currentquestionindex: 1,
+                isIssuesSection: true
             },
-            projectinfo: {
-                projectsheetid: '',
-                projectnumber: ''
-            },
-            qualitymoduleinfo: {
-                hasqualitymodulestarted: false,
-                projectsheetqualitymoduledetailid: '',
-                qualitymoduleid: '',
-                qualitymodulename: qualityModuleTitle,
-                finalapproveddate: null,
-                finalapprovedby: null
-            },
-            qualitycheckresultoptions: [],
-            picklistoptions: [],
-            adjustmentrootcauses: [],
-            questions: [],
-            currentquestionindex: 1,
-            isIssuesSection: true
-        },
-        computed: {
-            questionscount: function () {
-                return this.questions.length || 0;
-            },
-            correctanswerscount: function () {
-                return this.questions.filter(x => x.QualityInspectorId).length || 0;
-            },
-            issuescount: function () {
-                return this.questions.filter(x => x.HadIssue && !x.IsFixed).length || 0;
-            },
-            resolvedissuescount: function () {
-                return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
-            },
-            isanswered: function () {
-                var obj = this.questions[this.currentquestionindex - 1];
-                if (obj) {
-                    return this.questions[this.currentquestionindex - 1].QualityInspectorId !== null;
-                } else {
-                    return false;
-                }
-
-            },
-            hadissue: function () {
-                var obj = this.questions[this.currentquestionindex - 1];
-                if (obj) {
-                    return this.questions[this.currentquestionindex - 1].HadIssue;
-                } else {
-                    return false;
-                }
-            },
-            failedquestions: function () {
-                return this.questions.filter(function (item) {
-                    return item.HadIssue;
-                });
-            },
-            unansweredquestions: function () {
-                return this.questions.filter(function (item) {
-                    return item.QualityInspectorId === null;
-                });
-            },
-            areallanswersvalid: function () {
-                var correctAnswersCount = 0;
-                var result = this.questions.map(function (item) {
-                    if (item.QualityInspectorId !== null && !item.HadIssue) {
-                        correctAnswersCount++;
+            computed: {
+                questionscount: function () {
+                    return this.questions.length || 0;
+                },
+                correctanswerscount: function () {
+                    return this.questions.filter(x => x.QualityInspectorId).length || 0;
+                },
+                issuescount: function () {
+                    return this.questions.filter(x => x.HadIssue && !x.IsFixed).length || 0;
+                },
+                resolvedissuescount: function () {
+                    return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
+                },
+                isanswered: function () {
+                    var obj = this.questions[this.currentquestionindex - 1];
+                    if (obj) {
+                        return this.questions[this.currentquestionindex - 1].QualityInspectorId !== null;
+                    } else {
+                        return false;
                     }
-                }).length === correctAnswersCount;
 
-                return result;
-            },
-            isqualityinspectionapproved: function () {
-                return this.qualitymoduleinfo.finalapproveddate !== null;
-            }
-        },
-        methods: {
-            startqualityinspection: function (event) {
-                var qualityModuleId = fnGetQualityModuleId();
-                var projectNumber = fnGetProjectNumber();
-
-                var url = '/QualityModuleWorkflow/StartProjectSheetQualityProcess';
-                var entity = {
-                    ProjectNumber: projectNumber,
-                    QualityModuleId: qualityModuleId
-                };
-                postRequest(url, JSON.stringify(entity))
-                    .then(function (res) {
-                        if (res.success) {
-                            showToast(res.message, 'success');
-                            fnUpdateVueProps(res);
-                        } else {
-                            swalAlert(res.message);
-                        }
-                    })
-                    .fail(function (err) {
-                        var message = 'Error Starting Quality Inspection';
-                        swalAlert(message);
+                },
+                hadissue: function () {
+                    var obj = this.questions[this.currentquestionindex - 1];
+                    if (obj) {
+                        return this.questions[this.currentquestionindex - 1].HadIssue;
+                    } else {
+                        return false;
+                    }
+                },
+                failedquestions: function () {
+                    return this.questions.filter(function (item) {
+                        return item.HadIssue && !item.IsVerified;
                     });
-            },
-            onQuestionTypeChange: function (event) {
-                this.currentquestionindex = +event.target.value;
-            },
-            changequestion: function (index) {
-                this.currentquestionindex = index;
-            },
-            onskippedquestionselect: function (entity) {
-                this.currentquestionindex = this.questions.findIndex(function (item) {
-                    return item.Id === entity.Id;
-                }) + 1;
-            },
-            save: function (entity) {
-                var url = '/QualityModuleWorkflow/RecordAnswer';
-                postRequest(url, JSON.stringify(entity))
-                    .then(function (res) {
-                        if (res.success) {
-                            showToast(res.message, 'success');
-                            fnUpdateVueProps(res);
-                        } else {
-                            swalAlert(res.message);
-                        }
-                    })
-                    .fail(function (err) {
-                        var message = 'Error Saving Answer';
-                        swalAlert(message);
+                },
+                unansweredquestions: function () {
+                    return this.questions.filter(function (item) {
+                        return item.QualityInspectorId === null;
                     });
-            },
-            approve: function (entity) {
-                var url = '/QualityModuleWorkflow/ApproveProjectSheetQualityProcess';
-                postRequest(url, JSON.stringify(entity))
-                    .then(function (res) {
-                        if (res.success) {
-                            this.currentquestionindex = this.questionscount + 2;
-                            showToast(res.message, 'success');
-                            fnUpdateVueProps(res);
-                        } else {
-                            this.currentquestionindex = this.questionscount + 1;
-                            swalAlert(res.message);
+                },
+                areallanswersvalid: function () {
+                    var correctAnswersCount = 0;
+                    var result = this.questions.map(function (item) {
+                        if (item.QualityInspectorId !== null && !item.HadIssue) {
+                            correctAnswersCount++;
                         }
-                    })
-                    .fail(function (err) {
-                        var message = 'Error Approving Quality Inspection Process';
-                        swalAlert(message);
-                    });
-            }
-        },
-        created: function () {
-            var user = app.engineerProjectSheet.getLoggedInUser();
-            if (Object.keys(user).length) {
-                this.isuserloggedin = true;
-                this.user = Object.assign({}, this.user, user);
-            } else {
-                this.isuserloggedin = false;
-            }
-            console.log(user);
-        }
-    });
-};
+                    }).length === correctAnswersCount;
 
-var onDocumentReady = function () {
-    initEvent();
-    initUI();
-};
+                    return result;
+                },
+                isqualityinspectionapproved: function () {
+                    return this.qualitymoduleinfo.finalapproveddate !== null;
+                }
+            },
+            methods: {
+                startqualityinspection: function (event) {
+                    var qualityModuleId = fnGetQualityModuleId();
+                    var projectNumber = fnGetProjectNumber();
 
-return {
-    onDocumentReady: onDocumentReady
-};
+                    var url = '/QualityModuleWorkflow/StartProjectSheetQualityProcess';
+                    var entity = {
+                        ProjectNumber: projectNumber,
+                        QualityModuleId: qualityModuleId
+                    };
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Starting Quality Inspection';
+                            swalAlert(message);
+                        });
+                },
+                onQuestionTypeChange: function (event) {
+                    this.currentquestionindex = +event.target.value;
+                },
+                changequestion: function (index) {
+                    this.currentquestionindex = index;
+                },
+                onskippedquestionselect: function (entity) {
+                    this.currentquestionindex = this.questions.findIndex(function (item) {
+                        return item.Id === entity.Id;
+                    }) + 1;
+                },
+                save: function (entity) {
+                    var url = '/QualityModuleWorkflow/RecordAnswer';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Saving Answer';
+                            swalAlert(message);
+                        });
+                },
+                approve: function (entity) {
+                    var url = '/QualityModuleWorkflow/ApproveProjectSheetQualityProcess';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                this.currentquestionindex = this.questionscount + 2;
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                this.currentquestionindex = this.questionscount + 1;
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Approving Quality Inspection Process';
+                            swalAlert(message);
+                        });
+                }
+            },
+            created: function () {
+                var user = app.engineerProjectSheet.getLoggedInUser();
+                if (Object.keys(user).length) {
+                    this.isuserloggedin = true;
+                    this.user = Object.assign({}, this.user, user);
+                } else {
+                    this.isuserloggedin = false;
+                }
+            }
+        });
+    };
+
+    var onDocumentReady = function () {
+        initEvent();
+        initUI();
+    };
+
+    return {
+        onDocumentReady: onDocumentReady
+    };
 }(jQuery));
 
 jQuery(app.qualityModule.onDocumentReady);
