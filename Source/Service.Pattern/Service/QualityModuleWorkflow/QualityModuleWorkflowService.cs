@@ -383,7 +383,8 @@ namespace Service.Pattern.Service
             }
 
             // Question cannot be marked as in repair if the question has been fixed
-            if (projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsSkipped.Value)
+            //if (projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsSkipped.HasValue && projectSheetQualityModuleDetail.IsSkipped.Value)
+            if (projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsFixed.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -494,6 +495,10 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
             projectSheetQualityModuleDetail.Comment = comment;
+
+            // Change CheckIn Status
+            projectSheetQualityModuleDetail.QualityRepairPersonId = null;
+            projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
