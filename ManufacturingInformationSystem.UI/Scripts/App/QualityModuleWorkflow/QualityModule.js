@@ -398,6 +398,11 @@
                     ispicklistrequired: false
                 };
             },
+            watch: {
+                question: function (newValue, oldValue) {
+                    this.comment = newValue.Comment;
+                }
+            },
             computed: {
                 isanswered: function () {
                     return this.question.QualityInspectorId !== null;
@@ -615,8 +620,23 @@
             `,
             data: function () {
                 return {
-                    inputvalue: this.getInputValue()
+                    inputvalue: ''
                 };
+            },
+            watch: {
+                question: function (newValue, oldValue) {
+                    if (newValue.HadIssue) {
+                        if (!newValue.IsVerified) {
+                            this.inputvalue = newValue.FailedValue;
+                        } else {
+                            this.inputvalue = newValue.InputValue;
+                        }
+                    } else if (!newValue.HadIssue) {
+                        this.inputvalue = newValue.InputValue;
+                    } else {
+                        this.inputvalue = '';
+                    }
+                }
             },
             computed: {
                 qualitycheckresultid: function () {
@@ -630,15 +650,6 @@
                 }
             },
             methods: {
-                getInputValue: function () {
-                    if (this.question.HadIssue) {
-                        return this.question.FailedValue;
-                    } else if (!this.question.HadIssue) {
-                        return this.question.InputValue;
-                    } else {
-                        return '';
-                    }
-                },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },
@@ -1258,7 +1269,6 @@
             }
         });
 
-
         Vue.component('adjustment-root-cause-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid', 'comment', 'adjustmentrootcauses'],
             template: `
@@ -1348,7 +1358,8 @@
                 }
             }
         });
-
+        
+        // Resolved Questions Components
         Vue.component('resolved-questions', {
             props: ['qualitymodulename', 'question'],
             template: `
