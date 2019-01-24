@@ -568,11 +568,12 @@
             template: `
                 <div>
                     <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
-                        <p :class="['quality-input-range']"> {{ lowerlimit }} - {{ upperlimit }} </p>
                         <input type="text" class="form-control" id="enteredvalue" 
                             :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
                             v-on:focus="onFocus" />
+
+                        <p :class="['quality-input-range']">[ {{ lowerlimit }} - {{ upperlimit }} ]</p>
                     </div>
 
                     <div v-if="question.QuestionType === 'Pass / Fail'" :key="question.QuestionType" v-cloak>
@@ -620,23 +621,8 @@
             `,
             data: function () {
                 return {
-                    inputvalue: ''
+                    inputvalue: this.getInputValue()
                 };
-            },
-            watch: {
-                question: function (newValue, oldValue) {
-                    if (newValue.HadIssue) {
-                        if (!newValue.IsVerified) {
-                            this.inputvalue = newValue.FailedValue;
-                        } else {
-                            this.inputvalue = newValue.InputValue;
-                        }
-                    } else if (!newValue.HadIssue) {
-                        this.inputvalue = newValue.InputValue;
-                    } else {
-                        this.inputvalue = '';
-                    }
-                }
             },
             computed: {
                 qualitycheckresultid: function () {
@@ -650,6 +636,19 @@
                 }
             },
             methods: {
+                getInputValue: function () {
+                    if (this.question.HadIssue) {
+                        if (!this.question.IsVerified) {
+                            return this.question.FailedValue;
+                        } else {
+                            return this.question.InputValue;
+                        }
+                    } else if (!this.question.HadIssue) {
+                        return this.question.InputValue;
+                    } else {
+                        return '';
+                    }
+                },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },

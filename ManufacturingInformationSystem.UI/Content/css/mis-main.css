@@ -4188,6 +4188,7 @@ button.swal2-cancel {
 
 .quality-input-range {
     color: green;
+    padding-top: 10px;
 }
 
 .grid-well {
