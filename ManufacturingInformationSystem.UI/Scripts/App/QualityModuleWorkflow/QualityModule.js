@@ -414,7 +414,7 @@
                 },
                 isuservalidqualityinspector: function () {
                     if (this.user) {
-                        if (this.qualitymodulename=== 'Quality Offline') {
+                        if (this.qualitymodulename === 'Quality Offline') {
                             return this.user.modules.includes('QualityInspection1');
                         } else if (this.qualitymodulename === 'Final Quality') {
                             return this.user.modules.includes('QualityInspection2');
@@ -1119,7 +1119,6 @@
                         } else {
                             postRequest(url, JSON.stringify(entity))
                                 .then(function (res) {
-                                    debugger;
                                     if (res.success) {
                                         showSuccessToast(res.message, 'success');
                                         fnUpdateVueProps(res);
@@ -1134,12 +1133,20 @@
                                     this.isverified = false;
                                     swalAlert(message);
                                 });
+                        }
+
                     }
 
                 }
-
+            },
+            watch: {
+                question: function (newValue, oldValue) {
+                    this.projectsheetqualitymoduledetailid = newValue.Id;
+                    this.qualitycheckresultid = newValue.QualityCheckResultId;
+                    this.enteredvalue = newValue.EnteredValue;
+                    this.comment = newValue.Comment;
+                }
             }
-        }
         });
 
         Vue.component('issue-type', {
@@ -1341,7 +1348,7 @@
                 }
             }
         });
-};
+    };
 
     var createVueInstance = function () {
         vm = new Vue({
@@ -1418,11 +1425,9 @@
                     return this.isanswered && this.hadissue && !this.isverified;
                 },
                 failedquestions: function () {
-                    var failed = this.questions.filter(function (item) {
+                    return this.questions.filter(function (item) {
                         return item.HadIssue && !item.IsVerified;
                     });
-                    debugger;
-                    return failed;
                 },
                 unansweredquestions: function () {
                     return this.questions.filter(function (item) {
@@ -1432,7 +1437,7 @@
                 areallanswersvalid: function () {
                     var correctAnswersCount = 0;
                     var result = this.questions.map(function (item) {
-                        if (item.QualityInspectorId !== null && !item.HadIssue) {
+                        if (item.QualityInspectorId !== null && (!item.HadIssue || (item.HadIssue && item.IsVerified))) {
                             correctAnswersCount++;
                         }
                     }).length === correctAnswersCount;
