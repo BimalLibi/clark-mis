@@ -78,8 +78,9 @@
             <div class="col-xs-12 col-sm-12">
                 <div class="quality-pending-question fixed-height grid-right">
                     <nav class="tab-nav">
-                        <a href="javascript:;" :class="{'active': isIssuesSection}" v-on:click="isIssuesSection = true">Issues Found</a>
-                        <a href="javascript:;" :class="{'active': !isIssuesSection}" v-on:click="isIssuesSection = false">Skipped Questions</a>
+                        <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Found</a>
+                        <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions</a>
+                        <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions</a>
                     </nav>
 
                     <div class="tab-content">
@@ -102,16 +103,16 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         @*<issues v-if="isIssuesSection"
-                                :isuserloggedin="isuserloggedin"
-                                :user="user"
-                                :questions="questions"
-                                >
-                        </issues>*@
+                :isuserloggedin="isuserloggedin"
+                :user="user"
+                :questions="questions"
+                >
+        </issues>*@
 
                         @* Skipped Questions Section *@
-                        <div v-else="!isIssuesSection">
+                        <div v-else-if="isSkippedSection">
                             <div v-if="unansweredquestions.length">
                                 <div class="grid-well" v-for="item in unansweredquestions" v-cloak>
                                     <skipped-questions :isuserloggedin="isuserloggedin"
@@ -129,8 +130,24 @@
                             </div>
                         </div>
 
-                        
+
                         @*<skipped-questions v-else></skipped-questions>*@
+
+                        <div v-else="isResolvedSection">
+                            <div v-if="resolvedquestions.length">
+                                <div class="grid-well" v-for="item in resolvedquestions" v-cloak>
+                                    <resolved-questions :question="item"
+                                                        :qualitymodulename="qualitymoduleinfo.qualitymodulename">
+                                    </resolved-questions>
+                                </div>
+                            </div>
+
+                            <div v-else class="grid-well" v-cloak>
+                                <div class="question-title-wrap">
+                                    <h4 class="question-title">No Resolved Questions</h4>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

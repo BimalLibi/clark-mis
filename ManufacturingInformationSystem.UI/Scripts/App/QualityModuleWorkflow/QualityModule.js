@@ -1348,6 +1348,127 @@
                 }
             }
         });
+
+        Vue.component('resolved-questions', {
+            props: ['qualitymodulename', 'question'],
+            template: `
+                <div>
+                    <div class="question-title-wrap">
+                        <h4 class="question-title">{{ question.Question }}</h4>
+                    </div>
+                    <div class="flex-grid">
+                        <div class="content-left">
+                            <textarea class="form-control" placeholder="Type Comment Here" 
+                                :disabled="true"
+                                :value="comment">
+                            </textarea>
+
+                            <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
+                                :areinputsandcommentdisabled='true' 
+                                :question="question">
+                            </issue-type>
+
+                            <div class="flex-grid">
+                                <div class="user-detail-left">
+                                    <label>QA Inspector</label>
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
+                                    {{ question.QualityInspectorName }}
+                                </div>
+                                <div class="user-detail-right">
+                                    <label>Repair Person</label> 
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                    {{ question.QualityRepairPersonName }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-right">
+                            <div class="status flex-grid">
+                                <span class="label label-red">{{ question.QualityCheckResultName }}</span>
+                                <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
+                            </div>
+
+                            <p>Repair Status</p>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox" 
+                                        :disabled="true"
+                                        :value="ischeckedinrepair"
+                                        :checked="ischeckedinrepair">
+                                    <span class="slider round"></span>
+                                </label> <small>{{ ischeckedinrepair ? 'Checked in Repair' : 'Not Checked In' }}</small>
+                            </div>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox" 
+                                        :disabled="true"
+                                        :value="isrepaired"
+                                        :checked="isrepaired">
+                                    <span class="slider round"></span>
+                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+                            </div>
+
+                            <p>QA Inspector Verify</p>
+                            <div class="flex-label-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" 
+                                        :disabled="true" 
+                                        :value="isverified"
+                                        :checked="isverified">
+                                    <span class="slider round red"></span>
+                                </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            data: function () {
+                return {
+                    projectsheetqualitymoduledetailid: this.question.Id,
+                    qualitycheckresultid: this.question.QualityCheckResultId,
+                    enteredvalue: this.question.EnteredValue,
+                    comment: this.question.Comment
+                };
+            },
+            computed: {
+                picklistids: function () {
+                    return this.question.ProjectSheetQualityModuleQuestionPickListDTOs.map(function (item) {
+                        return item.PickListId;
+                    }) || [];
+                },
+                ischeckedinrepair: function () {
+                    return this.question.QualityRepairPersonId !== null;
+                },
+                isrepaired: function () {
+                    return this.question.IsFixed;
+                },
+                isverified: function () {
+                    return this.question.IsVerified;
+                }
+            },
+            methods: {
+                getInspectionDate: function (str) {
+                    if (str) {
+                        var len = str.length;
+                        var dateStr = str.substring(6, len - 2);
+                        var date = new Date(+dateStr);
+
+                        var year = date.getFullYear();
+                        var month = date.getMonth() + 1;
+                        var day = date.getDate();
+                        return day + '/' + month + '/' + year;
+                    }
+                }
+            },
+            watch: {
+                question: function (newValue, oldValue) {
+                    this.projectsheetqualitymoduledetailid = newValue.Id;
+                    this.qualitycheckresultid = newValue.QualityCheckResultId;
+                    this.enteredvalue = newValue.EnteredValue;
+                    this.comment = newValue.Comment;
+                }
+            }
+        });
     };
 
     var createVueInstance = function () {
@@ -1378,7 +1499,9 @@
                 adjustmentrootcauses: [],
                 questions: [],
                 currentquestionindex: 1,
-                isIssuesSection: true
+                isIssuesSection: true,
+                isSkippedSection: false,
+                isResolvedSection: false
             },
             computed: {
                 questionscount: function () {
@@ -1434,6 +1557,11 @@
                         return item.QualityInspectorId === null;
                     });
                 },
+                resolvedquestions: function () {
+                    return this.questions.filter(function (item) {
+                        return item.QualityInspectorId !== null && item.HadIssue && item.IsVerified;
+                    });
+                },
                 areallanswersvalid: function () {
                     var correctAnswersCount = 0;
                     var result = this.questions.map(function (item) {
@@ -1482,6 +1610,22 @@
                     this.currentquestionindex = this.questions.findIndex(function (item) {
                         return item.Id === entity.Id;
                     }) + 1;
+                },
+                toggleIssueSection: function (sectionType) {
+                    if (sectionType === 'issue') {
+                        this.isIssuesSection = true;
+                        this.isSkippedSection = false;
+                        this.isResolvedSection = false;
+                        this.isRe
+                    } else if (sectionType === 'skipped') {
+                        this.isIssuesSection = false;
+                        this.isSkippedSection = true;
+                        this.isResolvedSection = false;
+                    } else {
+                        this.isIssuesSection = false;
+                        this.isSkippedSection = false;
+                        this.isResolvedSection = true;
+                    }
                 },
                 save: function (entity) {
                     var url = '/QualityModuleWorkflow/RecordAnswer';
