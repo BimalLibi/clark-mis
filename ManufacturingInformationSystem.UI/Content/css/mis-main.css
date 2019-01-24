@@ -4177,6 +4177,14 @@ button.swal2-cancel {
   position: relative;
 }
 /* quality css start */
+.table-detail #quality-module-app {
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+.quality-input-range {
+    color: green;
+}
+
 .grid-well {
     padding: 12px;
     border-radius: 5px;

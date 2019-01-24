@@ -713,16 +713,16 @@ namespace Service.Pattern.Service
                 if (qualityCheckResults.Where(c => c.Id == recordAnswerDTO.QualityCheckResultId).First().Name == QualityCheckResultConstants.FAILED)
                 {
                     projectSheetQualityModuleDetail.HadIssue = true;
-                }
-                foreach (var pickListId in recordAnswerDTO.PicklistIds)
-                {
-                    var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
-                    projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
-                    projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
-                    projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
-                    projectSheetQualityModuleDetailPickList.PickListId = pickListId;
-                    projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
-                    this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                    foreach (var pickListId in recordAnswerDTO.PicklistIds)
+                    {
+                        var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
+                        projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
+                        projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
+                        projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
+                        projectSheetQualityModuleDetailPickList.PickListId = pickListId;
+                        projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
+                        this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                    }
                 }
             }
 
@@ -769,7 +769,7 @@ namespace Service.Pattern.Service
         public ProcessSheetQualityModuleValidationDTO ValidateAnswer(RecordAnswerDTO recordAnswerDTO)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).First();
-            var passedQualityCheckResultId = this._qualityCheckResultRepository.TableAsNoTracking.Where(c => c.Name == QualityCheckResultConstants.FAILED).First().Id;
+            var failedQualityCheckResultId = this._qualityCheckResultRepository.TableAsNoTracking.Where(c => c.Name == QualityCheckResultConstants.FAILED).First().Id;
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
             {
@@ -779,7 +779,7 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
                 // check if the QualityCheckResult is Failed
-                if(recordAnswerDTO.QualityCheckResultId == passedQualityCheckResultId)
+                if(recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
                 {
                     // check if picklist is provided or not
                     if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)

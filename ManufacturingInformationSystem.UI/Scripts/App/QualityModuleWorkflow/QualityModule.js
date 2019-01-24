@@ -336,7 +336,6 @@
                         <textarea class="form-control" placeholder="Type Comment Here"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
-                                  id="comment"
                                   v-model="comment"
                                   v-on:focus="onFocus">
                         </textarea>
@@ -564,6 +563,7 @@
             template: `
                 <div>
                     <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
+                        <p :class="['quality-input-range']"> {{ lowerlimit }} - {{ upperlimit }} </p>
                         <input type="text" class="form-control" id="enteredvalue" 
                             :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
@@ -621,6 +621,12 @@
             computed: {
                 qualitycheckresultid: function () {
                     return this.question.QualityCheckResultId || '';
+                },
+                lowerlimit: function () {
+                    return this.question.LowerLimit;
+                },
+                upperlimit: function () {
+                    return this.question.UpperLimit;
                 }
             },
             methods: {
@@ -705,7 +711,7 @@
                         v-on:onPassFailChange="onPassFailChange">
                     </pass-fail-question-type>
 
-                    <div v-if="showpicklist || isanswered" class="pick-wrap">
+                    <div v-if="showpicklist || isfailedanswer" class="pick-wrap">
                         <h3>Picklists</h3>
                         <button v-for="item in picklists" class="btn" 
                             :key="item.Id" 
@@ -725,6 +731,9 @@
                 };
             },
             computed: {
+                isfailedanswer: function () {
+                    return this.qualitycheckresultid === this.failedqualitycheckresultid;
+                },
                 failedqualitycheckresultid: function () {
                     return this.qualitycheckresultoptions.filter(function (item) {
                         return item.Name === 'Failed';
@@ -870,7 +879,7 @@
                                         :checked="isverified"
                                         v-on:change="verify">
                                     <span class="slider round red"></span>
-                                </label> <small>{{ isverified ? 'Verified' : 'Not Verified' }}</small>
+                                </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
                         </div>
                     </div>
@@ -1369,7 +1378,7 @@
                     return this.questions.filter(x => x.QualityInspectorId).length || 0;
                 },
                 issuescount: function () {
-                    return this.questions.filter(x => x.HadIssue && !x.IsFixed).length || 0;
+                    return this.questions.filter(x => x.HadIssue).length || 0;
                 },
                 resolvedissuescount: function () {
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
@@ -1390,6 +1399,20 @@
                     } else {
                         return false;
                     }
+                },
+                isverified: function () {
+                    var obj = this.questions[this.currentquestionindex - 1];
+                    if (obj) {
+                        return obj.HadIssue && obj.IsVerified;
+                    } else {
+                        return false;
+                    }
+                },
+                success: function () {
+                    return (this.isanswered && !this.hadissue) || (this.isanswered && this.hadissue && this.isverified);
+                },
+                fail: function () {
+                    return this.isanswered && this.hadissue && !this.isverified;
                 },
                 failedquestions: function () {
                     return this.questions.filter(function (item) {
