@@ -288,6 +288,25 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }, JsonRequestBehavior.AllowGet);
                 }
 
+                validationResult = this._qualityModuleWorkflowService.ValidateVerification(new RecordAnswerDTO
+                {
+                    Comment = markQuestionAsVerifiedRequest.Comment,
+                    EnteredValue = markQuestionAsVerifiedRequest.EnteredValue,
+                    ProjectSheetQualityModuleDetailId = markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
+                    QualityCheckResultId = markQuestionAsVerifiedRequest.QualityCheckResultId,
+                    PicklistIds = markQuestionAsVerifiedRequest.PicklistIds
+                });
+
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
                 // Mark question as verified
                 var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(
                     markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,

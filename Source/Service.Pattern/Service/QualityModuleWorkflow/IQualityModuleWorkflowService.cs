@@ -31,5 +31,6 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanAnswerBeRecorded(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO RecordAnswer(RecordAnswerDTO recordAnswerDTO);
         ProcessSheetQualityModuleValidationDTO ValidateAnswer(RecordAnswerDTO recordAnswerDTO);
+        ProcessSheetQualityModuleValidationDTO ValidateVerification(RecordAnswerDTO recordAnswerDTO);
     }
 }

@@ -10,6 +10,9 @@ namespace ManufacturingInformationSystem.UI.Models
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
         public string Comment { get; set; }
         public decimal? EnteredValue { get; set; }
+
+        public Guid QualityCheckResultId { get; set; }
+
         public List<Guid> PicklistIds { get; set; }
     }
 }

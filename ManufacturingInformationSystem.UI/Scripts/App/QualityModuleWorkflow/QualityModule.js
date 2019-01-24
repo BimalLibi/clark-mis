@@ -1104,6 +1104,7 @@
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
                         EnteredValue: this.enteredvalue,
+                        QualityCheckResultId: this.qualitycheckresultid,
                         PicklistIds: this.picklistids
                     };
                     var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
@@ -1118,12 +1119,14 @@
                         } else {
                             postRequest(url, JSON.stringify(entity))
                                 .then(function (res) {
+                                    debugger;
                                     if (res.success) {
                                         showSuccessToast(res.message, 'success');
                                         fnUpdateVueProps(res);
                                     } else {
                                         this.isverified = false;
                                         swalAlert(res.message);
+                                        fnUpdateVueProps(res);
                                     }
                                 })
                                 .fail(function (err) {
@@ -1415,9 +1418,11 @@
                     return this.isanswered && this.hadissue && !this.isverified;
                 },
                 failedquestions: function () {
-                    return this.questions.filter(function (item) {
+                    var failed = this.questions.filter(function (item) {
                         return item.HadIssue && !item.IsVerified;
                     });
+                    debugger;
+                    return failed;
                 },
                 unansweredquestions: function () {
                     return this.questions.filter(function (item) {

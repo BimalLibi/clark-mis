@@ -830,6 +830,81 @@ namespace Service.Pattern.Service
                 IsValid = true
             };
         }
+
+
+        public ProcessSheetQualityModuleValidationDTO ValidateVerification(RecordAnswerDTO recordAnswerDTO)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).First();
+            var failedQualityCheckResultId = this._qualityCheckResultRepository.TableAsNoTracking.Where(c => c.Name == QualityCheckResultConstants.FAILED).First().Id;
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
+            {
+                // no op
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
+            {
+                // check if the QualityCheckResult is Failed
+                if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
+                {
+                    // check if picklist is provided or not
+                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                    {
+                        return new ProcessSheetQualityModuleValidationDTO()
+                        {
+                            IsValid = false,
+                            ValidationMessage = "At least one picklist is required."
+                        };
+                    }
+                }
+
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
+            {
+                // check if value is provided
+                if (!recordAnswerDTO.EnteredValue.HasValue)
+                {
+                    return new ProcessSheetQualityModuleValidationDTO()
+                    {
+                        IsValid = false,
+                        ValidationMessage = "Input value is required."
+                    };
+                }
+            }
+
+            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.INPUT_VALUE_WITH_RANGE)
+            {
+                // check if value is provided
+                if (!recordAnswerDTO.EnteredValue.HasValue)
+                {
+                    return new ProcessSheetQualityModuleValidationDTO()
+                    {
+                        IsValid = false,
+                        ValidationMessage = "Input value is required."
+                    };
+                }
+                else
+                {
+                    var upperLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.UpperLimit;
+                    var lowerLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.LowerLimit;
+
+                    if(recordAnswerDTO.EnteredValue < lowerLimit || recordAnswerDTO.EnteredValue > upperLimit)
+                    {
+                        return new ProcessSheetQualityModuleValidationDTO()
+                        {
+                            IsValid = false,
+                            ValidationMessage = "New values do not fall between lower and upper limit."
+                        };
+                    }
+                }
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
         #endregion
     }
 }
