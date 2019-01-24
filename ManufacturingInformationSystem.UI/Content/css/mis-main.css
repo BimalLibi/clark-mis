@@ -4177,8 +4177,13 @@ button.swal2-cancel {
   position: relative;
 }
 /* quality css start */
-.table-detail #quality-module-app {
+#quality-module-app {
     font-family: Helvetica, Arial, sans-serif;
+}
+.pass-fail-pick-multiple .pick-wrap h3 {
+    border-top: 1px solid #efefe9 !important;
+    margin-top: 20px;
+    padding-top: 20px;
 }
 
 .quality-input-range {
@@ -4269,10 +4274,13 @@ button.swal2-cancel {
   text-align: right;
 }
 .grid-header .form-control {
-  border: none;
-  border-radius: 5px;
-  min-height: 35px;
-  /*margin-left: 5px;*/
+    border: none;
+    border-radius: 5px;
+    min-height: 35px;
+    width: 55px;
+    margin-left: calc(100% - 55px);
+    margin-top: 5px;
+    /*margin-left: 5px;*/
 }
 .grid-body {
   margin-top: 30px;
@@ -4561,7 +4569,7 @@ nav.tab-nav a:last-child {
     opacity: 0.5;
 }
 .content-left {
-  width: calc(100% - 200px);
+  width: calc(100% - 270px);
 }
 .content-left textarea.form-control {
   display: block;
@@ -4604,7 +4612,11 @@ nav.tab-nav a:last-child {
   width: 78px;
 }
 .content-right {
-  width: 180px;
+  width: 250px;
+}
+
+.content-right p{
+    margin-bottom:10px;
 }
 .content-right>div {
     margin-bottom: 10px;
