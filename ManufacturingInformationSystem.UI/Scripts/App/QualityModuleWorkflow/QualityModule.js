@@ -1337,6 +1337,7 @@
                     this.selectedcauseid = event.target.value;
                 },
                 close: function (event) {
+                    this.selectedcauseid = '';
                     this.$emit('close', false);
                 }
             }
