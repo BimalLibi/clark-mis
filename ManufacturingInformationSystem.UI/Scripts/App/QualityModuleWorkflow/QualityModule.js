@@ -9,12 +9,14 @@
 
     var detailPlannedGoals$ = $('#detail-planned-goals');
 
-    var toastOptions = toastr.options = {
-        "closeButton": false,
+    toastr.options = {
+        "closeButton": true,
         "debug": false,
         "newestOnTop": true,
         "progressBar": false,
-        "positionClass": "toast-bottom-right",
+        //'positionClass': 'toast-top-full-width',
+        //"positionClass": "toast-bottom-right",
+        "positionClass": "toast-bottom-full-width",
         "preventDuplicates": true,
         "onclick": null,
         "showDuration": "300",
