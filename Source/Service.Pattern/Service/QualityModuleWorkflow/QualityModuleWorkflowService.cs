@@ -951,6 +951,21 @@ namespace Service.Pattern.Service
                 }
             }
         }
+
+        public ProjectSheetQualityModuleQuestionDTO UpdateIssueComment(Guid projectSheetQualityModuleDetailId, string comment)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = comment;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
         #endregion
     }
 }

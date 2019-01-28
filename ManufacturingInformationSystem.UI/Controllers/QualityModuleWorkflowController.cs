@@ -158,6 +158,32 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [UserIdAuthorize(Module = "")]
         [HttpPost]
+        public JsonResult UpdateIssueComment(QualityIssueCommentRequest qualityIssuseCommentRequest)
+        {
+            try
+            {
+                // Update Quality Issue Comment
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.UpdateIssueComment(qualityIssuseCommentRequest.ProjectSheetQualityModuleDetailId, qualityIssuseCommentRequest.Comment);
+                return Json(new
+                {
+                    success = true,
+                    message = "Issue Comment Updated Successfully.",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
         public JsonResult MarkQuestionAsInRepair(MarkQuestionAsInRepairRequest markQuestionAsInRepairRequest)
         {
             try

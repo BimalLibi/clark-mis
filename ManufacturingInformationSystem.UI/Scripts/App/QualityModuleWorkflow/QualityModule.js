@@ -851,6 +851,12 @@
                                 v-on:focus="onFocus">
                             </textarea>
 
+                            <button :class="['btn-cancel']"
+                                :disabled="isaddcommentbuttondisabled"
+                                v-on:click="updateissuecomment">
+                                Add Comment
+                            </button>
+
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
                                 :areinputsandcommentdisabled='areinputsandcommentdisabled' 
                                 :question="question"
@@ -1001,6 +1007,9 @@
                 },
                 areinputsandcommentdisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector;
+                },
+                isaddcommentbuttondisabled: function () {
+                    return !this.isuserloggedin;
                 }
             },
             methods: {
@@ -1026,6 +1035,26 @@
                 },
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
+                },
+                updateissuecomment: function () {
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/UpdateIssueComment';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Marking Issue as Not Fixed';
+                            swalAlert(message);
+                        });
                 },
                 checkinrepair: function () {
                     this.ischeckedinrepair = !this.ischeckedinrepair;
