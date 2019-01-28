@@ -169,6 +169,9 @@ window.app.engineerProjectSheet = (function ($) {
         $(window).off('app.engineerProjectSheet.loggedIn', onLoggedIn);
         $(window).on('app.engineerProjectSheet.loggedIn', onLoggedIn);
 
+        $(window).off('app.qualityModule.getQualityInspectionStatus', fnOnQualityInspectionStatusChanged);
+        $(window).on('app.qualityModule.getQualityInspectionStatus', fnOnQualityInspectionStatusChanged);
+
 
         $(window).resize(function () {
             var windowWidth = $(window).width();
@@ -597,7 +600,6 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
     var fnToggleQualityStatusClass = function (status, selector$) {
-        debugger;
         switch (status) {
             case QualityStatusConstants.NOT_STARTED:
                 selector$.addClass('quality-inspection-not-started');
@@ -629,6 +631,10 @@ window.app.engineerProjectSheet = (function ($) {
                 selector$.removeClass('quality-inspection-started');
                 selector$.removeClass('quality-inspection-approved');
         }
+    };
+
+    var fnOnQualityInspectionStatusChanged = function (e, args) {
+        fnToggleQualityStatusClass(args.status, args.selector$);
     };
 
     var fnDetail = function (e) {

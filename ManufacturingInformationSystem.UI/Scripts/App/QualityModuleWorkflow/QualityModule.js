@@ -5,6 +5,8 @@
 
     // Stores the Response Object from API
     var model = {};
+    // Determine the current Quality Menu in Detail
+    var qualityMenu$ = '';
     var qualityModuleTitle = '';
 
     var detailPlannedGoals$ = $('#detail-planned-goals');
@@ -161,13 +163,26 @@
 
         if (qualityModule1IsActive) {
             qualityModuleId = $('#quality-module-1-id').val();
+            qualityMenu$ = detailPlannedGoals$.find('.quality1');
             qualityModuleTitle = 'Quality Offline';
         } else if (qualityModule2IsActive) {
             qualityModuleId = $('#quality-module-2-id').val();
+            qualityMenu$ = detailPlannedGoals$.find('.quality2');
             qualityModuleTitle = 'Final Quality';
         }
 
         return qualityModuleId;
+    };
+
+    var fnGetQualityInspectionStatus = function () {
+        var url = '/QualityModuleWorkflow/GetQualityStatus?projectNumber=' + fnGetProjectNumber() + '&qualityModuleId=' + fnGetQualityModuleId();
+        getRequest(url)
+            .then(function (res) {
+                $(window).trigger('app.qualityModule.getQualityInspectionStatus', { status: res.data.Status, selector$: qualityMenu$ } );
+            })
+            .fail(function (err) {
+                console.log('Error Retrieving Quality Status');
+            });
     };
 
     var fnUpdateVueProps = function (model) {
@@ -205,6 +220,8 @@
                 return item;
             });
         }
+
+        fnGetQualityInspectionStatus();
     };
 
     var fnGetQualityModuleQuestions = function () {
@@ -919,11 +936,6 @@
                 };
             },
             computed: {
-                failedquestions: function () {
-                    return this.questions.filter(function (item) {
-                        return item.HadIssue;
-                    });
-                },
                 picklistids: function () {
                     return this.question.ProjectSheetQualityModuleQuestionPickListDTOs.map(function (item) {
                         return item.PickListId;
@@ -1196,7 +1208,7 @@
                 `,
             data: function () {
                 return {
-                    enteredvalue: ''
+                    enteredvalue: this.question.InputValue || ''
                 };
             },
             computed: {
@@ -1528,6 +1540,27 @@
                 },
                 resolvedissuescount: function () {
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
+                },
+                qualityinspectionstatus: function () {
+                    var status = '';
+                    for (var item in this.questions) {
+                        if (this.isqualityinspectionapproved) {
+                            status = 'Quality Inspection Approved';
+                            break;
+                        }
+                        if (item.QualityInspectorId === null) {
+                            status = 'Quality Inspection Not Started';
+                        } else if (item.HadIssue) {
+                            if (item.QualityRepairPersonId) {
+                                status = 'Quality Inspection Started Without Issue / With Issue And Checked In';
+                            } else {
+                                status = 'Quality Inspection Started With Issue';
+                            }
+                        } else {
+                            status = 'Quality Inspection Started Without Issue / With Issue And Checked In';
+                        }
+                    }
+                    return status;
                 },
                 isanswered: function () {
                     var obj = this.questions[this.currentquestionindex - 1];
