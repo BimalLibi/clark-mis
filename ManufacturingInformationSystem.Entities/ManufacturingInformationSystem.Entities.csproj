@@ -81,6 +81,7 @@
   <ItemGroup>
     <Compile Include="Constants\ProcessingStageConstants.cs" />
     <Compile Include="Constants\QualityCheckResultConstants.cs" />
+    <Compile Include="Constants\QualityStatusConstants.cs" />
     <Compile Include="Constants\QuestionTypeConstants.cs" />
     <Compile Include="DTOModel\AndOnBulbDTO.cs" />
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
@@ -91,6 +92,7 @@
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
+    <Compile Include="DTOModel\QualityInspectionStatusDTO.cs" />
     <Compile Include="DTOModel\QAModuleDTO.cs" />
     <Compile Include="DTOModel\ProjectSheetQualityModuleDTO.cs" />
     <Compile Include="DTOModel\RecordAnswerDTO.cs" />

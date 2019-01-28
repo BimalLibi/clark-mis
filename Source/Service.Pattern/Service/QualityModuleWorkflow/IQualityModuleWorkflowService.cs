@@ -32,5 +32,6 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleQuestionDTO RecordAnswer(RecordAnswerDTO recordAnswerDTO);
         ProcessSheetQualityModuleValidationDTO ValidateAnswer(RecordAnswerDTO recordAnswerDTO);
         ProcessSheetQualityModuleValidationDTO ValidateVerification(RecordAnswerDTO recordAnswerDTO);
+        QualityInspectionStatusDTO GetQualityStatus(string projectNumber, Guid qualityModuleId);
     }
 }

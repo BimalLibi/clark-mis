@@ -457,6 +457,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
+
         public JsonResult GetAllAdjustmentRootCauses()
         {
             try
@@ -488,15 +489,33 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
             return PartialView("_QualityModule", projectSheetQualityModuleDTO);
         }
+
         public ActionResult GetQualityModule2(string projectNumber, Guid qualityModuleId)
         {
-            //var qualityModule = this._qualityModuleService.GetByName("Quality Module2");
-
             var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO();
-            //projectSheetQualityModuleDTO.ProjectNumber = projectNumber;
-            //projectSheetQualityModuleDTO.QualityModuleId = qualityModule.Id;
-            //projectSheetQualityModuleDTO.QualityModuleName = qualityModule.Name;
             return PartialView("_QualityModule", projectSheetQualityModuleDTO);
+        }
+
+        public JsonResult GetQualityStatus(string projectNumber, Guid qualityModuleId)
+        {
+            try
+            {
+                var qualityInspectionStatus = this._qualityModuleWorkflowService.GetQualityStatus(projectNumber, qualityModuleId);
+                return Json(new
+                {
+                    data = qualityInspectionStatus,
+                }, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }

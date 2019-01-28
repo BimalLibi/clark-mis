@@ -28,6 +28,19 @@ window.app.engineerProjectSheet = (function ($) {
     var $passcodeOnly = $(document).find('.passcode-wrapper #passcodeOnly');
 
 
+    var qualityOffline$ = $(document).find('#quality-module-1-id');
+    var qualityOfflineMenu$ = $(document).find('#detail-planned-goals .button-wrapper .quality1');
+    var finalQuality$ = $(document).find('#quality-module-2-id');
+    var finalQualityMenu$ = $(document).find('#detail-planned-goals .button-wrapper .quality2');
+
+    var QualityStatusConstants =
+    {
+        NOT_STARTED: "Quality Inspection Not Started",
+        ISSUE_RAISED: "Quality Inspection Started With Issue",
+        STARTED: "Quality Inspection Started Without Issue / With Issue And Checked In",
+        APPROVED: "Quality Inspection Approved"
+    };
+
     var onDocumentReady = function () {
         ajaxLoader();
         initEvent();
@@ -583,6 +596,41 @@ window.app.engineerProjectSheet = (function ($) {
 
     };
 
+    var fnToggleQualityStatusClass = function (status, selector$) {
+        debugger;
+        switch (status) {
+            case QualityStatusConstants.NOT_STARTED:
+                selector$.addClass('quality-inspection-not-started');
+                selector$.removeClass('quality-inspection-issue-raised');
+                selector$.removeClass('quality-inspection-started');
+                selector$.removeClass('quality-inspection-approved');
+                break;
+            case QualityStatusConstants.ISSUE_RAISED:
+                selector$.removeClass('quality-inspection-not-started');
+                selector$.addClass('quality-inspection-issue-raised');
+                selector$.removeClass('quality-inspection-started');
+                selector$.removeClass('quality-inspection-approved');
+                break;
+            case QualityStatusConstants.STARTED:
+                selector$.removeClass('quality-inspection-not-started');
+                selector$.removeClass('quality-inspection-issue-raised');
+                selector$.addClass('quality-inspection-started');
+                selector$.removeClass('quality-inspection-approved');
+                break;
+            case QualityStatusConstants.APPROVED:
+                selector$.removeClass('quality-inspection-not-started');
+                selector$.removeClass('quality-inspection-issue-raised');
+                selector$.removeClass('quality-inspection-started');
+                selector$.addClass('quality-inspection-approved');
+                break;
+            default:
+                selector$.removeClass('quality-inspection-not-started');
+                selector$.removeClass('quality-inspection-issue-raised');
+                selector$.removeClass('quality-inspection-started');
+                selector$.removeClass('quality-inspection-approved');
+        }
+    };
+
     var fnDetail = function (e) {
         e.preventDefault();
         //var projectNumber = $(this).attr('data-id');
@@ -593,6 +641,44 @@ window.app.engineerProjectSheet = (function ($) {
         if (projectNumber == 'undefined' || !projectNumber) {
             return;
         }
+
+        var qualityOfflineId = qualityOffline$.val();
+        var finalQualityId = finalQuality$.val();
+
+        var qualityOfflineStatusUrl = "/QualityModuleWorkflow/GetQualityStatus?projectNumber=" + projectNumber + "&qualityModuleId=" + qualityOfflineId;
+        var finalQualityStatusUrl = "/QualityModuleWorkflow/GetQualityStatus?projectNumber=" + projectNumber + "&qualityModuleId=" + finalQualityId;
+
+        // Get Quality Inspection Status for Quality Offline
+        $.get(qualityOfflineStatusUrl)
+            .then(function (res) {
+                fnToggleQualityStatusClass(res.data.Status || '', qualityOfflineMenu$);
+            })
+            .fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                swal({
+                    text: message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
+                return false;
+            });
+
+        // Get Quality Inspection Status for Final Quality
+        $.get(finalQualityStatusUrl)
+            .then(function (res) {
+                fnToggleQualityStatusClass(res.data.Status || '', finalQualityMenu$);
+            })
+            .fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                swal({
+                    text: message,
+                    showCancelButton: true,
+                    cancelButtonClass: 'btn-secondary waves-effect',
+                    confirmButtonClass: 'btn-danger waves-effect waves-light'
+                });
+                return false;
+            });
 
         //$(currentStateId).hide();
 

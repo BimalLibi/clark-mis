@@ -133,6 +133,15 @@ namespace Service.Pattern.Service
             }
         }
 
+        private bool HasQualityInspectionAnyIssue(List<ProjectSheetQualityModuleQuestionDTO> items)
+        {
+            return items.Any(x => x.HadIssue.HasValue && x.HadIssue.Value);
+        }
+
+        private bool AnyIssueFixingNotStarted(List<ProjectSheetQualityModuleQuestionDTO> items)
+        {
+            return items.Any(x => x.HadIssue.HasValue && x.HadIssue.Value && x.QualityRepairPersonId == null);
+        }
         #endregion
 
         #region Implementation
@@ -904,6 +913,43 @@ namespace Service.Pattern.Service
             {
                 IsValid = true
             };
+        }
+
+        public QualityInspectionStatusDTO GetQualityStatus(string projectNumber, Guid qualityModuleId)
+        {
+            ProjectSheetQualityModuleDTO myVar = new ProjectSheetQualityModuleDTO();
+            var projectSheetQualityModuleDTO = this.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
+            if(projectSheetQualityModuleDTO == null )
+            {
+                return new QualityInspectionStatusDTO { Status = QualityStatusConstants.NOT_STARTED };
+            }
+            else
+            {
+                if (projectSheetQualityModuleDTO.FinalApprovalDoneDateTime.HasValue)
+                {
+                    return new QualityInspectionStatusDTO { Status = QualityStatusConstants.APPROVED };
+                } 
+                else
+                {
+                    var anyIssue = this.HasQualityInspectionAnyIssue(projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs);
+                    if(anyIssue)
+                    {
+                        var anyIssueFixingNotStarted = this.AnyIssueFixingNotStarted(projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs);
+                        if (anyIssueFixingNotStarted)
+                        {
+                            return new QualityInspectionStatusDTO { Status = QualityStatusConstants.ISSUE_RAISED };
+                        }
+                        else
+                        {
+                            return new QualityInspectionStatusDTO { Status = QualityStatusConstants.STARTED };
+                        }
+                    } 
+                    else
+                    {
+                        return new QualityInspectionStatusDTO { Status = QualityStatusConstants.STARTED };
+                    }
+                }
+            }
         }
         #endregion
     }
