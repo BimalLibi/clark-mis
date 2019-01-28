@@ -278,6 +278,10 @@
     <Compile Include="Migrations\201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.Designer.cs">
       <DependentUpon>201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901280839137_Add QAIssueImages Table.cs" />
+    <Compile Include="Migrations\201901280839137_Add QAIssueImages Table.Designer.cs">
+      <DependentUpon>201901280839137_Add QAIssueImages Table.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -465,6 +469,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.resx">
       <DependentUpon>201901050451049_MakeTruckFamilyQualityModuleQuestionRangeIdNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901280839137_Add QAIssueImages Table.resx">
+      <DependentUpon>201901280839137_Add QAIssueImages Table.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

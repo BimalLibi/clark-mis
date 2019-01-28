@@ -112,6 +112,7 @@
     <Compile Include="Model\ProjectSheetQualityModuleDetail.cs" />
     <Compile Include="Model\ProjectSheetQualityModule.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetailPickList.cs" />
+    <Compile Include="Model\QAIssueImages.cs" />
     <Compile Include="Model\QualityCheckResult.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestionRange.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestion.cs" />

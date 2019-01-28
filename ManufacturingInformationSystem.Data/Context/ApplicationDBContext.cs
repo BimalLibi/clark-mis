@@ -113,6 +113,7 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetail { get; set; }
 
         public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickList { get; set; }
+        public virtual DbSet<QAIssueImages> QAIssueImages { get; set; }
 
 
     }
