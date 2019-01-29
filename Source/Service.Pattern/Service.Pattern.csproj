@@ -99,6 +99,8 @@
     <Compile Include="Events\DeleteMISImportProjectEvent.cs" />
     <Compile Include="Service\AdjustmentRootCause\AdjustmentRootCauseService.cs" />
     <Compile Include="Service\AdjustmentRootCause\IAdjustmentRootCauseService.cs" />
+    <Compile Include="Service\FileService\FileService.cs" />
+    <Compile Include="Service\FileService\IFileService.cs" />
     <Compile Include="Service\PickListType\IPickListTypeService.cs" />
     <Compile Include="Service\PickListType\PickListTypeService.cs" />
     <Compile Include="Service\QAPicklist\IQAPicklistService.cs" />

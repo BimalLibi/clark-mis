@@ -851,6 +851,8 @@
                                 v-on:focus="onFocus">
                             </textarea>
 
+<!-- <input type="file" accept="image/*" capture="camera" /> -->
+
                             <button :class="['btn-cancel']"
                                 :disabled="isaddcommentbuttondisabled"
                                 v-on:click="updateissuecomment">

@@ -71,6 +71,7 @@
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -92,6 +93,8 @@
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
+    <Compile Include="DTOModel\SaveFileDTO.cs" />
+    <Compile Include="DTOModel\QAIssueImageDTO.cs" />
     <Compile Include="DTOModel\QualityInspectionStatusDTO.cs" />
     <Compile Include="DTOModel\QAModuleDTO.cs" />
     <Compile Include="DTOModel\ProjectSheetQualityModuleDTO.cs" />

@@ -30,6 +30,7 @@ namespace Service.Pattern.Service
         private readonly IAdjustmentRootCauseRepository _adjustmentRootCauseRepository;
         private readonly IQualityCheckResultRepository _qualityCheckResultRepository;
         private readonly IProcessingStageRepository _processingStageRepository;
+        private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
 
         public QualityModuleWorkflowService(
                         IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
@@ -45,6 +46,7 @@ namespace Service.Pattern.Service
                         IAdjustmentRootCauseRepository adjustmentRootCauseRepository,
                         IQualityCheckResultRepository qualityCheckResultRepository,
                         IProcessingStageRepository processingStageRepository,
+                        IQAIssueImagesRepository qaIssueImagesRepository,
                         IUnitOfWorkAsync unitOfWork
             )
         {
@@ -61,6 +63,7 @@ namespace Service.Pattern.Service
             this._authenticationHelper = authenticationHelper;
             this._qualityCheckResultRepository = qualityCheckResultRepository;
             this._processingStageRepository = processingStageRepository;
+            this._qaIssueImagesRepository = qaIssueImagesRepository;
             this._unitOfWork = unitOfWork;
         }
         #endregion
@@ -965,6 +968,23 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
+        }
+
+        public bool RecordIssueImage(Guid projectSheetQualityModuleDetailId, string targetFolderPath)
+        {
+            var model = new QAIssueImages
+            {
+                Id = Guid.NewGuid(),
+                ImageUrl = targetFolderPath,
+                ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId,
+                CreatedBy = this._authenticationHelper.LoggedInUserID,
+                CreatedDate = DateTime.Now,
+                ModifiedBy = this._authenticationHelper.LoggedInUserID,
+                ModifiedDate = DateTime.Now
+            };
+
+            this._qaIssueImagesRepository.Insert(model);
+            return this._unitOfWork.Commit();
         }
         #endregion
     }

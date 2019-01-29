@@ -1,4 +1,5 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
@@ -6,8 +7,11 @@ using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.Mvc;
 
 namespace ManufacturingInformationSystem.UI.Controllers
@@ -16,6 +20,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         #region Initialization
         private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IFileService _fileService;
         private readonly IQualityModuleWorkflowService _qualityModuleWorkflowService;
         private readonly IQualityModuleService _qualityModuleService;
         private readonly IProjectSheetService _projectSheetService;
@@ -24,13 +29,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IQualityModuleWorkflowService qualityModuleWorkflowService,
                 IQualityModuleService qualityModuleService,
                 IProjectSheetService projectSheetService,
-                IAuthenticationHelper authenticationHelper
+                IAuthenticationHelper authenticationHelper,
+                IFileService fileService
             )
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
             this._qualityModuleService = qualityModuleService;
             this._projectSheetService = projectSheetService;
             this._authenticationHelper = authenticationHelper;
+            this._fileService = fileService;
         }
         #endregion
 
@@ -531,6 +538,91 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     data = qualityInspectionStatus,
                 }, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult UploadIssueImage(QAIssueImageDTO model)
+        {
+            try
+            {
+                if (model.ImageFile != null && model.ImageFile.ContentLength > 0)
+                {
+                    var fileSize = model.ImageFile.ContentLength;
+                    var fileExtension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                    // Check if the Image is Valid
+                    if (this._fileService.IsImageFileValid(fileExtension))
+                    {
+                        // Check if the Image is within MaxfileSize
+                        if(this._fileService.IsFileSizeValid(fileSize))
+                        {
+                            // Base URl to Upload IssueImages
+                            var baseUrl = ConfigurationManager.AppSettings["IssueImageUploadPath"];
+                            
+                            // Set the ProjectSheetQualityModuleDetailId as FolderName to upload images
+                            var fileUploadFolder = model.ProjectSheetQualityModuleDetailId;
+
+
+                            var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), model.ImageFile);
+
+                            // Save url and ProjectSheetQualityModuleDetailId to QAIssuesImage Table
+                            var result = this._qualityModuleWorkflowService.RecordIssueImage(model.ProjectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+
+                            if(result)
+                            {
+                                return Json(new
+                                {
+                                    success = true,
+                                    message = "Image Uploaded Successfully"
+                                }, JsonRequestBehavior.AllowGet);
+                            }
+                            else
+                            {
+                                return Json(new
+                                {
+                                    success = false,
+                                    message = "Failed to Upload Image"
+                                }, JsonRequestBehavior.AllowGet);
+                            }
+                        }
+                        else
+                        {
+                            return Json(new
+                            {
+                                Success = false,
+                                Message = "Invalid File Size"
+                            }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
+                    else
+                    {
+                        return Json(new
+                        {
+                            Success = false,
+                            Message = "Invalid File Extension"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+                else
+                {
+                    return Json(new
+                    {
+                        success = true,
+                        message = "No file Found"
+                    }, JsonRequestBehavior.AllowGet);
+                }
 
             }
             catch (Exception ex)
