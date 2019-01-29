@@ -449,7 +449,7 @@ namespace Service.Pattern.Service
                                 select new QAModuleDTO
                                 {
                                     TruckFamily = questionSet.TruckFamily,
-                                    ModuleName = qualityModule.Name
+                                    ModuleName = qualityModule.Caption
                                 }).ToList();
 
             return familyModule;
