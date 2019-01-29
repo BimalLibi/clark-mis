@@ -9,5 +9,7 @@ namespace ManufacturingInformationSystem.Entities.Constants
     public class ProcessingStageConstants
     {
         public static string QA_PROCESSING_STAGE = "QA Station";
+        public static string QA_STATION = "QA Station";
+        public static string PAINT_STATION = "Paint Inspection Station";
     }
 }

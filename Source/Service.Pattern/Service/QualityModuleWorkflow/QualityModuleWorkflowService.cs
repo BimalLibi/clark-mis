@@ -215,17 +215,33 @@ namespace Service.Pattern.Service
                     ValidationMessage = "Quality process cannot be started because the project has not been scanned in any station."
                 };
             }
-            
-            if(this._processingStageRepository.TableAsNoTracking.Where(c=>c.Name == ProcessingStageConstants.QA_PROCESSING_STAGE).First().SequenceNumber 
-                < projectSheet.CurrentStation.ProcessingStage.SequenceNumber
-                )
+
+            var processingStageQuery = this._processingStageRepository.TableAsNoTracking;
+            var qaStationSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.QA_STATION).First().SequenceNumber;
+            var paintStationSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.PAINT_STATION).First().SequenceNumber;
+            var currentStationSequenceNumber = projectSheet.CurrentStation.ProcessingStage.SequenceNumber;
+
+            // CHeck if the Project lies in either of the QA Stations viz "QA Station", "Adjustment Station" and "Paint Inspection Station"
+            if(currentStationSequenceNumber < qaStationSequenceNumber || currentStationSequenceNumber > paintStationSequenceNumber)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Quality process cannot be started because the project has gone past quality station."
+                    ValidationMessage = "Quality process cannot be started because the project is not within any QA Stations."
                 };
             }
+
+            //if (this._processingStageRepository.TableAsNoTracking.Where(c => c.Name == ProcessingStageConstants.QA_PROCESSING_STAGE).First().SequenceNumber
+            //    < projectSheet.CurrentStation.ProcessingStage.SequenceNumber
+            //    )
+            //{
+            //    return new ProcessSheetQualityModuleValidationDTO()
+            //    {
+            //        IsValid = false,
+            //        //ValidationMessage = "Quality process cannot be started because the project has gone past quality station."
+            //        ValidationMessage = "Quality process cannot be started because the project has gone past quality station."
+            //    };
+            //}
             
 
             return new ProcessSheetQualityModuleValidationDTO()
