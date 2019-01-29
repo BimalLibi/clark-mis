@@ -45,7 +45,7 @@
                                                          :index="i"
                                                          :maxindex="questionscount"
                                                          :isuserloggedin="isuserloggedin"
-                                                         :user="user"
+                                                         :isuservalidqualityinspector="isuservalidqualityinspector"
                                                          :areallanswersvalid="areallanswersvalid"
                                                          :projectnumber="projectinfo.projectnumber"
                                                          :qualitymodulename="qualitymoduleinfo.qualitymodulename"
@@ -64,7 +64,7 @@
                         <div class="form-btn-wrap" v-else v-cloak>
                             <button class="btn btn-blue"
                                     id="btn-start-quality-inspection"
-                                    :disabled="!isuserloggedin"
+                                    :disabled="isstartinspectionbuttondisabled"
                                     v-on:click="startqualityinspection">
                                 Start Quality Inspection
                             </button>

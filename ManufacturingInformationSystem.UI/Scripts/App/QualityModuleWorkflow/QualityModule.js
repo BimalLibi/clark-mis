@@ -164,11 +164,11 @@
         if (qualityModule1IsActive) {
             qualityModuleId = $('#quality-module-1-id').val();
             qualityMenu$ = detailPlannedGoals$.find('.quality1');
-            qualityModuleTitle = 'Quality Offline';
+            qualityModuleTitle = 'QA Offline';
         } else if (qualityModule2IsActive) {
             qualityModuleId = $('#quality-module-2-id').val();
             qualityMenu$ = detailPlannedGoals$.find('.quality2');
-            qualityModuleTitle = 'Final Quality';
+            qualityModuleTitle = 'QA Final';
         }
 
         return qualityModuleId;
@@ -333,7 +333,7 @@
 
         Vue.component('quality-module-question', {
             props: [
-                'isuserloggedin', 'user', 'question', "index", "maxindex",
+                'isuserloggedin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
                 'qualitycheckresultoptions', 'picklistoptions'
             ],
@@ -434,17 +434,6 @@
                         return this.maxindex;
                     } else {
                         return this.maxindex + 1;
-                    }
-                },
-                isuservalidqualityinspector: function () {
-                    if (this.user) {
-                        if (this.qualitymodulename === 'Quality Offline') {
-                            return this.user.modules.includes('QualityInspection1');
-                        } else if (this.qualitymodulename === 'Final Quality') {
-                            return this.user.modules.includes('QualityInspection2');
-                        }
-                    } else {
-                        return false;
                     }
                 },
                 isnextbuttondisabled: function () {
@@ -1560,6 +1549,20 @@
                 isResolvedSection: false
             },
             computed: {
+                isuservalidqualityinspector: function () {
+                    if (this.user) {
+                        if (this.qualitymoduleinfo.qualitymodulename === 'QA Offline') {
+                            return this.user.modules.includes('QualityInspection1');
+                        } else if (this.qualitymoduleinfo.qualitymodulename === 'QA Final') {
+                            return this.user.modules.includes('QualityInspection2');
+                        }
+                    } else {
+                        return false;
+                    }
+                },
+                isstartinspectionbuttondisabled: function () {
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector;
+                },
                 questionscount: function () {
                     return this.questions.length || 0;
                 },
