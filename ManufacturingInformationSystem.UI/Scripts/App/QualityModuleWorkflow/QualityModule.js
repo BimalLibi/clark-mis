@@ -541,8 +541,8 @@
 
                     if (this.iscommentrequired && !entity.Comment) {
                         swalAlert('Comment is required');
-                    } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
-                        swalAlert('Select at least one Picklist');
+                    //} else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                    //    swalAlert('Select at least one Picklist');
                     } else {
                         this.$emit('onsave', entity);
                     }
@@ -969,9 +969,9 @@
                 },
                 isuservalidqualityinspector: function () {
                     if (this.user) {
-                        if (this.qualitymodulename === 'Quality Offline') {
+                        if (this.qualitymodulename === 'QA Offline') {
                             return this.user.modules.includes('QualityInspection1');
-                        } else if (this.qualitymodulename === 'Final Quality') {
+                        } else if (this.qualitymodulename === 'QA Final') {
                             return this.user.modules.includes('QualityInspection2');
                         }
                     } else {
@@ -988,10 +988,16 @@
                     return this.question.IsVerified;
                 },
                 ischeckindisabled: function () {
-                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || this.ischeckedinrepair;
+                    return this.isuservalidqualityinspector
+                        ? this.ischeckedinrepair || false
+                        : !this.isuserloggedin || !this.isqarepairuser || this.ischeckedinrepair;
+                    //return (!this.isuserloggedin || !this.isqarepairuser || this.ischeckedinrepair) && !this.isuservalidqualityinspector;
                 },
                 isreparicheckboxdisabled: function () {
-                    return !this.isuserloggedin || !this.isqarepairuser || !this.isuservalidqualityinspector || !this.ischeckedinrepair || this.isverified;
+                    return this.isuservalidqualityinspector
+                        ? false
+                        : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
+                    //return (!this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified) && !this.isuservalidqualityinspector;
                 },
                 isverfiedcheckboxdisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || !this.isrepaired || this.isverified;
@@ -1157,9 +1163,9 @@
                         if (this.iscommentrequired && !entity.Comment) {
                             this.isverified = false;
                             swalAlert('Comment is required');
-                        } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
-                            this.isverified = false;
-                            swalAlert('Select at least one Picklist');
+                        //} else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                        //    this.isverified = false;
+                        //    swalAlert('Select at least one Picklist');
                         } else {
                             postRequest(url, JSON.stringify(entity))
                                 .then(function (res) {

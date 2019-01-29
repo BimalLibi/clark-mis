@@ -578,15 +578,18 @@ namespace Service.Pattern.Service
                     this._projectSheetQualityModuleDetailPickListRepository.Delete(projectSheetQualityModuleDetailPickList.Id);
                 }
 
-                foreach (var pickListId in picklistIds)
+                if(picklistIds != null)
                 {
-                    var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
-                    projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
-                    projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
-                    projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
-                    projectSheetQualityModuleDetailPickList.PickListId = pickListId;
-                    projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
-                    this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                    foreach (var pickListId in picklistIds)
+                    {
+                        var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
+                        projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
+                        projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
+                        projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
+                        projectSheetQualityModuleDetailPickList.PickListId = pickListId;
+                        projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
+                        this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                    }
                 }
             }
 
@@ -730,15 +733,18 @@ namespace Service.Pattern.Service
                 if (qualityCheckResults.Where(c => c.Id == recordAnswerDTO.QualityCheckResultId).First().Name == QualityCheckResultConstants.FAILED)
                 {
                     projectSheetQualityModuleDetail.HadIssue = true;
-                    foreach (var pickListId in recordAnswerDTO.PicklistIds)
+                    if(recordAnswerDTO.PicklistIds != null)
                     {
-                        var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
-                        projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
-                        projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
-                        projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
-                        projectSheetQualityModuleDetailPickList.PickListId = pickListId;
-                        projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
-                        this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                        foreach (var pickListId in recordAnswerDTO.PicklistIds)
+                        {
+                            var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
+                            projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
+                            projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
+                            projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
+                            projectSheetQualityModuleDetailPickList.PickListId = pickListId;
+                            projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
+                            this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
+                        }
                     }
                 }
             }
@@ -795,20 +801,19 @@ namespace Service.Pattern.Service
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
-                // check if the QualityCheckResult is Failed
-                if(recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
-                {
-                    // check if picklist is provided or not
-                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
-                    {
-                        return new ProcessSheetQualityModuleValidationDTO()
-                        {
-                            IsValid = false,
-                            ValidationMessage = "At least one picklist is required."
-                        };
-                    }
-                }
-               
+                //// check if the QualityCheckResult is Failed
+                //if(recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
+                //{
+                //    // check if picklist is provided or not
+                //    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                //    {
+                //        return new ProcessSheetQualityModuleValidationDTO()
+                //        {
+                //            IsValid = false,
+                //            ValidationMessage = "At least one picklist is required."
+                //        };
+                //    }
+                //}
             }
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
@@ -856,19 +861,19 @@ namespace Service.Pattern.Service
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
-                // check if the QualityCheckResult is Failed
-                if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
-                {
-                    // check if picklist is provided or not
-                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
-                    {
-                        return new ProcessSheetQualityModuleValidationDTO()
-                        {
-                            IsValid = false,
-                            ValidationMessage = "At least one picklist is required."
-                        };
-                    }
-                }
+                //// check if the QualityCheckResult is Failed
+                //if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
+                //{
+                //    // check if picklist is provided or not
+                //    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                //    {
+                //        return new ProcessSheetQualityModuleValidationDTO()
+                //        {
+                //            IsValid = false,
+                //            ValidationMessage = "At least one picklist is required."
+                //        };
+                //    }
+                //}
 
             }
 
