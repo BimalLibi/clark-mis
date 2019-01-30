@@ -635,5 +635,44 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
+
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult ResetQuestion(ResetQuestionRequestDTO resetQuestionRequest)
+        {
+            try
+            {
+                // Check if Question can be marked as in repair      
+                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeReset(resetQuestionRequest.ProjectSheetQualityModuleDetailId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(resetQuestionRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as in repair
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.ResetQuestion(resetQuestionRequest.ProjectSheetQualityModuleDetailId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Question Reset Successfully",
+                    data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = "The process cannot be continued because of error."
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

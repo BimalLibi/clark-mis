@@ -45,6 +45,7 @@
                                                          :index="i"
                                                          :maxindex="questionscount"
                                                          :isuserloggedin="isuserloggedin"
+                                                         :isuserqaadmin="isuserqaadmin"
                                                          :isuservalidqualityinspector="isuservalidqualityinspector"
                                                          :areallanswersvalid="areallanswersvalid"
                                                          :projectnumber="projectinfo.projectnumber"
@@ -55,7 +56,8 @@
                                                          v-if="currentquestionindex === i+1"
                                                          v-on:onchangequestion="changequestion"
                                                          v-on:onsave="save"
-                                                         v-on:onapprove="approve">
+                                                         v-on:onapprove="approve"
+                                                         v-on:onresetclick="resetquestion">
 
                                 </quality-module-question>
                             </div>
@@ -89,10 +91,12 @@
                             <div v-if="failedquestions.length">
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
                                     <issues :isuserloggedin="isuserloggedin"
+                                            :isuserqaadmin="isuserqaadmin"
                                             :user="user"
                                             :question="item"
                                             :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                            :adjustmentrootcauses="adjustmentrootcauses">
+                                            :adjustmentrootcauses="adjustmentrootcauses"
+                                            v-on:onresetclick="resetquestion">
                                     </issues>
                                 </div>
                             </div>

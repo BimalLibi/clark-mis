@@ -35,5 +35,7 @@ namespace Service.Pattern.Service
         QualityInspectionStatusDTO GetQualityStatus(string projectNumber, Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO UpdateIssueComment(Guid projectSheetQualityModuleDetailId, string comment);
         bool RecordIssueImage(Guid projectSheetQualityModuleDetailId, string targetFolderPath);
+        ProcessSheetQualityModuleValidationDTO CanQuestionBeReset(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO ResetQuestion(Guid projectSheetQualityModuleDetailId);
     }
 }

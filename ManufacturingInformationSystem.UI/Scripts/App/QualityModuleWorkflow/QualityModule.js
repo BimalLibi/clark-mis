@@ -195,8 +195,15 @@
 
             vm.projectinfo = Object.assign({}, vm.projectinfo, projectInfo);
 
+            vm.questions = model.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
+                return item;
+            }).sort(function (a, b) {
+                return a.SequenceNumber - b.SequenceNumber;
+            });
+
             var qualityModuleInfo = {
                 hasqualitymodulestarted: model.hasQualityModuleStarted || vm.qualitymoduleinfo.hasqualitymodulestarted,
+                //projectsheetqualitymoduledetailid: vm.questions[vm.currentquestionindex - 1].Id,
                 projectsheetqualitymoduledetailid: '',
                 qualitymoduleid: model.data.QualityModuleId,
                 qualitymodulename: model.data.QualityModuleName,
@@ -205,14 +212,8 @@
             };
 
             vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
-
-            vm.questions = model.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
-                return item;
-            }).sort(function (a, b) {
-                return a.SequenceNumber - b.SequenceNumber;
-            });
         } else {
-            // Model is for the Record Answer 
+             //Model is for the Record Answer 
             vm.questions = vm.questions.map(function (item) {
                 if (item.Id === model.data.Id) {
                     item = Object.assign({}, item, model.data);
@@ -333,7 +334,7 @@
 
         Vue.component('quality-module-question', {
             props: [
-                'isuserloggedin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
+                'isuserloggedin', 'isuserqaadmin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
                 'qualitycheckresultoptions', 'picklistoptions'
             ],
@@ -385,15 +386,22 @@
                         </button>
 
                         <button type="submit" class="btn btn-blue"
-                                v-if="index < maxindex"
+                                v-if="issubmitbuttonvisible"
                                 :disabled="areinputsandbuttondisabled"
                                 v-on:click.prevent="submit">
                             Submit
                         </button>
 
                         <button type="submit" class="btn btn-blue"
-                                v-if="index >= maxindex"
-                                :disabled="!isuserloggedin || isqualityinspectionapproved"
+                                v-if="isresetbuttonvisible"
+                                :disabled="isresetbuttondisabled"
+                                v-on:click.prevent="resetquestion">
+                            Reset
+                        </button>
+
+                        <button type="submit" class="btn btn-blue"
+                                v-if="isapprovebuttonvisible"
+                                :disabled="areinputsandbuttondisabled"
                                 v-on:click.prevent="approve">
                             {{ getApproveButtonText }}
                         </button>
@@ -447,8 +455,20 @@
                         return this.index + 1 === this.maxindex + 2;
                     }
                 },
+                issubmitbuttonvisible: function () {
+                    return (this.index < this.maxindex && !this.isuserqaadmin) || !this.isanswered;
+                },
+                isresetbuttonvisible: function () {
+                    return this.index < this.maxindex && this.isuserqaadmin && this.isanswered;
+                },
+                isapprovebuttonvisible: function () {
+                    return this.index >= this.maxindex;
+                },
                 areinputsandbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || this.isanswered;
+                },
+                isresetbuttondisabled: function () {
+                    return !this.isuserloggedin || !this.isuserqaadmin || !this.isanswered || this.isqualityinspectionapproved;
                 },
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
@@ -552,6 +572,9 @@
                         ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
                     };
                     this.$emit('onapprove', entity);
+                },
+                resetquestion: function (event) {
+                    this.$emit('onresetclick', this.question.Id);
                 },
                 nextQuestion: function (event) {
                     this.index = this.index + 1;
@@ -825,11 +848,14 @@
 
         // Issues Components
         Vue.component('issues', {
-            props: ['isuserloggedin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
+            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
                 <div>
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
+
+ <span v-if="isuserqaadmin" v-on:click="onresetclick"><button>Reset</button></span>
+
                     </div>
                     <div class="flex-grid">
                         <div class="content-left">
@@ -1052,6 +1078,9 @@
                             var message = 'Error Marking Issue as Not Fixed';
                             swalAlert(message);
                         });
+                },
+                onresetclick: function (event) {
+                    this.$emit('onresetclick', this.projectsheetqualitymoduledetailid);
                 },
                 checkinrepair: function () {
                     this.ischeckedinrepair = !this.ischeckedinrepair;
@@ -1569,6 +1598,13 @@
                 isstartinspectionbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector;
                 },
+                isuserqaadmin: function () {
+                    if (this.user) {
+                        return this.user.modules.includes('QAAdmin');
+                    } else {
+                        return false;
+                    }
+                },
                 questionscount: function () {
                     return this.questions.length || 0;
                 },
@@ -1744,6 +1780,25 @@
                         })
                         .fail(function (err) {
                             var message = 'Error Approving Quality Inspection Process';
+                            swalAlert(message);
+                        });
+                },
+                resetquestion: function (projectsheetqualitymoduledetailid) {
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: projectsheetqualitymoduledetailid
+                    };
+                    var url = '/QualityModuleWorkflow/ResetQuestion';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Reseting Question';
                             swalAlert(message);
                         });
                 }

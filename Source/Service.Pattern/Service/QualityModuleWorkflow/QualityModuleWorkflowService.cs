@@ -17,7 +17,10 @@ namespace Service.Pattern.Service
         #region Initialization       
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
-
+        private readonly IApplicationUserRepository _applicationUserRepository;
+        private readonly IApplicationUserRoleRepository _applicationUserRoleRepository;
+        private readonly IApplicationRoleModuleRepository _applicationRoleModuleRepository;
+        private readonly IApplicationModuleRepository _applicationModuleRepository;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
         private readonly IProjectSheetQualityModuleDetailPickListRepository _projectSheetQualityModuleDetailPickListRepository;
@@ -47,6 +50,11 @@ namespace Service.Pattern.Service
                         IQualityCheckResultRepository qualityCheckResultRepository,
                         IProcessingStageRepository processingStageRepository,
                         IQAIssueImagesRepository qaIssueImagesRepository,
+
+                        IApplicationUserRepository applicationUserRepository,
+                        IApplicationUserRoleRepository applicationUserRoleRepository,
+                        IApplicationRoleModuleRepository applicationRoleModuleRepository,
+                        IApplicationModuleRepository applicationModuleRepository,
                         IUnitOfWorkAsync unitOfWork
             )
         {
@@ -65,6 +73,11 @@ namespace Service.Pattern.Service
             this._processingStageRepository = processingStageRepository;
             this._qaIssueImagesRepository = qaIssueImagesRepository;
             this._unitOfWork = unitOfWork;
+
+            this._applicationUserRepository = applicationUserRepository;
+            this._applicationUserRoleRepository = applicationUserRoleRepository;
+            this._applicationRoleModuleRepository = applicationRoleModuleRepository;
+            this._applicationModuleRepository = applicationModuleRepository;
         }
         #endregion
 
@@ -144,6 +157,27 @@ namespace Service.Pattern.Service
         private bool AnyIssueFixingNotStarted(List<ProjectSheetQualityModuleQuestionDTO> items)
         {
             return items.Any(x => x.HadIssue.HasValue && x.HadIssue.Value && x.QualityRepairPersonId == null);
+        }
+
+        private IQueryable<string> GetUserModules()
+        {
+            var userId = this._authenticationHelper.LoggedInUserID;
+
+            var users = this._applicationUserRepository.TableAsNoTracking;
+            var userRoles = this._applicationUserRoleRepository.TableAsNoTracking;
+            var roleModules = this._applicationRoleModuleRepository.TableAsNoTracking;
+            var modules = this._applicationModuleRepository.TableAsNoTracking;
+
+            var query = from m in modules
+                        join rm in roleModules
+                             on m.Id equals rm.ApplicationModuleId
+                        join ur in userRoles
+                            on rm.ApplicationRoleId equals ur.RoleId
+                        join u in users
+                            on ur.UserId equals u.Id
+                        where u.Id == userId
+                        select m.Name;
+            return query;
         }
         #endregion
 
@@ -1007,6 +1041,79 @@ namespace Service.Pattern.Service
             this._qaIssueImagesRepository.Insert(model);
             return this._unitOfWork.Commit();
         }
+
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeReset(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                .Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+
+            // Check if the logged in user has access to QAAdmin Module
+            var canUserResetQuestion = this.GetUserModules().Any(x => x.Equals(QAApplicationModuleDTO.QA_ADMIN));
+            if (!canUserResetQuestion)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "The User is not authorized to reset question."
+                };
+            }
+
+            // Question can be reset if Final Approval has not been done
+            if(projectSheetQualityModuleDetail.ProjectSheetQualityModule.FinalApprovalDoneBy.HasValue)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Quesion can't be reset because it has been approved."
+                };
+            }
+           
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleQuestionDTO ResetQuestion(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository
+                .GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+
+            projectSheetQualityModuleDetail.InspectedDateTime = null;
+            projectSheetQualityModuleDetail.QualityInspectorId = null;
+
+            projectSheetQualityModuleDetail.HadIssue = null;
+            projectSheetQualityModuleDetail.FailedValue = null;
+            projectSheetQualityModuleDetail.InputValue = null;
+            projectSheetQualityModuleDetail.Comment = null;
+
+            projectSheetQualityModuleDetail.IsSkipped = null;
+            
+            projectSheetQualityModuleDetail.QualityCheckResultId = null;
+
+            projectSheetQualityModuleDetail.AdjustmentRootCauseId = null;
+
+            projectSheetQualityModuleDetail.IsFixed = null;
+            projectSheetQualityModuleDetail.FixedDateTime = null;
+            projectSheetQualityModuleDetail.QualityRepairPersonId = null;
+            projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
+
+            projectSheetQualityModuleDetail.IsVerified = null;
+            projectSheetQualityModuleDetail.VerifiedById = null;
+            projectSheetQualityModuleDetail.VerifiedDateTime = null;
+
+            projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+            projectSheetQualityModuleDetail.Comment = null;
+
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
+
+            var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            return projectSheetQualityModuleDetails.First();
+        }
+
         #endregion
     }
 }
