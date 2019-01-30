@@ -4199,9 +4199,19 @@ button.swal2-cancel {
     box-shadow: 0px 0px 18px -4px rgba(125, 141, 175, 0.46);
     margin-bottom: 10px;
 }
+.issue-reset-btn {
+    padding: 8px 20px;
+    border: none;
+    background-color: #e53030;
+    font-size: 16px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
 .grid-left {
-  background-color: #f1f1f1;
-  padding: 20px;
+    background-color: #f1f1f1;
+    padding: 20px;
 }
 .grid-right {
   background-color: #dbdbdb;
@@ -4453,6 +4463,14 @@ button.swal2-cancel {
     font-size: 16px;
     margin: 0 15px;
 }
+
+.form-btn-wrap .btn-red {
+    background-color: #e53030;
+    min-width: 120px;
+    font-size: 16px;
+    margin: 0 15px;
+}
+
 .form-btn-wrap .btn-grey {
   background-color: #cfcfcf;
   width: 70px;

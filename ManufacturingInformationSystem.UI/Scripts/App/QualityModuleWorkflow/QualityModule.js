@@ -392,7 +392,7 @@
                             Submit
                         </button>
 
-                        <button type="submit" class="btn btn-blue"
+                        <button type="submit" class="btn btn-red"
                                 v-if="isresetbuttonvisible"
                                 :disabled="isresetbuttondisabled"
                                 v-on:click.prevent="resetquestion">
@@ -854,7 +854,9 @@
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
 
- <span v-if="isuserqaadmin" v-on:click="onresetclick"><button>Reset</button></span>
+                        <span v-if="isuserqaadmin" v-on:click="onresetclick">
+                            <button :class="['issue-reset-btn']">Reset</button>
+                        </span>
 
                     </div>
                     <div class="flex-grid">
