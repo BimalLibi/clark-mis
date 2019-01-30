@@ -261,7 +261,7 @@ namespace Service.Pattern.Service
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Quality process cannot be started because the project is not within any QA Stations."
+                    ValidationMessage = "Quality process cannot be started because the project is not scanned in any QA Stations."
                 };
             }
 
