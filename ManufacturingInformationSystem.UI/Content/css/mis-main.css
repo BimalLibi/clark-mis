@@ -4536,7 +4536,8 @@ nav.tab-nav a:last-child {
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
+    cursor: pointer;
+}
 .question-title {
   font-weight: 600;
   font-size: 20px;
