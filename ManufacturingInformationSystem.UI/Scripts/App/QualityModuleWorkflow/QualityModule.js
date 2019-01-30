@@ -471,7 +471,7 @@
                     return !this.isuserloggedin || !this.isuserqaadmin || !this.isanswered || this.isqualityinspectionapproved;
                 },
                 isapprovebuttondisabled: function () {
-                    return !this.isuserloggedin || !this.isuservalidqualityinspector;
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector || this.isqualityinspectionapproved;
                 },
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';

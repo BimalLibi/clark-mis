@@ -113,13 +113,11 @@ namespace Service.Pattern.Service
             if(processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
             {
                 var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
-                var areQualityInspectionsApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
                     .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
-                    .FirstOrDefault()
-                    .FinalApprovalDoneBy
-                    .HasValue;
+                    .Any(x => !x.FinalApprovalDoneBy.HasValue);
 
-                if(!areQualityInspectionsApproved)
+                if (anyQualityInspectionNotApproved)
                 {
                     return new ValidationDTO
                     {
