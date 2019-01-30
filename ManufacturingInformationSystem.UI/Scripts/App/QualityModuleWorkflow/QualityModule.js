@@ -401,7 +401,7 @@
 
                         <button type="submit" class="btn btn-blue"
                                 v-if="isapprovebuttonvisible"
-                                :disabled="areinputsandbuttondisabled"
+                                :disabled="isapprovebuttondisabled"
                                 v-on:click.prevent="approve">
                             {{ getApproveButtonText }}
                         </button>
@@ -469,6 +469,9 @@
                 },
                 isresetbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuserqaadmin || !this.isanswered || this.isqualityinspectionapproved;
+                },
+                isapprovebuttondisabled: function () {
+                    return !this.isuserloggedin || !this.isuservalidqualityinspector;
                 },
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
@@ -1253,12 +1256,17 @@
                         <div v-else-if="ispickemultiple">
                             <div class="pick-wrap">
                                 <h3>Selected Picklists</h3>
-                                <button v-for="item in this.question.ProjectSheetQualityModuleQuestionPickListDTOs" class="btn" 
-                                    :disabled="true"
-                                    :key="item.PickListId" 
-                                    :value="item.PickListId">
-                                    {{ item.PicklistName }}
-                                </button>
+                                <div v-if="ispicklistselected">
+                                    <button v-for="item in this.question.ProjectSheetQualityModuleQuestionPickListDTOs" class="btn" 
+                                        :disabled="true"
+                                        :key="item.PickListId" 
+                                        :value="item.PickListId">
+                                        {{ item.PicklistName }}
+                                    </button>
+                                </div>
+                                <div v-else>
+                                    <h4>No Picklist Selected</h4>
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -1282,6 +1290,9 @@
                     } else {
                         return false;
                     }
+                },
+                ispicklistselected: function () {
+                    return this.question.ProjectSheetQualityModuleQuestionPickListDTOs.length;
                 }
             },
             methods: {

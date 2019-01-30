@@ -1604,8 +1604,24 @@ right: 90px;
   background-image: url("../img/project-sheet-detail-images/Variant-option.png");
 }
 
-/*the tab image for the button*/
+/* Quality Inspection Options Menu Color */
+button.btn-details.quality-inspection-not-started {
+    background-image: url(../img/project-sheet-detail-images/Variant-option-hover.png);
+}
 
+button.btn-details.quality-inspection-issue-raised {
+    background-image: url(../img/project-sheet-detail-images/quality1-hover.png);
+}
+
+button.btn-details.quality-inspection-started {
+    background-image: url(../img/project-sheet-detail-images/quality2-hover.png);
+}
+
+button.btn-details.quality-inspection-approved {
+    background-image: url(../img/project-sheet-detail-images/CBOM-hover.png);
+}
+
+/*the tab image for the button*/
 .home::after {
   content: "";
   width: 27px;
