@@ -21,5 +21,6 @@ namespace Service.Pattern.Service
         ValidationDTO Delete(Guid id);
 
         bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
+        ValidationDTO CanProjectBeScanned(string barcode, string barcodeNumber);
     }
 }

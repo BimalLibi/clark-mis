@@ -115,6 +115,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
 
+            var validationResult = this._stationService.CanProjectBeScanned(barCode.Trim(), projectNumber.Trim());
+            if(!validationResult.Output)
+            {
+                return Json(new
+                {
+                    success = validationResult.Output,
+                    message = validationResult.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+
             var userCanScan = false;
 
             if (user != null && user.Id != Guid.Empty)

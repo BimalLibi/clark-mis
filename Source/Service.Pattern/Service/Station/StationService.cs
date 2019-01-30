@@ -15,6 +15,7 @@ using System.Web;
 using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using Newtonsoft.Json;
+using ManufacturingInformationSystem.Entities.Constants;
 
 namespace Service.Pattern.Service
 {
@@ -32,7 +33,7 @@ namespace Service.Pattern.Service
         private readonly IScanStatusRepository _scanStatusRepo;
         private readonly IProcessingStageRepository _processStageRepo;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
-
+        private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -44,8 +45,9 @@ namespace Service.Pattern.Service
             IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepo,
             IScanStatusRepository scanStatusRepo,
             IProcessingStageRepository processStageRepo,
-            IProjectSheetScheduleRepository projectSheetScheduleRepo
-            )
+            IProjectSheetScheduleRepository projectSheetScheduleRepo,
+            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository
+        )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -57,6 +59,7 @@ namespace Service.Pattern.Service
             this._scanStatusRepo = scanStatusRepo;
             this._processStageRepo = processStageRepo;
             this._projectSheetScheduleRepo = projectSheetScheduleRepo;
+            this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
         }
 
         #endregion
@@ -100,6 +103,34 @@ namespace Service.Pattern.Service
             }
         }
 
+        public ValidationDTO CanProjectBeScanned(string barcode, string barcodeNumber)
+        {
+            var processingStageName = this._stationRepository.TableAsNoTracking
+                .Where(x => 
+                    x.BarCode.Equals(barcode) && x.IsActive
+                ).FirstOrDefault().ProcessingStage.Name;
+
+            if(processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
+            {
+                var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+                var areQualityInspectionsApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                    .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
+                    .FirstOrDefault()
+                    .FinalApprovalDoneBy
+                    .HasValue;
+
+                if(!areQualityInspectionsApproved)
+                {
+                    return new ValidationDTO
+                    {
+                        Message = "Quality Modules Inspection has not been approved. So scan cannot be completed.",
+                        Output = false
+                    };
+                }
+            }
+            return new ValidationDTO { Output = true };
+        }
+
         public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
         {
             //bool exist = false;
@@ -107,6 +138,9 @@ namespace Service.Pattern.Service
             result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
             var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b=>b.CreatedDate).FirstOrDefault();
+
+
+            // Check 
             if (query != null)
             {
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);

@@ -11,5 +11,7 @@ namespace ManufacturingInformationSystem.Entities.Constants
         public static string QA_PROCESSING_STAGE = "QA Station";
         public static string QA_STATION = "QA Station";
         public static string PAINT_STATION = "Paint Inspection Station";
+        public static string COMPLETION_STATION = "Completion Station";
+        public static string CLOSED_STATION = "Closed Station";
     }
 }
