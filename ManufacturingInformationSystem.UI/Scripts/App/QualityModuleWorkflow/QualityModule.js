@@ -873,11 +873,14 @@
 
 <!-- <input type="file" accept="image/*" capture="camera" /> -->
 
-                            <button :class="['btn-cancel']"
-                                :disabled="isaddcommentbuttondisabled"
-                                v-on:click="updateissuecomment">
-                                Add Comment
-                            </button>
+                            <div :class="['add-comment-action-wrapper']">
+                                <button :class="['btn-cancel']"
+                                    :disabled="isaddcommentbuttondisabled"
+                                    v-on:click="updateissuecomment">
+                                    Add Comment
+                                </button>
+                            </div>
+                            
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
                                 :areinputsandcommentdisabled='areinputsandcommentdisabled' 

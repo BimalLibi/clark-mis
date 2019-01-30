@@ -4581,6 +4581,16 @@ nav.tab-nav a:last-child {
     padding: 4px;
 }
 
+.add-comment-action-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.add-comment-action-wrapper .btn-cancel {
+    margin: 0px;
+}
+
+
 .flex-badge {
     display: flex;
     align-items: center;
