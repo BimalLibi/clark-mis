@@ -865,7 +865,7 @@
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Type Comment Here" 
-                                :disabled="areinputsandcommentdisabled" 
+                                :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
@@ -875,15 +875,15 @@
 
                             <div :class="['add-comment-action-wrapper']">
                                 <button :class="['btn-cancel']"
-                                    :disabled="isaddcommentbuttondisabled"
+                                    :disabled="iscommentdisabled"
                                     v-on:click="updateissuecomment">
-                                    Add Comment
+                                    Save Comment
                                 </button>
                             </div>
                             
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
-                                :areinputsandcommentdisabled='areinputsandcommentdisabled' 
+                                :ininputdisabled='ininputdisabled' 
                                 :question="question"
                                 v-on:onInputChange="onInputChange">
                             </issue-type>
@@ -1036,11 +1036,11 @@
                 isverfiedcheckboxdisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || !this.isrepaired || this.isverified;
                 },
-                areinputsandcommentdisabled: function () {
-                    return !this.isuserloggedin || !this.isuservalidqualityinspector;
+                ininputdisabled: function () {
+                    return !this.isuservalidqualityinspector;
                 },
-                isaddcommentbuttondisabled: function () {
-                    return !this.isuserloggedin;
+                iscommentdisabled: function() {
+                    return !this.isuservalidqualityinspector && !this.isqarepairuser && !this.isuserqaadmin;
                 }
             },
             methods: {
@@ -1237,7 +1237,7 @@
         });
 
         Vue.component('issue-type', {
-            props: ['areinputsandcommentdisabled', 'question'],
+            props: ['ininputdisabled', 'question'],
             template: `
                      <div :class="['question-title-wrap']">
                         <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
@@ -1249,7 +1249,7 @@
                                 <span class="new-value">
                                     <input type="text" 
                                         class="form-control"
-                                        :disabled="areinputsandcommentdisabled" 
+                                        :disabled="ininputdisabled" 
                                         v-model="enteredvalue"
                                         v-on:focus="onFocus" />
                                 </span>
