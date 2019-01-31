@@ -4251,9 +4251,9 @@ button.swal2-cancel {
     background-color: #755f06;
 }
 
-.count.resolved-question-count {
-    background-color: #287203;
-}
+    .count.resolved-question-count {
+        background-color: #5cc554;
+    }
 
 .flex-grid {
     display: flex;
