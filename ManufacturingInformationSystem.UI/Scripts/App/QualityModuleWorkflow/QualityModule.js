@@ -1695,10 +1695,16 @@
                         return item.QualityInspectorId === null;
                     });
                 },
+                unansweredquestionscount: function () {
+                    return this.unansweredquestions.length;
+                },
                 resolvedquestions: function () {
                     return this.questions.filter(function (item) {
                         return item.QualityInspectorId !== null && item.HadIssue && item.IsVerified;
                     });
+                },
+                resolvedquestionscount: function () {
+                    return this.resolvedquestions.length;
                 },
                 areallanswersvalid: function () {
                     var correctAnswersCount = 0;
