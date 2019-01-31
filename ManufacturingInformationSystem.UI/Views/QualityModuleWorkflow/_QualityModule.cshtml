@@ -80,7 +80,7 @@
             <div class="col-xs-12 col-sm-12">
                 <div class="quality-pending-question fixed-height grid-right">
                     <nav class="tab-nav">
-                        <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Found <span class="count"> {{ issuescount }}</span></a> 
+                        <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Found <span class="count"> {{ unresolvedissuescount }}</span></a> 
                         <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions <span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a> 
                         <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions <span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a> 
                     </nav>

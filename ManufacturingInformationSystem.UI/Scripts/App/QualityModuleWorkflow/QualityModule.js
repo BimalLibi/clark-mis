@@ -1634,6 +1634,9 @@
                 issuescount: function () {
                     return this.questions.filter(x => x.HadIssue).length || 0;
                 },
+                unresolvedissuescount: function () {
+                    return this.questions.filter(x => x.HadIssue && !x.IsVerified).length || 0;
+                },
                 resolvedissuescount: function () {
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
                 },
