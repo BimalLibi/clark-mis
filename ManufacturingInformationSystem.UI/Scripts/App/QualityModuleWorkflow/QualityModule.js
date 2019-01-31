@@ -1740,7 +1740,12 @@
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
-                                swalAlert(res.message);
+                                swal({
+                                    type: 'error',
+                                    text: res.message,
+                                    showConfirmButton: false
+                                });
+                                // swalAlert(res.message);
                             }
                         })
                         .fail(function (err) {
