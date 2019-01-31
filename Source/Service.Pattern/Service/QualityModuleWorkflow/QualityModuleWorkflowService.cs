@@ -559,8 +559,8 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.Comment = comment;
 
             // Change CheckIn Status
-            projectSheetQualityModuleDetail.QualityRepairPersonId = null;
-            projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
+            //projectSheetQualityModuleDetail.QualityRepairPersonId = null;
+            //projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
