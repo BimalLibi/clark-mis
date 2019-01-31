@@ -564,8 +564,8 @@
 
                     if (this.iscommentrequired && !entity.Comment) {
                         swalAlert('Comment is required');
-                    //} else if (this.ispicklistrequired && !entity.PicklistIds.length) {
-                    //    swalAlert('Select at least one Picklist');
+                    } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                        swalAlert('Select at least one Picklist');
                     } else {
                         this.$emit('onsave', entity);
                     }
@@ -1200,9 +1200,9 @@
                         if (this.iscommentrequired && !entity.Comment) {
                             this.isverified = false;
                             swalAlert('Comment is required');
-                        //} else if (this.ispicklistrequired && !entity.PicklistIds.length) {
-                        //    this.isverified = false;
-                        //    swalAlert('Select at least one Picklist');
+                        } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                            this.isverified = false;
+                            swalAlert('Select at least one Picklist');
                         } else {
                             postRequest(url, JSON.stringify(entity))
                                 .then(function (res) {

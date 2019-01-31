@@ -851,19 +851,19 @@ namespace Service.Pattern.Service
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
-                //// check if the QualityCheckResult is Failed
-                //if(recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
-                //{
-                //    // check if picklist is provided or not
-                //    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
-                //    {
-                //        return new ProcessSheetQualityModuleValidationDTO()
-                //        {
-                //            IsValid = false,
-                //            ValidationMessage = "At least one picklist is required."
-                //        };
-                //    }
-                //}
+                // check if the QualityCheckResult is Failed
+                if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
+                {
+                    // check if picklist is provided or not
+                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                    {
+                        return new ProcessSheetQualityModuleValidationDTO()
+                        {
+                            IsValid = false,
+                            ValidationMessage = "At least one picklist is required."
+                        };
+                    }
+                }
             }
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
@@ -911,19 +911,19 @@ namespace Service.Pattern.Service
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
-                //// check if the QualityCheckResult is Failed
-                //if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
-                //{
-                //    // check if picklist is provided or not
-                //    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
-                //    {
-                //        return new ProcessSheetQualityModuleValidationDTO()
-                //        {
-                //            IsValid = false,
-                //            ValidationMessage = "At least one picklist is required."
-                //        };
-                //    }
-                //}
+                // check if the QualityCheckResult is Failed
+                if (recordAnswerDTO.QualityCheckResultId == failedQualityCheckResultId)
+                {
+                    // check if picklist is provided or not
+                    if (recordAnswerDTO.PicklistIds == null || recordAnswerDTO.PicklistIds.Count() == 0)
+                    {
+                        return new ProcessSheetQualityModuleValidationDTO()
+                        {
+                            IsValid = false,
+                            ValidationMessage = "At least one picklist is required."
+                        };
+                    }
+                }
 
             }
 
