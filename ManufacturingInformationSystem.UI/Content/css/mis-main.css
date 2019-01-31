@@ -4235,8 +4235,8 @@ button.swal2-cancel {
 }
 
 .count {
-    height: 20px;
-    width: 20px;
+    height: 30px;
+    width: 30px;
     display: inline-flex;
     background-color: #d40b27;
     color: #fff;
@@ -4244,7 +4244,7 @@ button.swal2-cancel {
     align-items: center;
     margin-left: 9px;
     border-radius: 50%;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .count.skipped-question-count {
