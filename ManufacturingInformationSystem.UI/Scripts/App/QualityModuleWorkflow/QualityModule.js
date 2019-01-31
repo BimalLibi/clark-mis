@@ -516,12 +516,12 @@
                     this.ispicklistrequired = false;
                     switch (this.question.QuestionType) {
                         case 'Input Value with Range':
-                            if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
-                                this.iscommentrequired = false;
-                                isvalid = true;
-                            } else {
-                                this.iscommentrequired = true;
-                            }
+                            //if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
+                            //    this.iscommentrequired = false;
+                            //    isvalid = true;
+                            //} else {
+                            //    this.iscommentrequired = true;
+                            //}
                             break;
                         case 'Pass / Fail':
                             if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
@@ -545,7 +545,7 @@
                                 this.ispicklistrequired = false;
                                 isvalid = true;
                             } else {
-                                this.iscommentrequired = true;
+                                //this.iscommentrequired = true;
                                 this.ispicklistrequired = true;
                             }
                             break;
@@ -1068,6 +1068,10 @@
                     this.enteredvalue = enteredvalue;
                 },
                 updateissuecomment: function () {
+                    if (!this.comment) {
+                        swalAlert('Comment field is empty.');
+                        return;
+                    }
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment
@@ -1150,12 +1154,12 @@
                     this.ispicklistrequired = false;
                     switch (this.question.QuestionType) {
                         case 'Input Value with Range':
-                            if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
-                                this.iscommentrequired = false;
-                                isvalid = true;
-                            } else {
-                                this.iscommentrequired = true;
-                            }
+                            //if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
+                            //    this.iscommentrequired = false;
+                            //    isvalid = true;
+                            //} else {
+                            //    this.iscommentrequired = true;
+                            //}
                             break;
                         case 'Pass / Fail':
                             if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
@@ -1179,7 +1183,7 @@
                                 this.ispicklistrequired = false;
                                 isvalid = true;
                             } else {
-                                this.iscommentrequired = true;
+                                //this.iscommentrequired = true;
                                 this.ispicklistrequired = true;
                             }
                             break;
