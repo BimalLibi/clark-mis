@@ -119,7 +119,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     hasQualityModuleStarted = false,
-                    message = "The process cannot be continued because of error."
+                    //message = "The process cannot be continued because of error."
+                    message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
