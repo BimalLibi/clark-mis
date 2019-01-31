@@ -4857,3 +4857,15 @@ input:checked + .slider:before {
 }
 /* Quality Modal End*/
 /* quality css end */
+
+
+/* Toastr CSS */
+
+element.style {
+    display: block;
+}
+
+#toast-container.toast-bottom-full-width > div {
+    padding: 30px 30px 30px 50px;
+    /*font-size: 24px;*/
+}
