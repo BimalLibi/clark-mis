@@ -4326,8 +4326,8 @@ button.swal2-cancel {
     border: none;
     border-radius: 5px;
     min-height: 35px;
-    width: 55px;
-    margin-left: calc(100% - 55px);
+    width: 71px;
+    margin-left: calc(100% - 71px);
     margin-top: 5px;
     /*margin-left: 5px;*/
 }
