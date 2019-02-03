@@ -26,7 +26,7 @@ namespace Service.Pattern.Service
         ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId, bool continueWithAnotherOperation = false);
 
         ValidationDTO ChangeQuestionStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false);
-        ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds);
+        ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation);
         List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds);
     }
 }

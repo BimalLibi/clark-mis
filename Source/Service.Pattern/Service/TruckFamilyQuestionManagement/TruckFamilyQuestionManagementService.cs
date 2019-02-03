@@ -25,7 +25,7 @@ namespace Service.Pattern.Service
 
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
-        
+
         private readonly IQualityModuleRepository _qualityModuleRepository;
         private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
         private readonly ITruckFamilyQuestionSetManagementRepository _truckFamilyQuestionSetManagementRepository;
@@ -41,14 +41,14 @@ namespace Service.Pattern.Service
         private readonly IQuestionTypeRepository _questionTypeRepository;
         private readonly ITruckFamilyQualityModuleQuestionRangeRepository _truckFamilyQualityModuleQuestionRangeRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
-
+        private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
 
         public TruckFamilyQuestionManagementService(
             IUnitOfWorkAsync unitOfWork,
             IAuthenticationHelper authenticationHelper,
             IQualityModuleRepository qualityModuleRepository,
             ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository,
-             ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
+            ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
             IProjectSheetRepository projectSheetRepository,
             IApplicationUserRepository applicationUserRepository,
             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
@@ -57,10 +57,11 @@ namespace Service.Pattern.Service
             IProcessingStageRepository processStageRepo,
             IProjectSheetScheduleRepository projectSheetScheduleRepo,
             IQAQuestionCategoryRepository qaQuestionCategoryRepository,
-           IQAQuestionSeverityRepository qaQuestionSeverityRepository,
-           IQuestionTypeRepository questionTypeRepository,
+            IQAQuestionSeverityRepository qaQuestionSeverityRepository,
+            IQuestionTypeRepository questionTypeRepository,
             ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository,
-            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
+            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
+            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -81,6 +82,7 @@ namespace Service.Pattern.Service
             this._questionTypeRepository = questionTypeRepository;
             _truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
+            this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
         }
 
         #endregion
@@ -105,7 +107,7 @@ namespace Service.Pattern.Service
         {
             return _truckFamilyQuestionManagementRepository.TableAsNoTracking;
         }
-        
+
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();
@@ -237,7 +239,7 @@ namespace Service.Pattern.Service
                     else
                     {
                         var count = 0;
-                        var isConsecutiveScan=this.IsConsecutiveScan(processingStage, _allScanLog.ToList(),out count);
+                        var isConsecutiveScan = this.IsConsecutiveScan(processingStage, _allScanLog.ToList(), out count);
                         foreach (var item in _previousAndCurrentScannedStages)
                         {
                             var scanStatusId = Guid.Empty;
@@ -286,35 +288,35 @@ namespace Service.Pattern.Service
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
 
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId,isLastStage))
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
-                                   {
-                                       name = st.ProcessingStage.Name,
-                                       status = st.ScanStatus.Name,
-                                       color = st.ScanStatus.ColorCode,
-                                       orderNumber = st.ProcessingStage.SequenceNumber
-                                   }).Concat(
+                    {
+                        name = st.ProcessingStage.Name,
+                        status = st.ScanStatus.Name,
+                        color = st.ScanStatus.ColorCode,
+                        orderNumber = st.ProcessingStage.SequenceNumber
+                    }).Concat(
                                        (from a in c
                                         where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
                                          .Contains(a.name)
                                         select a)
                                    ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
                     var _goalsSet = new ProjectGoals()
-                               {
-                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                                   model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
-                                   sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                                   plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
-                                   currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
-                                   projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
-                                   isDisplayed = true,
-                                   actualSetDate = (DateTime?)model.ActualSetDate?? null,
-                                   actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                                   //pss.ProjectSheetId,
-                                   stations = _obj
-                               };
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
 
                     var _goalsOffline = new ProjectGoals()
                     {
@@ -364,7 +366,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog,out int count)
+        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog, out int count)
         {
             bool isConsecutiveScan = false;
             count = 0;
@@ -383,7 +385,7 @@ namespace Service.Pattern.Service
             return isConsecutiveScan;
         }
 
-        private bool IsThisProjectScheduled(Guid projectSheetId,bool isLastStage)
+        private bool IsThisProjectScheduled(Guid projectSheetId, bool isLastStage)
         {
             if (isLastStage)
             {
@@ -406,28 +408,28 @@ namespace Service.Pattern.Service
 
             _projectSheetStationScanSnapShotRepo.Insert(entity);
         }
-                      
+
         public ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId, bool continueWithAnotherOperation = false)
         {
             var result = new ValidationDTO();
             try
-            {             
+            {
                 var questions = entity.Items.Select(x => x.QuestionId).ToList();
                 int count = 1;
                 foreach (var question in questions)
-                {                    
+                {
                     var model = _truckFamilyQuestionManagementRepository.GetAllQueryable().Where(q => q.Id == question).FirstOrDefault();
                     model.SequenceNumber = count;
                     _truckFamilyQuestionManagementRepository.Update(model);
                     count++;
                 }
 
-                if(!continueWithAnotherOperation)
+                if (!continueWithAnotherOperation)
                 {
                     _unitOfWork.Commit();
                 }
 
-                result.Output = true; 
+                result.Output = true;
                 result.Message = "Reordering of Question Successfully Updated";
                 return result;
 
@@ -463,13 +465,13 @@ namespace Service.Pattern.Service
         public ValidationDTO Create(QuestionDTO entity)
         {
             var result = new ValidationDTO();
-            
+
             try
             {
-                
+
                 result = ValidateQualityModuleQuestion(entity);
                 TruckFamilyQualityModuleQuestion tfQuestion = new TruckFamilyQualityModuleQuestion();
-                
+
                 if (result.Output)
                 {
 
@@ -494,10 +496,11 @@ namespace Service.Pattern.Service
                     {
                         tfQuestion.PicklistTypeId = entity.PicklistTypeId;
                     }
-                    else {
+                    else
+                    {
                         tfQuestion.PicklistTypeId = null;
                     }
-                    
+
                     tfQuestion.IsActive = entity.QuestionIsActive;
                     tfQuestion.IsRangePerModel = entity.IsRangePerModel;
 
@@ -536,9 +539,9 @@ namespace Service.Pattern.Service
                             }
                         }
                     }
-                                       
 
-                    _truckFamilyQuestionManagementRepository.Insert(tfQuestion);                 
+
+                    _truckFamilyQuestionManagementRepository.Insert(tfQuestion);
 
                     result.Output = _unitOfWork.Commit();
                     result.DataId = tfQuestion.Id;
@@ -570,7 +573,7 @@ namespace Service.Pattern.Service
                 {
                     var allData = _truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().
                         Where(c => c.TruckFamilyQualityModuleQuestionId == entity.Id);
-                    foreach(var item in allData)
+                    foreach (var item in allData)
                     {
                         item.IsActive = false;
                         _truckFamilyQualityModuleQuestionRangeRepository.Update(item);
@@ -588,7 +591,7 @@ namespace Service.Pattern.Service
                     tfQuestion.LowerLimit = entity.LowerLimit;
                     tfQuestion.IsActive = true;
 
-                    
+
                     _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestion);
 
                     result.Output = _unitOfWork.Commit();
@@ -618,7 +621,7 @@ namespace Service.Pattern.Service
                 if (result.Output)
                 {
                     var allData = _truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().
-                        Where(c => c.TruckFamilyQualityModuleQuestionId == entity.Id && c.TruckModelId==entity.TruckModelId);
+                        Where(c => c.TruckFamilyQualityModuleQuestionId == entity.Id && c.TruckModelId == entity.TruckModelId);
                     foreach (var item in allData)
                     {
                         item.IsActive = false;
@@ -700,7 +703,7 @@ namespace Service.Pattern.Service
             }
 
             //Check the duplicate condition..
-            if (!validateRangeOnly && _truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Id 
+            if (!validateRangeOnly && _truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(q => q.Id != entity.Id
                 && q.Question == entity.Question
                 && q.TruckFamilyQualityModuleQuestionSetId == entity.TruckFamilyQualityModuleQuestionSetId).Any())
             {
@@ -708,8 +711,8 @@ namespace Service.Pattern.Service
                 res.Message = "Name cannot be duplicate";
                 return res;
             }
-            
-            if (entity.LowerLimit>entity.UpperLimit)
+
+            if (entity.LowerLimit > entity.UpperLimit)
             {
                 res.Output = false;
                 res.Message = "Lower limit should always be less than Upper limit.";
@@ -727,15 +730,15 @@ namespace Service.Pattern.Service
             }
             if (rangeObj.isObjNull == false)
             {
-                foreach(var item in entity.QuestionRanges)
+                foreach (var item in entity.QuestionRanges)
                 {
-                    if (Convert.ToInt32(item.LowerLimit)  > Convert.ToInt32(item.UpperLimit) )
+                    if (Convert.ToInt32(item.LowerLimit) > Convert.ToInt32(item.UpperLimit))
                     {
                         res.Message = "Lower limit should always be less than Upper limit.";
                         return res;
                     }
-                }               
-                
+                }
+
             }
 
 
@@ -750,9 +753,9 @@ namespace Service.Pattern.Service
             {
                 //var entity = _stationRepository.TableAsNoTracking;
 
-                var truckFamilyQualityModuleQuestionRanges =this._truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().Where(c => c.TruckFamilyQualityModuleQuestionId == id).ToList();
+                var truckFamilyQualityModuleQuestionRanges = this._truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().Where(c => c.TruckFamilyQualityModuleQuestionId == id).ToList();
 
-                foreach(var truckFamilyQualityModuleQuestionRange in truckFamilyQualityModuleQuestionRanges)
+                foreach (var truckFamilyQualityModuleQuestionRange in truckFamilyQualityModuleQuestionRanges)
                 {
                     this._truckFamilyQualityModuleQuestionRangeRepository.Delete(truckFamilyQualityModuleQuestionRange);
                 }
@@ -812,11 +815,26 @@ namespace Service.Pattern.Service
 
         }
 
-        public ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        public ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation)
         {
             var ok = new ValidationDTO();
+            //ProjectSheetQualityModuleDetail projectSheetQualityModuleDetail = new ProjectSheetQualityModuleDetail();
             try
             {
+                // Delete or Reorder the Items in ProjectSheetQualityModuleDetail
+                switch (operation)
+                {
+                    case "CHANGE_STATUS":
+                        this.UpdateQuestionStatus(truckFamilyQualityModuleQuestionIds, projectIds);
+                        
+                        break;
+
+                    case "CHANGE_SEQUENCE":
+                        this.UpdateProjectSheetQualityModuleDetailSequence(truckFamilyQualityModuleQuestionIds, projectIds);
+                        break;
+
+                }
+
                 this._unitOfWork.Commit();
 
                 ok.Output = true;
@@ -839,22 +857,122 @@ namespace Service.Pattern.Service
             }
         }
 
+        private void UpdateQuestionStatus(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        {
+            foreach (var projectSheetId in projectIds)
+            {
+                // In case of CHANGE_STATUS, only one object is passed so the list contains only one item
+                // Status of one TruckFamilyQualityModuleQuesion is updated at a time
+                var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+
+                var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
+                    .Where(x => 
+                        x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && 
+                        x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)
+                    ).FirstOrDefault();
+
+                if (projectSheetQualityModuleDetail == null)
+                {
+                    // Status Changed From Inactive to Active 
+                    // Need to add a Record in ProjectSheetQualityModuleDetail
+                    bool requiresRange = false;
+                    Guid truckFamilyQualityModuleQuestionRangeId = Guid.Empty;
+
+                    var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.GetAllQueryable()
+                        .Where(x => x.Id.Equals(truckFamilyQualityModuleQuestionId)).FirstOrDefault();
+
+                    var truckModelId = this._projectSheetRepository.TableAsNoTracking.Where(x => x.Id.Equals(projectSheetId)).FirstOrDefault().TruckModelId;
+
+                    var ranges = this._truckFamilyQualityModuleQuestionRangeRepository
+                        .TableAsNoTracking
+                        .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && x.IsActive);
+
+                    // Checks if RangeId is required
+                    if (truckFamilyQualityModuleQuestion.QuestionType.Name.Contains("Range"))
+                    {
+                        requiresRange = true;
+                        if (truckFamilyQualityModuleQuestion.IsRangePerModel.Value)
+                        {
+                            truckFamilyQualityModuleQuestionRangeId = ranges.Where(x =>
+                                x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) &&
+                                x.TruckModelId.Equals(truckModelId)).First().Id;
+                        }
+                        else
+                        {
+                            truckFamilyQualityModuleQuestionRangeId = ranges.First().Id;
+                        }
+                    }
+
+                    var projectSheetQualityModuleId = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                        .Where(x =>
+                            x.ProjectSheetId.Equals(projectSheetId) && 
+                            x.QualityModuleId.Equals(truckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionSet.QualityModuleId)
+                        ).FirstOrDefault().Id;
+
+                    ProjectSheetQualityModuleDetail model = new ProjectSheetQualityModuleDetail()
+                    {
+                        CreatedBy = this._authenticationHelper.LoggedInUserID,
+                        CreatedDate = DateTime.Now,
+                        Id = Guid.NewGuid(),
+                        ProjectSheetQualityModuleId = projectSheetQualityModuleId,
+                        SequenceNumber = truckFamilyQualityModuleQuestion.SequenceNumber,
+                        TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
+                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null
+                    };
+                    this._projectSheetQualityModuleDetailRepository.Insert(model);
+                }
+                else
+                {
+                    // Status Changed From Inactive to Active 
+                    // Remove the ProjectSheetQualityModuleDetail Record 
+                    this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
+                }
+            }
+        }
+
+        private void UpdateProjectSheetQualityModuleDetailSequence(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        {
+            foreach (var projectSheetId in projectIds)
+            {
+                int index = 1;
+                foreach (var id in truckFamilyQualityModuleQuestionIds)
+                {
+
+                    var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
+                        .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(id) && x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)).FirstOrDefault();
+                    // Only Update the sequence if present
+                    if (projectSheetQualityModuleDetail != null)
+                    {
+                        // Update SequenceNumber if index and SequenceNumber are different
+                        if (index != projectSheetQualityModuleDetail.SequenceNumber)
+                        {
+                            projectSheetQualityModuleDetail.SequenceNumber = index;
+                            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+                        }
+
+                    }
+                    index++;
+                }
+            }
+        }
+
+
         public List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds)
         {
             var result = this._projectSheetQualityModuleDetailRepository
                 .GetAllQueryable()
-                .Where(c => 
+                .Where(c =>
                     truckFamilyQualityModuleQuestionIds.Contains(c.TruckFamilyQualityModuleQuestionId)
                     //&&
                     //c.ProjectSheetQualityModule.FinalApprovalDoneBy == ""
                     )
-                .Select(c => new 
+                .Select(c => new
                 {
                     ProjectNumber = c.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
                     Id = c.ProjectSheetQualityModule.ProjectSheet.Id
                 }).ToList();
             var projectSheets = new List<ProjectSheet>();
-            foreach(var item in result)
+            foreach (var item in result)
             {
                 if (!projectSheets.Where(c => c.Id == item.Id).Any())
                 {

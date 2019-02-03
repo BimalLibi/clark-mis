@@ -234,14 +234,15 @@ window.app.QuestionCreate = (function ($) {
                                 var message = '<p>Are you sure you want to change status of this question?</p>';
                                 warningBox(message, param, 'CHANGE-QUESTION-STATUS');
                             } else {
-                                var projectListItem = "";
-                                for (var item in response.data) {
-                                    projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
-                                }
-                                $("#projects-in-production").html('');
-                                $("#projects-in-production").append(projectListItem);
-                                projectInProductionModal.data("operation", "CHANGE-QUESTION-STATUS");
-                                projectInProductionModal.modal({ backdrop: 'static' });
+                                fnShowProjectsInProduction(response.data, "CHANGE-QUESTION-STATUS");
+                                //var projectListItem = "";
+                                //for (var item in response.data) {
+                                //    projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
+                                //}
+                                //$("#projects-in-production").html('');
+                                //$("#projects-in-production").append(projectListItem);
+                                //projectInProductionModal.data("operation", "CHANGE-QUESTION-STATUS");
+                                //projectInProductionModal.modal({ backdrop: 'static' });
                             }
                         } else {
                             if (message.toLowerCase().indexOf("error") != -1) {
@@ -404,14 +405,14 @@ window.app.QuestionCreate = (function ($) {
                 errorBox(message);
                 return false;
             });;
-        }
-    resetElements = function () {
-        $('#CreateQuestionForm')[0].reset();
-        $('#Category').select2("val", "");
-        $('#QuestionType').select2("val", "");
-        $('#Severity').select2("val", "");
-        $('#PicklistType').select2("val", "");
-    },
+        },
+        resetElements = function () {
+            $('#CreateQuestionForm')[0].reset();
+            $('#Category').select2("val", "");
+            $('#QuestionType').select2("val", "");
+            $('#Severity').select2("val", "");
+            $('#PicklistType').select2("val", "");
+        },
 
         fnReorder = function () {
             $('#questionTable').sortable({
@@ -609,6 +610,18 @@ window.app.QuestionCreate = (function ($) {
             // tableStyles();
         },
 
+        fnShowProjectsInProduction = function (data, operation) {
+            var projectListItem = "";
+            for (var item in data) {
+                projectListItem += "<li data-project-id='" + data[item].Id + "'>" + data[item].ProjectNumber + "<input type='checkbox' /></li>";
+            }
+            $("#projects-in-production").html('');
+            $("#projects-in-production").append(projectListItem);
+
+            projectInProductionModal.data("operation", operation);
+            projectInProductionModal.modal({ backdrop: 'static' });
+        },
+
         fnSave = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
@@ -638,6 +651,8 @@ window.app.QuestionCreate = (function ($) {
                 if (response.success) {
                     lastQuestionId = response.id;
                     notification(message, "success");
+
+                    // Promt to select if there any projects in production
                 } else {
                     if (message.toLowerCase().indexOf("error") != -1) {
                         notification(message, "error");
@@ -751,15 +766,16 @@ window.app.QuestionCreate = (function ($) {
                         if (response.data.length == 0) {
                             saveReorder(dataArray);
                         } else {
-                            var projectListItem = "";
-                            for (var item in response.data) {
-                                projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
-                            }
-                            $("#projects-in-production").html('');
-                            $("#projects-in-production").append(projectListItem);
+                            fnShowProjectsInProduction(response.data, "REORDER");
+                            //var projectListItem = "";
+                            //for (var item in response.data) {
+                            //    projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
+                            //}
+                            //$("#projects-in-production").html('');
+                            //$("#projects-in-production").append(projectListItem);
 
-                            projectInProductionModal.data("operation", "REORDER");
-                            projectInProductionModal.modal({ backdrop: 'static' });
+                            //projectInProductionModal.data("operation", "REORDER");
+                            //projectInProductionModal.modal({ backdrop: 'static' });
                         }
                     } else {
                         if (message.toLowerCase().indexOf("error") != -1) {
@@ -775,7 +791,7 @@ window.app.QuestionCreate = (function ($) {
                 //notification(message, error);
                 errorBox(message);
                 return false;
-            });            
+            });
         },
 
         saveReorder = function (dataArray) {
@@ -783,7 +799,7 @@ window.app.QuestionCreate = (function ($) {
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/UpdateOrder?questionSetId=' + $('#TruckFamilyQualityModuleQuestionSetId').val(),
                 contentType: "application/json; charset=utf-8",
-                data: JSON.stringify({ model: dataArray }),
+                data: JSON.stringify({ model: dataArray, ProjectSheetIds: dataArray.ProjectSheetIds }),
                 dataType: "json"
 
             }).done(function (response) {
@@ -809,13 +825,14 @@ window.app.QuestionCreate = (function ($) {
                 notification(message, "error");
                 return false;
             });
-        }
+        },
 
-    errorBox = function (message) {
-        $('#error-box .mb-content').empty();
-        $('#error-box .mb-content').html(message);
-        $('#error-box').addClass('open');
-    },
+        errorBox = function (message) {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        },
+
         successBox = function (message) {
             $('#success-box .mb-content').empty();
             $('#success-box .mb-content').html(message);
@@ -830,32 +847,32 @@ window.app.QuestionCreate = (function ($) {
             $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
             $('#warning-box .btn-Ok').data("operation", operation);
 
+        },
+
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
+
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
         };
 
-
-    notification = function (message, type) {
-        if (type.toLowerCase() == "error") {
-            $('#error-box .mb-content').empty();
-            $('#error-box .mb-content').html(message);
-            $('#error-box').addClass('open');
-        } else if (type.toLowerCase() == "success") {
-            $('#success-box .mb-content').empty();
-            $('#success-box .mb-content').html(message);
-            $('#success-box').addClass('open');
-        } else if (type.toLowerCase() == "warning") {
-            $('#warning-box-2 .mb-content').empty();
-            $('#warning-box-2 .mb-content').html(message);
-            $('#warning-box-2').addClass('open');
-        } else if (type.toLowerCase() == "addsuccess") {
-            $('#addsuccess-box .mb-content').empty();
-            $('#addsuccess-box .mb-content').html(message);
-            $('#addsuccess-box').addClass('open');
-
-            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-        }
-    };
     return {
-        onDocumentReady: onDocumentReady,
+        onDocumentReady: onDocumentReady
     };
 
 }(jQuery));

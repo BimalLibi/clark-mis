@@ -168,7 +168,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // [HttpPost]
         [AcceptVerbs(HttpVerbs.Post)]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult UpdateOrder(QAQuestionListDTO model, Guid questionSetId, List<Guid> ProjectSheetIds)
+        public JsonResult UpdateOrder(QAQuestionListDTO model, List<Guid> ProjectSheetIds, Guid questionSetId)
         {
             var result = new ValidationDTO();
             if (!ModelState.IsValid)
@@ -189,7 +189,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                 if(continueWithAnotherOperation)
                 {
-                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds);
+                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds, "CHANGE_SEQUENCE");
                     result.Output = result.Output && applyQuestionChangeToProjectsResult.Output;
                     if(applyQuestionChangeToProjectsResult.Output)
                     {
@@ -349,17 +349,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult Save(QuestionDTO model)
         {
             var result = new ValidationDTO();
-            //if (!ModelState.IsValid)
-            //{
-
-            //    result.Message = "Please enter all the required(*) fields.";
-            //    return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
-            //}
             try
             {
                 if (model.Id == Guid.Empty)
                 {
                     result = _truckFamilyQuestionManagementService.Create(model);
+
+                    // Add New Record to ProjectSheetQualityModuleDetail If Project is in production
                 }
                 else
                 {
@@ -406,17 +402,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult AddRangePerModel(QuestionDTO model)
         {
             var result = new ValidationDTO();
-            //if (!ModelState.IsValid)
-            //{
-
-            //    result.Message = "Please enter all the required(*) fields.";
-            //    return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
-            //}
             try
             {
                 if (model.Id == Guid.Empty)
                 {
                     result = _truckFamilyQuestionManagementService.CreateRangePerModel(model);
+
+                    // Add a record to ProjectSheetQualityModuleDetail Table if the project is in production
                 }
                 else
                 {
@@ -448,6 +440,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult ChangeStatus(Guid Id, List<Guid> ProjectSheetIds)
         {
+            // Id => TruckFamilyQualityModuleQuestionId
             try
             {
                 if(ProjectSheetIds == null)
@@ -461,7 +454,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 result.Message = "";
                 if(continueWithAnotherOperation)
                 {
-                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { Id }).ToList(), ProjectSheetIds);
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { Id }).ToList(), ProjectSheetIds, "CHANGE_STATUS");
                 }
                 return Json(new
                 {

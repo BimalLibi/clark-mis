@@ -184,7 +184,8 @@ namespace Service.Pattern.Service
         #region Implementation
         public ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestions(string projectNumber, Guid qualityModuleId)
         {
-            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.ProjectSheet.ProjectNumber == projectNumber && c.QualityModuleId == qualityModuleId).FirstOrDefault();
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Where(c => c.ProjectSheet.ProjectNumber == projectNumber && c.QualityModuleId == qualityModuleId).FirstOrDefault();
             if (projectSheetQualityModule == null)
             {
                 return null;
