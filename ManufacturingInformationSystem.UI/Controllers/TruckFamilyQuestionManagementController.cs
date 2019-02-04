@@ -494,6 +494,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         //}
 
-
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult GetProjectsInProductionsByTruckFamily(string truckFamilyName)
+        {
+            try
+            {
+                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsInProductionByTruckFamily(truckFamilyName);
+                return Json(new
+                {
+                    success = true,
+                    data = projectSheets
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

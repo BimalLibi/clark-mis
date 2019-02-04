@@ -987,6 +987,16 @@ namespace Service.Pattern.Service
             return projectSheets;
         }
 
+        public List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(string truckFamilyName)
+        {
+            return this._projectSheetQualityModuleRepository.GetAllQueryable()
+                .Where(x => x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName))
+                .Select(x => new ProjectsInProductionDTO()
+                {
+                    Id = x.ProjectSheet.Id,
+                    ProjectNumber = x.ProjectSheet.ProjectNumber,
+                }).ToList();
+        }
         #endregion
 
     }
