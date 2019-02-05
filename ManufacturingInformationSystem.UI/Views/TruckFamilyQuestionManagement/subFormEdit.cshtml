@@ -44,6 +44,7 @@
                     <div class="col-md-12">
                         @Html.HiddenFor(model => model.TruckFamilyQualityModuleQuestionSetId, new { @Value = _questionSetId })
                         @Html.HiddenFor(model => model.Id, new { @Value = _questionId })
+                        @*<input type="hidden" id="editQuestionId" name="editQuestionId" value="@_questionId" />*@
                         <input type="hidden" id="editQuestionId" value="@_questionId" />
                         <label for="Name">Question<span class="text-danger">*</span></label>
                         @Html.TextBoxFor(model => model.Question, new { @class = "form-control", @placeholder = "Question", @id = "Question" })
@@ -153,7 +154,7 @@
 <form id="ManageRangeForm" data-parsley-validate="" novalidate="" class="form-horizontal">
     @if (Model.IsRangePerModel.HasValue)
     {
-        <input type="hidden" name="Id" value="@_questionId" />
+        @*<input type="hidden" name="Id" value="@_questionId" />*@
         <div class="well">
             <div class="row" id="rangePerModelRow">
                 <div id="RangeCheckEdit" class="row">

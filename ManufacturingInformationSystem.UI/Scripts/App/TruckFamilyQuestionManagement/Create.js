@@ -44,6 +44,7 @@ window.app.QuestionCreate = (function ($) {
             if ($('#Severity').hasClass("select2-hidden-accessible")) {
                 $('#Severity').select2('destroy');
             }
+
             $('#Severity').select2({
                 placeholder: "Select a Severity",
                 width: "100%"
@@ -52,6 +53,7 @@ window.app.QuestionCreate = (function ($) {
             if ($('#TruckModel').hasClass("select2-hidden-accessible")) {
                 $('#TruckModel').select2('destroy');
             }
+
             $('#TruckModel').select2({
                 placeholder: "Select a TruckModel",
                 width: "100%"
@@ -61,6 +63,7 @@ window.app.QuestionCreate = (function ($) {
             if ($('#PicklistType').hasClass("select2-hidden-accessible")) {
                 $('#PicklistType').select2('destroy');
             }
+
             $('#PicklistType').select2({
                 placeholder: "Select a Picklist Type",
                 width: "100%"
@@ -88,7 +91,9 @@ window.app.QuestionCreate = (function ($) {
                     $('#questionRange').html('');
                 }
             });
+
             $('#RangeCheck :checkbox').off('change');
+
             $('#RangeCheck :checkbox').on('change', function () {
                 if (this.checked) {
                     var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=new";
@@ -118,12 +123,13 @@ window.app.QuestionCreate = (function ($) {
                         //notification(message, error);
                         errorBox(message);
                         return false;
-                    });;
+                    });
 
                 }
             });
 
             $('#RangeCheckEdit :checkbox').off('change');
+
             $('#RangeCheckEdit :checkbox').on('change', function () {
                 if (this.checked) {
                     var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=edit";
@@ -161,17 +167,21 @@ window.app.QuestionCreate = (function ($) {
 
         initUI = function () {
             $(document).on('click', '.btn-submit', fnSave);
+
             $(document).on('click', '.btn_RangeForAllModel', saveForAllModel);
+
             $(document).on('click', '.btn_RangePerModel', savePerModel);
+
             $(document).on('click', '.btnCancel', function (e) {
                 resetElements();
             });
+
             $(document).on('click', '.btnCancelEdit', function (e) {
                 e.preventDefault();
                 var questionId = $("#editQuestionId").val();
                 var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
                 loadEditQuestionSection(questionId, questionSetId);
-            })
+            });
 
             $(document).on('click', '.btnDelete', function (e) {
                 e.preventDefault();
@@ -179,7 +189,7 @@ window.app.QuestionCreate = (function ($) {
                 var param = { id: id };
                 var message = '<p>Are you sure you want to delete this question?</p>';
                 warningBox(message, param, 'DELETE-QUESTION');
-            })
+            });
 
             $(document).on('click', '#warning-box .btn-Ok', function (e) {
                 e.preventDefault();
@@ -197,18 +207,22 @@ window.app.QuestionCreate = (function ($) {
             });
 
             $(document).on('click', '.btnEdit', fnEdit);
+
             $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TruckFamilyQuestionSetManagement";
             });
+
             $(document).on('click', '.btn-reorder', startReorder);
 
             $(document).off('click', '.btnAdd');
+
             $(document).on('click', '.btnAdd', function (e) {
                 e.preventDefault();
                 renderAddMode();
-            })
+            });
 
             $(document).off('click', '.btnChangeQuestionStatus');
+
             $(document).on('click', '.btnChangeQuestionStatus', function (e) {
                 e.preventDefault();
                 var promise$;
@@ -229,82 +243,37 @@ window.app.QuestionCreate = (function ($) {
 
                 $.when(promise$)
                     .done(function (response) {
-                    message = response.message;
-                    if (response) {
-                        if (response.success) {
-                            if (response.data.length === 0) {
-                                var param = {
-                                    Id: id,
-                                    ProjectSheetIds: []
-                                };
-                                var message = '<p>Are you sure you want to change status of this question?</p>';
-                                warningBox(message, param, 'CHANGE-QUESTION-STATUS');
+                        message = response.message;
+                        if (response) {
+                            if (response.success) {
+                                if (response.data.length === 0) {
+                                    var param = {
+                                        Id: id,
+                                        ProjectSheetIds: []
+                                    };
+                                    var message = '<p>Are you sure you want to change status of this question?</p>';
+                                    warningBox(message, param, 'CHANGE-QUESTION-STATUS');
+                                } else {
+                                    fnShowProjectsInProduction(response.data, "CHANGE-QUESTION-STATUS");
+                                }
                             } else {
-                                fnShowProjectsInProduction(response.data, "CHANGE-QUESTION-STATUS");
-                            }
-                        } else {
-                            if (message.toLowerCase().indexOf("error") != -1) {
-                                errorBox(message);
-                            } else {
-                                $('#loadingDiv').hide();
-                                warningBox(message);
+                                if (message.toLowerCase().indexOf("error") != -1) {
+                                    errorBox(message);
+                                } else {
+                                    $('#loadingDiv').hide();
+                                    warningBox(message);
+                                }
                             }
                         }
-                    }
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    errorBox(message);
-                    return false;
-                });
-
-                //$.ajax({
-                //    url: '/TruckFamilyQuestionManagement/GetProjectsInProductions',
-                //    type: 'POST',
-                //    contentType: "application/json; charset=utf-8",
-                //    dataType: "json",
-                //    data: JSON.stringify({
-                //        QuestionIds: questionIds
-                //    })
-                //}).done(function (response) {
-                //    message = response.message;
-                //    if (response) {
-                //        if (response.success) {
-                //            if (response.data.length == 0) {
-                //                var param = {
-                //                    Id: id,
-                //                    ProjectSheetIds: []
-                //                };
-                //                var message = '<p>Are you sure you want to change status of this question?</p>';
-                //                warningBox(message, param, 'CHANGE-QUESTION-STATUS');
-                //            } else {
-                //                fnShowProjectsInProduction(response.data, "CHANGE-QUESTION-STATUS");
-                //                //var projectListItem = "";
-                //                //for (var item in response.data) {
-                //                //    projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
-                //                //}
-                //                //$("#projects-in-production").html('');
-                //                //$("#projects-in-production").append(projectListItem);
-                //                //projectInProductionModal.data("operation", "CHANGE-QUESTION-STATUS");
-                //                //projectInProductionModal.modal({ backdrop: 'static' });
-                //            }
-                //        } else {
-                //            if (message.toLowerCase().indexOf("error") != -1) {
-                //                errorBox(message);
-                //            } else {
-                //                $('#loadingDiv').hide();
-                //                warningBox(message);
-                //            }
-                //        }
-                //    }
-                //}).fail(function (err) {
-                //    var message = "Error occurred. Query cannot be processed.";
-                //    //notification(message, error);
-                //    errorBox(message);
-                //    return false;
-                //});
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        errorBox(message);
+                        return false;
+                    });
             });
 
             $(document).off('click', '.btnSubmitProjectInProductionModal');
+
             $(document).on('click', '.btnSubmitProjectInProductionModal', function (e) {
                 e.preventDefault();
                 var id = $("#editQuestionId").val();
@@ -313,28 +282,56 @@ window.app.QuestionCreate = (function ($) {
                     if ($(value).find("input").prop('checked')) {
                         projectSheetIds.push($(value).data("project-id"));
                     }
-                })
+                });
 
                 var operation = projectInProductionModal.data("operation");
-                if (operation == "CHANGE-QUESTION-STATUS") {
-                    fnChangeQuestionStatus({
-                        Id: id,
-                        ProjectSheetIds: projectSheetIds
-                    });
-                } else if (operation == "REORDER") {
-                    var table = $("#table-list tbody");
-                    var dataArray = {};
-                    var arrayItem = [];
-                    table.find('tr').each(function (i) {
-                        var $ids = $(this).find('.btnEdit'),
-                            question = $ids.data("id");
-                        arrayItem.push({
-                            QuestionId: question
+                var form = $("#ManageRangeForm");
+
+                switch (operation) {
+                    case "CHANGE-QUESTION-STATUS":
+                        fnChangeQuestionStatus({
+                            Id: id,
+                            ProjectSheetIds: projectSheetIds
                         });
-                    });
-                    dataArray.Items = arrayItem;
-                    dataArray.ProjectSheetIds = projectSheetIds;
-                    saveReorder(dataArray);
+                        break;
+
+                    case "REORDER":
+                        var table = $("#table-list tbody");
+                        var dataArray = {};
+                        var arrayItem = [];
+                        table.find('tr').each(function (i) {
+                            var $ids = $(this).find('.btnEdit'),
+                                question = $ids.data("id");
+                            arrayItem.push({
+                                QuestionId: question
+                            });
+                        });
+                        dataArray.Items = arrayItem;
+                        dataArray.ProjectSheetIds = projectSheetIds;
+                        saveReorder(dataArray);
+                        break;
+
+                    case "CHANGE_RANGE_FOR_ALL_MODEL":
+                        saveRangeForAllModel({
+                            model: fnGetFormModel(form),
+                            ProjectSheetIds: projectSheetIds
+                        });
+                        break;
+
+                    case "CHANGE_RANGE_PER_MODEL":
+                        saveRangePerModel({
+                            model: fnGetFormModel(form),
+                            ProjectSheetIds: projectSheetIds
+                        });
+                        break;
+
+                    case "ADD_NEW_QUESTION":
+                        var createForm = $("#CreateQuestionForm");
+                        fnSaveNewQuestion({
+                            model: fnGetFormModel(form),
+                            ProjectSheetIds: projectSheetIds
+                        });
+                        break;
                 }
             });
 
@@ -351,6 +348,7 @@ window.app.QuestionCreate = (function ($) {
                 }
             });
         },
+
         fnDelete = function (id) {
             $.ajax({
                 type: 'POST',
@@ -375,6 +373,7 @@ window.app.QuestionCreate = (function ($) {
             });
 
         },
+
         fnChangeQuestionStatus = function (param) {
             $.ajax({
                 type: 'POST',
@@ -400,6 +399,7 @@ window.app.QuestionCreate = (function ($) {
             });
 
         },
+
         renderAddMode = function () {
             lastQuestionId = '';
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
@@ -427,6 +427,7 @@ window.app.QuestionCreate = (function ($) {
             //refreshGrid();
 
         },
+
         loadEditQuestionSection = function (questionId, questionSetId) {
             var url = "/TruckFamilyQuestionManagement/Edit?questionId=" + questionId + "&questionSetId=" + questionSetId;
             $.ajax({
@@ -449,6 +450,7 @@ window.app.QuestionCreate = (function ($) {
                 return false;
             });;
         },
+
         resetElements = function () {
             $('#CreateQuestionForm')[0].reset();
             $('#Category').select2("val", "");
@@ -703,6 +705,52 @@ window.app.QuestionCreate = (function ($) {
             projectInProductionModal.modal({ backdrop: 'static' });
         },
 
+        fnGetFormModel = function (formSelector$) {
+            var paramObj = {};
+            $.each(formSelector$.serializeArray(), function (_, kv) {
+                if (paramObj.hasOwnProperty(kv.name)) {
+                    paramObj[kv.name] = $.makeArray(paramObj[kv.name]);
+                    paramObj[kv.name].push(kv.value);
+                }
+                else {
+                    paramObj[kv.name] = kv.value;
+                }
+            });
+            return paramObj;
+        },
+
+        fnSaveNewQuestion = function (params) {
+            var entity = {
+                model: params.model,
+                ProjectSheetIds: params.ProjectSheetIds
+            };
+            $.ajax({
+                type: 'POST',
+                url: '/TruckFamilyQuestionManagement/Save',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: JSON.stringify(entity)
+            }).done(function (response) {
+                message = response.message;
+
+                if (response.success) {
+                    lastQuestionId = response.id;
+                    notification(message, "success");
+                } else {
+                    if (message.toLowerCase().indexOf("error") !== -1) {
+                        notification(message, "error");
+                    } else {
+                        $('#loadingDiv').hide();
+                        notification(message, "warning");
+                    }
+                }
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                errorBox(message);
+                return false;
+            });
+        },
+
         fnSave = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
@@ -716,26 +764,60 @@ window.app.QuestionCreate = (function ($) {
 
             var questionType = $("#QuestionType").val();
 
-            if (questionType == INPUT_VALUE_WITH_RANGE) {
+            if (questionType === INPUT_VALUE_WITH_RANGE) {
                 var isRangePerModelActive = $('#isRangePerModelactive').prop('checked');
                 $('#IsRangePerModel').val(isRangePerModelActive);
             } else {
                 $('#IsRangePerModel').val('');
             }
 
+            var truckFamilyName = $('.truck-family-name').text();
+            $.when(fnGetProjectsInProduction([], truckFamilyName))
+                .done(function (response) {
+                    message = response.message;
+                    if (response) {
+                        if (response.success) {
+                            if (response.data.length === 0) {
+                                fnSaveNewQuestion({
+                                    model: fnGetFormModel(form),
+                                    ProjectSheetIds: []
+                                });
+                            } else {
+                                fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION");
+                            }
+                        } else {
+                            if (message.toLowerCase().indexOf("error") !== -1) {
+                                errorBox(message);
+                            } else {
+                                $('#loadingDiv').hide();
+                                warningBox(message);
+                            }
+                        }
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+        },
+
+        saveRangeForAllModel = function (params) {
+            jQuery.ajaxSettings.traditional = false;
             $.ajax({
                 type: 'POST',
-                url: '/TruckFamilyQuestionManagement/Save',
-                data: form.serialize()
+                url: '/TruckFamilyQuestionManagement/AddRangeForAllModel',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({
+                    model: params.model,
+                    ProjectSheetIds: params.ProjectSheetIds
+                }),
+                dataType: "json"
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
-                    lastQuestionId = response.id;
                     notification(message, "success");
-
-                    // Promt to select if there any projects in production
                 } else {
-                    if (message.toLowerCase().indexOf("error") != -1) {
+                    if (message.toLowerCase().indexOf("error") !== -1) {
                         notification(message, "error");
                     } else {
                         $('#loadingDiv').hide();
@@ -751,23 +833,60 @@ window.app.QuestionCreate = (function ($) {
 
         saveForAllModel = function (e) {
             e.preventDefault();
-            jQuery.ajaxSettings.traditional = false;
-
             var form = $("#ManageRangeForm");
-            //if (!form.valid()) {
-            //    return;
-            //}
+
+            var id = $("#editQuestionId").val();
+            var questionIds = [];
+            questionIds.push({
+                QuestionId: id
+            });
+
+            $.when(fnGetProjectsInProduction(questionIds, null))
+                .done(function (response) {
+                    message = response.message;
+                    if (response) {
+                        if (response.success) {
+                            if (response.data.length === 0) {
+                                saveRangeForAllModel({
+                                    model: fnGetFormModel(form),
+                                    ProjectSheetIds: []
+                                });
+                            } else {
+                                fnShowProjectsInProduction(response.data, "CHANGE_RANGE_FOR_ALL_MODEL");
+                            }
+                        } else {
+                            if (message.toLowerCase().indexOf("error") !== -1) {
+                                errorBox(message);
+                            } else {
+                                $('#loadingDiv').hide();
+                                warningBox(message);
+                            }
+                        }
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+        },
+
+        saveRangePerModel = function (params) {
+            jQuery.ajaxSettings.traditional = false;
             $.ajax({
                 type: 'POST',
-                url: '/TruckFamilyQuestionManagement/AddRangeForAllModel',
-                data: form.serialize()
-
+                url: '/TruckFamilyQuestionManagement/AddRangePerModel',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({
+                    model: params.model,
+                    ProjectSheetIds: params.ProjectSheetIds
+                }),
+                dataType: "json"
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
                     notification(message, "success");
                 } else {
-                    if (message.toLowerCase().indexOf("error") != -1) {
+                    if (message.toLowerCase().indexOf("error") !== -1) {
                         notification(message, "error");
                     } else {
                         $('#loadingDiv').hide();
@@ -779,40 +898,45 @@ window.app.QuestionCreate = (function ($) {
                 errorBox(message);
                 return false;
             });
-
         },
 
         savePerModel = function (e) {
             e.preventDefault();
-            jQuery.ajaxSettings.traditional = false;
-
             var form = $("#ManageRangeForm");
-            //if (!form.valid()) {
-            //    return;
-            //}
-            $.ajax({
-                type: 'POST',
-                url: '/TruckFamilyQuestionManagement/AddRangePerModel',
-                data: form.serialize()
 
-            }).done(function (response) {
-                message = response.message;
-                if (response.success) {
-                    notification(message, "success");
-                } else {
-                    if (message.toLowerCase().indexOf("error") != -1) {
-                        notification(message, "error");
-                    } else {
-                        $('#loadingDiv').hide();
-                        notification(message, "warning");
-                    }
-                }
-            }).fail(function (err) {
-                var message = "Error occurred. Query cannot be processed.";
-                errorBox(message);
-                return false;
+            var id = $("#editQuestionId").val();
+            var questionIds = [];
+            questionIds.push({
+                QuestionId: id
             });
-
+        
+            $.when(fnGetProjectsInProduction(questionIds, null))
+                .done(function (response) {
+                    message = response.message;
+                    if (response) {
+                        if (response.success) {
+                            if (response.data.length === 0) {
+                                saveRangePerModel({
+                                    model: fnGetFormModel(form),
+                                    ProjectSheetIds: []
+                                });
+                            } else {
+                                fnShowProjectsInProduction(response.data, "CHANGE_RANGE_PER_MODEL");
+                            }
+                        } else {
+                            if (message.toLowerCase().indexOf("error") !== -1) {
+                                errorBox(message);
+                            } else {
+                                $('#loadingDiv').hide();
+                                warningBox(message);
+                            }
+                        }
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
         },
 
         startReorder = function (e) {
@@ -852,50 +976,6 @@ window.app.QuestionCreate = (function ($) {
                     errorBox(message);
                     return false;
                 });
-
-            //$.ajax({
-            //    url: '/TruckFamilyQuestionManagement/GetProjectsInProductions',
-            //    type: 'POST',
-            //    contentType: "application/json; charset=utf-8",
-            //    dataType: "json",
-            //    data: JSON.stringify({
-            //        QuestionIds: arrayItem.map(function (item) {
-            //            return item.QuestionId
-            //        })
-            //    })
-            //}).done(function (response) {
-            //    message = response.message;
-            //    if (response) {
-            //        if (response.success) {
-            //            if (response.data.length == 0) {
-            //                saveReorder(dataArray);
-            //            } else {
-            //                fnShowProjectsInProduction(response.data, "REORDER");
-            //                //var projectListItem = "";
-            //                //for (var item in response.data) {
-            //                //    projectListItem += "<li data-project-id='" + response.data[item].Id + "'>" + response.data[item].ProjectNumber + "<input type='checkbox' /></li>"
-            //                //}
-            //                //$("#projects-in-production").html('');
-            //                //$("#projects-in-production").append(projectListItem);
-
-            //                //projectInProductionModal.data("operation", "REORDER");
-            //                //projectInProductionModal.modal({ backdrop: 'static' });
-            //            }
-            //        } else {
-            //            if (message.toLowerCase().indexOf("error") != -1) {
-            //                errorBox(message);
-            //            } else {
-            //                $('#loadingDiv').hide();
-            //                warningBox(message);
-            //            }
-            //        }
-            //    }
-            //}).fail(function (err) {
-            //    var message = "Error occurred. Query cannot be processed.";
-            //    //notification(message, error);
-            //    errorBox(message);
-            //    return false;
-            //});
         },
 
         saveReorder = function (dataArray) {

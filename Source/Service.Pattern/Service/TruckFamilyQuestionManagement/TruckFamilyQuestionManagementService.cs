@@ -462,7 +462,7 @@ namespace Service.Pattern.Service
             return _truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(x => x.Id == id).FirstOrDefault();
         }
 
-        public ValidationDTO Create(QuestionDTO entity)
+        public ValidationDTO Create(QuestionDTO entity, bool continueWithAnotherOperation = false)
         {
             var result = new ValidationDTO();
 
@@ -543,7 +543,13 @@ namespace Service.Pattern.Service
 
                     _truckFamilyQuestionManagementRepository.Insert(tfQuestion);
 
-                    result.Output = _unitOfWork.Commit();
+                    //result.Output = _unitOfWork.Commit();
+
+                    if(!continueWithAnotherOperation) {
+                        this._unitOfWork.Commit();
+                    }
+
+                    result.Output = true;
                     result.DataId = tfQuestion.Id;
                     result.Message = "Truck Family Quality Module Question Successfully Created.";
                 }
@@ -559,7 +565,7 @@ namespace Service.Pattern.Service
         }
 
 
-        public ValidationDTO CreateRangeForAllModel(QuestionDTO entity)
+        public ValidationDTO CreateRangeForAllModel(QuestionDTO entity, bool continueWithAnotherOperation = false)
         {
             var result = new ValidationDTO();
 
@@ -594,7 +600,13 @@ namespace Service.Pattern.Service
 
                     _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestion);
 
-                    result.Output = _unitOfWork.Commit();
+                    if (!continueWithAnotherOperation)
+                    {
+                        _unitOfWork.Commit();
+                    }
+
+                    result.Output = true;
+                    result.DataId = tfQuestion.Id;
                     result.Message = "Question Range Successfully Added.";
                 }
 
@@ -608,13 +620,12 @@ namespace Service.Pattern.Service
             }
         }
 
-        public ValidationDTO CreateRangePerModel(QuestionDTO entity)
+        public ValidationDTO CreateRangePerModel(QuestionDTO entity, bool continueWithAnotherOperation = false)
         {
             var result = new ValidationDTO();
 
             try
             {
-
                 result = ValidateQualityModuleQuestion(entity, true);
                 TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
 
@@ -644,7 +655,14 @@ namespace Service.Pattern.Service
 
                     _truckFamilyQualityModuleQuestionRangeRepository.Insert(tfQuestion);
 
-                    result.Output = _unitOfWork.Commit();
+                    if (!continueWithAnotherOperation)
+                    {
+                        _unitOfWork.Commit();
+                    }
+    
+                    //result.Output = _unitOfWork.Commit();
+                    result.Output = true;
+                    result.DataId = tfQuestion.Id;
                     result.Message = "Question Range Successfully Added.";
                 }
 
@@ -815,7 +833,12 @@ namespace Service.Pattern.Service
 
         }
 
-        public ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation)
+        public ValidationDTO ApplyCurrentQuestionSetToProjects(
+            List<Guid> truckFamilyQualityModuleQuestionIds, 
+            List<Guid> projectIds, 
+            string operation, 
+            List<Guid> truckFamilyQualityModuleQuestionRangeIds = null
+        )
         {
             var ok = new ValidationDTO();
             //ProjectSheetQualityModuleDetail projectSheetQualityModuleDetail = new ProjectSheetQualityModuleDetail();
@@ -831,6 +854,18 @@ namespace Service.Pattern.Service
 
                     case "CHANGE_SEQUENCE":
                         this.UpdateProjectSheetQualityModuleDetailSequence(truckFamilyQualityModuleQuestionIds, projectIds);
+                        break;
+
+                    case "CHANGE_RANGE_FOR_ALL_MODEL":
+                        this.UpdateProjectDetailQualityModuleQuestionRange(truckFamilyQualityModuleQuestionIds, projectIds, truckFamilyQualityModuleQuestionRangeIds);
+                        break;
+
+                    case "CHANGE_RANGE_PER_MODEL":
+                        this.UpdateProjectDetailQualityModuleQuestionRange(truckFamilyQualityModuleQuestionIds, projectIds, truckFamilyQualityModuleQuestionRangeIds);
+                        break;
+
+                    case "ADD_NEW_QUESTION":
+                        this.SaveNewProjectSheetQualityModuleDetail(truckFamilyQualityModuleQuestionIds, projectIds);
                         break;
 
                 }
@@ -854,6 +889,85 @@ namespace Service.Pattern.Service
                 ok.Output = false;
                 ok.Message = ex.Message;
                 return ok;
+            }
+        }
+
+        private void SaveNewProjectSheetQualityModuleDetail(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        {
+            foreach (var projectSheetId in projectIds)
+            {
+                // Range of one TruckFamilyQualityModuleQuesion is updated at a time
+                var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+
+                var truckModelId = this._projectSheetRepository.TableAsNoTracking.Where(x => x.Id.Equals(projectSheetId)).FirstOrDefault().TruckModelId;
+
+                bool requiresRange = false;
+                Guid truckFamilyQualityModuleQuestionRangeId = Guid.Empty;
+
+                var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.GetAllQueryable()
+                    .Where(x => x.Id.Equals(truckFamilyQualityModuleQuestionId)).FirstOrDefault();
+
+                var ranges = this._truckFamilyQualityModuleQuestionRangeRepository
+                    .TableAsNoTracking
+                    .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && x.IsActive);
+
+                // Checks if RangeId is required
+                if (truckFamilyQualityModuleQuestion.QuestionType.Name.Contains("Range"))
+                {
+                    requiresRange = true;
+                    if (truckFamilyQualityModuleQuestion.IsRangePerModel.Value)
+                    {
+                        truckFamilyQualityModuleQuestionRangeId = ranges.Where(x =>
+                            x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) &&
+                            x.TruckModelId.Equals(truckModelId)).First().Id;
+                    }
+                    else
+                    {
+                        truckFamilyQualityModuleQuestionRangeId = ranges.First().Id;
+                    }
+                }
+
+                var projectSheetQualityModuleId = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                    .Where(x =>
+                        x.ProjectSheetId.Equals(projectSheetId) &&
+                        x.QualityModuleId.Equals(truckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionSet.QualityModuleId)
+                    ).FirstOrDefault().Id;
+
+                ProjectSheetQualityModuleDetail model = new ProjectSheetQualityModuleDetail()
+                {
+                    CreatedBy = this._authenticationHelper.LoggedInUserID,
+                    CreatedDate = DateTime.Now,
+                    Id = Guid.NewGuid(),
+                    ProjectSheetQualityModuleId = projectSheetQualityModuleId,
+                    SequenceNumber = truckFamilyQualityModuleQuestion.SequenceNumber,
+                    TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
+                    TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null
+                };
+                this._projectSheetQualityModuleDetailRepository.Insert(model);
+            }
+        }
+
+        private void UpdateProjectDetailQualityModuleQuestionRange(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, List<Guid> truckFamilyQualityModuleQuestionRangeIds)
+        {
+            foreach (var projectSheetId in projectIds)
+            {
+                // Range of one TruckFamilyQualityModuleQuesion is updated at a time
+                var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+
+                var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
+                    .Where(x =>
+                        x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) &&
+                        x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)
+                    ).FirstOrDefault();
+
+                if(projectSheetQualityModuleDetail != null)
+                {
+                    projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRangeId = truckFamilyQualityModuleQuestionRangeIds[0]; // Will Get only one for range update
+                    projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                    projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+                    this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+                }
             }
         }
 
@@ -995,7 +1109,7 @@ namespace Service.Pattern.Service
                 {
                     Id = x.ProjectSheet.Id,
                     ProjectNumber = x.ProjectSheet.ProjectNumber,
-                }).ToList();
+                }).Distinct().ToList();
         }
         #endregion
 

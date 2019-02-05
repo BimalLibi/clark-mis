@@ -346,16 +346,37 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult Save(QuestionDTO model)
+        public JsonResult Save(QuestionDTO model, List<Guid> ProjectSheetIds)
+        //public JsonResult Save(QuestionDTO model)
         {
             var result = new ValidationDTO();
             try
             {
                 if (model.Id == Guid.Empty)
                 {
-                    result = _truckFamilyQuestionManagementService.Create(model);
+                    //result = _truckFamilyQuestionManagementService.Create(model);
 
-                    // Add New Record to ProjectSheetQualityModuleDetail If Project is in production
+                    if (ProjectSheetIds == null)
+                    {
+                        ProjectSheetIds = new List<Guid>();
+                    }
+                    var continueWithAnotherOperation = ProjectSheetIds.Any();
+                    var saveResult = _truckFamilyQuestionManagementService.Create(model, continueWithAnotherOperation);
+
+                    result = new ValidationDTO();
+                    result.Output = true;
+                    result.Message = "";
+
+                    if (continueWithAnotherOperation)
+                    {
+                        result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { saveResult.DataId }).ToList(), ProjectSheetIds, "ADD_NEW_QUESTION");
+                    }
+
+                    return Json(new
+                    {
+                        success = result.Output && saveResult.Output,
+                        message = (saveResult.Output ? saveResult.Message : "") + "\n" + result.Message
+                    }, JsonRequestBehavior.AllowGet);
                 }
                 else
                 {
@@ -372,26 +393,38 @@ namespace ManufacturingInformationSystem.UI.Controllers
         
        [HttpPost]
        [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult AddRangeForAllModel(QuestionDTO model)
+        public JsonResult AddRangeForAllModel(QuestionDTO model, List<Guid> ProjectSheetIds)
         {
             var result = new ValidationDTO();
-            //if (!ModelState.IsValid)
-            //{
-
-            //    result.Message = "Please enter all the required(*) fields.";
-            //    return Json(new { success = false, message = result.Message }, JsonRequestBehavior.AllowGet);
-            //}
             try
             {
-                if (model.Id == Guid.Empty)
+                if (ProjectSheetIds == null)
                 {
-                    result = _truckFamilyQuestionManagementService.CreateRangeForAllModel(model);
+                    ProjectSheetIds = new List<Guid>();
                 }
-                else
+                var continueWithAnotherOperation = ProjectSheetIds.Any();
+                var addRangeResult = _truckFamilyQuestionManagementService.CreateRangeForAllModel(model, continueWithAnotherOperation);
+
+                result = new ValidationDTO();
+                result.Output = true;
+                result.Message = "";
+
+                if (continueWithAnotherOperation)
                 {
-                    result = _truckFamilyQuestionManagementService.CreateRangeForAllModel(model);
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                        (new Guid[] { model.Id }).ToList(),
+                        ProjectSheetIds, 
+                        "CHANGE_RANGE_FOR_ALL_MODEL",
+                        (new Guid[] { addRangeResult.DataId }).ToList()
+                        
+                    );
                 }
-                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+
+                return Json(new
+                {
+                    success = result.Output && addRangeResult.Output,
+                    message = (addRangeResult.Output ? addRangeResult.Message : "") + "\n" + result.Message
+                }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
@@ -399,22 +432,37 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        public JsonResult AddRangePerModel(QuestionDTO model)
+        public JsonResult AddRangePerModel(QuestionDTO model, List<Guid> ProjectSheetIds)
         {
             var result = new ValidationDTO();
             try
             {
-                if (model.Id == Guid.Empty)
+                if (ProjectSheetIds == null)
                 {
-                    result = _truckFamilyQuestionManagementService.CreateRangePerModel(model);
+                    ProjectSheetIds = new List<Guid>();
+                }
+                var continueWithAnotherOperation = ProjectSheetIds.Any();
+                var addRangeResult = _truckFamilyQuestionManagementService.CreateRangePerModel(model, continueWithAnotherOperation);
 
-                    // Add a record to ProjectSheetQualityModuleDetail Table if the project is in production
-                }
-                else
+                result = new ValidationDTO();
+                result.Output = true;
+                result.Message = "";
+
+                if (continueWithAnotherOperation)
                 {
-                    result = _truckFamilyQuestionManagementService.CreateRangePerModel(model);
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                        (new Guid[] { model.Id }).ToList(), 
+                        ProjectSheetIds, 
+                        "CHANGE_RANGE_PER_MODEL",
+                        (new Guid[] { addRangeResult.DataId }).ToList()
+                    );
                 }
-                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+
+                return Json(new
+                {
+                    success = result.Output && addRangeResult.Output,
+                    message = (addRangeResult.Output ? addRangeResult.Message : "") + "\n" + result.Message
+                }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {

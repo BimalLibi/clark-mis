@@ -19,14 +19,14 @@ namespace Service.Pattern.Service
         List<QAModuleDTO> GetFamilyModule(Guid id);
         TruckFamilyQualityModuleQuestion GetById(Guid id);
         ValidationDTO Edit(QuestionDTO entity);
-        ValidationDTO CreateRangeForAllModel(QuestionDTO entity);
-        ValidationDTO CreateRangePerModel(QuestionDTO entity);
-        ValidationDTO Create(QuestionDTO entity);
+        ValidationDTO CreateRangeForAllModel(QuestionDTO entity, bool continueWithAnotherOperation = false);
+        ValidationDTO CreateRangePerModel(QuestionDTO entity, bool continueWithAnotherOperation = false);
+        ValidationDTO Create(QuestionDTO entity, bool continueWithAnotherOperation = false);
         ValidationDTO Delete(Guid id);
         ValidationDTO EditReorder(QAQuestionListDTO entity, Guid questionSetId, bool continueWithAnotherOperation = false);
 
         ValidationDTO ChangeQuestionStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false);
-        ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation);
+        ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation, List<Guid> truckFamilyQualityModuleQuestionRangeIds = null);
         List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds);
         List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(string truckFamilyName);
     }
