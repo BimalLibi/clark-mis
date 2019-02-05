@@ -56,11 +56,19 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid QuestionTypeId { get; set; }
 
         public List<ProjectSheetQualityModuleQuestionPickListDTO> ProjectSheetQualityModuleQuestionPickListDTOs { get; set; }
+        public List<ProjectSheetQualityModuleQuestionIssueImagesDTO> ProjectSheetQualityModuleQuestionIssueImagesDTOs { get; set; }
     }
 
     public class ProjectSheetQualityModuleQuestionPickListDTO
     {
         public Guid PickListId { get; set; }
         public string PicklistName { get; set; }
+    }
+
+    public class ProjectSheetQualityModuleQuestionIssueImagesDTO
+    {
+        // QAIssueImagesId
+        public Guid Id { get; set; }
+        public string ImageUrl { get; set; }
     }
 }

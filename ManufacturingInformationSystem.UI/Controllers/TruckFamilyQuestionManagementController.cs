@@ -189,7 +189,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                 if(continueWithAnotherOperation)
                 {
-                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds, "CHANGE_SEQUENCE");
+                    var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                        model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds, "CHANGE_SEQUENCE", new List<TruckModelQuestionRangeDTO>(), null, 0);
                     result.Output = result.Output && applyQuestionChangeToProjectsResult.Output;
                     if(applyQuestionChangeToProjectsResult.Output)
                     {
@@ -347,7 +348,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Save(QuestionDTO model, List<Guid> ProjectSheetIds)
-        //public JsonResult Save(QuestionDTO model)
         {
             var result = new ValidationDTO();
             try
@@ -366,10 +366,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     result = new ValidationDTO();
                     result.Output = true;
                     result.Message = "";
-
+                    
                     if (continueWithAnotherOperation)
                     {
-                        result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { saveResult.DataId }).ToList(), ProjectSheetIds, "ADD_NEW_QUESTION");
+                        result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                            (new Guid[] { saveResult.DataId }).ToList(), 
+                            ProjectSheetIds, 
+                            "ADD_NEW_QUESTION",
+                            saveResult.TruckModelQuestionRanges,
+                            model.TruckFamilyQualityModuleQuestionSetId,
+                            saveResult.SequenceNumber
+                        );
                     }
 
                     return Json(new
@@ -415,8 +422,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         (new Guid[] { model.Id }).ToList(),
                         ProjectSheetIds, 
                         "CHANGE_RANGE_FOR_ALL_MODEL",
-                        (new Guid[] { addRangeResult.DataId }).ToList()
-                        
+                        addRangeResult.TruckModelQuestionRanges,
+                        null,
+                        0
                     );
                 }
 
@@ -454,7 +462,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         (new Guid[] { model.Id }).ToList(), 
                         ProjectSheetIds, 
                         "CHANGE_RANGE_PER_MODEL",
-                        (new Guid[] { addRangeResult.DataId }).ToList()
+                        addRangeResult.TruckModelQuestionRanges,
+                        null,
+                        0
                     );
                 }
 
@@ -502,7 +512,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 result.Message = "";
                 if(continueWithAnotherOperation)
                 {
-                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects((new Guid[] { Id }).ToList(), ProjectSheetIds, "CHANGE_STATUS");
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                        (new Guid[] { Id }).ToList(), 
+                        ProjectSheetIds, 
+                        "CHANGE_STATUS",
+                        new List<TruckModelQuestionRangeDTO>(), null, 0);
                 }
                 return Json(new
                 {
@@ -533,14 +547,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
-        //[HttpGet]
-        //[CustomAuthorize(Module = "QAQuestionManagement")]
-        //public ActionResult LoadGrid()
-        //{
-
-        //    return View("allModelRangeEdit");
-
-        //}
 
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]

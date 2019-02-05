@@ -21,5 +21,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public DateTime? srEndShiftTime { get; set; }
 
         public List<UserNotificationMatrixDTO> NotificationList { get; set; }
+
+        public List<TruckModelQuestionRangeDTO> TruckModelQuestionRanges { get; set; }
+        public int SequenceNumber { get; set; }
     }
 }

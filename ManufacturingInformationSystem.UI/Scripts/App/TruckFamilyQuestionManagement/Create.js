@@ -328,7 +328,7 @@ window.app.QuestionCreate = (function ($) {
                     case "ADD_NEW_QUESTION":
                         var createForm = $("#CreateQuestionForm");
                         fnSaveNewQuestion({
-                            model: fnGetFormModel(form),
+                            model: fnGetFormModel(createForm),
                             ProjectSheetIds: projectSheetIds
                         });
                         break;
@@ -720,6 +720,7 @@ window.app.QuestionCreate = (function ($) {
         },
 
         fnSaveNewQuestion = function (params) {
+            debugger;
             var entity = {
                 model: params.model,
                 ProjectSheetIds: params.ProjectSheetIds
