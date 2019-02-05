@@ -656,6 +656,8 @@ namespace Service.Pattern.Service
                 result = ValidateQualityModuleQuestion(entity, true);
                 TruckFamilyQualityModuleQuestionRange tfQuestion = new TruckFamilyQualityModuleQuestionRange();
 
+                var truckModelRanges = new List<TruckModelQuestionRangeDTO>();
+
                 if (result.Output)
                 {
                     var allData = _truckFamilyQualityModuleQuestionRangeRepository.GetAllQueryable().
@@ -689,11 +691,12 @@ namespace Service.Pattern.Service
     
                     //result.Output = _unitOfWork.Commit();
                     result.Output = true;
-                    result.TruckModelQuestionRanges.Add(new TruckModelQuestionRangeDTO
+                    truckModelRanges.Add(new TruckModelQuestionRangeDTO
                     {
                         TruckFamilyQualiytModuleQuestionRangeId = tfQuestion.Id,
                         TruckModelId = tfQuestion.TruckModelId.Value
                     });
+                    result.TruckModelQuestionRanges = truckModelRanges;
                     result.Message = "Question Range Successfully Added.";
                 }
 
@@ -844,6 +847,7 @@ namespace Service.Pattern.Service
                     this._unitOfWork.Commit();
                 }
                 ok.Output = true;
+                ok.SequenceNumber = truckFamilyQuestionManagement.SequenceNumber;
                 ok.Message = "Question status changed successfully.";
                 return ok;
             }
@@ -1026,7 +1030,7 @@ namespace Service.Pattern.Service
 
                     var ranges = this._truckFamilyQualityModuleQuestionRangeRepository
                         .TableAsNoTracking
-                        .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && x.IsActive);
+                        .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && x.IsActive).ToList();
 
                     // Checks if RangeId is required
                     if (truckFamilyQualityModuleQuestion.QuestionType.Name.Contains("Range"))
