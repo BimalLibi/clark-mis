@@ -186,7 +186,6 @@
     };
 
     var fnUpdateVueProps = function (model) {
-        debugger;
         if (!model.data.QuestionTypeId) {
             // When model.data is an array of questions
             var projectInfo = {
@@ -1544,7 +1543,6 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
-                                debugger;
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {

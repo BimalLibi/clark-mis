@@ -334,7 +334,7 @@ window.app.engineerProjectSheet = (function ($) {
             $(document).find('div .table-detail').html(response);
             if (page === "Support Files") fnGenerateBreadCrumbs(folderPath);
             if (getParameterByName("pageName") == "scan") {
-                if (page != undefined && page != "Home") {
+                if (page != undefined && page !== "Home" && page !== "Quality 1" && page !== "Quality 2") {
                     currentPage = 1;
                     $(".pagination-Popup").show();
                     totalArticles = $("#ModelCount").val();
