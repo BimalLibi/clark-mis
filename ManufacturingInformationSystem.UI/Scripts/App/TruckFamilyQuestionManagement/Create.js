@@ -696,7 +696,11 @@ window.app.QuestionCreate = (function ($) {
         fnShowProjectsInProduction = function (data, operation) {
             var projectListItem = "";
             for (var item in data) {
-                projectListItem += "<li data-project-id='" + data[item].Id + "'>" + data[item].ProjectNumber + "<input type='checkbox' /></li>";
+//                <label class="checkbox-wrap">137072
+//<input type="checkbox">
+//                        <span class="checkmark"></span>
+//</label>
+                projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
             }
             $("#projects-in-production").html('');
             $("#projects-in-production").append(projectListItem);
