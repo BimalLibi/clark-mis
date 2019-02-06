@@ -871,42 +871,23 @@
                                 v-on:focus="onFocus">
                             </textarea>
 
-<!-- <input type="file" accept="image/*" capture="camera" /> -->
-
                             <div :class="['add-comment-action-wrapper']">
                                 <button :class="['btn-cancel']"
                                     :disabled="iscommentdisabled"
                                     v-on:click="updateissuecomment">
                                     Save Comment
                                 </button>
-                            <button :class="['btn-camera']"
-                                v-on:click="showImage=!showImage">
-                               <i :class="['fa', 'fa-camera']">
-                                </i>
-                            </button>
+                                <button :class="['btn-camera']"
+                                    v-on:click="showImage=!showImage">
+                                   <i :class="['fa', 'fa-camera']">
+                                    </i>
+                                </button>
                             </div>
 
-                            
-
-<issue-images 
-    v-if="showImage" 
-    :question="question">
-</issue-images>
-
-<!--
-<div v-if="showImage">
-    <input type="file" accept="image/*" capture="camera" />
-    <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
-        <div v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
-            <img :src="item.imageUrl"/>
-            <p>{{ item.ImageUrl }}</p>
-        </div>
-    </div>
-</div>
--->
-
-
-                            
+                            <issue-images 
+                                v-if="showImage" 
+                                :question="question">
+                            </issue-images>
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
                                 :ininputdisabled='ininputdisabled' 
@@ -1459,65 +1440,42 @@
 
         Vue.component('issue-images', {
             template: `
-<div>
-    <div :class="['issue-images-list']">
-        <button v-on:click="loadcamera">+</button>
-        <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
-                <img :src="item.ImageUrl"/>
-        </div>
-    </div>
-    <div>
-        <video ref="video" id="video" width="640" height="480" autoplay></video>
-        <div>
-            <button id="snap" v-on:click="capture()">Capture</button>
-        </div>
-        <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
-</div>
-    
-    
-<!--
-    <ul v-if="issueimages.length">
-        <li v-for="c in issueimages">
-
-            <img v-bind:src="item.ImageUrl" height="50" />
-        </li>
-    </ul>
--->
-</div>
-`,
+                <div>
+                    <div :class="['issue-images-list']">
+                        <button v-on:click="loadcamera">+</button>
+                        <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
+                                <img :src="item.ImageUrl"/>
+                        </div>
+                    </div>
+                    <div v-show="showcamerawindow">
+                        <div v-show="!isimagecaptured">
+                                <video ref="video" id="video" width="640" height="480" autoplay></video>
+                                <div>
+                                    <button id="snap" :class="['btn-cancel']" v-on:click="capture()">Capture</button>
+                                </div>
+                        </div>
+                        <div v-show="isimagecaptured">
+                            <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
+                            <button id="snap" :class="['btn-cancel']" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
+                            <button id="snap" :class="['btn-cancel']" v-on:click="upload()">Save</button>
+                        </div>
+                    </div>
+                </div>
+            `,
             props: ['question'],
             data: function () {
                 return {
                     video: {},
                     canvas: {},
-                    issueimages: [],
-                    showcamerawindow: false
+                    base64Image:'',
+                    showcamerawindow: false,
+                    isimagecaptured: false
                 };
-            },
-            
-            mounted: function () {
-                //this.video = this.$refs.video;
-                //if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                //    //navigator.mediaDevices.getUserMedia({ video: true, audio: true })
-                //    //    .then(stream => {
-                //    //        this.video.src = window.URL.createObjectURL(stream);
-                //    //        this.video.play();
-                //    //});
-
-                //    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
-                //        .then(function (stream) {
-                //            this.video.srcObject = stream;
-                //        })
-                //        .catch(function (e) {
-                //            console.log(e.name + ": " + e.message);
-                //        });
-
-                //}
-            },
-            computed: function () {
             },
             methods: {
                 loadcamera: function () {
+                    this.showcamerawindow = !this.showcamerawindow;
+                    this.isimagecaptured = false;
                     this.video = this.$refs.video;
                     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                         navigator.mediaDevices.getUserMedia({
@@ -1531,12 +1489,14 @@
                     }
                 },
                 capture() {
+                    this.isimagecaptured = true; 
                     this.canvas = this.$refs.canvas;
-                    var context = this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
-
+                    this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
+                },
+                upload: function () {
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.question.Id,
-                        Base64String: canvas.toDataURL("image/png")
+                        Base64String: this.canvas.toDataURL("image/png")
                     };
 
                     var url = '/QualityModuleWorkflow/UploadIssueImage';
@@ -1553,8 +1513,6 @@
                             var message = 'Error Saving Answer';
                             swalAlert(message);
                         });
-
-                    this.issueimages.push(canvas.toDataURL("image/png"));
                 }
             }
         });
