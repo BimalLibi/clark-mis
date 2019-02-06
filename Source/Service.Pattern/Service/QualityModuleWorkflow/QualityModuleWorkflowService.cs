@@ -149,6 +149,24 @@ namespace Service.Pattern.Service
             }
         }
 
+        private void PopulateIssueImagesUrlForQuestions(Guid projectSheetQualityModuleId, List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails)
+        {
+            var projectSheetQualityModuleDetailIssueImages = this._qaIssueImagesRepository
+                .TableAsNoTracking
+                .Where(x => x.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id.Equals(projectSheetQualityModuleId));
+
+            foreach(var item in projectSheetQualityModuleDetails)
+            {
+                item.ProjectSheetQualityModuleQuestionIssueImagesDTOs = projectSheetQualityModuleDetailIssueImages
+                    .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(item.Id))
+                    .Select(q => new ProjectSheetQualityModuleQuestionIssueImagesDTO
+                    {
+                        Id = q.Id,
+                        ImageUrl = q.ImageUrl
+                    }).ToList();
+            }
+        }
+
         private bool HasQualityInspectionAnyIssue(List<ProjectSheetQualityModuleQuestionDTO> items)
         {
             return items.Any(x => x.HadIssue.HasValue && x.HadIssue.Value);
@@ -204,6 +222,7 @@ namespace Service.Pattern.Service
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
                 PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
+                this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
                 projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
 
                 return projectSheetQualityModuleDTO;

@@ -16,5 +16,6 @@ namespace Service.Pattern.Service
         bool IsFileSizeValid(int fileSize);
 
         SaveFileDTO SaveFile(string baseUrl, string saveFolderName, HttpPostedFileBase file);
+        SaveFileDTO SaveBase64Image(string baseUrl, string saveFolderName, string filename, byte[] imageBytes);
     }
 }

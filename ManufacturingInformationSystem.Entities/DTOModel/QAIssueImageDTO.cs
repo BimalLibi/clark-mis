@@ -10,6 +10,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     public class QAIssueImageDTO
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public string Base64String { get; set; }
         public HttpPostedFileBase ImageFile { get; set; }
     }
 }

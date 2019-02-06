@@ -73,6 +73,29 @@ namespace Service.Pattern
             };
         }
 
+        public SaveFileDTO SaveBase64Image(string baseUrl, string saveFolderName, string filename, byte[] imageBytes)
+        {
+            var relativePath = this.getRelativepath(baseUrl, saveFolderName, filename);
+
+            var targetFolderPath = this.getPhysicalPath(baseUrl, saveFolderName);
+
+            this.CreateDirectory(targetFolderPath);
+
+            var targetFileName = string.Empty;
+            targetFileName = Path.Combine(targetFolderPath, filename);
+
+            this.DeleteFile(targetFileName);
+
+            File.WriteAllBytes(targetFileName, imageBytes);
+
+            return new SaveFileDTO
+            {
+                Success = true,
+                Message = "File Uploaded Successfully",
+                UploadPath = relativePath
+            };
+        }
+
         #region Private Methods
         /// <summary>
         /// Create Directory if not present

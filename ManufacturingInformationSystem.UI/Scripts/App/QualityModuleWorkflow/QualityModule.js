@@ -879,7 +879,33 @@
                                     v-on:click="updateissuecomment">
                                     Save Comment
                                 </button>
+                            <button :class="['btn-camera']"
+                                v-on:click="showImage=!showImage">
+                               <i :class="['fa', 'fa-camera']">
+                                </i>
+                            </button>
                             </div>
+
+                            
+
+<issue-images 
+    v-if="showImage" 
+    :question="question">
+</issue-images>
+
+<!--
+<div v-if="showImage">
+    <input type="file" accept="image/*" capture="camera" />
+    <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
+        <div v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
+            <img :src="item.imageUrl"/>
+            <p>{{ item.ImageUrl }}</p>
+        </div>
+    </div>
+</div>
+-->
+
+
                             
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
@@ -908,7 +934,7 @@
                                 <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
                             </div>
 
-                            <p>Repair Status</p>
+                            <h2 :class="['repair-inspector-label']">Repair Status</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch" >
                                     <input type="checkbox" 
@@ -930,7 +956,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                             </div>
 
-                            <p>QA Inspector Verify</p>
+                            <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch">
                                     <input type="checkbox" 
@@ -962,6 +988,7 @@
                     enteredvalue: this.question.EnteredValue,
                     comment: this.question.Comment,
                     showmodal: false,
+                    showImage: false,
                     iscommentrequired: false,
                     ispicklistrequired: false
                 };
@@ -1430,6 +1457,108 @@
             }
         });
 
+        Vue.component('issue-images', {
+            template: `
+<div>
+    <div :class="['issue-images-list']">
+        <button v-on:click="loadcamera">+</button>
+        <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
+                <img :src="item.ImageUrl"/>
+        </div>
+    </div>
+    <div>
+        <video ref="video" id="video" width="640" height="480" autoplay></video>
+        <div>
+            <button id="snap" v-on:click="capture()">Snap Photo</button>
+        </div>
+        <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
+</div>
+    
+    
+<!--
+    <ul v-if="issueimages.length">
+        <li v-for="c in issueimages">
+
+            <img v-bind:src="item.ImageUrl" height="50" />
+        </li>
+    </ul>
+-->
+</div>
+`,
+            props: ['question'],
+            data: function () {
+                return {
+                    video: {},
+                    canvas: {},
+                    issueimages: [],
+                    showcamerawindow: false
+                };
+            },
+            
+            mounted: function () {
+                //this.video = this.$refs.video;
+                //if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                //    //navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+                //    //    .then(stream => {
+                //    //        this.video.src = window.URL.createObjectURL(stream);
+                //    //        this.video.play();
+                //    //});
+
+                //    navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                //        .then(function (stream) {
+                //            this.video.srcObject = stream;
+                //        })
+                //        .catch(function (e) {
+                //            console.log(e.name + ": " + e.message);
+                //        });
+
+                //}
+            },
+            computed: function () {
+            },
+            methods: {
+                loadcamera: function () {
+                    this.video = this.$refs.video;
+                    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                        navigator.mediaDevices.getUserMedia({
+                            video: true,
+                            audio: false
+                        }).then(function (stream) {
+                            this.video.srcObject = stream;
+                        }).catch(function(e) {
+                            console.log(e.name + ": " + e.message);
+                        });
+                    }
+                },
+                capture() {
+                    this.canvas = this.$refs.canvas;
+                    var context = this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
+
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.question.Id,
+                        Base64String: canvas.toDataURL("image/png")
+                    };
+
+                    var url = '/QualityModuleWorkflow/UploadIssueImage';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Saving Answer';
+                            swalAlert(message);
+                        });
+
+                    this.issueimages.push(canvas.toDataURL("image/png"));
+                }
+            }
+        });
+
         // Skipped Questions Components
         Vue.component('skipped-questions', {
             props: ['isuserloggedin', 'question', 'user'],
@@ -1488,7 +1617,7 @@
                                 <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
                             </div>
 
-                            <p>Repair Status</p>
+                            <h2 :class="['repair-inspector-label']">Repair Status</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch" >
                                     <input type="checkbox" 
@@ -1508,7 +1637,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                             </div>
 
-                            <p>QA Inspector Verify</p>
+                            <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch">
                                     <input type="checkbox" 

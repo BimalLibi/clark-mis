@@ -4033,7 +4033,7 @@ textarea.form-styled,
 .adjustment-btn-cancel {
     border: none;
     color: #fff;
-    padding: 12px 16px;
+    padding: 10px 16px;
     margin: 15px 10px 0 0;
     outline: none;
     box-shadow: none;
@@ -4327,9 +4327,7 @@ button.swal2-cancel {
     border-radius: 5px;
     min-height: 35px;
     width: 71px;
-    margin-left: calc(100% - 71px);
-    margin-top: 5px;
-    /*margin-left: 5px;*/
+   display: inline-block;
 }
 .grid-body {
   margin-top: 30px;
@@ -4366,7 +4364,7 @@ button.swal2-cancel {
     text-align: center;
     background-color: transparent;
     cursor: pointer;
-    margin-right: 10px;
+    margin-right: 20px;
 }
 .grid-body .btn span {
   padding: 6px 12px;
@@ -4415,7 +4413,7 @@ button.swal2-cancel {
 }
 .pick-wrap h3 {
     width: 100%;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
     font-weight: bold;
 }
     .pick-wrap .btn {
@@ -4441,7 +4439,7 @@ button.swal2-cancel {
         -webkit-box-shadow: inset 0px 1px 0px 0px #ffffff;
         box-shadow: 0px 3px 1px 0px rgba(0, 0, 0, 0.15);
         min-width: 100px;
-        margin: 0 10px 10px 0;
+        margin: 0 15px 15px 0;
     }
 .pick-wrap .btn.selected {
     background: linear-gradient( to bottom, rgb(89, 175, 241) 0%, rgb(35, 83, 119) 100% );
@@ -4512,6 +4510,7 @@ button.swal2-cancel {
 .form-btn-wrap .btn-grey {
   background-color: #cfcfcf;
   width: 70px;
+  margin-right: 0px;
 }
 .form-btn-wrap .btn-prev img {
     transform: rotate(180deg);
@@ -4554,15 +4553,15 @@ nav.tab-nav a:last-child {
     margin-bottom: 15px;
 }
 .question-title-wrap {
-    margin-bottom: 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
+    padding: 8px;
 }
 .question-title {
   font-weight: 600;
-  font-size: 20px;
+  font-size: 17px;
 }
 .question-title-wrap>div {
     margin-left: auto;
@@ -4604,20 +4603,60 @@ nav.tab-nav a:last-child {
     padding: 4px;
 }
 
-.add-comment-action-wrapper {
-    display: flex;
-    justify-content: flex-end;
+.repair-inspector-label {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
 
+.add-comment-action-wrapper {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+.add-comment-action-wrapper .btn-camera{
+    background-color: transparent;
+    border: none;
+}
+.add-comment-action-wrapper .btn-camera i{
+    font-size: 25px;
+}
 .add-comment-action-wrapper .btn-cancel {
     margin: 0px;
 }
-
-
-.flex-badge {
+.issue-images-list{
     display: flex;
     align-items: center;
+    margin: 20px 0;
 }
+.issue-images-list>button{
+    height: 25px;
+    width:25px;
+    border-radius: 50%;
+    background-color: red;
+    color:#fff;
+    border: none;
+    font-size: 22px;
+
+
+}
+    .issue-images-list > *{
+        margin-right:20px;
+    }
+    .issue-images-list > div {
+        width: 150px;
+    }
+    .issue-images-list img{
+        width: 100%;
+    }
+    .issue-images-list p{
+        display: none;
+    }
+
+    .flex-badge {
+        display: flex;
+        align-items: center;
+    }
 
 .flex-badge > div:not(:last-child) {
     margin-right: 5px;
@@ -4710,7 +4749,8 @@ nav.tab-nav a:last-child {
   background-color: #3db82f;
 }
 .label-blue {
-  background-color: #3171c4;
+    background-color: #3171c4;
+    margin-right: 10px;
 }
 .switch {
   position: relative;

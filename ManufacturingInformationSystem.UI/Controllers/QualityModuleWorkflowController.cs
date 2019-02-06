@@ -8,6 +8,7 @@ using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -558,61 +559,58 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                if (model.ImageFile != null && model.ImageFile.ContentLength > 0)
+                var file = HttpContext.Request.Files;
+
+                if (string.IsNullOrEmpty(model.Base64String))
                 {
-                    var fileSize = model.ImageFile.ContentLength;
-                    var fileExtension = Path.GetExtension(model.ImageFile.FileName).ToLower();
-
-                    // Check if the Image is Valid
-                    if (this._fileService.IsImageFileValid(fileExtension))
+                    return Json(new
                     {
-                        // Check if the Image is within MaxfileSize
-                        if(this._fileService.IsFileSizeValid(fileSize))
+                        success = false,
+                        message = "No Image File"
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                var imageData = model.Base64String.Substring(22);  // remove data:image/png;base64,
+
+                byte[] imageBytes = Convert.FromBase64String(imageData);
+
+                Image image;
+                using (MemoryStream ms = new MemoryStream(imageBytes))
+                {
+                    image = Image.FromStream(ms);
+                }
+
+                var filename = Guid.NewGuid().ToString().Substring(0, 10) + ".jpg";
+
+                //Check if the Image is within MaxfileSize
+                if (this._fileService.IsFileSizeValid(imageBytes.Length))
+                {
+                    // Base URl to Upload IssueImages
+                    var baseUrl = ConfigurationManager.AppSettings["IssueImageUploadPath"];
+
+                    // Set the ProjectSheetQualityModuleDetailId as FolderName to upload images
+                    var fileUploadFolder = model.ProjectSheetQualityModuleDetailId;
+
+
+                    var fileUploadResult = this._fileService.SaveBase64Image(baseUrl, fileUploadFolder.ToString(),filename, imageBytes);
+
+                    // Save url and ProjectSheetQualityModuleDetailId to QAIssuesImage Table
+                    var result = this._qualityModuleWorkflowService.RecordIssueImage(model.ProjectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+
+                    if (result)
+                    {
+                        return Json(new
                         {
-                            // Base URl to Upload IssueImages
-                            var baseUrl = ConfigurationManager.AppSettings["IssueImageUploadPath"];
-                            
-                            // Set the ProjectSheetQualityModuleDetailId as FolderName to upload images
-                            var fileUploadFolder = model.ProjectSheetQualityModuleDetailId;
-
-
-                            var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), model.ImageFile);
-
-                            // Save url and ProjectSheetQualityModuleDetailId to QAIssuesImage Table
-                            var result = this._qualityModuleWorkflowService.RecordIssueImage(model.ProjectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
-
-                            if(result)
-                            {
-                                return Json(new
-                                {
-                                    success = true,
-                                    message = "Image Uploaded Successfully"
-                                }, JsonRequestBehavior.AllowGet);
-                            }
-                            else
-                            {
-                                return Json(new
-                                {
-                                    success = false,
-                                    message = "Failed to Upload Image"
-                                }, JsonRequestBehavior.AllowGet);
-                            }
-                        }
-                        else
-                        {
-                            return Json(new
-                            {
-                                Success = false,
-                                Message = "Invalid File Size"
-                            }, JsonRequestBehavior.AllowGet);
-                        }
+                            success = true,
+                            message = "Image Uploaded Successfully"
+                        }, JsonRequestBehavior.AllowGet);
                     }
                     else
                     {
                         return Json(new
                         {
-                            Success = false,
-                            Message = "Invalid File Extension"
+                            success = false,
+                            message = "Failed to Upload Image"
                         }, JsonRequestBehavior.AllowGet);
                     }
                 }
@@ -620,10 +618,78 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new
                     {
-                        success = true,
-                        message = "No file Found"
+                        Success = false,
+                        Message = "Invalid File Size"
                     }, JsonRequestBehavior.AllowGet);
                 }
+
+
+                //if (model.ImageFile != null && model.ImageFile.ContentLength > 0)
+                //{
+                //    var fileSize = model.ImageFile.ContentLength;
+                //    var fileExtension = Path.GetExtension(model.ImageFile.FileName).ToLower();
+
+                //    // Check if the Image is Valid
+                //    if (this._fileService.IsImageFileValid(fileExtension))
+                //    {
+                //        // Check if the Image is within MaxfileSize
+                //        if(this._fileService.IsFileSizeValid(fileSize))
+                //        {
+                //            // Base URl to Upload IssueImages
+                //            var baseUrl = ConfigurationManager.AppSettings["IssueImageUploadPath"];
+
+                //            // Set the ProjectSheetQualityModuleDetailId as FolderName to upload images
+                //            var fileUploadFolder = model.ProjectSheetQualityModuleDetailId;
+
+
+                //            var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), model.ImageFile);
+
+                //            // Save url and ProjectSheetQualityModuleDetailId to QAIssuesImage Table
+                //            var result = this._qualityModuleWorkflowService.RecordIssueImage(model.ProjectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+
+                //            if(result)
+                //            {
+                //                return Json(new
+                //                {
+                //                    success = true,
+                //                    message = "Image Uploaded Successfully"
+                //                }, JsonRequestBehavior.AllowGet);
+                //            }
+                //            else
+                //            {
+                //                return Json(new
+                //                {
+                //                    success = false,
+                //                    message = "Failed to Upload Image"
+                //                }, JsonRequestBehavior.AllowGet);
+                //            }
+                //        }
+                //        else
+                //        {
+                //            return Json(new
+                //            {
+                //                Success = false,
+                //                Message = "Invalid File Size"
+                //            }, JsonRequestBehavior.AllowGet);
+                //        }
+                //    }
+                //    else
+                //    {
+                //        return Json(new
+                //        {
+                //            Success = false,
+                //            Message = "Invalid File Extension"
+                //        }, JsonRequestBehavior.AllowGet);
+                //    }
+                //}
+                //else
+                //{
+                //    return Json(new
+                //    {
+                //        success = true,
+                //        message = "No file Found"
+                //    }, JsonRequestBehavior.AllowGet);
+                //}
 
             }
             catch (Exception ex)
