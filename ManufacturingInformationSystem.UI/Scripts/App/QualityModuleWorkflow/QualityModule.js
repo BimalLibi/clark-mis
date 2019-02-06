@@ -1371,36 +1371,36 @@
         Vue.component('adjustment-root-cause-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid', 'comment', 'adjustmentrootcauses'],
             template: `
-                    <transition name="modal">
-                        <div class="modal-mask" v-show="show">
-                            <div class="modal-container content-modal">
-                                <div class="issue-modal-header">
-                                    <h3 class="text-center label-border form-label"">Adjustment Root Cause</h3>
-                                </div>
-                                <div class="issue-modal-body">
-                                    <div class="pick-wrap">
-                                        <button v-for="item in adjustmentrootcauses" class="btn" 
-                                            :key="item.Id" 
-                                            :value="item.Id"
-                                            :class="{'selected': (item.Id === selectedcauseid)}"
-                                            v-on:click="onAdjustmentRootCauseSelect">
+                <transition name="modal">
+                    <div class="modal-mask" v-show="show">
+                        <div class="modal-container content-modal">
+                            <div class="issue-modal-header">
+                                <h3 class="text-center label-border form-label"">Adjustment Root Cause</h3>
+                            </div>
+                            <div class="issue-modal-body">
+                                <div class="pick-wrap">
+                                    <button v-for="item in adjustmentrootcauses" class="btn" 
+                                        :key="item.Id" 
+                                        :value="item.Id"
+                                        :class="{'selected': (item.Id === selectedcauseid)}"
+                                        v-on:click="onAdjustmentRootCauseSelect">
         
-                                            {{ item.Name }}
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button class="modal-default-button adjustment-btn-confirm" v-on:click="fixIssue()">
-                                        OK
-                                    </button>
-                                    <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
-                                        Cancel
+                                        {{ item.Name }}
                                     </button>
                                 </div>
                             </div>
+                            <div class="modal-footer">
+                                <button class="modal-default-button adjustment-btn-confirm" v-on:click="fixIssue()">
+                                    OK
+                                </button>
+                                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
+                                    Cancel
+                                </button>
+                            </div>
                         </div>
-                    </transition>
-                `,
+                    </div>
+                </transition>
+            `,
             data: function () {
                 return {
                     selectedcauseid: ''
@@ -1448,7 +1448,10 @@
                         <button :disabled="!isuserloggedin" v-on:click="loadcamera">+</button>
                         <div 
                             v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  
-                            v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
+                            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
+                            v-on:click="onimageclick(i)"
+                            :key="item.ImageUrl"
+                        >
                                 <img :src="item.ImageUrl"/>
                         </div>
                     </div>
@@ -1465,6 +1468,9 @@
                             <button id="snap" :class="['btn-cancel']" :disabled="!isuserloggedin" v-on:click="upload()">Save</button>
                         </div>
                     </div>
+
+                    <issue-images-slideshow :images="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs" :index="index" v-on:close="index = null"></issue-images-slideshow>
+                
                 </div>
             `,
             props: ['isuserloggedin','question'],
@@ -1474,10 +1480,14 @@
                     canvas: {},
                     base64Image:'',
                     showcamerawindow: false,
-                    isimagecaptured: false
+                    isimagecaptured: false,
+                    index: null
                 };
             },
             methods: {
+                onimageclick: function (i) {
+                    this.index = i;
+                },
                 loadcamera: function () {
                     this.showcamerawindow = !this.showcamerawindow;
                     this.isimagecaptured = false;
@@ -1522,6 +1532,75 @@
                 }
             }
         });
+
+        Vue.component('issue-images-slideshow', {
+            props: ['index', 'images'],
+            template: `
+                <transition name="modal">
+                    <div class="modal-mask" v-if="imgIndex !== null">
+                        <div class="modal-container content-modal">
+                            <button class="vgs__close" @click="close">&times;</button>
+
+                            <button class="issue_image_prev" v-if="isMultiple" @click.stop="onPrev">&lsaquo;</button>
+
+                            <div class="issue-image-gallery-container">
+                                <div 
+                                    v-if="images.length"
+                                    v-for="(item, i) in images"
+                                    :key="item.ImageUrl"
+                                    v-if="imgIndex === i">
+                                    <img :src="item.ImageUrl" />
+                                </div>
+                            </div>
+
+                            <button class="issue_image_next" v-if="isMultiple" @click.stop="onNext">&lsaquo;</button>
+                        </div>
+
+                    </div>
+                </transition>
+            `,
+            data: function () {
+                return {
+                    imgIndex: this.index
+                };
+            },
+            computed: {
+                isMultiple: function () {
+                    return this.images.length;
+                }
+            },
+            watch: {
+                index: function (val) {
+                    this.imgIndex = val;
+                }
+            },
+            methods: {
+                close: function () {
+                    this.imgIndex = null;
+                    this.$emit("close");
+                },
+                onPrev() {
+                    if (this.imgIndex === null) return;
+                    if (this.imgIndex > 0) {
+                        this.imgIndex--;
+                    } else {
+                        this.imgIndex = this.images.length - 1;
+                    }
+                    //this.updateThumbails();
+                },
+                onNext() {
+                    if (this.imgIndex === null) return;
+                    if (this.imgIndex < this.images.length - 1) {
+                        this.imgIndex++;
+                    } else {
+                        this.imgIndex = 0;
+                    }
+                    //this.updateThumbails();
+                }
+            }
+        });
+
+
 
         // Skipped Questions Components
         Vue.component('skipped-questions', {
