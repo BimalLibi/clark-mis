@@ -877,7 +877,9 @@
                                     v-on:click="updateissuecomment">
                                     Save Comment
                                 </button>
+
                                 <button :class="['btn-camera']"
+                                    :disabled='!isuserloggedin'
                                     v-on:click="showImage=!showImage">
                                    <i :class="['fa', 'fa-camera']">
                                     </i>
@@ -886,6 +888,7 @@
 
                             <issue-images 
                                 v-if="showImage" 
+                                :isuserloggedin="isuserloggedin"
                                 :question="question">
                             </issue-images>
 
@@ -1442,8 +1445,10 @@
             template: `
                 <div>
                     <div :class="['issue-images-list']">
-                        <button v-on:click="loadcamera">+</button>
-                        <div v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
+                        <button :disabled="!isuserloggedin" v-on:click="loadcamera">+</button>
+                        <div 
+                            v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  
+                            v-for="item in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs">
                                 <img :src="item.ImageUrl"/>
                         </div>
                     </div>
@@ -1451,18 +1456,18 @@
                         <div v-show="!isimagecaptured">
                                 <video ref="video" id="video" width="640" height="480" autoplay></video>
                                 <div>
-                                    <button id="snap" :class="['btn-cancel']" v-on:click="capture()">Capture</button>
+                                    <button id="snap" :class="['btn-cancel']" :disabled="!isuserloggedin" v-on:click="capture()">Capture</button>
                                 </div>
                         </div>
                         <div v-show="isimagecaptured">
                             <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
-                            <button id="snap" :class="['btn-cancel']" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
-                            <button id="snap" :class="['btn-cancel']" v-on:click="upload()">Save</button>
+                            <button id="snap" :class="['btn-cancel']" :disabled="!isuserloggedin" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
+                            <button id="snap" :class="['btn-cancel']" :disabled="!isuserloggedin" v-on:click="upload()">Save</button>
                         </div>
                     </div>
                 </div>
             `,
-            props: ['question'],
+            props: ['isuserloggedin','question'],
             data: function () {
                 return {
                     video: {},
@@ -1494,14 +1499,15 @@
                     this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
                 },
                 upload: function () {
+                    this.isimagecaptured = false; 
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.question.Id,
                         Base64String: this.canvas.toDataURL("image/png")
                     };
-
                     var url = '/QualityModuleWorkflow/UploadIssueImage';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
+                            
                             if (res.success) {
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
