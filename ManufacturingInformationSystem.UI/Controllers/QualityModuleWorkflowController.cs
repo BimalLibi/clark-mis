@@ -602,7 +602,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         return Json(new
                         {
                             success = true,
-                            message = "Image Uploaded Successfully"
+                            message = "Image Uploaded Successfully",
+                            data = this._qualityModuleWorkflowService.GetQuestion(model.ProjectSheetQualityModuleDetailId)
                         }, JsonRequestBehavior.AllowGet);
                     }
                     else

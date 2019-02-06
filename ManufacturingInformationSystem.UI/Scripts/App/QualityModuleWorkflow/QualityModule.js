@@ -186,6 +186,7 @@
     };
 
     var fnUpdateVueProps = function (model) {
+        debugger;
         if (!model.data.QuestionTypeId) {
             // When model.data is an array of questions
             var projectInfo = {
@@ -1469,7 +1470,7 @@
     <div>
         <video ref="video" id="video" width="640" height="480" autoplay></video>
         <div>
-            <button id="snap" v-on:click="capture()">Snap Photo</button>
+            <button id="snap" v-on:click="capture()">Capture</button>
         </div>
         <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
 </div>
@@ -1543,6 +1544,7 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                debugger;
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {

@@ -4614,10 +4614,11 @@ nav.tab-nav a:last-child {
     display: flex;
     justify-content: space-between;
 }
-.add-comment-action-wrapper .btn-camera{
-    background-color: transparent;
-    border: none;
-}
+    .add-comment-action-wrapper .btn-camera {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+    }
 .add-comment-action-wrapper .btn-camera i{
     font-size: 25px;
 }
@@ -4637,7 +4638,7 @@ nav.tab-nav a:last-child {
     color:#fff;
     border: none;
     font-size: 22px;
-
+    cursor: pointer;
 
 }
     .issue-images-list > *{
