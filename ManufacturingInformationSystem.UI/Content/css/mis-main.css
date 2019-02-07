@@ -1552,7 +1552,7 @@ right: 90px;
   border: medium none;
   color: rgb(255, 255, 255);
   font-family: "Rajdhani";
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   text-shadow: 4.95px 4.95px 4px rgba(0, 0, 0, 0.25);
   text-transform: uppercase;
@@ -4235,8 +4235,6 @@ button.swal2-cancel {
 }
 
 .count {
-    height: 30px;
-    width: 30px;
     display: inline-flex;
     background-color: #d40b27;
     color: #fff;
@@ -4245,6 +4243,8 @@ button.swal2-cancel {
     margin-left: 5px;
     border-radius: 50%;
     font-size: 14px;
+    height: 20px;
+    width: 20px;
 }
 
 .count.skipped-question-count {
@@ -4529,13 +4529,14 @@ nav.tab-nav {
     display: flex;
     justify-content: center;
 }
-nav.tab-nav a {
-    background-color: #fff;
-    display: inline-block;
-    padding: 12px 15px;
-    color: #313131;
-    font-weight: 600;
-}
+    nav.tab-nav a {
+        background-color: #fff;
+        display: inline-block;
+        color: #313131;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 10px;
+    }
 nav.tab-nav a:hover {
     color: #3171c4;
 }
@@ -4562,8 +4563,9 @@ nav.tab-nav a:last-child {
     padding: 8px;
 }
 .question-title {
-  font-weight: 600;
-  font-size: 17px;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.3;
 }
 /*
 .question-title-wrap>div {
@@ -4682,7 +4684,7 @@ button.issue-img-add {
     opacity: 0.5;
 }
 .content-left {
-  width: calc(100% - 270px);
+  width: calc(100% - 240px);
 }
 .content-left textarea.form-control {
   display: block;
@@ -4698,8 +4700,11 @@ button.issue-img-add {
     align-items: center;
     justify-content: space-between;
 }
-    .user-detail-left label, .user-detail-right label{
-        font-size:16px;
+    .user-detail-left{
+        margin-bottom:10px;
+    }
+    .user-detail-left label, .user-detail-right label {
+        font-size: 16px;
     }
     .user-detail-left span, .user-detail-right span {
         margin: 0 5px 0 7px;
@@ -4716,8 +4721,8 @@ button.issue-img-add {
 .user-detail-left span:before, .user-detail-right span:before {
     content: '';
     position: absolute;
-    height: 24px;
-    width: 24px;
+    height: 20px;
+    width: 20px;
     border-radius: 50%;
     background-color: #5cc554;
     top: 0;
@@ -4728,7 +4733,7 @@ button.issue-img-add {
   width: 78px;
 }
 .content-right {
-  width: 250px;
+  width: 220px;
 }
 
 .content-right p{
