@@ -345,57 +345,118 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult ApplyNewQuestionInProjects(Guid Id, List<Guid> ProjectSheetIds)
+        {
+            try
+            {
+                var result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                       (new Guid[] { Id }).ToList(),
+                       ProjectSheetIds,
+                       "ADD_NEW_QUESTION",
+                       new List<TruckModelQuestionRangeDTO>(), null, 0);
+
+                return Json(new
+                {
+                    success = result.Output,
+                    message = result.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch(Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+           
+        }
+
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult Save(QuestionDTO model, List<Guid> ProjectSheetIds)
+        public JsonResult Save(QuestionDTO model)
         {
             var result = new ValidationDTO();
             try
             {
                 if (model.Id == Guid.Empty)
                 {
-                    //result = _truckFamilyQuestionManagementService.Create(model);
-
-                    if (ProjectSheetIds == null)
-                    {
-                        ProjectSheetIds = new List<Guid>();
-                    }
-                    var continueWithAnotherOperation = ProjectSheetIds.Any();
-                    var saveResult = _truckFamilyQuestionManagementService.Create(model, continueWithAnotherOperation);
-
-                    result = new ValidationDTO();
-                    result.Output = true;
-                    result.Message = "";
-                    
-                    if (continueWithAnotherOperation)
-                    {
-                        result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
-                            (new Guid[] { saveResult.DataId }).ToList(), 
-                            ProjectSheetIds, 
-                            "ADD_NEW_QUESTION",
-                            saveResult.TruckModelQuestionRanges,
-                            model.TruckFamilyQualityModuleQuestionSetId,
-                            saveResult.SequenceNumber
-                        );
-                    }
-
-                    return Json(new
-                    {
-                        success = result.Output && saveResult.Output,
-                        message = (saveResult.Output ? saveResult.Message : "") + "\n" + result.Message
-                    }, JsonRequestBehavior.AllowGet);
+                    result = _truckFamilyQuestionManagementService.Create(model);
                 }
                 else
                 {
                     result = _truckFamilyQuestionManagementService.Edit(model);
                 }
-                return Json(new { success = result.Output, message = result.Message, id = result.DataId }, JsonRequestBehavior.AllowGet);
+                return Json(new
+                {
+                    success = result.Output,
+                    message = result.Message,
+                    id = result.DataId,
+                    mode = result.AdditionalMessage,
+                    questionIsActive = model.QuestionIsActive
+                }, JsonRequestBehavior.AllowGet);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
+
+        /// <summary>
+        /// Save and Apply the question to Projects in production at once
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="ProjectSheetIds"></param>
+        /// <returns></returns>
+        //public JsonResult Save(QuestionDTO model, List<Guid> ProjectSheetIds)
+        //{
+        //    var result = new ValidationDTO();
+        //    try
+        //    {
+        //        if (model.Id == Guid.Empty)
+        //        {
+        //            //result = _truckFamilyQuestionManagementService.Create(model);
+
+        //            if (ProjectSheetIds == null)
+        //            {
+        //                ProjectSheetIds = new List<Guid>();
+        //            }
+        //            var continueWithAnotherOperation = ProjectSheetIds.Any();
+        //            var saveResult = _truckFamilyQuestionManagementService.Create(model, continueWithAnotherOperation);
+
+        //            result = new ValidationDTO();
+        //            result.Output = true;
+        //            result.Message = "";
+                    
+        //            if (continueWithAnotherOperation)
+        //            {
+        //                result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+        //                    (new Guid[] { saveResult.DataId }).ToList(), 
+        //                    ProjectSheetIds, 
+        //                    "ADD_NEW_QUESTION",
+        //                    saveResult.TruckModelQuestionRanges,
+        //                    model.TruckFamilyQualityModuleQuestionSetId,
+        //                    saveResult.SequenceNumber
+        //                );
+        //            }
+
+        //            return Json(new
+        //            {
+        //                success = result.Output && saveResult.Output,
+        //                message = (saveResult.Output ? saveResult.Message : "") + "\n" + result.Message
+        //            }, JsonRequestBehavior.AllowGet);
+        //        }
+        //        else
+        //        {
+        //            result = _truckFamilyQuestionManagementService.Edit(model);
+        //        }
+        //        return Json(new { success = result.Output, message = result.Message, id = result.DataId }, JsonRequestBehavior.AllowGet);
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+        //    }
+        //}
 
         
        [HttpPost]

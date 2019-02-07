@@ -327,10 +327,18 @@ window.app.QuestionCreate = (function ($) {
 
                     case "ADD_NEW_QUESTION":
                         var createForm = $("#CreateQuestionForm");
-                        fnSaveNewQuestion({
-                            model: fnGetFormModel(createForm),
-                            ProjectSheetIds: projectSheetIds
-                        });
+                        var questionId = $("#projects-in-production").attr('new-question-id')
+                        if (projectSheetIds.length) {
+                            fnApplyNewQuestionToProjectsToProduction({
+                                Id: questionId,
+                                ProjectSheetIds: projectSheetIds
+                            });
+                        }
+
+                        //fnSaveNewQuestion({
+                        //    model: fnGetFormModel(createForm),
+                        //    ProjectSheetIds: projectSheetIds
+                        //});
                         break;
                 }
             });
@@ -693,13 +701,17 @@ window.app.QuestionCreate = (function ($) {
             return defer.promise();
         },
 
-        fnShowProjectsInProduction = function (data, operation) {
+        fnShowProjectsInProduction = function (data, operation, questionId='') {
             var projectListItem = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
             for (var item in data) {
                 projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
             }
             $("#projects-in-production").html('');
             $("#projects-in-production").append(projectListItem);
+
+            if (questionId) {
+                $("#projects-in-production").attr('new-question-id', questionId);
+            }
 
             projectInProductionModal.data("operation", operation);
             projectInProductionModal.modal({ backdrop: 'static' });
@@ -719,23 +731,54 @@ window.app.QuestionCreate = (function ($) {
             return paramObj;
         },
 
-        fnSaveNewQuestion = function (params) {
-            var entity = {
-                model: params.model,
-                ProjectSheetIds: params.ProjectSheetIds
-            };
+        //fnSaveNewQuestion = function (params) {
+        //    var entity = {
+        //        model: params.model,
+        //        ProjectSheetIds: params.ProjectSheetIds
+        //    };
+        //    $.ajax({
+        //        type: 'POST',
+        //        url: '/TruckFamilyQuestionManagement/Save',
+        //        contentType: "application/json; charset=utf-8",
+        //        dataType: "json",
+        //        data: JSON.stringify(entity)
+        //    }).done(function (response) {
+        //        message = response.message;
+
+        //        if (response.success) {
+        //            projectInProductionModal.modal('hide');
+        //            lastQuestionId = response.id;
+        //            notification(message, "success");
+        //        } else {
+        //            if (message.toLowerCase().indexOf("error") !== -1) {
+        //                notification(message, "error");
+        //            } else {
+        //                $('#loadingDiv').hide();
+        //                notification(message, "warning");
+        //            }
+        //        }
+        //    }).fail(function (err) {
+        //        var message = "Error occurred. Query cannot be processed.";
+        //        errorBox(message);
+        //        return false;
+        //    });
+        //},
+
+        fnApplyNewQuestionToProjectsToProduction = function (params) {
+            jQuery.ajaxSettings.traditional = false;
             $.ajax({
                 type: 'POST',
-                url: '/TruckFamilyQuestionManagement/Save',
+                url: '/TruckFamilyQuestionManagement/ApplyNewQuestionInProjects',
                 contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                data: JSON.stringify(entity)
+                data: JSON.stringify({
+                    Id: params.Id,
+                    ProjectSheetIds: params.ProjectSheetIds
+                }),
+                dataType: "json"
             }).done(function (response) {
                 message = response.message;
-
                 if (response.success) {
                     projectInProductionModal.modal('hide');
-                    lastQuestionId = response.id;
                     notification(message, "success");
                 } else {
                     if (message.toLowerCase().indexOf("error") !== -1) {
@@ -752,9 +795,28 @@ window.app.QuestionCreate = (function ($) {
             });
         },
 
+        fnSaveQuestion = function (formValue) {
+            var defer = $.Deferred();
+
+            $.ajax({
+                url: '/TruckFamilyQuestionManagement/Save',
+                type: 'POST',
+                data: formValue
+            }).done(function (response) {
+                defer.resolve(response);
+            }).fail(function (err) {
+                defer.reject(err);
+            });
+
+            return defer.promise();
+        },
+
         fnSave = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
+
+            var questionIds = [];
+           
 
             var form = $("#CreateQuestionForm");
             if (!form.valid()) {
@@ -773,33 +835,77 @@ window.app.QuestionCreate = (function ($) {
             }
 
             var truckFamilyName = $('.truck-family-name').text();
-            $.when(fnGetProjectsInProduction([], truckFamilyName))
+
+            $.when(fnSaveQuestion(form.serialize()))
                 .done(function (response) {
-                    message = response.message;
-                    if (response) {
-                        if (response.success) {
-                            if (response.data.length === 0) {
-                                fnSaveNewQuestion({
-                                    model: fnGetFormModel(form),
-                                    ProjectSheetIds: []
+                    if (response.success) {
+                        if (response.mode === "Create Mode" && response.questionIsActive) {
+                            questionIds.push({
+                                QuestionId: response.id
+                            });
+                            $.when(fnGetProjectsInProduction([], truckFamilyName))
+                                .done(function (response) {
+                                    message = response.message;
+                                    if (response.success) {
+                                        if (response.data.length) {
+                                            fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION", questionIds[0].QuestionId);
+                                        }
+                                    } else {
+                                        if (message.toLowerCase().indexOf("error") !== -1) {
+                                            errorBox(message);
+                                        } else {
+                                            $('#loadingDiv').hide();
+                                            warningBox(message);
+                                        }
+                                    }
+                                }).fail(function (err) {
+                                    var message = "Error occurred. Query cannot be processed.";
+                                    errorBox(message);
+                                    return false;
                                 });
-                            } else {
-                                fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION");
-                            }
+                        }
+
+                        successBox(response.message);
+                    } else {
+                        if (message.toLowerCase().indexOf("error") !== -1) {
+                            errorBox(message);
                         } else {
-                            if (message.toLowerCase().indexOf("error") !== -1) {
-                                errorBox(message);
-                            } else {
-                                $('#loadingDiv').hide();
-                                warningBox(message);
-                            }
+                            $('#loadingDiv').hide();
+                            warningBox(message);
                         }
                     }
-                }).fail(function (err) {
+                 }).fail(function (err) {
                     var message = "Error occurred. Query cannot be processed.";
                     errorBox(message);
                     return false;
                 });
+            //$.when(fnGetProjectsInProduction([], truckFamilyName))
+            //    .done(function (response) {
+            //        message = response.message;
+            //        if (response) {
+            //            if (response.success) {
+            //                if (response.data.length === 0) {
+            //                    fnSaveNewQuestion({
+            //                        model: fnGetFormModel(form),
+            //                        ProjectSheetIds: []
+            //                    });
+            //                } else {
+            //                    fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION");
+            //                }
+            //            } else {
+            //                if (message.toLowerCase().indexOf("error") !== -1) {
+            //                    errorBox(message);
+            //                } else {
+            //                    $('#loadingDiv').hide();
+            //                    warningBox(message);
+            //                }
+            //            }
+            //        }
+            //    }).fail(function (err) {
+            //        var message = "Error occurred. Query cannot be processed.";
+            //        errorBox(message);
+            //        return false;
+            //    });
         },
 
         saveRangeForAllModel = function (params) {
