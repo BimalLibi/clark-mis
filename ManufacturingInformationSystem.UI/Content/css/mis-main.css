@@ -4242,7 +4242,7 @@ button.swal2-cancel {
     align-items: center;
     margin-left: 5px;
     border-radius: 50%;
-    font-size: 14px;
+    font-size: 12px;
     height: 20px;
     width: 20px;
 }
@@ -4744,9 +4744,9 @@ button.issue-img-add {
     margin-bottom: 10px;
 }
 
-.content-right > div.flex-label-wrap:nth-child(2n+2) {
-    margin-bottom: 16px;
-}
+    .content-right > div.flex-label-wrap:nth-child(2n+2) {
+        margin-bottom: 16px;
+    }
 
 .flex-label-wrap {
     display: flex;

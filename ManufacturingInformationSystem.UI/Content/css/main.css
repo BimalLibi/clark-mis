@@ -1332,6 +1332,9 @@ table#table-list-commentlog.table tbody tr td {
 ul#projects-in-production > label {
     font-size: 16px;
 }
+ul#projects-in-production li {
+    padding-left: 5px;
+}
 
 /* On mouse-over, add a grey background color */
 .checkbox-wrap:hover input ~ .checkmark {
