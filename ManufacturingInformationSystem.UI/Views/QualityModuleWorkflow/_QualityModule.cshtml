@@ -25,11 +25,11 @@
                             'success': success,
                             'fail': fail
                          }">
-                            <div class="col-md-6">
+                            <div class="col-md-5">
                                 <h3 v-cloak>{{ qualitymoduleinfo.qualitymodulename }}</h3>
                                 <span v-if="isqualityinspectionapproved">Approved</span>
                             </div>
-                            <div class="col-md-6" v-if="qualitymoduleinfo.hasqualitymodulestarted">
+                            <div class="col-md-7" v-if="qualitymoduleinfo.hasqualitymodulestarted">
                                 <span>Current Question</span>
                                 <select class="form-control"
                                         v-model="currentquestionindex"
