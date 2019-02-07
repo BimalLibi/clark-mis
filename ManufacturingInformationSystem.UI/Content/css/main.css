@@ -9,6 +9,7 @@ body {
     font-family: "Roboto", sans-serif;
     position: relative;
     padding: 0;
+    -webkit-text-size-adjust: none;
 }
 
 body#body-dashboard {

@@ -4033,7 +4033,7 @@ textarea.form-styled,
 .adjustment-btn-cancel {
     border: none;
     color: #fff;
-    padding: 10px 16px;
+    padding: 8px 16px;
     margin: 15px 10px 0 0;
     outline: none;
     box-shadow: none;
@@ -4346,17 +4346,20 @@ button.swal2-cancel {
     /* align-items: center; */
     flex-wrap: wrap;
 }
+    .pass-fail-question > div:first-child {
+        margin-right: 40px;
+    }
 
-#enteredvalue {
-    display: block;
-    margin: 10px auto 0 auto;
-    width: 100%;
-    border: 1px solid #ccc;
-    resize: none;
-    height: 50px;
-    border-radius: 5px;
-    max-width: 130px;
-}
+    #enteredvalue {
+        display: block;
+        margin: 10px auto 0 auto;
+        width: 100%;
+        border: 1px solid #ccc;
+        resize: none;
+        height: 50px;
+        border-radius: 5px;
+        max-width: 130px;
+    }
 
 .btn {
     box-shadow: none;
@@ -4364,7 +4367,6 @@ button.swal2-cancel {
     text-align: center;
     background-color: transparent;
     cursor: pointer;
-    margin-right: 20px;
 }
 .grid-body .btn span {
   padding: 6px 12px;
@@ -4497,7 +4499,7 @@ button.swal2-cancel {
     background-color: #429bdf;
     min-width: 120px;
     font-size: 16px;
-    margin: 0 15px;
+    margin: 0 35px;
 }
 
 .form-btn-wrap .btn-red {
@@ -4563,11 +4565,14 @@ nav.tab-nav a:last-child {
   font-weight: 600;
   font-size: 17px;
 }
+/*
 .question-title-wrap>div {
     margin-left: auto;
 }
-.question-title-wrap>div {
+
+    .question-title-wrap>div {
     margin-left: 10px;
+ */
 }
 .question-title-wrap .badge {
     border-radius: 5px;
@@ -4606,7 +4611,7 @@ nav.tab-nav a:last-child {
 .repair-inspector-label {
     font-size: 18px;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
 }
 
 .add-comment-action-wrapper {
@@ -4628,31 +4633,31 @@ nav.tab-nav a:last-child {
 .issue-images-list{
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     margin: 20px 0;
 }
-.issue-images-list>button{
+button.issue-img-add {
     height: 25px;
-    width:25px;
+    width: 25px;
     border-radius: 50%;
-    background-color: red;
-    color:#fff;
+    background-color: #e53030;
+    color: #fff;
     border: none;
     font-size: 22px;
     cursor: pointer;
-
 }
-    .issue-images-list > *{
-        margin-right:20px;
-    }
-    .issue-images-list > div {
-        width: 150px;
-    }
-    .issue-images-list img{
-        width: 100%;
-    }
-    .issue-images-list p{
-        display: none;
-    }
+
+.issue-images-list > div {
+    width: calc(100%/3 - 10px);
+}
+
+.issue-images-list img {
+    width: 100%;
+}
+.issue-images-list p{
+    display: none;
+}
 
     .flex-badge {
         display: flex;
@@ -4693,10 +4698,13 @@ nav.tab-nav a:last-child {
     align-items: center;
     justify-content: space-between;
 }
-.user-detail-left span, .user-detail-right span {
-    margin: 0 5px 0 7px;
-    position: relative;
-}
+    .user-detail-left label, .user-detail-right label{
+        font-size:16px;
+    }
+    .user-detail-left span, .user-detail-right span {
+        margin: 0 5px 0 7px;
+        position: relative;
+    }
 .user-detail-left span img, .user-detail-right span img {
     position: relative;
     border: 2px solid #fff;
@@ -4751,14 +4759,13 @@ nav.tab-nav a:last-child {
 }
 .label-blue {
     background-color: #3171c4;
-    margin-right: 10px;
 }
 .switch {
   position: relative;
   display: inline-block;
-  width: 50px;
+  width: 40px;
   height: 24px;
-  margin-right: 5px;
+  margin-right: 10px;
 }
 
 .switch input {
@@ -4784,17 +4791,17 @@ nav.tab-nav a:last-child {
     background-color: #e53030;
   }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 18px;
-    width: 18px;
-    left: 4px;
-    bottom: 3px;
-    background-color: white;
-    -webkit-transition: .4s;
-    transition: .4s;
-}
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
 input:checked + .slider {
   background-color: #5cc554;
 }
@@ -4803,9 +4810,9 @@ input:checked + .slider {
   box-shadow: 0 0 1px #5cc554;
 } */
 input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
+  -webkit-transform: translateX(16px);
+  -ms-transform: translateX(16px);
+  transform: translateX(16px);
 }
 
 /* Rounded sliders */
@@ -4909,4 +4916,33 @@ element.style {
 #toast-container.toast-bottom-full-width > div {
     padding: 30px 30px 30px 50px;
     /*font-size: 24px;*/
+}
+/*issue image slideshow start*/
+.issue-img-modal {
+    padding: 70px 60px 60px 60px;
+    margin: 0;
+}
+.issue-img-modal img{
+    width:100%
+}
+.issue-img-modal button {
+    position: absolute;
+    border: none;
+    background-color: transparent;
+    color: #fff;
+    font-size: 4em;
+}
+.issue-modal-close {
+    right: 30px;
+    top: 5px;
+}
+.issue_image_prev, .issue_image_next{
+    top: 50%;
+    transform: translateY(-50%);
+}
+.issue_image_prev{
+    left: 20px;
+}
+.issue_image_next {
+    right: 20px;
 }
