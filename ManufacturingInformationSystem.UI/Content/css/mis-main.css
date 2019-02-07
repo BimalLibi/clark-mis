@@ -4743,6 +4743,11 @@ button.issue-img-add {
 .content-right>div {
     margin-bottom: 10px;
 }
+
+    .content-right > div.flex-label-wrap:nth-child(2n+2) {
+        margin-bottom: 16px;
+    }
+
 .flex-label-wrap {
     display: flex;
     align-items: center;
@@ -4952,3 +4957,5 @@ element.style {
 .issue_image_next {
     right: 20px;
 }
+
+
