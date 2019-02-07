@@ -1063,29 +1063,25 @@ namespace Service.Pattern.Service
 
         private void UpdateQuestionStatus(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
         {
+            // In case of CHANGE_STATUS, only one object is passed so the list contains only one item
+            // Status of one TruckFamilyQualityModuleQuesion is updated at a time
+            var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+            var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
+
             foreach (var projectSheetId in projectIds)
             {
-                // In case of CHANGE_STATUS, only one object is passed so the list contains only one item
-                // Status of one TruckFamilyQualityModuleQuesion is updated at a time
-                var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
-
-                //var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
-
                 var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
                     .Where(x => 
                         x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && 
                         x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)
                     ).FirstOrDefault();
 
-                if (projectSheetQualityModuleDetail == null)
+                if (projectSheetQualityModuleDetail == null && truckFamilyQualityModuleQuestion.IsActive)
                 {
                     // Status Changed From Inactive to Active 
                     // Need to add a Record in ProjectSheetQualityModuleDetail
                     bool requiresRange = false;
                     Guid truckFamilyQualityModuleQuestionRangeId = Guid.Empty;
-
-                    var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.GetAllQueryable()
-                        .Where(x => x.Id.Equals(truckFamilyQualityModuleQuestionId)).FirstOrDefault();
 
                     var truckModelId = this._projectSheetRepository.TableAsNoTracking.Where(x => x.Id.Equals(projectSheetId)).FirstOrDefault().TruckModelId;
 
@@ -1127,7 +1123,7 @@ namespace Service.Pattern.Service
                     };
                     this._projectSheetQualityModuleDetailRepository.Insert(model);
                 }
-                else
+                else if(projectSheetQualityModuleDetail != null && !truckFamilyQualityModuleQuestion.IsActive)
                 {
                     // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
                     if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
