@@ -36,7 +36,7 @@
                                     @Html.Hidden("Quality2", Model.Quality2)
 
                                     <label for="Name">Truck Family Name<span class="text-danger">*</span></label>
-                                    @Html.DropDownListFor(q => q.TruckFamily, TruckFamiliesSelectList, "--Select Truck Family--", new { @class = "dropdown-toggle", @required = "required", @id = "TruckFamily" })
+                                    @Html.DropDownListFor(q => q.TruckFamily, TruckFamiliesSelectList, "--Select Truck Family--", new { @class = "dropdown-toggle truck-family-select", @required = "required", @id = "TruckFamily" })
                                     @Html.ValidationMessageFor(q => q.TruckFamily, "", htmlAttributes: new { @class = "text-danger" })
                                 </div>
                             </div>

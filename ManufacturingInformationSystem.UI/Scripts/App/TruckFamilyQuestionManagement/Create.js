@@ -694,12 +694,8 @@ window.app.QuestionCreate = (function ($) {
         },
 
         fnShowProjectsInProduction = function (data, operation) {
-            var projectListItem = "";
+            var projectListItem = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
             for (var item in data) {
-//                <label class="checkbox-wrap">137072
-//<input type="checkbox">
-//                        <span class="checkmark"></span>
-//</label>
                 projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
             }
             $("#projects-in-production").html('');
