@@ -1069,7 +1069,7 @@ namespace Service.Pattern.Service
                 // Status of one TruckFamilyQualityModuleQuesion is updated at a time
                 var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
 
-                var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
+                //var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
 
                 var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
                     .Where(x => 
