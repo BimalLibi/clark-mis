@@ -1283,6 +1283,7 @@ table#table-list-commentlog.table tbody tr td {
 
 .truck-family-select + span {
     max-width: 140px;
+    margin-left: 10px;
     
 }
 

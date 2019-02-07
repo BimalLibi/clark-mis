@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -1135,6 +1136,18 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.Comment = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+
+            // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
+            if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+            {
+                this.DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+            }
+
+            if (this.AnyQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+            {
+                this.DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+            }
+
             this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
@@ -1144,5 +1157,57 @@ namespace Service.Pattern.Service
         }
 
         #endregion
+
+        private void DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            var picklists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable()
+               .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId))
+               .ToList();
+
+            foreach (var item in picklists)
+            {
+                var picklist = this._projectSheetQualityModuleDetailPickListRepository.Find(item.Id);
+                if (picklist != null)
+                {
+                    this._projectSheetQualityModuleDetailPickListRepository.Delete(picklist.Id);
+                }
+
+            }
+        }
+
+        private void DeleteIssueImage(string filename)
+        {
+            if (System.IO.File.Exists(filename))
+            {
+                System.IO.File.Delete(filename);
+            }
+        }
+
+        private void DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            var issueImages = this._qaIssueImagesRepository.GetAllQueryable()
+                 .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId))
+                 .ToList();
+            foreach (var item in issueImages)
+            {
+                var issueImage = this._qaIssueImagesRepository.Find(item.Id);
+                if (issueImage != null)
+                {
+                    var filePath = Path.Combine(item.ImageUrl);
+                    this.DeleteIssueImage(filePath);
+                    this._qaIssueImagesRepository.Delete(issueImage.Id);
+                }
+            }
+        }
+
+        private bool AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            return this._projectSheetQualityModuleDetailPickListRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
+        }
+
+        private bool AnyQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
+        }
     }
 }
