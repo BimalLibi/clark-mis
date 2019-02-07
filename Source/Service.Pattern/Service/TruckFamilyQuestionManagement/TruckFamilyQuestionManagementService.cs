@@ -42,6 +42,9 @@ namespace Service.Pattern.Service
         private readonly ITruckFamilyQualityModuleQuestionRangeRepository _truckFamilyQualityModuleQuestionRangeRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IProjectSheetQualityModuleDetailPickListRepository _projectSheetQualityModuleDetailPickListRepository;
+        private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
+
 
         public TruckFamilyQuestionManagementService(
             IUnitOfWorkAsync unitOfWork,
@@ -61,7 +64,9 @@ namespace Service.Pattern.Service
             IQuestionTypeRepository questionTypeRepository,
             ITruckFamilyQualityModuleQuestionRangeRepository truckFamilyQualityModuleQuestionRangeRepository,
             IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
-            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository
+            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
+            IProjectSheetQualityModuleDetailPickListRepository projectSheetQualityModuleDetailPickListRepository,
+            IQAIssueImagesRepository qaIssueImagesRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -83,6 +88,8 @@ namespace Service.Pattern.Service
             _truckFamilyQualityModuleQuestionRangeRepository = truckFamilyQualityModuleQuestionRangeRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
+            this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
+            this._qaIssueImagesRepository = qaIssueImagesRepository;
         }
 
         #endregion
@@ -1002,6 +1009,58 @@ namespace Service.Pattern.Service
             }
         }
 
+        private void DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            var picklists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable()
+               .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId))
+               .ToList();
+
+            foreach (var item in picklists)
+            {
+                var picklist = this._projectSheetQualityModuleDetailPickListRepository.Find(item.Id);
+                if (picklist != null)
+                {
+                    this._projectSheetQualityModuleDetailPickListRepository.Delete(picklist.Id);
+                }
+
+            }
+        }
+
+        private void DeleteIssueImage(string filename)
+        {
+            if (System.IO.File.Exists(filename))
+            {
+                System.IO.File.Delete(filename);
+            }
+        }
+
+        private void DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            var issueImages = this._qaIssueImagesRepository.GetAllQueryable()
+                 .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId))
+                 .ToList();
+            foreach(var item in issueImages)
+            {
+                var issueImage = this._qaIssueImagesRepository.Find(item.Id);
+                if(issueImage != null)
+                {
+                    var filePath = Path.Combine(item.ImageUrl);
+                    this.DeleteIssueImage(filePath);
+                    this._qaIssueImagesRepository.Delete(issueImage.Id);
+                }
+            }
+        }
+
+        private bool AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            return this._projectSheetQualityModuleDetailPickListRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
+        }
+
+        private bool AnyQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
+        {
+            return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
+        }
+
         private void UpdateQuestionStatus(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
         {
             foreach (var projectSheetId in projectIds)
@@ -1009,6 +1068,8 @@ namespace Service.Pattern.Service
                 // In case of CHANGE_STATUS, only one object is passed so the list contains only one item
                 // Status of one TruckFamilyQualityModuleQuesion is updated at a time
                 var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+
+                var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
 
                 var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
                     .Where(x => 
@@ -1068,6 +1129,17 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
+                    // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
+                    if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+                    {
+                        this.DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+                    }
+
+                    if (this.AnyQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+                    {
+                        this.DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+                    }
+
                     // Status Changed From Inactive to Active 
                     // Remove the ProjectSheetQualityModuleDetail Record 
                     this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
@@ -1115,7 +1187,7 @@ namespace Service.Pattern.Service
                 {
                     ProjectNumber = c.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
                     Id = c.ProjectSheetQualityModule.ProjectSheet.Id
-                }).ToList();
+                }).OrderBy(q => q.ProjectNumber).ToList();
             var projectSheets = new List<ProjectSheet>();
             foreach (var item in result)
             {
@@ -1140,7 +1212,7 @@ namespace Service.Pattern.Service
                 {
                     Id = x.ProjectSheet.Id,
                     ProjectNumber = x.ProjectSheet.ProjectNumber,
-                }).Distinct().ToList();
+                }).Distinct().OrderBy(q => q.ProjectNumber).ToList();
         }
         #endregion
 

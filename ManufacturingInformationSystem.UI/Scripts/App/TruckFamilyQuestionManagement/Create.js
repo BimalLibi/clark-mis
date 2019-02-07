@@ -720,7 +720,6 @@ window.app.QuestionCreate = (function ($) {
         },
 
         fnSaveNewQuestion = function (params) {
-            debugger;
             var entity = {
                 model: params.model,
                 ProjectSheetIds: params.ProjectSheetIds
@@ -735,6 +734,7 @@ window.app.QuestionCreate = (function ($) {
                 message = response.message;
 
                 if (response.success) {
+                    projectInProductionModal.modal('hide');
                     lastQuestionId = response.id;
                     notification(message, "success");
                 } else {
@@ -816,6 +816,7 @@ window.app.QuestionCreate = (function ($) {
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
+                    projectInProductionModal.modal('hide');
                     notification(message, "success");
                 } else {
                     if (message.toLowerCase().indexOf("error") !== -1) {
@@ -885,9 +886,10 @@ window.app.QuestionCreate = (function ($) {
             }).done(function (response) {
                 message = response.message;
                 if (response.success) {
+                    projectInProductionModal.modal('hide');
                     notification(message, "success");
                 } else {
-                    if (message.toLowerCase().indexOf("error") !== -1) {
+                    if (message.toLowerCase().indexOf("error") !== -1) {                        
                         notification(message, "error");
                     } else {
                         $('#loadingDiv').hide();

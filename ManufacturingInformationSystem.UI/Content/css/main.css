@@ -1281,6 +1281,18 @@ table#table-list-commentlog.table tbody tr td {
     border: #e53030 !important;
 }
 
+.truck-family-select + span {
+    width: 140px;
+    font-size: 14px;
+    font-weight: 400;
+    padding-left: 26px;
+}
+
+.table > thead > tr > th {
+    background: #33414e;
+    color: #ffffff;
+}
+
 .checkbox-wrap {
     display: block;
     position: relative;
@@ -1301,6 +1313,10 @@ table#table-list-commentlog.table tbody tr td {
         cursor: pointer;
         height: 0;
         width: 0;
+        top: 2px;
+        height: 15px;
+        width: 15px;
+        border: 1px solid #b7abab;
     }
 
 /* Create a custom checkbox */
@@ -1311,6 +1327,14 @@ table#table-list-commentlog.table tbody tr td {
     height: 20px;
     width: 20px;
     background-color: #eee;
+    left: 3px;
+    top: 0px;
+    width: 6px;
+    height: 10px;
+}
+
+ul#projects-in-production > label {
+    font-size: 16px;
 }
 
 /* On mouse-over, add a grey background color */

@@ -4626,9 +4626,10 @@ nav.tab-nav a:last-child {
         border: none;
         cursor: pointer;
     }
-.add-comment-action-wrapper .btn-camera i{
-    font-size: 25px;
-}
+        .add-comment-action-wrapper .btn-camera i {
+            font-size: 25px;
+            color: #789fbb;
+        }
 .add-comment-action-wrapper .btn-cancel {
     margin: 0px;
 }
