@@ -130,7 +130,7 @@
                 });
             })
             .fail(function (error) {
-                var message = 'Error Retrieving Quality Check Result Options';
+                var message = 'Error Retrieving Picklist';
                 swalAlert(message);
             });
     };
@@ -464,7 +464,7 @@
                                                       v-on:onPicklistSelect="onPicklistSelect">
                         </quality-module-question-type>
 
-                        <textarea class="form-control" placeholder="Type Comment Here"
+                        <textarea class="form-control" placeholder="Comment"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   v-model="comment"
@@ -975,7 +975,7 @@
                     </div>
                     <div class="flex-grid">
                         <div class="content-left">
-                            <textarea class="form-control" placeholder="Type Comment Here" 
+                            <textarea class="form-control" placeholder="Comment" 
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -1742,7 +1742,7 @@
                     </div>
                     <div class="flex-grid">
                         <div class="content-left">
-                            <textarea class="form-control" placeholder="Type Comment Here" 
+                            <textarea class="form-control" placeholder="Comment" 
                                 :disabled="true"
                                 :value="comment">
                             </textarea>
