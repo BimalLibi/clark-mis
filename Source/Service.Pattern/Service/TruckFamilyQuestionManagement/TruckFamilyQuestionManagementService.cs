@@ -1032,6 +1032,47 @@ namespace Service.Pattern.Service
                     projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                     projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
 
+                    //Reset question answer
+                    projectSheetQualityModuleDetail.InspectedDateTime = null;
+                    projectSheetQualityModuleDetail.QualityInspectorId = null;
+
+                    projectSheetQualityModuleDetail.HadIssue = null;
+                    projectSheetQualityModuleDetail.FailedValue = null;
+                    projectSheetQualityModuleDetail.InputValue = null;
+                    projectSheetQualityModuleDetail.Comment = null;
+
+                    projectSheetQualityModuleDetail.IsSkipped = null;
+
+                    projectSheetQualityModuleDetail.QualityCheckResultId = null;
+
+                    projectSheetQualityModuleDetail.AdjustmentRootCauseId = null;
+
+                    projectSheetQualityModuleDetail.IsFixed = null;
+                    projectSheetQualityModuleDetail.FixedDateTime = null;
+                    projectSheetQualityModuleDetail.QualityRepairPersonId = null;
+                    projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
+
+                    projectSheetQualityModuleDetail.IsVerified = null;
+                    projectSheetQualityModuleDetail.VerifiedById = null;
+                    projectSheetQualityModuleDetail.VerifiedDateTime = null;
+
+                    projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                    projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+                    projectSheetQualityModuleDetail.Comment = null;
+
+                    this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+
+                    // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
+                    if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+                    {
+                        this.DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+                    }
+
+                    if (this.AnyQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
+                    {
+                        this.DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
+                    }
+
                     this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
                 }
             }
