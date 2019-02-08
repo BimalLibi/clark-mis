@@ -581,7 +581,9 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.AdjustmentRootCauseId = null;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
-            projectSheetQualityModuleDetail.Comment = comment;
+            //projectSheetQualityModuleDetail.Comment = comment;
+
+            projectSheetQualityModuleDetail.Comment = projectSheetQualityModuleDetail.Comment + System.Environment.NewLine + "------ Repair Not Fixed -------" + System.Environment.NewLine  + comment;
 
             // Change CheckIn Status
             //projectSheetQualityModuleDetail.QualityRepairPersonId = null;

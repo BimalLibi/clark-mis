@@ -79,7 +79,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -122,7 +122,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     success = false,
                     hasQualityModuleStarted = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
             }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -162,7 +162,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -189,7 +189,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -228,7 +228,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -267,7 +267,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -306,7 +306,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -369,7 +369,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -408,7 +408,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -470,7 +470,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -498,7 +498,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -525,7 +525,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -560,7 +560,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -712,7 +712,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = false,
                     //message = "The process cannot be continued because of error."
-                    message = "Invalid Server Error " + ex.Message
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -751,7 +751,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = false,
-                    message = "The process cannot be continued because of error."
+                    //message = "The process cannot be continued because of error."
+                    message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }

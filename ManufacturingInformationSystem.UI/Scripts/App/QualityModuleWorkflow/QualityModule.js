@@ -1066,13 +1066,20 @@
                     </div>
 
                     <adjustment-root-cause-modal
-                        :show="showmodal"
+                        :show="showadjustmentrootcausemodal"
                         :isuserloggedin="isuserloggedin"
                         :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
                         :comment="comment"
                         :adjustmentrootcauses="adjustmentrootcauses"
                         v-on:close="onmodalclose">
                     </adjustment-root-cause-modal>
+
+                    <mark-issue-as-not-fixed-modal
+                        :show="showissuenotfixedmodal"
+                        :isuserloggedin="isuserloggedin"
+                        :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        v-on:close="onmodalclose">
+                    </mark-issue-as-not-fixed-modal>
 
                 </div>
             `,
@@ -1082,7 +1089,8 @@
                     qualitycheckresultid: this.question.QualityCheckResultId,
                     enteredvalue: this.question.EnteredValue,
                     comment: this.question.Comment,
-                    showmodal: false,
+                    showadjustmentrootcausemodal: false,
+                    showissuenotfixedmodal: false,
                     showImage: false,
                     iscommentrequired: false,
                     ispicklistrequired: false
@@ -1240,36 +1248,38 @@
                 repair: function (event) {
                     if (event.target.checked) {
                         this.isrepaired = true;
-                        this.showmodal = true;
+                        this.showadjustmentrootcausemodal = true;
                     } else {
-                        this.markquestionasnotfixed();
+                        this.showissuenotfixedmodal = true;
+                        //this.markquestionasnotfixed();
                     }
                 },
-                markquestionasnotfixed: function () {
-                    var entity = {
-                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
-                        Comment: this.comment
-                    };
-                    var url = '/QualityModuleWorkflow/MarkQuestionAsNotFixed';
-                    postRequest(url, JSON.stringify(entity))
-                        .then(function (res) {
-                            if (res.success) {
-                                showToast(res.message, 'success');
-                                fnUpdateVueProps(res);
-                            } else {
-                                swalAlert(res.message);
-                            }
-                        })
-                        .fail(function (err) {
-                            var message = 'Error Marking Issue as Not Fixed';
-                            swalAlert(message);
-                        });
-                },
+                //markquestionasnotfixed: function () {
+                //    var entity = {
+                //        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                //        Comment: this.comment
+                //    };
+                //    var url = '/QualityModuleWorkflow/MarkQuestionAsNotFixed';
+                //    postRequest(url, JSON.stringify(entity))
+                //        .then(function (res) {
+                //            if (res.success) {
+                //                showToast(res.message, 'success');
+                //                fnUpdateVueProps(res);
+                //            } else {
+                //                swalAlert(res.message);
+                //            }
+                //        })
+                //        .fail(function (err) {
+                //            var message = 'Error Marking Issue as Not Fixed';
+                //            swalAlert(message);
+                //        });
+                //},
                 onmodalclose: function (isprimaryaction) {
                     if (!isprimaryaction) {
                         this.isrepaired = false;
                     }
-                    this.showmodal = false;
+                    this.showadjustmentrootcausemodal = false;
+                    this.showissuenotfixedmodal = false;
                 },
                 validateAnswer: function () {
                     this.iscommentrequired = false;
@@ -1547,6 +1557,84 @@
                 },
                 close: function (event) {
                     this.selectedcauseid = '';
+                    this.$emit('close', false);
+                }
+            }
+        });
+
+        Vue.component('mark-issue-as-not-fixed-modal', {
+            props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
+            template: `
+                <transition name="modal">
+                    <div class="modal-mask" v-show="show">
+                        <div class="modal-container content-modal">
+                            <div class="issue-modal-header">
+                                <h3 class="text-center label-border form-label"">Comment</h3>
+                            </div>
+                            <div class="issue-modal-body">
+                               
+                             <textarea class="form-control" placeholder="Comment" 
+                                id="issue-comment"
+                                :value="comment"
+                                v-on:focus="onFocus">
+                            </textarea>
+
+                            </div>
+                            <div class="modal-footer">
+                                <button class="modal-default-button adjustment-btn-confirm" v-on:click="savecomment()">
+                                    OK
+                                </button>
+                                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </transition>
+            `,
+            data: function () {
+                return {
+                    comment: ''
+                };
+            },
+            methods: {
+                onFocus: function (event) {
+                    var this$ = this;
+                    $(event.target).keyboard({
+                        beforeClose: function (e, keyboard, el) {
+                            this$.comment = e.target.value;
+                        }
+                    });
+                },
+                savecomment: function () {
+                    // Need to call MarkIssuseAsNotFixed Endpoint
+                    var this$ = this;
+                    if (!this.comment) {
+                        swalAlert('Comment field is empty.');
+                        return;
+                    }
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/MarkQuestionAsNotFixed';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                this$.$emit('close', true);
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Marking Issue as Not Fixed';
+                            swalAlert(message);
+                        });
+                },
+                close: function (event) {
+                    this.comment = '';
                     this.$emit('close', false);
                 }
             }
@@ -1925,21 +2013,27 @@
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;
                 },
                 qualityinspectionstatus: function () {
+                    // Use to Determine the quality menu color 
                     var status = '';
                     for (var item in this.questions) {
                         if (this.isqualityinspectionapproved) {
+                            // Quality Inspection has been approved
                             status = 'Quality Inspection Approved';
                             break;
                         }
                         if (item.QualityInspectorId === null) {
+                            // Quality Inspection has not stsarted yet
                             status = 'Quality Inspection Not Started';
                         } else if (item.HadIssue) {
                             if (item.QualityRepairPersonId) {
+                                // Issue raised and issue fixing has started
                                 status = 'Quality Inspection Started Without Issue / With Issue And Checked In';
                             } else {
+                                // Issue raised and no person has been assigned for fixing
                                 status = 'Quality Inspection Started With Issue';
                             }
                         } else {
+                            // No Issues in quality inspection
                             status = 'Quality Inspection Started Without Issue / With Issue And Checked In';
                         }
                     }
