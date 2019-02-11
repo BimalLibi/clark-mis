@@ -39,9 +39,7 @@
                             </div>
                         </div>
 
-                        <div v-if="qualitymoduleinfo.hasqualitymodulestarted" v-cloak
-                             ref="quality-current-question"
-                             id="quality-current-question">
+                        <div v-if="qualitymoduleinfo.hasqualitymodulestarted" v-cloak>
                             <div v-for="(item, i) in questions" :key="item.Id">
                                 <quality-module-question :question="item"
                                                          :index="i"
@@ -87,9 +85,7 @@
                         <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions <span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a>
                     </nav>
 
-                    <div class="tab-content"
-                         ref="issues-section"
-                         id="issues-section">
+                    <div class="tab-content">
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
                             <div v-if="failedquestions.length">

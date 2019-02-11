@@ -273,115 +273,26 @@
 
         // Listen for QA User Logout
         $(window).on('app.engineerProjectSheet.onLogOut', onLogOut);
-
-
-        //$(window).resize(function () {
-        //    var windowWidth = $(window).width();
-
-        //    if (windowWidth >= 1024) {
-        //        $('#detail-planned-goals').find('table.gradient').css('width', (windowWidth - 40) + 'px');
-        //    }
-
-        //    $('$('#quality - module - app.quality - current - question').slimScroll({ destroy: true });
-        //    $('#quality-module-app .quality-pending-question').slimScroll({ destroy: true });
-
-        //    fnSlimScroll();
-        //});
-
-        //fnSlimScroll();
     };
 
     var fnSlimScroll = function () {
         var touchScrollStep = 1;
-        var scrollTop = $(window).scrollTop();
-        var elementOffset = 0;
 
-        //for variant option tab
-        if ($('.tbl-header').length > 0) {
-            elementOffset = $('.tbl-header').offset().top;
-        }
-
-        //for home tab
-        var rightSectionHeight = 0;
-        var leftSectionHeight = 0
-
-
-        //if ($(document).find('.button-wrapper .home').hasClass('active')) {
-
-        //    leftSectionHeight = $(window).height() - $('#ProjectSheetForm .fixed-height').offset().top - 25;
-        //    $('#ProjectSheetForm .fixed-height').slimScroll({
-        //        size: '24px',
-        //        width: '100%',
-        //        height: leftSectionHeight + 'px',
-        //        alwaysVisible: true,
-        //        touchScrollStep: touchScrollStep
-        //    });
-
-        //    $('.comment-section').css({ height: leftSectionHeight });
-
-        //    $('.comment-lists-wrapper').slimScroll({
-        //        size: '20px',
-        //        color: '#ffffff',
-        //        height: (leftSectionHeight - 77) + 'px',
-        //        width: '100%',
-        //        alwaysVisible: true,
-        //        touchScrollStep: touchScrollStep
-        //    });
-        //}
-
-        var distance = (elementOffset - scrollTop);
-        var tableHeight = $(window).height() - distance - $('.tbl-header').height();
-
-        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70;//to fixed scroll going down issue
-        //$('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
-        //    size: '14px',
-        //    width: '100%',
-        //    axis: 'x',
-        //    height: _horiheight + 'px',
-        //    alwaysVisible: true,
-        //    touchScrollStep: touchScrollStep
-        //});
-
-        $('#quality-module-app .quality-current-question').slimScroll({
+        $('#quality-module-app').find('.grid-left').slimScroll({
             size: '14px',
             width: '100%',
-            axis: 'x',
-            height: _horiheight + 'px',
+            height: '530px',
             alwaysVisible: true,
-            touchScrollStep: touchScrollStep });
-        $('#quality-module-app .quality-pending-question').slimScroll({
+            touchScrollStep: touchScrollStep
+        });
+
+        $('#quality-module-app').find('.tab-content').slimScroll({
             size: '14px',
             width: '100%',
-            axis: 'x',
-            height: _horiheight + 'px',
+            height: '530px',
             alwaysVisible: true,
-            touchScrollStep: touchScrollStep });
-
-
-        //setTimeout(function () {
-        //    var headerWidth = $('#detail-planned-goals').find('.tbl-header > table').width();
-        //    if ($('.button-wrapper .variant-option').hasClass('active')) {
-        //        tableHeight = tableHeight - 20;
-        //    }
-        //    if ($('.button-wrapper .support-files').hasClass('active')) {
-        //        if (getParameterByName("pageName") == "scan") {
-        //            tableHeight = tableHeight - 70;
-        //        } else {
-        //            tableHeight = tableHeight - 120;
-        //        }
-
-        //    }
-        //    var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
-        //    $('div .table-detail .tbl-content').slimScroll({
-        //        size: '24px',
-        //        //color: '#ffffff',
-        //        width: headerWidth + 'px', //'950px',
-        //        height: _height + 'px',
-        //        alwaysVisible: true,
-        //        //railVisible: true,
-        //        touchScrollStep: touchScrollStep
-        //    });
-        //}, 500);
+            touchScrollStep: touchScrollStep
+        });
     };
 
     var initUI = function () {
@@ -2357,6 +2268,18 @@
                 } else {
                     this.isuserloggedin = false;
                 }
+            },
+            mounted: function () {
+                fnSlimScroll();
+                //this.$refs.issuesection.slimScroll({
+                //    size: '14px',
+                //    width: '100%',
+                //    height: '530px',
+                //    alwaysVisible: true,
+                //    touchScrollStep: touchScrollStep,
+                //    position: 'right',
+                //    railVisible: true
+                //});
             }
         });
     };

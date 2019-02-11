@@ -4090,8 +4090,8 @@ button.swal2-cancel {
 .grid-left {
     background-color: #f1f1f1;
     padding: 20px;
-    height: 704px;
-    overflow-y: scroll;
+    /*height: 704px;
+    overflow-y: scroll;*/
 }
 
 .grid-right {
@@ -4125,10 +4125,10 @@ button.swal2-cancel {
     flex-wrap: wrap;
     justify-content: space-between;
 }
-.tab-content{
+/*.tab-content{
     height: 600px;
     overflow-y: scroll;
-}
+}*/
 
 .quality-summary {
     width: 110px;
@@ -4929,6 +4929,7 @@ element.style {
 
 /*custom scrollbar style*/
 
+/*
 #quality-module ::-webkit-scrollbar {
     width: 20px;
 }
@@ -4944,3 +4945,4 @@ element.style {
 #quality-module ::-webkit-scrollbar-track {
     background: #f1f1f1;
 }
+*/
