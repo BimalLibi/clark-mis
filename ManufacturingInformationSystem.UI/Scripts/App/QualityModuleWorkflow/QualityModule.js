@@ -1416,7 +1416,7 @@
                             swalAlert(res.message);
                         }
                     }).fail(function (err) {
-                        var message = 'Error Saving Answer';
+                        var message = 'Error Uploading Image';
                         swalAlert(message);
                     }).always(function () {
                         console.log('Always method called');
@@ -1786,7 +1786,7 @@
                             }
                         })
                         .fail(function (err) {
-                            var message = 'Error Saving Answer';
+                            var message = 'Error Uploading Image';
                             swalAlert(message);
                         });
                 },
