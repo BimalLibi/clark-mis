@@ -4,130 +4,140 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 }
+
 #header {
     padding: 40px 0;
 }
+
 input:focus {
     border: none;
     box-shadow: none;
 }
+
 .logo-main {
     width: 150px;
     display: inline-block;
 }
+
 #header h1 {
-  color: rgb(255, 255, 255);
-  display: inline-block;
-  margin: 0 0 0 7%;
-  font-size: 32px;
-  vertical-align: middle;
+    color: rgb(255, 255, 255);
+    display: inline-block;
+    margin: 0 0 0 7%;
+    font-size: 32px;
+    vertical-align: middle;
 }
+
 .content-box {
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.6);
-  border-radius: 10px;
-  box-shadow: 0 0 30px 0 rgb(0, 0, 0);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0 auto;
-  padding: 40px;
-  width: 60%;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    box-shadow: 0 0 30px 0 rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 40px;
+    width: 60%;
 }
+
 h2 {
-  width: 100%;
-  color: rgb(195, 214, 0);
-  font-size: 50px;
-  margin: 0 0 30px;
-  text-align: center;
+    width: 100%;
+    color: rgb(195, 214, 0);
+    font-size: 50px;
+    margin: 0 0 30px;
+    text-align: center;
 }
+
 label {
-  width: 100%;
-  color: rgb(255, 255, 255);
-  font-size: 35px;
-  margin: 0 0 15px;
-  text-align: center;
+    width: 100%;
+    color: rgb(255, 255, 255);
+    font-size: 35px;
+    margin: 0 0 15px;
+    text-align: center;
 }
+
 .content-box .form-control {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgb(85, 85, 85);
-  color: rgb(242, 242, 242);
-  font-size: 45px;
-  text-align: right;
-  padding: 10px 20px;
-  height: 120px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(85, 85, 85);
+    color: rgb(242, 242, 242);
+    font-size: 45px;
+    text-align: right;
+    padding: 10px 20px;
+    height: 120px;
 }
+
 #step3 input {
-  background-color: rgb(119, 119, 119);
-  border: 1px solid #4d4d4d;
-  border-right: none;
-  border-bottom: none;
-  border-radius: 0;
-  box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
-  width: 100%;
-  color: #fff;
-}
-#step3 input:focus {
+    background-color: rgb(119, 119, 119);
     border: 1px solid #4d4d4d;
     border-right: none;
     border-bottom: none;
+    border-radius: 0;
     box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
+    width: 100%;
+    color: #fff;
 }
+
+    #step3 input:focus {
+        border: 1px solid #4d4d4d;
+        border-right: none;
+        border-bottom: none;
+        box-shadow: inset 0 0 30px 0 rgba(0,0,0,1);
+    }
 
 #step1,
 #step2,
 #step3 {
-  padding: 30px 0 0;
+    padding: 30px 0 0;
 }
 
-@media(min-width: 1024px) {
-  #header h1 {
-    margin: 0 0 0 15%;
-    font-size: 40px;
-  }
+@media (min-width: 1024px) {
+    #header h1 {
+        margin: 0 0 0 15%;
+        font-size: 40px;
+    }
 }
 
 /* ============================ Start Content Box ============================ */
 #step2 .content-box {
-  width: 90%;
+    width: 90%;
 }
 
 .content-box h2,
 .content-box label {
-  text-transform: uppercase;
+    text-transform: uppercase;
 }
 /* ============================ End Content Box ============================ */
 
 /* ============================ Start Project Details ============================ */
 .scan-details {
-  margin: 0 0 60px;
-  padding: 30px 20px;
-  background-color: rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
-  border-radius: 0;
+    margin: 0 0 60px;
+    padding: 30px 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
+    border-radius: 0;
 }
 
-.scan-details .detail {
-  margin: 0 0 15px;
-}
+    .scan-details .detail {
+        margin: 0 0 15px;
+    }
 
-.scan-details .label {
-  display: inline-block;
-  padding: 0;
-  color: rgb(195, 214, 0);
-  font-size: 16px;
-}
+    .scan-details .label {
+        display: inline-block;
+        padding: 0;
+        color: rgb(195, 214, 0);
+        font-size: 16px;
+    }
 
-.scan-details .detail-value {
-  display: inline-block;
-  color: rgb(255, 255, 255);
-  font-size: 16px;
-}
+    .scan-details .detail-value {
+        display: inline-block;
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+    }
 
-@media(min-width: 1024px) {
-  .scan-details {
-    margin: 60px 0;
-  }
+@media (min-width: 1024px) {
+    .scan-details {
+        margin: 60px 0;
+    }
 }
 /* ============================ End Project Details ============================ */
 
@@ -138,221 +148,233 @@ label {
 }*/
 
 #step3 .detail-wrapper {
-  margin: 0 0 30px;
-}
-
-@media(min-width: 768px) {
-  #step3 .detail-wrapper {
-    display: flex;
     margin: 0 0 30px;
-  }
 }
 
-@media(min-width: 992px) {
-  #step3 .detail-wrapper {
-    display: inline-block;
-  }
+@media (min-width: 768px) {
+    #step3 .detail-wrapper {
+        display: flex;
+        margin: 0 0 30px;
+    }
+}
+
+@media (min-width: 992px) {
+    #step3 .detail-wrapper {
+        display: inline-block;
+    }
 }
 
 /* ============================ Start Scanned Station ============================ */
 .scanned-station {
-  height: 100%;
-  padding: 30px 20px;
-  background-color: rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
+    height: 100%;
+    padding: 30px 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.3);
 }
 
-.scanned-station h3 {
-  margin: 0 0 15px;
-  color: rgb(255, 255, 255);
-  font-size: 30px;
-}
+    .scanned-station h3 {
+        margin: 0 0 15px;
+        color: rgb(255, 255, 255);
+        font-size: 30px;
+    }
 
-.scanned-station .label {
-  display: inline-block;
-  padding: 0;
-  color: rgb(195, 214, 0);
-  font-size: 16px;
-}
+    .scanned-station .label {
+        display: inline-block;
+        padding: 0;
+        color: rgb(195, 214, 0);
+        font-size: 16px;
+    }
 
-.scanned-station .detail-value {
-  display: inline-block;
-  color: rgb(255, 255, 255);
-  font-size: 16px;
-}
+    .scanned-station .detail-value {
+        display: inline-block;
+        color: rgb(255, 255, 255);
+        font-size: 16px;
+    }
 
-@media(min-width: 992px) {
-
+@media (min-width: 992px) {
 }
 /* ============================ End Scanned Station ============================ */
 
 /* ============================ Start Step3 Scan Details ============================ */
 #step3 .scan-details {
-  margin: 0 0 30px;
+    margin: 0 0 30px;
 }
 
 .step-wrapper {
-  text-align: center;
+    text-align: center;
 }
 
 #step3 .content-box {
-  width: 100%;
-  display: inline-block;
+    width: 100%;
+    display: inline-block;
 }
 
 #step3 .step-title {
-  display: inline-block;
-  padding: 100px 15px 0;
-  vertical-align: middle;
+    display: inline-block;
+    padding: 100px 15px 0;
+    vertical-align: middle;
 }
 
 #step3 h2 {
-  text-align: center;
-  margin: 0 0 10px;
+    text-align: center;
+    margin: 0 0 10px;
 }
 
 #step3 label {
-  text-align: center;
+    text-align: center;
 }
 
-@media(min-width: 768px) {
-  #step3 .scan-details {
-    margin: 0;
-  }
+@media (min-width: 768px) {
+    #step3 .scan-details {
+        margin: 0;
+    }
 }
 
-@media(min-width: 992px) {
-  #step3 .scan-details {
-    margin: 0 0 30px;
-  }
+@media (min-width: 992px) {
+    #step3 .scan-details {
+        margin: 0 0 30px;
+    }
 }
 /* ============================ End Step3 Scan Details ============================ */
 
 /* ============================ Start Keypad ============================ */
 
 .keypad-wrapper {
-  width: 200px;
-  display: inline-block;
-  vertical-align: middle;
+    width: 200px;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 .dialpad .number {
-  height: 50px;
-  font-size: 20px;
+    height: 50px;
+    font-size: 20px;
 }
 
 .compact .dials .digits p {
-  text-align: center;
-  padding: 15px 5px;
+    text-align: center;
+    padding: 15px 5px;
 }
 
-.compact .dials .digits p strong {
-  font-size: 18px;
-  margin-right: 0;
-}
+    .compact .dials .digits p strong {
+        font-size: 18px;
+        margin-right: 0;
+    }
 
-.compact .dials .digits p strong i {
-  display: block;
-  margin: 0 0 10px;
-}
+        .compact .dials .digits p strong i {
+            display: block;
+            margin: 0 0 10px;
+        }
 
-.compact .dials .digits p sup {
-  font-size: 12px;
-}
+    .compact .dials .digits p sup {
+        font-size: 12px;
+    }
 /* ============================ End Keypad ============================ */
 /*for the step 2 detail*/
-.table2{
+.table2 {
     height: 100%;
     overflow: hidden;
-} /*for the scrolling table*/
-table.table2{
-     border-collapse:collapse;
+}
+/*for the scrolling table*/
+table.table2 {
+    border-collapse: collapse;
     width: 100%;
-} /*for collapsing the row spaces*/
+}
+/*for collapsing the row spaces*/
 .table2 tbody {
-     max-height: 100%;
+    max-height: 100%;
     min-height: 0;
     overflow-y: scroll;
-} /*for the tbody of the table to srcoll*/
+}
+/*for the tbody of the table to srcoll*/
 .table2 tr {
-  border-bottom-color: currentcolor;
-  border-bottom-width: medium;
-  border-collapse: separate;
-  border-spacing: 20px;
-  width: 100%;
-  height:2px;
- /*   height: 97px;*/
-}/*for the row portion of the table and border
+    border-bottom-color: currentcolor;
+    border-bottom-width: medium;
+    border-collapse: separate;
+    border-spacing: 20px;
+    width: 100%;
+    height: 2px;
+    /*   height: 97px;*/
+}
+/*for the row portion of the table and border
 */
 .table2 td {
-    width:20%;
-    margin:0 0 0 20px;
-    padding:15px;
-    background:#222222;
+    width: 20%;
+    margin: 0 0 0 20px;
+    padding: 15px;
+    background: #222222;
     font-size: 12px;
     font-family: "Rajdhani";
     text-transform: capitalize;
-  
-} /*for the individual cell of body table*/
-.table2 td:first-child {
-    border-left: 0 none;
-    border-radius: 5px 0 0 5px;
-}/*for radius*/
-.table2 td:last-child {
-    border-radius: 0 5px 5px 0;
-}/*for radius*/
+}
+    /*for the individual cell of body table*/
+    .table2 td:first-child {
+        border-left: 0 none;
+        border-radius: 5px 0 0 5px;
+    }
+    /*for radius*/
+    .table2 td:last-child {
+        border-radius: 0 5px 5px 0;
+    }
+/*for radius*/
 .table2 #table-list-role thead,
 #table-list thead,
 #tblComments thead,
 table tbody {
-    background:transparent;
-    border:transparent;
-} /*for removing extra background and the border*/
+    background: transparent;
+    border: transparent;
+}
+/*for removing extra background and the border*/
 .table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n+1) {
-  background-color: transparent;
-}/*for removing extra background and the border*/
+    background-color: transparent;
+}
+/*for removing extra background and the border*/
 .table2 table.table tbody tr, table.table tbody tr:nth-of-type(2n) {
-  background-color: transparent;
-}/*for removing extra background and the border*/
-/*for the text on td*/
-.table2 table.table tbody tr td{
-    padding: 20px 20px 20px 10px;
-  text-align: left;
-    border-left:1px solid rgba(250,250,250,0.2);
-    position: relative;
- }
-.table2 table.table tbody tr td:first-child{
-    border-left: 0 none;
-  }
-.table2 table.table tbody tr td::after {
-  box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
-  content: "";
-  height: 94%;
-  position: absolute;
-  right: -1px;
-  top: 0;
-  width: 1px;
+    background-color: transparent;
 }
-.table2 table.table tbody tr td:last-child::after {
-   box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
-}
+    /*for removing extra background and the border*/
+    /*for the text on td*/
+    .table2 table.table tbody tr td {
+        padding: 20px 20px 20px 10px;
+        text-align: left;
+        border-left: 1px solid rgba(250,250,250,0.2);
+        position: relative;
+    }
+
+        .table2 table.table tbody tr td:first-child {
+            border-left: 0 none;
+        }
+
+        .table2 table.table tbody tr td::after {
+            box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+            content: "";
+            height: 94%;
+            position: absolute;
+            right: -1px;
+            top: 0;
+            width: 1px;
+        }
+
+        .table2 table.table tbody tr td:last-child::after {
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+        }
 
 /*step2 detail*/
 .scan-details .label {
-  color: #ffffff;
-  
+    color: #ffffff;
 }
-.scan-details .detail-value {
-  color: #ffffff;
-  }
 
- .scanned-station .label {
-  color: #ffffff;
-  
+.scan-details .detail-value {
+    color: #ffffff;
 }
+
+.scanned-station .label {
+    color: #ffffff;
+}
+
 .scanned-station .detail-value {
-  color: #ffffff;
-  }
+    color: #ffffff;
+}
+
 .dialpad .dials {
     margin: -1px 0 0 0;
 }

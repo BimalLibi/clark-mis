@@ -27,11 +27,11 @@ h6 {
 }
 
 h2 {
-  color: rgb(195, 214, 0);
-  font-family: Fjalla One;
-  font-size: 22px;
-  line-height: 32px;
-  text-transform: uppercase;
+    color: rgb(195, 214, 0);
+    font-family: Fjalla One;
+    font-size: 22px;
+    line-height: 32px;
+    text-transform: uppercase;
 }
 
 a,
@@ -61,25 +61,26 @@ ul {
     }
 }
 
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover, 
-    input:-webkit-autofill:focus, 
-    textarea:-webkit-autofill,
-    textarea:-webkit-autofill:hover,
-    textarea:-webkit-autofill:focus,
-    select:-webkit-autofill,
-    select:-webkit-autofill:hover,
-    select:-webkit-autofill:focus {
-        -webkit-animation-name: autofill;
-        -webkit-animation-fill-mode: both;
-    }
-@media (min-width: 768px) V{
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-animation-name: autofill;
+    -webkit-animation-fill-mode: both;
+}
+
+@media(min-width: 768px){
     h2 {
         font-size: 25px;
     }
 }
 
-@media (min-width: 1400px) {
+@media(min-width: 1400px) {
     .login-logo-wrap {
         margin: 0 0 50px;
     }
@@ -116,10 +117,10 @@ ul {
     text-align: left;
 }
 
-.login-form a:hover,
-.login-form a:focus {
-    color: #c1d72e;
-}
+    .login-form a:hover,
+    .login-form a:focus {
+        color: #c1d72e;
+    }
 
 .login-wrap p {
     width: 100%;
@@ -147,28 +148,28 @@ span.text-danger.field-validation-error span {
     padding-left: 0;
 }
 
-.login-form  .form-group {
+.login-form .form-group {
     position: relative;
 }
 
 .login-form label {
     width: 16px;
     position: absolute;
-    left:0;
-    top:5px;
+    left: 0;
+    top: 5px;
 }
 
-.login-form label img {
-    width: 100%;
-}
+    .login-form label img {
+        width: 100%;
+    }
 
 .login-form .center-box {
-  margin: 20px 0 0;
+    margin: 20px 0 0;
 }
 
 .center-box a {
-  font-size: 16px;
-  text-align: center;
+    font-size: 16px;
+    text-align: center;
 }
 
 .login-form input.form-control {
@@ -180,10 +181,10 @@ span.text-danger.field-validation-error span {
     color: rgb(255, 255, 255);
 }
 
-.login-form input.form-control:focus {
-    border-color: #c3d600;
-    box-shadow: none;
-}
+    .login-form input.form-control:focus {
+        border-color: #c3d600;
+        box-shadow: none;
+    }
 
 .btn-login {
     width: 88px;
@@ -194,40 +195,40 @@ span.text-danger.field-validation-error span {
     transition: all 400ms ease 0s;
 }
 
-.btn-login:hover,
-.btn-login:focus {
-    background-color: #C1D52F;
-    color: #fff;
-}
+    .btn-login:hover,
+    .btn-login:focus {
+        background-color: #C1D52F;
+        color: #fff;
+    }
 
 .checkboxWrap {
     text-align: left;
 }
 
-.checkboxWrap label {
-    background-color: rgba(0, 0, 0, 0);
-    display: inline-block;
-    font-weight: normal;
-    padding: 0;
-    vertical-align: middle;
-    width: auto;
-}
+    .checkboxWrap label {
+        background-color: rgba(0, 0, 0, 0);
+        display: inline-block;
+        font-weight: normal;
+        padding: 0;
+        vertical-align: middle;
+        width: auto;
+    }
 
-.checkboxWrap input[type="checkbox"] {
-    display: inline-block;
-    margin: 0 5px 0 0;
-    vertical-align: middle;
-}
+    .checkboxWrap input[type="checkbox"] {
+        display: inline-block;
+        margin: 0 5px 0 0;
+        vertical-align: middle;
+    }
 
 .rev-slider-full {
     background: rgba(0, 0, 0, 0) radial-gradient(ellipse at center center, #27394a 0%, #040b15 100%) repeat scroll 0 0;
     display: block;
 }
 
-.rev-slider-banner-full,
-.rev-slider-full .tparrows {
-    display: none;
-}
+    .rev-slider-banner-full,
+    .rev-slider-full .tparrows {
+        display: none;
+    }
 
 .inline-group {
     width: 50%;
@@ -239,26 +240,27 @@ span.text-danger.field-validation-error span {
     .login-header .container {
         max-width: 750px;
     }
+
     .login-wrap p {
         width: 320px;
     }
 }
 
-@media  (min-width: 992px) {
+@media (min-width: 992px) {
     .login-header .container {
         max-width: 970px;
         width: auto;
     }
 }
 
-@media  (min-width: 1200px) {
+@media (min-width: 1200px) {
     .login-header .container {
         max-width: 1170px;
         width: auto;
     }
 }
 
-@media  (max-width: 1024px) {
+@media (max-width: 1024px) {
     .login-header .container {
         max-width: 100%;
         padding: 0;
@@ -266,48 +268,50 @@ span.text-danger.field-validation-error span {
 }
 
 .login-header {
-  background-color: rgba(0, 0, 0, 0.7);
-  right: 0;
-  padding: 60px 25px;
-  position: absolute;
-  top: 0;
-  z-index: 1;
+    background-color: rgba(0, 0, 0, 0.7);
+    right: 0;
+    padding: 60px 25px;
+    position: absolute;
+    top: 0;
+    z-index: 1;
 }
 
-@media (min-width: 768px) {
+@media(min-width: 768px) {
     .login-header {
         right: 20%;
         padding: 200px 30px 60px;
     }
 }
 
-@media  (min-width: 1024px) {
+@media (min-width: 1024px) {
     .login-header {
         margin-top: 0;
     }
+
     .login-wrap {
         margin: 0 auto;
         width: auto;
     }
+
     .rev-slider-banner-full,
     .rev-slider-full .tparrows {
         display: block;
     }
 }
 
-@media  (min-width: 1200px) {
+@media (min-width: 1200px) {
 }
 
-label.error, 
+label.error,
 label.valid {
-  background-color: rgba(0, 0, 0, 0);
-  color: rgb(255, 255, 255);
-  font-size: 14px;
-  font-weight: normal;
-  margin-bottom: 0;
-  margin-top: 3px;
-  text-align: left;
-  width: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 0;
+    margin-top: 3px;
+    text-align: left;
+    width: 100%;
 }
 
 .ms-fullscreen-template {
@@ -329,6 +333,7 @@ label.valid {
     font-size: 18px;
     font-weight: bold;
 }
+
 .access-wrap .btn-link {
     display: inline-block;
     padding: 8px 15px;
@@ -338,13 +343,13 @@ label.valid {
     color: #fff;
     text-transform: uppercase;
     cursor: pointer;
-	text-align: center;
+    text-align: center;
 }
 
-.access-wrap .btn-link:hover,
-.access-wrap .btn-link:focus {
-    background-color: #17b3e6;
-    color: #fff;
-    outline: none;
-    text-decoration: none;
-}
+    .access-wrap .btn-link:hover,
+    .access-wrap .btn-link:focus {
+        background-color: #17b3e6;
+        color: #fff;
+        outline: none;
+        text-decoration: none;
+    }
