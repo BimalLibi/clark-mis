@@ -278,19 +278,30 @@
     var fnSlimScroll = function () {
         var touchScrollStep = 1;
 
-        $('#quality-module-app').find('.grid-left').slimScroll({
+        var windowHeight = $(window).height();
+
+        var currentQuestionScroll$ = $('#quality-module-app').find('.current-question-scroll');
+
+        var currentQuestionScrollOffsetTop = currentQuestionScroll$.offset().top;
+        var currentQuestionHeight = windowHeight - currentQuestionScrollOffsetTop;
+
+        currentQuestionScroll$.slimScroll({
             size: '14px',
             width: '100%',
-            height: '530px',
+            height: currentQuestionHeight + 'px',
             alwaysVisible: true,
+            railVisible: false,
             touchScrollStep: touchScrollStep
         });
 
-        $('#quality-module-app').find('.tab-content').slimScroll({
+        var tabContent$ = $('#quality-module-app').find('.tab-content');
+
+        tabContent$.slimScroll({
             size: '14px',
             width: '100%',
-            height: '530px',
+            height: currentQuestionHeight + 'px',
             alwaysVisible: true,
+            railVisible: false,
             touchScrollStep: touchScrollStep
         });
     };
