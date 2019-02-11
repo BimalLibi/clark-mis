@@ -1763,6 +1763,7 @@
                         });
                 },
                 onfilechange: function (event) {
+                    var this$ = this;
                     var file = event.target.files[0];
                     var formData = new FormData();
                     formData.append('file', file);
@@ -1783,10 +1784,11 @@
                         processData: false,
                         data: formData
                     }).done(function (response) {
-                        if (res.success) {
-                            showToast(res.message, 'success');
-                            this.close();
-                            fnUpdateVueProps(res);
+                        if (response.success) {
+                            showToast(response.message, 'success');
+                            fnUpdateVueProps(response);
+                            this$.$refs.file.val('');
+                            this$.close();
                         } else {
                             swalAlert(res.message);
                         }
@@ -1794,7 +1796,6 @@
                             var message = 'Error Saving Answer';
                             swalAlert(message);
                     }).always(function () {
-                        //uploadAgreementFile$.val("");
                         console.log('Always method called');
                     });
 

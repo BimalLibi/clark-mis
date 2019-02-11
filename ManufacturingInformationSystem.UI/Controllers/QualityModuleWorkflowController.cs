@@ -629,7 +629,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         return Json(new
                         {
                             Success = false,
-                            Message = "Invalid File Extension"
+                            Message = "File is Invalid"
                         }, JsonRequestBehavior.AllowGet);
                     }
                 }
