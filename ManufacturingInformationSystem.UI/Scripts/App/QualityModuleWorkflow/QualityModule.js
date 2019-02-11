@@ -1684,20 +1684,14 @@
 <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Select Image</button>
 
 <div v-show="showcamerawindow">
-   <div v-show="!isimagecaptured">
-            <video ref="video" id="video" width="70%" autoplay>
-            <!-- <video ref="video" id="video" width="640" height="480" autoplay></video> -->
-
-    </div>
-    <div v-show="isimagecaptured">
-        <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
-    </div>
+    <video ref="video" id="video" v-show="!isimagecaptured" width="100%" autoplay>
+    <canvas ref="canvas" id="canvas" v-show="isimagecaptured" width="100%"></canvas>
 </div>
                             </div>
                             <div class="modal-footer">
-<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && !isimagecaptured" v-on:click="capture()">Capture</button>
-<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
-<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="save()">Save</button>
+                                <button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && !isimagecaptured" v-on:click="capture()">Capture</button>
+                                <button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
+                                <button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="save()">Save</button>
                                 <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
                                     Cancel
                                 </button>
@@ -1716,11 +1710,12 @@
                 cameramode: function () {
                     return {
                         'camera-mode': this.showcamerawindow || this.isimagecaptured
-                    }
+                    };
                 }
             },
             methods: {
                 loadcamera: function () {
+                    var this$ = this;
                     this.showcamerawindow = !this.showcamerawindow;
                     this.isimagecaptured = false;
                     this.video = this.$refs.video;
@@ -1729,7 +1724,7 @@
                             video: true,
                             audio: false
                         }).then(function (stream) {
-                            this.video.srcObject = stream;
+                            this$.video.srcObject = stream;
                         }).catch(function (e) {
                             console.log(e.name + ": " + e.message);
                         });
@@ -1738,6 +1733,9 @@
                 capture() {
                     this.isimagecaptured = true;
                     this.canvas = this.$refs.canvas;
+                    var context = this.video;
+                    debugger;
+                    //this.canvas.getContext("2d").drawImage(this.video,0,0);
                     this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
                 },
                 save: function () {
