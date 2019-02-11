@@ -883,6 +883,8 @@
         });
 
         // Issues Components
+
+        // Displays Issues List
         Vue.component('issues', {
             props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
@@ -1473,6 +1475,7 @@
             }
         });
 
+        // Modal to Select Adjustment Root Cause on Marking Question as Repair
         Vue.component('adjustment-root-cause-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid', 'comment', 'adjustmentrootcauses'],
             template: `
@@ -1546,6 +1549,7 @@
             }
         });
 
+        // Modal to add comment on Marking Question as Not Fixed
         Vue.component('mark-issue-as-not-fixed-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
             template: `
@@ -1624,6 +1628,7 @@
             }
         });
 
+        // Modal to Select Options [Take Picture or Upload Image]
         Vue.component('upload-options-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
             template: `
@@ -1758,6 +1763,7 @@
             }
         });
 
+        // Component to display list of issue images in Issues list
         Vue.component('issue-images', {
             template: `
                 <div>
@@ -1791,6 +1797,7 @@
             }
         });
 
+        // Component to Display issue images in slide show
         Vue.component('issue-images-slideshow', {
             props: ['index', 'images'],
             template: `
