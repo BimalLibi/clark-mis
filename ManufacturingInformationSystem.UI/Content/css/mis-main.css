@@ -1505,7 +1505,8 @@ right: 90px;
     margin: 20px 0 10px 0;
 }
 
-.btn-details {
+.btn-details,
+.btn-select-image {
     width: auto;
     height: 50px;
     position: relative;
@@ -4089,6 +4090,8 @@ button.swal2-cancel {
 .grid-left {
     background-color: #f1f1f1;
     padding: 20px;
+    height: 704px;
+    overflow-y: scroll;
 }
 
 .grid-right {
@@ -4121,6 +4124,10 @@ button.swal2-cancel {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+}
+.tab-content{
+    height: 600px;
+    overflow-y: scroll;
 }
 
 .quality-summary {
@@ -4348,7 +4355,7 @@ button.swal2-cancel {
     width: 100%;
     border: 1px solid #ccc;
     resize: none;
-    min-height: 100px;
+    min-height: 200px;
     border-radius: 5px;
 }
 
@@ -4432,6 +4439,7 @@ nav.tab-nav {
     overflow: hidden;
     display: flex;
     justify-content: center;
+    height: auto;
 }
 
     nav.tab-nav a {
@@ -4791,6 +4799,7 @@ input:checked + .slider {
     transition: opacity .3s ease;
 }
 
+
 .modal-container {
     width: 800px;
     margin: 40px auto 0;
@@ -4800,6 +4809,9 @@ input:checked + .slider {
     box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
     transition: all .3s ease;
     font-family: Helvetica, Arial, sans-serif;
+}
+.issue-modal-body button{
+    background-image: url(../img/project-sheet-detail-images/Variant-option.png);
 }
 
 .modal-header h3 {
@@ -4869,9 +4881,19 @@ element.style {
     /*font-size: 24px;*/
 }
 /*issue image slideshow start*/
-.issue-img-modal {
-    padding: 70px 60px 60px 60px;
+.camera-mode{
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
     margin: 0;
+}
+.issue-img-modal {
+    padding: 7em 6em 6em 6em;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
 }
 
     .issue-img-modal img {
@@ -4884,6 +4906,7 @@ element.style {
         background-color: transparent;
         color: #fff;
         font-size: 4em;
+        cursor: pointer;
     }
 
 .issue-modal-close {
@@ -4902,4 +4925,22 @@ element.style {
 
 .issue_image_next {
     right: 20px;
+}
+
+/*custom scrollbar style*/
+
+#quality-module ::-webkit-scrollbar {
+    width: 20px;
+}
+
+#quality-module ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+#quality-module ::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.4);
+    border-radius: 10px;
+}
+#quality-module ::-webkit-scrollbar-track {
+    background: #f1f1f1;
 }

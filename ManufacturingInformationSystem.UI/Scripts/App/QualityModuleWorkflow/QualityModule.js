@@ -1673,32 +1673,24 @@
             template: `
                 <transition name="modal">
                     <div class="modal-mask" v-show="show">
-                        <div class="modal-container content-modal">
+                        <div class="modal-container content-modal" :class="cameramode">
                             <div class="issue-modal-header">
                                 <h3 class="text-center label-border form-label"">Upload Options</h3>
                             </div>
                             <div class="issue-modal-body">
 
 <input type="file" ref="file" style="display: none" v-on:change="onfilechange">
-<button v-on:click="loadcamera">Take Image</button> 
-<button v-on:click="$refs.file.click()">Select Image</button>
+<button :class="['btn-select-image']"  v-on:click="loadcamera">Take Image</button> 
+<button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Select Image</button>
 
 <div v-show="showcamerawindow">
    <div v-show="!isimagecaptured">
-            <video ref="video" id="video" width="90%" autoplay>
+            <video ref="video" id="video" width="70%" autoplay>
             <!-- <video ref="video" id="video" width="640" height="480" autoplay></video> -->
-<!--
-            <div>
-                <button id="snap" :class="['btn-cancel']" v-on:click="capture()">Capture</button>
-            </div>
--->
+
     </div>
     <div v-show="isimagecaptured">
         <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
-<!--
-        <button id="snap" :class="['btn-cancel']"  v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
-        <button id="snap" :class="['btn-cancel']"  v-on:click="save()">Save</button>
--->
     </div>
 </div>
                             </div>
@@ -1719,6 +1711,13 @@
                     showcamerawindow: false,
                     isimagecaptured: false
                 };
+            },
+            computed: {
+                cameramode: function () {
+                    return {
+                        'camera-mode': this.showcamerawindow || this.isimagecaptured
+                    }
+                }
             },
             methods: {
                 loadcamera: function () {

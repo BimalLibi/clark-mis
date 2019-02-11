@@ -21,10 +21,10 @@
                     @* Current Question *@
                     <div :class="['grid-well','quality-current-question']">
                         <div :class="{
-                            'grid-header': true,
-                            'success': success,
-                            'fail': fail
-                         }">
+                                'grid-header': true,
+                                'success': success,
+                                'fail': fail
+                             }">
                             <div class="col-md-5">
                                 <h3 v-cloak>{{ qualitymoduleinfo.qualitymodulename }}</h3>
                                 <span v-if="isqualityinspectionapproved">Approved</span>
@@ -39,7 +39,9 @@
                             </div>
                         </div>
 
-                        <div v-if="qualitymoduleinfo.hasqualitymodulestarted" v-cloak>
+                        <div v-if="qualitymoduleinfo.hasqualitymodulestarted" v-cloak
+                             ref="quality-current-question"
+                             id="quality-current-question">
                             <div v-for="(item, i) in questions" :key="item.Id">
                                 <quality-module-question :question="item"
                                                          :index="i"
@@ -80,12 +82,14 @@
             <div class="col-xs-12 col-sm-12">
                 <div class="quality-pending-question fixed-height grid-right">
                     <nav class="tab-nav">
-                        <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Found <span class="count"> {{ unresolvedissuescount }}</span></a> 
-                        <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions <span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a> 
-                        <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions <span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a> 
+                        <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Found <span class="count"> {{ unresolvedissuescount }}</span></a>
+                        <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions <span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a>
+                        <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions <span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a>
                     </nav>
 
-                    <div class="tab-content">
+                    <div class="tab-content"
+                         ref="issues-section"
+                         id="issues-section">
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
                             <div v-if="failedquestions.length">
@@ -109,11 +113,11 @@
                         </div>
 
                         @*<issues v-if="isIssuesSection"
-                :isuserloggedin="isuserloggedin"
-                :user="user"
-                :questions="questions"
-                >
-        </issues>*@
+                                    :isuserloggedin="isuserloggedin"
+                                    :user="user"
+                                    :questions="questions"
+                                    >
+                            </issues>*@
 
                         @* Skipped Questions Section *@
                         <div v-else-if="isSkippedSection">
@@ -161,3 +165,4 @@
 
 <script src="~/assets/plugins/toastr/toastr.min.js"></script>
 <script src="~/Scripts/App/QualityModuleWorkflow/QualityModule.js"></script>
+@*<script src="~/Scripts/vue-slimscroll.js"></script>*@
