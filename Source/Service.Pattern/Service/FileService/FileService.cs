@@ -35,7 +35,7 @@ namespace Service.Pattern
 
         public bool IsImageFileValid(string fileExtension)
         {
-            if (fileExtension == ".jpeg" || fileExtension == ".jpg")
+            if (fileExtension == ".jpeg" || fileExtension == ".jpg" || fileExtension == ".png")
             {
                 return true;
             }

@@ -199,7 +199,7 @@ header h1 {
 
 /*header region with heading and logo and time for smaller screen*/
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*header {
         position: relative;
         padding: 30px 66px 72px;
@@ -229,7 +229,7 @@ header h1 {
 
 /*for the responsive 768px and plus heading logo and time*/
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   /* header h1 {
         font-size: 48px;
     }
@@ -241,7 +241,7 @@ header h1 {
 
 /*for responsive view for 1024 and plus view*/
 
-@media (min-width: 1336px) {
+@media screen and (min-width: 1336px) {
   header {
     padding: 30px 66px 90px;
   }
@@ -260,7 +260,7 @@ header h1 {
 
 /*for responsive view for 1366 and plus view*/
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   header {
     padding: 30px 240px 100px 66px;
   }
@@ -479,7 +479,7 @@ header h1 {
   width: 80px;
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .planned-buttons {
     height: 70px;
     padding: 22px 15px 0 44px;
@@ -516,7 +516,7 @@ header h1 {
   transform: translateY(-50%);
 }
 
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .grad2 {
     height: 47px;
     width: 47px;
@@ -550,7 +550,7 @@ header h1 {
   }
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .grad2 {
     height: 50px;
     width: 50px;
@@ -580,13 +580,13 @@ header h1 {
   }
 }
 
-@media (min-width: 420px) {
+@media screen and (min-width: 420px) {
   .logo {
     width: 200px;
   }
 }
 
-@media (min-width: 500px) {
+@media screen and (min-width: 500px) {
   header {
     text-align: left;
   }
@@ -602,7 +602,7 @@ header h1 {
   }
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .planned-buttons {
     padding: 9px 8px 0 0;
     font-size: 17px;
@@ -613,7 +613,7 @@ header h1 {
   }
 }
 
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   header {
     /* padding: 30px 66px 90px; */
     padding: 10px 15px 100px;
@@ -658,20 +658,20 @@ header h1 {
     width: 190px;
   }
 }
-@media (min-width: 1400px) {
+@media screen and (min-width: 1400px) {
   header {
     padding: 10px 15px 120px;
   }
 }
 
-@media (max-width: 1365px) {
+@media screen and (max-width: 1365px) {
   .search-btn-wrapper {
     position: relative;
     top: -2px;
   }
 }
 
-@media (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
   .flat-border .main-btn {
     width: 126px;
     height: 40px;
@@ -773,27 +773,27 @@ header h1 {
 .status-head span:last-child {
   margin: 0;
 }
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .status-head {
     width: 35%;
   }
 }
-@media (min-width: 1330px) {
+@media screen and (min-width: 1330px) {
   .status-head {
     width: 45%;
   }
 }
-@media (min-width: 1600px) {
+@media screen and (min-width: 1600px) {
   .status-head {
     width: 45%;
   }
 }
-@media (min-width: 1800px) {
+@media screen and (min-width: 1800px) {
   .status-head {
     width: 45%;
   }
 }
-@media (max-width: 479px) {
+@media screen and (max-width: 479px) {
   .list-header {
     font-size: 9px;
   }
@@ -815,7 +815,7 @@ header h1 {
   float: left;
 }
 
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .listing-wrapper {
     width: 33.33%;
     margin: 0 auto 0;
@@ -897,13 +897,13 @@ header h1 {
   width: 70%;
 }
 
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .listing-wrapper ul li {
     font-size: 25px;
   }
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .listing-wrapper ul li {
     font-size: 27px;
   }
@@ -915,7 +915,7 @@ header h1 {
   color: #0b87bf;
   text-align: center;
 }
-@media (min-width: 1200px) and (max-width: 1365px) {
+@media screen and (min-width: 1200px) and (max-width: 1365px) {
   .sequence-number,
   .sequence-number + span {
     margin: 11px 20px 0 0;
@@ -982,21 +982,21 @@ header h1 {
   background-color: rgb(255, 255, 255);
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.total-ongoing-status .counts {
         height: 60px;
         width: 60px;
     }*/
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   /*.total-ongoing-status .counts {
         height: 90px;
         width: 90px;
     }*/
 }
 
-@media (min-width: 1336px) {
+@media screen and (min-width: 1336px) {
   .total-ongoing-status .counts {
     height: 120px;
     width: 120px;
@@ -1006,7 +1006,7 @@ header h1 {
   }
 }
 
-@media (min-width: 1336px) {
+@media screen and (min-width: 1336px) {
   .total-ongoing-status .counts {
     /* height: 110px;
         width: 110px; */
@@ -1015,7 +1015,7 @@ header h1 {
   }
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .total-ongoing-status .counts {
     /* height: 140px;
         width: 140px; */
@@ -1048,26 +1048,26 @@ header h1 {
   font-size: 30px;
 }
 
-@media (min-width: 500px) {
+@media screen and (min-width: 500px) {
   .listing-wrapper ul li {
     min-height: 65px;
     font-size: 25px;
   }
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .listing-wrapper ul li {
     min-height: 40px;
     font-size: 18px;
   }
 }
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .listing-wrapper ul li {
     min-height: 64px;
     font-size: 22px;
   }
 }
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .listing-wrapper ul li {
     min-height: 40px;
     font-size: 20px;
@@ -1094,7 +1094,7 @@ header h1 {
   }
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .total-ongoing-status .counts span {
     /* width: 110px;
         height: 110px; */
@@ -1156,7 +1156,7 @@ header h1 {
 
 /*removed portion*/
 
-@media (min-width: 992px) {
+@media screen and (min-width: 992px) {
   .total-ongoing-status {
     display: flex;
     justify-content: center;
@@ -1446,7 +1446,7 @@ bottom: auto;
   padding: 0 20px 20px;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.main-wrapper{
         height:100%;
         width:100%;
@@ -1480,7 +1480,7 @@ bottom: auto;
 
 /*for the back button*/
 
-@media (max-width: 550px) {
+@media screen and (max-width: 550px) {
   /*.back-button {
         height: 30px;
         position: absolute;
@@ -1492,14 +1492,14 @@ bottom: auto;
 
 /*for the unmanaged button in smaller views*/
 
-@media (max-width: 569px) {
+@media screen and (max-width: 569px) {
   /*.overlay{
         height:900px;
         position:absolute;
     }*/
 }
 
-/*@media(min-width: 1366px) {
+/*@media screen and(min-width: 1366px) {
 .back-button {
 right: 90px;
 }
@@ -1564,7 +1564,7 @@ right: 90px;
   position: relative;
 }
 
-@media (max-width: 991px) {
+@media screen and (max-width: 991px) {
   #detail-planned-goals .hero-section {
     display: block;
   }
@@ -1586,13 +1586,13 @@ right: 90px;
     }*/
 }
 
-@media (max-width: 569px) {
+@media screen and (max-width: 569px) {
   /*.btn-details{
         padding: 6px 31px;
     }*/
 }
 
-@media (min-width: 570px) {
+@media screen and (min-width: 570px) {
   /*.button-wrapper {
          margin: 156px 22px 20px 0;
     }*/
@@ -1768,7 +1768,7 @@ button.btn-details.quality-inspection-approved {
 
 /***/
 
-@media (max-width: 569px) {
+@media screen and (max-width: 569px) {
   /*.variant-option::after, 
     .cbom::after,
     .pick-list::after,
@@ -2026,7 +2026,7 @@ table.table tbody tr:nth-of-type(2n) {
 }
 /* End Support Files Breadcrumb */
 
-@media (max-width: 1365px) {
+@media screen and (max-width: 1365px) {
   table.gradient {
     width: 1000px;
   }
@@ -2035,7 +2035,7 @@ table.table tbody tr:nth-of-type(2n) {
   }
 }
 
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .table2 {
     height: 100%;
     /*width:300px;*/
@@ -2168,7 +2168,7 @@ figure.division1 {
   vertical-align: top;
 }
 
-@media (max-width: 992px) {
+@media screen and (max-width: 992px) {
   .division1 {
     padding: 0 0 15px 0;
   }
@@ -2178,7 +2178,7 @@ figure.division1 {
   }
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .wrapper1 {
     margin: 20px 0 0 0;
   }
@@ -2193,7 +2193,7 @@ figure.division1 {
   }
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.division1{
         width: 25%;
         display: inline-block;
@@ -2205,7 +2205,7 @@ figure.division1 {
     }*/
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   /*.division1{
         margin:0;
         width: 30%;
@@ -2217,7 +2217,7 @@ figure.division1 {
     }*/
 }
 
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .division1 {
     margin: 0;
     width: 25%;
@@ -2225,7 +2225,7 @@ figure.division1 {
   }
 }
 
-@media (min-width: 1575px) {
+@media screen and (min-width: 1575px) {
   .division2 {
     width: 60%;
     padding: 0 20px 20px;
@@ -2251,7 +2251,7 @@ figure.division1 {
   font-weight: 700;
 }
 
-@media (min-width: 540px) {
+@media screen and (min-width: 540px) {
   /*.header-gradient{
         width:280px;
         height:70px;
@@ -2281,7 +2281,7 @@ figure.division1 {
   justify-content: center;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.content-box-1 {
         width: 75%;
         padding:40px 40px;
@@ -2289,7 +2289,7 @@ figure.division1 {
   /*for the search page of EngineerProcessSheetSnapShot*/
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   /*.content-box-1 {
         width: 40%;
         padding:40px 60px;
@@ -2356,7 +2356,7 @@ figure.division1 {
   font-weight: 400;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.search-label1 {
         font-size: 28px;
         font-weight:700;
@@ -2452,20 +2452,20 @@ figure.division1 {
   background-color: #0e6686;
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   /*.project-status {
         font-size:14px;
         width: 80px;
     }*/
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   /*.project-status {
         width: 90px;
     }*/
 }
 
-@media (min-width: 992px) {
+@media screen and (min-width: 992px) {
   .project-status {
     width: 100px;
   }
@@ -2480,7 +2480,7 @@ figure.division1 {
     }*/
 }
 
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .project-status {
     width: 100px;
   }
@@ -2495,7 +2495,7 @@ figure.division1 {
   }
 }
 
-@media (min-width: 1530px) {
+@media screen and (min-width: 1530px) {
   .project-status {
     width: 150px;
   }
@@ -2509,23 +2509,23 @@ figure.division1 {
   float: right;
 }
 
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .status-group {
     width: 35% !important;
   }
 }
-@media (min-width: 1330px) {
+@media screen and (min-width: 1330px) {
   .status-group {
     width: 45% !important;
     min-height: 20px;
   }
 }
-@media (min-width: 1600px) {
+@media screen and (min-width: 1600px) {
   .status-group {
     width: 45% !important;
   }
 }
-@media (min-width: 1800px) {
+@media screen and (min-width: 1800px) {
   .status-group {
     width: 45% !important;
   }
@@ -2657,7 +2657,7 @@ figure.division1 {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ca7e17', endColorstr='#dcaa01', GradientType=0);
 }
 
-@media (min-width: 768px) {
+@media screen and (min-width: 768px) {
   .status-group span {
     /* width: 15%;
         margin: 0 8% 0 2%;
@@ -2672,29 +2672,29 @@ figure.division1 {
     background-color: rgb(193, 193, 193);
   }
 }
-@media (min-width: 1023px) {
+@media screen and (min-width: 1023px) {
   .status-group span {
     padding: 2.8% 0;
   }
 }
-@media (min-width: 1200px) {
+@media screen and (min-width: 1200px) {
   .status-group span {
     padding: 4.5% 0;
     margin: 0 2% 0 1%;
   }
 }
-@media (min-width: 1366px) {
+@media screen and (min-width: 1366px) {
   .status-group span {
     padding: 4.7% 0;
   }
 }
-@media (min-width: 1600px) {
+@media screen and (min-width: 1600px) {
   .status-group span {
     margin: -2.5% 2% 0 1%;
     padding: 5.5% 0;
   }
 }
-@media (min-width: 1800px) {
+@media screen and (min-width: 1800px) {
   .status-group span {
     margin: -2% 2% 0 1%;
     padding: 4.7% 0;
@@ -2862,7 +2862,7 @@ td.td-pdf-link {
 .passcode-wrapper .passcode-wrap {
   display: none;
 }
-@media (max-width: 1023px) {
+@media screen and (max-width: 1023px) {
   .passcode-wrapper .passcode-wrap {
     display: block;
   }
@@ -3040,7 +3040,7 @@ td.td-pdf-link {
   margin: 0 0 10px;
 }
 
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   .search-wrapper,
   .passcode-wrapper {
     width: 960px;
@@ -3060,7 +3060,7 @@ td.td-pdf-link {
   }
 }
 
-/*@media(max-width:600px) {
+/*@media screen and(max-width:600px) {
     .passcode-overlay-title {
         width: 100%;
         display:inline-block;
@@ -3159,7 +3159,7 @@ td.td-pdf-link {
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f4f4f4', endColorstr='#c0c1c3',GradientType=0 );*/
 }
 
-@media (min-width: 1400px) {
+@media screen and (min-width: 1400px) {
   .btn-volume {
     width: 150px;
     height: 150px;
@@ -3629,13 +3629,13 @@ td.td-pdf-link {
   );
 }
 
-@media (min-width: 1330px) {
+@media screen and (min-width: 1330px) {
   .volume-btn-wrap {
     width: 300px;
   }
 }
 
-@media (min-width: 1330px) and (max-width: 1460px) {
+@media screen and (min-width: 1330px) and (max-width: 1460px) {
   .left-align {
     right: 0px;
   }
@@ -3644,7 +3644,7 @@ td.td-pdf-link {
   }
 }
 
-@media (max-width: 1330px) {
+@media screen and (max-width: 1330px) {
   .left-align {
     right: 0px;
   }
@@ -3689,7 +3689,7 @@ td.td-pdf-link {
   }
 }
 
-@media (max-width: 992px) {
+@media screen and (max-width: 992px) {
   .volume-high {
     padding: 0 5px;
   }
@@ -4145,7 +4145,7 @@ button.swal2-cancel {
   cursor: pointer;
 }
 
-@media (min-width: 1400px) {
+@media screen and (min-width: 1400px) {
   #comment_keyboard, .ui-keyboard {
     left: 50%;
     top: calc(50% + -90px);
@@ -4159,7 +4159,7 @@ button.swal2-cancel {
 }
 
 /* =========== Updated CSS Changes 2018 April =========== */
-@media (min-width: 1920px) {
+@media screen and (min-width: 1920px) {
   header {
     padding: 10px 15px 130px;
   }

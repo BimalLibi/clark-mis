@@ -982,6 +982,8 @@
                                 v-on:focus="onFocus">
                             </textarea>
 
+<input type="file" ref="file" style="display: none">
+
                             <div :class="['add-comment-action-wrapper']">
                                 <button :class="['btn-cancel']"
                                     :disabled="iscommentdisabled"
@@ -991,9 +993,8 @@
 
                                 <button :class="['btn-camera']"
                                     :disabled='!isuserloggedin'
-                                    v-on:click="showImage=!showImage">
-                                   <i :class="['fa', 'fa-camera']">
-                                    </i>
+                                    v-on:click="startimageupload">
+                                       <i :class="['fa', 'fa-camera']"></i>
                                 </button>
                             </div>
 
@@ -1081,6 +1082,13 @@
                         v-on:close="onmodalclose">
                     </mark-issue-as-not-fixed-modal>
 
+<upload-options-modal
+    :show="showuploadoptions"
+    :isuserloggedin="isuserloggedin"
+    :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+    v-on:close="onmodalclose">
+</upload-options-modal>
+
                 </div>
             `,
             data: function () {
@@ -1091,6 +1099,8 @@
                     comment: this.question.Comment,
                     showadjustmentrootcausemodal: false,
                     showissuenotfixedmodal: false,
+                    showuploadoptions: false,
+                    loadcameramodal: false,
                     showImage: false,
                     iscommentrequired: false,
                     ispicklistrequired: false
@@ -1280,6 +1290,8 @@
                     }
                     this.showadjustmentrootcausemodal = false;
                     this.showissuenotfixedmodal = false;
+                    this.showuploadoptions = false;
+                    this.loadcameramodal = false;
                 },
                 validateAnswer: function () {
                     this.iscommentrequired = false;
@@ -1360,6 +1372,22 @@
 
                     }
 
+                },
+                startimageupload: function (event) {
+                    this.showImage = !this.showImage;
+                    this.showuploadoptions = true;
+
+                    //if (location.protocol === 'https:') {
+                    //    // show an option to open camera or upload image
+                    //    console.log(location.protocol);
+                    //}
+
+                    //if (location.protocol === 'http:') {
+                    //    // allow user to upload image
+                    //    this.$refs.file.click();
+                    //    // Need to get the selected file and then send it to the server
+                    //    console.log(location.protocol);
+                    //}
                 }
             },
             watch: {
@@ -1640,14 +1668,150 @@
             }
         });
 
+        Vue.component('upload-options-modal', {
+            props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
+            template: `
+                <transition name="modal">
+                    <div class="modal-mask" v-show="show">
+                        <div class="modal-container content-modal">
+                            <div class="issue-modal-header">
+                                <h3 class="text-center label-border form-label"">Upload Options</h3>
+                            </div>
+                            <div class="issue-modal-body">
+
+<input type="file" ref="file" style="display: none" v-on:change="onfilechange">
+<button v-on:click="loadcamera">Take Image</button> 
+<button v-on:click="$refs.file.click()">Select Image</button>
+
+<div v-show="showcamerawindow">
+   <div v-show="!isimagecaptured">
+            <video ref="video" id="video" width="90%" autoplay>
+            <!-- <video ref="video" id="video" width="640" height="480" autoplay></video> -->
+<!--
+            <div>
+                <button id="snap" :class="['btn-cancel']" v-on:click="capture()">Capture</button>
+            </div>
+-->
+    </div>
+    <div v-show="isimagecaptured">
+        <canvas ref="canvas" id="canvas" width="640" height="480"></canvas>
+<!--
+        <button id="snap" :class="['btn-cancel']"  v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
+        <button id="snap" :class="['btn-cancel']"  v-on:click="save()">Save</button>
+-->
+    </div>
+</div>
+                            </div>
+                            <div class="modal-footer">
+<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && !isimagecaptured" v-on:click="capture()">Capture</button>
+<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
+<button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="save()">Save</button>
+                                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </transition>
+            `,
+            data: function () {
+                return {
+                    showcamerawindow: false,
+                    isimagecaptured: false
+                };
+            },
+            methods: {
+                loadcamera: function () {
+                    this.showcamerawindow = !this.showcamerawindow;
+                    this.isimagecaptured = false;
+                    this.video = this.$refs.video;
+                    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                        navigator.mediaDevices.getUserMedia({
+                            video: true,
+                            audio: false
+                        }).then(function (stream) {
+                            this.video.srcObject = stream;
+                        }).catch(function (e) {
+                            console.log(e.name + ": " + e.message);
+                        });
+                    }
+                },
+                capture() {
+                    this.isimagecaptured = true;
+                    this.canvas = this.$refs.canvas;
+                    this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 480);
+                },
+                save: function () {
+                    this.isimagecaptured = false;
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Base64String: this.canvas.toDataURL("image/png")
+                    };
+                    var url = '/QualityModuleWorkflow/SaveIssueImage';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Saving Answer';
+                            swalAlert(message);
+                        });
+                },
+                onfilechange: function (event) {
+                    var file = event.target.files[0];
+                    var formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('id', this.projectsheetqualitymoduledetailid);
+
+                    $.ajaxSetup({
+                        beforeSend: function (xhr) {
+                            xhr.setRequestHeader('userid', vm.user.userId);
+                            xhr.setRequestHeader('username', vm.user.username);
+                        }
+                    });
+
+                    var url = '/QualityModuleWorkflow/UploadIssueImage';
+                    $.ajax({
+                        url: url,
+                        type: 'Post',
+                        contentType: false,
+                        processData: false,
+                        data: formData
+                    }).done(function (response) {
+                        if (res.success) {
+                            showToast(res.message, 'success');
+                            this.close();
+                            fnUpdateVueProps(res);
+                        } else {
+                            swalAlert(res.message);
+                        }
+                    }).fail(function (err) {
+                            var message = 'Error Saving Answer';
+                            swalAlert(message);
+                    }).always(function () {
+                        //uploadAgreementFile$.val("");
+                        console.log('Always method called');
+                    });
+
+                },
+                close: function () {
+                    this.showcamerawindow = false;
+                    this.isimagecaptured = false;
+                    this.$emit('close', false);
+                }
+            }
+        });
+
         Vue.component('issue-images', {
             template: `
                 <div>
-                    <button :disabled="!isuserloggedin" v-on:click="loadcamera" class="issue-img-add">+</button>
-                    <div :class="['issue-images-list']">
-                       
+                    <div :class="['issue-images-list']" v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
                         <div 
-                            v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length"  
                             v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
                             v-on:click="onimageclick(i)"
                             :key="item.ImageUrl"
@@ -1655,6 +1819,10 @@
                                 <img :src="item.ImageUrl"/>
                         </div>
                     </div>
+                    <div v-else>
+                        <p>Image Not Found</p>
+                    </div>
+<!--
                     <div v-show="showcamerawindow">
                         <div v-show="!isimagecaptured">
                                 <video ref="video" id="video" width="640" height="480" autoplay></video>
@@ -1668,10 +1836,11 @@
                             <button id="snap" :class="['btn-cancel']" :disabled="!isuserloggedin" v-on:click="upload()">Save</button>
                         </div>
                     </div>
-
+-->
                     <issue-images-slideshow :images="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs" :index="index" v-on:close="index = null"></issue-images-slideshow>
                 
                 </div>
+
             `,
             props: ['isuserloggedin','question'],
             data: function () {
@@ -1799,8 +1968,6 @@
                 }
             }
         });
-
-
 
         // Skipped Questions Components
         Vue.component('skipped-questions', {

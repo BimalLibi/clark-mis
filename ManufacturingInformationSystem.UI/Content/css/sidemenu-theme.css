@@ -151,7 +151,7 @@ label {
         color: rgb(41, 60, 77);
     }
 
-@media(min-width:1024px) {
+@media screen and(min-width:1024px) {
     .main-content {
         width: 80%;
         padding: 20px 15px;
@@ -162,7 +162,7 @@ label {
     }
 }
 
-@media(min-width: 1366px) {
+@media screen and(min-width: 1366px) {
     .main-content {
         width: 85%;
     }
@@ -171,7 +171,7 @@ label {
     }
 }
 
-@media(min-width: 1920px) {
+@media screen and(min-width: 1920px) {
     .main-content {
         width: 89%;
     }
@@ -307,7 +307,7 @@ span.MsoHyperlink {
         margin-top: 4px;
     }
 
-@media(min-width:768px) {
+@media screen and(min-width:768px) {
     .navbar-brand {
         width: 115px;
         display: inline-block;
@@ -328,7 +328,7 @@ span.MsoHyperlink {
     }
 }
 
-@media(min-width:1024px) {
+@media screen and(min-width:1024px) {
     .navbar-brand img {
         width: auto;
     }
@@ -565,7 +565,7 @@ span.MsoHyperlink {
     -webkit-transform: translateY(-50%);
 }
 
-@media(min-width:1024px) {
+@media screen and(min-width:1024px) {
     .sidebarMenu {
         width: 20%;
         background-color: rgb(33, 34, 32);
@@ -586,7 +586,7 @@ span.MsoHyperlink {
     }
 }
 
-@media(min-width: 1366px) {
+@media screen and(min-width: 1366px) {
     .sidebarMenu {
         width: 15%;
     }
@@ -595,7 +595,7 @@ span.MsoHyperlink {
     }
 }
 
-@media(min-width: 1920px) {
+@media screen and(min-width: 1920px) {
     .sidebarMenu {
         width: 11%;
     }
@@ -696,7 +696,7 @@ footer {
     text-transform: uppercase;
 }
 
-@media(min-width: 420px) {
+@media screen and(min-width: 420px) {
     .member-navigation a {
         padding: 20px;
         font-size: 14px;
@@ -707,7 +707,7 @@ footer {
     display: none;
 }
 
-@media(min-width: 480px) {
+@media screen and(min-width: 480px) {
     .member-navigation a span {
         display: block;
     }
@@ -766,7 +766,7 @@ footer {
         color: #b6cf00;
     }
 
-@media(min-width: 960px) {
+@media screen and(min-width: 960px) {
     .btn-past-events {
         position: absolute;
         top: 25px;
@@ -774,7 +774,7 @@ footer {
     }
 }
 
-@media(min-width: 1024px) {
+@media screen and(min-width: 1024px) {
     .member-navigation {
         margin-top: -30px;
     }
