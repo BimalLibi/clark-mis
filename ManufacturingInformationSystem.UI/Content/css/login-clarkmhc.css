@@ -73,13 +73,13 @@ ul {
         -webkit-animation-name: autofill;
         -webkit-animation-fill-mode: both;
     }
-@media screen and (min-width: 768px) V{
+@media (min-width: 768px) V{
     h2 {
         font-size: 25px;
     }
 }
 
-@media screen and (min-width: 1400px) {
+@media (min-width: 1400px) {
     .login-logo-wrap {
         margin: 0 0 50px;
     }
@@ -235,7 +235,7 @@ span.text-danger.field-validation-error span {
     float: left;
 }
 
-@media screen and (min-width: 768px) {
+@media (min-width: 768px) {
     .login-header .container {
         max-width: 750px;
     }
@@ -244,21 +244,21 @@ span.text-danger.field-validation-error span {
     }
 }
 
-@media screen and  (min-width: 992px) {
+@media  (min-width: 992px) {
     .login-header .container {
         max-width: 970px;
         width: auto;
     }
 }
 
-@media screen and  (min-width: 1200px) {
+@media  (min-width: 1200px) {
     .login-header .container {
         max-width: 1170px;
         width: auto;
     }
 }
 
-@media screen and  (max-width: 1024px) {
+@media  (max-width: 1024px) {
     .login-header .container {
         max-width: 100%;
         padding: 0;
@@ -274,14 +274,14 @@ span.text-danger.field-validation-error span {
   z-index: 1;
 }
 
-@media screen and (min-width: 768px) {
+@media (min-width: 768px) {
     .login-header {
         right: 20%;
         padding: 200px 30px 60px;
     }
 }
 
-@media screen and  (min-width: 1024px) {
+@media  (min-width: 1024px) {
     .login-header {
         margin-top: 0;
     }
@@ -295,7 +295,7 @@ span.text-danger.field-validation-error span {
     }
 }
 
-@media screen and  (min-width: 1200px) {
+@media  (min-width: 1200px) {
 }
 
 label.error, 

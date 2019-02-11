@@ -154,7 +154,7 @@ select[size] {
     margin-bottom: 20px;
 }
 
-@media screen and (min-width: 768px) {
+@media(min-width: 768px) {
     .add-btn-container {
         text-align: right;
     }
@@ -172,7 +172,7 @@ select[size] {
     }
 }
 
-@media screen and (min-width: 1200px) {
+@media(min-width: 1200px) {
     .filter-container .form-control,
     .filter-container .select2-container {
         width: 90% !important;
@@ -468,7 +468,7 @@ td.fixed-content {
     padding: 20px 0 0 !important;
 }
 
-@media screen and (min-width: 1024px) {
+@media(min-width: 1024px) {
     .dataTables_length {
         text-align: left !important;
     }
@@ -570,7 +570,7 @@ td.fixed-content {
     overflow-wrap: break-word;
 }
 
-@media screen and (min-width: 1024px) {
+@media(min-width: 1024px) {
     .dataTables_length {
         text-align: left !important;
     }
