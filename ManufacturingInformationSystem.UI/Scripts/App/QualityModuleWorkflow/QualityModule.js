@@ -299,7 +299,7 @@
         tabContent$.slimScroll({
             size: '14px',
             width: '100%',
-            height: currentQuestionHeight + 'px',
+            height: currentQuestionHeight + 25 + 'px',
             alwaysVisible: true,
             railVisible: false,
             touchScrollStep: touchScrollStep
