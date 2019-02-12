@@ -4894,10 +4894,14 @@ element.style {
     height: 100%;
     width: 100%;
     max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
     .issue-img-modal img {
-        width: 100%
+        max-width: 100%;
+        height: auto;
     }
 
     .issue-img-modal button {
