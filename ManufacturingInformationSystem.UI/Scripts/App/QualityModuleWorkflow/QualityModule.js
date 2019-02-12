@@ -888,6 +888,9 @@
         Vue.component('issues', {
             props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
+<!--
+<transition name="issueitem">
+-->
                 <div>
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
@@ -1012,8 +1015,10 @@
                         :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
                         v-on:close="onmodalclose">
                     </upload-options-modal>
-
                 </div>
+<!--
+</transition>
+-->
             `,
             data: function () {
                 return {
@@ -1768,12 +1773,20 @@
             template: `
                 <div>
                     <div :class="['issue-images-list']" v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
+<!--
+                        <div 
+                            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
+                            v-on:click="onimageclick(i)"
+                            :key="item.ImageUrl"
+                            :style="{ backgroundImage: 'url(' + item.ImageUrl + ')' }"
+                        >
+-->
                         <div 
                             v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
                             v-on:click="onimageclick(i)"
                             :key="item.ImageUrl"
                         >
-                                <img :src="item.ImageUrl"/>
+                            <img :src="item.ImageUrl"/>
                         </div>
                     </div>
                     <div v-else>
@@ -1899,7 +1912,7 @@
                             </textarea>
 
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
-                                :areinputsandcommentdisabled='true' 
+                                :ininputdisabled='true'
                                 :question="question">
                             </issue-type>
 

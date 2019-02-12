@@ -4579,6 +4579,10 @@ button.issue-img-add {
 
 .issue-images-list > div {
     width: calc(100%/3 - 10px);
+    /*height: 115px;
+    background-size: cover;
+    background-position: center center;
+    margin-bottom: 15px;*/
 }
 
 .issue-images-list img {
@@ -4950,3 +4954,24 @@ element.style {
     background: #f1f1f1;
 }
 */
+
+/*Issue Transition Animation Starts*/
+.issueitem-enter-active,
+.issueitem-leave-active {
+    transition: all 2s;
+}
+
+.issueitem-enter,
+.issueitem-leave-to {
+    transform: translateX(3rem);
+    opacity: 0;
+}
+
+.issueitem-leave-active {
+    /* position: absolute; */
+}
+
+.issueitem-move {
+    transition: all 2s;
+}
+/*Issue Transition Animation Ends*/
