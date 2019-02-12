@@ -1305,15 +1305,17 @@
                 startimageupload: function (event) {
                     this.showImage = !this.showImage;
 
-                    if (location.protocol === 'https:') {
-                        // show an option to open camera or upload image
-                        this.showuploadoptions = true;
-                        console.log(location.protocol);
-                    }
+                    if (this.showImage) {
+                        if (location.protocol === 'https:') {
+                            // show an option to open camera or upload image
+                            this.showuploadoptions = true;
+                            console.log(location.protocol);
+                        }
 
-                    if (location.protocol === 'http:') {
-                        // allow user to upload image
-                        this.$refs.file.click();
+                        if (location.protocol === 'http:') {
+                            // allow user to upload image
+                            this.$refs.file.click();
+                        }
                     }
                 },
                 onfilechange: function (event) {
