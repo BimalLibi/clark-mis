@@ -138,15 +138,19 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository
                             .TableAsNoTracking
-                            .Where(c => c.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id == projectSheetQualityModuleId).ToList();
+                            .Where(c => 
+                                c.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id == projectSheetQualityModuleId
+                            );
 
-            foreach (var projectSheetQualityModuleQuestionDTO in projectSheetQualityModuleDetails)
+            foreach (var item in projectSheetQualityModuleDetails)
             {
-                projectSheetQualityModuleQuestionDTO.ProjectSheetQualityModuleQuestionPickListDTOs = projectSheetQualityModuleDetailPickLists.Select(c => new ProjectSheetQualityModuleQuestionPickListDTO()
-                {
-                    PickListId = c.PickListId,
-                    PicklistName = c.PickList.Name
-                }).ToList();
+                item.ProjectSheetQualityModuleQuestionPickListDTOs = projectSheetQualityModuleDetailPickLists
+                    .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(item.Id))
+                    .Select(q => new ProjectSheetQualityModuleQuestionPickListDTO
+                    {
+                        PickListId = q.PickListId,
+                        PicklistName = q.PickList.Name
+                    }).ToList();
             }
         }
 
