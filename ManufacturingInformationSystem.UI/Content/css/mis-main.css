@@ -4532,7 +4532,7 @@ nav.tab-nav {
 }
 
 .repair-inspector-label {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     margin-bottom: 16px;
 }
@@ -4634,6 +4634,7 @@ button.issue-img-add {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font-size: 14px;
 }
 
 .user-detail-left {
@@ -4641,7 +4642,7 @@ button.issue-img-add {
 }
 
     .user-detail-left label, .user-detail-right label {
-        font-size: 16px;
+        font-size: 14px;
     }
 
     .user-detail-left span, .user-detail-right span {
@@ -4677,19 +4678,20 @@ button.issue-img-add {
 
 .content-right {
     width: 220px;
+    font-size: 14px;
 }
 
-    .content-right p {
-        margin-bottom: 10px;
-    }
+.content-right p {
+    margin-bottom: 10px;
+}
 
-    .content-right > div {
-        margin-bottom: 10px;
-    }
+.content-right > div {
+    margin-bottom: 10px;
+}
 
-        .content-right > div.flex-label-wrap:nth-child(2n+2) {
-            margin-bottom: 16px;
-        }
+.content-right > div.flex-label-wrap:nth-child(2n+2) {
+    margin-bottom: 16px;
+}
 
 .flex-label-wrap {
     display: flex;
@@ -4956,7 +4958,7 @@ element.style {
 */
 
 /*Issue Transition Animation Starts*/
-.issueitem-enter-active,
+/*.issueitem-enter-active,
 .issueitem-leave-active {
     transition: all 2s;
 }
@@ -4966,12 +4968,30 @@ element.style {
     transform: translateX(3rem);
     opacity: 0;
 }
-
+*/
 .issueitem-leave-active {
     /* position: absolute; */
 }
-
+/*
 .issueitem-move {
     transition: all 2s;
+}*/
+
+/*.issue-item-transition-enter-active, .issue-item-transition-leave-active {
+    transition: transform 1s ease-out, opacity 1s ease-out;
 }
+
+.issue-item-transition-enter, .issue-item-transition-leave-to {
+    transform: scale(0);
+    opacity: 0;
+}*/
+
+/*.issue-item-transition-leave-active {
+    transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+issue-item-transition-leave-to {
+    transform: scale(0);
+    opacity: 0;
+}*/
 /*Issue Transition Animation Ends*/

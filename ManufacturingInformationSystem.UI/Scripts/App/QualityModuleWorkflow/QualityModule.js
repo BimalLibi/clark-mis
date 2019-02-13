@@ -1284,7 +1284,13 @@
                             postRequest(url, JSON.stringify(entity))
                                 .then(function (res) {
                                     if (res.success) {
-                                        showSuccessToast(res.message, 'success');
+                                        //showSuccessToast(res.message, 'success');
+                                        swal({
+                                            type: 'success',
+                                            text: res.message,
+                                            timer: 3000,
+                                            showConfirmButton: false
+                                        });
                                         fnUpdateVueProps(res);
                                     } else {
                                         this.isverified = false;
