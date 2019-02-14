@@ -105,27 +105,33 @@ namespace Service.Pattern.Service
 
         public ValidationDTO CanProjectBeScanned(string barcode, string barcodeNumber)
         {
-            var processingStageName = this._stationRepository.TableAsNoTracking
-                .Where(x => 
+            var check = ConfigurationManager.AppSettings["CheckQAModuleValidationApproval"];
+
+            if(check.Equals("true"))
+            {
+                var processingStageName = this._stationRepository.TableAsNoTracking
+                .Where(x =>
                     x.BarCode.Equals(barcode) && x.IsActive
                 ).FirstOrDefault().ProcessingStage.Name;
 
-            if(processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
-            {
-                var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
-                var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
-                    .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
-                    .Any(x => !x.FinalApprovalDoneBy.HasValue);
-
-                if (anyQualityInspectionNotApproved)
+                if (processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
                 {
-                    return new ValidationDTO
+                    var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+                    var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                        .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
+                        .Any(x => !x.FinalApprovalDoneBy.HasValue);
+
+                    if (anyQualityInspectionNotApproved)
                     {
-                        Message = "Quality Modules Inspection has not been approved. So scan cannot be completed.",
-                        Output = false
-                    };
+                        return new ValidationDTO
+                        {
+                            Message = "Quality Modules Inspection has not been approved. So scan cannot be completed.",
+                            Output = false
+                        };
+                    }
                 }
             }
+            
             return new ValidationDTO { Output = true };
         }
 
