@@ -571,11 +571,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                HttpPostedFileBase file = Request.Files[0] as HttpPostedFileBase;
-                var projectSheetQualityModuleDetailId = Guid.Parse(Request.Params["id"]);
-
-                if (file != null && file.ContentLength > 0)
+                if (Request.Files.Count != 0)
                 {
+                    HttpPostedFileBase file = Request.Files[0] as HttpPostedFileBase;
+                    var projectSheetQualityModuleDetailId = Guid.Parse(Request.Params["id"]);
+
                     var fileSize = file.ContentLength;
                     var fileExtension = Path.GetExtension(file.FileName).ToLower();
 
@@ -619,8 +619,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         {
                             return Json(new
                             {
-                                Success = false,
-                                Message = "File Size is Invalid"
+                                success = false,
+                                message = "File Size is Invalid"
                             }, JsonRequestBehavior.AllowGet);
                         }
                     }
@@ -628,8 +628,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         return Json(new
                         {
-                            Success = false,
-                            Message = "File is Invalid"
+                            success = false,
+                            message = "File is Invalid"
                         }, JsonRequestBehavior.AllowGet);
                     }
                 }
@@ -637,7 +637,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new
                     {
-                        success = true,
+                        success = false,
                         message = "No file Found"
                     }, JsonRequestBehavior.AllowGet);
                 }

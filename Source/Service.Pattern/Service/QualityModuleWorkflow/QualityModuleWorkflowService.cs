@@ -1062,19 +1062,25 @@ namespace Service.Pattern.Service
 
         public bool RecordIssueImage(Guid projectSheetQualityModuleDetailId, string targetFolderPath)
         {
-            var model = new QAIssueImages
+            var isDuplicateImage = this._qaIssueImagesRepository.GetAllQueryable().Where(x => x.ImageUrl.Equals(targetFolderPath)).Any();
+            if(!isDuplicateImage)
             {
-                Id = Guid.NewGuid(),
-                ImageUrl = targetFolderPath,
-                ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId,
-                CreatedBy = this._authenticationHelper.LoggedInUserID,
-                CreatedDate = DateTime.Now,
-                ModifiedBy = this._authenticationHelper.LoggedInUserID,
-                ModifiedDate = DateTime.Now
-            };
+                var model = new QAIssueImages
+                {
+                    Id = Guid.NewGuid(),
+                    ImageUrl = targetFolderPath,
+                    ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId,
+                    CreatedBy = this._authenticationHelper.LoggedInUserID,
+                    CreatedDate = DateTime.Now,
+                    ModifiedBy = this._authenticationHelper.LoggedInUserID,
+                    ModifiedDate = DateTime.Now
+                };
 
-            this._qaIssueImagesRepository.Insert(model);
-            return this._unitOfWork.Commit();
+                this._qaIssueImagesRepository.Insert(model);
+                return this._unitOfWork.Commit();
+            }
+            return true;
+            
         }
 
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeReset(Guid projectSheetQualityModuleDetailId)

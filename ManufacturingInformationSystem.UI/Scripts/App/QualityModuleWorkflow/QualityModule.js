@@ -1,5 +1,6 @@
 ﻿window.app.qualityModule = (function ($) {
     var vm; // Variable to store Vue Instance
+    var validImageExtensions = ['jpg', 'jpeg', 'png'];
 
     var qualityModuleApp$ = $('#quality-module-app');
 
@@ -919,15 +920,13 @@
                                 </button>
 
                                 <button :class="['btn-camera']"
-                                    :disabled='!isuserloggedin'
+                                    :disabled='!isuservalidqualityinspector'
                                     v-on:click="startimageupload">
                                        <i :class="['fa', 'fa-camera']"></i>
                                 </button>
                             </div>
 
                             <issue-images 
-                                v-if="showImage" 
-                                :isuserloggedin="isuserloggedin"
                                 :question="question">
                             </issue-images>
 
@@ -1013,6 +1012,7 @@
                         :show="showuploadoptions"
                         :isuserloggedin="isuserloggedin"
                         :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        v-on:change="onfilechange"
                         v-on:close="onmodalclose">
                     </upload-options-modal>
                 </div>
@@ -1309,56 +1309,64 @@
 
                 },
                 startimageupload: function (event) {
-                    this.showImage = !this.showImage;
-
-                    if (this.showImage) {
+                    //this.showImage = !this.showImage;
+                    //if (this.showImage) {
                         if (location.protocol === 'https:') {
                             // show an option to open camera or upload image
                             this.showuploadoptions = true;
-                            console.log(location.protocol);
                         }
 
                         if (location.protocol === 'http:') {
                             // allow user to upload image
                             this.$refs.file.click();
+
+                            //// Test Camera
+                            //this.showuploadoptions = true;
                         }
-                    }
+                    //}
                 },
                 onfilechange: function (event) {
-                    var this$ = this;
+                    this.showuploadoptions = false;
                     var file = event.target.files[0];
-                    var formData = new FormData();
-                    formData.append('file', file);
-                    formData.append('id', this.projectsheetqualitymoduledetailid);
-
-                    $.ajaxSetup({
-                        beforeSend: function (xhr) {
-                            xhr.setRequestHeader('userid', vm.user.userId);
-                            xhr.setRequestHeader('username', vm.user.username);
+                    if (file) {
+                        var filename = file.name;
+                        var fileExtension = filename.substr(filename.lastIndexOf('.') + 1).toLowerCase();
+                        if (!validImageExtensions.includes(fileExtension)) {
+                            swalAlert("Image File is not valid");
+                            return;
                         }
-                    });
+                        var formData = new FormData();
+                        formData.append('file', file);
+                        formData.append('id', this.projectsheetqualitymoduledetailid);
 
-                    var url = '/QualityModuleWorkflow/UploadIssueImage';
-                    $.ajax({
-                        url: url,
-                        type: 'Post',
-                        contentType: false,
-                        processData: false,
-                        data: formData
-                    }).done(function (response) {
-                        if (response.success) {
-                            showToast(response.message, 'success');
-                            fnUpdateVueProps(response);
-                        } else {
-                            swalAlert(res.message);
-                        }
-                    }).fail(function (err) {
-                        var message = 'Error Uploading Image';
-                        swalAlert(message);
-                    }).always(function () {
-                        console.log('Always method called');
-                    });
+                        $.ajaxSetup({
+                            beforeSend: function (xhr) {
+                                xhr.setRequestHeader('userid', vm.user.userId);
+                                xhr.setRequestHeader('username', vm.user.username);
+                            }
+                        });
 
+                        var url = '/QualityModuleWorkflow/UploadIssueImage';
+                        $.ajax({
+                            url: url,
+                            type: 'Post',
+                            contentType: false,
+                            processData: false,
+                            data: formData
+                        }).done(function (response) {
+                            if (response.success) {
+                                showToast(response.message, 'success');
+                                fnUpdateVueProps(response);
+                            } else {
+                                swalAlert(response.message);
+                            }
+                        }).fail(function (err) {
+                            var message = 'Error Uploading Image';
+                            swalAlert(message);
+                        }).always(function () {
+                            console.log('Always method called');
+                        });
+                    }
                 }
             },
             watch: {
@@ -1733,40 +1741,46 @@
                 onfilechange: function (event) {
                     var this$ = this;
                     var file = event.target.files[0];
-                    var formData = new FormData();
-                    formData.append('file', file);
-                    formData.append('id', this.projectsheetqualitymoduledetailid);
-
-                    $.ajaxSetup({
-                        beforeSend: function (xhr) {
-                            xhr.setRequestHeader('userid', vm.user.userId);
-                            xhr.setRequestHeader('username', vm.user.username);
+                    if (file) {
+                        var filename = file.name;
+                        var fileExtension = filename.substr(filename.lastIndexOf('.') + 1).toLowerCase();
+                        if (!validImageExtensions.includes(fileExtension)) {
+                            swalAlert("Image File is not valid");
+                            return;
                         }
-                    });
+                        var formData = new FormData();
+                        formData.append('file', file);
+                        formData.append('id', this.projectsheetqualitymoduledetailid);
 
-                    var url = '/QualityModuleWorkflow/UploadIssueImage';
-                    $.ajax({
-                        url: url,
-                        type: 'Post',
-                        contentType: false,
-                        processData: false,
-                        data: formData
-                    }).done(function (response) {
-                        if (response.success) {
-                            showToast(response.message, 'success');
-                            fnUpdateVueProps(response);
-                            this$.$refs.file.val('');
-                            this$.close();
-                        } else {
-                            swalAlert(res.message);
-                        }
-                    }).fail(function (err) {
-                            var message = 'Error Saving Answer';
+                        $.ajaxSetup({
+                            beforeSend: function (xhr) {
+                                xhr.setRequestHeader('userid', vm.user.userId);
+                                xhr.setRequestHeader('username', vm.user.username);
+                            }
+                        });
+
+                        var url = '/QualityModuleWorkflow/UploadIssueImage';
+                        $.ajax({
+                            url: url,
+                            type: 'Post',
+                            contentType: false,
+                            processData: false,
+                            data: formData
+                        }).done(function (response) {
+                            if (response.success) {
+                                this$.close();
+                                showToast(response.message, 'success');
+                                fnUpdateVueProps(response);
+                            } else {
+                                swalAlert(response.message);
+                            }
+                        }).fail(function (err) {
+                            var message = 'Error Uploading Image';
                             swalAlert(message);
-                    }).always(function () {
-                        console.log('Always method called');
-                    });
-
+                        }).always(function () {
+                            console.log('Always method called');
+                        });
+                    }
                 },
                 close: function () {
                     this.showcamerawindow = false;
@@ -1805,7 +1819,7 @@
                 
                 </div>
             `,
-            props: ['isuserloggedin','question'],
+            props: ['question'],
             data: function () {
                 return {
                     index: null
@@ -1919,6 +1933,10 @@
                                 :value="comment">
                             </textarea>
 
+                            <issue-images
+                                :question="question">
+                            </issue-images>
+
                             <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
                                 :ininputdisabled='true'
                                 :question="question">
@@ -1936,6 +1954,8 @@
                                     {{ question.QualityRepairPersonName }}
                                 </div>
                             </div>
+
+                            
                         </div>
 
                         <div class="content-right">
