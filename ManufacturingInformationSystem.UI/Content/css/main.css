@@ -616,6 +616,7 @@ td.fixed-content {
     width: 100%;
     table-layout: fixed;
     margin: 0 auto;
+    background-color: #f1f1f1;
 }
 
 .p-default {

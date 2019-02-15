@@ -4613,7 +4613,9 @@ button.issue-img-add {
     }
 
 .question-title-wrap .badge.old-value {
-    opacity: 0.5;
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #d6d6d6;
 }
 
 .content-left {
@@ -4635,10 +4637,7 @@ button.issue-img-add {
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
-}
-
-.user-detail-left {
-    margin-bottom: 10px;
+    margin: 5px 0;
 }
 
     .user-detail-left label, .user-detail-right label {
@@ -4894,6 +4893,9 @@ element.style {
     text-align: center;
     margin: 0;
 }
+    .camera-mode video {
+        object-fit: fill !important;
+    }
 .issue-img-modal {
     padding: 7em 6em 6em 6em;
     margin: 0;
