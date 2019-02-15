@@ -388,6 +388,7 @@
                         </quality-module-question-type>
 
                         <textarea class="form-control" placeholder="Comment"
+                                readonly
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   v-model="comment"
@@ -636,7 +637,7 @@
             template: `
                 <div>
                     <div v-if="question.QuestionType === 'Input Value with Range'" :key="question.QuestionType">
-                        <input type="text" class="form-control" id="enteredvalue" 
+                        <input type="text" readonly class="form-control" id="enteredvalue" 
                             :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
                             v-on:focus="onFocus" />
@@ -663,7 +664,7 @@
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
 
-                        <input type="number" class="form-control" 
+                        <input type="number" class="form-control" readonly
                             id="enteredvalue"
                             :disabled="areinputsandbuttondisabled" 
                             v-model="inputvalue"
@@ -904,6 +905,7 @@
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
+                                readonly
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -959,7 +961,7 @@
                             <h2 :class="['repair-inspector-label']">Repair Status</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch" >
-                                    <input type="checkbox" 
+                                    <input type="checkbox"  
                                         :disabled="ischeckindisabled"
                                         :value="ischeckedinrepair"
                                         :checked="ischeckedinrepair"
@@ -1390,7 +1392,7 @@
                             <div>
                                 New Value 
                                 <span class="new-value">
-                                    <input type="text" 
+                                    <input type="text" readonly
                                         class="form-control"
                                         :disabled="ininputdisabled" 
                                         v-model="enteredvalue"
@@ -1582,7 +1584,8 @@
                             </div>
                             <div class="issue-modal-body">
                                
-                             <textarea class="form-control" placeholder="Comment" 
+                             <textarea class="form-control" placeholder="Comment"
+                                readonly
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
@@ -1662,10 +1665,8 @@
                             <div class="issue-modal-body">
 
                                 <input type="file" ref="file" style="display: none" v-on:change="onfilechange">
-                                <button :class="['btn-select-image']"  v-on:click="loadcamera">Capture Image</button> 
-                                <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Upload Image</button>
-
-                                <span v-if="mediadeviceslist.length > 1" v-for="item in mediadeviceslist">
+                                <div v-if="mediadeviceslist.length" v-for="item in mediadeviceslist" class="camera-radio-wrap">
+                                    <label class="radio-wrap">  {{ item.label }}                                    
                                     <input 
                                         :id="item.deviceId"
                                         :value="item.deviceId"
@@ -1673,8 +1674,13 @@
                                         v-on:change="loadcamera"
                                         type="radio"
                                     />
-                                        <label> {{ item.label }} </label>
-                                </span>
+                                    <span class="checkmark"></span>
+</label>
+                                </div>
+                                <button :class="['btn-select-image']"  v-on:click="loadcamera">Capture Image</button> 
+                                <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Upload Image</button>
+
+                                
 
                                 <div v-show="showcamerawindow">
                                     <video ref="video" id="video" v-show="!isimagecaptured" width="640" height="420" autoplay></video>
@@ -1720,7 +1726,7 @@
                     };
 
                     var this$ = this;
-                    this.showcamerawindow = !this.showcamerawindow;
+                    this.showcamerawindow = true;
                     this.isimagecaptured = false;
                     this.video = this.$refs.video;
                     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -1980,6 +1986,7 @@
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
+                                readonly
                                 :disabled="true"
                                 :value="comment">
                             </textarea>
