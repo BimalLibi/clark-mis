@@ -1321,7 +1321,7 @@
                             this.$refs.file.click();
 
                             //// Test Camera
-                            this.showuploadoptions = true;
+                            //this.showuploadoptions = true;
                         }
                     //}
                 },
@@ -1665,6 +1665,16 @@
                                 <button :class="['btn-select-image']"  v-on:click="loadcamera">Capture Image</button> 
                                 <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Upload Image</button>
 
+                                <span v-if="mediadeviceslist.length > 1" v-for="item in mediadeviceslist">
+                                    <input 
+                                        :id="item.deviceId"
+                                        :value="item.deviceId"
+                                        v-model="selectedMediaDevice"
+                                        type="radio"
+                                        />
+                                    {{ item.label }}
+                                </span>
+
                                 <div v-show="showcamerawindow">
                                     <video ref="video" id="video" v-show="!isimagecaptured" width="640" height="420" autoplay></video>
                                     <canvas ref="canvas" id="canvas" v-show="isimagecaptured" width="640" height="420"></canvas>
@@ -1686,7 +1696,9 @@
                 return {
                     showcamerawindow: false,
                     isimagecaptured: false,
-                    track: null
+                    mediaTracks: [],
+                    mediadeviceslist: [],
+                    selectedMediaDevice: ''
                 };
             },
             computed: {
@@ -1698,8 +1710,12 @@
             },
             methods: {
                 loadcamera: function () {
+                    if (!this.selectedMediaDevice) {
+                        this.selectedMediaDevice = this.mediadeviceslist[0].deviceId;
+                    }
                     var videoConstraints = {
-                        facingMode: "environment"
+                        //facingMode: "environment"
+                        deviceId: this.selectedMediaDevice
                     };
 
                     var this$ = this;
@@ -1711,7 +1727,7 @@
                             video: videoConstraints,
                             audio: false
                         }).then(function (stream) {
-                            this$.track = stream.getTracks()[0];
+                            this$.mediaTracks = stream.getTracks();
                             this$.video.srcObject = stream;
                         }).catch(function (e) {
                             console.log(e.name + ": " + e.message);
@@ -1790,13 +1806,36 @@
                         });
                     }
                 },
+                stopMediaTracks: function (tracks) {
+                    tracks.forEach(track => {
+                        track.stop();
+                    });
+                },
                 close: function () {
-                    if (this.track) {
-                        this.track.stop();
+                    if (this.mediaTracks.length) {
+                        this.stopMediaTracks(this.mediaTracks);
                     }
                     this.showcamerawindow = false;
                     this.isimagecaptured = false;
                     this.$emit('close', false);
+                }
+            },
+            mounted: function () {
+                var this$ = this;
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    navigator.mediaDevices.enumerateDevices()
+                        .then(function (devices) {
+                            devices.forEach(mediaDevice => {
+                                if (mediaDevice.kind === "videoinput") {
+                                    var obj = {
+                                        deviceId: mediaDevice.deviceId,
+                                        groupId: mediaDevice.groupId,
+                                        label: mediaDevice.label
+                                    };
+                                    this$.mediadeviceslist.push(obj);
+                                }
+                            });
+                        });
                 }
             }
         });
