@@ -1665,17 +1665,17 @@
                             <div class="issue-modal-body">
 
                                 <input type="file" ref="file" style="display: none" v-on:change="onfilechange">
-                                <div v-if="mediadeviceslist.length" v-for="item in mediadeviceslist" class="camera-radio-wrap">
-                                    <label class="radio-wrap">  {{ item.label }}                                    
-                                    <input 
-                                        :id="item.deviceId"
-                                        :value="item.deviceId"
-                                        v-model="selectedMediaDevice"
-                                        v-on:change="loadcamera"
-                                        type="radio"
-                                    />
-                                    <span class="checkmark"></span>
-</label>
+                                <div v-if="mediadeviceslist.length"  class="camera-radio-wrap">
+                                    <label class="radio-wrap" v-for="item in mediadeviceslist">  {{ item.label }}                                  
+                                        <input 
+                                            :id="item.deviceId"
+                                            :value="item.deviceId"
+                                            v-model="selectedMediaDevice"
+                                            v-on:change="loadcamera"
+                                            type="radio"
+                                        />
+                                        <span class="checkmark"></span>
+                                    </label>
                                 </div>
                                 <button :class="['btn-select-image']"  v-on:click="loadcamera">Capture Image</button> 
                                 <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Upload Image</button>
