@@ -1685,7 +1685,8 @@
             data: function () {
                 return {
                     showcamerawindow: false,
-                    isimagecaptured: false
+                    isimagecaptured: false,
+                    track: null
                 };
             },
             computed: {
@@ -1710,6 +1711,7 @@
                             video: videoConstraints,
                             audio: false
                         }).then(function (stream) {
+                            this$.track = stream.getTracks()[0];
                             this$.video.srcObject = stream;
                         }).catch(function (e) {
                             console.log(e.name + ": " + e.message);
@@ -1722,6 +1724,7 @@
                     this.canvas.getContext("2d").drawImage(this.video, 0, 0, 640, 420);
                 },
                 save: function () {
+                    var this$ = this;
                     this.isimagecaptured = false;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
@@ -1731,6 +1734,7 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                this$.close();
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
                             } else {
@@ -1787,6 +1791,9 @@
                     }
                 },
                 close: function () {
+                    if (this.track) {
+                        this.track.stop();
+                    }
                     this.showcamerawindow = false;
                     this.isimagecaptured = false;
                     this.$emit('close', false);
