@@ -1321,7 +1321,7 @@
                             this.$refs.file.click();
 
                             //// Test Camera
-                            //this.showuploadoptions = true;
+                            this.showuploadoptions = true;
                         }
                     //}
                 },
@@ -1657,13 +1657,13 @@
                     <div class="modal-mask" v-show="show">
                         <div class="modal-container content-modal" :class="cameramode">
                             <div class="issue-modal-header">
-                                <h3 class="text-center label-border form-label"">Upload Options</h3>
+                                <h3 class="text-center label-border form-label"">Photo Upload Options</h3>
                             </div>
                             <div class="issue-modal-body">
 
                                 <input type="file" ref="file" style="display: none" v-on:change="onfilechange">
-                                <button :class="['btn-select-image']"  v-on:click="loadcamera">Take Image</button> 
-                                <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Select Image</button>
+                                <button :class="['btn-select-image']"  v-on:click="loadcamera">Capture Image</button> 
+                                <button :class="['btn-select-image']"  v-on:click="$refs.file.click()">Upload Image</button>
 
                                 <div v-show="showcamerawindow">
                                     <video ref="video" id="video" v-show="!isimagecaptured" width="640" height="420" autoplay></video>
@@ -1697,13 +1697,17 @@
             },
             methods: {
                 loadcamera: function () {
+                    var videoConstraints = {
+                        facingMode: "environment"
+                    };
+
                     var this$ = this;
                     this.showcamerawindow = !this.showcamerawindow;
                     this.isimagecaptured = false;
                     this.video = this.$refs.video;
                     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                         navigator.mediaDevices.getUserMedia({
-                            video: true,
+                            video: videoConstraints,
                             audio: false
                         }).then(function (stream) {
                             this$.video.srcObject = stream;
