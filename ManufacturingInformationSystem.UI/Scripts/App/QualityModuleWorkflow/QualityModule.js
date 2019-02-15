@@ -1670,9 +1670,10 @@
                                         :id="item.deviceId"
                                         :value="item.deviceId"
                                         v-model="selectedMediaDevice"
+                                        v-on:change="loadcamera"
                                         type="radio"
-                                        />
-                                    {{ item.label }}
+                                    />
+                                        <label> {{ item.label }} </label>
                                 </span>
 
                                 <div v-show="showcamerawindow">
