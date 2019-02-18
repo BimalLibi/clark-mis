@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\QualityModuleReportController.cs" />
     <Compile Include="Controllers\QualityCheckResultController.cs" />
     <Compile Include="Controllers\QAPicklistController.cs" />
     <Compile Include="Controllers\QAQuestionCategoryController.cs" />
@@ -1266,6 +1267,7 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\QualityModuleReport\qualitymodulereport.js" />
     <Content Include="Scripts\App\QAPicklist\Create.js" />
     <Content Include="Scripts\App\QAPicklist\QAPicklist.js" />
     <Content Include="Scripts\App\QAPicklist\Reorder.js" />
@@ -2424,6 +2426,8 @@
     <Content Include="Views\QualityModuleWorkflow\_QualityModule.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\allModelRangeTable.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\perModelRangeTable.cshtml" />
+    <Content Include="Views\QualityModuleReport\Index.cshtml" />
+    <Content Include="Views\AndonReport\CommentLog.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

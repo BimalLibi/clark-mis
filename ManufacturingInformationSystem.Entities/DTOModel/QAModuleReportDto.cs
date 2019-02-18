@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ManufacturingInformationSystem.Entities.DTOModel
+{
+    public class DataTableColumn
+    {
+        public string mData { get; set; }
+        public int[] aTargets { get; set; }
+        public bool bSortable { get; set; } = false;
+        public bool bSearchable { get; set; } = false;
+    }
+
+    public class QAModuleReportDTO
+    {
+        public object DataTableColumns { get; set; }
+        public object TableData { get; set; }
+        public int TotalDisplayRecord { get; set; }
+        public int TotalDataCount { get; set; }
+        public string HTMLTable { get; set; }
+    }
+}

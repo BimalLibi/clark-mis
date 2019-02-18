@@ -125,6 +125,8 @@
     <Compile Include="Service\ProjectSheetSchedule\ProjectSheetScheduleService.cs" />
     <Compile Include="Service\ProjectSheet\IProjectSheetService.cs" />
     <Compile Include="Service\ProjectSheet\ProjectSheetService.cs" />
+    <Compile Include="Service\QualityModuleReport\IQualityModuleReportService.cs" />
+    <Compile Include="Service\QualityModuleReport\QualityModuleReportService.cs" />
     <Compile Include="Service\QualityModuleWorkflow\IQualityModuleWorkflowService.cs" />
     <Compile Include="Service\QualityModuleWorkflow\QualityModuleWorkflowService.cs" />
     <Compile Include="Service\QuestionType\IQuestionTypeService.cs" />
