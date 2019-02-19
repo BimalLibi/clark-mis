@@ -820,6 +820,8 @@ window.app.QuestionCreate = (function ($) {
 
             var form = $("#CreateQuestionForm");
             if (!form.valid()) {
+                var msg = "Please fill all the required fields.";
+                errorBox(msg);
                 return;
             }
             var isActive = $('#active').prop('checked');
