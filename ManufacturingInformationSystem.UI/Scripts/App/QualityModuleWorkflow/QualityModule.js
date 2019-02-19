@@ -316,8 +316,6 @@
         fnGetQualityCheckResultOptions();
         fnGetPicklistOptions();
         fnGetAdjustmentRootCauseOptions();
-
-        
     };
 
     // Vue Part Starts
@@ -415,6 +413,7 @@
 
                     <div class="form-btn-wrap">
                         <button class="btn btn-grey btn-prev"
+                                :class="{'quality-approved-prev-btn': isqualityinspectionapproved}"
                                 :disabled="index === 0"
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
@@ -482,19 +481,26 @@
                 isnextbuttondisabled: function () {
                     if (!this.areallanswersvalid) {
                         return this.index + 1 === this.maxindex;
-                    }
-                    if (this.areallanswersvalid && !this.isqualityinspectionapproved) {
+                    } else {
                         return this.index + 1 === this.maxindex + 1;
+
                     }
-                    if (this.areallanswersvalid && this.isqualityinspectionapproved) {
-                        return this.index + 1 === this.maxindex + 2;
-                    }
+                    //if (this.areallanswersvalid && !this.isqualityinspectionapproved) {
+                    //    return this.index + 1 === this.maxindex + 1;
+                    //}
+                    //if (this.areallanswersvalid && this.isqualityinspectionapproved) {
+                    //    return this.index + 1 === this.maxindex + 2;
+                    //}
                 },
                 issubmitbuttonvisible: function () {
-                    return (this.index < this.maxindex && !this.isuserqaadmin) || !this.isanswered;
+                    if (this.isanswered) {
+                        return this.index < this.maxindex && !this.isuserqaadmin && !this.isqualityinspectionapproved;
+                    } else {
+                        return this.index < this.maxindex;
+                    }
                 },
                 isresetbuttonvisible: function () {
-                    return this.index < this.maxindex && this.isuserqaadmin && this.isanswered;
+                    return this.index < this.maxindex && this.isuserqaadmin && this.isanswered && !this.isqualityinspectionapproved;
                 },
                 isapprovebuttonvisible: function () {
                     return this.index >= this.maxindex;
@@ -595,6 +601,15 @@
                         EnteredValue: this.enteredvalue,
                         Comment: this.comment
                     };
+
+
+                    if (this.question.QuestionType.toLowerCase().includes('Pass / Fail'.toLowerCase())) {
+                        if (!this.qualitycheckresultid) {
+                            swalAlert('Select at least one of the results, Pass or Fail.');
+                            return;
+                        }
+                    }
+
                     this.validateAnswer();
 
                     if (this.iscommentrequired && !entity.Comment) {
@@ -1717,12 +1732,23 @@
             },
             methods: {
                 loadcamera: function () {
-                    if (!this.selectedMediaDevice) {
-                        this.selectedMediaDevice = this.mediadeviceslist[0].deviceId;
+                    //if (!this.selectedMediaDevice) {
+                    //    this.selectedMediaDevice = this.mediadeviceslist[0].deviceId;
+                    //}
+                    //var videoConstraints = {
+                    //    //facingMode: "environment"
+                    //    deviceId: this.selectedMediaDevice
+                    //};
+
+                    var videoConstraints = {};
+                    if (this.selectedMediaDevice === "") {
+                        videoConstraints.facingMode = "environment";
+                    } else {
+                        videoConstraints.deviceId = { exact: this.selectedMediaDevice };
                     }
-                    var videoConstraints = {
-                        //facingMode: "environment"
-                        deviceId: this.selectedMediaDevice
+                    const constraints = {
+                        video: videoConstraints,
+                        audio: false
                     };
 
                     var this$ = this;
@@ -1730,15 +1756,13 @@
                     this.isimagecaptured = false;
                     this.video = this.$refs.video;
                     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                        navigator.mediaDevices.getUserMedia({
-                            video: videoConstraints,
-                            audio: false
-                        }).then(function (stream) {
-                            this$.mediaTracks = stream.getTracks();
-                            this$.video.srcObject = stream;
-                        }).catch(function (e) {
-                            console.log(e.name + ": " + e.message);
-                        });
+                        navigator.mediaDevices.getUserMedia(constraints)
+                            .then(function (stream) {
+                                this$.mediaTracks = stream.getTracks();
+                                this$.video.srcObject = stream;
+                            }).catch(function (e) {
+                                console.log(e.name + ": " + e.message);
+                            });
                     }
                 },
                 capture() {

@@ -3887,6 +3887,7 @@ textarea.form-styled,
 .ui-keyboard input {
     min-height: 120px;
     margin: 0 0 20px;
+    color: #fff !important;
 }
 
 .btn-confirm,
@@ -4295,7 +4296,8 @@ button.swal2-cancel {
 }
 
 :disabled {
-    opacity: 0.8 !important;
+    opacity: 0.6 !important;
+    cursor: not-allowed;
 }
 
 .grid-body .btn.selected span {
@@ -4418,9 +4420,13 @@ button.swal2-cancel {
     }
 
     .form-btn-wrap .btn-grey {
-        background-color: #cfcfcf;
+        background-color: #a5a5a5;
         width: 70px;
         margin-right: 0px;
+    }
+
+    .form-btn-wrap .quality-approved-prev-btn {
+        margin-right: 30px;
     }
 
     .form-btn-wrap .btn-prev img {
