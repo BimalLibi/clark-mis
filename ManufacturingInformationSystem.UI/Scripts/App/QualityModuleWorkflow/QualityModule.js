@@ -503,7 +503,7 @@
                     return this.index < this.maxindex && this.isuserqaadmin && this.isanswered && !this.isqualityinspectionapproved;
                 },
                 isapprovebuttonvisible: function () {
-                    return this.index >= this.maxindex;
+                    return this.index >= this.maxindex && !this.isqualityinspectionapproved;
                 },
                 areinputsandbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || this.isanswered;
