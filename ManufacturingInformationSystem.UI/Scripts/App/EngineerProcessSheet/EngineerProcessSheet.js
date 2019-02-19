@@ -488,6 +488,8 @@ window.app.engineerProjectSheet = (function ($) {
             return;
         }
 
+        fnGetQualityInspectionStatus();
+
         $(document).find('div .table-detail').html('');
         //$('#detail-planned-goals').show();
         $('#search-planned-goals').removeClass("open");
@@ -637,17 +639,7 @@ window.app.engineerProjectSheet = (function ($) {
         fnToggleQualityStatusClass(args.status, args.selector$);
     };
 
-    var fnDetail = function (e) {
-        e.preventDefault();
-        //var projectNumber = $(this).attr('data-id');
-        $(".interactive-ui-login").addClass("hidden");
-        projectNumber = $(this).attr('data-id');
-        var currentStateId = '#' + $(this).parent().attr('state-for');
-
-        if (projectNumber == 'undefined' || !projectNumber) {
-            return;
-        }
-
+    var fnGetQualityInspectionStatus = function () {
         var qualityOfflineId = qualityOffline$.val();
         var finalQualityId = finalQuality$.val();
 
@@ -685,6 +677,21 @@ window.app.engineerProjectSheet = (function ($) {
                 });
                 return false;
             });
+    };
+
+    var fnDetail = function (e) {
+        e.preventDefault();
+        //var projectNumber = $(this).attr('data-id');
+        $(".interactive-ui-login").addClass("hidden");
+        projectNumber = $(this).attr('data-id');
+        var currentStateId = '#' + $(this).parent().attr('state-for');
+
+        if (projectNumber == 'undefined' || !projectNumber) {
+            return;
+        }
+
+        // Get Quality Inspection Status for Quality Offline and Final Quality
+        fnGetQualityInspectionStatus();
 
         //$(currentStateId).hide();
 
