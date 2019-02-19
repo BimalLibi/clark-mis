@@ -272,7 +272,7 @@ namespace Service.Pattern.Service
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Quality process cannot be started because the project has not been scanned in any station."
+                    ValidationMessage = "Quality process cannot be started because the project has not been scanned in INSPECTION STATION"
                 };
             }
 
