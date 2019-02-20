@@ -5019,8 +5019,9 @@ label.radio-wrap:not(:last-child) {
     right: 20px;
 }
 
-.final-approval-warning {
+.final-approval-warning, .invalid-quality-inspector {
     color: #de0000;
+    padding-top: 10px;
 }
 /*custom scrollbar style*/
 /*
