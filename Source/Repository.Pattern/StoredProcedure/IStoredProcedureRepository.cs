@@ -29,7 +29,7 @@ namespace Repository.Pattern.Repositories
         DataTable GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
          
         List<ReportColumnsInfo> GetSchemaForQualitySummary();
-        DataTable GetQualityModuleSummaryReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
+        DataTable GetQualityModuleSummaryReport( DateTime? fromDate, DateTime? toDate, string modelFamily);
 
     }
 }

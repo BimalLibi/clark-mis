@@ -18,8 +18,8 @@ namespace Service.Pattern.Service
         DataTable GetQualityModuleFailedReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
 
         QAModuleReportDTO GetInitQualityModuleSummaryReport();
-        QAModuleReportDTO GetQualityModuleSummaryReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
-        DataTable GetQualityModuleSummaryReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
+        QAModuleReportDTO GetQualityModuleSummaryReportData(DateTime? fromDate, DateTime? toDate, string modelFamily);
+        DataTable GetQualityModuleSummaryReportDataTable(DateTime? fromDate, DateTime? toDate, string modelFamily);
 
     }
 }

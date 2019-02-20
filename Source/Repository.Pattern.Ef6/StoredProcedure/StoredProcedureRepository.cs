@@ -449,7 +449,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public DataTable GetQualityModuleSummaryReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily)
+        public DataTable GetQualityModuleSummaryReport(DateTime? fromDate, DateTime? toDate, string modelFamily)
         {
             DataTable table = new DataTable();
 
@@ -458,17 +458,7 @@ namespace Repository.Pattern.Ef6.Repositories
             using (var cmd = new SqlCommand("ReportQualityModuleSummaryReport", con))
             using (var da = new SqlDataAdapter(cmd))
             {
-                var parameters = new List<SqlParameter>();
-                parameters.Add(new SqlParameter()
-                {
-                    ParameterName = "skip",
-                    Value = skip
-                });
-                parameters.Add(new SqlParameter()
-                {
-                    ParameterName = "take",
-                    Value = maxResultCount
-                });
+                var parameters = new List<SqlParameter>();  
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "fromDate",

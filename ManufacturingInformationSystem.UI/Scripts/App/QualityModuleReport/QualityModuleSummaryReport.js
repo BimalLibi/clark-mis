@@ -113,6 +113,7 @@ window.app.QualityModuleSummaryReport = (function ($) {
                 "bDestroy": true,
                 "bServerSide": true,
                 "scrollX": true,
+                "paging": false,
                 //"lengthMenu": [[1,5, 10, 50, 100, 250], [1, 5, 10, 50, 100, 250]],
                 //"pageLength": 10,
                 "ajax": {

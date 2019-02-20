@@ -188,7 +188,7 @@ namespace Service.Pattern.Service
             {
                 mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
-                title = x.Caption
+                title = x.Caption.ToCapitizeString()
             }).ToList();
 
             #region Commented Codes 
@@ -260,22 +260,14 @@ namespace Service.Pattern.Service
             return result;
         }
 
-        public QAModuleReportDTO GetQualityModuleSummaryReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily)
+        public QAModuleReportDTO GetQualityModuleSummaryReportData(DateTime? fromDate, DateTime? toDate, string modelFamily)
         {
             var result = new QAModuleReportDTO();
             var reportDataTable = new System.Data.DataTable("reportTable");
 
             //perpare my result here
-            reportDataTable = _storedProcedureRepository.GetQualityModuleSummaryReport(skip, maxResultCount, fromDate, toDate, modelFamily);
-
-            //for pagination
-            var dt = new DataTable();
-            dt = reportDataTable.Clone();
-            foreach (var item in reportDataTable.AsEnumerable().Skip(skip).Take(maxResultCount))
-            {
-                dt.ImportRow(item);
-            }
-            var json = JsonConvert.SerializeObject(dt.ToDynamicList(), Formatting.Indented);
+            reportDataTable = _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);  
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
 
             result.TotalDataCount = reportDataTable.Rows.Count;
             result.TableData = json.Replace("\r\n", "");
@@ -284,9 +276,9 @@ namespace Service.Pattern.Service
         }
 
 
-        public DataTable GetQualityModuleSummaryReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily)
+        public DataTable GetQualityModuleSummaryReportDataTable(DateTime? fromDate, DateTime? toDate, string modelFamily)
         {
-            return _storedProcedureRepository.GetQualityModuleSummaryReport(skip, maxResultCount, fromDate, toDate, modelFamily);
+            return _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);
         } 
 
         private List<DataTableColumn> GetSummaryReportColumnName()
@@ -297,7 +289,7 @@ namespace Service.Pattern.Service
             {
                 mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
-                title = x.Caption
+                title = x.Caption.ToCapitizeString()
             }).ToList(); 
           
         }

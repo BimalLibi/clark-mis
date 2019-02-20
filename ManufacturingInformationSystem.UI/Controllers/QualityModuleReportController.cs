@@ -132,12 +132,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         public JsonResult GetQualityModelSummaryReport(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily)
-        {
-            var skip = 0;
-            var maxResultCount = 1;
-            var draw = Convert.ToInt32(Request["draw"]);
-
-            var data = _qualityModuleReportService.GetQualityModuleSummaryReportData(skip, maxResultCount, fromDate, toDate, truckmodelfamily);
+        { 
+            var draw = Convert.ToInt32(Request["draw"]); 
+            var data = _qualityModuleReportService.GetQualityModuleSummaryReportData(fromDate, toDate, truckmodelfamily);
 
             return Json(new
             {
@@ -151,10 +148,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         public ActionResult ExportQualityModelSummaryReport(DateTime? fromDate, DateTime? toDate, string truckmodelfamily)
-        {
-            var skip = 0; //Convert.ToInt32(Request["start"]);
-            var maxResultCount = 1;//Convert.ToInt32(Request["length"]);
-            var data = _qualityModuleReportService.GetQualityModuleSummaryReportDataTable(skip, maxResultCount, fromDate, toDate, truckmodelfamily);
+        { 
+            var data = _qualityModuleReportService.GetQualityModuleSummaryReportDataTable(fromDate, toDate, truckmodelfamily);
 
             var grid = new GridView();
             grid.DataSource = data;
