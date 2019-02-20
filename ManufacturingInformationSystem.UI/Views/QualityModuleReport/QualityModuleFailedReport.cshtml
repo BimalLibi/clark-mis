@@ -13,6 +13,16 @@
         <li class="active">@ViewBag.Title</li>
     </ul>
 }
+<style>
+    table.dataTable tbody tr td:last-child {
+        text-align: left;
+        background-color: none !important;
+    }
+
+    table {
+        white-space: nowrap;
+    }
+</style>
 <div class="row">
     <div class="col-sm-6">
     </div>
@@ -96,7 +106,7 @@
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://code.highcharts.com/modules/data.js"></script>
     <script src="https://code.highcharts.com/modules/drilldown.js"></script>
-    <script src="~/Scripts/App/QualityModuleReport/qualitymodulereport.js"></script>
+    <script src="~/Scripts/App/QualityModuleReport/QualityModuleFailedReport.js"></script>
     <script>
     </script>
 }

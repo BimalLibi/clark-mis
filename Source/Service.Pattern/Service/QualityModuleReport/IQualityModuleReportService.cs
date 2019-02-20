@@ -13,8 +13,13 @@ namespace Service.Pattern.Service
 {
     public interface IQualityModuleReportService
     {
-        QAModuleReportDTO GetInitQualityModuleReport();
-        QAModuleReportDTO GetQualityModuleReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet, List<DataTableColumn> columns);
-        DataTable GetQualityModuleReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet, List<DataTableColumn> columns);
+        QAModuleReportDTO GetInitQualityModuleFailedReport();
+        QAModuleReportDTO GetQualityModuleFailedReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
+        DataTable GetQualityModuleFailedReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
+
+        QAModuleReportDTO GetInitQualityModuleSummaryReport();
+        QAModuleReportDTO GetQualityModuleSummaryReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
+        DataTable GetQualityModuleSummaryReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
+
     }
 }

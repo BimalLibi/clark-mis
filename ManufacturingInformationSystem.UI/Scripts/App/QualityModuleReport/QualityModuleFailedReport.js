@@ -5,7 +5,7 @@ if (!window.app) {
     window.app = {};
 }
 
-window.app.qualityModelReport = (function ($) {
+window.app.QualityModuleFailedReport = (function ($) {
     var view = $('#table-list');
     var table;//= view.DataTable(); 
 
@@ -35,17 +35,18 @@ window.app.qualityModelReport = (function ($) {
 
             $("#btnSearch").on("click", function (e) {
                 e.preventDefault();
-                table.search("").draw();
+                table.ajax.reload(); 
             });
 
             $("#btnExport").on("click", function (e) {
                 e.preventDefault();
                 fnAndOnReportExport();
             });
-             
+
             $("#btnResetSearchFilter").on("click", function (e) {
                 e.preventDefault();
                 fnClearAllFilter();
+                table.ajax.reload(); 
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();
@@ -53,21 +54,20 @@ window.app.qualityModelReport = (function ($) {
             //});
         },
         fnClearAllFilter = function (e) {
-            var d = new Date(); 
+            var d = new Date();
             $('#fromDate').val(window.moment(d).format("MM/DD/YYYY"));
-            $('#toDate').val(window.moment(d).format("MM/DD/YYYY")); 
+            $('#toDate').val(window.moment(d).format("MM/DD/YYYY"));
             $("#projectNumber").val("");
             $("#serialNumber").val("");
             $("#truckmodelfamily").select2("val", "");
             $("#qualitymodel").select2("val", "");
 
-            table.search("").draw();
         },
         initUI = function () {
 
             $.ajax({
                 type: 'GET',
-                url: '/QualityModuleReport/InitQualityModelReport',
+                url: '/QualityModuleReport/InitQualityModelFailedReport',
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
@@ -105,46 +105,44 @@ window.app.qualityModelReport = (function ($) {
             }
 
             table = view.DataTable({
-                //"responsive": true,
+                "responsive": false,
                 "deferRender": true,
                 "orderSequence": ["desc"],
                 "bProcessing": false,
                 "sPagination": true,
                 "bAutoWidth": false,
                 "searching": false,
-                "destroy": true,
+                "bDestroy": true,
                 "bServerSide": true,
                 "scrollX": true,
+                "lengthMenu": [[1,5, 10, 50, 100, 250], [1, 5, 10, 50, 100, 250]],
+                "pageLength": 10,
                 "ajax": {
-                    "url": "/QualityModuleReport/GetQualityModelReport",
+                    "url": "/QualityModuleReport/GetQualityModelFailedReport",
                     "type": "POST",
-                    "dataSrc": function (response) {
-                        debugger; 
-                        var tablePageInfo = table.page.info();
+                    "dataSrc": function (response) { 
+                        //let x =  {
+                        //    aaData: JSON.parse(response.aaData),
+                        //    iTotalDisplayRecords: 1,
+                        //    iTotalRecords: 33,
+                        //    sEcho: "1",
+                        //    draw : 1
+                        //}; 
+                        //return x;
+                        //var tablePageInfo = table.page.info();
                         let resultList = JSON.parse(response.aaData);
-                        response.data = resultList;
-                        response.aaData = resultList;
-                        //table.fnInfoCallback({
-                        //    recordsTotal: response.iTotalRecords,
-                        //    recordsFiltered: response.iTotalDisplayRecords,
-                        //    data: resultList
-                        //});
-                        response.draw = 1;
-
-                        //table.clear();
-                        //table.rows.add(resultList);
-                        //table.draw();
-                        return resultList; 
-                    }, 
-                    "data": function (aoData) {
+                        //response.data = resultList;
+                        //response.aaData = resultList; 
+                        return resultList;
+                    },
+                    "data": function (aoData) { 
                         aoData.fromDate = $('#fromDate').val();
                         aoData.toDate = $('#toDate').val();
                         aoData.projectNumber = $("#projectNumber").val();
                         aoData.serialNumber = $("#serialNumber").val();
-                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined)? $("#truckmodelfamily").val().join(',') : null;
+                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : null;
                         aoData.qualitymodel = $("#qualitymodel").val();
-                        aoData.columns = dataTableColumn;
-                    }, 
+                    },
                     "aoColumnDefs": dataTableColumn
                 },
                 //"sAjaxSource": "/QualityModuleReport/GetQualityModelReport", 
@@ -161,7 +159,7 @@ window.app.qualityModelReport = (function ($) {
                 "aoColumnDefs": dataTableColumn,
 
                 "fnDrawCallback": function (oSettings) {
-                    $(oSettings.aoColumns[0].nTh).attr("class", ""); 
+                    $(oSettings.aoColumns[0].nTh).attr("class", "");
                 },
                 "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                     $('.page-content').css('height', $('.page-container').height());
@@ -190,8 +188,8 @@ window.app.qualityModelReport = (function ($) {
         },
         fnAndOnReportExport = function () {
             var fromDate = $('#fromDate').val();
-            var toDate = $('#toDate').val(); 
-            window.location.href = "/QualityModuleReport/ExportQualityModelReport?fromDate=" + fromDate + "&toDate=" + toDate;
+            var toDate = $('#toDate').val();
+            window.location.href = "/QualityModuleReport/ExportQualityModelFailedReport?fromDate=" + fromDate + "&toDate=" + toDate;
         },
         notification = function (message, type) {
             var notify = noty({
@@ -226,4 +224,4 @@ window.app.qualityModelReport = (function ($) {
 
 }(jQuery));
 
-jQuery(app.qualityModelReport.onDocumentReady);
+jQuery(app.QualityModuleFailedReport.onDocumentReady);

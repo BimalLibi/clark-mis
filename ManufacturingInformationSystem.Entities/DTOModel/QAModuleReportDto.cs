@@ -9,6 +9,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     public class DataTableColumn
     {
         public string mData { get; set; }
+        public string title { get; set; }
         public int[] aTargets { get; set; }
         public bool bSortable { get; set; } = false;
         public bool bSearchable { get; set; } = false;
@@ -21,5 +22,11 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int TotalDisplayRecord { get; set; }
         public int TotalDataCount { get; set; }
         public string HTMLTable { get; set; }
+    }
+
+    public class ReportColumnsInfo
+    {
+        public string Caption { get; set; }
+        public string ColumnName { get; set; }
     }
 }

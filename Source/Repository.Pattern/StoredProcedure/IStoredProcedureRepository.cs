@@ -24,5 +24,12 @@ namespace Repository.Pattern.Repositories
         List<MISImportDTO> ImportProjectFromBAAN(List<string> projectNumberList);
         List<AndOnReportDTO> GetReprtData(DateTime fromDate, DateTime toDate);
         int DeleteMISImportProjectNumber(string projectNumber);
+
+        List<ReportColumnsInfo> GetSchemaForQualityFail();
+        DataTable GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
+         
+        List<ReportColumnsInfo> GetSchemaForQualitySummary();
+        DataTable GetQualityModuleSummaryReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string modelFamily);
+
     }
 }
