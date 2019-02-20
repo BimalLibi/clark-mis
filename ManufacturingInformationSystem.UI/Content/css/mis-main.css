@@ -5019,8 +5019,10 @@ label.radio-wrap:not(:last-child) {
     right: 20px;
 }
 
+.final-approval-warning {
+    color: #de0000;
+}
 /*custom scrollbar style*/
-
 /*
 #quality-module ::-webkit-scrollbar {
     width: 20px;
@@ -5038,7 +5040,6 @@ label.radio-wrap:not(:last-child) {
     background: #f1f1f1;
 }
 */
-
 /*Issue Transition Animation Starts*/
 /*.issueitem-enter-active,
 .issueitem-leave-active {
