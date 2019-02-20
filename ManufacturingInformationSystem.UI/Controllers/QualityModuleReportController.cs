@@ -33,36 +33,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         // GET:  
         //[CustomAuthorize(Module = "QAPicklistManagement")]
-        public ActionResult Index(string reportType = "QualityModuleFailedReport")
+        [Route("QualityModuleReport/failedreport")]
+        [Route("QualityModuleReport")]
+        public ActionResult Index()
         {
-            try
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
             {
-                
-                ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
-                {
-                    Name = c
-                }), "Name", "Name");
+                Name = c
+            }), "Name", "Name");
 
-                ViewBag.QualityModel = new SelectList(this._qualityModuleService.GetAll().Select(c => new
-                {
-                    Id = c.Id,
-                    Name = c.Caption
-                }), "Id", "Name");
-
-                return View(reportType);
-            }
-            catch (Exception)
+            ViewBag.QualityModel = new SelectList(this._qualityModuleService.GetAll().Select(c => new
             {
-                return View("QualityModuleFailedReport");
-            } 
-        }
+                Id = c.Id,
+                Name = c.Caption
+            }), "Id", "Name");
+            return View("QualityModuleFailedReport"); 
+        } 
 
         #region Quality Module Failed Report
         [HttpGet]
         //[CustomAuthorize(Module = "TruckModel")]
         public JsonResult InitQualityModelFailedReport()
         {
-            var result = _qualityModuleReportService.GetInitQualityModuleFailedReport(); 
+            var result = _qualityModuleReportService.GetInitQualityModuleFailedReport();
             return Json(new
             {
                 config = result
@@ -76,8 +69,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var maxResultCount = Convert.ToInt32(Request["length"]);
             var draw = Convert.ToInt32(Request["draw"]);
 
-            var data = _qualityModuleReportService.GetQualityModuleFailedReportData(skip, maxResultCount,fromDate, toDate, projectNumber, serialNumber, truckmodelfamily, qualitymodel);
-             
+            var data = _qualityModuleReportService.GetQualityModuleFailedReportData(skip, maxResultCount, fromDate, toDate, projectNumber, serialNumber, truckmodelfamily, qualitymodel);
+
             return Json(new
             {
                 sEcho = draw,
@@ -93,15 +86,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult ExportQualityModelFailedReport(DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string truckmodelfamily, string qualitymodel)
         {
             var skip = Convert.ToInt32(Request["start"]);
-            var maxResultCount = Convert.ToInt32(Request["length"]); 
+            var maxResultCount = Convert.ToInt32(Request["length"]);
             var data = _qualityModuleReportService.GetQualityModuleFailedReportDataTable(skip, maxResultCount, fromDate, toDate, projectNumber, serialNumber, truckmodelfamily, qualitymodel);
-             
+
             var grid = new GridView();
             grid.DataSource = data;
             grid.DataBind();
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_1_"+ DateTime.Now.Ticks +".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_1_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();
@@ -116,6 +109,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         #endregion
+
+        [Route("QualityModuleReport/summaryreport")]
+        public ActionResult SummaryReport()
+        {
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
+            {
+                Name = c
+            }), "Name", "Name");
+
+            return View("QualityModuleSummaryReport");
+        }
 
         #region Quality Module Summary Report
 
@@ -132,13 +136,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         public JsonResult GetQualityModelSummaryReport(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily)
-        { 
-            var draw = Convert.ToInt32(Request["draw"]); 
+        {
+            var draw = Convert.ToInt32(Request["draw"]);
             var data = _qualityModuleReportService.GetQualityModuleSummaryReportData(fromDate, toDate, truckmodelfamily);
 
             return Json(new
             {
-                sEcho = draw, 
+                sEcho = draw,
                 iTotalRecords = data.TotalDataCount,
                 iTotalDisplayRecords = data.TotalDisplayRecord,
                 aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
@@ -148,7 +152,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         public ActionResult ExportQualityModelSummaryReport(DateTime? fromDate, DateTime? toDate, string truckmodelfamily)
-        { 
+        {
             var data = _qualityModuleReportService.GetQualityModuleSummaryReportDataTable(fromDate, toDate, truckmodelfamily);
 
             var grid = new GridView();
