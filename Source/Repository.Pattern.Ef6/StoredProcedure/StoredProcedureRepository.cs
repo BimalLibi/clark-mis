@@ -348,9 +348,9 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         } 
 
-        public DataTable GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string modelFamily, string questionSet)
+        public DataSet GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string modelFamily, string questionSet, bool skipPagination = false)
         {
-            DataTable table = new DataTable();
+            DataSet ds = new DataSet();
 
             var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString ;
             using (var con = new SqlConnection(connectionString))
@@ -400,12 +400,21 @@ namespace Repository.Pattern.Ef6.Repositories
                     Value = string.IsNullOrEmpty(questionSet) ? null : questionSet
                 });
 
+                if (skipPagination)
+                {
+                    parameters.Add(new SqlParameter()
+                    {
+                        ParameterName = "skipPagination",
+                        Value = 1
+                    });
+                }
+
                 cmd.Parameters.AddRange(parameters.ToArray()); 
                 cmd.CommandType = CommandType.StoredProcedure;
-                da.Fill(table);
+                da.Fill(ds);
             }
 
-            return table; 
+            return ds; 
 
             //var dbContext = this._context as DbContext;
             //var cmd = dbContext.Database.Connection.CreateCommand();

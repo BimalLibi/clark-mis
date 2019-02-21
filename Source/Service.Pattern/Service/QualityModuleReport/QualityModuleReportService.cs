@@ -60,20 +60,19 @@ namespace Service.Pattern.Service
             var reportDataTable = new System.Data.DataTable("reportTable");
              
             //perpare my result here
-            reportDataTable = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber,serialNumber, modelFamily, questionSet);
-              
-            //for pagination
-            var dt = new DataTable();
-            dt = reportDataTable.Clone();
-            foreach (var item in reportDataTable.AsEnumerable().Skip(skip).Take(maxResultCount))
-            {
-                dt.ImportRow(item);
-            }  
-            var json =JsonConvert.SerializeObject(dt.ToDynamicList(), Formatting.Indented);
+            var dataSet = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber,serialNumber, modelFamily, questionSet);
 
-            result.TotalDataCount = reportDataTable.Rows.Count;
+            var countRow = dataSet.Tables[0].AsEnumerable().Select(x => new
+            {
+                TotalCount = x.Field<Int32>("TotalRecordCount")
+            }).FirstOrDefault();
+            reportDataTable = dataSet.Tables[1]; 
+
+            var json =JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+            
+            result.TotalDataCount = countRow.TotalCount;
             result.TableData =json.Replace("\r\n", "");
-            result.TotalDisplayRecord = reportDataTable.Rows.Count;
+            result.TotalDisplayRecord = countRow.TotalCount;
             return result;
 
 
@@ -148,8 +147,9 @@ namespace Service.Pattern.Service
 
         public DataTable GetQualityModuleFailedReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet)
         { 
-            return _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet);
+            var data = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet, true);
 
+            return data.Tables[1];
             #region Commented Codes
             // var reportColumns = GetReportColumnName(); // columns;
             //var reportDataTable = new System.Data.DataTable("reportTable");

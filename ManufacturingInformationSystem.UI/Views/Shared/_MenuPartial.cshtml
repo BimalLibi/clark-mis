@@ -1,5 +1,4 @@
-﻿
-<!-- START X-NAVIGATION -->
+﻿<!-- START X-NAVIGATION -->
 <ul class="x-navigation" id="sidebar-menu">
     <!-- END TOGGLE NAVIGATION -->
     <li class="xn-logo">
@@ -44,10 +43,11 @@
 
 
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement") ||
-        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement") ||
-        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement") ||
-        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement") ||
-        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
+                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement") ||
+                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement") ||
+                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement") ||
+                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement") ||
+                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
     {
 
         <li class="has_sub xn-openable">
@@ -104,17 +104,17 @@
                 }
 
                 <!-------QualityModuleFailedReport------>
-                @if (true)//ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
                 {
                     <li class="has_sub" id="QualityModuleFailedReport">
                         <a href="/QualityModuleReport/FailedReport" class="w waves-effect ">
-                            <span class="xn-text">  Quality Module Failed Report </span>
+                            <span class="xn-text">  Quality Module Detail Report </span>
                         </a>
                     </li>
                 }
 
                 <!-------QualityModuleSummaryReport------>
-                @if (true)//ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
                 {
                     <li class="has_sub" id="QualityModuleSummaryReport">
                         <a href="/QualityModuleReport/SummaryReport" class="w waves-effect ">

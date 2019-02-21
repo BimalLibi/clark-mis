@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.Models;
+﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
@@ -10,7 +11,7 @@ using System.Web.UI.WebControls;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
-    //[Authorize]
+    [CustomAuthorize(Module = "QualityModuleReport")]
     public class QualityModuleReportController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;
@@ -32,7 +33,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         // GET:  
-        //[CustomAuthorize(Module = "QAPicklistManagement")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         [Route("QualityModuleReport/failedreport")]
         [Route("QualityModuleReport")]
         public ActionResult Index()
@@ -52,7 +53,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region Quality Module Failed Report
         [HttpGet]
-        //[CustomAuthorize(Module = "TruckModel")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult InitQualityModelFailedReport()
         {
             var result = _qualityModuleReportService.GetInitQualityModuleFailedReport();
@@ -63,6 +64,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult GetQualityModelFailedReport(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string truckmodelfamily, string qualitymodel)
         {
             var skip = Convert.ToInt32(Request["start"]);
@@ -83,6 +85,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelFailedReport(DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string truckmodelfamily, string qualitymodel)
         {
             var skip = Convert.ToInt32(Request["start"]);
@@ -111,6 +114,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         #endregion
 
         [Route("QualityModuleReport/summaryreport")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult SummaryReport()
         {
             ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
@@ -124,7 +128,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         #region Quality Module Summary Report
 
         [HttpGet]
-        //[CustomAuthorize(Module = "TruckModel")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult InitQualityModelSummaryReport()
         {
             var result = _qualityModuleReportService.GetInitQualityModuleSummaryReport();
@@ -135,6 +139,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        [CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult GetQualityModelSummaryReport(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily)
         {
             var draw = Convert.ToInt32(Request["draw"]);

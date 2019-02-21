@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Report";
+    ViewBag.Title = "Quality Module Detail Report";
     var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
@@ -19,9 +19,9 @@
         background-color: none !important;
     }
 
-    table {
+    /*table {
         white-space: nowrap;
-    }
+    }*/
 </style>
 <div class="row">
     <div class="col-sm-6">
@@ -59,7 +59,7 @@
                             </div>
                             <div class="form-group col-md-3 col-sm-2">
                                 <label>QA Question Set</label>
-                                @Html.DropDownList("qualitymodel", qualityModelSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "qualitymodel", @id = "qualitymodel" })
+                                @Html.DropDownList("qualitymodel", qualityModelSelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "qualitymodel", @id = "qualitymodel" })
                             </div>
                             <div class="form-group col-md-1 col-sm-2">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
