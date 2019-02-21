@@ -39,10 +39,17 @@ namespace ManufacturingInformationSystem.Data
 
             modelBuilder.Entity<ProjectSheetQualityModuleDetail>()
                 .Property(p => p.InputValue)
-                .HasPrecision(20, 4);
+                .HasPrecision(20, 6);
             modelBuilder.Entity<ProjectSheetQualityModuleDetail>()
                 .Property(p => p.FailedValue)
-                .HasPrecision(20, 4);
+                .HasPrecision(20, 6);
+
+            modelBuilder.Entity<TruckFamilyQualityModuleQuestionRange>()
+                .Property(p => p.UpperLimit)
+                .HasPrecision(20, 6);
+            modelBuilder.Entity<TruckFamilyQualityModuleQuestionRange>()
+                .Property(p => p.LowerLimit)
+                .HasPrecision(20, 6);
         }
 
         public static ApplicationDBContext Create()

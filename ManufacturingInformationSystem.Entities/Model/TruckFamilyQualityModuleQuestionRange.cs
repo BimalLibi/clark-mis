@@ -20,9 +20,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid TruckFamilyQualityModuleQuestionId { get; set; }
         public virtual TruckFamilyQualityModuleQuestion TruckFamilyQualityModuleQuestion { get; set; }
         [Required]
-        public int UpperLimit { get; set; }
+        public decimal UpperLimit { get; set; }
         [Required]
-        public int LowerLimit { get; set; }
+        public decimal LowerLimit { get; set; }
         [Required]
         public bool IsActive { get; set; }
         

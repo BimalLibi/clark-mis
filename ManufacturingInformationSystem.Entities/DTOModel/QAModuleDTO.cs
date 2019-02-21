@@ -37,8 +37,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid SeverityId { get; set; }
         public Guid? PicklistTypeId { get; set; }
         public bool? IsRangePerModel { get; set; }
-        public int UpperLimit { get; set; }
-        public int  LowerLimit { get; set; }
+        public decimal UpperLimit { get; set; }
+        public decimal  LowerLimit { get; set; }
         public Guid TruckModelId { get; set; }
         public List<QuestionRangeDTO> QuestionRanges { get; set; }
         public bool HasBeenReferenced { get; set; }
@@ -49,8 +49,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid? TruckModelId { get; set; }
         public string ModelName { get; set; }
         public bool IsActiveRange { get; set; }
-        public int UpperLimit { get; set; }
-        public int LowerLimit { get; set; }
+        public decimal UpperLimit { get; set; }
+        public decimal LowerLimit { get; set; }
 
     }
     public class isRangeObjectNull

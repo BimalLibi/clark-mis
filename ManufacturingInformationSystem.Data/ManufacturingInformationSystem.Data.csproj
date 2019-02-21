@@ -286,6 +286,14 @@
     <Compile Include="Migrations\201901291117560_Removed String limit for Question in TruckFamilyQualityModuleQuestion.Designer.cs">
       <DependentUpon>201901291117560_Removed String limit for Question in TruckFamilyQualityModuleQuestion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201902210510227_AlterTruckFamilyQualityModuleQuestionRange_ChangeUpperAndLowerLimitDataTypeToDecimal.cs" />
+    <Compile Include="Migrations\201902210510227_AlterTruckFamilyQualityModuleQuestionRange_ChangeUpperAndLowerLimitDataTypeToDecimal.Designer.cs">
+      <DependentUpon>201902210510227_AlterTruckFamilyQualityModuleQuestionRange_ChangeUpperAndLowerLimitDataTypeToDecimal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902210517479_SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables.cs" />
+    <Compile Include="Migrations\201902210517479_SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables.Designer.cs">
+      <DependentUpon>201902210517479_SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -479,6 +487,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901291117560_Removed String limit for Question in TruckFamilyQualityModuleQuestion.resx">
       <DependentUpon>201901291117560_Removed String limit for Question in TruckFamilyQualityModuleQuestion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902210510227_AlterTruckFamilyQualityModuleQuestionRange_ChangeUpperAndLowerLimitDataTypeToDecimal.resx">
+      <DependentUpon>201902210510227_AlterTruckFamilyQualityModuleQuestionRange_ChangeUpperAndLowerLimitDataTypeToDecimal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902210517479_SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables.resx">
+      <DependentUpon>201902210517479_SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
