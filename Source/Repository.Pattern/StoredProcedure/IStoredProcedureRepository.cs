@@ -26,7 +26,7 @@ namespace Repository.Pattern.Repositories
         int DeleteMISImportProjectNumber(string projectNumber);
 
         List<ReportColumnsInfo> GetSchemaForQualityFail();
-        DataTable GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet);
+        DataSet GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet, bool skipPagination = false);
          
         List<ReportColumnsInfo> GetSchemaForQualitySummary();
         DataTable GetQualityModuleSummaryReport( DateTime? fromDate, DateTime? toDate, string modelFamily);

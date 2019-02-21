@@ -19,10 +19,11 @@ window.app.QualityModuleFailedReport = (function ($) {
                 width: "100%"
             });
 
-            $('#qualitymodel').select2({
-                placeholder: "Select QA Question Set",
-                width: "100%"
-            });
+            //$('#qualitymodel').select2({
+            //    placeholder: "Select QA Question Set",
+            //    width: "100%",
+            //    minimumResultsForSearch: -1
+            //});
 
             $(document).find("#toDate").datepicker({
                 format: applicationConfig.datePickerFormat,
@@ -60,7 +61,7 @@ window.app.QualityModuleFailedReport = (function ($) {
             $("#projectNumber").val("");
             $("#serialNumber").val("");
             $("#truckmodelfamily").select2("val", "");
-            $("#qualitymodel").select2("val", "");
+            $("#qualitymodel").val("");
 
         },
         initUI = function () {

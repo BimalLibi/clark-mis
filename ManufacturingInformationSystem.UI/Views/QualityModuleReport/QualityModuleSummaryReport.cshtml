@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Report";
+    ViewBag.Title = "Quality Module Summary Report";
     var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
@@ -18,11 +18,15 @@
         text-align: left;
         background-color: none !important;
     }
-    table {
+    /*table {
         white-space: nowrap;
-    }
-    tbody tr {
+    }*/
+    #table-list tbody tr {
         height: 50px !important;
+    }
+
+    #table-list tbody tr td {
+        text-align: center;
     }
 </style>
 <div class="row">
