@@ -4,6 +4,7 @@ using Repository.Pattern.DataContext;
 using Repository.Pattern.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.Entity;
 using System.Data.Entity.Core.Objects;
@@ -325,12 +326,162 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
-
-
+         
         public int DeleteMISImportProjectNumber(string projectNumber)
         {
             var dbContext = this._context as DbContext;
             return dbContext.Database.ExecuteSqlCommand("exec Sp_DeleteProjectNumberFromMISImport @ProjectNumber", new SqlParameter("ProjectNumber", projectNumber));
         }
+
+        public List<ReportColumnsInfo> GetSchemaForQualityFail()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "GetSchemaForQualityFail";
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ReportColumnsInfo>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        } 
+
+        public DataTable GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string modelFamily, string questionSet)
+        {
+            DataTable table = new DataTable();
+
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString ;
+            using (var con = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand("ReportQualityModuleFailedReport", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                var parameters = new List<SqlParameter>();
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "skip",
+                    Value = skip
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "take",
+                    Value = maxResultCount
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "fromDate",
+                    Value =  !fromDate.HasValue ? null : fromDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "toDate",
+                    Value = !toDate.HasValue ? null : toDate
+                });
+
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "serialNumber",
+                    Value = string.IsNullOrEmpty(serialNumber) ? null : serialNumber
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "projectNumber",
+                    Value = string.IsNullOrEmpty(projectNumber) ? null : projectNumber
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "modelFamily",
+                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "qaQuestionSet",
+                    Value = string.IsNullOrEmpty(questionSet) ? null : questionSet
+                });
+
+                cmd.Parameters.AddRange(parameters.ToArray()); 
+                cmd.CommandType = CommandType.StoredProcedure;
+                da.Fill(table);
+            }
+
+            return table; 
+
+            //var dbContext = this._context as DbContext;
+            //var cmd = dbContext.Database.Connection.CreateCommand();
+            //cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            //cmd.CommandText = "ReportQualityModuleFailedReport";
+
+            //var parameters = new List<SqlParameter>();
+
+            //parameters.Add(new SqlParameter()
+            //{
+            //    ParameterName = "fromDate",
+            //    Value = fromDate
+            //});
+            //parameters.Add(new SqlParameter()
+            //{
+            //    ParameterName = "toDate",
+            //    Value = toDate
+            //});
+            //cmd.Parameters.AddRange(parameters.ToArray());
+            //dbContext.Database.Connection.Open();
+            //using (var reader = cmd.ExecuteReader())
+            //{
+            //    var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<dynamic>(reader).ToList();
+            //    dbContext.Database.Connection.Close();
+            //    return result;
+            //}
+        }
+
+        public List<ReportColumnsInfo> GetSchemaForQualitySummary()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "GetSchemaForQualitySummary";
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ReportColumnsInfo>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public DataTable GetQualityModuleSummaryReport(DateTime? fromDate, DateTime? toDate, string modelFamily)
+        {
+            DataTable table = new DataTable();
+
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
+            using (var con = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand("ReportQualityModuleSummaryReport", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                var parameters = new List<SqlParameter>();  
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "fromDate",
+                    Value = !fromDate.HasValue ? null : fromDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "toDate",
+                    Value = !toDate.HasValue ? null : toDate
+                }); 
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "modelFamily",
+                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                }); 
+
+                cmd.Parameters.AddRange(parameters.ToArray());
+                cmd.CommandType = CommandType.StoredProcedure;
+                da.Fill(table);
+            }
+
+            return table; 
+        }
+
     }
 }

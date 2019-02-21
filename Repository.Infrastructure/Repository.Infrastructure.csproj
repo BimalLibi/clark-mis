@@ -45,6 +45,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DomainEvent.cs" />
+    <Compile Include="Extensions\DataTableExtensions.cs" />
+    <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Infrastructure\IDomainEvent.cs" />
     <Compile Include="Infrastructure\IDomainHandler.cs" />
     <Compile Include="Infrastructure\IEventDispatcher.cs" />

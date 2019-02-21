@@ -1,0 +1,298 @@
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Linq.Expressions;
+using System.Dynamic;
+using Newtonsoft.Json;
+using System.Net.Http;
+using Repository.Infrastructure.Extensions;
+using Repository.Pattern.UnitOfWork;
+using Repository.Pattern.Repositories;
+
+namespace Service.Pattern.Service
+{
+    public class QualityModuleReportService : IQualityModuleReportService
+    { 
+        #region Initialization
+        private readonly IUnitOfWorkAsync _unitOfWork; 
+        private readonly IStoredProcedureRepository _storedProcedureRepository;
+        public QualityModuleReportService(
+             IUnitOfWorkAsync unitOfWork,
+             IStoredProcedureRepository storedProcedureRepository
+            )
+        {
+            _unitOfWork = unitOfWork;
+            _storedProcedureRepository = storedProcedureRepository; 
+        }
+
+        #endregion
+
+        #region failed report
+        public QAModuleReportDTO GetInitQualityModuleFailedReport()
+        {
+            var result = new QAModuleReportDTO();
+            var reportColumns = GetReportColumnName();
+            reportColumns.Reverse();
+            reportColumns.Add(new DataTableColumn {
+                mData = null,
+                aTargets = new int[] { 0 },
+                bSearchable = false,
+                bSortable = false, 
+                title = ""
+            });
+            reportColumns.Reverse(); 
+            var htmlTable = new StringBuilder();
+            foreach (var column in reportColumns)
+            {
+                htmlTable.Append("<th>" + column.mData + "</th>");
+            }
+            result.DataTableColumns = reportColumns;
+            result.HTMLTable = htmlTable.ToString();
+            return result;
+        }
+
+        public QAModuleReportDTO GetQualityModuleFailedReportData(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet)
+        {
+            var result = new QAModuleReportDTO();
+            var reportDataTable = new System.Data.DataTable("reportTable");
+             
+            //perpare my result here
+            reportDataTable = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber,serialNumber, modelFamily, questionSet);
+              
+            //for pagination
+            var dt = new DataTable();
+            dt = reportDataTable.Clone();
+            foreach (var item in reportDataTable.AsEnumerable().Skip(skip).Take(maxResultCount))
+            {
+                dt.ImportRow(item);
+            }  
+            var json =JsonConvert.SerializeObject(dt.ToDynamicList(), Formatting.Indented);
+
+            result.TotalDataCount = reportDataTable.Rows.Count;
+            result.TableData =json.Replace("\r\n", "");
+            result.TotalDisplayRecord = reportDataTable.Rows.Count;
+            return result;
+
+
+            #region Commented Codes
+
+            //query
+            //var res = reportDataTable.AsEnumerable()
+            //        .Select(x => mappedRow(x, col_map));
+
+            //var r = JsonConvert.DeserializeObject(json);
+
+            //  var data = new[] {
+            //    new { Product = "Product 1", Year = 2009, Sales = 1212 },
+            //    new { Product = "Product 2", Year = 2009, Sales = 522 },
+            //    new { Product = "Product 1", Year = 2010, Sales = 1337 },
+            //    new { Product = "Product 2", Year = 2011, Sales = 711 },
+            //    new { Product = "Product 2", Year = 2012, Sales = 2245 },
+            //    new { Product = "Product 3", Year = 2012, Sales = 1000 }
+            //};
+
+            //  var pivotTable = data.ToPivotTable(
+            //            item => item.Year,
+            //            item => item.Product,
+            //            items => items.Any() ? items.Sum(x => x.Sales) : 0);
+
+            //var fields = new List<Field>();
+
+            //foreach (var item in reportColumns)
+            //{
+            //    fields.Add(new Field(item.mData, typeof(string)));
+            //}
+            //Type constructed = new DynamicClass(fields).GetType();
+            //Type generic = constructed.GetGenericTypeDefinition().ReflectedType;
+
+            //var a = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(json));  
+
+            //var jsonresult = JsonConvert.DeserializeObject<List<object>>(json).Select(x => JsonConvert.SerializeObject(x)).ToList();
+
+            //if (jsonresult != null)
+            //{
+            //    //var r = new RouteValueDictionary(jsonresult[3]);
+            //    //foreach (var bulbs in r)
+            //    //{
+            //        //var value = JsonConvert.SerializeObject(bulbs.Value);//.Replace("{{", "{").Replace("}}", "}");
+            //        //var a = JsonConvert.DeserializeObject<LightSettingDto>(value);
+            //        //var u = new LightSettingDto
+            //        //{
+            //        //    id = Convert.ToInt32(bulbs.Key),
+            //        //    name = a.name,
+            //        //    state = a.state,
+            //        //    manufacturername = a.manufacturername,
+            //        //    modelid = a.modelid,
+            //        //    productid = a.productid,
+            //        //    productname = a.productname,
+            //        //    swconfigid = a.swconfigid,
+            //        //    swversion = a.swversion,
+            //        //    type = a.type,
+            //        //    uniqueid = a.uniqueid
+            //        //};
+            //        //result.Add(u);
+            //    //}
+            //}
+
+            //var j = jsonresult.Select(x => JsonConvert.DeserializeObject<object>(x)).ToList();
+
+            //var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+
+            #endregion
+             
+        }
+
+        public DataTable GetQualityModuleFailedReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet)
+        { 
+            return _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet);
+
+            #region Commented Codes
+            // var reportColumns = GetReportColumnName(); // columns;
+            //var reportDataTable = new System.Data.DataTable("reportTable");
+            //reportDataTable.Columns.AddRange(reportColumns
+            //    .Select(x => new System.Data.DataColumn
+            //    {
+            //        ColumnName = x.mData,
+            //        DataType = typeof(string)
+            //    }).ToArray());
+
+            //reportDataTable = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet);
+
+            // DataRow dr = null; 
+            //set all data to datatable read from database
+            //foreach (var data in dataList)
+            //{
+            //    dr = reportDataTable.NewRow();
+            //    foreach (var item in reportColumns)
+            //    {
+            //        var propertyInfo = data.GetType().GetProperty(item.mData);
+            //        var value = propertyInfo.GetValue(data, null);
+            //        dr[item.mData] = value;
+            //    }
+            //    reportDataTable.Rows.Add(dr);
+            //} 
+            //return reportDataTable;
+            #endregion
+        }
+
+
+        private List<DataTableColumn> GetReportColumnName()
+        { 
+            var result = _storedProcedureRepository.GetSchemaForQualityFail();
+
+            return result.Select((x, index) => new DataTableColumn
+            {
+                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                aTargets = new int[] { index + 1 },
+                title = x.Caption.ToCapitizeString()
+            }).ToList();
+
+            #region Commented Codes 
+            //Random random = new Random();
+            //var result = new List<string>();
+            //result.Add("Project");
+            //result.Add("SerialNumber");
+            //result.Add("TotalNumberActivequestionsforthemodel");
+            //result.Add("QAFinalApprovalDate");
+            //result.Add("WeeknumberofQAFinalApprovalDate");
+            //result.Add("QAInspectors");
+            //result.Add("RepairPersons");
+            //result.Add("ElapsedtimeQuestionset1");
+            //result.Add("ElapsedtimeQuestionset2");
+            //result.Add("ElapsedTimeQAstartToFinalApproval");
+
+            //var randomSeverity = random.Next(1, 6);
+            //for (int i = 0; i < randomSeverity; i++)
+            //{
+            //    result.Add("Severity" + (i + 1));
+            //}
+
+            //var randomCategory = random.Next(1, 6);
+            //for (int i = 0; i < randomCategory; i++)
+            //{
+            //    result.Add("Category" + (i + 1));
+            //}
+
+            //var randomAdjustment = random.Next(1, 6);
+            //for (int i = 0; i < randomAdjustment; i++)
+            //{
+            //    result.Add("Adjustment" + (i + 1));
+            //}
+
+            //result.Add("QuestionRefNumberFailed");
+            //result.Add("FailedValue");
+            //result.Add("FailedComments");
+            //result.Add("AdjustmentComments");
+            //result.Add("AdjustmentRootCauseCode");
+
+            #endregion
+        }
+
+        #endregion
+
+        #region summary report
+
+        public QAModuleReportDTO GetInitQualityModuleSummaryReport()
+        {
+            var result = new QAModuleReportDTO();
+            var reportColumns = GetSummaryReportColumnName();
+            reportColumns.Reverse();
+            reportColumns.Add(new DataTableColumn
+            {
+                mData = null,
+                aTargets = new int[] { 0 },
+                bSearchable = false,
+                bSortable = false,
+                title = ""
+            });
+            reportColumns.Reverse();
+            var htmlTable = new StringBuilder();
+            foreach (var column in reportColumns)
+            {
+                htmlTable.Append("<th>" + column.mData + "</th>");
+            }
+            result.DataTableColumns = reportColumns;
+            result.HTMLTable = htmlTable.ToString();
+            return result;
+        }
+
+        public QAModuleReportDTO GetQualityModuleSummaryReportData(DateTime? fromDate, DateTime? toDate, string modelFamily)
+        {
+            var result = new QAModuleReportDTO();
+            var reportDataTable = new System.Data.DataTable("reportTable");
+
+            //perpare my result here
+            reportDataTable = _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);  
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+
+            result.TotalDataCount = reportDataTable.Rows.Count;
+            result.TableData = json.Replace("\r\n", "");
+            result.TotalDisplayRecord = reportDataTable.Rows.Count;
+            return result;   
+        }
+
+
+        public DataTable GetQualityModuleSummaryReportDataTable(DateTime? fromDate, DateTime? toDate, string modelFamily)
+        {
+            return _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);
+        } 
+
+        private List<DataTableColumn> GetSummaryReportColumnName()
+        {
+            var result = _storedProcedureRepository.GetSchemaForQualitySummary();
+
+            return result.Select((x, index) => new DataTableColumn
+            {
+                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                aTargets = new int[] { index + 1 },
+                title = x.Caption.ToCapitizeString()
+            }).ToList(); 
+          
+        }
+        #endregion
+    }
+}
