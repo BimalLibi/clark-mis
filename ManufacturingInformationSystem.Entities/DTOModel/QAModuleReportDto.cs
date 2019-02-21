@@ -11,8 +11,26 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string mData { get; set; }
         public string title { get; set; }
         public int[] aTargets { get; set; }
-        public bool bSortable { get; set; } = false;
-        public bool bSearchable { get; set; } = false;
+        public bool bSortable
+        {
+            get
+            {
+                return false;
+            }
+            set
+            {
+            }
+        }
+        public bool bSearchable
+        {
+            get
+            {
+                return false;
+            }
+            set
+            {
+            }
+        }
     }
 
     public class QAModuleReportDTO

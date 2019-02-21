@@ -14,8 +14,8 @@ namespace Repository.Infrastructure.Extensions
         {
             switch (input)
             {
-                case null: throw new ArgumentNullException(nameof(input));
-                case "": throw new ArgumentException($"{nameof(input)} cannot be empty", nameof(input));
+                case null: throw new ArgumentNullException();
+                case "": throw new ArgumentException("Value can not be empty");
                 default: return input.First().ToString().ToUpper() + input.Substring(1);
             }
         }
@@ -26,8 +26,8 @@ namespace Repository.Infrastructure.Extensions
             TextInfo textInfo = cultureInfo.TextInfo;
             switch (input)
             {
-                case null: throw new ArgumentNullException(nameof(input));
-                case "": throw new ArgumentException($"{nameof(input)} cannot be empty", nameof(input));
+                case null: throw new ArgumentNullException();
+                case "": throw new ArgumentException("Value can not be empty");
                 default: return textInfo.ToTitleCase(input);
             }
         }
@@ -36,8 +36,8 @@ namespace Repository.Infrastructure.Extensions
         {
             switch (input)
             {
-                case null: throw new ArgumentNullException(nameof(input));
-                case "": throw new ArgumentException($"{nameof(input)} cannot be empty", nameof(input));
+                case null: throw new ArgumentNullException();
+                case "": throw new ArgumentException("Value can not be empty");
                 default: return input.ToString().Replace(" ", "");
             }
         }
@@ -46,8 +46,8 @@ namespace Repository.Infrastructure.Extensions
         {
             switch (input)
             {
-                case null: throw new ArgumentNullException(nameof(input));
-                case "": throw new ArgumentException($"{nameof(input)} cannot be empty", nameof(input));
+                case null: throw new ArgumentNullException();
+                case "": throw new ArgumentException("Value can not be empty");
                 default: return input.FirstCharToUpper().RemoveSpaces();
             }
         }
