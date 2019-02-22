@@ -88,8 +88,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelFailedReport(DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string truckmodelfamily, string qualitymodel)
         {
-            var skip = Convert.ToInt32(Request["start"]);
-            var maxResultCount = Convert.ToInt32(Request["length"]);
+            var skip = 0; //Convert.ToInt32(Request["start"]);
+            var maxResultCount = 10; //Convert.ToInt32(Request["length"]);
             var data = _qualityModuleReportService.GetQualityModuleFailedReportDataTable(skip, maxResultCount, fromDate, toDate, projectNumber, serialNumber, truckmodelfamily, qualitymodel);
 
             var grid = new GridView();

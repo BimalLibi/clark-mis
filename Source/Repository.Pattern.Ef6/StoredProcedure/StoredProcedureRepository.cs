@@ -411,7 +411,15 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray()); 
                 cmd.CommandType = CommandType.StoredProcedure;
-                da.Fill(ds);
+                try
+                {
+                    da.Fill(ds);
+                }
+                catch (Exception)
+                {
+                    return ds;
+                }
+                
             }
 
             return ds; 
