@@ -540,8 +540,8 @@ namespace Service.Pattern.Service
                                 TruckFamilyQualityModuleQuestionRange tfQuestionRange = new TruckFamilyQualityModuleQuestionRange();
                                 tfQuestionRange.Id = Guid.NewGuid();
                                 tfQuestionRange.TruckFamilyQualityModuleQuestionId = tfQuestion.Id;
-                                tfQuestionRange.LowerLimit = Convert.ToInt32(item.LowerLimit);
-                                tfQuestionRange.UpperLimit = Convert.ToInt32(item.UpperLimit);
+                                tfQuestionRange.LowerLimit = item.LowerLimit;
+                                tfQuestionRange.UpperLimit = item.UpperLimit;
                                 tfQuestionRange.IsActive = true;
                                 tfQuestionRange.CreatedBy = loggedInUser;
                                 tfQuestionRange.CreatedDate = DateTime.Now;
