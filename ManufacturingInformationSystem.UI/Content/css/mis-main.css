@@ -4388,6 +4388,7 @@ button.swal2-cancel {
             font-weight: 600;
         }
 
+
 .form-btn-wrap {
     display: flex;
     justify-content: center;
@@ -4437,6 +4438,13 @@ button.swal2-cancel {
         max-height: 30px;
         width: auto;
     }
+
+.prev-next-btn-wrap {
+    display: flex;
+    justify-content: space-between;
+    width: 95%;
+    margin: -25px 0px 10px 0px;
+}
 
 nav.tab-nav {
     top: 0;

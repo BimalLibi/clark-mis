@@ -373,6 +373,20 @@
             ],
             template: `
                 <div class="grid-body">
+<div class="form-btn-wrap prev-next-btn-wrap">
+    <button class="btn btn-grey btn-prev"
+            :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
+            :disabled="index === 0"
+            v-on:click="previousQuestion">
+        <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+    </button>
+
+    <button class="btn btn-grey"
+            :disabled="isnextbuttondisabled"
+            v-on:click="nextQuestion">
+        <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+    </button>
+</div>
                     <div v-if="index < maxindex">
                         <label>{{question.Question}}</label>
 
@@ -414,13 +428,14 @@
                     </div>
 
                     <div class="form-btn-wrap">
+<!--
                         <button class="btn btn-grey btn-prev"
                                 :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
                                 :disabled="index === 0"
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
-
+-->
                         <button type="submit" class="btn btn-blue"
                                 v-if="issubmitbuttonvisible"
                                 :disabled="areinputsandbuttondisabled"
@@ -442,18 +457,19 @@
                             {{ getApproveButtonText }}
                         </button>
 
-<button type="submit" class="btn btn-blue"
-        v-if="isunapprovebuttonvisible"
-        :disabled="isunapprovebuttondisabled"
-        v-on:click.prevent="unapprove">
-    Unapprove
-</button>
-
+                        <button type="submit" class="btn btn-blue"
+                                v-if="isunapprovebuttonvisible"
+                                :disabled="isunapprovebuttondisabled"
+                                v-on:click.prevent="unapprove">
+                            Unapprove
+                        </button>
+<!--
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
                                 v-on:click="nextQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
+-->
                     </div>
                 </div>
             `,
