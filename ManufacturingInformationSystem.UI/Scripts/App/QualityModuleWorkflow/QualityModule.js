@@ -2375,12 +2375,19 @@
                     }
                 },
                 save: function (entity) {
+                    // Used to change the current question index on answering question successfully
+                    var this$ = this;
                     var url = '/QualityModuleWorkflow/RecordAnswer';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
+
+                                // Increase the CurrentQuestionIndex by 1 only if the current question is not the last one
+                                if (this$.currentquestionindex !== this$.questionscount) {
+                                    this$.currentquestionindex += 1;
+                                }
                             } else {
                                 swalAlert(res.message);
                             }
