@@ -37,5 +37,8 @@ namespace Service.Pattern.Service
         bool RecordIssueImage(Guid projectSheetQualityModuleDetailId, string targetFolderPath);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeReset(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO ResetQuestion(Guid projectSheetQualityModuleDetailId);
+
+        ProcessSheetQualityModuleValidationDTO CanQualityModuleBeMarkedAsUnApproved(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleDTO MarkQualityModuleAsUnApproved(Guid projectSheetQualityModuleId);
     }
 }

@@ -1168,6 +1168,70 @@ namespace Service.Pattern.Service
             return projectSheetQualityModuleDetails.First();
         }
 
+        public ProcessSheetQualityModuleValidationDTO CanQualityModuleBeMarkedAsUnApproved(Guid projectSheetQualityModuleId)
+        {
+            // Check if the logged in user has access to QAAdmin Module
+            var canUserResetQuestion = this.GetUserModules().Any(x => x.Equals(QAApplicationModuleDTO.QA_ADMIN));
+            if (!canUserResetQuestion)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "The User is not authorized to mark question as unapproved."
+                };
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
+        public ProjectSheetQualityModuleDTO MarkQualityModuleAsUnApproved(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.Find(projectSheetQualityModuleId);
+
+            projectSheetQualityModule.FinalApprovalDoneBy = null;
+            projectSheetQualityModule.FinalApprovalDoneDateTime = null;
+
+            projectSheetQualityModule.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            projectSheetQualityModule.ModifiedDate = DateTime.Now;
+
+            this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
+
+            this._unitOfWork.Commit();
+
+            return this.GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModule(projectSheetQualityModuleId);
+        }
+
+
+        public ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModule(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.Find(projectSheetQualityModuleId);
+            if (projectSheetQualityModule == null)
+            {
+                return null;
+            }
+            else
+            {
+                var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO()
+                {
+                    Id = projectSheetQualityModule.Id,
+                    ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
+                    ProjectSheetId = projectSheetQualityModule.ProjectSheetId,
+                    QualityModuleId = projectSheetQualityModule.QualityModuleId,
+                    QualityModuleName = projectSheetQualityModule.QualityModule.Caption,
+                    FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null ? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
+                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
+                };
+                List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
+                PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
+                this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
+                projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
+
+                return projectSheetQualityModuleDTO;
+            }
+        }
         #endregion
 
         private void DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)

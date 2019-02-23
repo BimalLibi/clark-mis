@@ -860,5 +860,45 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
+
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
+        public JsonResult MarkQualityModuleAsUnApproved(MarkQualityModuleAsUnApprovedRequestDTO model)
+        {
+            try
+            {
+                // Check if Question can be marked as not approved      
+                var validationResult = this._qualityModuleWorkflowService.CanQualityModuleBeMarkedAsUnApproved(model.ProjectSheetQualityModuleId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                // Mark question as not approved
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.MarkQualityModuleAsUnApproved(model.ProjectSheetQualityModuleId);
+                return Json(new
+                {
+                    success = true,
+                    message = "Quality Module Marked as Unapproved Successfully",
+                    data = projectSheetQualityModuleDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

@@ -204,6 +204,7 @@
 
             var qualityModuleInfo = {
                 hasqualitymodulestarted: model.hasQualityModuleStarted || vm.qualitymoduleinfo.hasqualitymodulestarted,
+                projectsheetqualitymoduleid: model.data.Id,
                 //projectsheetqualitymoduledetailid: vm.questions[vm.currentquestionindex - 1].Id,
                 projectsheetqualitymoduledetailid: '',
                 qualitymoduleid: model.data.QualityModuleId,
@@ -414,7 +415,7 @@
 
                     <div class="form-btn-wrap">
                         <button class="btn btn-grey btn-prev"
-                                :class="{'quality-approved-prev-btn': isqualityinspectionapproved}"
+                                :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
                                 :disabled="index === 0"
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
@@ -440,6 +441,13 @@
                                 v-on:click.prevent="approve">
                             {{ getApproveButtonText }}
                         </button>
+
+<button type="submit" class="btn btn-blue"
+        v-if="isunapprovebuttonvisible"
+        :disabled="isunapprovebuttondisabled"
+        v-on:click.prevent="unapprove">
+    Unapprove
+</button>
 
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
@@ -518,10 +526,19 @@
                 getApproveButtonText: function () {
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
                 },
+                isunapprovebuttonvisible: function () {
+                    return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                },
+                isunapprovebuttondisabled: function () {
+                    return !this.isuserloggedin || !this.isuserqaadmin || !this.isqualityinspectionapproved;
+                },
                 passedqualitycheckresultid: function () {
                     return this.qualitycheckresultoptions.filter(function (item) {
                         return item.Name === 'Passed';
                     })[0].Id;
+                },
+                isqualityapprovedprevbtnclassspresent: function () {
+                    return this.index < this.maxindex && this.isqualityinspectionapproved;
                 }
             },
             methods: {
@@ -626,6 +643,14 @@
                         ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
                     };
                     this.$emit('onapprove', entity);
+                },
+                unapprove: function (event) {
+                    //var entity = {
+                    //    ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
+                    //};
+                    //this.$emit('onunapprove', entity);
+
+                    this.$emit('onunapprove');
                 },
                 resetquestion: function (event) {
                     this.$emit('onresetclick', this.question.Id);
@@ -2147,6 +2172,7 @@
                 },
                 qualitymoduleinfo: {
                     hasqualitymodulestarted: false,
+                    projectsheetqualitymoduleid: '',
                     projectsheetqualitymoduledetailid: '',
                     qualitymoduleid: '',
                     qualitymodulename: qualityModuleTitle,
@@ -2398,6 +2424,25 @@
                         })
                         .fail(function (err) {
                             var message = 'Error Reseting Question';
+                            swalAlert(message);
+                        });
+                },
+                onunapprove: function () {
+                    var entity = {
+                        ProjectSheetQualityModuleId: this.qualitymoduleinfo.projectsheetqualitymoduleid
+                    };
+                    var url = '/QualityModuleWorkflow/MarkQualityModuleAsUnApproved';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Unapproving Question';
                             swalAlert(message);
                         });
                 }
