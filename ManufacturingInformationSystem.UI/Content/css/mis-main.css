@@ -5031,6 +5031,17 @@ label.radio-wrap:not(:last-child) {
     color: #de0000;
     padding-top: 10px;
 }
+
+
+
+div#enteredvalue_keyboard input {
+    font-size: 20px;
+}
+
+.ui-keyboard-preview-clone {
+    display: none !important;
+}
+
 /*custom scrollbar style*/
 /*
 #quality-module ::-webkit-scrollbar {

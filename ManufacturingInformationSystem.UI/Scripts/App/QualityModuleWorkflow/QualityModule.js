@@ -402,6 +402,7 @@
 
                         <textarea class="form-control" placeholder="Comment"
                                 readonly
+id="quality-module-comment"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   v-model="comment"
@@ -963,6 +964,7 @@
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
                                 readonly
+id="quality-module-comment"
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -1451,6 +1453,7 @@
                                 <span class="new-value">
                                     <input type="text" readonly
                                         class="form-control"
+id="enteredvalue"
                                         :disabled="ininputdisabled" 
                                         v-model="enteredvalue"
                                         v-on:focus="onFocus" />
@@ -1643,6 +1646,7 @@
                                
                              <textarea class="form-control" placeholder="Comment"
                                 readonly
+id="quality-module-comment"
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
