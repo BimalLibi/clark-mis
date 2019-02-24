@@ -706,8 +706,30 @@ window.app.QuestionCreate = (function ($) {
             for (var item in data) {
                 projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
             }
+            projectListItem += "<label class='checkbox-wrap select-all-projects'>Select All<input type='checkbox' /><span class='checkmark'></span></label>";
+
             $("#projects-in-production").html('');
             $("#projects-in-production").append(projectListItem);
+
+
+            $("#projects-in-production li").each(function (index, value) {
+                if ($(value).find("input").prop('checked')) {
+                    projectSheetIds.push($(value).data("project-id"));
+                }
+            });
+
+
+            $('.select-all-projects input').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $("#projects-in-production li").each(function (index, element) {
+                        $(element).find('input').attr('checked', true);
+                    });
+                } else {
+                    $("#projects-in-production li").each(function (index, element) {
+                        $(element).find('input').attr('checked', false);
+                    });
+                }
+            });
 
             if (questionId) {
                 $("#projects-in-production").attr('new-question-id', questionId);
