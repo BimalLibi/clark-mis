@@ -5038,6 +5038,12 @@ div#enteredvalue_keyboard input {
     font-size: 20px;
 }
 
+#enteredvalue_keyboard .ui-keyboard-button {
+    height: 5em !important;
+    min-width: 5em !important;
+    font-size: 1em !important;
+}
+
 .ui-keyboard-preview-clone {
     display: none !important;
 }
