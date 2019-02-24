@@ -711,23 +711,22 @@ window.app.QuestionCreate = (function ($) {
             $("#projects-in-production").html('');
             $("#projects-in-production").append(projectListItem);
 
+            $('.select-all-projects input').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $("#projects-in-production li").each(function (index, element) {
+                        var input$ = $(element).find('input');
+                        input$.prop('checked', true);
+                    });
+                } else {
+                    $("#projects-in-production li").each(function (index, element) {
+                        $(element).find('input').prop('checked', false);
+                    });
+                }
+            });
 
             $("#projects-in-production li").each(function (index, value) {
                 if ($(value).find("input").prop('checked')) {
                     projectSheetIds.push($(value).data("project-id"));
-                }
-            });
-
-
-            $('.select-all-projects input').on('change', function () {
-                if ($(this).is(':checked')) {
-                    $("#projects-in-production li").each(function (index, element) {
-                        $(element).find('input').attr('checked', true);
-                    });
-                } else {
-                    $("#projects-in-production li").each(function (index, element) {
-                        $(element).find('input').attr('checked', false);
-                    });
                 }
             });
 
