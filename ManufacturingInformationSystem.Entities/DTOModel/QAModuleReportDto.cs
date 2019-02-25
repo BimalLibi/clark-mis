@@ -13,6 +13,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int[] aTargets { get; set; }
         public bool bSortable { get; set; } = false;
         public bool bSearchable { get; set; } = false;
+        public string width { get; set; }
     }
 
     public class QAModuleReportDTO
@@ -28,5 +29,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public string Caption { get; set; }
         public string ColumnName { get; set; }
+        public string width { get; set; }
     }
 }

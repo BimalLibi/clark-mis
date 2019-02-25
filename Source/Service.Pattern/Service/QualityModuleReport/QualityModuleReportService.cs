@@ -188,7 +188,8 @@ namespace Service.Pattern.Service
             {
                 mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
-                title = x.Caption.ToCapitizeString()
+                title = x.Caption.ToCapitizeString(),
+                width = x.width
             }).ToList();
 
             #region Commented Codes 
@@ -289,7 +290,8 @@ namespace Service.Pattern.Service
             {
                 mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
-                title = x.Caption.ToCapitizeString()
+                title = x.Caption.ToCapitizeString(),
+                width = x.width
             }).ToList(); 
           
         }
