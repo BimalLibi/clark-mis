@@ -751,6 +751,21 @@ id="quality-module-comment"
                     inputvalue: this.getInputValue()
                 };
             },
+            watch: {
+                question: function (newValue, oldValue) {
+                    if (this.question.HadIssue) {
+                        if (!newValue.IsVerified) {
+                            this.inputvalue = newValue.FailedValue;
+                        } else {
+                            this.inputvalue = newValue.InputValue;
+                        }
+                    } else if (!newValue.HadIssue) {
+                        this.inputvalue = newValue.InputValue;
+                    } else {
+                        this.inputvalue = '';
+                    }
+                }
+            },
             computed: {
                 qualitycheckresultid: function () {
                     return this.question.QualityCheckResultId || '';
