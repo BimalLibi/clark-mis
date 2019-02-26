@@ -269,6 +269,7 @@
     <Compile Include="Models\DirectoryBrowsingModel.cs" />
     <Compile Include="Models\jQueryDataTableParamModel.cs" />
     <Compile Include="Models\ApproveProjectSheetQualityProcessRequest.cs" />
+    <Compile Include="Models\MarkQualityModuleAsUnApprovedRequestDTO.cs" />
     <Compile Include="Models\ResetQuestionRequestDTO.cs" />
     <Compile Include="Models\QualityIssueCommentRequest.cs" />
     <Compile Include="Models\MarkQuestionAsVerifiedRequest.cs" />
