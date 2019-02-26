@@ -162,6 +162,9 @@ window.app.QualityModuleFailedReport = (function ($) {
                 "fnDrawCallback": function (oSettings) {
                     $(oSettings.aoColumns[0].nTh).attr("class", "");
                 },
+                "fnHeaderCallback": function (thead, data, start, end, display) {
+                    //jQuery(thead).find('th').eq(0).css('width', '5px');
+                },
                 "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
                     $('.page-content').css('height', $('.page-container').height());
                 },

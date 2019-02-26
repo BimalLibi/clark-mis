@@ -150,7 +150,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 sEcho = draw,
                 iTotalRecords = data.TotalDataCount,
                 iTotalDisplayRecords = data.TotalDisplayRecord,
-                aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+                aaData = data.TableData.ToString()  //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>()  
             }, JsonRequestBehavior.AllowGet);
         }
 
