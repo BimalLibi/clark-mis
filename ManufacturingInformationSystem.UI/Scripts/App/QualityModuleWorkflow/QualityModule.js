@@ -372,7 +372,7 @@
                 'qualitycheckresultoptions', 'picklistoptions'
             ],
             template: `
-                <div class="grid-body">
+                <div class="grid-body quality-module-question-section">
 <div class="form-btn-wrap prev-next-btn-wrap">
     <button class="btn btn-grey btn-prev"
             :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
