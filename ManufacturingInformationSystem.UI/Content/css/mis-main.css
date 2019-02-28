@@ -4529,7 +4529,7 @@ nav.tab-nav {
 .question-title-wrap .badge {
     border-radius: 5px;
     border: 1px solid #000;
-    width: 41px;
+    width: 150px;
     height: 30px;
     display: inline-flex;
     justify-content: center;
@@ -4539,12 +4539,12 @@ nav.tab-nav {
 
 .question-title-wrap input {
     border-radius: 5px;
-    width: 41px;
+    width: 150px;
     height: 30px;
     font-size: 18px;
     box-shadow: none !important;
     outline: none !important;
-    border: 1px solid #000;
+    border: 1px solid #989898;
     background-color: #fff;
     padding: 4px;
 }
@@ -4614,21 +4614,25 @@ button.issue-img-add {
 .flex-badge {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
 }
 
-    .flex-badge > div:not(:last-child) {
-        margin-right: 5px;
+    .flex-badge > div:not(:last-of-type) {
+        margin-bottom: 9px;
     }
 
     .flex-badge > div {
         display: flex;
-        justify-content: center;
         align-items: center;
     }
+.flex-badge > div p {
+    width: 81px;
+}
 
-    .flex-badge span {
-        margin-left: 5px;
-    }
+.flex-badge span {
+    margin-left: 5px;
+}
 
 .question-title-wrap .badge.old-value {
     opacity: 0.4;
@@ -5031,7 +5035,7 @@ label.radio-wrap:not(:last-child) {
     right: 20px;
 }
 
-.final-approval-warning, .invalid-quality-inspector {
+.final-approval-warning, .invalid-quality-inspector, .manual-verification-warning {
     color: #de0000;
     padding-top: 10px;
 }

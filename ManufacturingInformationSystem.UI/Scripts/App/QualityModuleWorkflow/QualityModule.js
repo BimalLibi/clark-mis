@@ -1468,10 +1468,10 @@ id="quality-module-comment"
                      <div :class="['question-title-wrap']">
                         <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
                             <div>
-                                Old Value <span class="badge old-value">{{ question.FailedValue }}</span>
+                                <p>Old Value</p><span class="badge old-value">{{ question.FailedValue }}</span>
                             </div>
                             <div>
-                                New Value 
+                                <p>New Value</p>
                                 <span class="new-value">
                                     <input type="text" readonly
                                         class="form-control test-class"
@@ -1481,7 +1481,7 @@ id="quality-module-comment"
                                         v-on:focus="onFocus" />
                                 </span>
                             </div>
-                            <p v-if="showManualVerificationText">**Manual Verification Required</p>
+                            <p v-if="showManualVerificationText" class="manual-verification-warning">**Manual Verification Required</p>
                         </div>
 
                         <div v-else-if="ispickemultiple">
