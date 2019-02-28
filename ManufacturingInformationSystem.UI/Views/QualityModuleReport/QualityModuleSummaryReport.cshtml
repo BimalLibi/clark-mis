@@ -4,7 +4,7 @@
     var endDate = DateTime.Now.ToString("MM/dd/yyyy");
     ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
     var TruckFamiliesSelectList = (IEnumerable<SelectListItem>)ViewBag.TruckFamiliesSelectList;
-   // var qualityModelSelectList = (IEnumerable<SelectListItem>)ViewBag.QualityModel;
+    // var qualityModelSelectList = (IEnumerable<SelectListItem>)ViewBag.QualityModel;
 }
 @section breadCrumb{
 
@@ -16,7 +16,7 @@
 <style>
     table.dataTable tbody tr td:last-child {
         text-align: left;
-        background-color: none !important;
+        background-color: #F8FAF !important;
     }
     /*table {
         white-space: nowrap;
@@ -25,9 +25,14 @@
         height: 50px !important;
     }
 
-    #table-list tbody tr td {
-        text-align: center;
+    #table-list tbody tr {
+        border: white 1px solid !important;
     }
+
+        #table-list tbody tr td {
+            text-align: center;
+            background-color: lightgray !important;
+        }
 </style>
 <div class="row">
     <div class="col-sm-6">
@@ -36,7 +41,7 @@
 </div>
 <div class="row" id="test">
     <div class="col-md-12">
-        <div class="panel panel-default"> 
+        <div class="panel panel-default">
             <div class="clearfix">
                 <div class="tab-pane active" id="tab-first">
                     <!-- PAGE CONTENT WRAPPER -->
@@ -52,21 +57,21 @@
                                 <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
                             </div>
                             @*<div class="form-group  col-md-3 col-sm-6">
-                                <label>Project Number</label>
-                                <input type="text" class="date form-control" id="projectNumber" name="projectNumber" value="" />
-                            </div>
-                            <div class="form-group col-md-3 col-sm-6">
-                                <label>Serial Number</label>
-                                <input type="text" class="date form-control" id="serialNumber" name="serialNumber" value="" />
-                            </div>*@
+                                    <label>Project Number</label>
+                                    <input type="text" class="date form-control" id="projectNumber" name="projectNumber" value="" />
+                                </div>
+                                <div class="form-group col-md-3 col-sm-6">
+                                    <label>Serial Number</label>
+                                    <input type="text" class="date form-control" id="serialNumber" name="serialNumber" value="" />
+                                </div>*@
                             <div class="form-group col-md-3 col-sm-6">
                                 <label>Model Family</label>
                                 @Html.DropDownList("truckmodelfamily", TruckFamiliesSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "truckmodelfamily", @id = "truckmodelfamily", @multiple = "multiple" })
                             </div>
                             @*<div class="form-group col-md-3 col-sm-2">
-                                <label>QA Question Set</label>
-                                @Html.DropDownList("qualitymodel", qualityModelSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "qualitymodel", @id = "qualitymodel" })
-                            </div>*@
+                                    <label>QA Question Set</label>
+                                    @Html.DropDownList("qualitymodel", qualityModelSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "qualitymodel", @id = "qualitymodel" })
+                                </div>*@
                             <div class="form-group col-md-1 col-sm-2">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                                 <button type="submit" id="btnSearch" class="btn btn-success add-btn">
