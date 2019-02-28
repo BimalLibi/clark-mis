@@ -1170,9 +1170,21 @@ namespace Service.Pattern.Service
 
         public ProcessSheetQualityModuleValidationDTO CanQualityModuleBeMarkedAsUnApproved(Guid projectSheetQualityModuleId)
         {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.Find(projectSheetQualityModuleId);
+
+            // Check if quality module has been approved
+            if(projectSheetQualityModule.FinalApprovalDoneDateTime == null)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Quality Module has not been approved yet."
+                };
+            }
+
             // Check if the logged in user has access to QAAdmin Module
-            var canUserResetQuestion = this.GetUserModules().Any(x => x.Equals(QAApplicationModuleDTO.QA_ADMIN));
-            if (!canUserResetQuestion)
+            var canUserUnApproveQualityModule = this.GetUserModules().Any(x => x.Equals(QAApplicationModuleDTO.QA_ADMIN));
+            if (!canUserUnApproveQualityModule)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -1180,6 +1192,8 @@ namespace Service.Pattern.Service
                     ValidationMessage = "The User is not authorized to mark question as unapproved."
                 };
             }
+
+
 
             return new ProcessSheetQualityModuleValidationDTO()
             {

@@ -2,6 +2,13 @@
     var vm; // Variable to store Vue Instance
     var validImageExtensions = ['jpg', 'jpeg', 'png'];
 
+    var questionType = {
+        inputValueWithRange: 'Input Value with Range',
+        passFail: 'Pass / Fail',
+        passFailWithInput: 'Pass / Fail with Input Box',
+        passFailPickMultiple: 'Pass / Fail - Pick Multiple'
+    };
+
     var qualityModuleApp$ = $('#quality-module-app');
 
     // Stores the Response Object from API
@@ -373,20 +380,20 @@
             ],
             template: `
                 <div class="grid-body quality-module-question-section">
-<div class="form-btn-wrap prev-next-btn-wrap">
-    <button class="btn btn-grey btn-prev"
-            :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
-            :disabled="index === 0"
-            v-on:click="previousQuestion">
-        <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
-    </button>
+                    <div class="form-btn-wrap prev-next-btn-wrap">
+                        <button class="btn btn-grey btn-prev"
+                                :class="{'quality-approved-prev-btn': isqualityapprovedprevbtnclassspresent }"
+                                :disabled="index === 0"
+                                v-on:click="previousQuestion">
+                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                        </button>
 
-    <button class="btn btn-grey"
-            :disabled="isnextbuttondisabled"
-            v-on:click="nextQuestion">
-        <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
-    </button>
-</div>
+                        <button class="btn btn-grey"
+                                :disabled="isnextbuttondisabled"
+                                v-on:click="nextQuestion">
+                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                        </button>
+                    </div>
                     <div v-if="index < maxindex">
                         <label>{{question.Question}}</label>
 
@@ -458,11 +465,11 @@ id="quality-module-comment"
                             {{ getApproveButtonText }}
                         </button>
 
-                        <button type="submit" class="btn btn-blue"
+                        <button type="submit" class="btn btn-red"
                                 v-if="isunapprovebuttonvisible"
                                 :disabled="isunapprovebuttondisabled"
                                 v-on:click.prevent="unapprove">
-                            Unapprove
+                            Undo Approve
                         </button>
 <!--
                         <button class="btn btn-grey"
@@ -591,7 +598,7 @@ id="quality-module-comment"
                     this.iscommentrequired = false;
                     this.ispicklistrequired = false;
                     switch (this.question.QuestionType) {
-                        case 'Input Value with Range':
+                        case questionType.inputValueWithRange:
                             //if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
                             //    this.iscommentrequired = false;
                             //    isvalid = true;
@@ -599,7 +606,7 @@ id="quality-module-comment"
                             //    this.iscommentrequired = true;
                             //}
                             break;
-                        case 'Pass / Fail':
+                        case questionType.passFail:
                             if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
                                 this.iscommentrequired = false;
                                 isvalid = true;
@@ -607,7 +614,7 @@ id="quality-module-comment"
                                 this.iscommentrequired = true;
                             }
                             break;
-                        case 'Pass / Fail with Input Box':
+                        case questionType.passFailWithInput:
                             if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
                                 this.iscommentrequired = false;
                                 isvalid = true;
@@ -615,7 +622,8 @@ id="quality-module-comment"
                                 this.iscommentrequired = true;
                             }
                             break;
-                        case 'Pass / Fail - Pick Multiple':
+
+                        case questionType.passFailPickMultiple:
                             if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
                                 this.iscommentrequired = false;
                                 this.ispicklistrequired = false;
@@ -979,7 +987,6 @@ id="quality-module-comment"
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
                                 readonly
-id="quality-module-comment"
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -1467,13 +1474,14 @@ id="quality-module-comment"
                                 New Value 
                                 <span class="new-value">
                                     <input type="text" readonly
-                                        class="form-control"
-id="enteredvalue"
+                                        class="form-control test-class"
+                                        id="issue-enteredvalue"
                                         :disabled="ininputdisabled" 
                                         v-model="enteredvalue"
                                         v-on:focus="onFocus" />
                                 </span>
                             </div>
+                            <p v-if="showManualVerificationText">**Manual Verification Required</p>
                         </div>
 
                         <div v-else-if="ispickemultiple">
@@ -1500,6 +1508,9 @@ id="enteredvalue"
                 };
             },
             computed: {
+                showManualVerificationText: function () {
+                    return this.question.QuestionType === questionType.passFailWithInput;
+                },
                 hasinput: function () {
                     if (this.question) {
                         return this.question.QuestionType === 'Input Value with Range' || this.question.QuestionType === 'Pass / Fail with Input Box';
@@ -1661,7 +1672,6 @@ id="enteredvalue"
                                
                              <textarea class="form-control" placeholder="Comment"
                                 readonly
-id="quality-module-comment"
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
@@ -1952,9 +1962,6 @@ id="quality-module-comment"
                         >
                             <img :src="item.ImageUrl"/>
                         </div>
-                    </div>
-                    <div v-else>
-                        <p>Image Not Found</p>
                     </div>
 
                     <issue-images-slideshow :images="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs" :index="index" v-on:close="index = null"></issue-images-slideshow>

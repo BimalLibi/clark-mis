@@ -5038,11 +5038,15 @@ label.radio-wrap:not(:last-child) {
 
 
 
-div#enteredvalue_keyboard input {
+div#enteredvalue_keyboard input,
+#issue-enteredvalue_keyboard input,
+#quality-module-comment_keyboard textarea,
+#issue-comment_keyboard textarea{
     font-size: 20px;
 }
 
-#enteredvalue_keyboard .ui-keyboard-button {
+#enteredvalue_keyboard .ui-keyboard-button,
+#issue-enteredvalue_keyboard .ui-keyboard-button {
     height: 5em !important;
     min-width: 5em !important;
     font-size: 1em !important;
