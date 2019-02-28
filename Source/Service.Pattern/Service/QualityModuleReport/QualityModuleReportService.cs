@@ -41,7 +41,7 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { 0 },
                 bSearchable = false,
                 bSortable = false, 
-                title = ""
+                title = "S.N."
             });
             reportColumns.Reverse(); 
             var htmlTable = new StringBuilder();
@@ -248,7 +248,7 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { 0 },
                 bSearchable = false,
                 bSortable = false,
-                title = ""
+                title = "S.N."
             });
             reportColumns.Reverse();
             var htmlTable = new StringBuilder();
