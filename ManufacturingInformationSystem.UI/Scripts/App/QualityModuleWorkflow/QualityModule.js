@@ -423,7 +423,9 @@ id="quality-module-comment"
                                 <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
                             </p>
                             <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
+<!--                            
 <p :class="['final-approval-warning']">NOTE: Questions Cannot be reset after Final Approval</p>
+-->
                         </div>
                     </div>
 
