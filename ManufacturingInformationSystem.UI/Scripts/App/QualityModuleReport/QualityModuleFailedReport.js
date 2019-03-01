@@ -117,7 +117,7 @@ window.app.QualityModuleFailedReport = (function ($) {
                 "bServerSide": true,
                 "scrollX": true,
                 "lengthMenu": [[1,5, 10, 50, 100, 250], [1, 5, 10, 50, 100, 250]],
-                "pageLength": 10,
+                "pageLength": 50,
                 "ajax": {
                     "url": "/QualityModuleReport/GetQualityModelFailedReport",
                     "type": "POST",
