@@ -583,7 +583,8 @@ id="quality-module-comment"
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
                         }
-                    });
+                    });                    
+                    $(event.target).getkeyboard().reveal();
                 },
                 onInputChange: function (inputValue) {
                     this.enteredvalue = inputValue;
@@ -849,6 +850,7 @@ id="quality-module-comment"
                             this$.$emit('onInputChange', this$.inputvalue);
                         }
                     });
+                    $(event.target).getkeyboard().reveal();
 
                     ////$(event.target).keyboard({
                     ////    layout: 'num',
@@ -1217,6 +1219,7 @@ id="quality-module-comment"
                             this$.comment = e.target.value;
                         }
                     });
+                    $(event.target).getkeyboard().reveal();
                 },
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
@@ -1574,6 +1577,7 @@ id="quality-module-comment"
                             this$.$emit('onInputChange', this$.inputvalue);
                         }
                     });
+                    $(event.target).getkeyboard().reveal();
 
                     //$(event.target).keyboard({
                     //    layout: 'num',
@@ -1705,6 +1709,7 @@ id="quality-module-comment"
                             this$.comment = e.target.value;
                         }
                     });
+                    $(event.target).getkeyboard().reveal();
                 },
                 savecomment: function () {
                     // Need to call MarkIssuseAsNotFixed Endpoint
