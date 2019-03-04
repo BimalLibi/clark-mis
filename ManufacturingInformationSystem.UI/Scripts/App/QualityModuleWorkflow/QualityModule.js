@@ -387,7 +387,19 @@
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
+                        <button type="submit" class="btn btn-blue"
+                                v-if="issubmitbuttonvisible"
+                                :disabled="areinputsandbuttondisabled"
+                                v-on:click.prevent="submit">
+                            Submit
+                        </button>
 
+                        <button type="submit" class="btn btn-red"
+                                v-if="isresetbuttonvisible"
+                                :disabled="isresetbuttondisabled"
+                                v-on:click.prevent="resetquestion">
+                            Reset
+                        </button>
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
                                 v-on:click="nextQuestion">
@@ -445,21 +457,7 @@ id="quality-module-comment"
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
--->
-                        <button type="submit" class="btn btn-blue"
-                                v-if="issubmitbuttonvisible"
-                                :disabled="areinputsandbuttondisabled"
-                                v-on:click.prevent="submit">
-                            Submit
-                        </button>
-
-                        <button type="submit" class="btn btn-red"
-                                v-if="isresetbuttonvisible"
-                                :disabled="isresetbuttondisabled"
-                                v-on:click.prevent="resetquestion">
-                            Reset
-                        </button>
-
+-->                       
                         <button type="submit" class="btn btn-blue"
                                 v-if="isapprovebuttonvisible"
                                 :disabled="isapprovebuttondisabled"
