@@ -2815,7 +2815,7 @@ td.td-pdf-link {
 /* ============================ Start Passcode Overlay Keypad ============================ */
 
 .passcode-wrapper .passcode-keypad-wrapper {
-    width: 200px;
+    width: 300px;
     display: inline-block;
     vertical-align: middle;
 }
@@ -2906,7 +2906,7 @@ td.td-pdf-link {
 .compact .dials .digits p,
 .compact .passcode-dials .digits p {
     text-align: center;
-    padding: 15px 5px;
+    padding: 30px 5px;
 }
 
 .keypad-wrapper {
@@ -4012,7 +4012,11 @@ button.swal2-cancel {
     min-width: 4em !important;
     font-size: 1em !important;
 }
-
+#issue-comment_keyboard .ui-keyboard-button, #quality-module-comment_keyboard .ui-keyboard-button {
+    min-width: 5em !important;
+    margin: .3em !important;
+    height: 4em !important;
+}
 /* =========== Updated CSS Changes 2018 April =========== */
 @media (min-width: 1920px) {
     header {
@@ -4227,6 +4231,7 @@ button.swal2-cancel {
     font-size: 18px;
     margin-bottom: 15px;
     color: #565656;
+    line-height: 1.5;
 }
 
 .pass-fail-pick-multiple > div, .pass-fail-question {
