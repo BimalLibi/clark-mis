@@ -1,0 +1,207 @@
+﻿/// <reference path="../../jquery-2.1.1.min.js" />
+
+
+if (!window.app) {
+    window.app = {};
+}
+
+window.app.qAPickListType = (function ($) {
+    var view = $('#table-list');
+   
+    var onDocumentReady = function () {
+        initEvent();
+        initUI();
+    },
+    initEvent = function () {
+        $(document).on('click', '.createQAPickListType', fnCreate); 
+        $(document).on('click', '.btnQAPickListType', fnEdit);
+        $(document).on('click', '.btnDelete', fnConfirmDelete);
+ 
+        $(document).on('click', '#warning-box .btn-Ok', function (e) {
+            e.preventDefault();
+            $('#warning-box').removeClass('open');
+            var obj = $(this).data('param');
+            var params = JSON.parse(obj);
+
+            fnDelete(params.id);
+            $(this).data('param', "");
+        });
+        $("#success-box").find(".mb-control-close").on('click', function (e) {
+            e.preventDefault();
+            refreshGrid();
+        });
+        },
+
+    initUI = function () {
+        refreshGrid();
+    },
+
+    //??????
+    initValidation = function (frmDialog) {
+        var form = frmDialog.find('div.modal-body').find("form");
+        form.removeData('validator');
+        form.removeData('unobtrusiveValidation');
+    },
+    tableStyles = function () {
+        $('.dataTables_filter input').addClass("input-small");
+        //$('.dataTables_filter input').parent().parent().parent().addClass("text-right");
+        $('.dataTables_length select').addClass("select2-wrapper span12");
+        $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
+        $('.dataTables_length').parent().removeClass('col-sm-6');
+        $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
+        $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
+    },
+    refreshGrid = function () {
+        var table = view.DataTable({
+            "orderSequence": ["desc"],
+            "bProcessing": false,
+            "sPagination": true,
+            "bAutoWidth": false,
+            "destroy": true, 
+            "bServerSide": true,
+            "scrollX": true,
+            "sAjaxSource": "/QAPickListType/GetAllQAPickListType", 
+            "pagingType": "simple_numbers",
+            "aoColumnDefs": [
+                {
+                    "mData": null,
+                    "aTargets": [0],
+                    "bSortable": false,
+                    "bSearchable": false
+                },
+                {
+                    "mData": 'Name',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'Id',
+                    "aTargets": [2],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+                        return '<button class="btn btn-primary no-border btnQAPickListType" data-Id="' + data
+                                    + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ' +
+                                    '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                            + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button>';
+                    }
+                }
+            ],
+            
+            "fnDrawCallback": function (oSettings) {
+                $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+            },
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
+            },
+            "oLanguage": {
+                "sLengthMenu": "_MENU_ ",
+                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+            },
+            "createdRow": function (row, data, index) {
+                var pageInfo = table.page.info();
+                $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            }
+            
+        });
+        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+        table.on('search.dt', function () {
+            var regex = /\<(.*?)/;
+            var searchValue = table.search();
+            if (regex.test(searchValue)) {
+                $('.dataTables_filter input[type="search"]').val("");
+                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                table.search("");
+            }
+        });
+        tableStyles();
+    },
+
+    fnCreate = function (e) {
+        e.preventDefault();
+        var url = "/QAPickListType/Create"; //Create is Controller
+        window.location.href = url;
+    },
+
+    //fnReorder = function (e) {
+    //    e.preventDefault();
+    //    var url = "/AdjustmentRootCause/Reorder";
+    //    window.location.href = url;
+       
+    //},
+
+        fnEdit = function (e) {
+        e.preventDefault();
+        var id = $(this).attr('data-Id');
+        var url = "/QAPickListType/Edit/" + id;
+        window.location.href = url;
+        },
+
+    fnConfirmDelete = function (e) {
+        e.preventDefault();
+        var id = $(this).attr("data-Id");
+        var param = { id: id };
+        var message = '<p>Are you sure you want to delete this QA Pikc List Type?</p>';
+        warningBox(message, param);
+        },
+    fnDelete = function (id) {
+
+        $.ajax({
+            type: 'POST',
+            url: '/QAPickListType/Delete?Id=' + id,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json"
+        }).done(function (response) {
+            message = response.message;
+
+            if (response.success) {
+                notification(message, 'success');
+            } else {
+                notification(message, 'warning');
+            }
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            notification(message, error);
+            return false;
+        });
+
+    },
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
+
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
+        };
+
+    warningBox = function (message, param) {
+        $('#warning-box .mb-content').empty();
+        $('#warning-box .mb-content').html(message);
+        $('#warning-box').addClass('open');
+
+        $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
+    }; 
+    return {
+        onDocumentReady: onDocumentReady
+    };
+
+}(jQuery));
+
+jQuery(app.qAPickListType.onDocumentReady);

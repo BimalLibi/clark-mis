@@ -915,7 +915,7 @@ id="quality-module-comment"
                     });
                 },
                 onPassFailChange: function (qualitycheckresultid) {
-                    // Toggle the visibility of Picklists
+                    // Toggle the visibility of Picklists --point to watch
                     (qualitycheckresultid === this.failedqualitycheckresultid) ? this.showpicklist = true : this.showpicklist = false;
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },

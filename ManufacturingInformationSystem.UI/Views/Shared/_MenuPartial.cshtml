@@ -83,6 +83,15 @@
                     </li>
                 }
 
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPickListTypeManagement"))
+                {
+                    <li class="has_sub" id="arcause">
+                        <a href="/QAPicklistType/Index" class="w waves-effect">
+                            <span class="xn-text"> Picklist Type Management </span>
+                        </a>
+                    </li>
+                }
+
 
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement"))
                 {

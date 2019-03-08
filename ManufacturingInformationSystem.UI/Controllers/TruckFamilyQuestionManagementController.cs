@@ -226,7 +226,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
             
             return View("Form",obj);
         }
@@ -248,7 +248,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
 
             return View("subForm", obj);
         }
@@ -273,7 +273,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-            ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
             
             return View("subFormEdit", new QuestionDTO() {
                 CategoryId = query.CategoryId,
@@ -301,7 +301,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-                ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+                ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
                 return View("perModelRange", obj);
             }
             else
@@ -316,7 +316,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-                ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+                ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
                 return View("perModelRangeEdit", obj);
             }
         }
@@ -340,7 +340,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
-                ViewBag.picklistType = new SelectList(_pickListType.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+                ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
                 return View("allModelRangeEdit", obj);
             }
         }

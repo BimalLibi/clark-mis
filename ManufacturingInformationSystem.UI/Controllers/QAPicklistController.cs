@@ -43,7 +43,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Index()
         {
             var configurations = this._commonService.GetAllConfiguration();
-            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().OrderBy(c=>c.Name).ToList(), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllPickListType().OrderBy(c=>c.Name).ToList(), "Id", "Name");
             return View();
         }
 
@@ -157,7 +157,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Create()
         {
             QAPicklist obj = new QAPicklist();
-            ViewBag.pickListTypes = new SelectList(_pickListTypeService.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(_pickListTypeService.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
             return View("Form", obj);
         }
 
@@ -166,7 +166,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Reorder()
         {
             QAPicklist obj = new QAPicklist();
-            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllCategory().OrderBy(c=> c.Name).ToList(), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(this._pickListTypeService.GetAllPickListType().OrderBy(c=> c.Name).ToList(), "Id", "Name");
             return View("Reorder", obj);
         }
 
@@ -176,7 +176,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var query = this._qaPicklistService.GetById(id);
             ViewBag.Title = "Edit QA Picklist";
-            ViewBag.pickListTypes = new SelectList(_pickListTypeService.GetAllCategory().OrderBy(x => x.Name), "Id", "Name");
+            ViewBag.pickListTypes = new SelectList(_pickListTypeService.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
             return View("Form", query);
         }
 
