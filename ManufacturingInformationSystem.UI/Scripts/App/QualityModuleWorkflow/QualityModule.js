@@ -722,20 +722,15 @@ id="quality-module-comment"
                         </pass-fail-question-type>
                     </div>
 
-                    <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType">
-                        <pass-fail-question-type 
-                            class="pass-fail-question"
+                    <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType"> 
+                        <pass-fail-question-type-with-input 
                             :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :qualitycheckresultid="qualitycheckresultid"
                             :qualitycheckresultoptions="qualitycheckresultoptions"
-                            v-on:onPassFailChange="onPassFailChange">
-                        </pass-fail-question-type>
-
-                        <input type="number" class="form-control" readonly
-                            id="enteredvalue"
-                            :disabled="areinputsandbuttondisabled" 
-                            v-model="inputvalue"
-                            v-on:focus.prevent="onFocus" />
+                            :question ="question"
+                            v-on:onPassFailChange="onPassFailChange"
+                            v-on:onInputChange="onInputChange">
+                        </pass-fail-question-type-with-input> 
                     </div>
 
                     <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
@@ -755,11 +750,6 @@ id="quality-module-comment"
                     
                 </div>
             `,
-            data: function () {
-                return {
-                    inputvalue: this.getInputValue()
-                };
-            },
             watch: {
                 question: function (newValue, oldValue) {
                     if (this.question.HadIssue) {
@@ -786,6 +776,172 @@ id="quality-module-comment"
                     return this.question.UpperLimit;
                 }
             },
+            methods: { 
+                onPassFailChange: function (qualitycheckresultid) {
+                    this.$emit('onPassFailChange', qualitycheckresultid);
+                },
+                onInputChange: function (inputValue) {
+                    this.$emit('onInputChange', inputValue);
+                },
+                onPicklistSelect: function (picklistids) {
+                    this.$emit('onPicklistSelect', picklistids);
+                } 
+            }
+        });
+
+        Vue.component('pass-fail-pick-multiple', {
+            props: ['areinputsandbuttondisabled', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
+            template: `
+                <div>
+                   <div class="pass-fail-question">
+                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+                        <button 
+                            :value="item.Id"
+                            :class="{
+                                'btn': true,
+                                'btn-green': (item.Name === 'Passed'),
+                                'btn-red': (item.Name === 'Failed'),
+                                'selected': (qualitycheckresultid === item.Id)
+                            }"
+                            :disabled="areinputsandbuttondisabled" 
+                            v-on:click.prevent="onPassFailChange">
+                                <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
+                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+                        </button>
+                    </div>
+                   </div>
+
+                    <div v-if="showpicklist || isfailedanswer" class="pick-wrap">
+                        <h3>Picklists</h3>
+                        <button v-for="item in picklists" class="btn" 
+                            :key="item.Id" 
+                            :value="item.Id"
+                            :class="selected(item.Id)"
+                            :disabled="areinputsandbuttondisabled"
+                            v-on:click="onPicklistSelect">
+                            {{ item.Name }}
+                        </button>
+                    </div>
+                </div>
+            `,
+            data: function () {
+                return {
+                    showpicklist: false,
+                    qualitycheckresultid: '',
+                    picklistids: this.getselectedpicklistids()
+                };
+            },
+            computed: {
+                isfailedanswer: function () {
+                    return this.qualitycheckresultid === this.failedqualitycheckresultid;
+                },
+                failedqualitycheckresultid: function () {
+                    return this.qualitycheckresultoptions.filter(function (item) {
+                        return item.Name === 'Failed';
+                    })[0].Id;
+                },
+                picklists: function () {
+                    var this$ = this;
+                    return this.picklistoptions.filter(function (item) {
+                        return item.PicklistTypeId === this$.picklisttypeid;
+                    });
+                }
+            },
+            methods: {
+                getselectedpicklistids: function () {
+                    return this.selectedpicklists.map(function (item) {
+                        return item.PickListId;
+                    });
+                },
+                onPassFailChange: function () {
+                    // Toggle the visibility of Picklists --point to watch 
+                    this.qualitycheckresultid = event.currentTarget.value;
+                    this.showpicklist = (this.qualitycheckresultid === this.failedqualitycheckresultid); 
+                    this.$emit('onPassFailChange', this.qualitycheckresultid);
+                },
+                onPicklistSelect: function (event) { 
+                    var picklistid = event.currentTarget.value;
+                    var index = this.picklistids.indexOf(picklistid);
+                    if (index === -1) {
+                        this.picklistids.push(picklistid);
+                    } else {
+                        this.picklistids.splice(index, 1);
+                    }
+                    this.$emit('onPicklistSelect', this.picklistids);
+                },
+                selected: function (picklistid) {
+                    return {
+                        selected: this.picklistids.includes(picklistid)
+                    };
+                }
+            }
+        });
+
+        Vue.component('pass-fail-question-type', {
+            props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions'],
+            template: `
+                <div>
+                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+                        <button 
+                            :value="item.Id"
+                            :class="{
+                                'btn': true,
+                                'btn-green': (item.Name === 'Passed'),
+                                'btn-red': (item.Name === 'Failed'),
+                                'selected': (qualitycheckresultid === item.Id)
+                            }"
+                            :disabled="areinputsandbuttondisabled" 
+                            v-on:click.prevent="onPassFailChange">
+                                <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
+                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+                        </button>
+                    </div>
+                </div>
+            `,
+            methods: {
+                onPassFailChange: function (event) {
+                    this.qualitycheckresultid = event.currentTarget.value;
+                    this.$emit('onPassFailChange', this.qualitycheckresultid);
+                }
+            }
+        });
+
+        Vue.component('pass-fail-question-type-with-input', {
+            props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions', 'question'],
+            template: `
+                <div>
+                    <div class="pass-fail-question">
+                        <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+                            <button 
+                                :value="item.Id"
+                                :class="{
+                                    'btn': true,
+                                    'btn-green': (item.Name === 'Passed'),
+                                    'btn-red': (item.Name === 'Failed'),
+                                    'selected': (qualitycheckresultid === item.Id)
+                                }"
+                                :disabled="areinputsandbuttondisabled" 
+                                v-on:click.prevent="onPassFailChange">
+                                    <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
+                                    <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+                                    {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+                            </button>
+                        </div>
+                    </div>
+                    <input type="number" class="form-control" readonly
+                            id="enteredvalue"
+                            :disabled="areinputsandbuttondisabled" 
+                            v-model="inputvalue"
+                            v-on:focus.prevent="onFocus" /> 
+                </div>
+            `,
+            data: function () {
+                return {
+                    inputvalue: this.getInputValue()
+                };
+            },
             methods: {
                 getInputValue: function () {
                     if (this.question.HadIssue) {
@@ -800,11 +956,9 @@ id="quality-module-comment"
                         return '';
                     }
                 },
-                onPassFailChange: function (qualitycheckresultid) {
-                    this.$emit('onPassFailChange', qualitycheckresultid);
-                },
-                onPicklistSelect: function (picklistids) {
-                    this.$emit('onPicklistSelect', picklistids);
+                onPassFailChange: function (event) {
+                    this.qualitycheckresultid = event.currentTarget.value;
+                    this.$emit('onPassFailChange', this.qualitycheckresultid);
                 },
                 onFocus: function (event) {
                     var this$ = this;
@@ -857,112 +1011,6 @@ id="quality-module-comment"
                     ////        this$.$emit('onInputChange', this$.inputvalue);
                     ////    }
                     ////});
-                }
-            }
-        });
-
-        Vue.component('pass-fail-pick-multiple', {
-            props: ['areinputsandbuttondisabled', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
-            template: `
-                <div>
-                    <pass-fail-question-type
-                        class="pass-fail-question"
-                        :areinputsandbuttondisabled="areinputsandbuttondisabled"
-                        :qualitycheckresultid="qualitycheckresultid"
-                        :qualitycheckresultoptions="qualitycheckresultoptions"
-                        v-on:onPassFailChange="onPassFailChange">
-                    </pass-fail-question-type>
-
-                    <div v-if="showpicklist || isfailedanswer" class="pick-wrap">
-                        <h3>Picklists</h3>
-                        <button v-for="item in picklists" class="btn" 
-                            :key="item.Id" 
-                            :value="item.Id"
-                            :class="selected(item.Id)"
-                            :disabled="areinputsandbuttondisabled"
-                            v-on:click="onPicklistSelect">
-                            {{ item.Name }}
-                        </button>
-                    </div>
-                </div>
-            `,
-            data: function () {
-                return {
-                    showpicklist: false,
-                    picklistids: this.getselectedpicklistids()
-                };
-            },
-            computed: {
-                isfailedanswer: function () {
-                    return this.qualitycheckresultid === this.failedqualitycheckresultid;
-                },
-                failedqualitycheckresultid: function () {
-                    return this.qualitycheckresultoptions.filter(function (item) {
-                        return item.Name === 'Failed';
-                    })[0].Id;
-                },
-                picklists: function () {
-                    var this$ = this;
-                    return this.picklistoptions.filter(function (item) {
-                        return item.PicklistTypeId === this$.picklisttypeid;
-                    });
-                }
-            },
-            methods: {
-                getselectedpicklistids: function () {
-                    return this.selectedpicklists.map(function (item) {
-                        return item.PickListId;
-                    });
-                },
-                onPassFailChange: function (qualitycheckresultid) {
-                    // Toggle the visibility of Picklists --point to watch
-                    (qualitycheckresultid === this.failedqualitycheckresultid) ? this.showpicklist = true : this.showpicklist = false;
-                    this.$emit('onPassFailChange', qualitycheckresultid);
-                },
-                onPicklistSelect: function (event) {
-                    var picklistid = event.currentTarget.value;
-                    var index = this.picklistids.indexOf(picklistid);
-                    if (index === -1) {
-                        this.picklistids.push(picklistid);
-                    } else {
-                        this.picklistids.splice(index, 1);
-                    }
-                    this.$emit('onPicklistSelect', this.picklistids);
-                },
-                selected: function (picklistid) {
-                    return {
-                        selected: this.picklistids.includes(picklistid)
-                    };
-                }
-            }
-        });
-
-        Vue.component('pass-fail-question-type', {
-            props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions'],
-            template: `
-                <div>
-                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
-                        <button 
-                            :value="item.Id"
-                            :class="{
-                                'btn': true,
-                                'btn-green': (item.Name === 'Passed'),
-                                'btn-red': (item.Name === 'Failed'),
-                                'selected': (qualitycheckresultid === item.Id)
-                            }"
-                            :disabled="areinputsandbuttondisabled" 
-                            v-on:click.prevent="onPassFailChange">
-                                <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
-                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
-                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
-                        </button>
-                    </div>
-                </div>
-            `,
-            methods: {
-                onPassFailChange: function (event) {
-                    this.qualitycheckresultid = event.currentTarget.value;
-                    this.$emit('onPassFailChange', this.qualitycheckresultid);
                 }
             }
         });

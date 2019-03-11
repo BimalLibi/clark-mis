@@ -753,8 +753,7 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
 
-    function toggleOverlay() {
-        debugger;
+    function toggleOverlay() { 
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
             classie.add(overlay, 'close');
