@@ -754,6 +754,7 @@ window.app.engineerProjectSheet = (function ($) {
 
 
     function toggleOverlay() {
+        debugger;
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
             classie.add(overlay, 'close');
@@ -772,6 +773,8 @@ window.app.engineerProjectSheet = (function ($) {
             }
         }
         else if (!classie.has(overlay, 'close')) {
+            classie.add(overlay, 'open');
+        } else {
             classie.add(overlay, 'open');
         }
     }
