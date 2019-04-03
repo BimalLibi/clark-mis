@@ -18,16 +18,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQualityModuleReportService _qualityModuleReportService;
         public readonly ITruckFamilyService _truckFamilyService;
         public readonly IQualityModuleService _qualityModuleService;
+        private readonly IQAQuestionSeverityService _qAQuestionSeverityService;
 
         public QualityModuleReportController(
             IAuthenticationHelper authenticationHelper,
             IQualityModuleReportService qualityModuleReportService,
             ITruckFamilyService truckFamilyService,
+            IQAQuestionSeverityService qAQuestionSeverityService,
             IQualityModuleService qualityModuleService)
         {
             _authenticationHelper = authenticationHelper;
             _qualityModuleReportService = qualityModuleReportService;
             _truckFamilyService = truckFamilyService;
+            _qAQuestionSeverityService = qAQuestionSeverityService;
             _qualityModuleService = qualityModuleService;
         }
 
@@ -97,7 +100,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.DataBind();
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_1_" + DateTime.Now.Ticks + ".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Fail_Report_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();
@@ -179,6 +182,83 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View(); //add your view here
         }
 
+
+        #endregion
+
+        [Route("QualityModuleReport/report1")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult Report1()
+        {
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
+            {
+                Name = c
+            }), "Name", "Name");
+
+            ViewBag.QAQuestionSeveritySelectList = new SelectList(this._qAQuestionSeverityService.GetAllQAQuestionSeverity()
+                .OrderBy(x => x.DisplayOrder)
+                .Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Name 
+            }), "Id", "Name");
+
+            return View("QualityModuleReport1");
+        }
+
+        #region Quality Module Report 1
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult InitQualityModelReport1()
+        {
+            var result = _qualityModuleReportService.GetInitQualityModuleReport1();
+            return Json(new
+            {
+                config = result
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult GetQualityModelReport1(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity)
+        { 
+            var draw = Convert.ToInt32(Request["draw"]); 
+            var data = _qualityModuleReportService.GetQualityModuleReport1Data(fromDate, toDate, truckmodelfamily, severity, false);
+
+            return Json(new
+            {
+                sEcho = draw, 
+                iTotalRecords = data.TotalDataCount,
+                iTotalDisplayRecords = data.TotalDisplayRecord,
+                aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult ExportQualityModelReport1(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity)
+        { 
+            var data = _qualityModuleReportService.GetQualityModuleReport1DataTable(fromDate, toDate, truckmodelfamily, severity, true);
+
+            var grid = new GridView();
+            grid.DataSource = data;
+            grid.DataBind();
+            Response.ClearContent();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_1_" + DateTime.Now.Ticks + ".xls");
+            Response.ContentType = "application/ms-excel";
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+            return View(); //add your view here
+        } 
 
         #endregion
     }

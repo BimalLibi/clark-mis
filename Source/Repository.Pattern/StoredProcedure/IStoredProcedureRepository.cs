@@ -31,5 +31,8 @@ namespace Repository.Pattern.Repositories
         List<ReportColumnsInfo> GetSchemaForQualitySummary();
         DataTable GetQualityModuleSummaryReport( DateTime? fromDate, DateTime? toDate, string modelFamily);
 
+        List<ReportColumnsInfo> GetSchemaForQualityReport1();
+        DataSet GetQualityModuleReport1Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false);
+
     }
 }

@@ -296,5 +296,67 @@ namespace Service.Pattern.Service
           
         }
         #endregion
+
+        #region  report1
+
+        public QAModuleReportDTO GetInitQualityModuleReport1()
+        {
+            var result = new QAModuleReportDTO();
+            var reportColumns = GetReport1ColumnName();
+            reportColumns.Reverse();
+            reportColumns.Add(new DataTableColumn
+            {
+                mData = null,
+                aTargets = new int[] { 0 },
+                bSearchable = false,
+                bSortable = false,
+                title = "S.N."
+            });
+            reportColumns.Reverse();
+            var htmlTable = new StringBuilder();
+            foreach (var column in reportColumns)
+            {
+                htmlTable.Append("<th>" + column.mData + "</th>");
+            }
+            result.DataTableColumns = reportColumns;
+            result.HTMLTable = htmlTable.ToString();
+            return result;
+        }
+
+        public QAModuleReportDTO GetQualityModuleReport1Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
+        {
+            var result = new QAModuleReportDTO();
+            var reportDataTable = new System.Data.DataTable("reportTable");
+
+            //perpare my result here
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate,  modelFamily, severity, exporting);
+             
+            reportDataTable = dataSet.Tables[0];
+
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented); 
+            result.TableData = json.Replace("\r\n", ""); 
+            return result;
+        }
+
+        public DataTable GetQualityModuleReport1DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
+        {
+            var data = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate, modelFamily, severity, exporting); 
+            return data.Tables[0];
+        } 
+
+        private List<DataTableColumn> GetReport1ColumnName()
+        {
+            var result = _storedProcedureRepository.GetSchemaForQualityReport1();
+
+            return result.Select((x, index) => new DataTableColumn
+            {
+                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                aTargets = new int[] { index + 1 },
+                title = x.Caption.ToCapitizeString() 
+            }).ToList(); 
+        } 
+       
+        #endregion
+
     }
 }

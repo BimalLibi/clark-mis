@@ -3,7 +3,7 @@ namespace ManufacturingInformationSystem.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class SetDecimalPrecisionAndScaleTo20and6_For_ProjectSheetQualityModuleDetailAndTruckFamilyQualityModuleQuestionRange_Tables : DbMigration
+    public partial class SetDecimalPrecisionAndScaleTo20and6_ForPrecision_Tables : DbMigration
     {
         public override void Up()
         {
