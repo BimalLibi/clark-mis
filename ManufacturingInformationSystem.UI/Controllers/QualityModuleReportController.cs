@@ -18,6 +18,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQualityModuleReportService _qualityModuleReportService;
         public readonly ITruckFamilyService _truckFamilyService;
         public readonly IQualityModuleService _qualityModuleService;
+        private readonly IQAQuestionCategoryService _qAQuestionCategoryService;
+        public readonly IAdjustmentRootCauseService _adjustmentRootCauseService;
         private readonly IQAQuestionSeverityService _qAQuestionSeverityService;
 
         public QualityModuleReportController(
@@ -25,12 +27,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQualityModuleReportService qualityModuleReportService,
             ITruckFamilyService truckFamilyService,
             IQAQuestionSeverityService qAQuestionSeverityService,
+            IQAQuestionCategoryService qAQuestionCategoryService,
+            IAdjustmentRootCauseService adjustmentRootCauseService,
             IQualityModuleService qualityModuleService)
         {
             _authenticationHelper = authenticationHelper;
             _qualityModuleReportService = qualityModuleReportService;
             _truckFamilyService = truckFamilyService;
             _qAQuestionSeverityService = qAQuestionSeverityService;
+            _qAQuestionCategoryService = qAQuestionCategoryService;
+            _adjustmentRootCauseService = adjustmentRootCauseService;
             _qualityModuleService = qualityModuleService;
         }
 
@@ -192,7 +198,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
             {
                 Name = c
-            }), "Name", "Name");
+            }), "Name", "Name"); 
 
             ViewBag.QAQuestionSeveritySelectList = new SelectList(this._qAQuestionSeverityService.GetAllQAQuestionSeverity()
                 .OrderBy(x => x.DisplayOrder)
@@ -258,7 +264,96 @@ namespace ManufacturingInformationSystem.UI.Controllers
             Response.Flush();
             Response.End();
             return View(); //add your view here
-        } 
+        }
+
+        #endregion
+
+        [Route("QualityModuleReport/report2and3")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult Report2And3()
+        {
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
+            {
+                Name = c
+            }), "Name", "Name");
+
+            ViewBag.QAQuestionCategorySelectList = new SelectList(this._qAQuestionCategoryService.GetAllQAQuestionCategory().Where(x => x.IsActive).Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Name
+            }), "Id", "Name");
+
+            ViewBag.AdjRootCauseSelectList = new SelectList(this._adjustmentRootCauseService.GetAllAdjustmentRootCause().Where(x => x.IsActive).Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Name
+            }), "Id", "Name");
+
+            ViewBag.QAQuestionSeveritySelectList = new SelectList(this._qAQuestionSeverityService.GetAllQAQuestionSeverity()
+                .OrderBy(x => x.DisplayOrder)
+                .Select(c => new
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }), "Id", "Name");
+
+            return View("QualityModuleReport2And3");
+        }
+
+
+        #region Quality Module Report 2 And 3
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity)
+        {
+            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity);
+            return Json(new
+            {
+                config = result
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult GetQualityModelReport2And3(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity)
+        {
+            var draw = Convert.ToInt32(Request["draw"]);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily,categories,adjRootCause, severity, false);
+
+            return Json(new
+            {
+                sEcho = draw,
+                iTotalRecords = data.TotalDataCount,
+                iTotalDisplayRecords = data.TotalDisplayRecord,
+                aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+            }, JsonRequestBehavior.AllowGet);
+        }
+         
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult ExportQualityModelReport2And3(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity)
+        {
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, true);
+
+            var grid = new GridView();
+            grid.DataSource = data;
+            grid.DataBind();
+            Response.ClearContent();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_2_3_" + DateTime.Now.Ticks + ".xls");
+            Response.ContentType = "application/ms-excel";
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+            return View(); //add your view here
+        }
 
         #endregion
     }

@@ -354,8 +354,71 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { index + 1 },
                 title = x.Caption.ToCapitizeString() 
             }).ToList(); 
-        } 
-       
+        }
+
+        public QAModuleReportDTO GetInitQualityModuleReport2And3(string modelFamily, string categories, string severity)
+        {
+            var result = new QAModuleReportDTO();
+            var reportColumns = GetReport2And3ColumnName(modelFamily, categories, severity);
+            reportColumns.Reverse();
+            reportColumns.Add(new DataTableColumn
+            {
+                mData = null,
+                aTargets = new int[] { 0 },
+                bSearchable = false,
+                bSortable = false,
+                title = "S.N."
+            });
+            reportColumns.Reverse();
+            var htmlTable = new StringBuilder();
+            foreach (var column in reportColumns)
+            {
+                htmlTable.Append("<th>" + column.mData + "</th>");
+            }
+            result.DataTableColumns = reportColumns;
+            result.HTMLTable = htmlTable.ToString();
+            return result;
+        }
+
+        public QAModuleReportDTO GetQualityModuleReport2And3Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
+        {
+            var result = new QAModuleReportDTO();
+            var reportDataTable = new System.Data.DataTable("reportTable");
+
+            //perpare my result here
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity, exporting);
+            try
+            {
+                reportDataTable = dataSet.Tables[0];
+            }
+            catch (Exception)
+            {
+                 
+            } 
+
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+            result.TableData = json.Replace("\r\n", "");
+            return result;
+        }
+
+        public DataTable GetQualityModuleReport2And3DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
+        {
+            var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily,categories,adjRootCause, severity, exporting);
+            return data.Tables[0];
+        }
+
+        private List<DataTableColumn> GetReport2And3ColumnName(string modelFamily, string categories, string severity)
+        {
+            var result = _storedProcedureRepository.GetSchemaForQualityReport2And3(modelFamily, categories, severity);
+
+            return result.Select((x, index) => new DataTableColumn
+            {
+                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                aTargets = new int[] { index + 1 },
+                title = x.Caption.ToCapitizeString()
+            }).ToList();
+        }
+
         #endregion
 
     }
