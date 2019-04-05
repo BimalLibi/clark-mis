@@ -1279,7 +1279,35 @@ namespace Service.Pattern.Service
                     ProjectNumber = x.ProjectSheet.ProjectNumber,
                 }).Distinct().OrderBy(q => q.ProjectNumber).ToList();
         }
+
         #endregion
+
+        public List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamily(string qualityModule, string modelFamily)
+        {
+            var qualityModuleIdList = qualityModule.Split(',').Select(x => new Guid(x));
+            var modelFamilyList = modelFamily.Split(',').ToList();
+
+            var questions = (from question in _truckFamilyQuestionManagementRepository.GetAllQueryable()
+                             join questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
+                             on question.TruckFamilyQualityModuleQuestionSetId equals questionSet.Id
+                             where qualityModuleIdList.Contains(questionSet.QualityModuleId) && modelFamilyList.Contains(questionSet.TruckFamily)
+                                   && question.QuestionTypeId == new Guid("697EAE3C-EFDE-4B9E-8CEA-391F177A1E9B")
+                             select
+                             new
+                             {
+                                 Id = question.Id,
+                                 Question = question.Question
+                             }).ToList();
+
+            var result = questions.Select(x => new TruckFamilyQualityModuleQuestion
+            {
+                Id = x.Id,
+                Question = x.Question
+            }).OrderBy(x => x.Question).ToList();
+
+
+            return result;
+        }
 
     }
 }

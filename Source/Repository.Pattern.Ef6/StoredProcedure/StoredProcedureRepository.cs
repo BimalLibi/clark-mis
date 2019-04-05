@@ -166,7 +166,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd,DateTime? fromDate,DateTime? toDate)
+        public List<ProjectImported> GetProjectFromBAAN(List<string> projectNumberList, out int totalCount, int rowStart, int rowEnd, DateTime? fromDate, DateTime? toDate)
         {
             totalCount = 0;
             var dbContext = this._context as DbContext;
@@ -326,7 +326,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
-         
+
         public int DeleteMISImportProjectNumber(string projectNumber)
         {
             var dbContext = this._context as DbContext;
@@ -346,13 +346,13 @@ namespace Repository.Pattern.Ef6.Repositories
                 dbContext.Database.Connection.Close();
                 return result;
             }
-        } 
+        }
 
         public DataSet GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNumber, string serialNumber, string modelFamily, string questionSet, bool skipPagination = false)
         {
             DataSet ds = new DataSet();
 
-            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString ;
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
             using (var con = new SqlConnection(connectionString))
             using (var cmd = new SqlCommand("ReportQualityModuleFailedReport", con))
             using (var da = new SqlDataAdapter(cmd))
@@ -371,7 +371,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "fromDate",
-                    Value =  !fromDate.HasValue ? null : fromDate
+                    Value = !fromDate.HasValue ? null : fromDate
                 });
                 parameters.Add(new SqlParameter()
                 {
@@ -409,7 +409,7 @@ namespace Repository.Pattern.Ef6.Repositories
                     });
                 }
 
-                cmd.Parameters.AddRange(parameters.ToArray()); 
+                cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
                 try
                 {
@@ -419,10 +419,10 @@ namespace Repository.Pattern.Ef6.Repositories
                 {
                     return ds;
                 }
-                
+
             }
 
-            return ds; 
+            return ds;
 
             //var dbContext = this._context as DbContext;
             //var cmd = dbContext.Database.Connection.CreateCommand();
@@ -475,7 +475,7 @@ namespace Repository.Pattern.Ef6.Repositories
             using (var cmd = new SqlCommand("ReportQualityModuleSummaryReport", con))
             using (var da = new SqlDataAdapter(cmd))
             {
-                var parameters = new List<SqlParameter>();  
+                var parameters = new List<SqlParameter>();
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "fromDate",
@@ -485,19 +485,19 @@ namespace Repository.Pattern.Ef6.Repositories
                 {
                     ParameterName = "toDate",
                     Value = !toDate.HasValue ? null : toDate
-                }); 
+                });
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "modelFamily",
                     Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
-                }); 
+                });
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
                 da.Fill(table);
             }
 
-            return table; 
+            return table;
         }
 
         public List<ReportColumnsInfo> GetSchemaForQualityReport1()
@@ -515,7 +515,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public DataSet GetQualityModuleReport1Detail(DateTime? fromDate, DateTime? toDate,  string modelFamily, string severity, bool exporting = false)
+        public DataSet GetQualityModuleReport1Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
         {
             DataSet ds = new DataSet();
 
@@ -525,7 +525,7 @@ namespace Repository.Pattern.Ef6.Repositories
             using (var da = new SqlDataAdapter(cmd))
             {
                 var parameters = new List<SqlParameter>();
-                
+
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "fromDate",
@@ -535,7 +535,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 {
                     ParameterName = "toDate",
                     Value = !toDate.HasValue ? null : toDate
-                }); 
+                });
                 parameters.Add(new SqlParameter()
                 {
                     ParameterName = "modelFamily",
@@ -565,10 +565,10 @@ namespace Repository.Pattern.Ef6.Repositories
                 catch (Exception)
                 {
                     return ds;
-                } 
+                }
             }
 
-            return ds; 
+            return ds;
         }
 
         public List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity)
@@ -604,7 +604,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ReportColumnsInfo>(reader).ToList();
                 dbContext.Database.Connection.Close();
                 return result;
-            } 
+            }
         }
 
         public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
@@ -647,6 +647,104 @@ namespace Repository.Pattern.Ef6.Repositories
                 {
                     ParameterName = "severity",
                     Value = string.IsNullOrEmpty(severity) ? null : severity
+                });
+
+                if (exporting)
+                {
+                    parameters.Add(new SqlParameter()
+                    {
+                        ParameterName = "exporting",
+                        Value = 1
+                    });
+                }
+
+                cmd.Parameters.AddRange(parameters.ToArray());
+                cmd.CommandType = CommandType.StoredProcedure;
+                try
+                {
+                    da.Fill(ds);
+                }
+                catch (Exception)
+                {
+                    return ds;
+                }
+            }
+
+            return ds;
+        }
+
+        public List<ReportColumnsInfo> GetSchemaForQualityReport4(string questions)
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "GetSchemaForReport4";
+
+            var parameters = new List<SqlParameter>();
+
+            //parameters.Add(new SqlParameter()
+            //{
+            //    ParameterName = "modelFamily",
+            //    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+            //});
+            //parameters.Add(new SqlParameter()
+            //{
+            //    ParameterName = "qualityModuleIds",
+            //    Value = string.IsNullOrEmpty(qualityModuleIds) ? null : qualityModuleIds
+            //});
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "questions",
+                Value = string.IsNullOrEmpty(questions) ? null : questions
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ReportColumnsInfo>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public DataSet GetQualityModuleReport4Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false)
+        {
+            DataSet ds = new DataSet();
+
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
+            using (var con = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand("GetQualityModuleReport4Details", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                var parameters = new List<SqlParameter>();
+
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "fromDate",
+                    Value = !fromDate.HasValue ? null : fromDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "toDate",
+                    Value = !toDate.HasValue ? null : toDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "modelFamily",
+                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "qualityModuleIds",
+                    Value = string.IsNullOrEmpty(qualityModuleIds) ? null : qualityModuleIds
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "questions",
+                    Value = string.IsNullOrEmpty(questions) ? null : questions
                 });
 
                 if (exporting)

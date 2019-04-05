@@ -29,5 +29,9 @@ namespace Service.Pattern.Service
         QAModuleReportDTO GetQualityModuleReport2And3Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false);
         DataTable GetQualityModuleReport2And3DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false);
 
+        QAModuleReportDTO GetInitQualityModuleReport4(string questions);
+        QAModuleReportDTO GetQualityModuleReport4Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false);
+        DataTable GetQualityModuleReport4DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false);
+
     }
 }

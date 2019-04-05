@@ -130,13 +130,31 @@
                             <span class="xn-text"> Quality Module Summary Report </span>
                         </a>
                     </li>
-                } 
+                }
 
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
                 {
                     <li class="has_sub" id="QualityModuleReport1">
                         <a href="/QualityModuleReport/Report1" class="w waves-effect ">
                             <span class="xn-text"> Quality Module Report 1</span>
+                        </a>
+                    </li>
+                }
+
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                {
+                    <li class="has_sub" id="QualityModuleReport2And3">
+                        <a href="/QualityModuleReport/Report2And3" class="w waves-effect ">
+                            <span class="xn-text"> Quality Module Report 2 & 3</span>
+                        </a>
+                    </li>
+                }
+
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                {
+                    <li class="has_sub" id="QualityModuleReport4">
+                        <a href="/QualityModuleReport/Report4" class="w waves-effect ">
+                            <span class="xn-text"> Quality Module Report 4</span>
                         </a>
                     </li>
                 }
