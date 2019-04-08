@@ -11,6 +11,10 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
+using System.IO;
+using System.Web.UI;
+using System.Data;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -229,6 +233,49 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
             
             return View("Form",obj);
+        }
+
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public ActionResult ExportQuestions(Guid truckFamilyQualityModuleQuestionSetId)
+        {
+            var question = this._truckFamilyQuestionManagementService.GetAllQuestion()
+               .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId).OrderBy(x => x.SequenceNumber);
+
+            DataTable data = new DataTable();
+            data.Clear();
+            data.Columns.Add("S.No.");
+            data.Columns.Add("Sequence");
+            data.Columns.Add("Question");
+
+            int index =1;
+            foreach (var item in question.ToList())
+            {
+                DataRow row = data.NewRow();
+                row["S.No."] = (index++).ToString();
+                row["Sequence"] = item.SequenceNumber;
+                row["Question"] = item.Question;
+                data.Rows.Add(row);
+            }
+           
+
+            var grid = new GridView();
+            grid.DataSource = data;
+            grid.DataBind();
+            Response.ClearContent();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment; filename=Truck_Family_Quality_Module_Questions_" + DateTime.Now.Ticks + ".xls");
+            Response.ContentType = "application/ms-excel";
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+            return View(); //add your view here
         }
 
         [HttpGet]

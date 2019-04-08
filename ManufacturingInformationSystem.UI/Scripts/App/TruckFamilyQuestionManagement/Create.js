@@ -1,5 +1,7 @@
 ﻿/// <reference path="../../jquery-2.1.1.min.js" />
 
+//import { debug } from "util";
+
 
 if (!window.app) {
     window.app = {};
@@ -162,6 +164,12 @@ window.app.QuestionCreate = (function ($) {
                     });;
 
                 }
+            });
+
+            $(document).on('click', '#btn-export', function () {
+                debugger;
+                var url = "/TruckFamilyQuestionManagement/ExportQuestions?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
+                window.location = url;
             });
         },
 
