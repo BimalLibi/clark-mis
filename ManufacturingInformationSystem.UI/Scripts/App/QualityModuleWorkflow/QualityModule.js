@@ -750,6 +750,11 @@ id="quality-module-comment"
                     
                 </div>
             `,
+            data: function () {
+                return {
+                    inputvalue: this.getInputValue()
+                };
+            },
             watch: {
                 question: function (newValue, oldValue) {
                     if (this.question.HadIssue) {
@@ -777,6 +782,19 @@ id="quality-module-comment"
                 }
             },
             methods: { 
+                getInputValue: function () {
+                    if (this.question.HadIssue) {
+                        if (!this.question.IsVerified) {
+                            return this.question.FailedValue;
+                        } else {
+                            return this.question.InputValue;
+                        }
+                    } else if (!this.question.HadIssue) {
+                        return this.question.InputValue;
+                    } else {
+                        return '';
+                    }
+                },
                 onPassFailChange: function (qualitycheckresultid) {
                     this.$emit('onPassFailChange', qualitycheckresultid);
                 },
@@ -785,7 +803,51 @@ id="quality-module-comment"
                 },
                 onPicklistSelect: function (picklistids) {
                     this.$emit('onPicklistSelect', picklistids);
-                } 
+                },
+                onFocus: function (event) {
+                    var this$ = this;
+                    var maxInteger = 8,
+                        maxFractional = 4,
+
+                        regex = new RegExp(`([+-]?\\d{${maxInteger}}(?:\\.\\d{0,${maxFractional}})?)`);
+                    $(event.target).keyboard({
+                        layout: 'custom',
+                        customLayout: {
+                            'normal': [
+                                '7 8 9 {b}',
+                                '4 5 6 {clear}',
+                                '1 2 3 {c}',
+                                '0 {dec} {empty} {a}'
+                            ]
+                        },
+                        restrictInput: true,
+                        change: function (e, keyboard, el) {
+                            var change,
+                                val = keyboard.$preview.val().replace(/[^\d-.]/g, ''),
+                                c = $.keyboard.caret(keyboard.$preview),
+                                start = c.start,
+                                end = c.end,
+                                restrict = val.match(regex);
+                            if (restrict) {
+                                restrict = restrict.slice(1).join('');
+                            } else {
+                                restrict = val;
+                            }
+                            keyboard.$preview.val(restrict);
+                            change = restrict.length - val.length;
+                            start += change;
+                            end += change;
+                            $.keyboard.caret(keyboard.$preview, start, end);
+                            // enable/disable decimal key as needed
+                            keyboard.checkDecimal();
+                        },
+                        beforeClose: function (e, keyboard, el) {
+                            this$.inputvalue = e.target.value;
+                            this$.$emit('onInputChange', this$.inputvalue);
+                        }
+                    });
+                    $(event.target).getkeyboard().reveal();
+                }
             }
         });
 
