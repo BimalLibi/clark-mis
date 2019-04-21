@@ -45,11 +45,12 @@ window.app.QualityModuleReport4 = (function ($) {
 
                 var question = $("#questions").val();
                 if (question === '' || question === null || !question) { 
-                    swal(
-                        '',
-                        'Please select all fields.',
-                        'warning'
-                    );
+                    //swal(
+                    //    '',
+                    //    'Please select all fields.',
+                    //    'warning'
+                    //);
+                    notification('Please select Model Family and Quality Module to populate Questions and then select a question.', 'warning');
                     return;
                 }
 
@@ -257,14 +258,35 @@ window.app.QualityModuleReport4 = (function ($) {
           
             window.location.href = "/QualityModuleReport/ExportQualityModelReport4?fromDate=" + fromDate + "&toDate=" + toDate + "&modelFamily=" + modelFamily + "&qualityModuleIds=" + qualityModuleIds + "&questions=" + questions;
         },
-        notification = function (message, type) {
-            var notify = noty({
-                text: message,
-                layout: 'topCenter',
-                type: type
-            });
-            notify.setTimeout(2000);
-        },
+        //notification = function (message, type) {
+        //    var notify = noty({
+        //        text: message,
+        //        layout: 'topCenter',
+        //        type: type
+        //    });
+        //    notify.setTimeout(2000);
+    //},
+    notification = function (message, type) {
+        if (type.toLowerCase() == "error") {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        } else if (type.toLowerCase() == "success") {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        } else if (type.toLowerCase() == "warning") {
+            $('#warning-box-2 .mb-content').empty();
+            $('#warning-box-2 .mb-content').html(message);
+            $('#warning-box-2').addClass('open');
+        } else if (type.toLowerCase() == "addsuccess") {
+            $('#addsuccess-box .mb-content').empty();
+            $('#addsuccess-box .mb-content').html(message);
+            $('#addsuccess-box').addClass('open');
+
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        }
+    },
         errorBox = function (message) {
             $('#error-box .mb-content').empty();
             $('#error-box .mb-content').html(message);

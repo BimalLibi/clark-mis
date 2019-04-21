@@ -275,18 +275,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult Report2And3()
         {
-            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().OrderBy(c=>c).Select(c => new
             {
                 Name = c
             }), "Name", "Name");
 
-            ViewBag.QAQuestionCategorySelectList = new SelectList(this._qAQuestionCategoryService.GetAllQAQuestionCategory().Where(x => x.IsActive).Select(c => new
+            ViewBag.QAQuestionCategorySelectList = new SelectList(this._qAQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(c=>c.Name).Where(x => x.IsActive).Select(c => new
             {
                 Id = c.Id,
                 Name = c.Name
             }), "Id", "Name");
 
-            ViewBag.AdjRootCauseSelectList = new SelectList(this._adjustmentRootCauseService.GetAllAdjustmentRootCause().Where(x => x.IsActive).Select(c => new
+            ViewBag.AdjRootCauseSelectList = new SelectList(this._adjustmentRootCauseService.GetAllAdjustmentRootCause().OrderBy(c=>c.Name).Where(x => x.IsActive).Select(c => new
             {
                 Id = c.Id,
                 Name = c.Name
