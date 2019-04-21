@@ -36,16 +36,26 @@ window.app.QualityModuleReport2And3 = (function ($) {
 
             $("#btnSearch").on("click", function (e) {
                 e.preventDefault();
-
-                var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
-                if (severity === '' || severity === null) { 
-                    swal(
-                        '',
-                        'Please select at least one severity.',
-                        'warning'
-                    );
+                var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
+                if (truckmodelfamily === '' || truckmodelfamily === null) {
+                    //swal(
+                    //    '',
+                    //    'Please select at least one severity.',
+                    //    'warning'
+                    //);
+                    notification("Please select truck family.", 'warning');
                     return;
                 }
+                //var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                //if (severity === '' || severity === null) { 
+                //    //swal(
+                //    //    '',
+                //    //    'Please select at least one severity.',
+                //    //    'warning'
+                //    //);
+                //    notification("Please select at least one severity.", 'warning');
+                //    return;
+                //}
 
                 initUI();
             });
@@ -84,7 +94,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $("#report-header-table").html(""); 
             $("#report-header-table tbody").html(""); 
            
-            var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : "";
+            var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
             var categories = $("#categories").val(); 
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
 
@@ -118,11 +128,12 @@ window.app.QualityModuleReport2And3 = (function ($) {
             var fromDate = $('#fromDate').val();
             var toDate = $('#toDate').val(); 
             if (fromDate === '' || toDate === '') {
-                swal(
-                    '',
-                    'Please select From Date and To Date.',
-                    'warning'
-                );
+                //swal(
+                //    '',
+                //    'Please select From Date and To Date.',
+                //    'warning'
+                //);
+                notification("Please select From Date and To Date.", 'warning');
                 return;
             } 
             
@@ -148,7 +159,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
                     "data": function (aoData) { 
                         aoData.fromDate = $('#fromDate').val();
                         aoData.toDate = $('#toDate').val(); 
-                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : ""; 
+                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : ""; 
                         aoData.categories = $("#categories").val(); 
                         aoData.adjRootCause = $("#adjrootcause").val(); 
                         aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
@@ -192,20 +203,41 @@ window.app.QualityModuleReport2And3 = (function ($) {
         fnAndOnReportExport = function () {
             var fromDate = $('#fromDate').val();
             var toDate = $('#toDate').val();
-            var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : ""
+            var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : ""
             var categories = $("#categories").val();
             var adjRootCause = $("#adjrootcause").val(); 
 
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
             window.location.href = "/QualityModuleReport/ExportQualityModelReport2And3?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&categories=" + categories + "&adjRootCause="+ adjRootCause+ "&severity=" + severity;
         },
+        //notification = function (message, type) {
+        //    var notify = noty({
+        //        text: message,
+        //        layout: 'topCenter',
+        //        type: type
+        //    });
+        //    notify.setTimeout(2000);
+        //},
         notification = function (message, type) {
-            var notify = noty({
-                text: message,
-                layout: 'topCenter',
-                type: type
-            });
-            notify.setTimeout(2000);
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
+
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
         },
         errorBox = function (message) {
             $('#error-box .mb-content').empty();

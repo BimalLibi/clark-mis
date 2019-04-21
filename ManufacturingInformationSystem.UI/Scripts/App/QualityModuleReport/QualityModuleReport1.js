@@ -38,16 +38,16 @@ window.app.QualityModuleReport1 = (function ($) {
             $("#btnSearch").on("click", function (e) {
                 e.preventDefault();
 
-                var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
-                if (severity === '' || severity === null) { 
-                    //swal(
-                    //    '',
-                    //    'Please select at least one severity.',
-                    //    'warning'
-                    //);
-                    notification("Please select at least one severity.", 'warning');
-                    return;
-                }
+                //var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                //if (severity === '' || severity === null) { 
+                //    //swal(
+                //    //    '',
+                //    //    'Please select at least one severity.',
+                //    //    'warning'
+                //    //);
+                //    notification("Please select at least one severity.", 'warning');
+                //    return;
+                //}
 
                 table.ajax.reload(); 
             });
