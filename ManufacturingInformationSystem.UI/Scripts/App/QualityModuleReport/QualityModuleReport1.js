@@ -40,11 +40,12 @@ window.app.QualityModuleReport1 = (function ($) {
 
                 var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
                 if (severity === '' || severity === null) { 
-                    swal(
-                        '',
-                        'Please select at least one severity.',
-                        'warning'
-                    );
+                    //swal(
+                    //    '',
+                    //    'Please select at least one severity.',
+                    //    'warning'
+                    //);
+                    notification("Please select at least one severity.", 'warning');
                     return;
                 }
 
@@ -106,11 +107,12 @@ window.app.QualityModuleReport1 = (function ($) {
             var fromDate = $('#fromDate').val();
             var toDate = $('#toDate').val(); 
             if (fromDate === '' || toDate === '') {
-                swal(
-                    '',
-                    'Please select From Date and To Date.',
-                    'warning'
-                );
+                //swal(
+                //    '',
+                //    'Please select From Date and To Date.',
+                //    'warning'
+                //);
+                notification("Please select From Date and To Date.", 'warning');
                 return;
             } 
             
@@ -182,13 +184,34 @@ window.app.QualityModuleReport1 = (function ($) {
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
             window.location.href = "/QualityModuleReport/ExportQualityModelReport1?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&severity=" + severity;
         },
+        //notification = function (message, type) {
+        //    var notify = noty({
+        //        text: message,
+        //        layout: 'topCenter',
+        //        type: type
+        //    });
+        //    notify.setTimeout(2000);
+        //},
         notification = function (message, type) {
-            var notify = noty({
-                text: message,
-                layout: 'topCenter',
-                type: type
-            });
-            notify.setTimeout(2000);
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
+
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
         },
         errorBox = function (message) {
             $('#error-box .mb-content').empty();
