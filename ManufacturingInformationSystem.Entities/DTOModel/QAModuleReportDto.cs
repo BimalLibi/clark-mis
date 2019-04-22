@@ -11,6 +11,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string mData { get; set; }
         public string title { get; set; }
         public int[] aTargets { get; set; }
+        public string sClass { get; set; }
         public bool bSortable
         {
             get

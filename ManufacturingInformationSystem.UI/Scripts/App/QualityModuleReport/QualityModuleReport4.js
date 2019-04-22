@@ -58,8 +58,7 @@ window.app.QualityModuleReport4 = (function ($) {
             });
 
             $("#btnExport").on("click", function (e) {
-                e.preventDefault();
-                debugger;
+                e.preventDefault(); 
                 var questions = $("#questions").val();
 
                 if (!questions || questions == null || questions == undefined || questions == "") {
@@ -77,11 +76,11 @@ window.app.QualityModuleReport4 = (function ($) {
             $("#btnResetSearchFilter").on("click", function (e) {
                 e.preventDefault();
                 fnClearAllFilter();
-                if (table) {
-                    table.destroy();
-                }
+                //if (table) {
+                //    table.destroy();
+                //}
                 $("#report-header-table").html("");
-                $("#report-header-table tbody").html(""); 
+                $("#table-list tbody").html(""); 
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();
@@ -136,7 +135,7 @@ window.app.QualityModuleReport4 = (function ($) {
                 table.destroy();
             } 
             $("#report-header-table").html(""); 
-            $("#report-header-table tbody").html(""); 
+            $("#table-list tbody").html(""); 
            
             var questions = $("#questions").val(); 
 

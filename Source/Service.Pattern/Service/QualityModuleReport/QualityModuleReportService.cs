@@ -19,13 +19,16 @@ namespace Service.Pattern.Service
         #region Initialization
         private readonly IUnitOfWorkAsync _unitOfWork; 
         private readonly IStoredProcedureRepository _storedProcedureRepository;
+        private readonly IQAQuestionCategoryRepository _qAQuestionCategoryRepository;
         public QualityModuleReportService(
              IUnitOfWorkAsync unitOfWork,
-             IStoredProcedureRepository storedProcedureRepository
+             IStoredProcedureRepository storedProcedureRepository,
+             IQAQuestionCategoryRepository qAQuestionCategoryRepository
             )
         {
             _unitOfWork = unitOfWork;
-            _storedProcedureRepository = storedProcedureRepository; 
+            _storedProcedureRepository = storedProcedureRepository;
+            _qAQuestionCategoryRepository = qAQuestionCategoryRepository;
         }
 
         #endregion
@@ -301,6 +304,9 @@ namespace Service.Pattern.Service
 
         public QAModuleReportDTO GetInitQualityModuleReport1()
         {
+            int categoryCount = _qAQuestionCategoryRepository.TableAsNoTracking.Count(x => x.IsActive);
+            var categoryRange = (new int[] { 2, categoryCount + 2 }).ToList();
+
             var result = new QAModuleReportDTO();
             var reportColumns = GetReport1ColumnName();
             reportColumns.Reverse();
@@ -310,15 +316,26 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { 0 },
                 bSearchable = false,
                 bSortable = false,
-                title = "S.N."
+                title = "S.N." 
             });
+
+        
             reportColumns.Reverse();
             var htmlTable = new StringBuilder();
+            var borderClass = "";
             foreach (var column in reportColumns)
             {
-                htmlTable.Append("<th>" + column.mData + "</th>");
+                borderClass = (categoryRange.Contains(column.aTargets[0])) ? "apply-border" : string.Empty;
+                htmlTable.Append($"<th class='{borderClass}'>{column.mData}</th>");
             }
-            result.DataTableColumns = reportColumns;
+            result.DataTableColumns = reportColumns.Select(x=> new DataTableColumn {
+                aTargets = x.aTargets,
+                bSearchable = x.bSearchable,
+                bSortable = x.bSortable,
+                mData = x.mData,
+                title = x.title, 
+                sClass = (categoryRange.Contains(x.aTargets[0])) ? "apply-border" : string.Empty 
+            });
             result.HTMLTable = htmlTable.ToString();
             return result;
         }

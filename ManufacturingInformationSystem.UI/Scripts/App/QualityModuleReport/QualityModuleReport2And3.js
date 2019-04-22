@@ -65,14 +65,14 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 fnAndOnReportExport();
             });
 
-            $("#btnResetSearchFilter").on("click", function (e) {
+            $("#btnResetSearchFilter").on("click", function (e) { 
                 e.preventDefault();
                 fnClearAllFilter();
-                if (table) {
-                    table.destroy();
-                }
+                //if (table) {
+                //    table.destroy();
+                //}
                 $("#report-header-table").html("");
-                $("#report-header-table tbody").html(""); 
+                $("#table-list tbody").html(""); 
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();
@@ -84,15 +84,16 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $('#fromDate').val(window.moment(d).format("MM/DD/YYYY"));
             $('#toDate').val(window.moment(d).format("MM/DD/YYYY")); 
             $("#truckmodelfamily").select2("val", "");
-            $("#severity").select2("val", "");
-
+            $("#severity").select2("val", ""); 
+            $("#categories").val(""); 
+            $("#adjrootcause").val(""); 
         },
-        initUI = function () { 
+        initUI = function () {  
             if (table) {
                 table.destroy();
             } 
             $("#report-header-table").html(""); 
-            $("#report-header-table tbody").html(""); 
+            $("#table-list tbody").html(""); 
            
             var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
             var categories = $("#categories").val(); 
