@@ -430,7 +430,7 @@ window.app.engineerProjectSheet = (function ($) {
         var distance = (elementOffset - scrollTop);
         var tableHeight = $(window).height() - distance - $('.tbl-header').height();
 
-        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70;//to fixed scroll going down issue
+        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70 + 200;//to fixed scroll going down issue
         $('#detail-planned-goals').find('.tbl-header').parent().slimScroll({
             size: '14px',
             width: '100%',
