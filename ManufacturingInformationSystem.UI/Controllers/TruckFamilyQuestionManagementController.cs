@@ -240,7 +240,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult ExportQuestions(Guid truckFamilyQualityModuleQuestionSetId)
         {
             var question = this._truckFamilyQuestionManagementService.GetAllQuestion()
-               .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId).OrderBy(x => x.SequenceNumber);
+               .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId
+               && c.IsActive).OrderBy(x => x.SequenceNumber);
 
             DataTable data = new DataTable();
             data.Clear();
