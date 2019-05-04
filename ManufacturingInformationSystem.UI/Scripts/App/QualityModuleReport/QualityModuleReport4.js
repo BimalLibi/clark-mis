@@ -50,7 +50,7 @@ window.app.QualityModuleReport4 = (function ($) {
                     //    'Please select all fields.',
                     //    'warning'
                     //);
-                    notification('Please select Model Family and Quality Module to populate Questions and then select a question.', 'warning');
+                    notification('Please select Family and Quality Module to populate Questions and then select a question.', 'warning');
                     return;
                 }
 

@@ -14,7 +14,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
      },
         initEvent = function () {
             $('#truckmodelfamily').select2({
-                placeholder: "Select Model Family",
+                placeholder: "Select Family",
                 width: "100%",
                 minimumResultsForSearch: -1
             });
