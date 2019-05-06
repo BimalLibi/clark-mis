@@ -377,10 +377,10 @@ namespace Service.Pattern.Service
 
         #region Report 2 & 3
 
-        public QAModuleReportDTO GetInitQualityModuleReport2And3(string modelFamily, string categories, string severity)
+        public QAModuleReportDTO GetInitQualityModuleReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
         {
             var result = new QAModuleReportDTO();
-            var reportColumns = GetReport2And3ColumnName(modelFamily, categories, severity);
+            var reportColumns = GetReport2And3ColumnName(modelFamily, categories, severity, qualitymodel);
             reportColumns.Reverse();
             reportColumns.Add(new DataTableColumn
             {
@@ -401,13 +401,13 @@ namespace Service.Pattern.Service
             return result;
         }
 
-        public QAModuleReportDTO GetQualityModuleReport2And3Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
+        public QAModuleReportDTO GetQualityModuleReport2And3Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
         {
             var result = new QAModuleReportDTO();
             var reportDataTable = new System.Data.DataTable("reportTable");
 
             //perpare my result here
-            var dataSet = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity, exporting);
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity,qualitymodel , exporting);
             try
             {
                 reportDataTable = dataSet.Tables[0];
@@ -422,16 +422,16 @@ namespace Service.Pattern.Service
             return result;
         }
 
-        public DataTable GetQualityModuleReport2And3DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
+        public DataTable GetQualityModuleReport2And3DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
         {
-            var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily,categories,adjRootCause, severity, exporting);
+            var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily,categories,adjRootCause, severity,qualitymodel, exporting);
             return data.Tables[0];
         }
 
 
-        private List<DataTableColumn> GetReport2And3ColumnName(string modelFamily, string categories, string severity)
+        private List<DataTableColumn> GetReport2And3ColumnName(string modelFamily, string categories, string severity, string qualitymodel)
         {
-            var result = _storedProcedureRepository.GetSchemaForQualityReport2And3(modelFamily, categories, severity);
+            var result = _storedProcedureRepository.GetSchemaForQualityReport2And3(modelFamily, categories, severity, qualitymodel);
 
             return result.Select((x, index) => new DataTableColumn
             {

@@ -300,6 +300,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     Name = c.Name
                 }), "Id", "Name");
 
+            ViewBag.QualityModel = new SelectList(this._qualityModuleService.GetAll().Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Caption
+            }), "Id", "Name");
+
             return View("QualityModuleReport2And3");
         }
 
@@ -308,9 +314,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity)
+        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
         {
-            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity);
+            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity, qualitymodel);
             return Json(new
             {
                 config = result
@@ -319,10 +325,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult GetQualityModelReport2And3(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity)
+        public JsonResult GetQualityModelReport2And3(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
         {
             var draw = Convert.ToInt32(Request["draw"]);
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily,categories,adjRootCause, severity, false);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily,categories,adjRootCause, severity, qualitymodel, false);
 
             return Json(new
             {
@@ -335,9 +341,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
          
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public ActionResult ExportQualityModelReport2And3(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity)
+        public ActionResult ExportQualityModelReport2And3(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
         {
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, true);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
 
             var grid = new GridView();
             grid.DataSource = data;

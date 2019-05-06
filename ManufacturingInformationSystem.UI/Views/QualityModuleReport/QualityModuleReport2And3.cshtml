@@ -7,6 +7,7 @@
     var QAQuestionCategorySelectList = (IEnumerable<SelectListItem>)ViewBag.QAQuestionCategorySelectList;
     var AdjRootCauseSelectList = (IEnumerable<SelectListItem>)ViewBag.AdjRootCauseSelectList;
     var severitySelectList = (IEnumerable<SelectListItem>)ViewBag.QAQuestionSeveritySelectList;
+    var qualityModelSelectList = (IEnumerable<SelectListItem>)ViewBag.QualityModel;
 }
 @section breadCrumb{
 
@@ -95,6 +96,10 @@
                             <div class="form-group col-md-3 col-sm-6">
                                 <label>Adjustment Root Cause</label>
                                 @Html.DropDownList("adjrootcause", AdjRootCauseSelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "adjrootcause", @id = "adjrootcause" })
+                            </div>
+                            <div class="form-group col-md-3 col-sm-2">
+                                <label>QA Question Set</label>
+                                @Html.DropDownList("qualitymodel", qualityModelSelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "qualitymodel", @id = "qualitymodel", @multiple = "multiple" })
                             </div>
                             <div class="form-group col-md-1 col-sm-2">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>

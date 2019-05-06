@@ -25,6 +25,12 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 minimumResultsForSearch: -1
             });
 
+            $('#qualitymodel').select2({
+                placeholder: "Select QA Question Set",
+                width: "100%",
+                minimumResultsForSearch: -1
+            });
+
             $(document).find("#toDate").datepicker({
                 format: applicationConfig.datePickerFormat,
                 autoclose: true
@@ -87,6 +93,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $("#severity").select2("val", ""); 
             $("#categories").val(""); 
             $("#adjrootcause").val(""); 
+            $("#qualitymodel").select2("val", ""); 
+            
         },
         initUI = function () {  
             if (table) {
@@ -98,10 +106,11 @@ window.app.QualityModuleReport2And3 = (function ($) {
             var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
             var categories = $("#categories").val(); 
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+            var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
             $.ajax({
                 type: 'GET',
-                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity,
+                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity + '&qualitymodel=' + qualitymodel,
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
@@ -164,6 +173,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
                         aoData.categories = $("#categories").val(); 
                         aoData.adjRootCause = $("#adjrootcause").val(); 
                         aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                        aoData.qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
                     },
                     "aoColumnDefs": dataTableColumn
                 }, 

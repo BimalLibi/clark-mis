@@ -571,7 +571,7 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
 
-        public List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity)
+        public List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
         {
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
@@ -596,6 +596,12 @@ namespace Repository.Pattern.Ef6.Repositories
                 Value = string.IsNullOrEmpty(severity) ? null : severity
             });
 
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "qualitymodel",
+                Value = string.IsNullOrEmpty(qualitymodel) ? null : qualitymodel
+            });
+
             cmd.Parameters.AddRange(parameters.ToArray());
 
             dbContext.Database.Connection.Open();
@@ -607,7 +613,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, bool exporting = false)
+        public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity,  string qualitymodel, bool exporting = false)
         {
             DataSet ds = new DataSet();
 
@@ -647,6 +653,12 @@ namespace Repository.Pattern.Ef6.Repositories
                 {
                     ParameterName = "severity",
                     Value = string.IsNullOrEmpty(severity) ? null : severity
+                });
+
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "qualitymodel",
+                    Value = string.IsNullOrEmpty(qualitymodel) ? null : qualitymodel
                 });
 
                 if (exporting)
