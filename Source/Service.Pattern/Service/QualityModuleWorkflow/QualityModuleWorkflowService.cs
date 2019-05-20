@@ -277,17 +277,17 @@ namespace Service.Pattern.Service
             }
 
             var processingStageQuery = this._processingStageRepository.TableAsNoTracking;
-            var qaStationSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.QA_STATION).First().SequenceNumber;
-            var paintStationSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.PAINT_STATION).First().SequenceNumber;
+            var stationFromSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.OFFLINE_STATION).First().SequenceNumber;
+            var stationToSequenceNumber = processingStageQuery.Where(c => c.Name == ProcessingStageConstants.PAINT_STATION).First().SequenceNumber;
             var currentStationSequenceNumber = projectSheet.CurrentStation.ProcessingStage.SequenceNumber;
 
-            // CHeck if the Project lies in either of the QA Stations viz "QA Station", "Adjustment Station" and "Paint Inspection Station"
-            if(currentStationSequenceNumber < qaStationSequenceNumber || currentStationSequenceNumber > paintStationSequenceNumber)
+            // CHeck if the Project lies in either of the QA Stations viz "Offline Station", "QA Station", "Adjustment Station" and "Paint Inspection Station"
+            if(currentStationSequenceNumber < stationFromSequenceNumber || currentStationSequenceNumber > stationToSequenceNumber)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Quality process cannot be started because current station of the project is not any of QA Stations [INSP, ADJ, PI]."
+                    ValidationMessage = "Quality process cannot be started because current station of the project is not any of Stations [OFFLINE, INSP, ADJ, PI]."
                 };
             }
 

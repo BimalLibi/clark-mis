@@ -13,5 +13,6 @@ namespace ManufacturingInformationSystem.Entities.Constants
         public static string PAINT_STATION = "Paint Inspection Station";
         public static string COMPLETION_STATION = "Completion Station";
         public static string CLOSED_STATION = "Closed Station";
+        public static string OFFLINE_STATION = "Offline Station";
     }
 }
