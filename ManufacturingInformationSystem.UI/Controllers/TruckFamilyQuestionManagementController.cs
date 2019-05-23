@@ -248,6 +248,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             data.Columns.Add("S.No.");
             data.Columns.Add("Sequence");
             data.Columns.Add("Question");
+            data.Columns.Add("Category");
+            data.Columns.Add("Severity");
 
             int index =1;
             foreach (var item in question.ToList())
@@ -256,6 +258,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 row["S.No."] = (index++).ToString();
                 row["Sequence"] = item.SequenceNumber;
                 row["Question"] = item.Question;
+                row["Category"] = item.QAQuestionCategory.Name;
+                row["Severity"] = item.QAQuestionSeverity.Name;
                 data.Rows.Add(row);
             }
            
