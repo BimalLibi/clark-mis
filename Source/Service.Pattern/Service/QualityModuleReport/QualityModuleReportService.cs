@@ -11,6 +11,7 @@ using System.Net.Http;
 using Repository.Infrastructure.Extensions;
 using Repository.Pattern.UnitOfWork;
 using Repository.Pattern.Repositories;
+using ManufacturingInformationSystem.Entities.Model;
 
 namespace Service.Pattern.Service
 {
@@ -20,15 +21,18 @@ namespace Service.Pattern.Service
         private readonly IUnitOfWorkAsync _unitOfWork; 
         private readonly IStoredProcedureRepository _storedProcedureRepository;
         private readonly IQAQuestionCategoryRepository _qAQuestionCategoryRepository;
+        private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
         public QualityModuleReportService(
              IUnitOfWorkAsync unitOfWork,
              IStoredProcedureRepository storedProcedureRepository,
-             IQAQuestionCategoryRepository qAQuestionCategoryRepository
+             IQAQuestionCategoryRepository qAQuestionCategoryRepository,
+             ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository
             )
         {
             _unitOfWork = unitOfWork;
             _storedProcedureRepository = storedProcedureRepository;
             _qAQuestionCategoryRepository = qAQuestionCategoryRepository;
+            _truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
         }
 
         #endregion
@@ -435,7 +439,7 @@ namespace Service.Pattern.Service
 
             return result.Select((x, index) => new DataTableColumn
             {
-                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                mData = x.ColumnName, //.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
                 title = x.Caption.ToCapitizeString()
             }).ToList();
@@ -505,6 +509,11 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { index + 1 },
                 title = x.Caption.ToCapitizeString()
             }).ToList();
+        }
+
+        public List<TruckFamilyQualityModuleQuestion> GetTruckFamilyQualityModuleQuestions(List<Guid> QuestionIds)
+        {
+            return this._truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(c => QuestionIds.Contains(c.Id)).ToList();
         }
 
         #endregion
