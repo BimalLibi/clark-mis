@@ -215,7 +215,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("QualityModuleReport1");
         }
 
-        #region Quality Module Report 1
+        #region Inspection summary report
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
@@ -256,7 +256,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.DataBind();
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_1_" + DateTime.Now.Ticks + ".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Inspection_summary_report_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();
@@ -370,7 +370,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_2_3_" + DateTime.Now.Ticks + ".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Summary_by_category_report_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();
@@ -446,7 +446,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.DataBind();
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Quality_Module_Report_4_" + DateTime.Now.Ticks + ".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Summary_by_pick_list_report_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();
