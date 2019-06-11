@@ -1269,15 +1269,25 @@ namespace Service.Pattern.Service
             return projectSheets;
         }
 
-        public List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(string truckFamilyName)
+        public List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds, string truckFamilyName)
         {
-            return this._projectSheetQualityModuleRepository.GetAllQueryable()
-                .Where(x => x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName))
+
+            var truckFamilyQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionIds[0]);
+            var truckFamilyQuestionSet = this._truckFamilyQuestionSetManagementRepository.Find(truckFamilyQuestion.TruckFamilyQualityModuleQuestionSetId);
+
+
+            var result = this._projectSheetQualityModuleRepository.GetAllQueryable()
+                .Where(x => 
+                    x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName) && 
+                    x.QualityModuleId.Equals(truckFamilyQuestionSet.QualityModuleId)
+                )
                 .Select(x => new ProjectsInProductionDTO()
                 {
                     Id = x.ProjectSheet.Id,
                     ProjectNumber = x.ProjectSheet.ProjectNumber,
                 }).Distinct().OrderBy(q => q.ProjectNumber).ToList();
+
+            return result;
         }
 
         #endregion

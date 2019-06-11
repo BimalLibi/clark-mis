@@ -663,11 +663,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult GetProjectsInProductionsByTruckFamily(string truckFamilyName)
+        public JsonResult GetProjectsInProductionsByTruckFamily(List<Guid> questionIds, string truckFamilyName)
         {
             try
             {
-                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsInProductionByTruckFamily(truckFamilyName);
+                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsInProductionByTruckFamily(questionIds, truckFamilyName);
                 return Json(new
                 {
                     success = true,

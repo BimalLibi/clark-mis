@@ -242,12 +242,15 @@ window.app.QuestionCreate = (function ($) {
 
                 var isStatusChecked = $('.form-check').attr('checked') ? true : false;
 
-                if (isStatusChecked) {
-                    promise$ = fnGetProjectsInProduction(questionIds, null);
-                } else {
-                    var truckFamilyName = $('.truck-family-name').text();
-                    promise$ = fnGetProjectsInProduction([], truckFamilyName);
-                }
+                var truckFamilyName = $('.truck-family-name').text();
+                promise$ = fnGetProjectsInProduction(questionIds, truckFamilyName);
+
+                //if (isStatusChecked) {
+                //    promise$ = fnGetProjectsInProduction(questionIds, null);
+                //} else {
+                //    var truckFamilyName = $('.truck-family-name').text();
+                //    promise$ = fnGetProjectsInProduction([], truckFamilyName);
+                //}
 
                 $.when(promise$)
                     .done(function (response) {
@@ -674,7 +677,24 @@ window.app.QuestionCreate = (function ($) {
         fnGetProjectsInProduction = function (questionIds, truckFamilyName) {
             var defer = $.Deferred();
 
-            if (questionIds.length) {
+            if (questionIds.length && truckFamilyName) {
+                $.ajax({
+                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',
+                    type: 'POST',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({
+                        questionIds: questionIds.map(function (item) {
+                            return item.QuestionId;
+                        }),
+                        truckFamilyName: truckFamilyName
+                    })
+                }).done(function (response) {
+                    defer.resolve(response);
+                }).fail(function (err) {
+                    defer.reject(err);
+                });
+            } else if (questionIds.length) {
                 $.ajax({
                     url: '/TruckFamilyQuestionManagement/GetProjectsInProductions',
                     type: 'POST',
@@ -684,20 +704,6 @@ window.app.QuestionCreate = (function ($) {
                         QuestionIds: questionIds.map(function (item) {
                             return item.QuestionId;
                         })
-                    })
-                }).done(function (response) {
-                    defer.resolve(response);
-                }).fail(function (err) {
-                    defer.reject(err);
-                });
-            } else if (truckFamilyName) {
-                $.ajax({
-                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',
-                    type: 'POST',
-                    contentType: "application/json; charset=utf-8",
-                    dataType: "json",
-                    data: JSON.stringify({
-                        truckFamilyName: truckFamilyName
                     })
                 }).done(function (response) {
                     defer.resolve(response);
@@ -874,7 +880,7 @@ window.app.QuestionCreate = (function ($) {
                             questionIds.push({
                                 QuestionId: response.id
                             });
-                            $.when(fnGetProjectsInProduction([], truckFamilyName))
+                            $.when(fnGetProjectsInProduction(questionIds, truckFamilyName))
                                 .done(function (response) {
                                     message = response.message;
                                     if (response.success) {

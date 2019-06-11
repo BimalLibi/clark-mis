@@ -28,7 +28,7 @@ namespace Service.Pattern.Service
         ValidationDTO ChangeQuestionStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false);
         ValidationDTO ApplyCurrentQuestionSetToProjects(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds, string operation, List<TruckModelQuestionRangeDTO> truckModelQuestionRanges, Guid? truckFamilyQualityModuleQuestionSetId, int sequenceNumber = 0);
         List<ProjectSheet> GetProjectSheetsOnProduction(List<Guid> truckFamilyQualityModuleQuestionIds);
-        List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(string truckFamilyName);
+        List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds, string truckFamilyName);
 
         List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamily(string qualityModule, string modelFamily);
     }
