@@ -45,7 +45,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [AllowAnonymous]
         public JsonResult GetAdjustmentRootCauses()
         {
-            var result = this._adjustmentRootCauseService.GetAllAdjustmentRootCause().ToList();
+            var result = this._adjustmentRootCauseService.GetAllAdjustmentRootCause().OrderBy(c=>c.DisplayOrder).ToList();
 
             return Json(new
             {
