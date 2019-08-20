@@ -1,0 +1,211 @@
+﻿/// <reference path="../../jquery-2.1.3.min.js" />
+
+
+if (!window.app) {
+    window.app = {};
+}
+
+window.app.QualityModuleReport5 = (function ($) {
+    var view = $('#table-list');
+    var table;
+
+    var onDocumentReady = function () {
+        initEvent();
+        initUI();
+    },
+        initEvent = function () {
+            $('#truckmodelfamily').select2({
+                placeholder: "Select Family",
+                width: "100%",
+                minimumResultsForSearch: -1
+            });
+
+            $('#severity').select2({
+                placeholder: "Select Severity",
+                width: "100%",
+                minimumResultsForSearch: -1
+            });
+
+            $(document).find("#toDate").datepicker({
+                format: applicationConfig.datePickerFormat,
+                autoclose: true
+            });
+
+            $(document).find("#fromDate").datepicker({
+                format: applicationConfig.datePickerFormat,
+                autoclose: true
+            });
+
+            $("#btnSearch").on("click", function (e) {
+                e.preventDefault();
+                table.ajax.reload();
+            });
+
+            $("#btnExport").on("click", function (e) {
+                e.preventDefault();
+                fnAndOnReportExport();
+            });
+
+            $("#btnResetSearchFilter").on("click", function (e) {
+                e.preventDefault();
+                fnClearAllFilter();
+                table.ajax.reload();
+            });
+        },
+        fnClearAllFilter = function (e) {
+            var d = new Date();
+            $('#fromDate').val(window.moment(d).format("MM/DD/YYYY"));
+            $('#toDate').val(window.moment(d).format("MM/DD/YYYY"));
+            $("#truckmodelfamily").select2("val", "");
+            $("#severity").select2("val", "");
+
+        },
+        initUI = function () {
+
+            $.ajax({
+                type: 'GET',
+                url: '/QualityModuleReport/InitQualityModelReport5',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (response) {
+                $("#report-header-table").html(response.config.HTMLTable);
+
+                refreshGrid(response.config.DataTableColumns);
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                errorBox(message);
+                return false;
+            });
+        },
+        tableStyles = function () {
+            $('.dataTables_filter input').addClass("input-small");
+            $('.dataTables_length select').addClass("select2-wrapper span12");
+            $('.dataTables_paginate').parent().removeClass('span12 col-md-7').addClass('col-md-6 col-xs-12 col-sm-7');
+            $('.dataTables_length').parent().removeClass('col-sm-6');
+            $('.dataTables_paginate').parent().parent().removeClass('row-fluid').addClass('row');
+            $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
+        },
+        refreshGrid = function (dataTableColumn) {
+
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            if (fromDate === '' || toDate === '') {
+                notification("Please select From Date and To Date.", 'warning');
+                return;
+            }
+
+            table = view.DataTable({
+                "responsive": false,
+                "deferRender": true,
+                "orderSequence": ["desc"],
+                "bProcessing": false,
+                "sPagination": false,
+                "bAutoWidth": false,
+                "searching": false,
+                "bDestroy": true,
+                "bServerSide": true,
+                "scrollX": true,
+                "paging": false,
+                "ajax": {
+                    "url": "/QualityModuleReport/GetQualityModelReport5",
+                    "type": "POST",
+                    "dataSrc": function (response) {
+                        let resultList = JSON.parse(response.aaData);
+                        return resultList;
+                    },
+                    "data": function (aoData) {
+                        aoData.fromDate = $('#fromDate').val();
+                        aoData.toDate = $('#toDate').val();
+                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : "";
+                        aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                    },
+                    "aoColumnDefs": dataTableColumn
+                },
+                "pagingType": "simple_numbers",
+                "aoColumnDefs": dataTableColumn,
+
+                "fnDrawCallback": function (oSettings) {
+                    $(oSettings.aoColumns[0].nTh).attr("class", "");
+                },
+                "fnHeaderCallback": function (thead, data, start, end, display) {
+                    //jQuery(thead).find('th').eq(0).css('width', '5px');
+                },
+                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                    $('.page-content').css('height', $('.page-container').height());
+                },
+                "oLanguage": {
+                    "sLengthMenu": "_MENU_ ",
+                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+                },
+                "createdRow": function (row, data, index) {
+                    var pageInfo = table.page.info();
+                    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+                }
+
+            });
+            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+            table.on('search.dt', function () {
+                var regex = /\<(.*?)/;
+                var searchValue = table.search();
+                if (regex.test(searchValue)) {
+                    $('.dataTables_filter input[type="search"]').val("");
+                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                    table.search("");
+                }
+            });
+            tableStyles();
+        },
+        fnAndOnReportExport = function () {
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : ""
+            var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
+            window.location.href = "/QualityModuleReport/ExportQualityModelReport5?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&severity=" + severity;
+        },       
+        notification = function (message, type) {
+            if (type.toLowerCase() == "error") {
+                $('#error-box .mb-content').empty();
+                $('#error-box .mb-content').html(message);
+                $('#error-box').addClass('open');
+            } else if (type.toLowerCase() == "success") {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            } else if (type.toLowerCase() == "warning") {
+                $('#warning-box-2 .mb-content').empty();
+                $('#warning-box-2 .mb-content').html(message);
+                $('#warning-box-2').addClass('open');
+            } else if (type.toLowerCase() == "addsuccess") {
+                $('#addsuccess-box .mb-content').empty();
+                $('#addsuccess-box .mb-content').html(message);
+                $('#addsuccess-box').addClass('open');
+
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            }
+        },
+        errorBox = function (message) {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        },
+        successBox = function (message) {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        },
+        warningBox = function (message, param) {
+            $('#warning-box .mb-content').empty();
+            $('#warning-box .mb-content').html(message);
+            $('#warning-box').addClass('open');
+
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+
+        };
+
+    return {
+        onDocumentReady: onDocumentReady
+    };
+
+}(jQuery));
+
+jQuery(app.QualityModuleReport5.onDocumentReady);

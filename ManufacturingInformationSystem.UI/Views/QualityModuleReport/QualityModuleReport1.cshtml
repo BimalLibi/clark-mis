@@ -33,26 +33,38 @@
         word-wrap: normal;
     }
 
+    .btn .fa {
+        margin-left: -5px;
+    }
         table.dataTable thead tr th {
             width: 90px !important;
         }
-        table.dataTable thead tr th:nth-child(1) {
-            width: 10px !important;
-        }
-        table.dataTable thead tr th:nth-child(3) {
-            width: 100px !important;
-        }
-        table.dataTable thead tr th:nth-child(5) {
-            width: 70px !important;
-        }
-        table.dataTable thead tr th:nth-child(7) {
-            width: 70px !important;
-        }
-        table.dataTable thead tr th:nth-child(8) {
-            width: 70px !important;
-        }
 
-    #table-list tbody tr td { 
+            table.dataTable thead tr th:nth-child(1) {
+                width: 10px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(3) {
+                width: 100px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(4) {
+                width: 100px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(8) {
+                width: 70px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(10) {
+                width: 70px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(11) {
+                width: 70px !important;
+            }
+
+    #table-list tbody tr td {
         background-color: lightgray !important;
     }
 
@@ -81,7 +93,7 @@
                             <div class="form-group  col-md-3 col-sm-6">
                                 <label>Date To</label>
                                 <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
-                            </div> 
+                            </div>
                             <div class="form-group col-md-3 col-sm-6">
                                 <label>Family</label>
                                 @Html.DropDownList("truckmodelfamily", TruckFamiliesSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "truckmodelfamily", @id = "truckmodelfamily", @multiple = "multiple" })
@@ -105,7 +117,7 @@
                             <div class="form-group col-md-1 col-sm-2">
                                 <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
                                 <button type="submit" id="btnExport" class="btn btn-info add-btn">
-                                    <i class="fa fa-file" aria-hidden="true"></i> Export
+                                    <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export
                                 </button>
                             </div>
                         </div>

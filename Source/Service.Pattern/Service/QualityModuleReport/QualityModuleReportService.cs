@@ -309,7 +309,7 @@ namespace Service.Pattern.Service
         public QAModuleReportDTO GetInitQualityModuleReport1()
         {
             int categoryCount = _qAQuestionCategoryRepository.TableAsNoTracking.Count(x => x.IsActive);
-            var categoryRange = (new int[] { 2, categoryCount + 2 }).ToList();
+            var categoryRange = (new int[] { 5, categoryCount + 5 }).ToList();
 
             var result = new QAModuleReportDTO();
             var reportColumns = GetReport1ColumnName();
@@ -342,7 +342,7 @@ namespace Service.Pattern.Service
             });
             result.HTMLTable = htmlTable.ToString();
             return result;
-        }
+        }      
 
         public QAModuleReportDTO GetQualityModuleReport1Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
         {
@@ -375,6 +375,80 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { index + 1 },
                 title = x.Caption.ToCapitizeString() 
             }).ToList(); 
+        }
+        #endregion
+
+        #region report 5
+        public QAModuleReportDTO GetQualityModuleReport5Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
+        {
+            var result = new QAModuleReportDTO();
+            var reportDataTable = new System.Data.DataTable("reportTable");
+
+            //perpare my result here
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport5Detail(fromDate, toDate, modelFamily, severity, exporting);
+
+            reportDataTable = dataSet.Tables[0];
+
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+            result.TableData = json.Replace("\r\n", "");
+            return result;
+        }
+
+        private List<DataTableColumn> GetReport5ColumnName()
+        {
+            var result = _storedProcedureRepository.GetSchemaForQualityReport5();
+
+            return result.Select((x, index) => new DataTableColumn
+            {
+                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
+                aTargets = new int[] { index + 1 },
+                title = x.Caption.ToCapitizeString()
+            }).ToList();
+        }
+
+        public QAModuleReportDTO GetInitQualityModuleReport5()
+        {
+            int categoryCount = _qAQuestionCategoryRepository.TableAsNoTracking.Count(x => x.IsActive);
+            var categoryRange = (new int[] { 2, categoryCount + 2 }).ToList();
+
+            var result = new QAModuleReportDTO();
+            var reportColumns = GetReport5ColumnName();
+            reportColumns.Reverse();
+            reportColumns.Add(new DataTableColumn
+            {
+                mData = null,
+                aTargets = new int[] { 0 },
+                bSearchable = false,
+                bSortable = false,
+                title = "S.N."
+            });
+
+
+            reportColumns.Reverse();
+            var htmlTable = new StringBuilder();
+            var borderClass = "";
+            foreach (var column in reportColumns)
+            {
+                borderClass = (categoryRange.Contains(column.aTargets[0])) ? "apply-border" : string.Empty;
+                htmlTable.Append($"<th class='{borderClass}'>{column.mData}</th>");
+            }
+            result.DataTableColumns = reportColumns.Select(x => new DataTableColumn
+            {
+                aTargets = x.aTargets,
+                bSearchable = x.bSearchable,
+                bSortable = x.bSortable,
+                mData = x.mData,
+                title = x.title,
+                sClass = (categoryRange.Contains(x.aTargets[0])) ? "apply-border" : string.Empty
+            });
+            result.HTMLTable = htmlTable.ToString();
+            return result;
+        }
+
+        public DataTable GetQualityModuleReport5DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
+        {
+            var data = _storedProcedureRepository.GetQualityModuleReport5Detail(fromDate, toDate, modelFamily, severity, exporting);
+            return data.Tables[0];
         }
 
         #endregion

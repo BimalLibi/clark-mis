@@ -1274,6 +1274,7 @@
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleReport4.js" />
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleReport2And3.js" />
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleReport1.js" />
+    <Content Include="Scripts\App\QualityModuleReport\QualityModuleReport5.js" />
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleSummaryReport.js" />
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleFailedReport.js" />
     <Content Include="Scripts\App\QAPicklist\Create.js" />
@@ -2442,6 +2443,7 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport1.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport2And3.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport4.cshtml" />
+    <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

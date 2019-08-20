@@ -571,6 +571,76 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
 
+        public List<ReportColumnsInfo> GetSchemaForQualityReport5()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "GetSchemaForReport5";
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ReportColumnsInfo>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public DataSet GetQualityModuleReport5Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
+        {
+            DataSet ds = new DataSet();
+
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
+            using (var con = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand("GetQualityModuleReport5Details", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                var parameters = new List<SqlParameter>();
+
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "fromDate",
+                    Value = !fromDate.HasValue ? null : fromDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "toDate",
+                    Value = !toDate.HasValue ? null : toDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "modelFamily",
+                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "severity",
+                    Value = string.IsNullOrEmpty(severity) ? null : severity
+                });
+
+                if (exporting)
+                {
+                    parameters.Add(new SqlParameter()
+                    {
+                        ParameterName = "exporting",
+                        Value = 1
+                    });
+                }
+
+                cmd.Parameters.AddRange(parameters.ToArray());
+                cmd.CommandType = CommandType.StoredProcedure;
+                try
+                {
+                    da.Fill(ds);
+                }
+                catch (Exception)
+                {
+                    return ds;
+                }
+            }
+            return ds;
+        }
+
         public List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
         {
             var dbContext = this._context as DbContext;

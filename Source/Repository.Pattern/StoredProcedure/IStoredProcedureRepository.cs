@@ -34,6 +34,9 @@ namespace Repository.Pattern.Repositories
         List<ReportColumnsInfo> GetSchemaForQualityReport1();
         DataSet GetQualityModuleReport1Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false);
 
+        List<ReportColumnsInfo> GetSchemaForQualityReport5();
+        DataSet GetQualityModuleReport5Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false);
+
         List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity, string qualitymodel);
         DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false);
 
