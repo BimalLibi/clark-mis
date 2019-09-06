@@ -217,9 +217,10 @@ window.app.QualityModuleReport2And3 = (function ($) {
             var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : ""
             var categories = $("#categories").val();
             var adjRootCause = $("#adjrootcause").val(); 
+            var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
-            window.location.href = "/QualityModuleReport/ExportQualityModelReport2And3?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&categories=" + categories + "&adjRootCause="+ adjRootCause+ "&severity=" + severity;
+            window.location.href = "/QualityModuleReport/ExportQualityModelReport2And3?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&categories=" + categories + "&adjRootCause=" + adjRootCause + "&severity=" + severity + "&qualitymodel=" + qualitymodel;
         },
         //notification = function (message, type) {
         //    var notify = noty({
