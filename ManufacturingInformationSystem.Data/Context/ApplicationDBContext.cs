@@ -121,7 +121,9 @@ namespace ManufacturingInformationSystem.Data
 
         public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickList { get; set; }
         public virtual DbSet<QAIssueImages> QAIssueImages { get; set; }
-
+        public virtual DbSet<AndonIssueResponseType> AndonIssueResponseType { get; set; }
+        public virtual DbSet<AndonEventResponse> AndonEventResponse { get; set; }
+        public virtual DbSet<AndonEventResponseFlash> AndonEventResponseFlash { get; set; }
 
     }
 }

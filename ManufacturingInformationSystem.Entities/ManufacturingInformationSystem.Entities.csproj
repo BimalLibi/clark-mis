@@ -116,6 +116,9 @@
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
     <Compile Include="Enum\SoundAlertLevelEnum.cs" />
+    <Compile Include="Model\AndonEventResponse.cs" />
+    <Compile Include="Model\AndonEventResponseFlash.cs" />
+    <Compile Include="Model\AndonIssueResponseType.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetail.cs" />
     <Compile Include="Model\ProjectSheetQualityModule.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetailPickList.cs" />
