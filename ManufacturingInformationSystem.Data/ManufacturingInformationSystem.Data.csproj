@@ -298,6 +298,14 @@
     <Compile Include="Migrations\201903080809099_unknown.Designer.cs">
       <DependentUpon>201903080809099_unknown.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201911051133227_AddedTablesForAndonFlashWhenIssueIsNotResponded.cs" />
+    <Compile Include="Migrations\201911051133227_AddedTablesForAndonFlashWhenIssueIsNotResponded.Designer.cs">
+      <DependentUpon>201911051133227_AddedTablesForAndonFlashWhenIssueIsNotResponded.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable.cs" />
+    <Compile Include="Migrations\201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable.Designer.cs">
+      <DependentUpon>201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -500,6 +508,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201903080809099_unknown.resx">
       <DependentUpon>201903080809099_unknown.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911051133227_AddedTablesForAndonFlashWhenIssueIsNotResponded.resx">
+      <DependentUpon>201911051133227_AddedTablesForAndonFlashWhenIssueIsNotResponded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable.resx">
+      <DependentUpon>201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

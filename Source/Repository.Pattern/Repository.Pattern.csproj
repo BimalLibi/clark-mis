@@ -86,6 +86,9 @@
     </Compile>
     <Compile Include="Properties\Annotations.cs" />
     <Compile Include="Repositories\IAdjustmentRootCauseRepository.cs" />
+    <Compile Include="Repositories\IAndonEventResponseFlashRepository.cs" />
+    <Compile Include="Repositories\IAndonEventResponseRepository.cs" />
+    <Compile Include="Repositories\IAndonIssueResponseTypeRepository.cs" />
     <Compile Include="Repositories\IQAIssueImagesRepository.cs" />
     <Compile Include="Repositories\IQualityCheckResultRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />
