@@ -289,7 +289,7 @@ namespace Service.Pattern
             var previousCategoryId = new Guid?();
             var previousComment = "";
             var previousIssueLevelId = new Guid();
-            if (andOnEvent == null)
+            if (andOnEvent != null)
             {
                 previousCategoryId = andOnEvent.AndOnCategoryId;
                 previousComment = andOnEvent.Comments;
