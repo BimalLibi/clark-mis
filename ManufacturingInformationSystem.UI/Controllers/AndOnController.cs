@@ -165,5 +165,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         // respond API
+        public JsonResult RespondAndOnIssue(Guid andOnStationId)
+        {
+            var result = _commonService.RespondAndOnIssue(andOnStationId);
+            return Json(new { result }, JsonRequestBehavior.AllowGet);
+        }
+
     }
 }
