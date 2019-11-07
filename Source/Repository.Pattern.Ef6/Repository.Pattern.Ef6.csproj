@@ -78,6 +78,9 @@
     <Compile Include="QueryFluent.cs" />
     <Compile Include="QueryObject.cs" />
     <Compile Include="Repositories\AdjustmentRootCauseRepository.cs" />
+    <Compile Include="Repositories\AndonEventResponseFlashRepository.cs" />
+    <Compile Include="Repositories\AndonEventResponseRepository.cs" />
+    <Compile Include="Repositories\AndonIssueResponseTypeRepository.cs" />
     <Compile Include="Repositories\QAIssueImagesRepository.cs" />
     <Compile Include="Repositories\QualityCheckResultRepository.cs" />
     <Compile Include="Repositories\PickListTypeRepository.cs" />
