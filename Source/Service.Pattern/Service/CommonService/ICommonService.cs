@@ -33,5 +33,7 @@ namespace Service.Pattern.Service
         ValidationDTO EndShiftSchedular();
 
         IQueryable<QualityCheckResult> GetQualityCheckResults();
+        ValidationDTO RespondAndOnIssue(Guid andOnStationId);
+
     }
 }

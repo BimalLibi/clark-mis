@@ -907,5 +907,70 @@ namespace Service.Pattern
             var data = StartEndShift(false);
             return data;
         }
+        public ValidationDTO RespondAndOnIssue(Guid andOnStationId)
+        {
+            var result = new ValidationDTO();
+            result.Output = true;
+            //Todo:Respond 
+            if (andOnStationId == Guid.Empty)
+            {
+                result.Output = false;
+                result.Message = "Invalid Request";
+                return result;
+            }
+            if (!this.IsStartShift())
+            {
+                result.Output = false;
+                result.Message = "The shift has ended. Please start the shift to raise and issue";
+                return result;
+            }
+            //var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == andOnStationId).FirstOrDefault();
+            //check outstanding issue
+            var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == andOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
+            if (andOnEvent==null)
+            {
+                result.Output = false;
+                result.Message = "There is no outstanding event to respond.";
+                return result;
+            }
+            var andonEventResponse = _andonEventResponseRepository.TableAsNoTracking.Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
+
+            if (andonEventResponse==null)
+            {
+                result.Output = false;
+                result.Message = "There is no outstanding issue to respond.";
+                return result;
+            }
+            else
+            {
+                andonEventResponse.RespondedAtDateTime = DateTime.Now;
+                andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.FirstOrDefault(q => q.Name == "Manual Response").Id;
+                _andonEventResponseRepository.Update(andonEventResponse);
+            }
+
+            // check if andoneventresponseflash record is available for this station
+            var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == andOnStationId);
+            // update into AndonEventResponseflash.
+            if (andonEventResponseFlashRecords.Any())
+            {
+                var andonEventResponseFlash = andonEventResponseFlashRecords.FirstOrDefault();
+                andonEventResponseFlash.ShouldFlash = false;
+                _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+            }
+            else
+            {
+                var andonEventResponseFlash = new AndonEventResponseFlash
+                {
+                    Id = Guid.NewGuid(),
+                    AndonStationId = andOnStationId,
+                    ShouldFlash = false
+                };
+                _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
+            }
+            _unitOfWork.Commit();
+            result.Message = "Successfully Responded.";
+
+            return result;
+        }
     }
 }
