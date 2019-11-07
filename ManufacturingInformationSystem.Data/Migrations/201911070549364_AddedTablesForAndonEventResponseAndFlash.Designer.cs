@@ -7,13 +7,13 @@ namespace ManufacturingInformationSystem.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.2.0-61023")]
-    public sealed partial class AddedAndOnIssueLevelIdInAndonEventResponseTable : IMigrationMetadata
+    public sealed partial class AddedTablesForAndonEventResponseAndFlash : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedAndOnIssueLevelIdInAndonEventResponseTable));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedTablesForAndonEventResponseAndFlash));
         
         string IMigrationMetadata.Id
         {
-            get { return "201911060819046_AddedAndOnIssueLevelIdInAndonEventResponseTable"; }
+            get { return "201911070549364_AddedTablesForAndonEventResponseAndFlash"; }
         }
         
         string IMigrationMetadata.Source

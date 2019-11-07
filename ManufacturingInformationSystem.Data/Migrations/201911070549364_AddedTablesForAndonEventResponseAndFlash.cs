@@ -3,7 +3,7 @@ namespace ManufacturingInformationSystem.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddedTablesForAndonFlashWhenIssueIsNotResponded : DbMigration
+    public partial class AddedTablesForAndonEventResponseAndFlash : DbMigration
     {
         public override void Up()
         {
@@ -14,8 +14,9 @@ namespace ManufacturingInformationSystem.Data.Migrations
                         Id = c.Guid(nullable: false),
                         AndonEventId = c.Guid(nullable: false),
                         ResponseAwaitingFromDateTime = c.DateTime(nullable: false),
-                        AndonStoppageDuration = c.DateTime(),
+                        AndonStoppageDuration = c.Long(),
                         AndOnCategoryId = c.Guid(),
+                        AndOnIssueLevelId = c.Guid(nullable: false),
                         RespondedAtDateTime = c.DateTime(),
                         AndonIssueResponseTypeId = c.Guid(),
                         Comment = c.String(),
@@ -23,9 +24,11 @@ namespace ManufacturingInformationSystem.Data.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AndOnCategory", t => t.AndOnCategoryId)
                 .ForeignKey("dbo.AndOnEvent", t => t.AndonEventId)
+                .ForeignKey("dbo.AndOnIssueLevel", t => t.AndOnIssueLevelId)
                 .ForeignKey("dbo.AndonIssueResponseType", t => t.AndonIssueResponseTypeId)
                 .Index(t => t.AndonEventId)
                 .Index(t => t.AndOnCategoryId)
+                .Index(t => t.AndOnIssueLevelId)
                 .Index(t => t.AndonIssueResponseTypeId);
             
             CreateTable(
@@ -56,10 +59,12 @@ namespace ManufacturingInformationSystem.Data.Migrations
         {
             DropForeignKey("dbo.AndonEventResponseFlash", "AndonStationId", "dbo.AndOnStation");
             DropForeignKey("dbo.AndonEventResponse", "AndonIssueResponseTypeId", "dbo.AndonIssueResponseType");
+            DropForeignKey("dbo.AndonEventResponse", "AndOnIssueLevelId", "dbo.AndOnIssueLevel");
             DropForeignKey("dbo.AndonEventResponse", "AndonEventId", "dbo.AndOnEvent");
             DropForeignKey("dbo.AndonEventResponse", "AndOnCategoryId", "dbo.AndOnCategory");
             DropIndex("dbo.AndonEventResponseFlash", new[] { "AndonStationId" });
             DropIndex("dbo.AndonEventResponse", new[] { "AndonIssueResponseTypeId" });
+            DropIndex("dbo.AndonEventResponse", new[] { "AndOnIssueLevelId" });
             DropIndex("dbo.AndonEventResponse", new[] { "AndOnCategoryId" });
             DropIndex("dbo.AndonEventResponse", new[] { "AndonEventId" });
             DropTable("dbo.AndonEventResponseFlash");

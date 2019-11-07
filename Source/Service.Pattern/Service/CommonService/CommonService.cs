@@ -654,8 +654,10 @@ namespace Service.Pattern
             var result = new ValidationDTO();
             var isUpdated = false;
             var eventShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Today)).FirstOrDefault();
+            // if no shift start/end data for today
             if (eventShift == null)
             {
+                // if shift is being started
                 if (isStartShift)
                 {
                     var startEventShift = new MISShiftEvent();
@@ -669,19 +671,23 @@ namespace Service.Pattern
                     var startPendingEvents = StartAllPendingEvents();
                     isUpdated = isUpdated || startPendingEvents;
                 }
+                // if shift is being ended
                 else
                 {
                     var previousShift = _MISShiftEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Now))
                         .OrderByDescending(q => q.Date)
                         .FirstOrDefault();
+                    // previous shift exists before today
                     if (previousShift != null)
                     {
+                        // previous shift before today had not ended then end it now
                         if (previousShift.EndDate == null)
                         {
                             previousShift.EndDate = DateTime.Now;
                             _MISShiftEventRepository.Update(previousShift);
                         }
                     }
+                    // previous shift does not exist before today
                     else
                     {
                         //var startEventShift = new MISShiftEvent();
@@ -698,8 +704,10 @@ namespace Service.Pattern
                     isUpdated = isUpdated || stopAllExistingEvents;
                 }
             }
+            // if shift start/end data for exists today
             else
             {
+                // if shift is being started
                 if (isStartShift)
                 {
                     if (eventShift.EndDate != null)
@@ -712,6 +720,7 @@ namespace Service.Pattern
                         isUpdated = isUpdated || startPendingEvents;
                     }
                 }
+                // if shift is being ended
                 else
                 {
                     if (eventShift.EndDate == null)
@@ -764,6 +773,44 @@ namespace Service.Pattern
                 stationStatus.IssueStartTime = item.IssueStartTime;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
+
+                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                if (pendingAndonEventResponses.Any())
+                {
+                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
+                    _andonEventResponseRepository.Update(andonEventResponse);
+                }
+                else
+                {
+                    var newAndonEventResponse = new AndonEventResponse
+                    {
+                        Id = Guid.NewGuid(),
+                        AndOnCategoryId = item.AndOnCategoryId,
+                        AndonEventId = item.Id,
+                        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                        ResponseAwaitingFromDateTime = DateTime.Now
+                    };
+                    _andonEventResponseRepository.Insert(newAndonEventResponse);
+                }
+
+                var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
+                if (andonEventResponseFlashData.Any())
+                {
+                    var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
+                    andonEventResponseFlash.ShouldFlash = true;
+                    _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                }
+                else
+                {
+                    var newAndonEventResponseFlash = new AndonEventResponseFlash
+                    {
+                        Id = Guid.NewGuid(),
+                        AndonStationId = item.AndOnStationId,
+                        ShouldFlash = true
+                    };
+                    _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                }
             }
             foreach (var item in andOnEventStoppage)
             {
@@ -808,6 +855,44 @@ namespace Service.Pattern
                 stationStatus.IssueStartTime = DateTime.Now;
                 stationStatus.AndOnCategoryId = newEvent.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
+
+                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                if (pendingAndonEventResponses.Any())
+                {
+                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
+                    _andonEventResponseRepository.Update(andonEventResponse);
+                }
+                else
+                {
+                    var newAndonEventResponse = new AndonEventResponse
+                    {
+                        Id = Guid.NewGuid(),
+                        AndOnCategoryId = item.AndOnCategoryId,
+                        AndonEventId = item.Id,
+                        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                        ResponseAwaitingFromDateTime = DateTime.Now
+                    };
+                    _andonEventResponseRepository.Insert(newAndonEventResponse);
+                }
+
+                var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
+                if (andonEventResponseFlashData.Any())
+                {
+                    var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
+                    andonEventResponseFlash.ShouldFlash = true;
+                    _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                }
+                else
+                {
+                    var newAndonEventResponseFlash = new AndonEventResponseFlash
+                    {
+                        Id = Guid.NewGuid(),
+                        AndonStationId = item.AndOnStationId,
+                        ShouldFlash = true
+                    };
+                    _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                }
             }
 
             if (previousDaysEvent.Count() > 0)
@@ -842,6 +927,55 @@ namespace Service.Pattern
                 stationStatus.IssueStartTime = DateTime.Now;
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
+
+                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                if (pendingAndonEventResponses.Any())
+                {
+                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == "ShiftEnd").FirstOrDefault().Id;
+                    andonEventResponse.RespondedAtDateTime = DateTime.Now;
+                    _andonEventResponseRepository.Update(andonEventResponse);
+
+                    var newandonEventResponse = new AndonEventResponse
+                    {
+                        Id = Guid.NewGuid(),
+                        AndOnCategoryId = andonEventResponse.AndOnCategoryId,
+                        AndOnIssueLevelId = andonEventResponse.AndOnIssueLevelId,
+                        AndonEventId = andonEventResponse.AndonEventId,
+                        ResponseAwaitingFromDateTime = DateTime.Now,
+                    };
+                    _andonEventResponseRepository.Insert(newandonEventResponse);
+
+                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
+                    if (andonEventResponseFlashData.Any())
+                    {
+                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
+                        andonEventResponseFlash.ShouldFlash = false;
+                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                    }
+                    else
+                    {
+                        var andonEventResponseFlash = new AndonEventResponseFlash
+                        {
+                            Id = Guid.NewGuid(),
+                            AndonStationId = item.AndOnStationId,
+                            ShouldFlash = false
+                        };
+                        _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
+                    }
+                }
+                else
+                {
+                    var andonEventResponse = new AndonEventResponse
+                    {
+                        Id = Guid.NewGuid(),
+                        AndOnCategoryId = item.AndOnCategoryId,
+                        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                        AndonEventId = item.Id,
+                        ResponseAwaitingFromDateTime = DateTime.Now,
+                    };
+                    _andonEventResponseRepository.Insert(andonEventResponse);
+                }
             }
             if (todaysPendingEvent.Count() > 0)
             {
@@ -944,7 +1078,7 @@ namespace Service.Pattern
             else
             {
                 andonEventResponse.RespondedAtDateTime = DateTime.Now;
-                andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.FirstOrDefault(q => q.Name == "Manual Response").Id;
+                andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.FirstOrDefault(q => q.Name == "ManualResponse").Id;
                 _andonEventResponseRepository.Update(andonEventResponse);
             }
 

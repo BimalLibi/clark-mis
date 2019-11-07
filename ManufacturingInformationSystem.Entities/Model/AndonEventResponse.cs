@@ -15,7 +15,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         [ForeignKey("AndOnEvent")]
         public Guid AndonEventId { get; set; }
         public DateTime ResponseAwaitingFromDateTime { get; set; }
-        public DateTime? AndonStoppageDuration { get; set; }
+        public long? AndonStoppageDuration { get; set; }
         [ForeignKey("AndOnCategory")]
         public Guid? AndOnCategoryId { get; set; }
         [ForeignKey("AndOnIssueLevel")]
