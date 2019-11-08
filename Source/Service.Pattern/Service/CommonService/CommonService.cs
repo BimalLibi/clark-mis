@@ -456,6 +456,7 @@ namespace Service.Pattern
                                 AndOnIssueLevelId = model.IssueLevelId,
                                 ResponseAwaitingFromDateTime = DateTime.Now
                             };
+                            _andonEventResponseRepository.Insert(newandonEventResponse);
                         }
 
                         // update into AndonEventResponseflash.
