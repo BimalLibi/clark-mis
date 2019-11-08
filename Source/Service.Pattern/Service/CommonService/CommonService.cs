@@ -781,37 +781,38 @@ namespace Service.Pattern
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
-                }
-                else
-                {
-                    var newAndonEventResponse = new AndonEventResponse
-                    {
-                        Id = Guid.NewGuid(),
-                        AndOnCategoryId = item.AndOnCategoryId,
-                        AndonEventId = item.Id,
-                        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                        ResponseAwaitingFromDateTime = DateTime.Now
-                    };
-                    _andonEventResponseRepository.Insert(newAndonEventResponse);
-                }
 
-                var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
-                if (andonEventResponseFlashData.Any())
-                {
-                    var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
-                    andonEventResponseFlash.ShouldFlash = true;
-                    _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
-                }
-                else
-                {
-                    var newAndonEventResponseFlash = new AndonEventResponseFlash
+                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
+                    if (andonEventResponseFlashData.Any())
                     {
-                        Id = Guid.NewGuid(),
-                        AndonStationId = item.AndOnStationId,
-                        ShouldFlash = true
-                    };
-                    _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
+                        andonEventResponseFlash.ShouldFlash = true;
+                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                    }
+                    else
+                    {
+                        var newAndonEventResponseFlash = new AndonEventResponseFlash
+                        {
+                            Id = Guid.NewGuid(),
+                            AndonStationId = item.AndOnStationId,
+                            ShouldFlash = true
+                        };
+                        _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                    }
                 }
+                //else
+                //{
+                //    var newAndonEventResponse = new AndonEventResponse
+                //    {
+                //        Id = Guid.NewGuid(),
+                //        AndOnCategoryId = item.AndOnCategoryId,
+                //        AndonEventId = item.Id,
+                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                //        ResponseAwaitingFromDateTime = DateTime.Now
+                //    };
+                //    _andonEventResponseRepository.Insert(newAndonEventResponse);
+                //}
+
             }
             foreach (var item in andOnEventStoppage)
             {
@@ -863,37 +864,37 @@ namespace Service.Pattern
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
-                }
-                else
-                {
-                    var newAndonEventResponse = new AndonEventResponse
-                    {
-                        Id = Guid.NewGuid(),
-                        AndOnCategoryId = item.AndOnCategoryId,
-                        AndonEventId = item.Id,
-                        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                        ResponseAwaitingFromDateTime = DateTime.Now
-                    };
-                    _andonEventResponseRepository.Insert(newAndonEventResponse);
-                }
 
-                var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
-                if (andonEventResponseFlashData.Any())
-                {
-                    var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
-                    andonEventResponseFlash.ShouldFlash = true;
-                    _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
-                }
-                else
-                {
-                    var newAndonEventResponseFlash = new AndonEventResponseFlash
+                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
+                    if (andonEventResponseFlashData.Any())
                     {
-                        Id = Guid.NewGuid(),
-                        AndonStationId = item.AndOnStationId,
-                        ShouldFlash = true
-                    };
-                    _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
+                        andonEventResponseFlash.ShouldFlash = true;
+                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                    }
+                    else
+                    {
+                        var newAndonEventResponseFlash = new AndonEventResponseFlash
+                        {
+                            Id = Guid.NewGuid(),
+                            AndonStationId = item.AndOnStationId,
+                            ShouldFlash = true
+                        };
+                        _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
+                    }
                 }
+                //else
+                //{
+                //    var newAndonEventResponse = new AndonEventResponse
+                //    {
+                //        Id = Guid.NewGuid(),
+                //        AndOnCategoryId = item.AndOnCategoryId,
+                //        AndonEventId = item.Id,
+                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                //        ResponseAwaitingFromDateTime = DateTime.Now
+                //    };
+                //    _andonEventResponseRepository.Insert(newAndonEventResponse);
+                //}
             }
 
             if (previousDaysEvent.Count() > 0)
@@ -965,18 +966,18 @@ namespace Service.Pattern
                         _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
                     }
                 }
-                else
-                {
-                    var andonEventResponse = new AndonEventResponse
-                    {
-                        Id = Guid.NewGuid(),
-                        AndOnCategoryId = item.AndOnCategoryId,
-                        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                        AndonEventId = item.Id,
-                        ResponseAwaitingFromDateTime = DateTime.Now,
-                    };
-                    _andonEventResponseRepository.Insert(andonEventResponse);
-                }
+                //else
+                //{
+                //    var andonEventResponse = new AndonEventResponse
+                //    {
+                //        Id = Guid.NewGuid(),
+                //        AndOnCategoryId = item.AndOnCategoryId,
+                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
+                //        AndonEventId = item.Id,
+                //        ResponseAwaitingFromDateTime = DateTime.Now,
+                //    };
+                //    _andonEventResponseRepository.Insert(andonEventResponse);
+                //}
             }
             if (todaysPendingEvent.Count() > 0)
             {
