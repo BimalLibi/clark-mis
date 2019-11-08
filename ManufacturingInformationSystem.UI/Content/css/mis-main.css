@@ -3892,6 +3892,7 @@ textarea.form-styled,
 
 .btn-confirm,
 .btn-cancel,
+.btn-respond,
 .adjustment-btn-confirm,
 .adjustment-btn-cancel {
     border: none;
@@ -3917,6 +3918,11 @@ textarea.form-styled,
 .adjustment-btn-cancel {
     background-color: #235377;
     background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(89, 175, 241) 0%, rgb(35, 83, 119) 100%) repeat scroll 0 0;
+}
+
+.btn-respond {
+    background-color: #f8b800;
+    background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(248, 184, 0) 0%, rgb(202, 126, 23) 100%) repeat scroll 0 0;
 }
 
 #confirm-box {
