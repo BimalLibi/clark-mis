@@ -1068,7 +1068,7 @@ namespace Service.Pattern
                 return result;
             }
             var andonEventResponse = _andonEventResponseRepository.TableAsNoTracking.Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
-
+            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "manualresponse");
             if (andonEventResponse==null)
             {
                 result.Output = false;
@@ -1078,7 +1078,7 @@ namespace Service.Pattern
             else
             {
                 andonEventResponse.RespondedAtDateTime = DateTime.Now;
-                andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.FirstOrDefault(q => q.Name == "ManualResponse").Id;
+                andonEventResponse.AndonIssueResponseTypeId = manualResponseType.FirstOrDefault().Id;
                 _andonEventResponseRepository.Update(andonEventResponse);
             }
 
