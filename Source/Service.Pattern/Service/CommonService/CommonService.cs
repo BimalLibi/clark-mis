@@ -270,7 +270,7 @@ namespace Service.Pattern
             if (!this.IsStartShift())
             {
                 result.Output = false;
-                result.Message = "The shift has ended. Please start the shift to raise and issue";
+                result.Message = "The shift has ended. Please start the shift to raise an issue";
                 return result;
             }
 
@@ -1057,7 +1057,7 @@ namespace Service.Pattern
             if (!this.IsStartShift())
             {
                 result.Output = false;
-                result.Message = "The shift has ended. Please start the shift to raise and issue";
+                result.Message = "The shift has ended. Please start the shift to raise an issue";
                 return result;
             }
             //var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == andOnStationId).FirstOrDefault();
