@@ -593,6 +593,7 @@ namespace Service.Pattern
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStationDataByLocationId(getLocation.AndOnLocationId);
             var station = locationMap.Station.Where(s => s.AndOnStationId == model.AndOnStationId).FirstOrDefault();
+            var flashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
                 Color = station.Color,
@@ -606,7 +607,8 @@ namespace Service.Pattern
                 ShowCategoryAndTimer = station.ShowCategoryAndTimer,
                 StationId = station.AndOnStationId,
                 LastIssueLevelRedDuration = locationMap.DurationForLastIssueLevelRed,
-                LastIssueLevelRedFullCycleCount = locationMap.FullCycleCountForLastIssueLevelRed
+                LastIssueLevelRedFullCycleCount = locationMap.FullCycleCountForLastIssueLevelRed,
+                ShouldFlashForPendingResponse = flashData == null ? false: flashData.ShouldFlash
             };
             List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
