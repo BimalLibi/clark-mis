@@ -36,8 +36,8 @@ namespace ManufacturingInformationSystem.Helper
     public static class AndonIssueResponseTypeAppConstant
     {
         public static string ManualResponse = "ManualResponse";
-        public static string CategoryChange = "CategoryChange";
-        public static string IssueLevelOrCommentChange = "IssueLevelOrCommentChange";
+        public static string CategoryChanged = "CategoryChanged";
+        public static string IssueLevelOrCommentChanged = "IssueLevelOrCommentChanged";
         public static string ShiftEnd = "ShiftEnd";
         public static string ProblemResolved = "ProblemResolved";
 

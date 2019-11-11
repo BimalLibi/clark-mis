@@ -438,8 +438,8 @@ namespace Service.Pattern
                     {
                         // update into AndonEventResponse;
                         var AndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.ToList();
-                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.IssueLevelOrCommentChange).FirstOrDefault();
-                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.CategoryChange).FirstOrDefault();
+                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.IssueLevelOrCommentChanged).FirstOrDefault();
+                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.CategoryChanged).FirstOrDefault();
                         var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
                         if (andonEventResponses.Any())
                         {
