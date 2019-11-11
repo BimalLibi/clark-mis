@@ -1069,7 +1069,7 @@ namespace Service.Pattern
                 result.Message = "There is no outstanding event to respond.";
                 return result;
             }
-            var andonEventResponse = _andonEventResponseRepository.TableAsNoTracking.Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
+            var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
             var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "manualresponse");
             if (andonEventResponse==null)
             {
@@ -1085,7 +1085,7 @@ namespace Service.Pattern
             }
 
             // check if andoneventresponseflash record is available for this station
-            var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == andOnStationId);
+            var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == andOnStationId);
             // update into AndonEventResponseflash.
             if (andonEventResponseFlashRecords.Any())
             {

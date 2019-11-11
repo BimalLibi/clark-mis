@@ -33,6 +33,7 @@ namespace Service.Pattern.Service
         private readonly IAndOnLocationRepository _andOnLocationRepository;
         private readonly IAndOnEventStoppageRepository _andOnEventStoppageRepository;
         private readonly IMISShiftEventRepository _MISShiftEventRepository;
+        private readonly IAndonEventResponseFlashRepository _andonEventResponseFlashRepository;
 
 
         public AndOnService(
@@ -44,7 +45,8 @@ namespace Service.Pattern.Service
             IAndOnEventRepository andOnEventRepository,
             IAndOnLocationRepository andOnLocationRepository,
             IAndOnEventStoppageRepository andOnEventStoppageRepository,
-            IMISShiftEventRepository MISShiftEventRepository
+            IMISShiftEventRepository MISShiftEventRepository,
+            IAndonEventResponseFlashRepository andonEventResponseFlashRepository
             )
         {
             this._authenticationHelper = authenticationHelper;
@@ -56,6 +58,7 @@ namespace Service.Pattern.Service
             _andOnLocationRepository = andOnLocationRepository;
             _andOnEventStoppageRepository = andOnEventStoppageRepository;
             _MISShiftEventRepository = MISShiftEventRepository;
+            _andonEventResponseFlashRepository = andonEventResponseFlashRepository;
         }
 
         #endregion
@@ -68,10 +71,14 @@ namespace Service.Pattern.Service
             var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
+            var andonEventResponseFlashData= _andonEventResponseFlashRepository.TableAsNoTracking.ToList();
             var station = (from q in _andOnStationRepository.TableAsNoTracking
                            join s in _andOnStationStatusRepository.TableAsNoTracking on q.Id equals s.AndOnStationId
                             into a
                            from b in a.DefaultIfEmpty()
+                           join f in _andonEventResponseFlashRepository.TableAsNoTracking on q.Id equals f.AndonStationId
+                           into g
+                           from h in g.DefaultIfEmpty()
                            select new AndOnDTO()
                            {
                                StationCode = q.Code,
@@ -84,7 +91,8 @@ namespace Service.Pattern.Service
                                IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
                                AndOnLocationId = q.AndOnLocationId,
                                IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
-                               ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false
+                               ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv") ? true : false,
+                               ShouldFlashForPendingResponse = (h==null)?false: h.ShouldFlash
                            }).ToList();
             var maxStationDate = _andOnEventRepository.TableAsNoTracking.GroupBy(L => new { StationId = L.AndOnStationId }).Select(g => new
             {
@@ -104,7 +112,8 @@ namespace Service.Pattern.Service
                 AndOnLocationId = a.AndOnLocationId,
                 IssueStartTime = b.Select(s => s.IssueDateMax).FirstOrDefault() == null ? DateTime.Now : b.Select(s => s.IssueDateMax).FirstOrDefault(),
                 ShowStationName = a.ShowStationName,
-                TimerDuration =0
+                TimerDuration =0,
+                ShouldFlashForPendingResponse = a.ShouldFlashForPendingResponse
 
             }).ToList();
 
@@ -167,7 +176,8 @@ namespace Service.Pattern.Service
                     ShowStationName = a.ShowStationName,
                    //TimerDuration = ((getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(DateTime.Now.Ticks) - getMillisecond(a.IssueStartTime.Ticks)) - b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
                    // TimerDuration = (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) == null ? 0 : (getMillisecond(a.IssueStartTime.Ticks) + b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()) 
-                    TimerDuration = b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault()
+                    TimerDuration = b.Select(s => s.TimeLagEventStoppage).FirstOrDefault() == null ? 0 : b.Select(s => s.TimeLagEventStoppage).FirstOrDefault(),
+                    ShouldFlashForPendingResponse = a.ShouldFlashForPendingResponse
 
                 
                 }).ToList();

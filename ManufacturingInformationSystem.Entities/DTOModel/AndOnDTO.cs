@@ -24,6 +24,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public long? TimerDuration{get;set;}
         public string Comment { get; set; }
+        public bool ShouldFlashForPendingResponse { get; set; }
+
     }
 
     public class EventTimeDuration
@@ -69,6 +71,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string IssueCategory { get; set; }
         public string LastIssueLevelRedFullCycleCount { get; set; }
         public string LastIssueLevelRedDuration { get; set; }
+        public bool ShouldFlashForPendingResponse { get; set; }
 
 
     }
