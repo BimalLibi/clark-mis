@@ -168,6 +168,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult RespondAndOnIssue(Guid andOnStationId)
         {
             var result = _commonService.RespondAndOnIssue(andOnStationId);
+            if (result.Output)
+            {
+                notificationService.AandonColorChange(result.srLocationDTO);
+            }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
 

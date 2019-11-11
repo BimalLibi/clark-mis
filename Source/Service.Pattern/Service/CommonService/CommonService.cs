@@ -1020,6 +1020,26 @@ namespace Service.Pattern
                 _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
             }
             _unitOfWork.Commit();
+            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == andOnStationId).FirstOrDefault();
+            LocationMapDTO locationMap = _andOnService.GetAllAndOnStationDataByLocationId(getLocation.AndOnLocationId);
+            var station = locationMap.Station.Where(s => s.AndOnStationId == andOnStationId).FirstOrDefault();
+
+            result.srLocationDTO = new srLocationMapDTO
+            {
+                Color = station.Color,
+                LocationName = locationMap.LocationName,
+                Duration = locationMap.Duration,
+                FullCycleCount = locationMap.FullCycleCount,
+                IssueCategory = station.IssueCategory,
+                IssueLevel = "blink" + station.IssueLevel,
+                IssueStartTime = station.IssueStartTime.ToString(),
+                LocationId = locationMap.LocationId,
+                ShowCategoryAndTimer = station.ShowCategoryAndTimer,
+                StationId = station.AndOnStationId,
+                LastIssueLevelRedDuration = locationMap.DurationForLastIssueLevelRed,
+                LastIssueLevelRedFullCycleCount = locationMap.FullCycleCountForLastIssueLevelRed,
+                ShouldFlashForPendingResponse = false
+            };
             result.Message = "Successfully Responded.";
 
             return result;
