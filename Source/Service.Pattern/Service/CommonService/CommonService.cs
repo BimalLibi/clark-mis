@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
+using ManufacturingInformationSystem.Helper;
 using Newtonsoft.Json;
 using Repository.Identity;
 using Repository.Pattern.Infrastructure.Core;
@@ -279,11 +280,8 @@ namespace Service.Pattern
             var issuelevel = _andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
-            var andOnStationStatus = _andOnStationStatusRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId);            
-            var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
-
-            // check if andoneventresponseflash record is available for this station
-            var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == model.AndOnStationId);
+            var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);            
+            var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
 
             // if andonevent exists get previous data
             var previousCategoryId = new Guid?();
@@ -329,6 +327,9 @@ namespace Service.Pattern
                     AndOnIssueLevelId = model.IssueLevelId
                 };
                 _andonEventResponseRepository.Insert(andonEventResponse);
+
+                // check if andoneventresponseflash record is available for this station
+                var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId);
 
                 // update into AndonEventResponseflash.
                 if (andonEventResponseFlashRecords.Any())
@@ -376,8 +377,8 @@ namespace Service.Pattern
                     _andOnEventRepository.Update(andOnEvent);
 
                     // update into AndonEventResponse;
-                    var problemResolvedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == "ProblemResolved").FirstOrDefault();
-                    var andonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
+                    var problemResolvedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeAppConstant.ProblemResolved).FirstOrDefault();
+                    var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
                     if (andonEventResponses.Any())
                     {
                         var andonEventResponse = andonEventResponses.FirstOrDefault();
@@ -387,6 +388,9 @@ namespace Service.Pattern
                         andonEventResponse.RespondedAtDateTime = DateTime.Now;
                         _andonEventResponseRepository.Update(andonEventResponse);
                     }
+
+                    // check if andoneventresponseflash record is available for this station
+                    var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId);
 
                     // update into AndonEventResponseflash.
                     if (andonEventResponseFlashRecords.Any())
@@ -433,9 +437,10 @@ namespace Service.Pattern
                     if(categoryChange || issueLevelOrCommentChange)
                     {
                         // update into AndonEventResponse;
-                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == "IssueLevelOrCommentChanged").FirstOrDefault();
-                        var categoryChangedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == "CategoryChanged").FirstOrDefault();
-                        var andonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
+                        var AndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.ToList();
+                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.IssueLevelOrCommentChange).FirstOrDefault();
+                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.CategoryChange).FirstOrDefault();
+                        var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
                         if (andonEventResponses.Any())
                         {
                             var andonEventResponse = andonEventResponses.FirstOrDefault();
@@ -458,6 +463,9 @@ namespace Service.Pattern
                             };
                             _andonEventResponseRepository.Insert(newandonEventResponse);
                         }
+
+                        // check if andoneventresponseflash record is available for this station
+                        var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId);
 
                         // update into AndonEventResponseflash.
                         if (andonEventResponseFlashRecords.Any())
@@ -510,7 +518,7 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-                bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
+                // bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
                     var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
@@ -554,13 +562,13 @@ namespace Service.Pattern
                         userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
 
-                    Parallel.ForEach(userList, item =>
-                    {
-                        this._sendEmailService.SendEmail(
-                            to: item.Email,
-                            subject: subject,
-                            message: body);
-                    });
+                    //Parallel.ForEach(userList, item =>
+                    //{
+                    //    this._sendEmailService.SendEmail(
+                    //        to: item.Email,
+                    //        subject: subject,
+                    //        message: body);
+                    //});
                     var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
                     var users = (from q in userListForSms.AsQueryable()
                                  join c in cellproviders on q.CellphoneProvider equals c.Id
@@ -572,15 +580,14 @@ namespace Service.Pattern
                                  }).ToList();
 
 
-                    Parallel.ForEach(users, item =>
-                    {
-                        this._sendEmailService.SendSMS(
-                            phoneNumber: item.phoneNumber,
-                            cellProvider: item.cellprovider,
-                            subject: subject,
-                            body: body);
-                    });
-                    //}
+                    //Parallel.ForEach(users, item =>
+                    //{
+                    //    this._sendEmailService.SendSMS(
+                    //        phoneNumber: item.phoneNumber,
+                    //        cellProvider: item.cellprovider,
+                    //        subject: subject,
+                    //        body: body);
+                    //});
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
@@ -775,44 +782,13 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
                 if (pendingAndonEventResponses.Any())
                 {
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
-
-                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
-                    if (andonEventResponseFlashData.Any())
-                    {
-                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
-                        andonEventResponseFlash.ShouldFlash = true;
-                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
-                    }
-                    else
-                    {
-                        var newAndonEventResponseFlash = new AndonEventResponseFlash
-                        {
-                            Id = Guid.NewGuid(),
-                            AndonStationId = item.AndOnStationId,
-                            ShouldFlash = true
-                        };
-                        _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
-                    }
                 }
-                //else
-                //{
-                //    var newAndonEventResponse = new AndonEventResponse
-                //    {
-                //        Id = Guid.NewGuid(),
-                //        AndOnCategoryId = item.AndOnCategoryId,
-                //        AndonEventId = item.Id,
-                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                //        ResponseAwaitingFromDateTime = DateTime.Now
-                //    };
-                //    _andonEventResponseRepository.Insert(newAndonEventResponse);
-                //}
-
             }
             foreach (var item in andOnEventStoppage)
             {
@@ -858,43 +834,13 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = newEvent.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
                 if (pendingAndonEventResponses.Any())
                 {
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
-
-                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
-                    if (andonEventResponseFlashData.Any())
-                    {
-                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
-                        andonEventResponseFlash.ShouldFlash = true;
-                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
-                    }
-                    else
-                    {
-                        var newAndonEventResponseFlash = new AndonEventResponseFlash
-                        {
-                            Id = Guid.NewGuid(),
-                            AndonStationId = item.AndOnStationId,
-                            ShouldFlash = true
-                        };
-                        _andonEventResponseFlashRepository.Insert(newAndonEventResponseFlash);
-                    }
                 }
-                //else
-                //{
-                //    var newAndonEventResponse = new AndonEventResponse
-                //    {
-                //        Id = Guid.NewGuid(),
-                //        AndOnCategoryId = item.AndOnCategoryId,
-                //        AndonEventId = item.Id,
-                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                //        ResponseAwaitingFromDateTime = DateTime.Now
-                //    };
-                //    _andonEventResponseRepository.Insert(newAndonEventResponse);
-                //}
             }
 
             if (previousDaysEvent.Count() > 0)
@@ -930,11 +876,11 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.TableAsNoTracking.Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
+                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
                 if (pendingAndonEventResponses.Any())
                 {
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
-                    andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == "ShiftEnd").FirstOrDefault().Id;
+                    andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeAppConstant.ShiftEnd).FirstOrDefault().Id;
                     andonEventResponse.RespondedAtDateTime = DateTime.Now;
                     _andonEventResponseRepository.Update(andonEventResponse);
 
@@ -947,37 +893,7 @@ namespace Service.Pattern
                         ResponseAwaitingFromDateTime = DateTime.Now,
                     };
                     _andonEventResponseRepository.Insert(newandonEventResponse);
-
-                    var andonEventResponseFlashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == item.AndOnStationId);
-                    if (andonEventResponseFlashData.Any())
-                    {
-                        var andonEventResponseFlash = andonEventResponseFlashData.FirstOrDefault();
-                        andonEventResponseFlash.ShouldFlash = false;
-                        _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
-                    }
-                    else
-                    {
-                        var andonEventResponseFlash = new AndonEventResponseFlash
-                        {
-                            Id = Guid.NewGuid(),
-                            AndonStationId = item.AndOnStationId,
-                            ShouldFlash = false
-                        };
-                        _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
-                    }
                 }
-                //else
-                //{
-                //    var andonEventResponse = new AndonEventResponse
-                //    {
-                //        Id = Guid.NewGuid(),
-                //        AndOnCategoryId = item.AndOnCategoryId,
-                //        AndOnIssueLevelId = item.AndOnIssueLevelId,
-                //        AndonEventId = item.Id,
-                //        ResponseAwaitingFromDateTime = DateTime.Now,
-                //    };
-                //    _andonEventResponseRepository.Insert(andonEventResponse);
-                //}
             }
             if (todaysPendingEvent.Count() > 0)
             {
@@ -1070,7 +986,7 @@ namespace Service.Pattern
                 return result;
             }
             var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
-            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "manualresponse");
+            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeAppConstant.ManualResponse);
             if (andonEventResponse==null)
             {
                 result.Output = false;
