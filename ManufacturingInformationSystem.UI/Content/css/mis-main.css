@@ -3361,6 +3361,40 @@ td.td-pdf-link {
     cursor: pointer;
 }
 
+/* Flash class and keyframe animation */
+.flashit {
+    -webkit-animation: flash linear 1s infinite;
+    animation: flash linear 1s infinite;
+}
+
+@-webkit-keyframes flash {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
     .grid-circle strong {
         position: absolute;
         left: 50%;

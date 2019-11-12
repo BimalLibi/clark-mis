@@ -518,7 +518,7 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-                // bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
+                bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
                 if (model.IssueLevelId != issuelevel.Id)
                 {
                     var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
@@ -562,13 +562,13 @@ namespace Service.Pattern
                         userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                     }
 
-                    //Parallel.ForEach(userList, item =>
-                    //{
-                    //    this._sendEmailService.SendEmail(
-                    //        to: item.Email,
-                    //        subject: subject,
-                    //        message: body);
-                    //});
+                    Parallel.ForEach(userList, item =>
+                    {
+                        this._sendEmailService.SendEmail(
+                            to: item.Email,
+                            subject: subject,
+                            message: body);
+                    });
                     var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
                     var users = (from q in userListForSms.AsQueryable()
                                  join c in cellproviders on q.CellphoneProvider equals c.Id
@@ -580,14 +580,14 @@ namespace Service.Pattern
                                  }).ToList();
 
 
-                    //Parallel.ForEach(users, item =>
-                    //{
-                    //    this._sendEmailService.SendSMS(
-                    //        phoneNumber: item.phoneNumber,
-                    //        cellProvider: item.cellprovider,
-                    //        subject: subject,
-                    //        body: body);
-                    //});
+                    Parallel.ForEach(users, item =>
+                    {
+                        this._sendEmailService.SendSMS(
+                            phoneNumber: item.phoneNumber,
+                            cellProvider: item.cellprovider,
+                            subject: subject,
+                            body: body);
+                    });
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();
@@ -596,7 +596,7 @@ namespace Service.Pattern
             var flashData = _andonEventResponseFlashRepository.TableAsNoTracking.Where(f => f.AndonStationId == model.AndOnStationId).FirstOrDefault();
             srLocationMapDTO signalRValue = new srLocationMapDTO()
             {
-                Color = station.Color,
+                Color = station.Color + ((flashData == null) ? "" : flashData.ShouldFlash ? " flashit" : ""),
                 LocationName = locationMap.LocationName,
                 Duration = locationMap.Duration,
                 FullCycleCount = locationMap.FullCycleCount,
