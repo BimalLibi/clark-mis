@@ -32,14 +32,4 @@ namespace ManufacturingInformationSystem.Helper
             return day != DayOfWeek.Saturday && day != DayOfWeek.Sunday;
         }
     }
-
-    public static class AndonIssueResponseTypeAppConstant
-    {
-        public static string ManualResponse = "ManualResponse";
-        public static string CategoryChanged = "CategoryChanged";
-        public static string IssueLevelOrCommentChanged = "IssueLevelOrCommentChanged";
-        public static string ShiftEnd = "ShiftEnd";
-        public static string ProblemResolved = "ProblemResolved";
-
-    }
 }

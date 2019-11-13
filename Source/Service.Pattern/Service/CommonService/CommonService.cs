@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.DTOModel;
+﻿using ManufacturingInformationSystem.Entities.Constants;
+using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.Helper;
 using Newtonsoft.Json;
@@ -377,7 +378,7 @@ namespace Service.Pattern
                     _andOnEventRepository.Update(andOnEvent);
 
                     // update into AndonEventResponse;
-                    var problemResolvedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeAppConstant.ProblemResolved).FirstOrDefault();
+                    var problemResolvedAndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeConstant.PROBLEM_RESOLVED).FirstOrDefault();
                     var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
                     if (andonEventResponses.Any())
                     {
@@ -438,8 +439,8 @@ namespace Service.Pattern
                     {
                         // update into AndonEventResponse;
                         var AndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.ToList();
-                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.IssueLevelOrCommentChanged).FirstOrDefault();
-                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeAppConstant.CategoryChanged).FirstOrDefault();
+                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeConstant.ISSUE_LEVEL_OR_COMMENT_CHANGED).FirstOrDefault();
+                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeConstant.CATEGORY_CHANGED).FirstOrDefault();
                         var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
                         if (andonEventResponses.Any())
                         {
@@ -882,7 +883,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponses.Any())
                 {
                     var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
-                    andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeAppConstant.ShiftEnd).FirstOrDefault().Id;
+                    andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeConstant.SHIFT_END).FirstOrDefault().Id;
                     andonEventResponse.RespondedAtDateTime = DateTime.Now;
                     _andonEventResponseRepository.Update(andonEventResponse);
 
@@ -988,7 +989,7 @@ namespace Service.Pattern
                 return result;
             }
             var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
-            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeAppConstant.ManualResponse);
+            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeConstant.MANUAL_RESPONSE);
             if (andonEventResponse==null)
             {
                 result.Output = false;
