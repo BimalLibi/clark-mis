@@ -785,10 +785,10 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
-                if (pendingAndonEventResponses.Any())
+                var pendingAndonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null).FirstOrDefault();
+                if (pendingAndonEventResponse != null)
                 {
-                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    var andonEventResponse = pendingAndonEventResponse;
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
@@ -837,10 +837,10 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = newEvent.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
-                if (pendingAndonEventResponses.Any())
+                var pendingAndonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null).FirstOrDefault();
+                if (pendingAndonEventResponse != null)
                 {
-                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    var andonEventResponse = pendingAndonEventResponse;
                     andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
@@ -857,7 +857,7 @@ namespace Service.Pattern
         {
             var result = new ValidationDTO();
             result.Output = false;
-            var todaysPendingEvent = _andOnEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
+            var todaysPendingEvent = _andOnEventRepository.GetAllQueryable().Where(q => EntityFunctions.TruncateTime(q.IssueStartTime) <= EntityFunctions.TruncateTime(DateTime.Now)
                                         && q.IssueEndTime == null).ToList();
             var prodCategory = _andOnCategoryRepository.TableAsNoTracking.Where(q => q.Name.ToLower() == "prod").Select(q => q.Id).FirstOrDefault();
             foreach (var item in todaysPendingEvent)
@@ -879,10 +879,10 @@ namespace Service.Pattern
                 stationStatus.AndOnCategoryId = item.AndOnCategoryId;
                 _andOnStationStatusRepository.Update(stationStatus);
 
-                var pendingAndonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null);
-                if (pendingAndonEventResponses.Any())
+                var pendingAndonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == item.Id && r.RespondedAtDateTime == null).FirstOrDefault();
+                if (pendingAndonEventResponse != null)
                 {
-                    var andonEventResponse = pendingAndonEventResponses.FirstOrDefault();
+                    var andonEventResponse = pendingAndonEventResponse;
                     andonEventResponse.AndonIssueResponseTypeId = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(t => t.Name == AndonIssueResponseTypeConstant.SHIFT_END).FirstOrDefault().Id;
                     andonEventResponse.RespondedAtDateTime = DateTime.Now;
                     _andonEventResponseRepository.Update(andonEventResponse);
@@ -989,7 +989,7 @@ namespace Service.Pattern
                 return result;
             }
             var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
-            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeConstant.MANUAL_RESPONSE);
+            var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeConstant.MANUAL_RESPONSE).FirstOrDefault();
             if (andonEventResponse==null)
             {
                 result.Output = false;
@@ -999,16 +999,16 @@ namespace Service.Pattern
             else
             {
                 andonEventResponse.RespondedAtDateTime = DateTime.Now;
-                andonEventResponse.AndonIssueResponseTypeId = manualResponseType.FirstOrDefault().Id;
+                andonEventResponse.AndonIssueResponseTypeId = manualResponseType.Id;
                 _andonEventResponseRepository.Update(andonEventResponse);
             }
 
             // check if andoneventresponseflash record is available for this station
-            var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == andOnStationId);
+            var andonEventResponseFlashData = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == andOnStationId).FirstOrDefault();
             // update into AndonEventResponseflash.
-            if (andonEventResponseFlashRecords.Any())
+            if (andonEventResponseFlashData != null)
             {
-                var andonEventResponseFlash = andonEventResponseFlashRecords.FirstOrDefault();
+                var andonEventResponseFlash = andonEventResponseFlashData;
                 andonEventResponseFlash.ShouldFlash = false;
                 _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
             }
@@ -1023,7 +1023,7 @@ namespace Service.Pattern
                 _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
             }
             _unitOfWork.Commit();
-            var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == andOnStationId).FirstOrDefault();
+            var getLocation = _andOnStationRepository.TableAsNoTracking.Where(s => s.Id == andOnStationId).FirstOrDefault();
             LocationMapDTO locationMap = _andOnService.GetAllAndOnStationDataByLocationId(getLocation.AndOnLocationId);
             var station = locationMap.Station.Where(s => s.AndOnStationId == andOnStationId).FirstOrDefault();
 
