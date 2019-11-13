@@ -9,6 +9,7 @@ using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -111,19 +112,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
-                if (isStartShift)
+                var turnOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["TurnOnOffBulb"]);
+                if (turnOnOffBulb)
                 {
-                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
-                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
-                    scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
-                    scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
-                }
-                else
-                {
-                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
-                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
-                    scheduler.PauseJob(new JobKey("bulbtriggerjob"));
-                    scheduler.PauseJob(new JobKey("Soundtriggerjob"));
+                    if (isStartShift)
+                    {
+                        _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+                        IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                        scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                        scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
+                    }
+                    else
+                    {
+                        _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
+                        IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                        scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                        scheduler.PauseJob(new JobKey("Soundtriggerjob"));
+                    }
                 }
             }
             notificationService.EndShift(result.srEndShiftTime,isStartShift);
@@ -146,19 +151,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
-                if (isStartShift)
+                var turnOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["TurnOnOffBulb"]);
+                if (turnOnOffBulb)
                 {
-                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
-                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
-                    scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
-                    scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
-                }
-                else
-                {
-                    _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
-                    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
-                    scheduler.PauseJob(new JobKey("bulbtriggerjob"));
-                    scheduler.PauseJob(new JobKey("Soundtriggerjob"));
+                    if (isStartShift)
+                    {
+                        _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOn);
+                        IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                        scheduler.ResumeJob(new JobKey("bulbtriggerjob"));
+                        scheduler.ResumeJob(new JobKey("Soundtriggerjob"));
+                    }
+                    else
+                    {
+                        _andOnBulbService.TurnOffOnAllBulb(BulbAction.TurnOff);
+                        IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+                        scheduler.PauseJob(new JobKey("bulbtriggerjob"));
+                        scheduler.PauseJob(new JobKey("Soundtriggerjob"));
+                    }
                 }
             }
             return Json(new { result }, JsonRequestBehavior.AllowGet);
