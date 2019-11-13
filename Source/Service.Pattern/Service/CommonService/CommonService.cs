@@ -519,76 +519,85 @@ namespace Service.Pattern
             result.Output = _unitOfWork.Commit();
             if (result.Output)
             {
-                //bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
-                if (model.IssueLevelId != issuelevel.Id)
+                var switchOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["SwitchOnOffBulb"]);
+                if (switchOnOffBulb)
                 {
-                    var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
-                    var userList = new List<UserNotificationMatrixDTO>();
-                    var userListForSms = new List<UserNotificationMatrixDTO>();
-                    var category = string.Empty;
-                    var subject = "Issue";
-                    var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
-                    if (model.Category != null)
-                    {
-                        category = _andOnCategoryRepository.TableAsNoTracking.Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
-                        body += " Category: " + category;
-                    }
+                    bool triggerAndonBulb = _andOnBulbService.ExecuteAction(model.AndOnStationId, model.IssueLevelId, BulbAction.TurnOn);
+                }
 
-                    if(!string.IsNullOrEmpty(model.Comment))
+                var sendEmailAndSMS = Convert.ToBoolean(ConfigurationManager.AppSettings["SendEmailAndSMS"]);
+                if (sendEmailAndSMS)
+                {
+                    if (model.IssueLevelId != issuelevel.Id)
                     {
-                        body += " <br />Comment: " + model.Comment;
-                    }
-
-                    userListForSms = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
-                    if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
-                    {
-                        var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
-                        foreach (var mailTo in mailToList)
+                        var lineId = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.AndOnLocationId).FirstOrDefault();
+                        var userList = new List<UserNotificationMatrixDTO>();
+                        var userListForSms = new List<UserNotificationMatrixDTO>();
+                        var category = string.Empty;
+                        var subject = "Issue";
+                        var body = "Station: " + selectedStation + " down. Andon level: " + selectedIssueLevel;
+                        if (model.Category != null)
                         {
-                            var defaultUser = new UserNotificationMatrixDTO();
-                            defaultUser.Email = mailTo;
-                            userList.Add(defaultUser);
-                        }
-                    }
-                    else
-                    {
-                        var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
-                        foreach (var mailTo in mailToList)
-                        {
-                            var defaultUser = new UserNotificationMatrixDTO();
-                            defaultUser.Email = mailTo;
-                            userList.Add(defaultUser);
+                            category = _andOnCategoryRepository.TableAsNoTracking.Where(q => q.Id == model.Category).Select(q => q.Category).FirstOrDefault();
+                            body += " Category: " + category;
                         }
 
-                        userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
+                        if (!string.IsNullOrEmpty(model.Comment))
+                        {
+                            body += " <br />Comment: " + model.Comment;
+                        }
+
+                        userListForSms = this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId);
+                        if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) != 1)
+                        {
+                            var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+                            foreach (var mailTo in mailToList)
+                            {
+                                var defaultUser = new UserNotificationMatrixDTO();
+                                defaultUser.Email = mailTo;
+                                userList.Add(defaultUser);
+                            }
+                        }
+                        else
+                        {
+                            var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+                            foreach (var mailTo in mailToList)
+                            {
+                                var defaultUser = new UserNotificationMatrixDTO();
+                                defaultUser.Email = mailTo;
+                                userList.Add(defaultUser);
+                            }
+
+                            userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
+                        }
+
+                        Parallel.ForEach(userList, item =>
+                        {
+                            this._sendEmailService.SendEmail(
+                                to: item.Email,
+                                subject: subject,
+                                message: body);
+                        });
+                        var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
+                        var users = (from q in userListForSms.AsQueryable()
+                                     join c in cellproviders on q.CellphoneProvider equals c.Id
+                                     where q.CellphoneProvider != null && q.PhoneNumber != null
+                                     select new
+                                     {
+                                         phoneNumber = q.PhoneNumber,
+                                         cellprovider = c.SMSDomain
+                                     }).ToList();
+
+
+                        Parallel.ForEach(users, item =>
+                        {
+                            this._sendEmailService.SendSMS(
+                                phoneNumber: item.phoneNumber,
+                                cellProvider: item.cellprovider,
+                                subject: subject,
+                                body: body);
+                        });
                     }
-
-                    //Parallel.ForEach(userList, item =>
-                    //{
-                    //    this._sendEmailService.SendEmail(
-                    //        to: item.Email,
-                    //        subject: subject,
-                    //        message: body);
-                    //});
-                    var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
-                    var users = (from q in userListForSms.AsQueryable()
-                                 join c in cellproviders on q.CellphoneProvider equals c.Id
-                                 where q.CellphoneProvider != null && q.PhoneNumber != null
-                                 select new
-                                 {
-                                     phoneNumber = q.PhoneNumber,
-                                     cellprovider = c.SMSDomain
-                                 }).ToList();
-
-
-                    //Parallel.ForEach(users, item =>
-                    //{
-                    //    this._sendEmailService.SendSMS(
-                    //        phoneNumber: item.phoneNumber,
-                    //        cellProvider: item.cellprovider,
-                    //        subject: subject,
-                    //        body: body);
-                    //});
                 }
             }
             var getLocation = _andOnStationRepository.GetAllQueryable().Where(s => s.Id == model.AndOnStationId).FirstOrDefault();

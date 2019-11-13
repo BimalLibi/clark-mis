@@ -112,8 +112,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
-                var turnOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["TurnOnOffBulb"]);
-                if (turnOnOffBulb)
+                var switchOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["SwitchOnOffBulb"]);
+                if (switchOnOffBulb)
                 {
                     if (isStartShift)
                     {
@@ -151,8 +151,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
-                var turnOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["TurnOnOffBulb"]);
-                if (turnOnOffBulb)
+                var switchOnOffBulb = Convert.ToBoolean(ConfigurationManager.AppSettings["SwitchOnOffBulb"]);
+                if (switchOnOffBulb)
                 {
                     if (isStartShift)
                     {
