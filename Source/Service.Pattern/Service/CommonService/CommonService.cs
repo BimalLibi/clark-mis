@@ -286,13 +286,9 @@ namespace Service.Pattern
 
             // if andonevent exists get previous data
             var previousCategoryId = new Guid?();
-            var previousComment = "";
-            var previousIssueLevelId = new Guid();
             if (andOnEvent != null)
             {
                 previousCategoryId = andOnEvent.AndOnCategoryId;
-                previousComment = andOnEvent.Comments;
-                previousIssueLevelId = andOnEvent.AndOnIssueLevelId;
             }
 
             // if no outstanding issue i.e. new issue raised
@@ -423,67 +419,50 @@ namespace Service.Pattern
 
                     issueTime = andOnEvent.IssueStartTime;
 
-                    // check if category has changed; check if issue level / comment has changed.
-                    var categoryChange = false;
-                    var issueLevelOrCommentChange = false;
+                    // if category has changed.
                     if (previousCategoryId != model.Category)
                     {
-                        categoryChange = true;
-                    }
-                    if(previousComment != model.Comment || previousIssueLevelId != model.IssueLevelId)
-                    {
-                        issueLevelOrCommentChange = true;
-                    }
-
-                    if(categoryChange || issueLevelOrCommentChange)
-                    {
-                        // update into AndonEventResponse;
+                        // update into AndonEventResponse.
                         var AndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.ToList();
-                        var issueLevelChangedOrCommentChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeConstant.ISSUE_LEVEL_OR_COMMENT_CHANGED).FirstOrDefault();
                         var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeConstant.CATEGORY_CHANGED).FirstOrDefault();
-                        var andonEventResponses = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null);
-                        if (andonEventResponses.Any())
+                        var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null).FirstOrDefault();
+                        if (andonEventResponse != null)
                         {
-                            var andonEventResponse = andonEventResponses.FirstOrDefault();
                             andonEventResponse.AndOnCategoryId = model.Category;
                             andonEventResponse.AndOnIssueLevelId = model.IssueLevelId;
-                            andonEventResponse.AndonIssueResponseTypeId = categoryChange ? categoryChangedAndonIssueResponseType.Id : issueLevelChangedOrCommentChangedAndonIssueResponseType.Id;
+                            andonEventResponse.AndonIssueResponseTypeId = categoryChangedAndonIssueResponseType.Id;
                             andonEventResponse.RespondedAtDateTime = DateTime.Now;
                             _andonEventResponseRepository.Update(andonEventResponse);
                         }
 
-                        if (categoryChange)
+                        var newandonEventResponse = new AndonEventResponse
                         {
-                            var newandonEventResponse = new AndonEventResponse
-                            {
-                                Id = Guid.NewGuid(),
-                                AndonEventId = andOnEvent.Id,
-                                AndOnCategoryId = model.Category,
-                                AndOnIssueLevelId = model.IssueLevelId,
-                                ResponseAwaitingFromDateTime = DateTime.Now
-                            };
-                            _andonEventResponseRepository.Insert(newandonEventResponse);
-                        }
+                            Id = Guid.NewGuid(),
+                            AndonEventId = andOnEvent.Id,
+                            AndOnCategoryId = model.Category,
+                            AndOnIssueLevelId = model.IssueLevelId,
+                            ResponseAwaitingFromDateTime = DateTime.Now
+                        };
+                        _andonEventResponseRepository.Insert(newandonEventResponse);
 
                         // check if andoneventresponseflash record is available for this station
-                        var andonEventResponseFlashRecords = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId);
+                        var andonEventResponseFlash = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId).FirstOrDefault();
 
                         // update into AndonEventResponseflash.
-                        if (andonEventResponseFlashRecords.Any())
+                        if (andonEventResponseFlash != null)
                         {
-                            var andonEventResponseFlash = andonEventResponseFlashRecords.FirstOrDefault();
-                            andonEventResponseFlash.ShouldFlash = categoryChange;
+                            andonEventResponseFlash.ShouldFlash = true;
                             _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
                         }
                         else
                         {
-                            var andonEventResponseFlash = new AndonEventResponseFlash
+                            var newandonEventResponseFlash = new AndonEventResponseFlash
                             {
                                 Id = Guid.NewGuid(),
                                 AndonStationId = model.AndOnStationId,
-                                ShouldFlash = categoryChange
+                                ShouldFlash = true
                             };
-                            _andonEventResponseFlashRepository.Insert(andonEventResponseFlash);
+                            _andonEventResponseFlashRepository.Insert(newandonEventResponseFlash);
                         }
                     }
                 }

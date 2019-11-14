@@ -3363,8 +3363,8 @@ td.td-pdf-link {
 
 /* Flash class and keyframe animation */
 .flashit {
-    -webkit-animation: flash linear 1s infinite;
-    animation: flash linear 1s infinite;
+    -webkit-animation: flash linear .5s infinite;
+    animation: flash cubic-bezier(0.01, 0.01, 1, 0.4) 3s infinite;
 }
 
 @-webkit-keyframes flash {
@@ -3404,6 +3404,10 @@ td.td-pdf-link {
         font-size: 18px;
     }
 
+/*.grid-circle span {
+    color: #fff;
+    text-shadow: 2px 2px 2px #000;
+}*/
 .grid-footer .col-left,
 .grid-footer .col-right {
     width: 48%;

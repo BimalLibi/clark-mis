@@ -586,14 +586,14 @@ window.app.andonlocationmap = (function ($) {
                 }
             });
 
-            if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "") {
-                $(".category-list").each(function (i, v) {
-                    if ($(v).attr("data-name") == "prod") {
-                        $(v).addClass("selected");
-                        selectedCat = $(v).attr("data-id");
-                    }
-                });
-            }
+            //if ((selectedIssueName == "yellow" || selectedIssueName == "red") && selectedCatName == "") {
+            //    $(".category-list").each(function (i, v) {
+            //        if ($(v).attr("data-name") == "prod") {
+            //            $(v).addClass("selected");
+            //            selectedCat = $(v).attr("data-id");
+            //        }
+            //    });
+            //}
             var model = {
                 AndOnStationId: $("#SelectedStation").val(),
                 IssueLevelId: selectedIssue,
