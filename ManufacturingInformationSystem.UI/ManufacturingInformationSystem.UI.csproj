@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\ProductionStatusBoardController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
     <Compile Include="Controllers\QualityCheckResultController.cs" />
@@ -2444,6 +2445,7 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport2And3.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport4.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
+    <Content Include="Views\ProductionStatusBoard\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
