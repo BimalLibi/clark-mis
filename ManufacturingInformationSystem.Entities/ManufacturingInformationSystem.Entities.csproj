@@ -120,11 +120,13 @@
     <Compile Include="Model\AndonEventResponse.cs" />
     <Compile Include="Model\AndonEventResponseFlash.cs" />
     <Compile Include="Model\AndonIssueResponseType.cs" />
+    <Compile Include="Model\LineStopGoal.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetail.cs" />
     <Compile Include="Model\ProjectSheetQualityModule.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetailPickList.cs" />
     <Compile Include="Model\QAIssueImages.cs" />
     <Compile Include="Model\QualityCheckResult.cs" />
+    <Compile Include="Model\TaktTime.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestionRange.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestion.cs" />
     <Compile Include="Model\QAPicklist.cs" />

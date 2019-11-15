@@ -302,6 +302,10 @@
     <Compile Include="Migrations\201911070549364_AddedTablesForAndonEventResponseAndFlash.Designer.cs">
       <DependentUpon>201911070549364_AddedTablesForAndonEventResponseAndFlash.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201911151007362_AddedTablesTaktTimeAndLineStopGoal.cs" />
+    <Compile Include="Migrations\201911151007362_AddedTablesTaktTimeAndLineStopGoal.Designer.cs">
+      <DependentUpon>201911151007362_AddedTablesTaktTimeAndLineStopGoal.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -507,6 +511,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201911070549364_AddedTablesForAndonEventResponseAndFlash.resx">
       <DependentUpon>201911070549364_AddedTablesForAndonEventResponseAndFlash.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911151007362_AddedTablesTaktTimeAndLineStopGoal.resx">
+      <DependentUpon>201911151007362_AddedTablesTaktTimeAndLineStopGoal.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
