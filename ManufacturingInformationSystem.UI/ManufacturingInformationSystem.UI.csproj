@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\LineStopGoalController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
     <Compile Include="Controllers\QualityCheckResultController.cs" />
@@ -241,6 +242,7 @@
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
+    <Compile Include="Controllers\TaktTimeController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionManagementController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionSetManagementController.cs" />
@@ -1302,6 +1304,8 @@
     <Content Include="Scripts\App\QualityModuleWorkflow\QualityModule.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
+    <Content Include="Scripts\App\TaktTime\Create.js" />
+    <Content Include="Scripts\App\TaktTime\TaktTimeManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
@@ -2444,6 +2448,8 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport2And3.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport4.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
+    <Content Include="Views\TaktTime\Index.cshtml" />
+    <Content Include="Views\TaktTime\AddTaktTime.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2462,6 +2468,8 @@
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
     <Folder Include="Views\ExcelMigration\Master\" />
+    <Folder Include="Views\LineStopGoal\" />
+    <Folder Include="Views\ProductionStatusBoard\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

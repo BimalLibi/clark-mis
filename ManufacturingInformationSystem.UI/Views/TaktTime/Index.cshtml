@@ -1,0 +1,162 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.TaktTimeDTO
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Takt Time Management";
+    var _taktTimeId = ViewBag.Id;
+    var _month = (IEnumerable<SelectListItem>)ViewBag.Month;
+    var _year = (IEnumerable<SelectListItem>)ViewBag.Year;
+}
+
+@section modal{
+    <!-- Modal -->
+    <div id="addtaktTimeModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Takt Time</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @*<ul id="add-takt-time"></ul>*@
+                                <form id="AddTaktTime" data-parsley-validate="" novalidate="" class="form-horizontal">
+                                    <div class="well">
+                                        <div class="row">
+                                            <div class="col-xs-6 col-sm-6 col-md-6">
+                                                
+                                            </div>
+                                            <div class="col-xs-6 col-sm-6 col-md-6">
+                                                <h3 class="text-right">Add Mode</h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <label>Year<span class="text-danger">*</span></label>
+                                                        <div class="btn-group bootstrap-select form-control">
+                                                            @Html.DropDownListFor(q => q.Year, _year, "--Select Year--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Year" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <label>Month<span class="text-danger">*</span></label>
+                                                        <div class="btn-group bootstrap-select form-control">
+                                                            @Html.DropDownListFor(q => q.Month, _month, "--Select Month--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.HiddenFor(model => model.Id, new { @Value = _taktTimeId })
+                                                        <label for="Name">HV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        @Html.TextBoxFor(model => model.HVLineTarget, new { @class = "form-control", @placeholder = "HV Line Target (in minutes)", @id = "HVLineTarget" })
+                                                        @Html.ValidationMessageFor(q => q.HVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.HiddenFor(model => model.Id, new { @Value = _taktTimeId })
+                                                        <label for="Name">LV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        @Html.TextBoxFor(model => model.LVLineTarget, new { @class = "form-control", @placeholder = "LV Line Target (in minutes)", @id = "LVLineTarget" })
+                                                        @Html.ValidationMessageFor(q => q.LVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <button class="btn btn-primary btn-submit">Save</button>
+                                        <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary btnSubmitProjectInProductionModal" type="button">Submit</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="detailModal" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:60%;">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Station Scan Log</h4>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li><a href="/TaktTime">Takt Time Management</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+
+<div class="row">
+    <div class="col-md-12 flex-title">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createTaktTime add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add Takt Time
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="panel-body">
+                <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Month Year</th>
+                            <th>HV Target</th>
+                            <th>LV Target</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="taktTimeTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/TaktTime/TaktTimeManagement.js"></script>
+}

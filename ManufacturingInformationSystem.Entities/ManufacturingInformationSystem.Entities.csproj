@@ -95,6 +95,7 @@
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
+    <Compile Include="DTOModel\TaktTimeDTO.cs" />
     <Compile Include="DTOModel\TruckModelQuestionRangeDTO.cs" />
     <Compile Include="DTOModel\ProjectsInProductionDTO.cs" />
     <Compile Include="DTOModel\QAApplicationModuleDTO.cs" />
