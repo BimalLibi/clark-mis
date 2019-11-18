@@ -8,5 +8,6 @@ namespace Service.Pattern.Service.TaktTime
 {
     public interface ITaktTimeService
     {
+        IQueryable<ManufacturingInformationSystem.Entities.Model.TaktTime> GetAllTaktTime();
     }
 }

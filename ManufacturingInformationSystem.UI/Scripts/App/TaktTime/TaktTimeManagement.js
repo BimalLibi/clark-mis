@@ -7,6 +7,7 @@ if (!window.app) {
 window.app.TaktTimeManagement = (function ($) {
     var view = $('#table-list');
     var addtaktTimeModal = $('#addtaktTimeModal');
+    var edittaktTimeModal = $('#edittaktTimeModal');
 
     var onDocumentReady = function () {
         initEvent();
@@ -14,7 +15,8 @@ window.app.TaktTimeManagement = (function ($) {
     },
         initEvent = function () {
             $(document).on('click', '.createTaktTime', fnShowAddTaktTime);
-            $(document).on('click', '.btnTaktTimeEdit', fnEdit);
+            $(document).on('click', '.editTaktTime', fnShowEditTaktTime);
+            //$(document).on('click', '.btnTaktTimeEdit', fnEdit);
             $(document).on('click', '.btnDelete', fnConfirmDelete);
             $(document).on('click', '#warning-box .btn-Ok', function (e) {
                 e.preventDefault();
@@ -65,7 +67,7 @@ window.app.TaktTimeManagement = (function ($) {
                 $(this).data('param', "");
                 $(this).data('operation', '');
             });
-            $(document).on('click', '.btnEdit', fnEdit);
+            //$(document).on('click', '.btnEdit', fnEdit);
 
             $(document).on('click', '.btnBack', function () {
                 window.location.href = "/TaktTime";
@@ -85,6 +87,10 @@ window.app.TaktTimeManagement = (function ($) {
             $(document).on('click', '.createTaktTime', function (e) {
                 e.preventDefault();
                 fnShowAddTaktTime("ADD-TAKT-TIME");
+            });
+            $(document).on('click', '.editTaktTime', function (e) {
+                e.preventDefault();
+                fnShowEditTaktTime("EDIT-TAKT-TIME");
             });
         },
         initValidation = function (frmDialog) {
@@ -144,7 +150,7 @@ window.app.TaktTimeManagement = (function ($) {
                         "bSearchable": false,
                         "mRender": function (data, type, full) {
                             var button = '';
-                            button += '<button class="btn btn-primary no-border btnStationEdit" data-Id="' + data
+                            button += '<button class="btn btn-primary no-border editTaktTime" data-Id="' + data
                                 + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
                             button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
                                 + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
@@ -191,18 +197,25 @@ window.app.TaktTimeManagement = (function ($) {
             //window.location.href = url;
         },
         fnShowAddTaktTime = function (operation) {
-            var html = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
+            //var html = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
             $("#add-takt-time").html('');
             //$("#add-takt-time").append(html);
 
             addtaktTimeModal.modal({ backdrop: 'static' });
         },
-        fnEdit = function (e) {
-            e.preventDefault();
-            var id = $(this).attr('data-Id');
-            var url = "/TaktTime/Edit/" + id;
-            window.location.href = url;
+        fnShowEditTaktTime = function (operation) {
+            //var html = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
+            $("#add-takt-time").html('');
+            //$("#add-takt-time").append(html);
+
+            edittaktTimeModal.modal({ backdrop: 'static' });
         },
+        //fnEdit = function (e) {
+        //    e.preventDefault();
+        //    var id = $(this).attr('data-Id');
+        //    var url = "/TaktTime/Edit/" + id;
+        //    window.location.href = url;
+        //},
         fnConfirmDelete = function (e) {
             e.preventDefault();
             var id = $(this).attr("data-Id");

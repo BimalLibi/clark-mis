@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.Models;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.Models;
 using Service.Pattern.Service.TaktTime;
 using System;
 using System.Collections.Generic;
@@ -57,60 +58,57 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         public JsonResult GetAllTaktTime(jQueryDataTableParamModel param)
         {
-            //var question = this._taktTimeService.GetAllTaktTime()
-            //    .Where(c => c.TruckFamilyQualityModuleQuestionSetId == taktTimeId);
-
-            //IQueryable<object> filteredStation;
-            //if (!string.IsNullOrEmpty(param.sSearch))
-            //{
-            //    filteredStation = question.Where(c => c.Question.ToLower().Contains(param.sSearch.ToLower()));
-            //}
-            //else
-            //{
-            //    filteredStation = question;
-
-            //}
-
-            //var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
-
-            //Expression<Func<object, int>> orderingFunction = (c =>
-            //    sortColumnIndex == 1 ? c.SequenceNumber : c.SequenceNumber
-            //    );
-
-            //var sortDirection = Request["sSortDir_0"];
-
-            //if (sortDirection == "asc")
-            //{
-            //    filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
-            //}
-            //else
-            //{
-            //    filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
-            //}
-
-            ////var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
-
-            //var result = filteredStation.Select(c => new
-            //{
-            //    Id = c.Id,
-            //    Question = c.Question,
-            //    HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
-            //    IsActive = c.IsActive,
-            //    Sequence = c.SequenceNumber
-
-            //});
-            var result = new List<object>()
+            var taktTime = this._taktTimeService.GetAllTaktTime();
+            IQueryable<ManufacturingInformationSystem.Entities.Model.TaktTime> filteredStation;
+            if (!string.IsNullOrEmpty(param.sSearch))
             {
-                new { Id = 1, MonthYear = DateTime.Now.ToString("MMMM yyyy"), HVTarget = 1, LVTarget = 2 },
-                new { Id = 1, MonthYear = DateTime.Now.ToString("MMMM yyyy"), HVTarget = 1, LVTarget = 2 },
-                new { Id = 1, MonthYear = DateTime.Now.ToString("MMMM yyyy"), HVTarget = 1, LVTarget = 2 },
-                new { Id = 1, MonthYear = DateTime.Now.ToString("MMMM yyyy"), HVTarget = 1, LVTarget = 2 },
-                new { Id = 1, MonthYear = DateTime.Now.ToString("MMMM yyyy"), HVTarget = 1, LVTarget = 2 }
-            };
+                filteredStation = taktTime.Where(c => c.AndOnLocation.Name.ToLower().Contains(param.sSearch.ToLower()));
+            }
+            else
+            {
+                filteredStation = taktTime;
+
+            }
+
+            var sortColumnIndex = Convert.ToInt32(Request["iSortCol_0"]);
+
+            Expression<Func<ManufacturingInformationSystem.Entities.Model.TaktTime, DateTime>> orderingFunction = (c =>
+                sortColumnIndex == 1 ? c.TaktTimeDate : c.TaktTimeDate
+                );
+
+            var sortDirection = Request["sSortDir_0"];
+
+            if (sortDirection == "asc")
+            {
+                filteredStation = filteredStation.OrderBy(orderingFunction).AsQueryable();
+            }
+            else
+            {
+                filteredStation = filteredStation.OrderByDescending(orderingFunction).AsQueryable();
+            }
+
+            var groupedResult = (from f in filteredStation.ToList()
+                        group f by f.TaktTimeDate);
+            List<TaktTimeListDTO> result = new List<TaktTimeListDTO>();
+            foreach (var g in groupedResult)
+            {
+                var res = new TaktTimeListDTO
+                {
+                    MonthYear = g.FirstOrDefault().TaktTimeDate.ToString("MMMM yyyy")
+                };
+                var HVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "hv").FirstOrDefault();
+                res.HVTaktTimeId = HVTargetRow==null? Guid.Empty: HVTargetRow.Id;
+                res.HVTarget = HVTargetRow == null ? 0 : HVTargetRow.Target;
+
+                var LVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "lv").FirstOrDefault();
+                res.LVTaktTimeId = LVTargetRow == null ? Guid.Empty : LVTargetRow.Id;
+                res.LVTarget = LVTargetRow == null ? 0 : LVTargetRow.Target;
+                result.Add(res);
+            }
+          
             return Json(new
             {
                 param.sEcho,
-                //iTotalRecords = station.Count(),
                 iTotalDisplayRecords = result.Count(),
                 aaData = result.ToList(),
             }, JsonRequestBehavior.AllowGet);
