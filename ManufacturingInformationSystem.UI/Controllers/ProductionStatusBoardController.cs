@@ -13,11 +13,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (line != "hvline" && line != "lvline")
             {
-                ViewBag.Message = "Invalid Request";
+                ViewBag.Message = "Invalid Request.";
                 return View();
             }
             else
             {
+                ViewBag.Line = line;
+                ViewBag.TodayDate = DateTime.Today.ToString("MMMM dd, yyyy");
                 return View();
             }
         }
