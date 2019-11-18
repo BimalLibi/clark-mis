@@ -1,22 +1,223 @@
-﻿using Repository.Pattern.Repositories;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
+using Repository.Pattern.UnitOfWork;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core.Objects;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Service.Pattern.Service.TaktTime
 {
-    public class TaktTimeService:ITaktTimeService
+    public class TaktTimeService : ITaktTimeService
     {
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly ITaktTimeRepository _taktTimeRepository;
-        public TaktTimeService(ITaktTimeRepository taktTimeRepository)
+        private readonly IAndOnLocationRepository _andonLocationRepository;
+
+        public TaktTimeService(
+            IUnitOfWorkAsync unitOfWork,
+            IAuthenticationHelper authenticationHelper,
+            ITaktTimeRepository taktTimeRepository,
+            IAndOnLocationRepository andonLocationRepository
+            )
         {
+            this._authenticationHelper = authenticationHelper;
+            this._unitOfWork = unitOfWork;
             _taktTimeRepository = taktTimeRepository;
+            _andonLocationRepository = andonLocationRepository;
         }
         public IQueryable<ManufacturingInformationSystem.Entities.Model.TaktTime> GetAllTaktTime()
         {
             return _taktTimeRepository.TableAsNoTracking;
+        }
+        public ValidationDTO Create(TaktTimeCreateDTO entity, bool continueWithAnotherOperation = false)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+                var validateData = new TaktTimeEditDTO
+                {
+                    HVLineTarget = entity.HVLineTarget,
+                    LVLineTarget = entity.LVLineTarget,
+                    Month = entity.Month,
+                    Year = entity.Year
+                };
+                result = ValidateTaktTime(validateData);
+                ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeHV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
+                ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeLV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
+
+                if (result.Output)
+                {
+                    var loggedInUser = _authenticationHelper.LoggedInUserID;
+                    var andonLocation = _andonLocationRepository.TableAsNoTracking;
+                    //For HV Line 
+                    taktTimeHV.Id = Guid.NewGuid();
+                    taktTimeHV.CreatedBy = loggedInUser;
+                    taktTimeHV.CreatedDate = DateTime.Now;
+                    taktTimeHV.ModifiedDate = DateTime.Now;
+                    taktTimeHV.ModifiedBy = loggedInUser;
+                    taktTimeHV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
+                    taktTimeHV.Target = entity.HVLineTarget;
+                    taktTimeHV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "hv").FirstOrDefault().Id;
+
+                    _taktTimeRepository.Insert(taktTimeHV);
+
+                    //For LV Line 
+                    taktTimeLV.Id = Guid.NewGuid();
+                    taktTimeLV.CreatedBy = loggedInUser;
+                    taktTimeLV.CreatedDate = DateTime.Now;
+                    taktTimeLV.ModifiedDate = DateTime.Now;
+                    taktTimeLV.ModifiedBy = loggedInUser;
+                    taktTimeLV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
+                    taktTimeLV.Target = entity.LVLineTarget;
+                    taktTimeLV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "lv").FirstOrDefault().Id;
+
+                    _taktTimeRepository.Insert(taktTimeLV);
+
+                    //result.Output = _unitOfWork.Commit();
+
+                    if (!continueWithAnotherOperation)
+                    {
+                        this._unitOfWork.Commit();
+                    }
+
+                    result.Output = true;
+                    result.AdditionalMessage = "Create Mode";
+                    result.Message = "Takt Time Successfully Created.";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+        private ValidationDTO ValidateTaktTime(TaktTimeEditDTO entity)
+        {
+            var res = new ValidationDTO();
+            if (entity.Year == 0)
+            {
+                res.Output = false;
+                res.Message = "Year field is required";
+                return res;
+            }
+            else if (entity.Month == 0)
+            {
+                res.Output = false;
+                res.Message = "Month field is required";
+                return res;
+            }
+            else if (entity.HVLineTarget == 0)
+            {
+                res.Output = false;
+                res.Message = "HV Line Target field is required";
+                return res;
+            }
+            else if (entity.LVLineTarget == 0)
+            {
+                res.Output = false;
+                res.Message = "LV Line Target field is required";
+                return res;
+            }
+
+            //Check the duplicate condition..
+            var taktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
+            var getData = _taktTimeRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.TaktTimeDate) == EntityFunctions.TruncateTime(taktTimeDate)).ToList();
+            if (getData.Any())
+            {
+                if (!getData.Exists(x => x.Id == entity.HVLineTaktTimeId) || !getData.Exists(x => x.Id == entity.LVLineTaktTimeId))
+                {
+                    res.Output = false;
+                    res.Message = "Duplicate TaktTime";
+                    return res;
+                }
+            }
+            //if (getData.Any())
+            //{
+            //    res.Output = false;
+            //    res.Message = "Duplicate TaktTime";
+            //    return res;
+            //}
+
+            res.Output = true;
+            return res;
+        }
+        public ManufacturingInformationSystem.Entities.Model.TaktTime GetById(Guid id)
+        {
+            return _taktTimeRepository.TableAsNoTracking.Where(x => x.Id == id).FirstOrDefault();
+        }
+
+        public ValidationDTO Edit(TaktTimeEditDTO entity)
+        {
+            var result = new ValidationDTO();
+
+            try
+            {
+                if (entity.HVLineTaktTimeId == Guid.Empty)
+                {
+                    result.Output = false;
+                    result.Message = "Invalid Request.";
+                }
+                if (entity.LVLineTaktTimeId == Guid.Empty)
+                {
+                    result.Output = false;
+                    result.Message = "Invalid Request.";
+                }
+                
+                var getData = _taktTimeRepository.GetAllQueryable();
+                var taktTimeHV = getData.Where(x => x.Id == entity.HVLineTaktTimeId).FirstOrDefault();
+                var taktTimeLV = getData.Where(x => x.Id == entity.LVLineTaktTimeId).FirstOrDefault();
+                if (taktTimeHV == null || taktTimeLV == null)
+                {
+                    result.Output = false;
+                    result.Message = "Invalid Request.";
+                }
+                result = ValidateTaktTime(entity);
+                //ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeHV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
+                //ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeLV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
+
+                if (result.Output)
+                {
+                    var loggedInUser = _authenticationHelper.LoggedInUserID;
+                    var andonLocation = _andonLocationRepository.TableAsNoTracking;
+                    //For HV Line 
+                    taktTimeHV.ModifiedDate = DateTime.Now;
+                    taktTimeHV.ModifiedBy = loggedInUser;
+                    taktTimeHV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
+                    taktTimeHV.Target = entity.HVLineTarget;
+
+                    _taktTimeRepository.Update(taktTimeHV);
+
+                    //For LV Line 
+                    taktTimeLV.ModifiedDate = DateTime.Now;
+                    taktTimeLV.ModifiedBy = loggedInUser;
+                    taktTimeLV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
+                    taktTimeLV.Target = entity.LVLineTarget;
+
+                    _taktTimeRepository.Update(taktTimeLV);
+
+                    this._unitOfWork.Commit();
+                    result.Output = true;
+                    result.AdditionalMessage = "Edit Mode";
+                    result.Message = "Takt Time Successfully Updated.";
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
         }
 
     }

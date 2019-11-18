@@ -15,7 +15,7 @@ window.app.TaktTimeManagement = (function ($) {
     },
         initEvent = function () {
             $(document).on('click', '.createTaktTime', fnShowAddTaktTime);
-            $(document).on('click', '.editTaktTime', fnShowEditTaktTime);
+            //$(document).on('click', '.editTaktTime', fnShowEditTaktTime);
             //$(document).on('click', '.btnTaktTimeEdit', fnEdit);
             $(document).on('click', '.btnDelete', fnConfirmDelete);
             $(document).on('click', '#warning-box .btn-Ok', function (e) {
@@ -34,7 +34,8 @@ window.app.TaktTimeManagement = (function ($) {
         },
         initUI = function () {
             refreshGrid();
-            $(document).on('click', '.btn-submit', fnSave);
+            $(document).on('click', '.btn-addSubmit', fnAddSave);
+            $(document).on('click', '.btn-editSubmit', fnEditSave);
             $(document).on('click', '.btnCancel', function (e) {
                 resetElements();
             });
@@ -90,7 +91,10 @@ window.app.TaktTimeManagement = (function ($) {
             });
             $(document).on('click', '.editTaktTime', function (e) {
                 e.preventDefault();
-                fnShowEditTaktTime("EDIT-TAKT-TIME");
+                var hvId = $(this).attr('data-Id');
+                var lvId = $(this).attr('data-lvId');
+                //var lvId = $(this).attr('data-lvId');
+                fnShowEditTaktTime("EDIT-TAKT-TIME", hvId, lvId);
             });
         },
         initValidation = function (frmDialog) {
@@ -116,6 +120,7 @@ window.app.TaktTimeManagement = (function ($) {
                 //"responsive": true,
                 "scrollX": true,
                 "bServerSide": true,
+                "bFilter": false,
                 "sAjaxSource": "/TaktTime/GetAllTaktTime",
                 "pagingType": "simple_numbers",
                 "aoColumnDefs": [
@@ -144,14 +149,14 @@ window.app.TaktTimeManagement = (function ($) {
                         "aTargets": [3]
                     },
                     {
-                        "mData": 'Id',
+                        "mData": 'HVTaktTimeId',
                         "aTargets": [4],
                         "bSortable": false,
                         "bSearchable": false,
                         "mRender": function (data, type, full) {
                             var button = '';
                             button += '<button class="btn btn-primary no-border editTaktTime" data-Id="' + data
-                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                                + '" data-lvId="' + full.LVTaktTimeId +'" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
                             button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
                                 + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
 
@@ -203,19 +208,36 @@ window.app.TaktTimeManagement = (function ($) {
 
             addtaktTimeModal.modal({ backdrop: 'static' });
         },
-        fnShowEditTaktTime = function (operation) {
-            //var html = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
-            $("#add-takt-time").html('');
-            //$("#add-takt-time").append(html);
+        fnShowEditTaktTime = function (operation,hvId,lvId) {
+            //var html = '<input type="hidden" id="HV-id" value="' + hvId + '">' + '<input type="hidden" id="HV-id" value="' + lvId + '">';
+            //$("#edit-takt-time").html('');
+            //$("#edit-takt-time").append(html);
 
-            edittaktTimeModal.modal({ backdrop: 'static' });
+            //edittaktTimeModal.modal({ backdrop: 'static' });
+            loadEditTaktTime(hvId, lvId);
         },
-        //fnEdit = function (e) {
-        //    e.preventDefault();
-        //    var id = $(this).attr('data-Id');
-        //    var url = "/TaktTime/Edit/" + id;
-        //    window.location.href = url;
-        //},
+        loadEditTaktTime = function (hvId, lvId) {
+            var url = "/TaktTime/Edit?hvLineAndonLocationId=" + hvId + "&lvLineAndonLocationId=" + lvId;
+            $.ajax({
+                url: url
+            }).done(function (response) {
+                $('#edittaktTimeModal').html(response);
+                $.validator.unobtrusive.parse("#EditTaktTime");
+                edittaktTimeModal.modal({ backdrop: 'static' });
+                //views = $('#tableForAllModel');
+                //if ($('#tableForAllModel').length != 0) {
+                //    refreshRangeGrid(questionId, $('#tableForAllModel').attr('data-rangetype'));
+                //}
+
+                //initEvent();
+                //$('#QuestionType').trigger('change');
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                //notification(message, error);
+                errorBox(message);
+                return false;
+            });
+        },
         fnConfirmDelete = function (e) {
             e.preventDefault();
             var id = $(this).attr("data-Id");
@@ -247,69 +269,41 @@ window.app.TaktTimeManagement = (function ($) {
             });
 
         },
-        fnSave = function (e) {
+        fnSaveAddTaktTime = function (formValue) {
+            var defer = $.Deferred();
+
+            $.ajax({
+                url: '/TaktTime/CreateTaktTime',
+                type: 'POST',
+                data: formValue
+            }).done(function (response) {
+                defer.resolve(response);
+            }).fail(function (err) {
+                defer.reject(err);
+            });
+
+            return defer.promise();
+        },
+        fnAddSave = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
-
-            var questionIds = [];
-           
-
-            var form = $("#CreateQuestionForm");
+            var form = $("#AddTaktTime");
             if (!form.valid()) {
                 var msg = "Please fill all the required fields.";
                 errorBox(msg);
                 return;
             }
-            var isActive = $('#active').prop('checked');
-            $('#QuestionIsActive').val(isActive);
-
-            var questionType = $("#QuestionType").val();
-
-            if (questionType === INPUT_VALUE_WITH_RANGE) {
-                var isRangePerModelActive = $('#isRangePerModelactive').prop('checked');
-                $('#IsRangePerModel').val(isRangePerModelActive);
-            } else {
-                $('#IsRangePerModel').val('');
-            }
-
-            var truckFamilyName = $('.truck-family-name').text();
-
-            $.when(fnSaveQuestion(form.serialize()))
+            $.when(fnSaveAddTaktTime(form.serialize()))
                 .done(function (response) {
                     if (response.success) {
-                        if (response.mode === "Create Mode" && response.questionIsActive) {
-                            questionIds.push({
-                                QuestionId: response.id
-                            });
-                            $.when(fnGetProjectsInProduction(questionIds, truckFamilyName))
-                                .done(function (response) {
-                                    message = response.message;
-                                    if (response.success) {
-                                        if (response.data.length) {
-                                            fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION", questionIds[0].QuestionId);
-                                        }
-                                    } else {
-                                        if (message.toLowerCase().indexOf("error") !== -1) {
-                                            errorBox(message);
-                                        } else {
-                                            $('#loadingDiv').hide();
-                                            warningBox(message);
-                                        }
-                                    }
-                                }).fail(function (err) {
-                                    var message = "Error occurred. Query cannot be processed.";
-                                    errorBox(message);
-                                    return false;
-                                });
-                        }
-
                         successBox(response.message);
                     } else {
-                        if (message.toLowerCase().indexOf("error") !== -1) {
-                            errorBox(message);
+                        if (response.message.toLowerCase().indexOf("error") !== -1) {
+                            $('#loadingDiv').hide();
+                            errorBox(response.message);
                         } else {
                             $('#loadingDiv').hide();
-                            warningBox(message);
+                            warningBox(response.message);
                         }
                     }
                  }).fail(function (err) {
@@ -317,33 +311,52 @@ window.app.TaktTimeManagement = (function ($) {
                     errorBox(message);
                     return false;
                 });
-            //$.when(fnGetProjectsInProduction([], truckFamilyName))
-            //    .done(function (response) {
-            //        message = response.message;
-            //        if (response) {
-            //            if (response.success) {
-            //                if (response.data.length === 0) {
-            //                    fnSaveNewQuestion({
-            //                        model: fnGetFormModel(form),
-            //                        ProjectSheetIds: []
-            //                    });
-            //                } else {
-            //                    fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION");
-            //                }
-            //            } else {
-            //                if (message.toLowerCase().indexOf("error") !== -1) {
-            //                    errorBox(message);
-            //                } else {
-            //                    $('#loadingDiv').hide();
-            //                    warningBox(message);
-            //                }
-            //            }
-            //        }
-            //    }).fail(function (err) {
-            //        var message = "Error occurred. Query cannot be processed.";
-            //        errorBox(message);
-            //        return false;
-            //    });
+            
+        },
+        fnSaveEditTaktTime = function (formValue) {
+            var defer = $.Deferred();
+
+            $.ajax({
+                url: '/TaktTime/UpdateTaktTime',
+                type: 'POST',
+                data: formValue
+            }).done(function (response) {
+                defer.resolve(response);
+            }).fail(function (err) {
+                defer.reject(err);
+            });
+
+            return defer.promise();
+        },
+        fnEditSave = function (e) {
+            e.preventDefault();
+            jQuery.ajaxSettings.traditional = false;
+
+            var form = $("#EditTaktTime");
+            if (!form.valid()) {
+                var msg = "Please fill all the required fields.";
+                errorBox(msg);
+                return;
+            }
+            $.when(fnSaveEditTaktTime(form.serialize()))
+                .done(function (response) {
+                    if (response.success) {
+                        successBox(response.message);
+                    } else {
+                        if (response.message.toLowerCase().indexOf("error") !== -1) {
+                            $('#loadingDiv').hide();
+                            errorBox(response.message);
+                        } else {
+                            $('#loadingDiv').hide();
+                            warningBox(response.message);
+                        }
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+
         },
         startReorder = function (e) {
             e.preventDefault();

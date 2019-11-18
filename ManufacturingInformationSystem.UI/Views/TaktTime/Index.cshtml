@@ -40,6 +40,8 @@
                                                         <label>Year<span class="text-danger">*</span></label>
                                                         <div class="btn-group bootstrap-select form-control">
                                                             @Html.DropDownListFor(q => q.Year, _year, "--Select Year--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Year" })
+                                                            @Html.ValidationMessageFor(q => q.Year, "", htmlAttributes: new { @class = "text-danger" })
+
                                                         </div>
                                                     </div>
                                                 </div>
@@ -49,7 +51,13 @@
                                                     <div class="col-md-12">
                                                         <label>Month<span class="text-danger">*</span></label>
                                                         <div class="btn-group bootstrap-select form-control">
-                                                            @Html.DropDownListFor(q => q.Month, _month, "--Select Month--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
+                                                            @Html.DropDownList("Month",
+                                                               EnumHelper.GetSelectList(typeof(ManufacturingInformationSystem.Entities.Enum.MonthEnum)),
+                                                               "--Select Month--",
+                                                               new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
+                                                            @Html.ValidationMessageFor(q => q.Month, "", htmlAttributes: new { @class = "text-danger" })
+
+                                                            @*@Html.DropDownListFor(q => q.Month, _month, "--Select Month--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })*@
                                                         </div>
                                                     </div>
                                                 </div>
@@ -80,7 +88,7 @@
 
                                         </div>
 
-                                        <button class="btn btn-primary btn-submit">Save</button>
+                                        <button class="btn btn-primary btn-addSubmit">Save</button>
                                         <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
                                             Cancel
                                         </button>
@@ -91,102 +99,16 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
+                @*<div class="modal-footer">
                     <button class="btn btn-primary btnSubmitProjectInProductionModal" type="button">Submit</button>
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                </div>
+                </div>*@
             </div>
         </div>
     </div>
     <!-- Edit Takt Time Modal -->
     <div id="edittaktTimeModal" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-
-            <!-- Modal content-->
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Takt Time</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                @*<ul id="add-takt-time"></ul>*@
-                                <form id="AddTaktTime" data-parsley-validate="" novalidate="" class="form-horizontal">
-                                    <div class="well">
-                                        <div class="row">
-                                            <div class="col-xs-6 col-sm-6 col-md-6">
-
-                                            </div>
-                                            <div class="col-xs-6 col-sm-6 col-md-6">
-                                                <h3 class="text-right">Edit Mode</h3>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-xs-12 col-sm-6">
-                                                <div class="form-group">
-                                                    <div class="col-md-12">
-                                                        <label>Year<span class="text-danger">*</span></label>
-                                                        <div class="btn-group bootstrap-select form-control">
-                                                            @Html.DropDownListFor(q => q.Year, _year, "--Select Year--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Year" })
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-xs-12 col-sm-6">
-                                                <div class="form-group">
-                                                    <div class="col-md-12">
-                                                        <label>Month<span class="text-danger">*</span></label>
-                                                        <div class="btn-group bootstrap-select form-control">
-                                                            @Html.DropDownListFor(q => q.Month, _month, "--Select Month--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-xs-12 col-sm-6">
-                                                <div class="form-group">
-                                                    <div class="col-md-12">
-                                                        @Html.HiddenFor(model => model.Id, new { @Value = _taktTimeId })
-                                                        <label for="Name">HV Line Target (in minutes)<span class="text-danger">*</span></label>
-                                                        @Html.TextBoxFor(model => model.HVLineTarget, new { @class = "form-control", @placeholder = "HV Line Target (in minutes)", @id = "HVLineTarget" })
-                                                        @Html.ValidationMessageFor(q => q.HVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-xs-12 col-sm-6">
-                                                <div class="form-group">
-                                                    <div class="col-md-12">
-                                                        @Html.HiddenFor(model => model.Id, new { @Value = _taktTimeId })
-                                                        <label for="Name">LV Line Target (in minutes)<span class="text-danger">*</span></label>
-                                                        @Html.TextBoxFor(model => model.LVLineTarget, new { @class = "form-control", @placeholder = "LV Line Target (in minutes)", @id = "LVLineTarget" })
-                                                        @Html.ValidationMessageFor(q => q.LVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-
-                                        <button class="btn btn-primary btn-submit">Save</button>
-                                        <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
-                                            Cancel
-                                        </button>
-                                    </div>
-                                </form>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary btnSubmitProjectInProductionModal" type="button">Submit</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                </div>
-            </div>
-        </div>
+        
     </div>
 
 
