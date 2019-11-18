@@ -221,6 +221,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
     <Compile Include="Controllers\LineStopGoalController.cs" />
+    <Compile Include="Controllers\ProductionStatusBoardController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
     <Compile Include="Controllers\QualityCheckResultController.cs" />
@@ -1271,6 +1272,7 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
     <Content Include="Scripts\App\QAPickListType\Create.js" />
     <Content Include="Scripts\App\QAPickListType\QAPickListType.js" />
     <Content Include="Scripts\App\QualityModuleReport\QualityModuleReport4.js" />
@@ -2448,6 +2450,7 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport2And3.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport4.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
+    <Content Include="Views\ProductionStatusBoard\Index.cshtml" />
     <Content Include="Views\TaktTime\Index.cshtml" />
     <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
