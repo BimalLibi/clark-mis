@@ -1272,6 +1272,7 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\LineStopGoal\LineStopGoalManagement.js" />
     <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
     <Content Include="Scripts\App\QAPickListType\Create.js" />
     <Content Include="Scripts\App\QAPickListType\QAPickListType.js" />
@@ -2452,7 +2453,10 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
     <Content Include="Views\ProductionStatusBoard\Index.cshtml" />
     <Content Include="Views\TaktTime\Index.cshtml" />
-    <Content Include="Views\TaktTime\AddTaktTime.cshtml" />
+    <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
+    <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
+    <Content Include="Views\LineStopGoal\Index.cshtml" />
+    <Content Include="Views\LineStopGoal\_editLineStopGoal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
@@ -2471,8 +2475,6 @@
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
     <Folder Include="Views\ExcelMigration\Master\" />
-    <Folder Include="Views\LineStopGoal\" />
-    <Folder Include="Views\ProductionStatusBoard\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

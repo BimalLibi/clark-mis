@@ -1,0 +1,135 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.LineStopGoalDTO
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Line Stop Goal Management";
+    //var _taktTimeId = ViewBag.Id;
+    //var _month = (IEnumerable<SelectListItem>)ViewBag.Month;
+    //var _year = (IEnumerable<SelectListItem>)ViewBag.Year;
+}
+
+@section modal{
+    <!-- Add Line Stop Goal Modal -->
+    <div id="addlineStopGoalModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Line Stop Goal</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <form id="AddLineStopGoal" data-parsley-validate="" novalidate="" class="form-horizontal">
+                                    <div class="well">
+                                        <div class="row">
+                                            <div class="col-xs-6 col-sm-6 col-md-6">
+
+                                            </div>
+                                            <div class="col-xs-6 col-sm-6 col-md-6">
+                                                <h3 class="text-right">Add Mode</h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <label>Date<span class="text-danger">*</span></label>
+                                                        <div class="btn-group bootstrap-select form-control">
+                                                            @Html.TextBoxFor(q => q.TaktTimeDate, new { @class = "form-control datepicker", @placeholder = "Date", @id = "TaktTimeDate" })
+                                                            @Html.ValidationMessageFor(q => q.TaktTimeDate, "", htmlAttributes: new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <label for="Name">HV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        @Html.TextBoxFor(model => model.HVLineTarget, new { @class = "form-control", @placeholder = "HV Line Target (in minutes)", @id = "HVLineTarget" })
+                                                        @Html.ValidationMessageFor(q => q.HVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-12 col-sm-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        <label for="Name">LV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        @Html.TextBoxFor(model => model.LVLineTarget, new { @class = "form-control", @placeholder = "LV Line Target (in minutes)", @id = "LVLineTarget" })
+                                                        @Html.ValidationMessageFor(q => q.LVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <button class="btn btn-primary btn-addSubmit">Save</button>
+                                        <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="modal-footer">
+                        <button class="btn btn-primary btnSubmitProjectInProductionModal" type="button">Submit</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+    <!-- Edit Line Stop Goal Modal -->
+    <div id="editlineStopGoalModal" class="modal fade" role="dialog">
+
+    </div>
+}
+@section breadCrumb{
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+
+<div class="row">
+    <div class="col-md-12 flex-title">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <ul class="panel-controls">
+                    <li>
+                        <div class="col-sm-6 add-btn-container">
+                            <a class="btn btn-success createlineStopGoal add-btn" href="#" title="Add New">
+                                <i class="fa fa-plus"></i> Add Line Stop Goal
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="panel-body">
+                <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Date</th>
+                            <th>HV Target</th>
+                            <th>LV Target</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lineStopGoalTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Scripts/App/LineStopGoal/LineStopGoalManagement.js"></script>
+}

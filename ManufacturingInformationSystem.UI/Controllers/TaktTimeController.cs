@@ -1,8 +1,10 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Enum;
 using ManufacturingInformationSystem.UI.Models;
 using Service.Pattern.Service.TaktTime;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web;
@@ -23,38 +25,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Index()
         {
             ViewBag.Title = "";
-            var monthList = new List<object>
+            var taktTimeYear = Convert.ToInt32(ConfigurationManager.AppSettings["TaktTimeYear"]);
+            var yearList = new List<object>();
+            for (int i = DateTime.Today.Year; i <= taktTimeYear; i++)
             {
-                new {value=1,text=1},
-                new {value=2,text=2},
-                new {value=3,text=3},
-                new {value=4,text=4},
-                new {value=5,text=5},
-                new {value=6,text=6},
-                new {value=7,text=7},
-                new {value=8,text=8},
-                new {value=9,text=9},
-                new {value=10,text=10},
-                new {value=11,text=11},
-                new {value=12,text=12}
-            };
-            var yearList = new List<object>
-            {
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019},
-                new {value=2019,text=2019}
-            };
+                var year = new { value = i, text = i };
+                yearList.Add(year);
+            }
+
+            var monthList = new List<MonthEnum>();
             ViewBag.Month = new SelectList(monthList, "value", "text");
             ViewBag.Year = new SelectList(yearList, "value", "text");
             return View();
         }
+
         [HttpGet]
         public JsonResult GetAllTaktTime(jQueryDataTableParamModel param)
         {
@@ -62,7 +46,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IQueryable<ManufacturingInformationSystem.Entities.Model.TaktTime> filteredStation;
             if (!string.IsNullOrEmpty(param.sSearch))
             {
-                filteredStation = taktTime.Where(c => c.AndOnLocation.Name.ToLower().Contains(param.sSearch.ToLower()));
+                filteredStation = taktTime.Where(c => c.Target.ToString().Contains(param.sSearch.ToLower())//|| 
+                //c.TaktTimeDate.ToString("MMMM yyyy").ToLower().Contains(param.sSearch.ToLower())
+                );
             }
             else
             {
@@ -88,7 +74,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             var groupedResult = (from f in filteredStation.ToList()
-                        group f by f.TaktTimeDate);
+                                 group f by f.TaktTimeDate);
             List<TaktTimeListDTO> result = new List<TaktTimeListDTO>();
             foreach (var g in groupedResult)
             {
@@ -97,7 +83,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     MonthYear = g.FirstOrDefault().TaktTimeDate.ToString("MMMM yyyy")
                 };
                 var HVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "hv").FirstOrDefault();
-                res.HVTaktTimeId = HVTargetRow==null? Guid.Empty: HVTargetRow.Id;
+                res.HVTaktTimeId = HVTargetRow == null ? Guid.Empty : HVTargetRow.Id;
                 res.HVTarget = HVTargetRow == null ? 0 : HVTargetRow.Target;
 
                 var LVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "lv").FirstOrDefault();
@@ -105,19 +91,94 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 res.LVTarget = LVTargetRow == null ? 0 : LVTargetRow.Target;
                 result.Add(res);
             }
-          
+
             return Json(new
             {
                 param.sEcho,
                 iTotalDisplayRecords = result.Count(),
-                aaData = result.ToList(),
+                aaData = result.ToList().OrderByDescending(x=>x.MonthYear),
             }, JsonRequestBehavior.AllowGet);
         }
-        [HttpGet]
-        public ActionResult Create(Guid id)
+
+        [HttpPost]
+        public JsonResult CreateTaktTime(TaktTimeCreateDTO model)
         {
-            return View();
+            var result = new ValidationDTO();
+            try
+            {
+                result = _taktTimeService.Create(model);
+                return Json(new
+                {
+                    success = result.Output,
+                    message = result.Message,
+                    mode = result.AdditionalMessage,
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
+        [HttpPost]
+        public JsonResult UpdateTaktTime(TaktTimeEditDTO model)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                result = _taktTimeService.Edit(model);
+                return Json(new
+                {
+                    success = result.Output,
+                    message = result.Message,
+                    mode = result.AdditionalMessage,
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpGet]
+        public ActionResult Edit(Guid hvLineAndonLocationId, Guid lvLineAndonLocationId)
+        {
+            var hvLinequery = this._taktTimeService.GetById(hvLineAndonLocationId);
+            var lvLinequery = this._taktTimeService.GetById(lvLineAndonLocationId);
+            var result = new TaktTimeEditDTO
+            {
+                HVLineTaktTimeId = hvLinequery.Id,
+                LVLineTaktTimeId = lvLinequery.Id,
+                HVLineTarget = hvLinequery.Target,
+                LVLineTarget = lvLinequery.Target,
+                Month = (MonthEnum)hvLinequery.TaktTimeDate.Month,
+                Year = hvLinequery.TaktTimeDate.Year
+            };
+            var taktTimeYear = Convert.ToInt32(ConfigurationManager.AppSettings["TaktTimeYear"]);
+            var yearList = new List<object>();
+            for (int i = DateTime.Today.Year; i <= taktTimeYear; i++)
+            {
+                var year = new { value = i, text = i };
+                yearList.Add(year);
+            }
+
+            var monthList = new List<MonthEnum>();
+            ViewBag.Month = new SelectList(monthList, "value", "text");
+            ViewBag.Year = new SelectList(yearList, "value", "text");
+            return View("_editTaktTime", result);
+        }
+
+        public JsonResult Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
+        {
+            try
+            {
+                var result = this._taktTimeService.Delete(hvTaktTimeid, lvTaktTimeid);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

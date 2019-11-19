@@ -92,10 +92,16 @@
     <Compile Include="DTOModel\AndOnStationBulbDTO.cs" />
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
+    <Compile Include="DTOModel\LineStopGoalCreateDTO.cs" />
+    <Compile Include="DTOModel\LineStopGoalDTO.cs" />
+    <Compile Include="DTOModel\LineStopGoalEditDTO.cs" />
+    <Compile Include="DTOModel\LineStopGoalListDTO.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
+    <Compile Include="DTOModel\TaktTimeCreateDTO.cs" />
     <Compile Include="DTOModel\TaktTimeDTO.cs" />
+    <Compile Include="DTOModel\TaktTimeEditDTO.cs" />
     <Compile Include="DTOModel\TaktTimeListDTO.cs" />
     <Compile Include="DTOModel\TruckModelQuestionRangeDTO.cs" />
     <Compile Include="DTOModel\ProjectsInProductionDTO.cs" />
@@ -118,6 +124,7 @@
     <Compile Include="DTOModel\UserNotificationMatrixDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
+    <Compile Include="Enum\MonthEnum.cs" />
     <Compile Include="Enum\SoundAlertLevelEnum.cs" />
     <Compile Include="Model\AndonEventResponse.cs" />
     <Compile Include="Model\AndonEventResponseFlash.cs" />
