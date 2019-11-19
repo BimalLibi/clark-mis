@@ -168,5 +168,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_editTaktTime", result);
         }
 
+        //[CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
+        {
+            try
+            {
+                var result = this._taktTimeService.Delete(hvTaktTimeid, lvTaktTimeid);
+                return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

@@ -5,6 +5,7 @@ using Repository.Pattern.UnitOfWork;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core.Objects;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -171,7 +172,7 @@ namespace Service.Pattern.Service.TaktTime
                     result.Output = false;
                     result.Message = "Invalid Request.";
                 }
-                
+
                 var getData = _taktTimeRepository.GetAllQueryable();
                 var taktTimeHV = getData.Where(x => x.Id == entity.HVLineTaktTimeId).FirstOrDefault();
                 var taktTimeLV = getData.Where(x => x.Id == entity.LVLineTaktTimeId).FirstOrDefault();
@@ -217,6 +218,40 @@ namespace Service.Pattern.Service.TaktTime
                 result.Output = false;
                 result.Message = ex.Message;
                 return result;
+            }
+        }
+
+        public ValidationDTO Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
+        {
+            var ok = new ValidationDTO();
+            try
+            {
+                var hvTaktTime = this._taktTimeRepository.Find(hvTaktTimeid);
+                var lvTaktTime = this._taktTimeRepository.Find(lvTaktTimeid);
+
+                if (hvTaktTime != null)
+                {
+                    this._taktTimeRepository.Delete(hvTaktTimeid);
+                }
+                if (lvTaktTime != null)
+                {
+                    this._taktTimeRepository.Delete(lvTaktTimeid);
+                }
+                ok.Output = _unitOfWork.Commit();
+                ok.Message = "Takt Time deleted successfully.";
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                ok.Output = false;
+                ok.Message = "Cannot delete this Takt Time because of dependencies.";
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                ok.Output = false;
+                ok.Message = ex.Message;
+                return ok;
             }
         }
 

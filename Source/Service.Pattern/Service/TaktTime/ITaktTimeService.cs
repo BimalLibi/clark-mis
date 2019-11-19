@@ -13,6 +13,7 @@ namespace Service.Pattern.Service.TaktTime
         ValidationDTO Create(TaktTimeCreateDTO entity, bool continueWithAnotherOperation = false);
         ValidationDTO Edit(TaktTimeEditDTO entity);
         ManufacturingInformationSystem.Entities.Model.TaktTime GetById(Guid id);
+        ValidationDTO Delete(Guid hvTaktTimeid, Guid lvTaktTimeid);
 
 
     }

@@ -24,7 +24,7 @@ window.app.TaktTimeManagement = (function ($) {
                 var obj = $(this).data('param');
                 var params = JSON.parse(obj)
 
-                fnDelete(params.id);
+                fnDelete(params);
                 $(this).data('param', "");
             });
             $("#success-box").find(".mb-control-close").on('click', function (e) {
@@ -48,8 +48,9 @@ window.app.TaktTimeManagement = (function ($) {
 
             $(document).on('click', '.btnDelete', function (e) {
                 e.preventDefault();
-                var id = $(this).attr("data-Id");
-                var param = { id: id };
+                var hv_id = $(this).attr("data-Id");
+                var lv_id = $(this).attr("data-lvId");
+                var param = { hvTaktTimeid: hv_id, lvTaktTimeid: lv_id };
                 var message = '<p>Are you sure you want to delete this Takt Time?</p>';
                 warningBox(message, param, 'DELETE-TAKT-TIME');
             });
@@ -61,7 +62,7 @@ window.app.TaktTimeManagement = (function ($) {
                 var params = JSON.parse(obj)
                 var operation = $(this).data("operation");
                 if (operation == "DELETE-TAKT-TIME") {
-                    fnDelete(params.id);
+                    fnDelete(params);
                 } else if (operation == "ADD-TAKT-TIME") {
                     fnCreateTaktTime(params);
                 }
@@ -158,7 +159,7 @@ window.app.TaktTimeManagement = (function ($) {
                             button += '<button class="btn btn-primary no-border editTaktTime" data-Id="' + data
                                 + '" data-lvId="' + full.LVTaktTimeId +'" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
                             button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                                + '" data-lvId="' + full.LVTaktTimeId +'" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
 
                             //button += '<button class="btn btn-primary no-border btnBarcode" data-Id="' + full.Barcode
                             //            + '" title="Barcode"><i class="fa fa-barcode"></i>&nbsp Barcode</button> ';
@@ -240,16 +241,17 @@ window.app.TaktTimeManagement = (function ($) {
         },
         fnConfirmDelete = function (e) {
             e.preventDefault();
-            var id = $(this).attr("data-Id");
-            var param = { id: id };
+            var hv_id = $(this).attr("data-Id");
+            var lv_id = $(this).attr("data-lvId");
+            var param = { hvTaktTimeid: hv_id, lvTaktTimeid: lv_id };
             var message = '<p>Are you sure you want to delete this Takt Time?</p>';
             warningBox(message, param);
         },
-        fnDelete = function (id) {
+        fnDelete = function (param) {
             var url = '/TaktTime/Delete';
             $.ajax({
                 type: 'POST',
-                url: '/TaktTime/Delete?Id=' + id,
+                url: '/TaktTime/Delete?hvTaktTimeid=' + param.hvTaktTimeid + '&lvTaktTimeid=' + param.lvTaktTimeid,
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
