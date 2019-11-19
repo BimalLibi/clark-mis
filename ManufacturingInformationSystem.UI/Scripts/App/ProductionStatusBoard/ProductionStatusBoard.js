@@ -20,18 +20,26 @@ window.app.ProductionStatusBoard = (function ($) {
         getLineOperationControlData = function () {
             $.when(getTodayGoal(line), getMonthGoal(line), getTaktTime(line), getLineStop(line))
                 .done(function (d1, d2, d3, d4) {
-                    $("#todayGoal").html(d1[0].Data.Goal);
-                    $("#todayRunRate").html(d1[0].Data.RunRate);
-                    $("#todayActual").html(d1[0].Data.Actual);
-                    $("#thisMonthGoal").html(d2[0].Data.Goal);
-                    $("#thisMonthRunRate").html(d2[0].Data.RunRate);
-                    $("#thisMonthActual").html(d2[0].Data.MTDActual);
-                    $("#taktTimeMthTarget").html(d3[0].Data.MthTarget);
-                    $("#taktTimeYesterday").html(d3[0].Data.Yesterday);
-                    $("#taktTimeAveMTD").html(d3[0].Data.AveMTD);
-                    $("#lineStopDailyGoal").html(d4[0].Data.DailyGoal);
-                    $("#lineStopYesterday").html(d4[0].Data.Yesterday);
-                    $("#lineStopAveMTD").html(d4[0].Data.AveMTD);
+                    var app = new Vue({
+                        el: '#app',
+                        data: {
+                            message: 'Hello Vue!',
+                            lineOperationControlData: {
+                                todayGoal: d1[0].Data.Goal,
+                                todayRunRate: d1[0].Data.RunRate,
+                                todayActual: d1[0].Data.Actual,
+                                thisMonthGoal: d2[0].Data.Goal,
+                                thisMonthRunRate: d2[0].Data.RunRate,
+                                thisMonthActual: d2[0].Data.MTDActual,
+                                taktTimeMthTarget: d3[0].Data.MthTarget,
+                                taktTimeYesterday: d3[0].Data.Yesterday,
+                                taktTimeAveMTD: d3[0].Data.AveMTD,
+                                lineStopDailyGoal: d4[0].Data.DailyGoal,
+                                lineStopYesterday: d4[0].Data.Yesterday,
+                                lineStopAveMTD: d4[0].Data.AveMTD
+                            }
+                        }
+                    });
                 });
         },
         getTodayGoal = function (line) {
