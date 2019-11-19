@@ -38,6 +38,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.Year = new SelectList(yearList, "value", "text");
             return View();
         }
+
         [HttpGet]
         public JsonResult GetAllTaktTime(jQueryDataTableParamModel param)
         {
@@ -100,7 +101,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        //[CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult CreateTaktTime(TaktTimeCreateDTO model)
         {
             var result = new ValidationDTO();
@@ -119,8 +119,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
+
         [HttpPost]
-        //[CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult UpdateTaktTime(TaktTimeEditDTO model)
         {
             var result = new ValidationDTO();
@@ -168,7 +168,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_editTaktTime", result);
         }
 
-        //[CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
         {
             try
