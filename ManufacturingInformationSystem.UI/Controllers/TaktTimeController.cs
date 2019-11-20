@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Enum;
+using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
 using Service.Pattern.Service;
 using System;
@@ -15,11 +16,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class TaktTimeController : Controller
     {
         private readonly ITaktTimeService _taktTimeService;
+        private ProductionStatusBoardNotification _productionStatusBoardNotification;
         public TaktTimeController(
             ITaktTimeService taktTimeService
             )
         {
             _taktTimeService = taktTimeService;
+            this._productionStatusBoardNotification = ProductionStatusBoardNotification.Instance;
         }
 
         public ActionResult Index()
@@ -107,6 +110,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 result = _taktTimeService.Create(model);
+                if (result.Output)
+                {
+                    _productionStatusBoardNotification.SyncronizeData(true);
+                }
                 return Json(new
                 {
                     success = result.Output,
@@ -127,6 +134,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 result = _taktTimeService.Edit(model);
+                if (result.Output)
+                {
+                    _productionStatusBoardNotification.SyncronizeData(true);
+                }
                 return Json(new
                 {
                     success = result.Output,

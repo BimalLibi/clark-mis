@@ -103,25 +103,40 @@ window.app.ProductionStatusBoard = (function ($) {
         getLineOperationControlData = function () {
             $.when(getTodayGoal(line), getMonthGoal(line), getTaktTime(line), getLineStop(line))
                 .done(function (d1, d2, d3, d4) {
+                    console.log(d3[0].Data);
                     var app = new Vue({
                         el: '#app',
                         data: {
-                            message: 'Hello Vue!',
-                            lineOperationControlData: {
-                                todayGoal: d1[0].Data.Goal,
-                                todayRunRate: d1[0].Data.RunRate,
-                                todayActual: d1[0].Data.Actual,
-                                thisMonthGoal: d2[0].Data.Goal,
-                                thisMonthRunRate: d2[0].Data.RunRate,
-                                thisMonthActual: d2[0].Data.MTDActual,
-                                taktTimeMthTarget: d3[0].Data.MthTarget,
-                                taktTimeYesterday: d3[0].Data.Yesterday,
-                                taktTimeAveMTD: d3[0].Data.AveMTD,
-                                lineStopDailyGoal: d4[0].Data.DailyGoal,
-                                lineStopYesterday: d4[0].Data.Yesterday,
-                                lineStopAveMTD: d4[0].Data.AveMTD
+                            todayGoal: d1[0].Data.Goal,
+                            todayRunRate: d1[0].Data.RunRate,
+                            todayActual: d1[0].Data.Actual,
+                            thisMonthGoal: d2[0].Data.Goal,
+                            thisMonthRunRate: d2[0].Data.RunRate,
+                            thisMonthActual: d2[0].Data.MTDActual,
+                            taktTimeMthTarget: d3[0].Data.MthTarget,
+                            taktTimeYesterday: d3[0].Data.Yesterday,
+                            taktTimeAveMTD: d3[0].Data.AveMTD,
+                            lineStopDailyGoal: d4[0].Data.DailyGoal,
+                            lineStopYesterday: d4[0].Data.Yesterday,
+                            lineStopAveMTD: d4[0].Data.AveMTD
+
+                            //lineOperationControlData: {
+                            //}
+                        },
+                        watch: {
+                            taktTimeMthTarget: function (val) {
+                                console.log("watch new value: ", val);
+                                //this.lineOperationControlData = val;
+                            },
+                            taktTimeYesterday: function (val) {
+                                console.log("watch new value: ", val);
+                                //this.lineOperationControlData = val;
+                            },
+                            taktTimeAveMTD: function (val) {
+                                console.log("watch new value: ", val);
+                                //this.lineOperationControlData = val;
                             }
-                        }
+                        } 
                     });
                 });
         },
