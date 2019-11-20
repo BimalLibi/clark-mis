@@ -263,6 +263,8 @@
     <Compile Include="HubCollection\AndOnNotificationHub.cs" />
     <Compile Include="HubCollection\MessageNotificationHub.cs" />
     <Compile Include="HubCollection\NotificationModel.cs" />
+    <Compile Include="HubCollection\ProductionStatusBoardNotification.cs" />
+    <Compile Include="HubCollection\ProductionStatusBoardNotificationHub.cs" />
     <Compile Include="HubCollection\Startup.cs" />
     <Compile Include="HubCollection\Stock.cs" />
     <Compile Include="HubCollection\StockTicker.cs" />

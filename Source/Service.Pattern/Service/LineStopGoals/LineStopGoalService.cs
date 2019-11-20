@@ -11,7 +11,7 @@ using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
 using Repository.Pattern.UnitOfWork;
 
-namespace Service.Pattern.Service.LineStopGoals
+namespace Service.Pattern.Service
 {
     public class LineStopGoalService : ILineStopGoalService
     {

@@ -1,7 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Enum;
 using ManufacturingInformationSystem.UI.Models;
-using Service.Pattern.Service.TaktTime;
+using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

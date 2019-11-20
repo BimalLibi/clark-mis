@@ -1,7 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.Models;
-using Service.Pattern.Service.LineStopGoals;
+using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;

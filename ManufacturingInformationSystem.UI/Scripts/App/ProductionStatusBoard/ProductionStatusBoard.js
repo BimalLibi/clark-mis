@@ -7,6 +7,89 @@ if (!window.app) {
 
 window.app.ProductionStatusBoard = (function ($) {
     var line = $("#Line").val();
+    var ticker = $.connection.productionStatusBoardNotification;
+    $.extend(ticker.client, {
+        SyncronizeData: function (refreshData) {
+            console.log("here:", refreshData);
+            try {
+                initUI();
+            }
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SyncronizeData", JSON.stringify({ data: refreshData }));
+            }
+        }
+    });
+
+    $.connection.hub.logging = true;
+    $.connection.hub.start();
+
+    var setIntervalHub = 0;
+    var tryingToReconnect = false;
+
+    $.connection.hub.reconnecting(function () {
+        tryingToReconnect = true;
+        localStorage.setItem("connection-status", "reconnecting");
+    });
+
+    $.connection.hub.reconnected(function () {
+        tryingToReconnect = false;
+
+        //initUI();
+        location.reload();
+        var browserName = getBrowserName();
+        LogBroadCast(localStorage.getItem("connection-status"), "ProductionStatusBoard", JSON.stringify({ machineName: machineName, browserName: browserName }));
+    });
+
+    $.connection.hub.disconnected(function () {
+        localStorage.setItem("connection-status", "disconnected");
+        if (tryingToReconnect) {
+            //notifyUserOfDisconnect(); // Your function to notify user.
+            console.log("disconnected ProductionStatusBoard");
+            setTimeout(function () {
+                reconnect();
+            }, 10000);
+        }
+    });
+
+    function reconnect() {
+        // Start the connection
+        $.connection.hub.logging = true;
+        $.connection.hub.start()
+            .then(function () {
+                location.reload();
+                //initUI();
+            });
+
+    }
+    function getBrowserName() {
+        if ((navigator.userAgent.indexOf("Opera") || navigator.userAgent.indexOf('OPR')) != -1) {
+            return "Opera";
+        }
+        else if (navigator.userAgent.indexOf("Chrome") != -1) {
+            return "Chrome";
+        }
+        else if (navigator.userAgent.indexOf("Safari") != -1) {
+            return "Safari";
+        }
+        else if (navigator.userAgent.indexOf("Firefox") != -1) {
+            return "Firefox";
+        }
+        else if ((navigator.userAgent.indexOf("MSIE") != -1) || (!!document.documentMode == true)) //IF IE > 10
+        {
+            return 'IE';
+        }
+        else {
+            return 'unknown';
+        }
+    }
+
+    function LogBroadCast(from, type, projectNumber) {
+        $.ajax({
+            type: "POST",
+            url: "/LogBroadCast/AddLog",
+            data: { from: from, type: type, project: projectNumber }
+        });
+    }
 
     var onDocumentReady = function () {
         initUI();

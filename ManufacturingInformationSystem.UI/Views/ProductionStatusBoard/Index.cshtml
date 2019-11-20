@@ -6,140 +6,150 @@
 {
     var line = (string)ViewBag.Line;
     @Html.Hidden("Line", line)
-<div id="app">
-    <div class="row">
-        <div class="col-md-4">
-            @if (line == "hvline")
-            {
-                <h3>HV LINE</h3>
-            }
-            else
-            {
-                <h3>LV LINE</h3>
-            }
+    <div id="app">
+        <div class="row">
+            <div class="col-md-4">
+                @if (line == "hvline")
+                {
+                    <h3>HV LINE</h3>
+                }
+                else
+                {
+                    <h3>LV LINE</h3>
+                }
+            </div>
+            <div class="col-md-4">
+                <h3>Line Operation Control</h3>
+            </div>
+            <div class="col-md-4">
+                <h3>@ViewBag.TodayDate</h3>
+            </div>
         </div>
-        <div class="col-md-4">
-            <h3>Line Operation Control</h3>
-        </div>
-        <div class="col-md-4">
-            <h3>@ViewBag.TodayDate</h3>
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col-md-6">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>Today</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Goal</td>
-                        <td><span v-cloak>{{ lineOperationControlData.todayGoal }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Run Rate</td>
-                        <td><span v-cloak>{{ lineOperationControlData.todayRunRate }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Actual</td>
-                        <td><span v-cloak>{{ lineOperationControlData.todayActual }}</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Today</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Goal</td>
+                            <td><span v-cloak>{{ lineOperationControlData.todayGoal }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Run Rate</td>
+                            <td><span v-cloak>{{ lineOperationControlData.todayRunRate }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Actual</td>
+                            <td><span v-cloak>{{ lineOperationControlData.todayActual }}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>This Month</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Goal</td>
+                            <td><span v-cloak>{{ lineOperationControlData.thisMonthGoal }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Run Rate</td>
+                            <td><span v-cloak>{{ lineOperationControlData.thisMonthRunRate }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>MTD Actual</td>
+                            <td><span v-cloak>{{ lineOperationControlData.thisMonthActual }}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <div class="col-md-6">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>This Month</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Goal</td>
-                        <td><span v-cloak>{{ lineOperationControlData.thisMonthGoal }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Run Rate</td>
-                        <td><span v-cloak>{{ lineOperationControlData.thisMonthRunRate }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>MTD Actual</td>
-                        <td><span v-cloak>{{ lineOperationControlData.thisMonthActual }}</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <br />
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Takt Time</h3>
+            </div>
+            <div class="col-md-6">
+                <h3>Line Stop</h3>
+            </div>
         </div>
-    </div>
-    <br />
-    <div class="row">
-        <div class="col-md-6">
-            <h3>Takt Time</h3>
-        </div>
-        <div class="col-md-6">
-            <h3>Line Stop</h3>
-        </div>
-    </div>
 
-    <div class="row">
-        <div class="col-md-6">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>Today</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Mth Target</td>
-                        <td><span v-cloak>{{ lineOperationControlData.taktTimeMthTarget }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Yesterday</td>
-                        <td><span v-cloak>{{ lineOperationControlData.taktTimeYesterday }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Ave MTD</td>
-                        <td><span v-cloak>{{ lineOperationControlData.taktTimeAveMTD }}</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="col-md-6">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>This Month</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Daily Goal</td>
-                        <td><span v-cloak>{{ lineOperationControlData.lineStopDailyGoal }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Yesterday</td>
-                        <td><span v-cloak>{{ lineOperationControlData.lineStopYesterday }}</span></td>
-                    </tr>
-                    <tr>
-                        <td>Ave MTD</td>
-                        <td><span v-cloak>{{ lineOperationControlData.lineStopAveMTD }}</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Today</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mth Target</td>
+                            <td><span v-cloak>{{ lineOperationControlData.taktTimeMthTarget }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Yesterday</td>
+                            <td><span v-cloak>{{ lineOperationControlData.taktTimeYesterday }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ave MTD</td>
+                            <td><span v-cloak>{{ lineOperationControlData.taktTimeAveMTD }}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>This Month</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Daily Goal</td>
+                            <td><span v-cloak>{{ lineOperationControlData.lineStopDailyGoal }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Yesterday</td>
+                            <td><span v-cloak>{{ lineOperationControlData.lineStopYesterday }}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ave MTD</td>
+                            <td><span v-cloak>{{ lineOperationControlData.lineStopAveMTD }}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
     @section scripts{
-        <script src="~/Scripts/App/ProductionStatusBoard/ProductionStatusBoard.js"></script>
         <script src="~/Scripts/vue.min.js"></script>
+        <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
+        <script src="~/signalr/hubs"></script>
+        <script>
+            var machineName = '';//'@string.Join(",",Dns.GetHostEntry(Dns.GetHostName()).AddressList.Where(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork))';
+            $.getJSON("http://jsonip.com/?callback=?", function (data) {
+
+            }).then(function (resp) {
+                machineName = resp.ip;
+            });
+        </script>
+        <script src="~/Scripts/App/ProductionStatusBoard/ProductionStatusBoard.js"></script>
     }
 }
 else

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Service.Pattern.Service.LineStopGoals
+namespace Service.Pattern.Service
 {
     public interface ILineStopGoalService
     {
