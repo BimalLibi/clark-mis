@@ -10,7 +10,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public Guid HVLineStopGoalId { get; set; }
         public Guid LVLineStopGoalId { get; set; }
-        public DateTime TaktTimeDate { get; set; }
+        public string TaktTimeDate { get; set; }
         public int HVLineTarget { get; set; }
         public int LVLineTarget { get; set; }
     }

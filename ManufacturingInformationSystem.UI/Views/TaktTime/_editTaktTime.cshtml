@@ -1,7 +1,9 @@
 ﻿@model ManufacturingInformationSystem.Entities.DTOModel.TaktTimeEditDTO
+@using ManufacturingInformationSystem.Entities.DTOModel
 @{
     Layout = null;
-    var _year = (IEnumerable<SelectListItem>)ViewBag.Year;
+    var _year = ViewBag.Year;
+    var test = Model.Year;
 }
 <div class="modal-dialog">
 
@@ -35,7 +37,7 @@
                                             <div class="col-md-12">
                                                 <label>Year<span class="text-danger">*</span></label>
                                                 <div class="btn-group bootstrap-select form-control">
-                                                    @Html.DropDownListFor(q => q.Year, _year, "--Select Year--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Year" })
+                                                    @Html.DropDownListFor(x => Model.Year, new SelectList(Model.Years, "Value", "Text"), htmlAttributes: new { @class = "form-control", id = "Year" })
                                                     @Html.ValidationMessageFor(q => q.Year, "", htmlAttributes: new { @class = "text-danger" })
                                                 </div>
                                             </div>
@@ -46,7 +48,7 @@
                                             <div class="col-md-12">
                                                 <label>Month<span class="text-danger">*</span></label>
                                                 <div class="btn-group bootstrap-select form-control">
-                                                    @Html.DropDownList("Month",
+                                                    @Html.DropDownListFor(q=>q.Month,
                                                           EnumHelper.GetSelectList(typeof(ManufacturingInformationSystem.Entities.Enum.MonthEnum)),
                                                           "--Select Month--",
                                                           new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })

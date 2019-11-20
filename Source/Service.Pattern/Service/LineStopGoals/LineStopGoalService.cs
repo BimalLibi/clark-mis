@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.Entity.Core.Objects;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Infrastructure.Core;
@@ -42,7 +39,7 @@ namespace Service.Pattern.Service
                 {
                     HVLineTarget = entity.HVLineTarget,
                     LVLineTarget = entity.LVLineTarget,
-                    TaktTimeDate = entity.TaktTimeDate
+                    TaktTimeDate = entity.TaktTimeDate.ToString("MM/dd/yyyy")
                 };
                 result = ValidateLineStopGoal(validateData);
                 LineStopGoal lineStopGoalHV = new LineStopGoal();
@@ -85,7 +82,7 @@ namespace Service.Pattern.Service
 
                     result.Output = true;
                     result.AdditionalMessage = "Create Mode";
-                    result.Message = "Takt Time Successfully Created.";
+                    result.Message = "Line Stop Goal Successfully Created.";
                 }
 
                 return result;
@@ -98,21 +95,21 @@ namespace Service.Pattern.Service
             }
         }
 
-        public ValidationDTO Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
+        public ValidationDTO Delete(Guid hvLineStopGoalId, Guid lvLineStopGoalId)
         {
             var ok = new ValidationDTO();
             try
             {
-                var hvTaktTime = this._lineStopGoalRepository.Find(hvTaktTimeid);
-                var lvTaktTime = this._lineStopGoalRepository.Find(lvTaktTimeid);
+                var hvLineStopGoal = this._lineStopGoalRepository.Find(hvLineStopGoalId);
+                var lvLineStopGoal = this._lineStopGoalRepository.Find(lvLineStopGoalId);
 
-                if (hvTaktTime != null)
+                if (hvLineStopGoal != null)
                 {
-                    this._lineStopGoalRepository.Delete(hvTaktTimeid);
+                    this._lineStopGoalRepository.Delete(hvLineStopGoalId);
                 }
-                if (lvTaktTime != null)
+                if (lvLineStopGoal != null)
                 {
-                    this._lineStopGoalRepository.Delete(lvTaktTimeid);
+                    this._lineStopGoalRepository.Delete(lvLineStopGoalId);
                 }
                 ok.Output = _unitOfWork.Commit();
                 ok.Message = "Line Stop Goal deleted successfully.";
@@ -166,7 +163,7 @@ namespace Service.Pattern.Service
                     //For HV Line 
                     lineStopGoalHV.ModifiedDate = DateTime.Now;
                     lineStopGoalHV.ModifiedBy = loggedInUser;
-                    lineStopGoalHV.TaktTimeDate = entity.TaktTimeDate;
+                    lineStopGoalHV.TaktTimeDate = Convert.ToDateTime(entity.TaktTimeDate);
                     lineStopGoalHV.Target = entity.HVLineTarget;
 
                     _lineStopGoalRepository.Update(lineStopGoalHV);
@@ -174,7 +171,7 @@ namespace Service.Pattern.Service
                     //For LV Line 
                     lineStopGoalLV.ModifiedDate = DateTime.Now;
                     lineStopGoalLV.ModifiedBy = loggedInUser;
-                    lineStopGoalLV.TaktTimeDate = entity.TaktTimeDate;
+                    lineStopGoalLV.TaktTimeDate = Convert.ToDateTime(entity.TaktTimeDate);
                     lineStopGoalLV.Target = entity.LVLineTarget;
 
                     _lineStopGoalRepository.Update(lineStopGoalLV);
@@ -204,6 +201,7 @@ namespace Service.Pattern.Service
         {
             return _lineStopGoalRepository.TableAsNoTracking.Where(x => x.Id == id).FirstOrDefault();
         }
+
         private ValidationDTO ValidateLineStopGoal(LineStopGoalEditDTO entity)
         {
             var res = new ValidationDTO();
@@ -225,15 +223,15 @@ namespace Service.Pattern.Service
                 res.Message = "LV Line Target field is required";
                 return res;
             }
-
+            var date = Convert.ToDateTime(entity.TaktTimeDate);
             //Check the duplicate condition..
-            var getData = _lineStopGoalRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.TaktTimeDate) == EntityFunctions.TruncateTime(entity.TaktTimeDate)).ToList();
+            var getData = _lineStopGoalRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.TaktTimeDate) == EntityFunctions.TruncateTime(date)).ToList();
             if (getData.Any())
             {
                 if (!getData.Exists(x => x.Id == entity.HVLineStopGoalId) || !getData.Exists(x => x.Id == entity.LVLineStopGoalId))
                 {
                     res.Output = false;
-                    res.Message = "Duplicate TaktTime";
+                    res.Message = "Duplicate Line Stop Goal";
                     return res;
                 }
             }
