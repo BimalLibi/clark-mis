@@ -1,9 +1,10 @@
 ﻿@model ManufacturingInformationSystem.Entities.DTOModel.TaktTimeEditDTO
-@using ManufacturingInformationSystem.Entities.DTOModel
+@using ManufacturingInformationSystem.Entities.Enum;
 @{
     Layout = null;
     var _year = ViewBag.Year;
     var test = Model.Year;
+    var selectedMonth = (int)Model.Month;
 }
 <div class="modal-dialog">
 
@@ -17,7 +18,6 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="form-group">
-                        @*<ul id="add-takt-time"></ul>*@
                         <form id="EditTaktTime" data-parsley-validate="" novalidate="" class="form-horizontal">
                             @Html.HiddenFor(model => model.HVLineTaktTimeId)
                             @Html.HiddenFor(model => model.LVLineTaktTimeId)
@@ -37,7 +37,16 @@
                                             <div class="col-md-12">
                                                 <label>Year<span class="text-danger">*</span></label>
                                                 <div class="btn-group bootstrap-select form-control">
-                                                    @Html.DropDownListFor(x => Model.Year, new SelectList(Model.Years, "Value", "Text"), htmlAttributes: new { @class = "form-control", id = "Year" })
+                                                    <select class="form-control" id="Year" name="Year">
+                                                        <option>--Select Year--</option>
+                                                        @foreach (SelectListItem option in Model.Years)
+                                                        {
+                                                            <option value="@option.Value" @(option.Value == Model.Year.ToString() ? "selected='selected'" : "")>
+                                                                @option.Text
+                                                            </option>
+
+                                                        }
+                                                    </select>
                                                     @Html.ValidationMessageFor(q => q.Year, "", htmlAttributes: new { @class = "text-danger" })
                                                 </div>
                                             </div>
@@ -48,10 +57,16 @@
                                             <div class="col-md-12">
                                                 <label>Month<span class="text-danger">*</span></label>
                                                 <div class="btn-group bootstrap-select form-control">
-                                                    @Html.DropDownListFor(q=>q.Month,
-                                                          EnumHelper.GetSelectList(typeof(ManufacturingInformationSystem.Entities.Enum.MonthEnum)),
-                                                          "--Select Month--",
-                                                          new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
+                                                    <select class="form-control" id="Month" name="Month">
+                                                        <option>--Select Months--</option>
+                                                        @foreach (SelectListItem option in EnumHelper.GetSelectList(typeof(MonthEnum)))
+                                                        {
+                                                            <option value="@option.Value" @(option.Value == selectedMonth.ToString() ? "selected='selected'" : "")>
+                                                                @option.Text
+                                                            </option>
+
+                                                        }
+                                                    </select>
                                                     @Html.ValidationMessageFor(q => q.Month, "", htmlAttributes: new { @class = "text-danger" })
                                                 </div>
                                             </div>

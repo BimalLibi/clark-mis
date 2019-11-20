@@ -182,9 +182,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var monthList = new List<MonthEnum>();
             ViewBag.Month = new SelectList(monthList, "value", "text");
-            //ViewBag.Year = new SelectList(yearList, "Value", "Text", yearList.Where(y=> y.Value== result.Year).FirstOrDefault());
-            ViewBag.Year = new SelectList(yearList, "Value", "Text", result.Year);
-
             return View("_editTaktTime", result);
         }
 
