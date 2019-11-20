@@ -79,7 +79,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 var res = new LineStopGoalListDTO
                 {
-                    TaktTimeDate = g.FirstOrDefault().TaktTimeDate
+                    TaktTimeDate = g.FirstOrDefault().TaktTimeDate.ToString("dd MMMM, yyyy")
                 };
                 var HVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "hv").FirstOrDefault();
                 res.HVLineStopGoalId = HVTargetRow == null ? Guid.Empty : HVTargetRow.Id;
@@ -150,7 +150,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 LVLineStopGoalId = lvLinequery.Id,
                 HVLineTarget = hvLinequery.Target,
                 LVLineTarget = lvLinequery.Target,
-                TaktTimeDate = hvLinequery.TaktTimeDate
+                TaktTimeDate = hvLinequery.TaktTimeDate.ToString("MM/dd/yyyy")
             };
             //var taktTimeYear = Convert.ToInt32(ConfigurationManager.AppSettings["TaktTimeYear"]);
             //var yearList = new List<object>();
@@ -166,11 +166,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_editLineStopGoal", result);
         }
 
-        public JsonResult Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
+        public JsonResult Delete(Guid hvLineStopGoalId, Guid lvLineStopGoalId)
         {
             try
             {
-                var result = this._lineStopGoalService.Delete(hvTaktTimeid, lvTaktTimeid);
+                var result = this._lineStopGoalService.Delete(hvLineStopGoalId, lvLineStopGoalId);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

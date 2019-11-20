@@ -96,7 +96,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 param.sEcho,
                 iTotalDisplayRecords = result.Count(),
-                aaData = result.ToList().OrderByDescending(x=>x.MonthYear),
+                aaData = result.ToList().OrderByDescending(x => x.MonthYear),
             }, JsonRequestBehavior.AllowGet);
         }
 
@@ -145,6 +145,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var hvLinequery = this._taktTimeService.GetById(hvLineAndonLocationId);
             var lvLinequery = this._taktTimeService.GetById(lvLineAndonLocationId);
+            var taktTimeYear = Convert.ToInt32(ConfigurationManager.AppSettings["TaktTimeYear"]);
+            var yearList = new List<SelectListItem>();
+            for (int i = DateTime.Today.Year; i <= taktTimeYear; i++)
+            {
+                var year = new SelectListItem
+                {
+                    Value = i.ToString(),
+                    Text = i.ToString(),
+                    Selected = (i == hvLinequery.TaktTimeDate.Year) ? true : false
+                };
+                yearList.Add(year);
+            }
+
             var result = new TaktTimeEditDTO
             {
                 HVLineTaktTimeId = hvLinequery.Id,
@@ -152,19 +165,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 HVLineTarget = hvLinequery.Target,
                 LVLineTarget = lvLinequery.Target,
                 Month = (MonthEnum)hvLinequery.TaktTimeDate.Month,
-                Year = hvLinequery.TaktTimeDate.Year
+                Year = hvLinequery.TaktTimeDate.Year,
+                Years = yearList
             };
-            var taktTimeYear = Convert.ToInt32(ConfigurationManager.AppSettings["TaktTimeYear"]);
-            var yearList = new List<object>();
-            for (int i = DateTime.Today.Year; i <= taktTimeYear; i++)
-            {
-                var year = new { value = i, text = i };
-                yearList.Add(year);
-            }
 
             var monthList = new List<MonthEnum>();
             ViewBag.Month = new SelectList(monthList, "value", "text");
-            ViewBag.Year = new SelectList(yearList, "value", "text");
+            //ViewBag.Year = new SelectList(yearList, "Value", "Text", yearList.Where(y=> y.Value== result.Year).FirstOrDefault());
+            ViewBag.Year = new SelectList(yearList, "Value", "Text", result.Year);
+
             return View("_editTaktTime", result);
         }
 

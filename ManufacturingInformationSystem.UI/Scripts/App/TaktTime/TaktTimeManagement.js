@@ -41,9 +41,9 @@ window.app.TaktTimeManagement = (function ($) {
             });
             $(document).on('click', '.btnCancelEdit', function (e) {
                 e.preventDefault();
-                //var questionId = $("#editQuestionId").val();
-                //var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
-                //loadEditQuestionSection(questionId, questionSetId);
+                var HV_Id = $("#HVLineTaktTimeId").val();
+                var LV_Id = $("#LVLineTaktTimeId").val();
+                loadEditTaktTime(HV_Id, LV_Id);
             });
 
             $(document).on('click', '.btnDelete', function (e) {
@@ -225,13 +225,7 @@ window.app.TaktTimeManagement = (function ($) {
                 $('#edittaktTimeModal').html(response);
                 $.validator.unobtrusive.parse("#EditTaktTime");
                 edittaktTimeModal.modal({ backdrop: 'static' });
-                //views = $('#tableForAllModel');
-                //if ($('#tableForAllModel').length != 0) {
-                //    refreshRangeGrid(questionId, $('#tableForAllModel').attr('data-rangetype'));
-                //}
-
-                //initEvent();
-                //$('#QuestionType').trigger('change');
+                
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
                 //notification(message, error);
@@ -359,6 +353,11 @@ window.app.TaktTimeManagement = (function ($) {
                     return false;
                 });
 
+        },
+        resetElements = function () {
+            $('#AddTaktTime')[0].reset();
+            $('#Year').select2("val", "");
+            $('#Month').select2("val", "");
         },
         startReorder = function (e) {
             e.preventDefault();

@@ -14,6 +14,6 @@ namespace Service.Pattern.Service.LineStopGoals
         ValidationDTO Create(LineStopGoalCreateDTO entity, bool continueWithAnotherOperation = false);
         ValidationDTO Edit(LineStopGoalEditDTO entity);
         LineStopGoal GetById(Guid id);
-        ValidationDTO Delete(Guid hvTaktTimeid, Guid lvTaktTimeid);
+        ValidationDTO Delete(Guid hvLineStopGoalId, Guid lvLineStopGoalId);
     }
 }

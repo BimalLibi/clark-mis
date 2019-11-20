@@ -33,7 +33,7 @@
                                             <div class="col-md-12">
                                                 <label>Date<span class="text-danger">*</span></label>
                                                 <div class="btn-group bootstrap-select form-control">
-                                                    @Html.TextBoxFor(q => q.TaktTimeDate, new { @class = "form-control datepicker", @placeholder = "Date", @id = "TaktTimeDate" })
+                                                    @Html.TextBoxFor(q => q.TaktTimeDate, new { @class = "form-control datepicker", @placeholder = "Date", @id = "TaktTimeDate", @readonly = "readonly" })
                                                     @Html.ValidationMessageFor(q => q.TaktTimeDate, "", htmlAttributes: new { @class = "text-danger" })
                                                 </div>
                                             </div>

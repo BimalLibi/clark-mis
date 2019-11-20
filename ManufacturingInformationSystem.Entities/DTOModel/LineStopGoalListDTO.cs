@@ -8,7 +8,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class LineStopGoalListDTO
     {
-        public DateTime TaktTimeDate { get; set; }
+        public string TaktTimeDate { get; set; }
         public Guid HVLineStopGoalId { get; set; }
         public int HVTarget { get; set; }
         public Guid LVLineStopGoalId { get; set; }

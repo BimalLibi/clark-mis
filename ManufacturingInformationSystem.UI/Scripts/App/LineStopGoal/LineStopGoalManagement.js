@@ -39,9 +39,9 @@ window.app.LineStopGoalManagement = (function ($) {
             });
             $(document).on('click', '.btnCancelEdit', function (e) {
                 e.preventDefault();
-                //var questionId = $("#editQuestionId").val();
-                //var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
-                //loadEditQuestionSection(questionId, questionSetId);
+                var HV_Id = $("#HVLineStopGoalId").val();
+                var LV_Id = $("#LVLineStopGoalId").val();
+                loadEditLineStopGoal(HV_Id, LV_Id);
             });
 
             $(document).on('click', '.btnDelete', function (e) {
@@ -192,9 +192,6 @@ window.app.LineStopGoalManagement = (function ($) {
             tableStyles();
 
         },
-        fnCreate = function (e) {
-            e.preventDefault();
-        },
         fnShowAddLineStopGoal = function (operation) {
             $("#add-line-stop-goal").html('');
             addlineStopGoalModal.modal({ backdrop: 'static' });
@@ -339,6 +336,10 @@ window.app.LineStopGoalManagement = (function ($) {
                 });
 
         },
+        resetElements = function () {
+            $('#AddLineStopGoal')[0].reset();
+        },
+
         startReorder = function (e) {
             e.preventDefault();
             jQuery.ajaxSettings.traditional = false;
