@@ -306,6 +306,10 @@
     <Compile Include="Migrations\201911151007362_AddedTablesTaktTimeAndLineStopGoal.Designer.cs">
       <DependentUpon>201911151007362_AddedTablesTaktTimeAndLineStopGoal.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201911201107560_fields_added_in_TaktTime_entity_and_removed_lineStopGoal_entity.cs" />
+    <Compile Include="Migrations\201911201107560_fields_added_in_TaktTime_entity_and_removed_lineStopGoal_entity.Designer.cs">
+      <DependentUpon>201911201107560_fields_added_in_TaktTime_entity_and_removed_lineStopGoal_entity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -515,6 +519,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201911151007362_AddedTablesTaktTimeAndLineStopGoal.resx">
       <DependentUpon>201911151007362_AddedTablesTaktTimeAndLineStopGoal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911201107560_fields_added_in_TaktTime_entity_and_removed_lineStopGoal_entity.resx">
+      <DependentUpon>201911201107560_fields_added_in_TaktTime_entity_and_removed_lineStopGoal_entity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

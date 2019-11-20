@@ -113,10 +113,6 @@
     <Compile Include="DTOModel\AndOnStationBulbDTO.cs" />
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
-    <Compile Include="DTOModel\LineStopGoalCreateDTO.cs" />
-    <Compile Include="DTOModel\LineStopGoalDTO.cs" />
-    <Compile Include="DTOModel\LineStopGoalEditDTO.cs" />
-    <Compile Include="DTOModel\LineStopGoalListDTO.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
@@ -150,7 +146,6 @@
     <Compile Include="Model\AndonEventResponse.cs" />
     <Compile Include="Model\AndonEventResponseFlash.cs" />
     <Compile Include="Model\AndonIssueResponseType.cs" />
-    <Compile Include="Model\LineStopGoal.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetail.cs" />
     <Compile Include="Model\ProjectSheetQualityModule.cs" />
     <Compile Include="Model\ProjectSheetQualityModuleDetailPickList.cs" />

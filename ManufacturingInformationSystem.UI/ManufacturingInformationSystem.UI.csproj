@@ -220,7 +220,6 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
-    <Compile Include="Controllers\LineStopGoalController.cs" />
     <Compile Include="Controllers\ProductionStatusBoardController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
@@ -1274,7 +1273,6 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
-    <Content Include="Scripts\App\LineStopGoal\LineStopGoalManagement.js" />
     <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
     <Content Include="Scripts\App\QAPickListType\Create.js" />
     <Content Include="Scripts\App\QAPickListType\QAPickListType.js" />
@@ -2457,8 +2455,6 @@
     <Content Include="Views\TaktTime\Index.cshtml" />
     <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
-    <Content Include="Views\LineStopGoal\Index.cshtml" />
-    <Content Include="Views\LineStopGoal\_editLineStopGoal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

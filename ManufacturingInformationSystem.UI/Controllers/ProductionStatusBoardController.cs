@@ -11,14 +11,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class ProductionStatusBoardController : Controller
     {
         private readonly ITaktTimeService _taktTimeService;
-        private readonly ILineStopGoalService _lineStopGoalService;
         public ProductionStatusBoardController(
-            ITaktTimeService taktTimeService,
-            ILineStopGoalService lineStopGoalService
+            ITaktTimeService taktTimeService
             )
         {
             _taktTimeService = taktTimeService;
-            _lineStopGoalService = lineStopGoalService;
         }
         // GET: ProductionStatusBoard
         public ActionResult Index(string line)
@@ -75,10 +72,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, Data = "", Message = "Invalid Request." }, JsonRequestBehavior.AllowGet);
             }
             var lineType = (line == "hvline") ? "hv" : "lv";
-            var dailyGoal = _lineStopGoalService.GetAllLineStopGoal().Where(t => DbFunctions.TruncateTime(t.TaktTimeDate) == DbFunctions.TruncateTime(DateTime.Now) && t.AndOnLocation.Name == lineType).FirstOrDefault();
-            var aveMTD = _lineStopGoalService.GetAllLineStopGoal().Where(t => t.AndOnLocation.Name == lineType).Average(t => t.Target);
+            var dailyGoal = 0;//_lineStopGoalService.GetAllLineStopGoal().Where(t => DbFunctions.TruncateTime(t.TaktTimeDate) == DbFunctions.TruncateTime(DateTime.Now) && t.AndOnLocation.Name == lineType).FirstOrDefault();
+            var aveMTD = 0;//_lineStopGoalService.GetAllLineStopGoal().Where(t => t.AndOnLocation.Name == lineType).Average(t => t.Target);
             return Json(new { success = true, Data = new {
-                DailyGoal = (dailyGoal == null) ? "" : (dailyGoal.Target.ToString() + " min"),
+                DailyGoal = 0,//(dailyGoal == null) ? "" : (dailyGoal.Target.ToString() + " min"),
                 Yesterday = "",
                 AveMTD = (aveMTD == 0) ? "" : (aveMTD.ToString() + " min")
             }, Message = "" }, JsonRequestBehavior.AllowGet);
