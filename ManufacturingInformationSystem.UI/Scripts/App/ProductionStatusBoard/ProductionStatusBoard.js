@@ -106,38 +106,54 @@ window.app.ProductionStatusBoard = (function ($) {
                     console.log(d3[0].Data);
                     var app = new Vue({
                         el: '#app',
-                        data: {
-                            todayGoal: d1[0].Data.Goal,
-                            todayRunRate: d1[0].Data.RunRate,
-                            todayActual: d1[0].Data.Actual,
-                            thisMonthGoal: d2[0].Data.Goal,
-                            thisMonthRunRate: d2[0].Data.RunRate,
-                            thisMonthActual: d2[0].Data.MTDActual,
-                            taktTimeMthTarget: d3[0].Data.MthTarget,
-                            taktTimeYesterday: d3[0].Data.Yesterday,
-                            taktTimeAveMTD: d3[0].Data.AveMTD,
-                            lineStopDailyGoal: d4[0].Data.DailyGoal,
-                            lineStopYesterday: d4[0].Data.Yesterday,
-                            lineStopAveMTD: d4[0].Data.AveMTD
-
-                            //lineOperationControlData: {
-                            //}
+                        data: function () {
+                            return {
+                                todayGoal: '',
+                                todayRunRate: '',
+                                todayActual: '',
+                                thisMonthGoal: '',
+                                thisMonthRunRate: '',
+                                thisMonthActual: '',
+                                taktTimeMthTarget: '',
+                                taktTimeYesterday: '',
+                                taktTimeAveMTD: '',
+                                lineStopDailyGoal: '',
+                                lineStopYesterday: '',
+                                lineStopAveMTD: ''
+                            };
+                        },
+                        methods: {
+                            updateData: function () {
+                                this.todayGoal = d1[0].Data.Goal;
+                                this.todayRunRate = d1[0].Data.RunRate;
+                                this.todayActual = d1[0].Data.Actual;
+                                this.thisMonthGoal = d2[0].Data.Goal;
+                                this.thisMonthRunRate = d2[0].Data.RunRate;
+                                this.thisMonthActual = d2[0].Data.MTDActual;
+                                this.taktTimeMthTarget = d3[0].Data.MthTarget;
+                                this.taktTimeYesterday = d3[0].Data.Yesterday;
+                                this.taktTimeAveMTD = d3[0].Data.AveMTD;
+                                this.lineStopDailyGoal = d4[0].Data.DailyGoal;
+                                this.lineStopYesterday = d4[0].Data.Yesterday;
+                                this.lineStopAveMTD = d4[0].Data.AveMT;
+                            }
+                        },
+                        mounted: function () {
+                            this.updateData();
                         },
                         watch: {
-                            taktTimeMthTarget: function (val) {
+                            'taktTimeMthTarget': function (val) {
                                 console.log("watch new value: ", val);
-                                //this.lineOperationControlData = val;
                             },
-                            taktTimeYesterday: function (val) {
+                            'taktTimeYesterday': function (val) {
                                 console.log("watch new value: ", val);
-                                //this.lineOperationControlData = val;
                             },
-                            taktTimeAveMTD: function (val) {
+                            'taktTimeAveMTD': function (val) {
                                 console.log("watch new value: ", val);
-                                //this.lineOperationControlData = val;
                             }
-                        } 
+                        }    
                     });
+                    console.log(app);
                 });
         },
         getTodayGoal = function (line) {
