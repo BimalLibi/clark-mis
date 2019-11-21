@@ -125,5 +125,11 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<AndonEventResponse> AndonEventResponse { get; set; }
         public virtual DbSet<AndonEventResponseFlash> AndonEventResponseFlash { get; set; }
         public virtual DbSet<TaktTime> TaktTime { get; set; }
+        public virtual DbSet<ProcessSheetSubScheduleProcessingStageStatus> ProcessSheetSubScheduleProcessingStageStatus { get; set; }
+        public virtual DbSet<ProcessSheetSubSchedulePicklist> ProcessSheetSubSchedulePicklist { get; set; }
+        public virtual DbSet<ProcessSheetSubSchedulePicklistProcessingStage> ProcessSheetSubSchedulePicklistProcessingStage { get; set; }
+        public virtual DbSet<ProcessSheetSubSchedules> ProcessSheetSubSchedules { get; set; }
+        public virtual DbSet<ProcessSheetSubSchedulePicklistProcessingStageLog> ProcessSheetSubSchedulePicklistProcessingStageLog { get; set; }
+        public virtual DbSet<SubScheduleProcessingStage> SubScheduleProcessingStage { get; set; }
     }
 }
