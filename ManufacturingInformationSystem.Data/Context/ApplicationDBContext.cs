@@ -125,7 +125,5 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<AndonEventResponse> AndonEventResponse { get; set; }
         public virtual DbSet<AndonEventResponseFlash> AndonEventResponseFlash { get; set; }
         public virtual DbSet<TaktTime> TaktTime { get; set; }
-        public virtual DbSet<LineStopGoal> LineStopGoal { get; set; }
-
     }
 }

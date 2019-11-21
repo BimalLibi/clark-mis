@@ -15,6 +15,10 @@ namespace ManufacturingInformationSystem.Entities.Model
     {
         public Guid Id { get; set; }
         [Required]
+        public int ShiftDuration { get; set; }
+        [Required]
+        public decimal Rate { get; set; }
+        [Required]
         public DateTime TaktTimeDate { get; set; }
         [ForeignKey("AndOnLocation")]
         [Required]
@@ -22,6 +26,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual AndOnLocation AndOnLocation { get; set; }
         [Required]
         public int Target { get; set; }
+        [Required]
+        public int LineStopGoal { get; set; }
         [ForeignKey("CreatedByUser")]
         [Required]
         public Guid? CreatedBy { get; set; }

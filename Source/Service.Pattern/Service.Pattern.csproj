@@ -101,8 +101,6 @@
     <Compile Include="Service\AdjustmentRootCause\IAdjustmentRootCauseService.cs" />
     <Compile Include="Service\FileService\FileService.cs" />
     <Compile Include="Service\FileService\IFileService.cs" />
-    <Compile Include="Service\LineStopGoals\ILineStopGoalService.cs" />
-    <Compile Include="Service\LineStopGoals\LineStopGoalService.cs" />
     <Compile Include="Service\PickListType\IPickListTypeService.cs" />
     <Compile Include="Service\PickListType\PickListTypeService.cs" />
     <Compile Include="Service\QAPicklist\IQAPicklistService.cs" />

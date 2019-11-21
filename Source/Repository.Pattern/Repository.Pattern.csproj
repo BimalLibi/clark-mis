@@ -89,7 +89,6 @@
     <Compile Include="Repositories\IAndonEventResponseFlashRepository.cs" />
     <Compile Include="Repositories\IAndonEventResponseRepository.cs" />
     <Compile Include="Repositories\IAndonIssueResponseTypeRepository.cs" />
-    <Compile Include="Repositories\ILineStopGoalRepository.cs" />
     <Compile Include="Repositories\IQAIssueImagesRepository.cs" />
     <Compile Include="Repositories\IQualityCheckResultRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />

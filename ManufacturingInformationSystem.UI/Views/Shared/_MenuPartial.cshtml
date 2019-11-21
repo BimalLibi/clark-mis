@@ -175,7 +175,31 @@
             </ul>
         </li>
 
-    } 
+    }
+    @*TaktTime menu start*@
+    @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
+    {*@
+
+        <li class="has_sub xn-openable">
+            <a href="#">
+                <span class="fa fa-dashboard"></span>
+                <span class="xn-text">Takt Time Module</span>
+            </a>
+            <ul>
+                @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
+                {*@
+                    <li class="has_sub" id="arcause">
+                        <a href="/TaktTime/Index" class="w waves-effect">
+                            <span class="xn-text"> Takt Time Management</span>
+                        </a>
+                    </li>
+                @*}*@
+                
+            </ul>
+        </li>
+
+    @*}*@
+    @*TaktTime Menu Ends*@
 
 
     @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))

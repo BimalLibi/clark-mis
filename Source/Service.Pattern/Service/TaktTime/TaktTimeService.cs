@@ -46,7 +46,12 @@ namespace Service.Pattern.Service
                     HVLineTarget = entity.HVLineTarget,
                     LVLineTarget = entity.LVLineTarget,
                     Month = entity.Month,
-                    Year = entity.Year
+                    Year = entity.Year,
+                    HVRate = entity.HVRate,
+                    LVRate = entity.LVRate,
+                    HVLineStopGoal = entity.HVLineStopGoal,
+                    LVLineStopGoal = entity.LVLineStopGoal,
+                    ShiftDuration = entity.ShiftDuration
                 };
                 result = ValidateTaktTime(validateData);
                 ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeHV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
@@ -64,6 +69,9 @@ namespace Service.Pattern.Service
                     taktTimeHV.ModifiedBy = loggedInUser;
                     taktTimeHV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
                     taktTimeHV.Target = entity.HVLineTarget;
+                    taktTimeHV.Rate = entity.HVRate;
+                    taktTimeHV.LineStopGoal = entity.HVLineStopGoal;
+                    taktTimeHV.ShiftDuration = entity.ShiftDuration;
                     taktTimeHV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "hv").FirstOrDefault().Id;
 
                     _taktTimeRepository.Insert(taktTimeHV);
@@ -76,11 +84,12 @@ namespace Service.Pattern.Service
                     taktTimeLV.ModifiedBy = loggedInUser;
                     taktTimeLV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
                     taktTimeLV.Target = entity.LVLineTarget;
+                    taktTimeLV.Rate = entity.LVRate;
+                    taktTimeLV.LineStopGoal = entity.LVLineStopGoal;
+                    taktTimeLV.ShiftDuration = entity.ShiftDuration;
                     taktTimeLV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "lv").FirstOrDefault().Id;
 
                     _taktTimeRepository.Insert(taktTimeLV);
-
-                    //result.Output = _unitOfWork.Commit();
 
                     if (!continueWithAnotherOperation)
                     {
@@ -104,7 +113,13 @@ namespace Service.Pattern.Service
         private ValidationDTO ValidateTaktTime(TaktTimeEditDTO entity)
         {
             var res = new ValidationDTO();
-            if (entity.Year == 0)
+            if (entity.ShiftDuration == 0)
+            {
+                res.Output = false;
+                res.Message = "Shift Duration field is required";
+                return res;
+            }
+            else if (entity.Year == 0)
             {
                 res.Output = false;
                 res.Message = "Year field is required";
@@ -128,6 +143,30 @@ namespace Service.Pattern.Service
                 res.Message = "LV Line Target field is required";
                 return res;
             }
+            else if (entity.HVRate == 0)
+            {
+                res.Output = false;
+                res.Message = "HV Line Rate field is required";
+                return res;
+            }
+            else if (entity.LVRate == 0)
+            {
+                res.Output = false;
+                res.Message = "LV Line Rate field is required";
+                return res;
+            }
+            else if (entity.HVLineStopGoal == 0)
+            {
+                res.Output = false;
+                res.Message = "HV Line Stop Goal field is required";
+                return res;
+            }
+            else if (entity.LVLineStopGoal == 0)
+            {
+                res.Output = false;
+                res.Message = "LV Line Stop Goal field is required";
+                return res;
+            }
 
             //Check the duplicate condition..
             var taktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
@@ -141,13 +180,7 @@ namespace Service.Pattern.Service
                     return res;
                 }
             }
-            //if (getData.Any())
-            //{
-            //    res.Output = false;
-            //    res.Message = "Duplicate TaktTime";
-            //    return res;
-            //}
-
+           
             res.Output = true;
             return res;
         }
@@ -182,8 +215,6 @@ namespace Service.Pattern.Service
                     result.Message = "Invalid Request.";
                 }
                 result = ValidateTaktTime(entity);
-                //ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeHV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
-                //ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeLV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
 
                 if (result.Output)
                 {
@@ -194,6 +225,9 @@ namespace Service.Pattern.Service
                     taktTimeHV.ModifiedBy = loggedInUser;
                     taktTimeHV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
                     taktTimeHV.Target = entity.HVLineTarget;
+                    taktTimeHV.ShiftDuration = entity.ShiftDuration;
+                    taktTimeHV.Rate = entity.HVRate;
+                    taktTimeHV.LineStopGoal = entity.HVLineStopGoal;
 
                     _taktTimeRepository.Update(taktTimeHV);
 
@@ -202,6 +236,9 @@ namespace Service.Pattern.Service
                     taktTimeLV.ModifiedBy = loggedInUser;
                     taktTimeLV.TaktTimeDate = new DateTime(entity.Year, (int)entity.Month, 1);
                     taktTimeLV.Target = entity.LVLineTarget;
+                    taktTimeLV.ShiftDuration = entity.ShiftDuration;
+                    taktTimeLV.Rate = entity.LVRate;
+                    taktTimeLV.LineStopGoal = entity.LVLineStopGoal;
 
                     _taktTimeRepository.Update(taktTimeLV);
 

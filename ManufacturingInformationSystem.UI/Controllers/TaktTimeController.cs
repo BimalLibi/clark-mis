@@ -171,12 +171,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var result = new TaktTimeEditDTO
             {
+                ShiftDuration = hvLinequery.ShiftDuration,
                 HVLineTaktTimeId = hvLinequery.Id,
                 LVLineTaktTimeId = lvLinequery.Id,
                 HVLineTarget = hvLinequery.Target,
                 LVLineTarget = lvLinequery.Target,
                 Month = (MonthEnum)hvLinequery.TaktTimeDate.Month,
                 Year = hvLinequery.TaktTimeDate.Year,
+
+                HVRate = hvLinequery.Rate,
+                LVRate = lvLinequery.Rate,
+                HVLineStopGoal = hvLinequery.LineStopGoal,
+                LVLineStopGoal = lvLinequery.LineStopGoal,
+
                 Years = yearList
             };
 
