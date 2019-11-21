@@ -27,5 +27,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int? StoppageDuration { get; set; }
         public int Duration { get; set; }
         public bool IsResolved { get; set; }
+        public int ResponseTime { get; set; }
+        public int ResponseStoppageDuration { get; set; }
     }
 }

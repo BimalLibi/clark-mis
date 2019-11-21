@@ -22,11 +22,11 @@ else
                     {
                         <th>
                             @cat.Category <br />
-                            <span style="font-size:10px">(No. Of Occ/ Duration(min))</span>
+                            <span style="font-size:10px">(No. Of Occ/ Duration(min)/ Response Time(min))</span>
                         </th>
                     }
                     <th>Total <br />
-                        <span style="font-size:10px">(No. Of Occ/ Duration(min))</span>
+                        <span style="font-size:10px">(No. Of Occ/ Duration(min)/ Response Time(min))</span>
                     </th>
                     
                 </tr>
@@ -49,7 +49,8 @@ else
                                         var duration = @reportData.Sum(q => q.Duration);
                                         var t = TimeSpan.FromMilliseconds(duration);
                                         var time = t.TotalMinutes.ToString("#.##");
-                                        <td>@reportData.Sum(q => q.Count) / @time</td>
+                                        var responseTime = TimeSpan.FromMilliseconds(@reportData.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                                        <td>@reportData.Sum(q => q.Count) / @time / @responseTime</td>
                                     }
                                     else
                                     {
@@ -63,7 +64,8 @@ else
                                         var duration = lineTotal.Sum(q => q.Duration);
                                         var t = TimeSpan.FromMilliseconds(duration);
                                         var time = t.TotalMinutes.ToString("#.##");
-                                        <td>@lineTotal.Sum(q => q.Count) / @time</td>
+                                        var responseTime = TimeSpan.FromMilliseconds(lineTotal.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                                        <td>@lineTotal.Sum(q => q.Count) / @time / @responseTime</td>
                                     }
                                     else
                                     {
@@ -83,7 +85,8 @@ else
                                                 var duration = reportData.Sum(q => q.Duration);
                                                 var t = TimeSpan.FromMilliseconds(duration);
                                                 var time = t.TotalMinutes.ToString("#.##");
-                                                <td>@reportData.Sum(q => q.Count) /@time</td>
+                                                var responseTime = TimeSpan.FromMilliseconds(reportData.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                                                <td>@reportData.Sum(q => q.Count) / @time / @responseTime</td>
                                             }
                                             else
                                             {
@@ -98,7 +101,8 @@ else
                                                 var duration = lineGrandTotal.Sum(q => q.Duration);
                                                 var t = TimeSpan.FromMilliseconds(duration);
                                                 var time = t.TotalMinutes.ToString("#.##");
-                                                <td>@lineGrandTotal.Sum(q => q.Count) /@time</td>
+                                                var responseTime = TimeSpan.FromMilliseconds(lineGrandTotal.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                                                <td>@lineGrandTotal.Sum(q => q.Count) / @time / @responseTime</td>
                                             }
                                             else
                                             {
@@ -121,7 +125,8 @@ else
                             var duration = reportData.Sum(q => q.Duration);
                             var t = TimeSpan.FromMilliseconds(duration);
                             var time = t.TotalMinutes.ToString("#.##");
-                            <td>@reportData.Sum(q => q.Count) /@time</td>
+                            var responseTime = TimeSpan.FromMilliseconds(reportData.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                            <td>@reportData.Sum(q => q.Count) / @time / @responseTime</td>
                         }
                         else
                         {
@@ -134,7 +139,8 @@ else
                             var duration = data.Sum(q => q.Duration);
                             var t = TimeSpan.FromMilliseconds(duration);
                             var time = t.TotalMinutes.ToString("#.##");
-                            <td>@data.Sum(q => q.Count) /@time</td>
+                            var responseTime = TimeSpan.FromMilliseconds(data.Sum(q => q.ResponseTime)).TotalMinutes.ToString("#.##");
+                            <td>@data.Sum(q => q.Count) / @time / @responseTime</td>
                         }
                         else
                         {

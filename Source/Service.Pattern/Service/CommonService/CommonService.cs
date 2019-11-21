@@ -465,6 +465,41 @@ namespace Service.Pattern
                             _andonEventResponseFlashRepository.Insert(newandonEventResponseFlash);
                         }
                     }
+                    else
+                    {
+                        // update into AndonEventResponse.
+                        var AndonIssueResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.ToList();
+                        var categoryChangedAndonIssueResponseType = AndonIssueResponseType.Where(t => t.Name == AndonIssueResponseTypeConstant.MANUAL_RESPONSE).FirstOrDefault();
+                        var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null).FirstOrDefault();
+                        if (andonEventResponse != null)
+                        {
+                            andonEventResponse.AndOnCategoryId = model.Category;
+                            andonEventResponse.AndOnIssueLevelId = model.IssueLevelId;
+                            andonEventResponse.AndonIssueResponseTypeId = categoryChangedAndonIssueResponseType.Id;
+                            andonEventResponse.RespondedAtDateTime = DateTime.Now;
+                            _andonEventResponseRepository.Update(andonEventResponse);
+                        }
+
+                        // check if andoneventresponseflash record is available for this station
+                        var andonEventResponseFlash = _andonEventResponseFlashRepository.GetAllQueryable().Where(f => f.AndonStationId == model.AndOnStationId).FirstOrDefault();
+
+                        // update into AndonEventResponseflash.
+                        if (andonEventResponseFlash != null)
+                        {
+                            andonEventResponseFlash.ShouldFlash = false;
+                            _andonEventResponseFlashRepository.Update(andonEventResponseFlash);
+                        }
+                        else
+                        {
+                            var newandonEventResponseFlash = new AndonEventResponseFlash
+                            {
+                                Id = Guid.NewGuid(),
+                                AndonStationId = model.AndOnStationId,
+                                ShouldFlash = false
+                            };
+                            _andonEventResponseFlashRepository.Insert(newandonEventResponseFlash);
+                        }
+                    }
                 }
             }
 
@@ -777,7 +812,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
+                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }
@@ -829,7 +864,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Ticks;
+                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }

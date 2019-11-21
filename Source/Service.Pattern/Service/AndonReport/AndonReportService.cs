@@ -67,17 +67,35 @@ namespace Service.Pattern.Service
         {
             var eventList = _storedProcedureRepository.GetReprtData(startDate, endDate).ToList().Where(x=>issueLevelId == null ? (true) : (x.AndOnIssueLevelId == issueLevelId)).Select(s => new AnsOnReporttDTO()
             {
+                AndOnEventId = s.AndOnEventId,
                 StationName = s.AndOnStationName,
                 StationId = s.AndOnStationId,
                 LocationId = s.AndOnLocationId,
                 LocationName = s.AndOnLocationName,
                 IssueStartTime = s.IssueStartTime,
-                 IssueEndTime = s.IssueEndTime,
+                IssueEndTime = s.IssueEndTime,
                 IsResolved = s.IsResolved,
                 Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value),
                 CategoryId = s.AndOnCategoryId,
-                CategoryName = s.AndOnCategory
-            }).GroupBy(L => new { StationId = L.StationId, Station = L.StationName, Category = L.CategoryName, CategoryId = L.CategoryId }).
+                CategoryName = s.AndOnCategory,
+                ResponseTime = s.ResponseTime - s.ResponseStoppageDuration
+            }).
+            GroupBy(L => new { L.AndOnEventId }).
+            Select(g=> new AnsOnReporttDTO()
+            {
+                StationName = g.FirstOrDefault().StationName,
+                StationId = g.FirstOrDefault().StationId,
+                LocationId = g.FirstOrDefault().LocationId,
+                LocationName = g.FirstOrDefault().LocationName,
+                IssueStartTime = g.FirstOrDefault().IssueStartTime,
+                IssueEndTime = g.FirstOrDefault().IssueEndTime,
+                IsResolved = g.FirstOrDefault().IsResolved,
+                Duration = g.FirstOrDefault().Duration,
+                CategoryId = g.FirstOrDefault().CategoryId,
+                CategoryName = g.FirstOrDefault().CategoryName,
+                ResponseTime = g.Sum(q=> q.ResponseTime)
+            }).
+            GroupBy(L => new { StationId = L.StationId, Station = L.StationName, Category = L.CategoryName, CategoryId = L.CategoryId }).
                 Select(g => new LocationReporttDTO
                 {
                     StationId = g.Key.StationId,
@@ -85,8 +103,9 @@ namespace Service.Pattern.Service
                     CategoryId = g.Key.CategoryId,
                     CategoryName = g.Key.Category,
                     Count = g.Count(),
-                    Duration = g.Sum(q => q.Duration!=null ?q.Duration:0),
-                    LocationId = g.FirstOrDefault().LocationId
+                    Duration = g.Sum(q => q.Duration),
+                    LocationId = g.FirstOrDefault().LocationId,
+                    ResponseTime = g.FirstOrDefault().ResponseTime
                 }).ToList();
 
             var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();

@@ -112,6 +112,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string CategoryName { get; set; }
         public List<AndOnStation> StationList { get; set; }
         public List<AndOnCategory> CategoryList { get; set; }
+        public int ResponseTime { get; set; }
         public LocationReporttDTO()
         {
             this.CategoryList = new List<AndOnCategory>();
@@ -120,6 +121,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     }
     public class AnsOnReporttDTO
     {
+        public Guid? AndOnEventId { get; set; }
         public Guid LocationId { get; set; }
         public string LocationName { get; set; }
         public int Count { get; set; }
@@ -132,7 +134,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public Guid CategoryId { get; set; }
         public string CategoryName { get; set; }
-      
+        public int ResponseTime { get; set; }
+        public int ResponseStoppageDuration { get; set; }
+
     }
     public class ChartData
     {
