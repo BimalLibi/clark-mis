@@ -1,146 +1,203 @@
-﻿@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html>
+<head>
 
-@if (ViewBag.Message == null)
-{
-    var line = (string)ViewBag.Line;
-    @Html.Hidden("Line", line)
-    <div id="app">
-        <div class="row">
-            <div class="col-md-4">
-                @if (line == "hvline")
-                {
-                    <h3>HV LINE</h3>
-                }
-                else
-                {
-                    <h3>LV LINE</h3>
-                }
-            </div>
-            <div class="col-md-4">
-                <h3>Line Operation Control</h3>
-            </div>
-            <div class="col-md-4">
-                <h3>@ViewBag.TodayDate</h3>
-            </div>
-        </div>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <div class="row">
-            <div class="col-md-6">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>Today</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Goal</td>
-                            <td><span v-bind>{{ todayGoal }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Run Rate</td>
-                            <td><span v-bind>{{ todayRunRate }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Actual</td>
-                            <td><span v-bind>{{ todayActual }}</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="col-md-6">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>This Month</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Goal</td>
-                            <td><span v-bind>{{ thisMonthGoal }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Run Rate</td>
-                            <td><span v-bind>{{ thisMonthRunRate }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>MTD Actual</td>
-                            <td><span v-bind>{{ thisMonthActual }}</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <br />
-        <div class="row">
-            <div class="col-md-6">
-                <h3>Takt Time</h3>
-            </div>
-            <div class="col-md-6">
-                <h3>Line Stop</h3>
-            </div>
-        </div>
+    <!-- App title -->
+    <title>@ViewBag.Title - Clark Manufacturing Information System</title>
 
-        <div class="row">
-            <div class="col-md-6">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>Today</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Mth Target</td>
-                            <td><span v-bind>{{ taktTimeMthTarget }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Yesterday</td>
-                            <td><span v-bind>{{ taktTimeYesterday }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Ave MTD</td>
-                            <td><span v-bind>{{ taktTimeAveMTD }}</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+    <!-- App Favicon -->
+    <link rel="shortcut icon" href="~/content/img/favicon.ico">
+    <!-- Fonts -->
+    <!-- META SECTION -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- END META SECTION -->
+    <!-- CSS INCLUDE -->
+    <link rel="stylesheet" type="text/css" id="theme" href="~/admin-asset/css/theme-default.css" />
+    <!-- EOF CSS INCLUDE -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
+    <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
+    <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
+
+    @*@RenderSection("css", required: false)*@
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    @*@RenderSection("inlinecss", required: false)*@
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    @{
+        ViewBag.Title = "Index";
+        Layout = null;
+    }
+
+    @if (ViewBag.Message == null)
+    {
+        var line = (string)ViewBag.Line;
+        @Html.Hidden("Line", line)
+        <div id="app">
+            <div class="row">
+                <div class="col-md-4">
+                    @if (line == "hvline")
+                    {
+                        <h3>HV LINE</h3>
+                    }
+                    else
+                    {
+                        <h3>LV LINE</h3>
+                    }
+                </div>
+                <div class="col-md-4">
+                    <h3>Line Operation Control</h3>
+                </div>
+                <div class="col-md-4">
+                    <h3>@ViewBag.TodayDate</h3>
+                </div>
             </div>
-            <div class="col-md-6">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>This Month</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Daily Goal</td>
-                            <td><span v-bind>{{ lineStopDailyGoal }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Yesterday</td>
-                            <td><span v-bind>{{ lineStopYesterday }}</span></td>
-                        </tr>
-                        <tr>
-                            <td>Ave MTD</td>
-                            <td><span v-bind>{{ lineStopAveMTD }}</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Today</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Goal</td>
+                                <td>
+                                    <span v-cloak>{{achievedGoals.hvline.total}} </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Run Rate</td>
+                                <td> <span v-cloak>{{achievedGoals.hvline.runrate}}</span></td>
+                            </tr>
+                            <tr>
+                                <td>Actual</td>
+                                <td>
+                                    <div v-if="hvlineVariance<100" class="counts variance-behind">
+                                        <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                    </div>
+                                    <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
+                                        <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>This Month</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Goal</td>
+                                <td>@*<span v-cloak>{{ thisMonthGoal }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>Run Rate</td>
+                                <td>@*<span v-cloak>{{ thisMonthRunRate }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>MTD Actual</td>
+                                <td>@*<span v-cloak>{{ thisMonthActual }}</span>*@</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>Takt Time</h3>
+                </div>
+                <div class="col-md-6">
+                    <h3>Line Stop</h3>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Today</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mth Target</td>
+                                <td>@*<span v-cloak>{{ taktTimeMthTarget }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td>@*<span v-cloak>{{ taktTimeYesterday }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>Ave MTD</td>
+                                <td>@*<span v-cloak>{{ taktTimeAveMTD }}</span>*@</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>This Month</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Daily Goal</td>
+                                <td>@*<span v-cloak>{{ lineStopDailyGoal }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>Yesterday</td>
+                                <td>@*<span v-cloak>{{ lineStopYesterday }}</span>*@</td>
+                            </tr>
+                            <tr>
+                                <td>Ave MTD</td>
+                                <td>@*<span v-cloak>{{ lineStopAveMTD }}</span>*@</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
-    @section scripts{
         <script src="~/Scripts/vue.min.js"></script>
+        <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/bootstrap/bootstrap.min.js"></script>
         <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
         <script src="~/signalr/hubs"></script>
+        <scripts src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></scripts>
+        <script src="~/Scripts/moment.min.js"></script>
+        <script src="~/Scripts/velocity.min.js"></script>
+        <script src="~/Scripts/velocity.ui.js"></script>
+        <script src="~/Scripts/tween.js"></script>
+        <script src="~/Scripts/sweetalert.js"></script>
         <script>
             var machineName = '';//'@string.Join(",",Dns.GetHostEntry(Dns.GetHostName()).AddressList.Where(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork))';
             $.getJSON("http://jsonip.com/?callback=?", function (data) {
@@ -149,10 +206,12 @@
                 machineName = resp.ip;
             });
         </script>
+        <script src="~/Scripts/App/Common/array.js"></script>
         <script src="~/Scripts/App/ProductionStatusBoard/ProductionStatusBoard.js"></script>
     }
-}
-else
-{
-    <h3>Invalid Request.</h3>
-}
+    else
+    {
+        <h3>Invalid Request.</h3>
+    }
+</body>
+</html>
