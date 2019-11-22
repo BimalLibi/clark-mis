@@ -842,7 +842,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
+                    andonEventResponse.AndonStoppageDuration = Convert.ToInt64((DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).TotalMilliseconds);
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }
@@ -894,7 +894,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
+                    andonEventResponse.AndonStoppageDuration = Convert.ToInt64((DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).TotalMilliseconds);
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }

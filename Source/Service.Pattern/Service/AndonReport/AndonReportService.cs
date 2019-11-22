@@ -80,21 +80,6 @@ namespace Service.Pattern.Service
                 CategoryName = s.AndOnCategory,
                 ResponseTime = s.ResponseTime - s.ResponseStoppageDuration
             }).
-            GroupBy(L => new { L.AndOnEventId }).
-            Select(g=> new AnsOnReporttDTO()
-            {
-                StationName = g.FirstOrDefault().StationName,
-                StationId = g.FirstOrDefault().StationId,
-                LocationId = g.FirstOrDefault().LocationId,
-                LocationName = g.FirstOrDefault().LocationName,
-                IssueStartTime = g.FirstOrDefault().IssueStartTime,
-                IssueEndTime = g.FirstOrDefault().IssueEndTime,
-                IsResolved = g.FirstOrDefault().IsResolved,
-                Duration = g.FirstOrDefault().Duration,
-                CategoryId = g.FirstOrDefault().CategoryId,
-                CategoryName = g.FirstOrDefault().CategoryName,
-                ResponseTime = g.Sum(q=> q.ResponseTime)
-            }).
             GroupBy(L => new { StationId = L.StationId, Station = L.StationName, Category = L.CategoryName, CategoryId = L.CategoryId }).
                 Select(g => new LocationReporttDTO
                 {
@@ -105,7 +90,7 @@ namespace Service.Pattern.Service
                     Count = g.Count(),
                     Duration = g.Sum(q => q.Duration),
                     LocationId = g.FirstOrDefault().LocationId,
-                    ResponseTime = g.FirstOrDefault().ResponseTime
+                    ResponseTime = g.Sum(q=> q.ResponseTime)
                 }).ToList();
 
             var locations = _andOnLocationRepository.GetAllQueryable().Where(q => q.IsActive == true).ToList();
