@@ -31,7 +31,7 @@
                 {
                     <div class="row configOfflineDays">
                         <div class="col-xs-12">
-                            <label ><span class="error">No. of days to populate planned offline days</span></label>
+                            <label><span class="error">No. of days to populate planned offline days</span></label>
                         </div>
                         <div class="col-xs-12 col-sm-3">
                             <div class="form-group">
@@ -49,6 +49,30 @@
                             <div class="form-group">
                                 <label>Class3 Line</label>
                                 <input class="form-control" id="CL3LineOfflineDays" value="@ViewBag.CL3LineOfflineDays" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row configSubScheduleStatusDays">
+                        <div class="col-xs-12">
+                            <label><span class="error">No. of business days to populate sub-schedule status</span></label>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>HV Line</label>
+                                <input class="form-control" id="HVLineSubScheduleDays" value="@ViewBag.HVLineSubScheduleDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>LV Line</label>
+                                <input class="form-control" id="LVLineSubScheduleDays" value="@ViewBag.LVLineSubScheduleDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>Class3 Line</label>
+                                <input class="form-control" id="CL3LineSubScheduleDays" value="@ViewBag.CL3LineSubScheduleDays" />
                             </div>
                         </div>
                     </div>
@@ -74,12 +98,36 @@
                         <div class="col-xs-12 col-sm-3">
                             <div class="form-group">
                                 <label>Class3 Line</label>
-                                <input class="form-control" id="CL3LineOfflineDays" value="@ViewBag.CL3LineOfflineDays" disabled/>
+                                <input class="form-control" id="CL3LineOfflineDays" value="@ViewBag.CL3LineOfflineDays" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row configSubScheduleStatusDays">
+                        <div class="col-xs-12">
+                            <label><span class="error">No. of business days to populate sub-schedule status</span></label>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>HV Line</label>
+                                <input class="form-control" id="HVLineSubScheduleDays" value="@ViewBag.HVLineSubScheduleDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>LV Line</label>
+                                <input class="form-control" id="LVLineSubScheduleDays" value="@ViewBag.LVLineSubScheduleDays" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-3">
+                            <div class="form-group">
+                                <label>Class3 Line</label>
+                                <input class="form-control" id="CL3LineSubScheduleDays" value="@ViewBag.CL3LineSubScheduleDays" disabled/>
                             </div>
                         </div>
                     </div>
                 }
-                
+
             </div>
 
             <div class="panel-body">

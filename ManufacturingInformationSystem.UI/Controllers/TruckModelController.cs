@@ -44,6 +44,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue;
             ViewBag.LVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineOfflineDays".ToLower())).KeyValue;
             ViewBag.CL3LineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineOfflineDays".ToLower())).KeyValue;
+            ViewBag.HVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineSubScheduleDays".ToLower())).KeyValue;
+            ViewBag.LVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineSubScheduleDays".ToLower())).KeyValue;
+            ViewBag.CL3LineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineSubScheduleDays".ToLower())).KeyValue;
             return View();
         }
 
@@ -168,6 +171,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
             {
                 var data = _commonService.UpdateConfigOfflineNumberOfDays(keySystemName, day);
+
+                return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { success = false, message = "You are not authorized to change the configuration days." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "NumberofDaysConfiguration")]
+        public JsonResult UpdateConfigSubScheduleNumberOfDays(string keySystemName, int day)
+        {
+            if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("NumberofDaysConfiguration"))
+            {
+                var data = _commonService.UpdateConfigSubScheduleDays(keySystemName, day);
 
                 return Json(new { success = data.Output, message = data.Message }, JsonRequestBehavior.AllowGet);
             }

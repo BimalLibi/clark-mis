@@ -12,6 +12,10 @@ window.app.truckModel = (function ($) {
     var $hvlineOfflineConfig = $("#HVLineOfflineDays");
     var $lvlineOfflineConfig = $("#LVLineOfflineDays");
     var $cl3lineOfflineConfig = $("#CL3LineOfflineDays");
+    var $hvlineSubScheduleConfig = $("#HVLineSubScheduleDays");
+    var $lvlineSubScheduleConfig = $("#LVLineSubScheduleDays");
+    var $cl3lineSubScheduleConfig = $("#CL3LineSubScheduleDays");
+
 
     var onDocumentReady = function () {
         initEvent();
@@ -25,6 +29,9 @@ window.app.truckModel = (function ($) {
         $hvlineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
         $lvlineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
         $cl3lineOfflineConfig.on("keyup", fnUpdateOfflineConfigDays);
+        $hvlineSubScheduleConfig.on("keyup", fnUpdateSubScheduleConfigDays);
+        $lvlineSubScheduleConfig.on("keyup", fnUpdateSubScheduleConfigDays);
+        $cl3lineSubScheduleConfig.on("keyup", fnUpdateSubScheduleConfigDays);
 
         $(document).on('click', '#warning-box .btn-Ok', function (e) {
             e.preventDefault();
@@ -251,7 +258,6 @@ window.app.truckModel = (function ($) {
         //            errorBox(response.message);
         //        }
         //    });
-
         clearTimeout(typingTimer);
         typingTimer = setTimeout(function () {
             var keySystemName = $this.attr("id");
@@ -271,6 +277,27 @@ window.app.truckModel = (function ($) {
         }, 300);
 
         
+    };
+
+    fnUpdateSubScheduleConfigDays = function () {
+        var $this = $(this);
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function () {
+            var keySystemName = $this.attr("id");
+            var keyValue = $this.val();
+            if (keyValue == "" || keyValue == "0") {
+                return;
+            }
+            var url = "/TruckModel/UpdateConfigSubScheduleNumberOfDays";
+            $.post(url, { keySystemName: keySystemName, day: keyValue })
+                .done(function (response) {
+                    if (response.success) {
+                        successBox(response.message);
+                    } else {
+                        errorBox(response.message);
+                    }
+                });
+        }, 300);
     };
      
     return {

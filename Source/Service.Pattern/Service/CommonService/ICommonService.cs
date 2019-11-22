@@ -34,6 +34,6 @@ namespace Service.Pattern.Service
 
         IQueryable<QualityCheckResult> GetQualityCheckResults();
         ValidationDTO RespondAndOnIssue(Guid andOnStationId);
-
+        ValidationDTO UpdateConfigSubScheduleDays(string keySystemName, int day);
     }
 }
