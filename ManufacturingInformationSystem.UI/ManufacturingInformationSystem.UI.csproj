@@ -242,6 +242,7 @@
     <Compile Include="Controllers\ScanController.cs" />
     <Compile Include="Controllers\AndOnController.cs" />
     <Compile Include="Controllers\SequenceMigrationController.cs" />
+    <Compile Include="Controllers\ProcessSheetSubScheduleController.cs" />
     <Compile Include="Controllers\TaktTimeController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionManagementController.cs" />
     <Compile Include="Controllers\StationController.cs" />
@@ -2455,6 +2456,7 @@
     <Content Include="Views\TaktTime\Index.cshtml" />
     <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
+    <Content Include="Views\ProcessSheetSubSchedule\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

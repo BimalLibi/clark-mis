@@ -27,6 +27,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public virtual SubScheduleProcessingStage SubScheduleProcessingStage { get; set; }
 
         [Required]
+        [ForeignKey("CreatedByUser")]
         public Guid CreatedBy { get; set; }
         public virtual ApplicationUser CreatedByUser { get; set; }
 

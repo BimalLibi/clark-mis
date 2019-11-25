@@ -26,6 +26,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string ColorOption { get; set; }
 
         [Required]
+        [ForeignKey("CreatedByUser")]
         public Guid CreatedBy { get; set; }
         public virtual ApplicationUser CreatedByUser { get; set; }
 
