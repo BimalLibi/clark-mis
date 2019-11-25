@@ -7,6 +7,14 @@
 
     var setGoalsApp, offlineGoalsApp;
 
+    var hvtaktTimeMTHTarget, hvtaktTimeYesterday, hvtaktTimeAveMTD;
+    var hvthisMonthOffGoal, hvthisMonthRunRate, hvthisMonthMTDActual;
+    var hvlineStopDailyGoal, hvlineStopYesterday, hvlineStopAveMTD;
+
+    var lvtaktTimeMTHTarget, lvtaktTimeYesterday, lvtaktTimeAveMTD;
+    var lvthisMonthOffGoal, lvthisMonthRunRate, lvthisMonthMTDActual;
+    var lvlineStopDailyGoal, lvlineStopYesterday, lvlineStopAveMTD;
+
     var ticker = $.connection.messageNotification;
 
     $.extend(ticker.client, {
@@ -162,10 +170,68 @@
         return $.when(
             getPlannedOfflineGoals(),
             GetAllProcessStage(),
-            GetConfigurations()
-        ).then(function (offlineGoalsResp, processStageResp, configsResp) {
+            GetConfigurations(),
+
+            GetTaktTimeAverageMtd(),
+            GetTaktTimeMTHTarget(),
+            GetTaktTimeYesterday(),
+
+            GetThisMonthGoal(),
+            GetThisMonthRunRate(),
+            GetThisMonthMTDActual(),
+
+            GetLineStopDailyGoal(),
+            GetLineStopYesterday(),
+            GetLineStopAveMTD()
+        ).then(function (offlineGoalsResp, processStageResp, configsResp, getTaktTimeAverageMtd, getTaktTimeMTHTarget, getTaktTimeYesterday,
+            getThisMonthGoal,
+            getThisMonthRunRate,
+            getThisMonthMTDActual,
+
+            getLineStopDailyGoal,
+            getLineStopYesterday,
+            getLineStopAveMTD
+        ) {
             if (offlineGoalsResp[0].success) {
                 offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
+            }
+            if (getTaktTimeAverageMtd[0].success) {
+                hvtaktTimeAveMTD = getTaktTimeAverageMtd[0].data.hvline;
+                lvtaktTimeAveMTD = getTaktTimeAverageMtd[0].data.lvline;
+            }
+            if (getTaktTimeMTHTarget[0].success) {
+                hvtaktTimeMTHTarget = getTaktTimeMTHTarget[0].data.hvline;
+                lvtaktTimeMTHTarget = getTaktTimeMTHTarget[0].data.lvline;
+            }
+            if (getTaktTimeYesterday[0].success) {
+                hvtaktTimeYesterday = getTaktTimeYesterday[0].data.hvline;
+                lvtaktTimeYesterday = getTaktTimeYesterday[0].data.lvline;
+            }
+
+            if (getThisMonthGoal[0].success) {
+                hvthisMonthOffGoal = getThisMonthGoal[0].data.hvline;
+                lvthisMonthOffGoal = getThisMonthGoal[0].data.lvline;
+            }
+            if (getThisMonthRunRate[0].success) {
+                hvthisMonthRunRate = getThisMonthRunRate[0].data.hvline;
+                lvthisMonthRunRate = getThisMonthRunRate[0].data.lvline;
+            }
+            if (getThisMonthMTDActual[0].success) {
+                hvthisMonthMTDActual = getThisMonthMTDActual[0].data.hvline;
+                lvthisMonthMTDActual = getThisMonthMTDActual[0].data.lvline;
+            }
+
+            if (getLineStopDailyGoal[0].success) {
+                hvlineStopDailyGoal = getLineStopDailyGoal[0].data.hvline;
+                lvlineStopDailyGoal = getLineStopDailyGoal[0].data.lvline;
+            }
+            if (getLineStopYesterday[0].success) {
+                hvlineStopYesterday = getLineStopYesterday[0].data.hvline;
+                lvlineStopYesterday = getLineStopYesterday[0].data.lvline;
+            }
+            if (getLineStopAveMTD[0].success) {
+                hvlineStopAveMTD = getLineStopAveMTD[0].data.hvline;
+                lvlineStopAveMTD = getLineStopAveMTD[0].data.lvline;
             }
 
             configs = configsResp[0].data;
@@ -254,6 +320,57 @@
                         remaining: goalsSource.filter(function (el) { return el["classLine"] === "class3line"; }).length - goalsSource.filter(function (el) { return el["classLine"] === "class3line" && el["currentStation"] === "Completed"; }).length,
                         runrate: CalculateRunRate(CalculateTotalGoals("class3line", station)),
                         actual: CalulateAchievedGoals("class3line", station),
+                    }
+                },
+                taktTime: {
+                    hvline: {
+                        mthTarget: hvtaktTimeMTHTarget,   
+                        yesterday: hvtaktTimeYesterday,   
+                        averageMtd: hvtaktTimeAveMTD      
+                    },
+                    lvline: {
+                        mthTarget: lvtaktTimeMTHTarget,
+                        yesterday: lvtaktTimeYesterday,
+                        averageMtd: lvtaktTimeAveMTD
+                    },
+                    class3line: {
+                        mthTarget: 0,   
+                        yesterday: 0,   
+                        averageMtd: 0   
+                    }
+                },
+                thisMonthAchievedGoals: {
+                    hvline: {
+                        offGoal: hvthisMonthOffGoal,           
+                        runRate: hvthisMonthRunRate,           
+                        MTDActual: hvthisMonthMTDActual        
+                    },
+                    lvline: {
+                        offGoal: lvthisMonthOffGoal,
+                        runRate: lvthisMonthRunRate,
+                        MTDActual: lvthisMonthMTDActual
+                    },
+                    class3line: {
+                        offGoal: 0,
+                        runRate: 0,
+                        MTDActual: 0
+                    }
+                },
+                lineStop: {
+                    hvline: {
+                        dailyGoal: hvlineStopDailyGoal,
+                        yesterday: hvlineStopYesterday,
+                        aveMTD: hvlineStopAveMTD
+                    },
+                    lvline: {
+                        dailyGoal: lvlineStopDailyGoal,
+                        yesterday: lvlineStopYesterday,
+                        aveMTD: lvlineStopAveMTD
+                    },
+                    class3line: {
+                        dailyGoal: 0,
+                        yesterday: 0,
+                        aveMTD: 0
                     }
                 }
             },
@@ -490,6 +607,63 @@
         day = day.length > 1 ? day : '0' + day;
 
         return month + '/' + day + '/' + year;
+    }
+
+    function GetTaktTimeMTHTarget(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetTaktTimeMTHTarget"
+        });
+    }
+    function GetTaktTimeYesterday(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetTaktTimeYesterday"
+        });
+    }
+    function GetTaktTimeAverageMtd(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetTaktTimeAverageMtd"
+        });
+    }
+
+    function GetThisMonthGoal(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetThisMonthGoal"
+        });
+    }
+    function GetThisMonthRunRate(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetThisMonthRunRate"
+        });
+    }
+    function GetThisMonthMTDActual(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetThisMonthMTDActual"
+        });
+    }
+
+    function GetLineStopDailyGoal(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetLineStopDailyGoal"
+        });
+    }
+    function GetLineStopYesterday(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetLineStopYesterday"
+        });
+    }
+    function GetLineStopAveMTD(assemblyline) {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetLineStopAveMTD"
+        });
     }
 
     $(function () {
