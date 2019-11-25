@@ -78,22 +78,51 @@
                             <tr>
                                 <td>Goal</td>
                                 <td>
-                                    <span v-cloak>{{achievedGoals.hvline.total}} </span>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{achievedGoals.hvline.total}} </span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{achievedGoals.lvline.total}} </span>
+                                    }
                                 </td>
                             </tr>
                             <tr>
                                 <td>Run Rate</td>
-                                <td> <span v-cloak>{{achievedGoals.hvline.runrate}}</span></td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{achievedGoals.hvline.runrate}}</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{achievedGoals.lvline.runrate}}</span>
+                                    }
+                                </td>
                             </tr>
                             <tr>
                                 <td>Actual</td>
                                 <td>
-                                    <div v-if="hvlineVariance<100" class="counts variance-behind">
-                                        <span v-cloak>{{achievedGoals.hvline.actual}}</span>
-                                    </div>
-                                    <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
-                                        <span v-cloak>{{achievedGoals.hvline.actual}}</span>
-                                    </div>
+                                    @if (line == "hvline")
+                                    {
+                                        <div v-if="hvlineVariance<100" class="counts variance-behind">
+                                            <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                        </div>
+                                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100" class="counts variance-ahead">
+                                            <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                        </div>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <div v-if="lvlineVariance<100" class="counts variance-behind">
+                                            <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                        </div>
+                                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100" class="counts variance-ahead">
+                                            <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                        </div>
+                                    }
+
                                 </td>
                             </tr>
                         </tbody>
@@ -110,15 +139,44 @@
                         <tbody>
                             <tr>
                                 <td>Goal</td>
-                                <td>@*<span v-cloak>{{ thisMonthGoal }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.hvline.offGoal }}</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.lvline.offGoal }}</span>
+                                    }
+                                </td>
                             </tr>
                             <tr>
                                 <td>Run Rate</td>
-                                <td>@*<span v-cloak>{{ thisMonthRunRate }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.hvline.runRate }}</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.lvline.runRate }}</span>
+                                    }
+
+                                </td>
                             </tr>
                             <tr>
                                 <td>MTD Actual</td>
-                                <td>@*<span v-cloak>{{ thisMonthActual }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.hvline.MTDActual }}</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ thisMonthAchievedGoals.lvline.MTDActual }}</span>
+                                    }
+
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -146,15 +204,42 @@
                         <tbody>
                             <tr>
                                 <td>Mth Target</td>
-                                <td>@*<span v-cloak>{{ taktTimeMthTarget }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.hvline.mthTarget }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.lvline.mthTarget }} min</span>
+                                    }
+                                </td>
                             </tr>
                             <tr>
                                 <td>Yesterday</td>
-                                <td>@*<span v-cloak>{{ taktTimeYesterday }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.hvline.yesterday }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.lvline.yesterday }} min</span>
+                                    }
+                                </td>
                             </tr>
                             <tr>
                                 <td>Ave MTD</td>
-                                <td>@*<span v-cloak>{{ taktTimeAveMTD }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.hvline.averageMtd }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ taktTime.lvline.averageMtd }} min</span>
+                                    }
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -170,15 +255,44 @@
                         <tbody>
                             <tr>
                                 <td>Daily Goal</td>
-                                <td>@*<span v-cloak>{{ lineStopDailyGoal }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.hvline.dailyGoal }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.lvline.dailyGoal }} min</span>
+                                    }
+                                </td>
                             </tr>
                             <tr>
                                 <td>Yesterday</td>
-                                <td>@*<span v-cloak>{{ lineStopYesterday }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.hvline.yesterday }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.lvline.yesterday }} min</span>
+                                    }
+
+                                </td>
                             </tr>
                             <tr>
                                 <td>Ave MTD</td>
-                                <td>@*<span v-cloak>{{ lineStopAveMTD }}</span>*@</td>
+                                <td>
+                                    @if (line == "hvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.hvline.aveMTD }} min</span>
+                                    }
+                                    else if (line == "lvline")
+                                    {
+                                        <span v-cloak>{{ lineStop.lvline.aveMTD }} min</span>
+                                    }
+
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -186,6 +300,7 @@
             </div>
         </div>
         <script src="~/Scripts/vue.min.js"></script>
+        <script src="https://unpkg.com/vue-router"></script>
         <script src="~/Scripts/jquery-1.10.2.min.js"></script>
         <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
         <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
