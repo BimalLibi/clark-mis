@@ -47,8 +47,7 @@
                                         <div class="form-group">
                                             <div class="col-md-12">
                                                 <label>Year<span class="text-danger">*</span></label>
-                                                <div class="btn-group bootstrap-select form-control">
-                                                    <select class="form-control" id="Year" name="Year">
+                                                    <select class="form-control dropdown-toggle" id="Year" name="Year">
                                                         <option>--Select Year--</option>
                                                         @foreach (SelectListItem option in Model.Years)
                                                         {
@@ -59,7 +58,6 @@
                                                         }
                                                     </select>
                                                     @Html.ValidationMessageFor(q => q.Year, "", htmlAttributes: new { @class = "text-danger" })
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -67,8 +65,7 @@
                                         <div class="form-group">
                                             <div class="col-md-12">
                                                 <label>Month<span class="text-danger">*</span></label>
-                                                <div class="btn-group bootstrap-select form-control">
-                                                    <select class="form-control" id="Month" name="Month">
+                                                    <select class="form-control dropdown-toggle" id="Month" name="Month">
                                                         <option>--Select Months--</option>
                                                         @foreach (SelectListItem option in EnumHelper.GetSelectList(typeof(MonthEnum)))
                                                         {
@@ -79,7 +76,6 @@
                                                         }
                                                     </select>
                                                     @Html.ValidationMessageFor(q => q.Month, "", htmlAttributes: new { @class = "text-danger" })
-                                                </div>
                                             </div>
                                         </div>
                                     </div>

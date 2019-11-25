@@ -36,7 +36,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">Shift Duration (in minutes)<span class="text-danger">*</span></label>
+                                                        <label for="ShiftDuration">Shift Duration (in minutes)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.ShiftDuration, new { @class = "form-control", @placeholder = "Shift Duration (in minutes)", @id = "ShiftDuration" })
                                                         @Html.ValidationMessageFor(q => q.ShiftDuration, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -47,27 +47,23 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label>Year<span class="text-danger">*</span></label>
-                                                        <div class="btn-group bootstrap-select form-control">
+                                                        <label for="Year">Year<span class="text-danger">*</span></label>
                                                             @Html.DropDownListFor(q => q.Year, _year, "--Select Year--", new { @class = "dropdown-toggle form-control", @required = "required", @id = "Year" })
                                                             @Html.ValidationMessageFor(q => q.Year, "", htmlAttributes: new { @class = "text-danger" })
 
-                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label>Month<span class="text-danger">*</span></label>
-                                                        <div class="btn-group bootstrap-select form-control">
+                                                        <label for="Month">Month<span class="text-danger">*</span></label>
                                                             @Html.DropDownList("Month",
                                                                EnumHelper.GetSelectList(typeof(ManufacturingInformationSystem.Entities.Enum.MonthEnum)),
                                                                "--Select Month--",
                                                                new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
                                                             @Html.ValidationMessageFor(q => q.Month, "", htmlAttributes: new { @class = "text-danger" })
 
-                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -75,7 +71,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">HV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        <label for="HVLineTarget">HV Line Target (in minutes)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.HVLineTarget, new { @class = "form-control", @placeholder = "HV Line Target (in minutes)", @id = "HVLineTarget" })
                                                         @Html.ValidationMessageFor(q => q.HVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -85,7 +81,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">LV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                                        <label for="LVLineTarget">LV Line Target (in minutes)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.LVLineTarget, new { @class = "form-control", @placeholder = "LV Line Target (in minutes)", @id = "LVLineTarget" })
                                                         @Html.ValidationMessageFor(q => q.LVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -96,7 +92,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">HV Rate (# units)<span class="text-danger">*</span></label>
+                                                        <label for="HVRate">HV Rate (# units)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.HVRate, new { @class = "form-control", @placeholder = "HV Rate (# units)", @id = "HVRate" })
                                                         @Html.ValidationMessageFor(q => q.HVRate, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -106,7 +102,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">LV Rate (# units)<span class="text-danger">*</span></label>
+                                                        <label for="LVRate">LV Rate (# units)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.LVRate, new { @class = "form-control", @placeholder = "LV Rate (# units)", @id = "LVRate" })
                                                         @Html.ValidationMessageFor(q => q.LVRate, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -117,7 +113,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">HV Line Stop Goal (in minutes)<span class="text-danger">*</span></label>
+                                                        <label for="HVLineStopGoal">HV Line Stop Goal (in minutes)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.HVLineStopGoal, new { @class = "form-control", @placeholder = "HV Line Stop Goal (in minutes)", @id = "HVLineStopGoal" })
                                                         @Html.ValidationMessageFor(q => q.HVLineStopGoal, "", htmlAttributes: new { @class = "text-danger" })
 
@@ -127,7 +123,7 @@
                                             <div class="col-xs-12 col-sm-6">
                                                 <div class="form-group">
                                                     <div class="col-md-12">
-                                                        <label for="Name">LV Line Stop Goal (in minutes)<span class="text-danger">*</span></label>
+                                                        <label for="LVLineStopGoal">LV Line Stop Goal (in minutes)<span class="text-danger">*</span></label>
                                                         @Html.TextBoxFor(model => model.LVLineStopGoal, new { @class = "form-control", @placeholder = "LV Line Stop Goal (in minutes))", @id = "LVLineStopGoal" })
                                                         @Html.ValidationMessageFor(q => q.LVLineStopGoal, "", htmlAttributes: new { @class = "text-danger" })
 
