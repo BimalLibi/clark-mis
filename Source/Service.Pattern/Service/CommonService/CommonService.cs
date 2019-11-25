@@ -212,6 +212,36 @@ namespace Service.Pattern
             }
         }
 
+        public ValidationDTO UpdateConfigSubScheduleDays(string keySystemName, int day)
+        {
+            var result = new ValidationDTO();
+            try
+            {
+                if (day > 0)
+                {
+                    var model = _applicationConfig.GetAllQueryable().Where(q => q.KeySystemName.ToLower() == keySystemName.ToLower()).FirstOrDefault();
+                    model.KeyValue = day.ToString();
+
+                    _applicationConfig.Update(model);
+
+                    result.Output = _unitOfWork.Commit();
+                    result.Message = "Sub-Schedule Days was successfully updated.";
+                }
+                else
+                {
+                    result.Output = false;
+                    result.Message = "Sub-Schedule Days entered was not valid.";
+                }
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
         public ValidationDTO UpdateConfigNumberOfDays(int day)
         {
             var result = new ValidationDTO();
@@ -812,7 +842,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
+                    andonEventResponse.AndonStoppageDuration = Convert.ToInt64((DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).TotalMilliseconds);
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }
@@ -864,7 +894,7 @@ namespace Service.Pattern
                 if (pendingAndonEventResponse != null)
                 {
                     var andonEventResponse = pendingAndonEventResponse;
-                    andonEventResponse.AndonStoppageDuration = (DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).Milliseconds;
+                    andonEventResponse.AndonStoppageDuration = Convert.ToInt64((DateTime.Now - andonEventResponse.ResponseAwaitingFromDateTime).TotalMilliseconds);
                     _andonEventResponseRepository.Update(andonEventResponse);
                 }
             }

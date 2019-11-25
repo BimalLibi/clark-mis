@@ -303,7 +303,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
-            cmd.CommandText = "AndOnReport_Sanam";
+            cmd.CommandText = "AndOnReport";
 
             var parameters = new List<SqlParameter>();
 
