@@ -35,7 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
-                if(result.ToLower() == "success")
+                if(result)
                 {
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully imported to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
                 }

@@ -19,7 +19,7 @@ namespace Service.Pattern.Service
         private readonly IRepository<ProcessSheetSubSchedules> _processSheetSubSchedulesRepo;
 
         public ProcessSheetSubScheduleService(
-            IAuthenticationHelper authenticationHelper, 
+            IAuthenticationHelper authenticationHelper,
             IUnitOfWorkAsync unitOfWork,
             IStoredProcedureRepository storedProcedureRepository,
             IRepository<ProcessSheetSubSchedules> processSheetSubSchedulesRepo
@@ -33,10 +33,35 @@ namespace Service.Pattern.Service
         #endregion
 
         #region SubSchedule Services
-        public string SyncProjectSheetWithSubScheduleProcess()
+        public bool SyncProjectSheetWithSubScheduleProcess()
         {
-            string result= _storeProcedureRepository.QueueSubScheduleData(_authenticationHelper.LoggedInUserID);
-            return result;
+            try
+            {
+                var _lstProjectSheet = _storeProcedureRepository.QueueSubScheduleData();
+                var _lstSubSchedules = _processSheetSubSchedulesRepo.GetAllQueryable().ToList();
+                foreach (ProcessSheetSubSchedules subSchedule in from ps in _lstProjectSheet
+                                            where !_lstSubSchedules.Any(x => x.ProjectSheetId == ps)
+                                            let subSchedule = new ProcessSheetSubSchedules
+                                            {
+                                                Id = Guid.NewGuid(),
+                                                ProjectSheetId = ps,
+                                                CreatedBy = _authenticationHelper.LoggedInUserID,
+                                                CreatedDate = DateTime.Now,
+                                                ScheduledDate = DateTime.Now,
+                                                IsDisplayed = true
+                                            }
+                                            select subSchedule)
+                {
+                    _processSheetSubSchedulesRepo.Insert(subSchedule);
+                }
+
+                _unitOfWork.SaveChanges();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
         #endregion

@@ -43,6 +43,6 @@ namespace Repository.Pattern.Repositories
         List<ReportColumnsInfo> GetSchemaForQualityReport4(string questions);
         DataSet GetQualityModuleReport4Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false);
         
-        string QueueSubScheduleData(Guid userId);
+        List<Guid> QueueSubScheduleData();
     }
 }

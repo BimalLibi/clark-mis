@@ -8,6 +8,6 @@ namespace Service.Pattern.Service
 {
     public interface IProcessSheetSubScheduleService
     {
-        string SyncProjectSheetWithSubScheduleProcess();
+        bool SyncProjectSheetWithSubScheduleProcess();
     }
 }

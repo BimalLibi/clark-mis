@@ -853,19 +853,21 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
     
-        public string QueueSubScheduleData(Guid userId)
+        public List<Guid> QueueSubScheduleData()
         {
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.CommandText = "SP_QueueSubSchedulesFromProjectSheet";
 
-            var parameter = new SqlParameter("@CreatedBy", userId);   
-            cmd.Parameters.Add(parameter);
             dbContext.Database.Connection.Open();
 
-            string result = Convert.ToString(cmd.ExecuteScalar());
-            return result;
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<Guid>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
         }
     }
 }
