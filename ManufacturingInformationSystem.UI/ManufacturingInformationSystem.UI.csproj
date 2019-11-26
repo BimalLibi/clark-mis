@@ -2457,6 +2457,7 @@
     <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\Index.cshtml" />
+    <Content Include="Views\ProcessSheetSubSchedule\SyncSubSchedulesFromProjectSheet.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

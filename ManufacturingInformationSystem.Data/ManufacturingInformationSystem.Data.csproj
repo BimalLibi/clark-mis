@@ -318,6 +318,10 @@
     <Compile Include="Migrations\201911250555331_SubSchedules.Designer.cs">
       <DependentUpon>201911250555331_SubSchedules.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201911260830485_ChangeColumnName.cs" />
+    <Compile Include="Migrations\201911260830485_ChangeColumnName.Designer.cs">
+      <DependentUpon>201911260830485_ChangeColumnName.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -536,6 +540,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201911250555331_SubSchedules.resx">
       <DependentUpon>201911250555331_SubSchedules.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201911260830485_ChangeColumnName.resx">
+      <DependentUpon>201911260830485_ChangeColumnName.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

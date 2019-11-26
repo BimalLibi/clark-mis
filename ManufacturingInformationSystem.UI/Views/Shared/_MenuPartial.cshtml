@@ -1,184 +1,184 @@
 ﻿<!-- START X-NAVIGATION -->
-<ul class="x-navigation" id="sidebar-menu">
-    <!-- END TOGGLE NAVIGATION -->
-    <li class="xn-logo">
-        <a href="~/Home/Index"></a>
-        <a href="#" class="x-navigation-control"></a>
-    </li>
-    <li class="xn-profile">
-        <div class="profile">
+    <ul class="x-navigation" id="sidebar-menu">
+        <!-- END TOGGLE NAVIGATION -->
+        <li class="xn-logo">
+            <a href="~/Home/Index"></a>
+            <a href="#" class="x-navigation-control"></a>
+        </li>
+        <li class="xn-profile">
+            <div class="profile">
 
-            <div class="profile-data">
-                @{ var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
-                    var user = userIdentity == null ? string.Empty : userIdentity.Value;
-                    <div class="profile-data-name">Welcome @user</div>
-                }
+                <div class="profile-data">
+                    @{ var userIdentity = System.Security.Claims.ClaimsPrincipal.Current.Claims.Where(q => q.Type.Contains("LoggedInUserName")).FirstOrDefault();
+                        var user = userIdentity == null ? string.Empty : userIdentity.Value;
+                        <div class="profile-data-name">Welcome @user</div>
+                    }
+                </div>
             </div>
-        </div>
-    </li>
-    <li class="xn-title"></li>
-    <li id="dashboard">
-        <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
-    </li>
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
-    {
-        <li id="usermanagement">
-            <a href="/UserManagement/Index" class="w waves-effect parentMenu">
-                <span class="fa fa-users"></span><span class="xn-text"> User Management </span>
-            </a>
         </li>
-    }
-
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
-    {
-        <li class="has_sub" id="truck">
-            <a href="/TruckModel/Index" class="w waves-effect parentMenu">
-                <span class="img-icon">
-                    <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
-                </span>
-                <span class="xn-text"> Truck Model Management </span>
-            </a>
+        <li class="xn-title"></li>
+        <li id="dashboard">
+            <a href="/Home/Index"><span class="fa fa-desktop"></span> <span class="xn-text">Dashboard</span></a>
         </li>
-    }
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("UserManagement"))
+        {
+            <li id="usermanagement">
+                <a href="/UserManagement/Index" class="w waves-effect parentMenu">
+                    <span class="fa fa-users"></span><span class="xn-text"> User Management </span>
+                </a>
+            </li>
+        }
+
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("TruckModel"))
+        {
+            <li class="has_sub" id="truck">
+                <a href="/TruckModel/Index" class="w waves-effect parentMenu">
+                    <span class="img-icon">
+                        <img class="sidebar-forklift-img" src="~/Content/img/icon-forklift.svg" />
+                    </span>
+                    <span class="xn-text"> Truck Model Management </span>
+                </a>
+            </li>
+        }
 
 
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement") ||
-                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement") ||
-                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement") ||
-                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement") ||
-                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement") ||
-                    ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-    {
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement") ||
+                        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement") ||
+                        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement") ||
+                        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement") ||
+                        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement") ||
+                        ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+        {
 
-        <li class="has_sub xn-openable">
-            <a href="#">
-                <span class="fa fa-dashboard"></span>
-                <span class="xn-text">QA Module</span>
-            </a>
-            <ul>
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
-                {
-                    <li class="has_sub" id="arcause">
-                        <a href="/QAQuestionCategory/Index" class="w waves-effect">
-                            <span class="xn-text"> QA Category Management</span>
+            <li class="has_sub xn-openable">
+                <a href="#">
+                    <span class="fa fa-dashboard"></span>
+                    <span class="xn-text">QA Module</span>
+                </a>
+                <ul>
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
+                    {
+                        <li class="has_sub" id="arcause">
+                            <a href="/QAQuestionCategory/Index" class="w waves-effect">
+                                <span class="xn-text"> QA Category Management</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement"))
+                    {
+                        <li class="has_sub" id="arcause">
+                            <a href="/QAQuestionSeverity/Index" class="w waves-effect">
+                                <span class="xn-text">  QA Severity Management </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement"))
+                    {
+                        <li class="has_sub" id="arcause">
+                            <a href="/AdjustmentRootCause/Index" class="w waves-effect">
+                                <span class="xn-text"> Adjustment Root Cause Management </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPickListTypeManagement"))
+                    {
+                        <li class="has_sub" id="arcause">
+                            <a href="/QAPicklistType/Index" class="w waves-effect">
+                                <span class="xn-text"> Picklist Type Management </span>
+                            </a>
+                        </li>
+                    }
+
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement"))
+                    {
+                        <li class="has_sub" id="arcause">
+                            <a href="/QAPicklist/Index" class="w waves-effect">
+                                <span class="xn-text"> Picklist Management </span>
+                            </a>
+                        </li>
+                    }
+
+                    <!-------TruckFamilyQuestionSetManagement------>
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
+                    {
+                        <li class="has_sub" id="TruckFamilyQuestionSetManagement">
+                            <a href="/TruckFamilyQuestionSetManagement/Index" class="w waves-effect ">
+                                <span class="xn-text"> QA Question Management </span>
+                            </a>
+                        </li>
+                    }
+
+                    <!-------QualityModuleFailedReport------>
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleFailedReport">
+                            <a href="/QualityModuleReport/FailedReport" class="w waves-effect ">
+                                <span class="xn-text">  Quality Module Detail Report </span>
+                            </a>
+                        </li>
+                    }
+
+                    <!-------QualityModuleSummaryReport------>
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleSummaryReport">
+                            <a href="/QualityModuleReport/SummaryReport" class="w waves-effect ">
+                                <span class="xn-text"> Quality Module Summary Report </span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleReport1">
+                            <a href="/QualityModuleReport/Report1" class="w waves-effect ">
+                                <span class="xn-text"> Inspection Summary Report</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleReport5">
+                            <a href="/QualityModuleReport/Report5" class="w waves-effect ">
+                                <span class="xn-text"> Inspection Summary Report WIP</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleReport2And3">
+                            <a href="/QualityModuleReport/Report2And3" class="w waves-effect ">
+                                <span class="xn-text"> Summary By Category Report</span>
+                            </a>
+                        </li>
+                    }
+
+                    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                    {
+                        <li class="has_sub" id="QualityModuleReport4">
+                            <a href="/QualityModuleReport/Report4" class="w waves-effect ">
+                                <span class="xn-text"> Summary By Pick List Report</span>
+                            </a>
+                        </li>
+                    }
+                    <li class="has_sub" id="qausermanual">
+                        <a href="/resources/qausermanual.pdf" target="_blank" class="w waves-effect">
+                            <span class="xn-text"> User Manual</span>
                         </a>
                     </li>
-                }
+                </ul>
+            </li>
 
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionSeverityManagement"))
-                {
-                    <li class="has_sub" id="arcause">
-                        <a href="/QAQuestionSeverity/Index" class="w waves-effect">
-                            <span class="xn-text">  QA Severity Management </span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("AdjustmentRootCauseManagement"))
-                {
-                    <li class="has_sub" id="arcause">
-                        <a href="/AdjustmentRootCause/Index" class="w waves-effect">
-                            <span class="xn-text"> Adjustment Root Cause Management </span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPickListTypeManagement"))
-                {
-                    <li class="has_sub" id="arcause">
-                        <a href="/QAPicklistType/Index" class="w waves-effect">
-                            <span class="xn-text"> Picklist Type Management </span>
-                        </a>
-                    </li>
-                }
-
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAPicklistManagement"))
-                {
-                    <li class="has_sub" id="arcause">
-                        <a href="/QAPicklist/Index" class="w waves-effect">
-                            <span class="xn-text"> Picklist Management </span>
-                        </a>
-                    </li>
-                }
-
-                <!-------TruckFamilyQuestionSetManagement------>
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionManagement"))
-                {
-                    <li class="has_sub" id="TruckFamilyQuestionSetManagement">
-                        <a href="/TruckFamilyQuestionSetManagement/Index" class="w waves-effect ">
-                            <span class="xn-text"> QA Question Management </span>
-                        </a>
-                    </li>
-                }
-
-                <!-------QualityModuleFailedReport------>
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleFailedReport">
-                        <a href="/QualityModuleReport/FailedReport" class="w waves-effect ">
-                            <span class="xn-text">  Quality Module Detail Report </span>
-                        </a>
-                    </li>
-                }
-
-                <!-------QualityModuleSummaryReport------>
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleSummaryReport">
-                        <a href="/QualityModuleReport/SummaryReport" class="w waves-effect ">
-                            <span class="xn-text"> Quality Module Summary Report </span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleReport1">
-                        <a href="/QualityModuleReport/Report1" class="w waves-effect ">
-                            <span class="xn-text"> Inspection Summary Report</span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleReport5">
-                        <a href="/QualityModuleReport/Report5" class="w waves-effect ">
-                            <span class="xn-text"> Inspection Summary Report WIP</span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleReport2And3">
-                        <a href="/QualityModuleReport/Report2And3" class="w waves-effect ">
-                            <span class="xn-text"> Summary By Category Report</span>
-                        </a>
-                    </li>
-                }
-
-                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
-                {
-                    <li class="has_sub" id="QualityModuleReport4">
-                        <a href="/QualityModuleReport/Report4" class="w waves-effect ">
-                            <span class="xn-text"> Summary By Pick List Report</span>
-                        </a>
-                    </li>
-                }
-                <li class="has_sub" id="qausermanual">
-                    <a href="/resources/qausermanual.pdf" target="_blank" class="w waves-effect">
-                        <span class="xn-text"> User Manual</span>
-                    </a>
-                </li>
-            </ul>
-        </li>
-
-    }
-    @*TaktTime menu start*@
-    @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
-    {*@
+        }
+        @*TaktTime menu start*@
+        @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
+        {*@
 
         <li class="has_sub xn-openable">
             <a href="#">
@@ -188,39 +188,39 @@
             <ul>
                 @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAQuestionCategoryManagement"))
                 {*@
-                    <li class="has_sub" id="arcause">
-                        <a href="/TaktTime/Index" class="w waves-effect">
-                            <span class="xn-text"> Takt Time Management</span>
-                        </a>
-                    </li>
+                <li class="has_sub" id="arcause">
+                    <a href="/TaktTime/Index" class="w waves-effect">
+                        <span class="xn-text"> Takt Time Management</span>
+                    </a>
+                </li>
                 @*}*@
-                
+
             </ul>
         </li>
 
-    @*}*@
-    @*TaktTime Menu Ends*@
+        @*}*@
+        @*TaktTime Menu Ends*@
 
 
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
-    {
-        <li class="has_sub" id="stationMgmt">
-            <a href="/Station/Index" class="w waves-effect parentMenu">
-                <span class="fa fa-wrench"></span><span class="xn-text"> Station Management </span>
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("StationManagement"))
+        {
+            <li class="has_sub" id="stationMgmt">
+                <a href="/Station/Index" class="w waves-effect parentMenu">
+                    <span class="fa fa-wrench"></span><span class="xn-text"> Station Management </span>
 
-            </a>
-        </li>
-    }
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
-    {
-        <li class="has_sub" id="importProcess">
+                </a>
+            </li>
+        }
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+        {
+            <li class="has_sub" id="importProcess">
 
-            <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
-                <span class="fa fa-download"></span><span class="xn-text"> Import Process Sheet </span>
-            </a>
-        </li>
-    }
-    @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
+                <a href="/ProjectSheet/ImportProcessSheet" class="w waves-effect parentMenu">
+                    <span class="fa fa-download"></span><span class="xn-text"> Import Process Sheet </span>
+                </a>
+            </li>
+        }
+        @*@if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetSchedule"))
         {
             <li class="has_sub" id="processSchedule">
                 <a href="/ProjectSheetSchedule" class="w waves-effect parentMenu">
@@ -228,60 +228,69 @@
                 </a>
             </li>
         }*@
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
-    {
-        <li class="has_sub" id="projectSheet">
-            <a href="/ProjectSheet" class="w waves-effect parentMenu">
-                <span class="fa fa-bar-chart"></span><span class="xn-text"> Project Sheet </span>
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("ProjectSheetManagement"))
+        {
+            <li class="has_sub" id="projectSheet">
+                <a href="/ProjectSheet" class="w waves-effect parentMenu">
+                    <span class="fa fa-bar-chart"></span><span class="xn-text"> Project Sheet </span>
+                </a>
+            </li>
+        }
+
+        <li>
+            <a href="/EngineerProcessSheetSnapshot" target="_blank" class="w waves-effect parentMenu">
+                <span class="fa fa-tablet"></span><span class="xn-text"> Interactive UI </span>
+            </a>
+            <div class="informer informer-warning"><a href="/EngineerProcessSheetSnapshot" target="_blank"><span class="fa fa-external-link"></span></a></div>
+        </li>
+        <li class="has_sub" id="andonReport">
+            <a href="/AndonReport" class="w waves-effect parentMenu">
+                <span class="fa fa-bookmark"></span><span class="xn-text"> ANDON Report</span>
             </a>
         </li>
-    }
-
-    <li>
-        <a href="/EngineerProcessSheetSnapshot" target="_blank" class="w waves-effect parentMenu">
-            <span class="fa fa-tablet"></span><span class="xn-text"> Interactive UI </span>
-        </a>
-        <div class="informer informer-warning"><a href="/EngineerProcessSheetSnapshot" target="_blank"><span class="fa fa-external-link"></span></a></div>
-    </li>
-    <li class="has_sub" id="andonReport">
-        <a href="/AndonReport" class="w waves-effect parentMenu">
-            <span class="fa fa-bookmark"></span><span class="xn-text"> ANDON Report</span>
-        </a>
-    </li>
-    <li class="has_sub" id="andonStationBulb">
-        <a href="/AndonStationBulb" class="w waves-effect parentMenu">
-            <span class="fa fa-lightbulb-o"></span><span class="xn-text"> ANDON Station Bulb</span>
-        </a>
-    </li>
-    <li class="has_sub" id="changePassword">
-        <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
-            <span class="fa fa-refresh"></span><span class="xn-text"> Change Password</span>
-        </a>
-    </li>
-    <li class="has_sub" id="usermanual">
-        <a href="/resources/usermanual.pdf" target="_blank" class="w waves-effect parentMenu">
-            <span class="fa fa-question"></span><span class="xn-text"> User Manual</span>
-        </a>
-    </li>
-
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SyncLocalMISImportFromBAAN"))
-    {
-        <li class="has_sub" id="syncfrombaan">
-            <a href="/ProjectSheet/SyncFromBAAN" class="w waves-effect parentMenu">
-                <span class="fa fa-refresh"></span><span class="xn-text"> Sync From BAAN </span>
+        <li class="has_sub" id="andonStationBulb">
+            <a href="/AndonStationBulb" class="w waves-effect parentMenu">
+                <span class="fa fa-lightbulb-o"></span><span class="xn-text"> ANDON Station Bulb</span>
             </a>
         </li>
-    }
-
-    @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SequenceMigration"))
-    {
-        <li class="has_sub" id="projectSheet">
-            <a href="/SequenceMigration/ConfirmResequence" class="w waves-effect parentMenu">
-                <span class="fa fa-random"></span><span class="xn-text"> Migrate Sequence Number </span>
+        <li class="has_sub" id="changePassword">
+            <a href="/Account/ChangePassword" class="w waves-effect parentMenu">
+                <span class="fa fa-refresh"></span><span class="xn-text"> Change Password</span>
             </a>
         </li>
-    }
+        <li class="has_sub" id="usermanual">
+            <a href="/resources/usermanual.pdf" target="_blank" class="w waves-effect parentMenu">
+                <span class="fa fa-question"></span><span class="xn-text"> User Manual</span>
+            </a>
+        </li>
+
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SyncLocalMISImportFromBAAN"))
+        {
+            <li class="has_sub" id="syncfrombaan">
+                <a href="/ProjectSheet/SyncFromBAAN" class="w waves-effect parentMenu">
+                    <span class="fa fa-refresh"></span><span class="xn-text"> Sync From BAAN </span>
+                </a>
+            </li>
+        }
+
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SyncLocalMISImportFromBAAN"))
+        {
+            <li class="has_sub" id="syncfromprojectsheet">
+                <a href="/ProcessSheetSubSchedule/SyncSubSchedulesFromProjectSheet" class="w waves-effect parentMenu">
+                    <span class="fa fa-refresh"></span><span class="xn-text"> Sync Sub-Schedules </span>
+                </a>
+            </li>
+        }
+
+        @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("SequenceMigration"))
+        {
+            <li class="has_sub" id="projectSheet">
+                <a href="/SequenceMigration/ConfirmResequence" class="w waves-effect parentMenu">
+                    <span class="fa fa-random"></span><span class="xn-text"> Migrate Sequence Number </span>
+                </a>
+            </li>
+        }
 
 
-</ul>
+    </ul>
 <!-- END X-NAVIGATION -->

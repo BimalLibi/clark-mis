@@ -112,7 +112,7 @@ namespace ManufacturingInformationSystem.Data.Migrations
                 c => new
                     {
                         Id = c.Guid(nullable: false),
-                        ProjecSheetId = c.Guid(nullable: false),
+                        ProjectSheetId = c.Guid(nullable: false),
                         ScheduledDate = c.DateTime(nullable: false),
                         IsDisplayed = c.Boolean(nullable: false),
                         CreatedBy = c.Guid(nullable: false),
@@ -124,8 +124,8 @@ namespace ManufacturingInformationSystem.Data.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.ApplicationUser", t => t.CreatedByUser_Id)
                 .ForeignKey("dbo.ApplicationUser", t => t.ModifiedBy)
-                .ForeignKey("dbo.ProjectSheet", t => t.ProjecSheetId)
-                .Index(t => t.ProjecSheetId)
+                .ForeignKey("dbo.ProjectSheet", t => t.ProjectSheetId)
+                .Index(t => t.ProjectSheetId)
                 .Index(t => t.ModifiedBy)
                 .Index(t => t.CreatedByUser_Id);
             
@@ -133,7 +133,7 @@ namespace ManufacturingInformationSystem.Data.Migrations
         
         public override void Down()
         {
-            DropForeignKey("dbo.ProcessSheetSubSchedules", "ProjecSheetId", "dbo.ProjectSheet");
+            DropForeignKey("dbo.ProcessSheetSubSchedules", "ProjectSheetId", "dbo.ProjectSheet");
             DropForeignKey("dbo.ProcessSheetSubSchedules", "ModifiedBy", "dbo.ApplicationUser");
             DropForeignKey("dbo.ProcessSheetSubSchedules", "CreatedByUser_Id", "dbo.ApplicationUser");
             DropForeignKey("dbo.ProcessSheetSubScheduleProcessingStageStatus", "SubScheduleProcessingStageId", "dbo.SubScheduleProcessingStage");
@@ -151,7 +151,7 @@ namespace ManufacturingInformationSystem.Data.Migrations
             DropForeignKey("dbo.ProcessSheetSubSchedulePicklist", "CreatedByUser_Id", "dbo.ApplicationUser");
             DropIndex("dbo.ProcessSheetSubSchedules", new[] { "CreatedByUser_Id" });
             DropIndex("dbo.ProcessSheetSubSchedules", new[] { "ModifiedBy" });
-            DropIndex("dbo.ProcessSheetSubSchedules", new[] { "ProjecSheetId" });
+            DropIndex("dbo.ProcessSheetSubSchedules", new[] { "ProjectSheetId" });
             DropIndex("dbo.ProcessSheetSubScheduleProcessingStageStatus", new[] { "CreatedByUser_Id" });
             DropIndex("dbo.ProcessSheetSubScheduleProcessingStageStatus", new[] { "ModifiedBy" });
             DropIndex("dbo.ProcessSheetSubScheduleProcessingStageStatus", new[] { "SubScheduleProcessingStageId" });

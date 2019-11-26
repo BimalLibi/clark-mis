@@ -8,8 +8,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class ProcessSheetSubSchedulesDTO
     {
-        public Guid Id { get; set; }
-        public Guid ProjecSheetId { get; set; }
+        public Guid ProjectSheetId { get; set; }
         public DateTime ScheduledDate { get; set; }
         public bool IsDisplayed { get; set; }
         public Guid CreatedBy { get; set; }

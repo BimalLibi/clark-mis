@@ -343,6 +343,10 @@
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#syncfrombaan').addClass('active')
             }
+            else if (window.location.href.toString().toLowerCase().indexOf("syncfromprojectsheet") != -1) {
+                $('#sidebar-menu>ul li').removeClass('active')
+                $('#syncfromprojectsheet').addClass('active')
+            }
             else if (window.location.href.toString().toLowerCase().indexOf('projectsheet') != -1) {
                 $('#sidebar-menu>ul li').removeClass('active')
                 $('#projectSheet').addClass('active')

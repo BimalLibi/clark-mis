@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Service.Pattern.Service;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,11 +9,47 @@ namespace ManufacturingInformationSystem.UI.Controllers
 {
     public class ProcessSheetSubScheduleController : Controller
     {
+        private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
+
+        public ProcessSheetSubScheduleController(
+            IProcessSheetSubScheduleService processSheetSubSchedulesService
+            )
+        {
+            _processSheetSubSchedulesService = processSheetSubSchedulesService;
+        }
+
         // GET: SubSchedule
         public ActionResult Index()
         {
             ViewBag.Title = "SubSchedule";
             return View();
+        }
+
+        public ActionResult SyncSubSchedulesFromProjectSheet()
+        {
+            return View();
+        }
+
+        public JsonResult QueueSubScheduleData()
+        {
+            try
+            {
+                var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
+                if(result.ToLower() == "success")
+                {
+                    return Json(new { success = true, data = "", message = "Project Sheet data successfully imported to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, data = "", message = "Error occurred while importing from Project Sheet data to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         public JsonResult GetSubSchedules()

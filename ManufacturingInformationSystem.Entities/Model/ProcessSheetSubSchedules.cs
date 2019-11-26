@@ -18,7 +18,7 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         [Required]
         [ForeignKey("ProjectSheet")]
-        public Guid ProjecSheetId { get; set; }
+        public Guid ProjectSheetId { get; set; }
         public virtual ProjectSheet ProjectSheet { get; set; }
 
         [Required]
