@@ -223,6 +223,8 @@ window.app.TaktTimeManagement = (function ($) {
                 url: url
             }).done(function (response) {
                 $('#edittaktTimeModal').html(response);
+                $("#EditTaktTime").removeData("validator");
+                $("#EditTaktTime").removeData("unobtrusiveValidation");
                 $.validator.unobtrusive.parse("#EditTaktTime");
                 edittaktTimeModal.modal({ backdrop: 'static' });
                 
@@ -285,7 +287,7 @@ window.app.TaktTimeManagement = (function ($) {
             jQuery.ajaxSettings.traditional = false;
             var form = $("#AddTaktTime");
             if (!form.valid()) {
-                var msg = "Please fill all the required fields.";
+                var msg = "Please fill all the fields properly.";
                 errorBox(msg);
                 return;
             }
@@ -330,7 +332,7 @@ window.app.TaktTimeManagement = (function ($) {
 
             var form = $("#EditTaktTime");
             if (!form.valid()) {
-                var msg = "Please fill all the required fields.";
+                var msg = "Please fill all the fields properly.";
                 errorBox(msg);
                 return;
             }

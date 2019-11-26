@@ -39,6 +39,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int HVTarget { get; set; }
         public Guid LVTaktTimeId { get; set; }
         public int LVTarget { get; set; }
+        public DateTime MonthYearDateTime { get; set; }
     }
     public class TaktTimeCreateDTO
     {
@@ -61,11 +62,12 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int LVLineStopGoal { get; set; }
         public Guid HVLineTaktTimeId { get; set; }
         public Guid LVLineTaktTimeId { get; set; }
-        public MonthEnum Month { get; set; }
+        public int Month { get; set; }
         public int Year { get; set; }
         public int HVLineTarget { get; set; }
         public int LVLineTarget { get; set; }
 
         public IEnumerable<SelectListItem> Years { get; set; }
+        public IEnumerable<SelectListItem> Months { get; set; }
     }
 }

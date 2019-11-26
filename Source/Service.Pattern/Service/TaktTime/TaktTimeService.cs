@@ -45,7 +45,7 @@ namespace Service.Pattern.Service
                 {
                     HVLineTarget = entity.HVLineTarget,
                     LVLineTarget = entity.LVLineTarget,
-                    Month = entity.Month,
+                    Month = (int)entity.Month,
                     Year = entity.Year,
                     HVRate = entity.HVRate,
                     LVRate = entity.LVRate,
