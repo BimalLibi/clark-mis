@@ -39,6 +39,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int HVTarget { get; set; }
         public Guid LVTaktTimeId { get; set; }
         public int LVTarget { get; set; }
+        public DateTime MonthYearDateTime { get; set; }
     }
     public class TaktTimeCreateDTO
     {

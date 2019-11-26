@@ -83,6 +83,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 var res = new TaktTimeListDTO
                 {
+                    MonthYearDateTime = g.FirstOrDefault().TaktTimeDate,
                     MonthYear = g.FirstOrDefault().TaktTimeDate.ToString("MMMM yyyy")
                 };
                 var HVTargetRow = g.Where(x => x.AndOnLocation.Name.ToLower() == "hv").FirstOrDefault();
@@ -99,7 +100,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 param.sEcho,
                 iTotalDisplayRecords = result.Count(),
-                aaData = result.ToList().OrderByDescending(x => x.MonthYear),
+                aaData = result.ToList().OrderByDescending(x => x.MonthYearDateTime),
             }, JsonRequestBehavior.AllowGet);
         }
 

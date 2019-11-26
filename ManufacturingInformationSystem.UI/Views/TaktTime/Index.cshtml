@@ -61,7 +61,7 @@
                                                     <div class="form-group">
                                                         <div class="col-md-12">
                                                             <label for="Month">Month<span class="text-danger">*</span></label>
-                                                            @Html.DropDownList("Month",
+                                                            @Html.DropDownListFor(q=> q.Month,
                                                                EnumHelper.GetSelectList(typeof(ManufacturingInformationSystem.Entities.Enum.MonthEnum)),
                                                                "--Select Month--",
                                                                new { @class = "dropdown-toggle form-control", @required = "required", @id = "Month" })
