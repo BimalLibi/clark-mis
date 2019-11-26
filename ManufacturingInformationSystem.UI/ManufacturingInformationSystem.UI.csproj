@@ -1308,7 +1308,6 @@
     <Content Include="Scripts\App\QualityModuleWorkflow\QualityModule.js" />
     <Content Include="Scripts\App\Scan\main.js" />
     <Content Include="Scripts\App\Scan\Scan.js" />
-    <Content Include="Scripts\App\TaktTime\Create.js" />
     <Content Include="Scripts\App\TaktTime\TaktTimeManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
@@ -2454,7 +2453,6 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport5.cshtml" />
     <Content Include="Views\ProductionStatusBoard\Index.cshtml" />
     <Content Include="Views\TaktTime\Index.cshtml" />
-    <Content Include="Views\TaktTime\EditTaktTime.cshtml" />
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\Index.cshtml" />
   </ItemGroup>

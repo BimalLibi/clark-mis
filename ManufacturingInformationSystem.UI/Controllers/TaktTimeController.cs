@@ -168,7 +168,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 };
                 yearList.Add(year);
             }
-
+            var Months = (Enum.GetValues(typeof(MonthEnum)).Cast<int>().Select(e => new SelectListItem() { Text = Enum.GetName(typeof(MonthEnum), e), Value = e.ToString(), Selected = (e == hvLinequery.TaktTimeDate.Month) ? true : false })).ToList();
             var result = new TaktTimeEditDTO
             {
                 ShiftDuration = hvLinequery.ShiftDuration,
@@ -176,19 +176,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 LVLineTaktTimeId = lvLinequery.Id,
                 HVLineTarget = hvLinequery.Target,
                 LVLineTarget = lvLinequery.Target,
-                Month = (MonthEnum)hvLinequery.TaktTimeDate.Month,
+                Month = hvLinequery.TaktTimeDate.Month,
                 Year = hvLinequery.TaktTimeDate.Year,
-
                 HVRate = hvLinequery.Rate,
                 LVRate = lvLinequery.Rate,
                 HVLineStopGoal = hvLinequery.LineStopGoal,
                 LVLineStopGoal = lvLinequery.LineStopGoal,
-
+                Months = Months,
                 Years = yearList
             };
-
-            var monthList = new List<MonthEnum>();
-            ViewBag.Month = new SelectList(monthList, "value", "text");
             return View("_editTaktTime", result);
         }
 

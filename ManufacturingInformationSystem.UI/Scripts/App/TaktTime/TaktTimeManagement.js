@@ -223,6 +223,8 @@ window.app.TaktTimeManagement = (function ($) {
                 url: url
             }).done(function (response) {
                 $('#edittaktTimeModal').html(response);
+                $("#EditTaktTime").removeData("validator");
+                $("#EditTaktTime").removeData("unobtrusiveValidation");
                 $.validator.unobtrusive.parse("#EditTaktTime");
                 edittaktTimeModal.modal({ backdrop: 'static' });
                 
