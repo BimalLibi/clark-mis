@@ -68,8 +68,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             //var aveMTD = _taktTimeService.GetAllTaktTime().Where(t => t.AndOnLocation.Name == lineType).Average(t => t.Target);
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvMTHTarget.Rate != 0 ? Math.Round((hvMTHTarget.ShiftDuration / hvMTHTarget.Rate), 1).ToString() : "0",
-                LVLineData = lvMTHTarget.Rate != 0 ? Math.Round((lvMTHTarget.ShiftDuration / lvMTHTarget.Rate), 1).ToString() : "0"
+                HVLineData = (hvMTHTarget == null) ? "0" : (hvMTHTarget.Rate != 0 ? Math.Round((hvMTHTarget.ShiftDuration / hvMTHTarget.Rate), 1).ToString() : "0"),
+                LVLineData = (lvMTHTarget == null) ? "0" : (lvMTHTarget.Rate != 0 ? Math.Round((lvMTHTarget.ShiftDuration / lvMTHTarget.Rate), 1).ToString() : "0")
             };
         }
         public ProductionStatusBoardValidationDTO TaktTimeYesterday()
@@ -86,8 +86,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             var lvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "lvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(dateYesterday)).Count();
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvTruckScannedOffYesterdayCount != 0 ? Math.Round((double)(hvMTHTarget.ShiftDuration / hvTruckScannedOffYesterdayCount), 1).ToString() : "0",
-                LVLineData = lvTruckScannedOffYesterdayCount != 0 ? Math.Round((double)(lvMTHTarget.ShiftDuration / lvTruckScannedOffYesterdayCount), 1).ToString() : "0"
+                HVLineData = (hvMTHTarget == null) ? "0" : (hvTruckScannedOffYesterdayCount != 0 ? Math.Round((double)(hvMTHTarget.ShiftDuration / hvTruckScannedOffYesterdayCount), 1).ToString() : "0"),
+                LVLineData = (lvMTHTarget == null) ? "0" : (lvTruckScannedOffYesterdayCount != 0 ? Math.Round((double)(lvMTHTarget.ShiftDuration / lvTruckScannedOffYesterdayCount), 1).ToString() : "0")
             };
         }
         public ProductionStatusBoardValidationDTO TaktTimeAverageMtd()
@@ -127,8 +127,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvTruckScannedOffTillYesterdayCount != 0 ? Math.Round((double)(hvMTHTarget.ShiftDuration * noOfWorkingDays / hvTruckScannedOffTillYesterdayCount), 1).ToString() : "0",
-                LVLineData = lvTruckScannedOffTillYesterdayCount != 0 ? Math.Round((double)(lvMTHTarget.ShiftDuration * noOfWorkingDays / lvTruckScannedOffTillYesterdayCount), 1).ToString() : "0"
+                HVLineData = (hvMTHTarget == null) ? "0" : (hvTruckScannedOffTillYesterdayCount != 0 ? Math.Round((double)(hvMTHTarget.ShiftDuration * noOfWorkingDays / hvTruckScannedOffTillYesterdayCount), 1).ToString() : "0"),
+                LVLineData = (lvMTHTarget == null) ? "0" : (lvTruckScannedOffTillYesterdayCount != 0 ? Math.Round((double)(lvMTHTarget.ShiftDuration * noOfWorkingDays / lvTruckScannedOffTillYesterdayCount), 1).ToString() : "0")
             };
         }
 
@@ -141,8 +141,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvMTHTarget.Target.ToString(),
-                LVLineData = lvMTHTarget.Target.ToString()
+                HVLineData = (hvMTHTarget == null) ? "0" : hvMTHTarget.Target.ToString(),
+                LVLineData = (lvMTHTarget == null) ? "0" : lvMTHTarget.Target.ToString()
             };
         }
         public ProductionStatusBoardValidationDTO ThisMonthRunRate()
@@ -179,8 +179,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = Math.Round((hvMTHTarget.Rate * noOfWorkingDays), 1).ToString(),
-                LVLineData = Math.Round((lvMTHTarget.Rate * noOfWorkingDays), 1).ToString()
+                HVLineData = (hvMTHTarget == null) ? "0" : Math.Round((hvMTHTarget.Rate * noOfWorkingDays), 1).ToString(),
+                LVLineData = (lvMTHTarget == null) ? "0" : Math.Round((lvMTHTarget.Rate * noOfWorkingDays), 1).ToString()
             };
         }
         public ProductionStatusBoardValidationDTO ThisMonthMTDActual()
@@ -200,8 +200,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvTruckScannedOffTillYesterdayCount.ToString(),
-                LVLineData = lvTruckScannedOffTillYesterdayCount.ToString()
+                HVLineData = (hvMTHTarget == null) ? "0" : hvTruckScannedOffTillYesterdayCount.ToString(),
+                LVLineData = (lvMTHTarget == null) ? "0" : lvTruckScannedOffTillYesterdayCount.ToString()
             };
         }
 
@@ -214,8 +214,8 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvMTHTarget.LineStopGoal.ToString(),
-                LVLineData = lvMTHTarget.LineStopGoal.ToString()
+                HVLineData = (hvMTHTarget == null) ? "0" : hvMTHTarget.LineStopGoal.ToString(),
+                LVLineData = (lvMTHTarget == null) ? "0" : lvMTHTarget.LineStopGoal.ToString()
             };
         }
         public ProductionStatusBoardValidationDTO LineStopYesterday()
