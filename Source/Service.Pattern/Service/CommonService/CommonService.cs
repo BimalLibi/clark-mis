@@ -458,8 +458,8 @@ namespace Service.Pattern
                         var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null).FirstOrDefault();
                         if (andonEventResponse != null)
                         {
-                            andonEventResponse.AndOnCategoryId = model.Category;
-                            andonEventResponse.AndOnIssueLevelId = model.IssueLevelId;
+                            //andonEventResponse.AndOnCategoryId = model.Category;
+                            //andonEventResponse.AndOnIssueLevelId = model.IssueLevelId;
                             andonEventResponse.AndonIssueResponseTypeId = categoryChangedAndonIssueResponseType.Id;
                             andonEventResponse.RespondedAtDateTime = DateTime.Now;
                             _andonEventResponseRepository.Update(andonEventResponse);
@@ -503,7 +503,7 @@ namespace Service.Pattern
                         var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(r => r.AndonEventId == andOnEvent.Id && r.RespondedAtDateTime == null).FirstOrDefault();
                         if (andonEventResponse != null)
                         {
-                            andonEventResponse.AndOnCategoryId = model.Category;
+                            //andonEventResponse.AndOnCategoryId = model.Category;
                             andonEventResponse.AndOnIssueLevelId = model.IssueLevelId;
                             andonEventResponse.AndonIssueResponseTypeId = categoryChangedAndonIssueResponseType.Id;
                             andonEventResponse.RespondedAtDateTime = DateTime.Now;
