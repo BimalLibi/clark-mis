@@ -56,7 +56,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var result = "";
+                var result = _processSheetSubSchedulesService.GetSubSchedules();
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
