@@ -887,7 +887,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public List<SubSchedulePickListItemDTO> GetSubSchedulePickListItems(string projectSheetNumber)
+        public List<SubSchedulePickListItemDTO> GetWLD_PNT_PickList(string projectSheetNumber)
         {
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();

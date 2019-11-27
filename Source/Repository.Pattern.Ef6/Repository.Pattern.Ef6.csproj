@@ -81,6 +81,10 @@
     <Compile Include="Repositories\AndonEventResponseFlashRepository.cs" />
     <Compile Include="Repositories\AndonEventResponseRepository.cs" />
     <Compile Include="Repositories\AndonIssueResponseTypeRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetSubSchedulePicklistProcessingStageLogRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetSubSchedulePicklistProcessingStageRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetSubSchedulePicklistRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetSubScheduleProcessingStageStatusRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulesRepository.cs" />
     <Compile Include="Repositories\QAIssueImagesRepository.cs" />
     <Compile Include="Repositories\QualityCheckResultRepository.cs" />

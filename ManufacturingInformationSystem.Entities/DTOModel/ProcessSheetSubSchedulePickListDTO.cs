@@ -9,12 +9,25 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class ProcessSheetSubSchedulePickListDTO
     {
-        public ProjectSheet ProjectSheet { get; set; }
+        public GetProjectSheetPickListDTO ProjectSheet { get; set; }
         public List<SubSchedulePickListDTO> PickList { get; set; }
+    }
+
+    public class GetProjectSheetPickListDTO
+    {
+        public Guid Id { get; set; }
+        public string ProjectNumber { get; set; }
+        public string SerialNumber { get; set; }
+        public int SequenceNumber { get; set; }
     }
 
     public class SubSchedulePickListDTO
     {
+        public SubSchedulePickListDTO()
+        {
+            Stages = new List<SubSchedulePickListStagesDTO>();
+        }
+
         public Guid Id { get; set; }
         public string PartNumber { get; set; }
         public string Description { get; set; }

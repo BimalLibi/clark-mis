@@ -44,7 +44,7 @@ namespace Repository.Pattern.Repositories
         DataSet GetQualityModuleReport4Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false);
         
         List<Guid> QueueSubScheduleData();
-        List<SubSchedulePickListItemDTO> GetSubSchedulePickListItems(string projectSheetNumber);
+        List<SubSchedulePickListItemDTO> GetWLD_PNT_PickList(string projectSheetNumber);
         List<ProcessSheetSubSchedulesDTO> GetSubSchedules();
     }
 }
