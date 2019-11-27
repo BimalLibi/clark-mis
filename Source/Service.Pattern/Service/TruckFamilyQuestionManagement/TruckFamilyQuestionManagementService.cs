@@ -731,7 +731,7 @@ namespace Service.Pattern.Service
                     model.ModifiedDate = DateTime.Now;
                     model.ModifiedBy = _authenticationHelper.LoggedInUserID;
                     model.Question = entity.Question;
-                    model.PicklistTypeId = entity.PicklistTypeId == Guid.Empty ? model.PicklistTypeId : entity.PicklistTypeId;
+                    model.PicklistTypeId = (entity.PicklistTypeId == Guid.Empty || entity.PicklistTypeId == null) ? model.PicklistTypeId : entity.PicklistTypeId;
                     model.CategoryId = entity.CategoryId == Guid.Empty ? model.CategoryId : entity.CategoryId;
                     model.SeverityId = entity.SeverityId == Guid.Empty ? model.SeverityId : entity.SeverityId; ;
 
