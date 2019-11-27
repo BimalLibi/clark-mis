@@ -66,5 +66,40 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
+
+        public JsonResult GetSubSchedulePicklistByProject(Guid projectSheetId)
+        {
+            try
+            {
+                var result = _processSheetSubSchedulesService.GetSubSchedulePicklistByProjectSheet(projectSheetId);
+                if(result == null)
+                {
+                    return Json(new { success = false, data = "", message= "ProjectSheetId not found." }, JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        public JsonResult ChangeSubSchedulePicklistStatus()
+        {
+            try
+            {
+                
+                return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                var path = Server.MapPath("~/logs/");
+                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }

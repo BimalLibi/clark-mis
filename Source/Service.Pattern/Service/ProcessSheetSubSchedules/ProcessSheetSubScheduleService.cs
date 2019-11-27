@@ -1,4 +1,5 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Enum;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -16,16 +17,24 @@ namespace Service.Pattern.Service
         #region Initialization
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
+        private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IStoredProcedureRepository _storeProcedureRepository;
         private readonly IProcessSheetSubSchedulesRepository _processSheetSubSchedulesRepo;
         private readonly ISubScheduleProcessingStageRepository _subScheduleStageRepo;
+        private readonly IProcessSheetSubSchedulePicklistRepository _subSchedulePickListRepo;
+        private readonly IProcessSheetSubSchedulePicklistProcessingStageRepository _subSchedulePickListProcessingStageRepo;
+        private readonly IProcessSheetSubSchedulePicklistProcessingStageLogRepository _subSchedulePickListProcessingStageLogRepo;
 
         public ProcessSheetSubScheduleService(
             IAuthenticationHelper authenticationHelper,
             IUnitOfWorkAsync unitOfWork,
             IStoredProcedureRepository storedProcedureRepository,
             IProcessSheetSubSchedulesRepository processSheetSubSchedulesRepo,
-            ISubScheduleProcessingStageRepository subScheduleStageRepo
+            ISubScheduleProcessingStageRepository subScheduleStageRepo,
+            IProjectSheetRepository projectSheetRepository,
+            IProcessSheetSubSchedulePicklistRepository subSchedulePickListRepo,
+            IProcessSheetSubSchedulePicklistProcessingStageRepository subSchedulePickListProcessingStageRepo,
+            IProcessSheetSubSchedulePicklistProcessingStageLogRepository subSchedulePickListProcessingStageLogRepo
             )
         {
             _authenticationHelper = authenticationHelper;
@@ -33,6 +42,10 @@ namespace Service.Pattern.Service
             _storeProcedureRepository = storedProcedureRepository;
             _processSheetSubSchedulesRepo = processSheetSubSchedulesRepo;
             _subScheduleStageRepo = subScheduleStageRepo;
+            _projectSheetRepository = projectSheetRepository;
+            _subSchedulePickListRepo = subSchedulePickListRepo;
+            _subSchedulePickListProcessingStageRepo = subSchedulePickListProcessingStageRepo;
+            _subSchedulePickListProcessingStageLogRepo = subSchedulePickListProcessingStageLogRepo;
         }
         #endregion
 
@@ -91,7 +104,153 @@ namespace Service.Pattern.Service
 
         public ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId)
         {
+            var processSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable().Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();
+            if(processSubSchedule == null)
+            {
+                return null;
+            }
+            var processPickList = _subSchedulePickListRepo.GetAllQueryable().Where(x => x.ProjectSheetId == projectSheetId).ToList();
+            if (processPickList.Count == 0)
+            {
+                bool isSaved = SavePickListItems(projectSheetId);
+                if (!isSaved)
+                {
+                    return null;
+                }
+                return GetSubSchedulePickList(projectSheetId);
+            }
+            else
+            {
+                return GetSubSchedulePickList(projectSheetId); ;
+            }
+        }
+
+        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus()
+        {
             return null;
+        }
+
+        private ProcessSheetSubSchedulePickListDTO GetSubSchedulePickList(Guid projectSheetId)
+        {
+            var pickList = _projectSheetRepository.GetAllQueryable()
+                .GroupJoin(_subSchedulePickListRepo.GetAllQueryable(), ps => ps.Id, sp => sp.ProjectSheetId, (ps, sp) => new { ps, sp })
+                .Where(y => y.ps.Id == projectSheetId)
+                .Select(x => new ProcessSheetSubSchedulePickListDTO
+                {
+                    ProjectSheet = new GetProjectSheetPickListDTO
+                    {
+                        Id = x.ps.Id,
+                        ProjectNumber = x.ps.ProjectNumber,
+                        SequenceNumber = x.ps.SequenceNumber,
+                        SerialNumber = x.ps.SerialNumber
+                    },
+                    PickList = x.sp.Select(pp => new SubSchedulePickListDTO
+                    {
+                        Id = pp.Id,
+                        Description = pp.Description,
+                        PartNumber = pp.PartNumber
+                    }).ToList()
+                }).FirstOrDefault();
+
+            foreach (SubSchedulePickListDTO item in pickList.PickList)
+            {
+                var pickListStage = _subSchedulePickListProcessingStageRepo.GetAllQueryable()
+                    .Join(_subScheduleStageRepo.GetAllQueryable(), pl => pl.SubScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
+                    .Where(x => x.pl.ProcessSheetSubSchedulePicklistId == item.Id)
+                    .Select(y => new SubSchedulePickListStagesDTO
+                    {
+                        Id = y.pl.Id,
+                        IsCompleted = y.pl.IsCompleted,
+                        IsRequired = y.pl.IsRequired,
+                        SubScheduleProcessingStageId = y.s.Id,
+                        SubScheduleProcessingStageName = y.s.Name
+                    }).ToList();
+
+                item.Stages = pickListStage;
+            }
+
+            return pickList;
+        }
+
+        private bool SavePickListItems(Guid projectSheetId)
+        {
+            try
+            {
+                string projectNumber = _processSheetSubSchedulesRepo.GetAllQueryable()
+                        .Join(_projectSheetRepository.GetAllQueryable(), sub => sub.ProjectSheetId, ps => ps.Id, (sub, ps) => new { sub, ps })
+                        .Where(p => p.ps.Id == projectSheetId)
+                        .Select(x => x.ps.ProjectNumber)
+                        .FirstOrDefault();
+
+                if (projectNumber == null)
+                {
+                    return false;
+                }
+                else
+                {
+                    var _lstItems = _storeProcedureRepository.GetWLD_PNT_PickList(projectNumber);
+                    foreach (SubSchedulePickListItemDTO item in _lstItems)
+                    {
+                        ProcessSheetSubSchedulePicklist _objPickList = new ProcessSheetSubSchedulePicklist
+                        {
+                            Id = Guid.NewGuid(),
+                            CreatedBy = _authenticationHelper.LoggedInUserID,
+                            CreatedDate = DateTime.Now,
+                            ProjectSheetId = projectSheetId,
+                            PartNumber = item.Item,
+                            Description = item.Description
+                        };
+                        switch (Enum.Parse(typeof(ItemPartServiceCodeEnum), item.ItemType, true))
+                        {
+                            case ItemPartServiceCodeEnum.WLD:
+                                _objPickList.ColorOption = "BLACK";
+                                _subSchedulePickListRepo.Insert(_objPickList);
+                                SavePickListProcessingStage(_objPickList.Id, true, true);
+                                break;
+                            case ItemPartServiceCodeEnum.PNT:
+                                var variantOption = _storeProcedureRepository.GetVariantOptionByProjectSheet(projectNumber)
+                                    .Where(x => x.ProductFeature.Trim().ToLower() == "pain").FirstOrDefault();
+                                _objPickList.ColorOption = variantOption == null ? "GREEN" : variantOption.OptionDescription.Trim();
+                                _subSchedulePickListRepo.Insert(_objPickList);
+                                SavePickListProcessingStage(_objPickList.Id, false, true);
+                                break;
+                        }
+                    }
+
+                    _unitOfWork.SaveChanges();
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        private void SavePickListProcessingStage(Guid pickListId, bool isWeldRequired, bool isPaintRequired)
+        {
+            var subScheduleProcessingStage = _subScheduleStageRepo.GetAllQueryable().ToList();
+            foreach (SubScheduleProcessingStage stage in subScheduleProcessingStage)
+            {
+                ProcessSheetSubSchedulePicklistProcessingStage _objPickListStage = new ProcessSheetSubSchedulePicklistProcessingStage
+                {
+                    Id = Guid.NewGuid(),
+                    ProcessSheetSubSchedulePicklistId = pickListId,
+                    CreatedBy = _authenticationHelper.LoggedInUserID,
+                    CreatedDate = DateTime.Now,
+                    IsCompleted = false,
+                    SubScheduleProcessingStageId = stage.Id
+                };
+                if (stage.Name.Trim().ToLower() == "weld")
+                {
+                    _objPickListStage.IsRequired = isWeldRequired;
+                }
+                else if (stage.Name.Trim().ToLower() == "paint")
+                {
+                    _objPickListStage.IsRequired = isPaintRequired;
+                }
+                _subSchedulePickListProcessingStageRepo.Insert(_objPickListStage);
+            }
         }
 
         #endregion

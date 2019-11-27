@@ -141,6 +141,7 @@
     <Compile Include="DTOModel\UserNotificationMatrixDTO.cs" />
     <Compile Include="DTOModel\ValidationDTO.cs" />
     <Compile Include="DTOModel\UserProfileDTO.cs" />
+    <Compile Include="Enum\ItemPartServiceCodeEnum.cs" />
     <Compile Include="Enum\MonthEnum.cs" />
     <Compile Include="Enum\SoundAlertLevelEnum.cs" />
     <Compile Include="Model\AndonEventResponse.cs" />
