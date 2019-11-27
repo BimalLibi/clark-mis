@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,8 @@ namespace Service.Pattern.Service
 {
     public interface IProcessSheetSubScheduleService
     {
-        string SyncProjectSheetWithSubScheduleProcess();
+        ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId);
+        List<ProcessSheetSubSchedulesDTO> GetSubSchedules();
+        bool SyncProjectSheetWithSubScheduleProcess();
     }
 }

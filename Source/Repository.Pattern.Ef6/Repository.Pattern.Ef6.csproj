@@ -102,6 +102,7 @@
     <Compile Include="Repositories\SequenceMigrationRepository.cs" />
     <Compile Include="Repositories\QualityModuleRepository.cs" />
     <Compile Include="Repositories\ProjectSheetQualityModuleRepository.cs" />
+    <Compile Include="Repositories\SubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\TaktTimeRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQualityModuleQuestionRangeRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQuestionManagementRepository.cs" />

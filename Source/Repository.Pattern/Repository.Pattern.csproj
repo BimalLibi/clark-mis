@@ -111,6 +111,7 @@
     <Compile Include="Repositories\IQualityModuleRepository.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />
     <Compile Include="Repositories\IProjectSheetQualityModuleRepository.cs" />
+    <Compile Include="Repositories\ISubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\ITaktTimeRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
