@@ -205,6 +205,7 @@ namespace Service.Pattern.Service
                 Id = s.AndOnEventId,
                 Comments = s.Comments,
                 Duration = s.Duration - (s.StoppageDuration == null ? 0 : s.StoppageDuration.Value),
+                ResponseTime = s.ResponseTime - s.ResponseStoppageDuration,
                 IsEditable = (!s.IsResolved && s.IssueEndTime < DateTime.Today) ? false : true
             }).OrderByDescending(q => q.IssueStartTime).AsQueryable();
             return result;
