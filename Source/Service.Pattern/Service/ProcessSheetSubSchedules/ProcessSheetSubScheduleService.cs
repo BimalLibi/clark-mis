@@ -18,9 +18,11 @@ namespace Service.Pattern.Service
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepository;
         private readonly IStoredProcedureRepository _storeProcedureRepository;
         private readonly IProcessSheetSubSchedulesRepository _processSheetSubSchedulesRepo;
         private readonly ISubScheduleProcessingStageRepository _subScheduleStageRepo;
+        private readonly IProcessSheetSubScheduleProcessingStageStatusRepository _subScheduleProcessingStageRepo;
         private readonly IProcessSheetSubSchedulePicklistRepository _subSchedulePickListRepo;
         private readonly IProcessSheetSubSchedulePicklistProcessingStageRepository _subSchedulePickListProcessingStageRepo;
         private readonly IProcessSheetSubSchedulePicklistProcessingStageLogRepository _subSchedulePickListProcessingStageLogRepo;
@@ -30,8 +32,10 @@ namespace Service.Pattern.Service
             IUnitOfWorkAsync unitOfWork,
             IStoredProcedureRepository storedProcedureRepository,
             IProcessSheetSubSchedulesRepository processSheetSubSchedulesRepo,
+            IProjectSheetScheduleRepository projectSheetScheduleRepository,
             ISubScheduleProcessingStageRepository subScheduleStageRepo,
             IProjectSheetRepository projectSheetRepository,
+            IProcessSheetSubScheduleProcessingStageStatusRepository subScheduleProcessingStageRepo,
             IProcessSheetSubSchedulePicklistRepository subSchedulePickListRepo,
             IProcessSheetSubSchedulePicklistProcessingStageRepository subSchedulePickListProcessingStageRepo,
             IProcessSheetSubSchedulePicklistProcessingStageLogRepository subSchedulePickListProcessingStageLogRepo
@@ -41,8 +45,10 @@ namespace Service.Pattern.Service
             _unitOfWork = unitOfWork;
             _storeProcedureRepository = storedProcedureRepository;
             _processSheetSubSchedulesRepo = processSheetSubSchedulesRepo;
+            _projectSheetScheduleRepository = projectSheetScheduleRepository;
             _subScheduleStageRepo = subScheduleStageRepo;
             _projectSheetRepository = projectSheetRepository;
+            _subScheduleProcessingStageRepo = subScheduleProcessingStageRepo;
             _subSchedulePickListRepo = subSchedulePickListRepo;
             _subSchedulePickListProcessingStageRepo = subSchedulePickListProcessingStageRepo;
             _subSchedulePickListProcessingStageLogRepo = subSchedulePickListProcessingStageLogRepo;
@@ -87,6 +93,7 @@ namespace Service.Pattern.Service
             var _lstSubSchedulesStages = _subScheduleStageRepo.GetAllQueryable().Where(x => x.IsActive == true)
                 .Select(y => new SubSchedulesProcessingStagesDTO
                 {
+                    Id = y.Id,
                     Name = y.Name,
                     OrderNumber = y.SequenceNumber,
                     Color = "",
@@ -96,8 +103,30 @@ namespace Service.Pattern.Service
                 .ToList();
             foreach (ProcessSheetSubSchedulesDTO ss in _lstSubSchedules)
             {
-                ss.Stages.AddRange(from subStage in _lstSubSchedulesStages
-                                   select subStage);
+                var subScheduleStatusComplete = _subSchedulePickListRepo.GetAllQueryable()
+                    .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                    .Where(x => x.pl.ProjectSheetId == ss.ProjectSheetId)
+                    .Select(y => new SubSchedulePickListStagesDTO
+                    {
+                        IsCompleted = y.ps.IsCompleted,
+                        SubScheduleProcessingStageId = y.ps.SubScheduleProcessingStageId
+                    })
+                    .ToList();
+
+                foreach (var stage in _lstSubSchedulesStages)
+                {
+                    if (subScheduleStatusComplete.Where(y => y.SubScheduleProcessingStageId == stage.Id).All(x => x.IsCompleted == true))
+                    {
+                        stage.Color = "Green";
+                        stage.Status = "Complete";
+                    }
+                    else
+                    {
+                        stage.Color = "Light Grey";
+                        stage.Status = "Inprocess";
+                    }
+                    ss.Stages.Add(stage);
+                }
             }
             return _lstSubSchedules;
         }
@@ -105,14 +134,14 @@ namespace Service.Pattern.Service
         public ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId)
         {
             var processSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable().Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();
-            if(processSubSchedule == null)
+            if (processSubSchedule == null)
             {
                 return null;
             }
             var processPickList = _subSchedulePickListRepo.GetAllQueryable().Where(x => x.ProjectSheetId == projectSheetId).ToList();
             if (processPickList.Count == 0)
             {
-                bool isSaved = SavePickListItems(projectSheetId);
+                bool isSaved = SavePickListItems(projectSheetId); // Get picklist item from Baan and save.
                 if (!isSaved)
                 {
                     return null;
@@ -125,9 +154,126 @@ namespace Service.Pattern.Service
             }
         }
 
-        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus()
+        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus)
         {
-            return null;
+            var _curPickListStatus = _subSchedulePickListProcessingStageRepo.GetAllQueryable().Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+            _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
+            _curPickListStatus.ModifiedBy = _authenticationHelper.LoggedInUserID;
+            _curPickListStatus.ModifiedDate = DateTime.Now;
+            _subSchedulePickListProcessingStageRepo.Update(_curPickListStatus); // Update isCompleted status.
+
+            // Insert to ProcessSheetSubSchedulePicklistProcessingStageLog table.
+            var _subSchedulePickListStageLog = new ProcessSheetSubSchedulePicklistProcessingStageLog
+            {
+                Id = Guid.NewGuid(),
+                CreatedBy = _authenticationHelper.LoggedInUserID,
+                ModifiedDate = DateTime.Now,
+                IsCompleted = pickListStatus.IsCompleted,
+                ProcessSheetSubSchedulePicklistProcessingStageId = _curPickListStatus.Id
+            };
+            _subSchedulePickListProcessingStageLogRepo.Insert(_subSchedulePickListStageLog);
+
+            // Check and update ProcessSheetSubScheduleProcessingStageStatus table.
+            var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
+                .FirstOrDefault();
+            if (_subScheduleProcessingStage == null)
+            {
+                var objSSProcessingStage = new ProcessSheetSubScheduleProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    CreatedBy = _authenticationHelper.LoggedInUserID,
+                    CreatedDate = DateTime.Now,
+                    ProjectSheetId = pickListStatus.ProjectSheetId,
+                    SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId
+                };
+                _subScheduleProcessingStageRepo.Insert(objSSProcessingStage);
+            }
+            else
+            {
+                _subScheduleProcessingStage.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                _subScheduleProcessingStage.ModifiedDate = DateTime.Now;
+                _subScheduleProcessingStageRepo.Update(_subScheduleProcessingStage);
+            }
+
+            _unitOfWork.SaveChanges(); // Save to update IsCompleted field.
+
+            // check if all processes are complete and update ProjectSheet & ProcessSheetSubSchedules tables if true
+            var subScheduleStatusComplete = _subSchedulePickListRepo.GetAllQueryable()
+                   .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                   .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && x.ps.IsCompleted == false)
+                   .Select(y => y.ps)
+                   .ToList();
+            if (subScheduleStatusComplete.Count == 0)
+            {
+                var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
+                    .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId)
+                    .FirstOrDefault();
+                processSheetSubSchedule.IsDisplayed = false;
+                processSheetSubSchedule.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                processSheetSubSchedule.ModifiedDate = DateTime.Now;
+                _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
+
+                var projectSheet = _projectSheetScheduleRepository.GetAllQueryable()
+                    .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId)
+                    .FirstOrDefault();
+                projectSheet.IsDisplayed = true;
+                projectSheet.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                projectSheet.ModifiedDate = DateTime.Now;
+                _projectSheetScheduleRepository.Update(projectSheet);
+            }
+
+            _unitOfWork.SaveChanges();
+
+            return new SubSchedulePickListStagesDTO
+            {
+                Id = pickListStatus.Id,
+                IsCompleted = pickListStatus.IsCompleted,
+                IsRequired = pickListStatus.IsRequired,
+                SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
+                SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
+            };
+        }
+
+        public string CheckPickListChangeStatus(ChangeSubSchedulePickListStatusDTO pickListStatus)
+        {
+            var _curPickListStatus = _subSchedulePickListProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+            if (_curPickListStatus.IsCompleted == pickListStatus.IsCompleted)
+            {
+                return "Change the status first.";
+            }
+            if (pickListStatus.IsCompleted && !_curPickListStatus.IsRequired)
+            {
+                return $"You cannot complete the {pickListStatus.SubScheduleProcessingStageName} process as its not required.";
+            }
+            if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == "paint" && pickListStatus.IsCompleted)
+            {
+                var wldStatus = _subSchedulePickListRepo.GetAllQueryable()
+                    .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                    .Join(_subScheduleStageRepo.GetAllQueryable(), xps => xps.ps.SubScheduleProcessingStageId, s => s.Id, (xps, s) => new { xps, s })
+                    .Where(y => y.s.Name.Trim().ToLower() == "weld" && y.xps.pl.Id == _curPickListStatus.ProcessSheetSubSchedulePicklistId)
+                    .Select(z => z.xps.ps)
+                    .FirstOrDefault();
+                if (wldStatus.IsRequired && !wldStatus.IsCompleted)
+                {
+                    return "Please complete the weld process first.";
+                }
+            }
+            //if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == "weld" && !pickListStatus.IsCompleted)
+            //{
+            //    var pntStatus = _subSchedulePickListRepo.GetAllQueryable()
+            //        .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+            //        .Join(_subScheduleStageRepo.GetAllQueryable(), xps => xps.ps.SubScheduleProcessingStageId, s => s.Id, (xps, s) => new { xps, s })
+            //        .Where(y => y.s.Name.Trim().ToLower() == "paint" && y.xps.pl.Id == _curPickListStatus.ProcessSheetSubSchedulePicklistId)
+            //        .Select(z => z.xps.ps)
+            //        .FirstOrDefault();
+            //    if (pntStatus.IsRequired && pntStatus.IsCompleted)
+            //    {
+            //        return "Please complete the weld process first.";
+            //    }
+            //}
+            return "";
         }
 
         private ProcessSheetSubSchedulePickListDTO GetSubSchedulePickList(Guid projectSheetId)
@@ -238,16 +384,17 @@ namespace Service.Pattern.Service
                     ProcessSheetSubSchedulePicklistId = pickListId,
                     CreatedBy = _authenticationHelper.LoggedInUserID,
                     CreatedDate = DateTime.Now,
-                    IsCompleted = false,
                     SubScheduleProcessingStageId = stage.Id
                 };
                 if (stage.Name.Trim().ToLower() == "weld")
                 {
                     _objPickListStage.IsRequired = isWeldRequired;
+                    _objPickListStage.IsCompleted = isWeldRequired ? false : true;
                 }
                 else if (stage.Name.Trim().ToLower() == "paint")
                 {
                     _objPickListStage.IsRequired = isPaintRequired;
+                    _objPickListStage.IsCompleted = false;
                 }
                 _subSchedulePickListProcessingStageRepo.Insert(_objPickListStage);
             }

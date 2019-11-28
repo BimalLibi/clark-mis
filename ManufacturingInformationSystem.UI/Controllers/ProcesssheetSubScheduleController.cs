@@ -1,4 +1,5 @@
-﻿using Service.Pattern.Service;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,7 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
-                if(result)
+                if (result)
                 {
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully imported to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
                 }
@@ -72,9 +73,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = _processSheetSubSchedulesService.GetSubSchedulePicklistByProjectSheet(projectSheetId);
-                if(result == null)
+                if (result == null)
                 {
-                    return Json(new { success = false, data = "", message= "ProjectSheetId not found." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, data = "", message = "ProjectSheetId not found." }, JsonRequestBehavior.AllowGet);
                 }
                 return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
             }
@@ -87,12 +88,25 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        public JsonResult ChangeSubSchedulePicklistStatus()
+        public JsonResult ChangeSubSchedulePicklistStatus(ChangeSubSchedulePickListStatusDTO pickListStatus)
         {
             try
             {
-                
-                return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
+                if (pickListStatus == null || pickListStatus.Id == Guid.Empty || pickListStatus.ProjectSheetId == Guid.Empty)
+                {
+                    return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
+                }
+
+                string checkPickList = _processSheetSubSchedulesService.CheckPickListChangeStatus(pickListStatus);
+                if (checkPickList == "")
+                {
+                    var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus);
+                    return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, data = "", message = checkPickList }, JsonRequestBehavior.AllowGet);
+                }
             }
             catch (Exception ex)
             {

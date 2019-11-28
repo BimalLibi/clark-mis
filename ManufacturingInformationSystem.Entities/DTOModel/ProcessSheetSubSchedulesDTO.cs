@@ -25,6 +25,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
     public class SubSchedulesProcessingStagesDTO
     {
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public string Status { get; set; }
         public string Color { get; set; }
