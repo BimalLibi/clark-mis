@@ -68,6 +68,7 @@ namespace Service.Pattern.Service
             {
                 Guid userId = GetUserId();
                 List<GetSubSchedulesDTO> _lstProjectSheet = _storeProcedureRepository.QueueSubScheduleData();
+               
                 // Get Sub-Schedules Class Line date from Application Config
                 var configurations = _commonService.GetAllConfiguration();
                 var HVLineSubScheduleDays = Convert.ToInt32(configurations
@@ -84,7 +85,12 @@ namespace Service.Pattern.Service
                 var LVLineSubScheduleDate = AddDaysToSubScheduleClassLineDate(LVLineSubScheduleDays, DateTime.Now).Date;
                 var CL3LineSubScheduleDate = AddDaysToSubScheduleClassLineDate(CL3LineSubScheduleDays, DateTime.Now).Date;
 
-                // still in progress
+                _lstProjectSheet = _lstProjectSheet
+                    .Where(x => x.ClassLine.Trim().ToLower() == "hvline" && (x.PlannedSetDate >= DateTime.Now.Date && x.PlannedSetDate <= HVLineSubScheduleDate))
+                    .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == "lvline" && x.PlannedSetDate <= LVLineSubScheduleDate))
+                    .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == "class3line" && x.PlannedSetDate <= CL3LineSubScheduleDate))
+                    .ToList();
+
                 foreach (ProcessSheetSubSchedules subSchedule in from ps in _lstProjectSheet
                                                                  let subSchedule = new ProcessSheetSubSchedules
                                                                  {
@@ -103,7 +109,7 @@ namespace Service.Pattern.Service
                 _unitOfWork.Commit();
                 return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 return false;
             }

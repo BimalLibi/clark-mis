@@ -36,5 +36,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     {
         public Guid Id { get; set; }
         public DateTime PlannedSetDate { get; set; }
+        public string ClassLine { get; set; }
     }
 }
