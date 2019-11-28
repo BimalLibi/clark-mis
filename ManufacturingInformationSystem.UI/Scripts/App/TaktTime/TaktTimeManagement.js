@@ -36,15 +36,12 @@ window.app.TaktTimeManagement = (function ($) {
             refreshGrid();
             $(document).on('click', '.btn-addSubmit', fnAddSave);
             $(document).on('click', '.btn-editSubmit', fnEditSave);
-            $(document).on('click', '.btnCancel', function (e) {
-                resetElements();
-            });
-            $(document).on('click', '.btnCancelEdit', function (e) {
-                e.preventDefault();
-                var HV_Id = $("#HVLineTaktTimeId").val();
-                var LV_Id = $("#LVLineTaktTimeId").val();
-                loadEditTaktTime(HV_Id, LV_Id);
-            });
+            //$(document).on('click', '.btnCancelEdit', function (e) {
+            //    e.preventDefault();
+            //    var HV_Id = $("#HVLineTaktTimeId").val();
+            //    var LV_Id = $("#LVLineTaktTimeId").val();
+            //    loadEditTaktTime(HV_Id, LV_Id);
+            //});
 
             $(document).on('click', '.btnDelete', function (e) {
                 e.preventDefault();
@@ -355,11 +352,6 @@ window.app.TaktTimeManagement = (function ($) {
                     return false;
                 });
 
-        },
-        resetElements = function () {
-            $('#AddTaktTime')[0].reset();
-            $('#Year').select2("val", "");
-            $('#Month').select2("val", "");
         },
         startReorder = function (e) {
             e.preventDefault();

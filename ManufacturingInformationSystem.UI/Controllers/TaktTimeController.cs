@@ -202,6 +202,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 var result = this._taktTimeService.Delete(hvTaktTimeid, lvTaktTimeid);
+                if (result.Output)
+                {
+                    _productionStatusBoardNotification.SyncronizeData(true);
+                }
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
