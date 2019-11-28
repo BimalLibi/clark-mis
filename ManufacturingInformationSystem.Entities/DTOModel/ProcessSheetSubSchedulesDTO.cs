@@ -31,4 +31,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Color { get; set; }
         public int OrderNumber { get; set; }
     }
+
+    public class GetSubSchedulesDTO
+    {
+        public Guid Id { get; set; }
+        public DateTime PlannedSetDate { get; set; }
+    }
 }

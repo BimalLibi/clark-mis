@@ -853,7 +853,7 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
     
-        public List<Guid> QueueSubScheduleData()
+        public List<GetSubSchedulesDTO> QueueSubScheduleData()
         {
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
@@ -864,7 +864,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
             using (var reader = cmd.ExecuteReader())
             {
-                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<Guid>(reader).ToList();
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<GetSubSchedulesDTO>(reader).ToList();
                 dbContext.Database.Connection.Close();
                 return result;
             }
