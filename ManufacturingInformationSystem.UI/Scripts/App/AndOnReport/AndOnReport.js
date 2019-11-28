@@ -381,33 +381,39 @@ window.app.andonreport = (function ($) {
                     "aTargets": [2]
                 },
 
-              {
-                  "mData": 'Duartion',
-                  "bSearchable": false,
-                  "bSortable": false,
-                  "aTargets": [3]
-              },
+                {
+                    "mData": 'Duartion',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [3]
+                },
+                {
+                    "mData": 'ResponseTime',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [4]
+                },
                 {
                     "mData": 'AndOnCategory',
                     "bSearchable": false,
                     "bSortable": true,
-                    "aTargets": [4]
+                    "aTargets": [5]
                 },
-            {
-                "mData": 'AndOnIssueLevel',
-                "bSearchable": false,
-                "bSortable": true,
-                "aTargets": [5]
-            },
-                 {
+                {
+                    "mData": 'AndOnIssueLevel',
+                    "bSearchable": false,
+                    "bSortable": true,
+                    "aTargets": [6]
+                },
+                {
                      "mData": 'Comments',
                      "bSearchable": false,
                      "bSortable": false,
-                     "aTargets": [6]
-                 },
+                     "aTargets": [7]
+                },
                 {
                     "mData": 'Id',
-                    "aTargets": [7],
+                    "aTargets": [8],
                     "bSortable": false,
                     "bSearchable": false,
                     "mRender": function (data, type, full) {

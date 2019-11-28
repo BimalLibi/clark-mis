@@ -189,7 +189,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public Int64 Duration { get; set; }
 
-
+        public Int64 ResponseTime { get; set; }
     }
 
 

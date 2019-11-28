@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Enum;
+using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.HubCollection;
 using ManufacturingInformationSystem.UI.Models;
 using Service.Pattern.Service;
@@ -13,6 +14,7 @@ using System.Web.Mvc;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
+    [Authorize]
     public class TaktTimeController : Controller
     {
         private readonly ITaktTimeService _taktTimeService;
@@ -25,6 +27,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._productionStatusBoardNotification = ProductionStatusBoardNotification.Instance;
         }
 
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public ActionResult Index()
         {
             ViewBag.Title = "";
@@ -43,6 +46,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public JsonResult GetAllTaktTime(jQueryDataTableParamModel param)
         {
             var taktTime = this._taktTimeService.GetAllTaktTime();
@@ -105,6 +109,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public JsonResult CreateTaktTime(TaktTimeCreateDTO model)
         {
             var result = new ValidationDTO();
@@ -129,6 +134,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public JsonResult UpdateTaktTime(TaktTimeEditDTO model)
         {
             var result = new ValidationDTO();
@@ -153,6 +159,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public ActionResult Edit(Guid hvLineAndonLocationId, Guid lvLineAndonLocationId)
         {
             var hvLinequery = this._taktTimeService.GetById(hvLineAndonLocationId);
@@ -189,6 +196,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("_editTaktTime", result);
         }
 
+        [CustomAuthorize(Module = "ProductionStatusModule")]
         public JsonResult Delete(Guid hvTaktTimeid, Guid lvTaktTimeid)
         {
             try

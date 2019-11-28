@@ -292,8 +292,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             Expression<Func<AndOnEventDTO, string>> orderingFunction = (c =>
                 sortColumnIndex == 1 ? c.AndOnStation :
                 sortColumnIndex == 2 ? c.AndOnStation :
-                sortColumnIndex == 4 ? c.AndOnCategory :
-                sortColumnIndex == 5 ? c.AndOnIssueLevel : c.Comments
+                sortColumnIndex == 5 ? c.AndOnCategory :
+                sortColumnIndex == 6 ? c.AndOnIssueLevel : c.Comments
                 );
 
             var sortDirection = Request["sSortDir_0"];
@@ -341,6 +341,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IssueStartTimeString = c.IssueStartTime.Value.ToString("MM/dd/yyyy HH:mm:ss"),
                 AndOnIssueLevel = c.AndOnIssueLevel,             
                 Duartion = TimeSpan.FromMilliseconds(c.Duration).TotalMinutes.ToString("#.##"),
+                ResponseTime = TimeSpan.FromMilliseconds(c.ResponseTime).TotalMinutes.ToString("#.##"),
                 IsEditable = c.IsEditable
             });
             return Json(new
@@ -365,6 +366,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 AndonCategory = q.AndOnCategory,
                 AndonIssueLevel = q.AndOnIssueLevel,
                 Duration = TimeSpan.FromMilliseconds(q.Duration).TotalMinutes.ToString("#.##"),
+                ResponseTime = TimeSpan.FromMilliseconds(q.ResponseTime).TotalMinutes.ToString("#.##"),
                 Comment = q.Comments
             }).ToList();
             var products = new System.Data.DataTable("AndOnCommentLogReport");
@@ -372,12 +374,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             products.Columns.Add("Issue Start date");
             products.Columns.Add("Issue End date");
             products.Columns.Add("Down Time");
+            products.Columns.Add("Response Time");
             products.Columns.Add("Category");
             products.Columns.Add("Issue Level");
             products.Columns.Add("Comment");
             foreach(var item in list)
             {
-                products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, item.Duration, item.AndonCategory, item.AndonIssueLevel, item.Comment);
+                products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, item.Duration, item.ResponseTime, item.AndonCategory, item.AndonIssueLevel, item.Comment);
                 //products.Rows.Add(item.AndonStation, item.IssueStartTime, item.IssueEndTime, (item.IssueEndTime - item.IssueStartTime).Value.TotalMinutes.ToString("#.##"), item.AndonCategory, item.AndonIssueLevel, item.Comment);
             }
             grid.DataSource = products;
