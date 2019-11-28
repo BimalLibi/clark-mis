@@ -18,41 +18,50 @@
     var ticker = $.connection.messageNotification;
 
     $.extend(ticker.client, {
-        broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
-            setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
-            offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
-
-            renderSetGoalsElement();
-            renderOfflineGoalsElement();
-            var browserName = getBrowserName();
-
-            //From            "Type"            "project"
-            LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
-        }//
-        ,
-        broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
-            if (stationName == "Set Station") {
-                setGoals.removeByProperty('projectNumber', projectNumber);
+        SynchronizeData: function (refreshData) {
+            console.log("here:", refreshData);
+            try {
+                window.location.reload(true);
             }
-            if (stationName == "Offline Station") {
-                offlineGoals.removeByProperty('projectNumber', projectNumber);
+            catch (err) {
+                LogBroadCast(localStorage.getItem("connection-status"), "SynchronizeData", JSON.stringify({ data: refreshData }));
             }
-
-            var browserName = getBrowserName();
-            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
-        },
-        broadcastProjectScheduled: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
-            setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
-            offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
-
-            renderSetGoalsElement();
-            renderOfflineGoalsElement();
-            var browserName = getBrowserName();
-
-            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({
-                machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals
-            }));
         }
+        //broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
+        //    setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
+        //    offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+
+        //    renderSetGoalsElement();
+        //    renderOfflineGoalsElement();
+        //    var browserName = getBrowserName();
+
+        //    //From            "Type"            "project"
+        //    LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+        //}//
+        //,
+        //broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
+        //    if (stationName == "Set Station") {
+        //        setGoals.removeByProperty('projectNumber', projectNumber);
+        //    }
+        //    if (stationName == "Offline Station") {
+        //        offlineGoals.removeByProperty('projectNumber', projectNumber);
+        //    }
+
+        //    var browserName = getBrowserName();
+        //    LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
+        //},
+        //broadcastProjectScheduled: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
+        //    setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
+        //    offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+
+        //    renderSetGoalsElement();
+        //    renderOfflineGoalsElement();
+        //    var browserName = getBrowserName();
+
+        //    LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({
+        //        machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals
+        //    }));
+        //}
     });
 
     $.connection.hub.logging = true;
