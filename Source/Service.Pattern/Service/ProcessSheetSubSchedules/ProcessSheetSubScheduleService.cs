@@ -86,7 +86,7 @@ namespace Service.Pattern.Service
                 var CL3LineSubScheduleDate = AddDaysToSubScheduleClassLineDate(CL3LineSubScheduleDays, DateTime.Now).Date;
 
                 _lstProjectSheet = _lstProjectSheet
-                    .Where(x => x.ClassLine.Trim().ToLower() == "hvline" && (x.PlannedSetDate >= DateTime.Now.Date && x.PlannedSetDate <= HVLineSubScheduleDate))
+                    .Where(x => x.ClassLine.Trim().ToLower() == "hvline" && x.PlannedSetDate <= HVLineSubScheduleDate)
                     .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == "lvline" && x.PlannedSetDate <= LVLineSubScheduleDate))
                     .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == "class3line" && x.PlannedSetDate <= CL3LineSubScheduleDate))
                     .ToList();
