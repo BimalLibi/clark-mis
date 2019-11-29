@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +15,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "BroadCast-" + DateTime.Now.Ticks + ".txt",JsonConvert.SerializeObject(new {date=DateTime.Now,brodcastFrom=from,type=type,project=project}));
+                Log.Info("BroadCast: " + JsonConvert.SerializeObject(new { date = DateTime.Now, brodcastFrom = from, type = type, project = project }));
+                //var path = Server.MapPath("~/logs/");
+                //System.IO.File.WriteAllText(path + "BroadCast-" + DateTime.Now.Ticks + ".txt",JsonConvert.SerializeObject(new {date=DateTime.Now,brodcastFrom=from,type=type,project=project}));
                 return Json(new { success = true });
             }
             catch (Exception e)
@@ -28,8 +30,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "BrowserRefreshLog-" + DateTime.Now.Ticks + ".txt",JsonConvert.SerializeObject(new {type=type,refreshtime=DateTime.Now,timeout=timeout}) );
+                Log.Info("BrowserRefreshLog: " + JsonConvert.SerializeObject(new { type = type, refreshtime = DateTime.Now, timeout = timeout }));
+                //var path = Server.MapPath("~/logs/");
+                //System.IO.File.WriteAllText(path + "BrowserRefreshLog-" + DateTime.Now.Ticks + ".txt",JsonConvert.SerializeObject(new {type=type,refreshtime=DateTime.Now,timeout=timeout}) );
                 return Json(new { success = true });
             }
             catch (Exception e)
