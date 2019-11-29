@@ -1,13 +1,14 @@
 ﻿
 @{
-    ViewBag.Title = "SyncFromBAAN";
+    ViewBag.Title = "Sync From BAAN";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <div class="row">
-    <div class="col-sm-12">
-        <input type="button" id="btn-Update" class="btn btn-success" value="Sync" />
+    <div class="col-sm-12 text-center">
+        <input type="button" id="btn-Update" class="btn btn-lg btn-success" value="Sync" />
     </div>
 </div>
+
 @section Scripts{
     <script>
         $(document).on('click', '#btn-Update', function (e) {
@@ -26,25 +27,23 @@
             });
         })
 
-
-
         var errorBox = function (message) {
             $('#error-box .mb-content').empty();
             $('#error-box .mb-content').html(message);
             $('#error-box').addClass('open');
         },
-       successBox = function (message) {
-           $('#success-box .mb-content').empty();
-           $('#success-box .mb-content').html(message);
-           $('#success-box').addClass('open');
-       },
-       warningBox = function (message) {
-           $('#warning-box .mb-content').empty();
-           $('#warning-box .mb-content').html(message);
-           $('#warning-box').addClass('open');
+            successBox = function (message) {
+                $('#success-box .mb-content').empty();
+                $('#success-box .mb-content').html(message);
+                $('#success-box').addClass('open');
+            },
+            warningBox = function (message) {
+                $('#warning-box .mb-content').empty();
+                $('#warning-box .mb-content').html(message);
+                $('#warning-box').addClass('open');
 
-           $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
-       };
+                $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+            };
     </script>
 }
 
