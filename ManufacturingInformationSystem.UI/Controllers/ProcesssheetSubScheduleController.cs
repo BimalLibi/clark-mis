@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using Service.Pattern.Service;
+using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,8 +48,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -62,8 +62,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -81,8 +80,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
@@ -110,8 +108,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                var path = Server.MapPath("~/logs/");
-                System.IO.File.WriteAllText(path + "SubSchedules-" + DateTime.Now.Ticks + ".txt", ex.ToString());
+                Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
