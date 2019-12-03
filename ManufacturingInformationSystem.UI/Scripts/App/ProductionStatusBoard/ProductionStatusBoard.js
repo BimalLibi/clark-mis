@@ -22,7 +22,7 @@
             console.log("here, broadcastStationChangeEvent");
             console.log(plannedOfflineGoals);
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
-
+            renderOfflineGoalsElement();
             var browserName = getBrowserName();
 
             //From            "Type"            "project"
@@ -491,6 +491,19 @@
         return $.ajax({
             type: "GET",
             url: "/ProductionStatusBoard/GetLineStopAveMTD"
+        });
+    }
+    function renderOfflineGoalsElement() {
+        var setGoalsLocal = offlineGoals.sortBy('sequenceNumber', 0, parseInt);
+        var setGoalsLineWise = [];
+        setGoalsLineWise.push({
+            lineName: "hvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "hvline" })
+        });
+
+        setGoalsLineWise.push({
+            lineName: "lvline",
+            items: setGoalsLocal.filter(function (el) { return el["classLine"] === "lvline" })
         });
     }
 

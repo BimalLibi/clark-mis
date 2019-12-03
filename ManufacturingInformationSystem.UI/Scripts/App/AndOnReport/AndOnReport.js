@@ -492,7 +492,7 @@ window.app.andonreport = (function ($) {
                 }
             },
             title: {
-                text: 'Occurance Report'
+                text: 'Occurrence Report'
             },
             xAxis: {
                 type: 'category'
@@ -500,7 +500,7 @@ window.app.andonreport = (function ($) {
             },
             yAxis: {
                 title: {
-                    text: 'Total number of occurance'
+                    text: 'Total number of occurrence'
                 }
 
             },
