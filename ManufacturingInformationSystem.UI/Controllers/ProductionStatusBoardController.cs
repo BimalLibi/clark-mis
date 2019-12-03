@@ -21,7 +21,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _taktTimeService = taktTimeService;
             _productionStatusBoardService = productionStatusBoardService;
         }
-        // GET: ProductionStatusBoard
+
+        [Route("PSB")]
         public ActionResult Index(string line)
         {
             if (line != "hvline" && line != "lvline")
