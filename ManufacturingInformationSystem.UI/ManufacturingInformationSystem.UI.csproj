@@ -1272,6 +1272,8 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedule.js" />
+    <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedulePickList.js" />
     <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
     <Content Include="Scripts\App\QAPickListType\Create.js" />
     <Content Include="Scripts\App\QAPickListType\QAPickListType.js" />

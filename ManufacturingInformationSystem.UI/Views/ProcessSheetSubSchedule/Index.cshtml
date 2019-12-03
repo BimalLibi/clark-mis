@@ -1,3 +1,266 @@
-﻿@{    
+﻿@{
     Layout = "~/Views/Shared/_LayoutProcessSheetSnapShot.cshtml";
 }
+
+@section css {
+    <link href="~/Scripts/FullscreenOverlayStyles/css/demo.css" rel="stylesheet" />
+    <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
+    <link href="~/Content/css/keyboard.css" rel="stylesheet" />
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
+    <style>
+        table {
+            width: 100%;
+            table-layout: fixed;
+        }
+        
+        .tbl-content {
+            height: 300px;
+            overflow-x: auto;
+            margin-top: 0px;
+        }
+       
+        .table2 {
+            overflow: auto;
+        }
+
+        .noScroll {
+            overflow: hidden;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+}
+
+<input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
+
+<div id="sub-schedules">
+    <header class="clearfix">
+        <img class="logo" src="~/Content/img/logo-large.png" />
+        <h1 class="head-title">Sub-Schedule Status</h1>
+    </header>
+
+    <div class="clearfix hero-section">
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
+                <div v-if="item.Location==='High Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+                </div>
+            </div>            
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>W</span>
+                    <span>P</span>
+                </span>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">                   
+                    <li v-for="item in hvlineGoals" v-bind:data-id="item.projectNumber" class="card">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
+                <div v-if="item.Location==='Low Volume'">
+                    <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
+                </div>
+            </div>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>W</span>
+                    <span>P</span>
+                </span>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in lvlineGoals" v-bind:data-id="item.projectNumber" class="card">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="listing-wrapper">
+            <div v-for="item in blink">
+                <div v-if="item.Location==='Class 3'">
+                    <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
+                </div>
+            </div>
+            <div class="list-header">
+                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                <span class="status-head">
+                    <span>W</span>                  
+                    <span>P</span>
+                </span>
+            </div>
+            <div class="list-container">
+                <ul class="lists flip-animate">
+                    <li v-for="item in class3lineGoals" v-bind:data-id="item.projectNumber" class="card">
+                        <project-item v-bind:projectitem="item"></project-item>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Project Detail Page-->
+<div id="detail-planned-goals" class="overlay overlay-scale">
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="clearfix hero-section detail-page">
+                <div class="profile-data interactive-ui-login hidden">
+                    <div class="profile-data-name" style="color:white;" id="">
+                        <label id="loggedInLbl">LoggedIn User :</label> <label id="loggedInUser"></label>
+                    </div>
+                </div>
+                <button id="btnLogin" class=" interactive-ui-login hidden" type="button">Log In</button>
+                <button id="btnLogOut" class=" interactive-ui-login hidden" type="button">Log Out</button>
+
+            </div>
+            <div class="header-gradient"><span id="projectSheetData"></span></div>
+
+            <div class="clearfix hero-section detail-page ">
+                <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
+            </div>
+
+            <input type="hidden" id="projectSheetId" value="" />
+            <div class="button-wrapper">
+                <button class="btn-details home " type="button" data-tab="Home">Home</button>
+                <button class="btn-details variant-option " type="button" data-tab="Variant Option">Variant Option</button>
+                <button class="btn-details cbom" type="button" data-tab="CBOM">CBOM</button>
+                <button class="btn-details pick-list" type="button" data-tab="Pick List">Pick List</button>
+                <button class="btn-details support-files" type="button" data-tab="Support Files">Support Files</button>
+                <button class="btn-details quality1" type="button" data-tab="Quality 1">QA Offline</button>
+                <button class="btn-details quality2" type="button" data-tab="Quality 2">QA Final</button>
+                <div class="pagination-Popup">
+                    <div class="prev">
+                        <button>Prev</button>
+                    </div>
+                    <div class="current-page">
+
+                    </div>
+                    <div class="next">
+                        <button>Next</button>
+                    </div>
+                    <input type="hidden" id="current-page" />
+                </div>
+            </div>
+            <div class="table-detail">
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Pin Overlay For Adding Comment  *@
+<div id="passcode-overlay" class="overlay overlay-scale">
+    <div class="main-wrapper">
+        <div class="clearfix hero-section detail-page">
+            <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button" />
+            <input type="hidden" id="projectSheetId" value="" />
+            <div class="wrapper">
+                <div class="passcode-wrapper">
+                    <div class="passcode-wrap">
+                        <div class="content-box-1">
+                            <label for="passcodeOnly" class="search-label1">Enter Passcode</label>
+                            <div class="passcode-input">
+                                <input type="password" class="form-control number" id="passcodeOnly" name="passcodeOnly" value="" />
+                                <input type="button" id="validate-passcode-mobile-view" class="passcode-submit-button" value="Validate Passcode" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-box">
+                        <div class="row">
+                            <div class="passcode-overlay-title">
+                                <label for="passcode">Enter Passcode</label>
+                            </div>
+                            <div class="form-group dialpad-passcode">
+                                <div class="dialpad compact">
+                                    <div class="passcode-keypad-wrapper">
+                                        <input type="password" class="form-control number" id="passcode" name="passcode" value="" />
+                                        <div class="passcode-dials">
+                                            <ol>
+                                                <li class="digits"><p><strong>1</strong></p></li>
+                                                <li class="digits"><p><strong>2</strong></p></li>
+                                                <li class="digits"><p><strong>3</strong></p></li>
+                                                <li class="digits"><p><strong>4</strong></p></li>
+                                                <li class="digits"><p><strong>5</strong></p></li>
+                                                <li class="digits"><p><strong>6</strong></p></li>
+                                                <li class="digits"><p><strong>7</strong></p></li>
+                                                <li class="digits"><p><strong>8</strong></p></li>
+                                                <li class="digits"><p><strong>9</strong></p></li>
+                                                <li class="digits"><p><strong>*</strong></p></li>
+                                                <li class="digits"><p><strong>0</strong></p></li>
+                                                <li class="digits"><p><strong>#</strong></p></li>
+                                                <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                                <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                                <li class="digits passcode-pad-action">
+                                                    <p>
+                                                        <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                            Done
+                                                        </sup>
+                                                    </p>
+                                                </li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<div id="andOnLocationMap" class="overlay overlay-scale"></div>
+<div id="qualityModule" class="overlay overlay-scale"></div>
+<div id="andOnPopUp" class="modal"></div>
+<div id="commentPopUp" class="modal"></div>*@
+
+@section scripts {
+    <script src="~/Scripts/moment.min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/snap.svg-min.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/modernizr.custom.js"></script>
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/tween.js"></script>
+    <script src="~/Scripts/vue.min.js"></script>
+    <script src="~/Scripts/velocity.min.js"></script>
+    <script src="~/Scripts/velocity.ui.js"></script>
+    <script>window.jQuery || document.write('<script src="~/Scripts/jquery-2.1.3.min.js"><\/script>')</script>
+    <script src="~/Scripts/sweetalert.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></script>
+    <script src="~/Scripts/FullscreenOverlayStyles/js/classie.js"></script>
+    <script src="~/Scripts/App/Common/array.js"></script>
+    <script src="~/Scripts/App/EngineerProcessSheet/main.js"></script>
+
+    <script>
+        var _intervalTime = 3 * 60 * 1000;
+        var machineName = '';
+        $.getJSON("http://jsonip.com/?callback=?", function (data) {
+
+        }).then(function (resp) {
+            machineName = resp.ip;
+        });
+    </script>
+
+    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
+    <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
+    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
+    <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+}
+
+
+

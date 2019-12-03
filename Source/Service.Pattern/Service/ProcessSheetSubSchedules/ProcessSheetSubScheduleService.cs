@@ -158,7 +158,7 @@ namespace Service.Pattern.Service
                    Id = y.ss.Id,
                    Name = y.ss.Name,
                    OrderNumber = y.ss.SequenceNumber,
-                   Color = y.sp == null ? "Light Grey" : "Green",
+                   Color = y.sp == null ? "" : "status-green",
                    Status = y.sp == null ? "InProcess" : "Complete"
                }).ToList();
             }
