@@ -1,7 +1,6 @@
 ﻿"use strict";
 (function () {
-    //var setGoals = [];//;loadSetGoals();
-    var offlineGoals = [];//; loadOfflineGoals();
+    var offlineGoals = [];
     var configs = {};
     var processStages = [];
 
@@ -20,33 +19,26 @@
     $.extend(ticker.client, {
         broadcastStationChangeEvent: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
             console.log("here, broadcastStationChangeEvent");
-            console.log(plannedOfflineGoals);
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
             renderOfflineGoalsElement();
             var browserName = getBrowserName();
-
-            //From            "Type"            "project"
-            LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
-        }//
+            LogBroadCast("project scanned", "Production Status Board", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+        }
         ,
         broadcastProjectUnScheduled: function (stationName, projectNumber, mthOfflineGoals) {
             console.log("here, broadcastProjectUnScheduled");
             if (stationName == "Offline Station") {
                 offlineGoals.removeByProperty('projectNumber', projectNumber);
             }
-
             var browserName = getBrowserName();
-            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
+            LogBroadCast("project scheduled/unscheduled", "Production Status Board", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
         },
         broadcastProjectScheduled: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
             console.log("here, broadcastProjectScheduled");
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
-
+            renderOfflineGoalsElement();
             var browserName = getBrowserName();
-
-            LogBroadCast("project scheduled/unscheduled", "Interactive UI", JSON.stringify({
-                machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals
-            }));
+            LogBroadCast("project scheduled/unscheduled", "Production Status Board", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         }
     });
 
@@ -65,7 +57,7 @@
         loadAllGoals();
         offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
         var browserName = getBrowserName();
-        LogBroadCast(localStorage.getItem("connection-status"), "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName }));
+        LogBroadCast(localStorage.getItem("connection-status"), "Production Status Board", JSON.stringify({ machineName: machineName, browserName: browserName }));
     });
 
     $.connection.hub.disconnected(function () {
@@ -250,7 +242,7 @@
                     $.ajax({
                         type: 'POST',
                         url: '/LogBroadCast/AddRefreshLog',
-                        data: { type: "interactive ui", timeout: timeOut }
+                        data: { type: "Production Status Board", timeout: timeOut }
                     });
                 }, timeOut
                 )
@@ -365,7 +357,7 @@
         });
     };
 
-    function CalculateRunRate(dailyGoals) {//all time are in hours
+    function CalculateRunRate(dailyGoals) {
         var dailyHours = configs.DailyHours;
         var minPerTruck = parseFloat(dailyHours / dailyGoals);
         var shiftStartTime = configs.ShiftStartTime;
@@ -385,7 +377,6 @@
         var timeHourElapsed = (parseFloat(currentTime) - parseFloat(shiftStartTime)) - parseFloat(allowLunchHours);
         var runRate = currentTime > parseFloat(shiftStartTime) ? Math.floor(parseFloat(timeHourElapsed) / parseFloat(minPerTruck)) : 0;
         return runRate;
-
     };
 
     function CalculateTotalGoals(assemblyline) {
@@ -404,7 +395,6 @@
                 }
             }
         });
-        console.log(assemblyline + " total", totalGoals);
         return totalGoals;
     }
     function CalulateAchievedGoals(assemblyline) {
@@ -421,7 +411,6 @@
                 }
             }
         });
-        console.log(assemblyline + " actual", achievedGoals);
         return achievedGoals;
     }
 
@@ -513,7 +502,7 @@
 
             setInterval(function () {
                 offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
-            }, 180000);
+            }, 2000);
         });
     });
 }());
