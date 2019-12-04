@@ -1,0 +1,75 @@
+﻿
+body {
+    font-family: "Rajdhani", sans-serif;
+    background-color: rgb(25, 25, 25);
+    background-image: url(../img/PlannedSetGoals/bg-planned-set-goals.jpg);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+
+header {
+    padding: 15px;
+}
+
+.logo {
+    width: 29vh;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.date {
+    display: block;
+    font-family: 'Roboto', sans-serif;
+    font-size: 3.5vh;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+}
+
+#app {
+    padding: 40px 0;
+}
+
+#app h3 {
+    font-size: 22px;
+    font-family: "Rajdhani", sans-serif;
+    color: #fff;
+    text-align: center;
+}
+
+.totals {
+    margin: 0;
+}
+
+
+
+.total-complete-count {
+    border: 2.5vh inset #59aff1;
+}
+.total-ongoing-status .counts span {
+    display: flex;
+    flex-direction: column;
+    color: #333;
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 5vh;
+    line-height: 1;
+}
+.total-ongoing-status .counts span b {
+    font-weight: 500;
+}
+
+.total-ongoing-status .counts span small {
+    font-size: 12px
+}
+
+@media (min-width: 1366px) {
+    .total-ongoing-status .counts {
+        height: 17vh;
+        width: 17vh;
+    }
+
+    .total-ongoing-status .counts span {
+        width: 13vh;
+        height: 13vh;
+    }
+}

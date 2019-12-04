@@ -1123,6 +1123,7 @@
     <Content Include="Content\css\mis-main-bk.css" />
     <Content Include="Content\css\mis-main-non-interactive.css" />
     <Content Include="Content\css\mis-main.css" />
+    <Content Include="Content\css\production-status-board.css" />
     <Content Include="Content\css\reset.css" />
     <Content Include="Content\css\scan.css" />
     <Content Include="Content\css\sidemenu-theme.css" />
