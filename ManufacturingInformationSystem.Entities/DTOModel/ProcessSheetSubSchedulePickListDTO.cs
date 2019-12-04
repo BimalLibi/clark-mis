@@ -23,15 +23,11 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
     public class SubSchedulePickListDTO
     {
-        public SubSchedulePickListDTO()
-        {
-            Stages = new List<SubSchedulePickListStagesDTO>();
-        }
-
         public Guid Id { get; set; }
         public string PartNumber { get; set; }
         public string Description { get; set; }
-        public List<SubSchedulePickListStagesDTO> Stages { get; set; }
+        public string ColorOption { get; set; }
+        public List<SubSchedulePickListStagesDTO> Stages { get; set; } = new List<SubSchedulePickListStagesDTO>();
     }
 
     public class SubSchedulePickListStagesDTO
@@ -39,6 +35,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid Id { get; set; }
         public bool IsCompleted { get; set; }
         public bool IsRequired { get; set; }
+        public int OrderNumber { get; set; }
         public Guid SubScheduleProcessingStageId { get; set; }
         public string SubScheduleProcessingStageName { get; set; }
     }

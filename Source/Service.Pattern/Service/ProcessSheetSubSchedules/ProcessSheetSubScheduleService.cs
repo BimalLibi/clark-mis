@@ -151,7 +151,7 @@ namespace Service.Pattern.Service
             foreach (var item in _lstSubSchedules)
             {
                 item.Stages = _subScheduleStageRepo.TableAsNoTracking.Where(x => x.IsActive == true)
-               .GroupJoin(_subScheduleProcessingStageRepo.TableAsNoTracking, ss => ss.Id, sp => sp.SubScheduleProcessingStageId, 
+               .GroupJoin(_subScheduleProcessingStageRepo.TableAsNoTracking, ss => ss.Id, sp => sp.SubScheduleProcessingStageId,
                (ss, sp) => new { ss, sp = sp.Where(o => o.ProjectSheetId == item.ProjectSheetId).FirstOrDefault() })
                .Select(y => new SubSchedulesProcessingStagesDTO
                {
@@ -160,7 +160,7 @@ namespace Service.Pattern.Service
                    OrderNumber = y.ss.SequenceNumber,
                    Color = y.sp == null ? "" : "status-green",
                    Status = y.sp == null ? "InProcess" : "Complete"
-               }).ToList();
+               }).OrderBy(z => z.OrderNumber).ToList();
             }
 
             return _lstSubSchedules;
@@ -238,7 +238,7 @@ namespace Service.Pattern.Service
             else
             {
                 var singleStageStatus = allSubScheduleStatusComplete.Where(x => x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId).ToList();
-                if(singleStageStatus.Count == 0)
+                if (singleStageStatus.Count == 0)
                 {
                     UpdateSubScheduleProcessingStage(pickListStatus, userId);
                 }
@@ -257,7 +257,7 @@ namespace Service.Pattern.Service
         }
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)
-        {           
+        {
             var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
                 .FirstOrDefault();
@@ -331,7 +331,8 @@ namespace Service.Pattern.Service
                     {
                         Id = pp.Id,
                         Description = pp.Description,
-                        PartNumber = pp.PartNumber
+                        PartNumber = pp.PartNumber,
+                        ColorOption = pp.ColorOption
                     }).ToList()
                 }).FirstOrDefault();
 
@@ -345,9 +346,10 @@ namespace Service.Pattern.Service
                         Id = y.pl.Id,
                         IsCompleted = y.pl.IsCompleted,
                         IsRequired = y.pl.IsRequired,
+                        OrderNumber = y.s.SequenceNumber,
                         SubScheduleProcessingStageId = y.s.Id,
                         SubScheduleProcessingStageName = y.s.Name
-                    }).ToList();
+                    }).OrderBy(z => z.OrderNumber).ToList();
 
                 item.Stages = pickListStage;
             }

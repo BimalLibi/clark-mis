@@ -15,13 +15,13 @@
             width: 100%;
             table-layout: fixed;
         }
-        
+
         .tbl-content {
             height: 300px;
             overflow-x: auto;
             margin-top: 0px;
         }
-       
+
         .table2 {
             overflow: auto;
         }
@@ -32,6 +32,111 @@
 
         [v-cloak] {
             display: none;
+        }
+
+
+        .sub-schedule-process {
+            text-align: center !important
+        }
+
+        .sub-schedule-part {
+            width: 7% !important;
+        }
+
+        .sub-schedule-desc {
+            width: 12% !important;
+        }
+
+        .subschedule-btn-wrapper {
+            margin: 100px 20px 10px 20px;
+        }
+
+        .print-btn {
+            background-image: url(../../Content/img/project-sheet-detail-images/pick-list.png);
+        }
+
+            .print-btn:hover {
+                background-image: url(../../Content/img/project-sheet-detail-images/pick-list-hover.png);
+            }
+
+        .table-detail {
+            margin: 0 20px !important;
+        }
+
+        .stage-col:hover {
+            cursor: pointer;
+        }
+
+        .modal-pickList {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 9999999; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 35%; /* Could be more or less, depending on screen size */
+        }
+
+        /* The Close Button */
+        .close-picklist {
+            float: right;
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: -10px;
+        }
+
+            .close-picklist:hover,
+            .close-picklist:focus {
+                color: #421310;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+        /* Modal Header */
+        .modal-header {
+            padding: 2px 16px;
+            color: white;
+            background-color: transparent !important;
+            border: none !important;
+        }
+
+        /* Modal Body */
+        .modal-body {
+            padding: 2px 16px;
+            background-color: transparent !important;
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 2px 16px;
+            color: white;
+        }
+
+        .btn-picklist-change {
+            background: rgba(0, 0, 0, 0) linear-gradient(to bottom, #4a8c45 0%, #5cc554 100%) repeat scroll 0 0;
+            border: none;
+            color: #fff;
+            padding: 8px 16px;
+            margin: 15px 10px 0 0;
+            outline: none;
+            box-shadow: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            min-width: 120px;
+            border-radius: 4px;
+            cursor: pointer;
         }
     </style>
 }
@@ -50,7 +155,7 @@
                 <div v-if="item.Location==='High Volume'">
                     <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
                 </div>
-            </div>            
+            </div>
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
@@ -59,8 +164,8 @@
                 </span>
             </div>
             <div class="list-container">
-                <ul class="lists flip-animate">                   
-                    <li v-for="item in hvlineGoals" v-bind:data-id="item.projectNumber" class="card">
+                <ul class="lists flip-animate">
+                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -81,7 +186,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in lvlineGoals" v-bind:data-id="item.projectNumber" class="card">
+                    <li v-for="item in lvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -97,13 +202,13 @@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span>W</span>                  
+                    <span>W</span>
                     <span>P</span>
                 </span>
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in class3lineGoals" v-bind:data-id="item.projectNumber" class="card">
+                    <li v-for="item in class3lineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -113,46 +218,18 @@
 </div>
 
 <!--Project Detail Page-->
-<div id="detail-planned-goals" class="overlay overlay-scale">
+<div id="subschedule-picklist" class="overlay overlay-scale">
     <div class="main-wrapper">
         <div class="container">
-            <div class="clearfix hero-section detail-page">
-                <div class="profile-data interactive-ui-login hidden">
-                    <div class="profile-data-name" style="color:white;" id="">
-                        <label id="loggedInLbl">LoggedIn User :</label> <label id="loggedInUser"></label>
-                    </div>
-                </div>
-                <button id="btnLogin" class=" interactive-ui-login hidden" type="button">Log In</button>
-                <button id="btnLogOut" class=" interactive-ui-login hidden" type="button">Log Out</button>
-
-            </div>
             <div class="header-gradient"><span id="projectSheetData"></span></div>
 
             <div class="clearfix hero-section detail-page ">
-                <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button">
+                <input type="button" id="back" value="Back" class="back-button">
             </div>
 
             <input type="hidden" id="projectSheetId" value="" />
-            <div class="button-wrapper">
-                <button class="btn-details home " type="button" data-tab="Home">Home</button>
-                <button class="btn-details variant-option " type="button" data-tab="Variant Option">Variant Option</button>
-                <button class="btn-details cbom" type="button" data-tab="CBOM">CBOM</button>
-                <button class="btn-details pick-list" type="button" data-tab="Pick List">Pick List</button>
-                <button class="btn-details support-files" type="button" data-tab="Support Files">Support Files</button>
-                <button class="btn-details quality1" type="button" data-tab="Quality 1">QA Offline</button>
-                <button class="btn-details quality2" type="button" data-tab="Quality 2">QA Final</button>
-                <div class="pagination-Popup">
-                    <div class="prev">
-                        <button>Prev</button>
-                    </div>
-                    <div class="current-page">
-
-                    </div>
-                    <div class="next">
-                        <button>Next</button>
-                    </div>
-                    <input type="hidden" id="current-page" />
-                </div>
+            <div class="subschedule-btn-wrapper">
+                <button class="btn-details print-btn" type="button" data-tab="Print">Print</button>
             </div>
             <div class="table-detail">
             </div>
@@ -164,8 +241,7 @@
 <div id="passcode-overlay" class="overlay overlay-scale">
     <div class="main-wrapper">
         <div class="clearfix hero-section detail-page">
-            <input type="button" id="back" value="Back" data-url="first-page" state-for="" class="back-button" />
-            <input type="hidden" id="projectSheetId" value="" />
+            <input type="button" id="back-passcode" value="Back" class="back-button" />
             <div class="wrapper">
                 <div class="passcode-wrapper">
                     <div class="passcode-wrap">
@@ -222,10 +298,28 @@
     </div>
 </div>
 
-@*<div id="andOnLocationMap" class="overlay overlay-scale"></div>
-<div id="qualityModule" class="overlay overlay-scale"></div>
-<div id="andOnPopUp" class="modal"></div>
-<div id="commentPopUp" class="modal"></div>*@
+<div id="ChangePickListPopUp" class="modal-pickList">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="close-picklist btn-close-picklist-modal">&times;</span>
+            <h2>Change Picklist Status</h2>
+        </div>
+        <div class="modal-body">
+            <select class="form-control select-picklist">
+                <option value="1" selected>In Process</option>
+                <option value="2">Completed</option>
+            </select>
+        </div>
+        <div class="modal-footer">
+            <input type="hidden" value="" id="hdnId" />
+            <input type="hidden" value="" id="hdnIsRequired" />
+            <input type="hidden" value="" id="hdnStageId" />
+            <input type="hidden" value="" id="hdnStageName" />
+            <button type="submit" class="btn btn-picklist-change">Ok</button>
+            <button type="button" class="btn-cancel btn-close-picklist-modal">Cancel</button>
+        </div>
+    </div>
+</div>
 
 @section scripts {
     <script src="~/Scripts/moment.min.js"></script>
@@ -243,7 +337,6 @@
     <script src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></script>
     <script src="~/Scripts/FullscreenOverlayStyles/js/classie.js"></script>
     <script src="~/Scripts/App/Common/array.js"></script>
-    <script src="~/Scripts/App/EngineerProcessSheet/main.js"></script>
 
     <script>
         var _intervalTime = 3 * 60 * 1000;
@@ -260,6 +353,7 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
     <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
     <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedulePickList.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 }
 
 

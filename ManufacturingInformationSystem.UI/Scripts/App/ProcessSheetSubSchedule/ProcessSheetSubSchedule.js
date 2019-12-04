@@ -11,7 +11,6 @@
     var pageSize = 6;
     var pageIndex = 1;
     var totalPages = 1;
-    var blinkColor = [];
     var setSubSchedulesApp;
     var ticker = $.connection.messageNotification;
 
@@ -22,7 +21,7 @@
             //var browserName = getBrowserName();
             //LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
         },
-       
+
         BlinkColor: function (valueForSignalr) {
             for (var i = 0; i < colorBlink.length; i++) {
 
@@ -136,7 +135,7 @@
             if (setSubSchedulesResp[0].success) {
                 setSubSchedules.mergeUniqueByProperty(setSubSchedulesResp[0].data, 'ProjectNumber');
             }
-            debugger;
+
             colorBlink = colorBlinkLoc[0].aaData;
 
             var windowWidth = $(window).width();
@@ -185,12 +184,17 @@
     Vue.component('project-stages', {
         props: ['projectstages'],
         template:
-            '<span class="status-group"><span v-for="stage in projectstages" v-bind:class="stage.Color"></span></span>'
+            '<span class="status-group"><span v-for="stage in stages" v-bind:class="stage.Color"></span></span>',
+        computed: {
+            stages: function () {
+                return this.projectstages.sortBy('OrderNumber', 1, parseInt);
+            }
+        }
     });
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span>{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="projectitem.Stages"></project-stages></div>',
+        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="projectitem.Stages"></project-stages></div>',
     });
 
     Vue.component('clock', {
@@ -209,11 +213,6 @@
         data: function () {
             return dateValueObject;
         }
-    });
-
-    Vue.component('blink-item', {
-        props: ['blinkitem'],
-        template: '<h2 class="list-title" v-bind:class="blinkitem.Color">High Volume Line</h2>'
     });
 
     setInterval(function () {
@@ -236,7 +235,7 @@
         }
     }, 1000);
 
-    function createVueInstance(el, subSchedulesSource, station, blinkColor) {
+    function createVueInstance(el, subSchedulesSource, blinkColor) {
         var app = new Vue({
             el: el,
             data: {
@@ -257,9 +256,7 @@
                     arr = AddDummyDataToArr(arr.sortBy('SequenceNumber', 1, parseInt));
                     return arr;
                 },
-
                 blink: function () {
-
                     var arr = this.bColor.filter(function (el) {
                         return el;
                     });
@@ -282,9 +279,6 @@
             },
             methods: {
                 organize: organize
-            },
-            watch: {
-
             }
         });
 
@@ -297,12 +291,14 @@
             url: "/AndOn/GetColorForBlink"
         });
     };
+
     function AddDummyDataToArr(arr) {
         var pageSize = 11;
         if (arr.length < 11) {
             var maxDummyData = pageSize - arr.length;
             for (var i = 0; i < maxDummyData; i++) {
                 arr.push({
+                    ProjectSheetId: "",
                     Name: "",
                     ClassLine: "",
                     ProjectNumber: "",
@@ -331,24 +327,6 @@
         }
         return arr;
     }
-    function animateGoalPercent(newValue, oldValue, vm, animatedProperty, animationDuration) {
-        var animationFrame;
-        function animate(time) {
-            TWEEN.update(time);
-            animationFrame = requestAnimationFrame(animate);
-        }
-        new TWEEN.Tween({ tweeningNumber: oldValue })
-            .easing(TWEEN.Easing.Quadratic.Out)
-            .to({ tweeningNumber: newValue }, animationDuration)
-            .onUpdate(function () {
-                vm[animatedProperty] = this.tweeningNumber.toFixed(0);
-            })
-            .onComplete(function () {
-                cancelAnimationFrame(animationFrame);
-            })
-            .start()
-        animationFrame = requestAnimationFrame(animate);
-    }
 
     function getSubSchedules() {
         return $.ajax({//Sub-Schedules list
@@ -356,7 +334,7 @@
             url: "/ProcessSheetSubSchedule/GetSubSchedules"
         });
     };
-    
+
     function renderSetGoalsElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
@@ -433,6 +411,7 @@
         setSubSchedulesApp.subSchedules.class3lineDataSource = [];
         for (var i = 0; i < pageSize * 2; i++) {
             setSubSchedulesApp.subSchedules.hvlineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -459,6 +438,7 @@
             });
 
             setSubSchedulesApp.subSchedules.lvlineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -485,6 +465,7 @@
             });
 
             setSubSchedulesApp.subSchedules.class3lineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -515,8 +496,8 @@
 
     $(function () {
         loadAllSubSchedules().then(function () {
-            setSubSchedulesApp = createVueInstance("#sub-schedules", setSubSchedules.sortBy('SequenceNumber', 1, parseInt), "Set Stages", colorBlink);
-            debugger;
+            setSubSchedulesApp = createVueInstance("#sub-schedules", setSubSchedules.sortBy('SequenceNumber', 1, parseInt), colorBlink);
+
             initializeLineDataSource(setSubSchedulesApp, pageSize);
 
             $("#sub-schedules").velocity("transition.fadeIn", {
