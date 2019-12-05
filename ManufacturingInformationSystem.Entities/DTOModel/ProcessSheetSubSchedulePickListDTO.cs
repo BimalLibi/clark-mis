@@ -43,6 +43,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
     public class ChangeSubSchedulePickListStatusDTO : SubSchedulePickListStagesDTO
     {
         public Guid ProjectSheetId { get; set; }
+        public string PassCode { get; set; }
     }
 
     public class SubSchedulePickListItemDTO

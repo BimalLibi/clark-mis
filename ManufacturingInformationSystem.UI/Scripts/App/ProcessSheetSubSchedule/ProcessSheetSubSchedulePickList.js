@@ -22,7 +22,7 @@ window.app.processSheetSubSchedule = (function ($) {
         $("#passcode-overlay").on('click', '#back-passcode', fnBackPassCode);
         $(targetElement).on('click', '.stage-col', fnOpenPassCodePopUp);
         $(document).find("#ChangePickListPopUp").on('click', '.btn-close-picklist-modal', fnCloseChangePickListPopup);
-        $(document).find("#ChangePickListPopUp").on('click', '.btn-picklist-change', fnChangePickListStatus);
+        $(document).find("#ChangePickListPopUp").on('click', '.btn-picklist-change, .btn-undo-picklist-status', fnChangePickListStatus);
 
         $passcode = $(document).find('.passcode-wrapper #passcode');
         $passcodeOnly = $(document).find('.passcode-wrapper #passcodeOnly');
@@ -87,7 +87,7 @@ window.app.processSheetSubSchedule = (function ($) {
     }
 
     var fnValidatePassCode = function (passcodeArg, $sender) {
-        passcodeValue = passcodeArg;
+        var passcodeValue = passcodeArg;
         if (passcodeValue === "") {
             return;
         }
@@ -129,14 +129,14 @@ window.app.processSheetSubSchedule = (function ($) {
 
     var fnOpenPassCodePopUp = function (e) {
         e.preventDefault();
-
-        $('#passCode').val('');
-
+        
         $('#subschedule-picklist').removeClass("open");
         $('#subschedule-picklist').addClass("close");
 
         overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
+
+        $('#passcode').val('');
 
         var lineId = $(this).attr("data-id");
         var isRequired = $(this).attr("data-isrequired");
@@ -149,12 +149,11 @@ window.app.processSheetSubSchedule = (function ($) {
         el.find("#hdnIsRequired").val(isRequired);
         el.find("#hdnStageId").val(stageId);
         el.find("#hdnStageName").val(stageName);
-
         if (isCompleted === "True") {
-            el.find(".select-picklist").val("2");
+            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #4d9447; font-weight:800'>Completed</strong>");
         }
         else {
-            el.find(".select-picklist").val("1");
+            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #791313; font-weight:800'>No Action</strong>");
         }
     }
 
@@ -164,13 +163,20 @@ window.app.processSheetSubSchedule = (function ($) {
 
     var fnChangePickListStatus = function (e) {
         e.preventDefault();
+        var isCompleted;
+        
+        if ($(this).hasClass('btn-picklist-change')) {
+            isCompleted = true;
+        }
+        else if ($(this).hasClass('btn-undo-picklist-status')) {
+            isCompleted = false;
+        }
         var el = $(document).find("#ChangePickListPopUp");
-        var selectedVal = el.find(".select-picklist").val();
         var lineId = el.find("#hdnId").val();
         var isRequired = el.find("#hdnIsRequired").val() === "True" ? true : false;
         var stageId = el.find("#hdnStageId").val();
         var stageName = el.find("#hdnStageName").val();
-        var isCompleted = selectedVal === "2" ? true : false;
+        var passCode = $passcode.val() || "";
 
         if (lineId == null || projectSheetId == null) {
             return;
@@ -183,6 +189,7 @@ window.app.processSheetSubSchedule = (function ($) {
         pickList.SubScheduleProcessingStageId = stageId;
         pickList.SubScheduleProcessingStageName = stageName;
         pickList.ProjectSheetId = projectSheetId;
+        pickList.PassCode = passCode;
 
         $.post("/ProcessSheetSubSchedule/ChangeSubSchedulePicklistStatus", pickList)
             .done(function (response) {

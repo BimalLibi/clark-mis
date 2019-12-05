@@ -7,7 +7,7 @@
     <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
-    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main-subschedule.css" rel="stylesheet" />
     <link href="~/Content/css/keyboard.css" rel="stylesheet" />
     <link href="~/Content/sweetalert.css" rel="stylesheet" />
     <style>
@@ -116,16 +116,33 @@
         .modal-body {
             padding: 2px 16px;
             background-color: transparent !important;
+            text-align: center;
         }
 
         /* Modal Footer */
         .modal-footer {
             padding: 2px 16px;
             color: white;
+            text-align: center;
         }
 
         .btn-picklist-change {
             background: rgba(0, 0, 0, 0) linear-gradient(to bottom, #4a8c45 0%, #5cc554 100%) repeat scroll 0 0;
+            border: none;
+            color: #fff;
+            padding: 8px 16px;
+            margin: 15px 10px 0 0;
+            outline: none;
+            box-shadow: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            min-width: 120px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-undo-picklist-status {
+            background: rgba(0, 0, 0, 0) linear-gradient(to bottom, #b02323 0%, #e53030 100%) repeat scroll 0 0;
             border: none;
             color: #fff;
             padding: 8px 16px;
@@ -151,9 +168,9 @@
 
     <div class="clearfix hero-section">
         <div class="listing-wrapper">
-            <div v-for="item in blink">
-                <div v-if="item.Location==='High Volume'">
-                    <h2 class="list-title" v-bind:class="item.Color">High Volume Line</h2>
+            <div>
+                <div>
+                    <h2 class="list-title">High Volume Line</h2>
                 </div>
             </div>
             <div class="list-header">
@@ -171,10 +188,11 @@
                 </ul>
             </div>
         </div>
+
         <div class="listing-wrapper">
-            <div v-for="item in blink">
-                <div v-if="item.Location==='Low Volume'">
-                    <h2 class="list-title" v-bind:class="item.Color">Low Volume Line</h2>
+            <div>
+                <div>
+                    <h2 class="list-title">Low Volume Line</h2>
                 </div>
             </div>
             <div class="list-header">
@@ -194,9 +212,9 @@
         </div>
 
         <div class="listing-wrapper">
-            <div v-for="item in blink">
-                <div v-if="item.Location==='Class 3'">
-                    <h2 class="list-title" v-bind:class="item.Color">Class 3 Line</h2>
+            <div>
+                <div>
+                    <h2 class="list-title">Class 3 Line</h2>
                 </div>
             </div>
             <div class="list-header">
@@ -305,18 +323,15 @@
             <h2>Change Picklist Status</h2>
         </div>
         <div class="modal-body">
-            <select class="form-control select-picklist">
-                <option value="1" selected>In Process</option>
-                <option value="2">Completed</option>
-            </select>
+            <span id="txtCurrentStatus"></span>
         </div>
         <div class="modal-footer">
+            <button type="button" class="btn btn-undo-picklist-status">Undo</button>
+            <button type="button" class="btn btn-picklist-change">Complete</button>
             <input type="hidden" value="" id="hdnId" />
             <input type="hidden" value="" id="hdnIsRequired" />
             <input type="hidden" value="" id="hdnStageId" />
             <input type="hidden" value="" id="hdnStageName" />
-            <button type="submit" class="btn btn-picklist-change">Ok</button>
-            <button type="button" class="btn-cancel btn-close-picklist-modal">Cancel</button>
         </div>
     </div>
 </div>
