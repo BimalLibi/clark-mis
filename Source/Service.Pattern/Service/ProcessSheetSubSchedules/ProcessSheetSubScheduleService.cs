@@ -234,6 +234,16 @@ namespace Service.Pattern.Service
 
                 if (pickListStatus.IsCompleted)
                 {
+                    // Check and update remaining stages in ProcessSheetSubScheduleProcessingStageStatus if any.
+                    var _subScheduleStage = _subScheduleStageRepo.TableAsNoTracking
+                        .Where(x => x.Id != pickListStatus.SubScheduleProcessingStageId).ToList();
+                    foreach (var sstage in _subScheduleStage)
+                    {
+                        pickListStatus.IsCompleted = true;
+                        pickListStatus.SubScheduleProcessingStageId = sstage.Id;
+                        UpdateSubScheduleProcessingStage(pickListStatus, userId);
+                    }
+
                     var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
                        .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId)
                        .FirstOrDefault();

@@ -410,15 +410,15 @@ header h1 {
 
 /*for the search and scan buttons*/
 
-.planned-offline-btn-wrapper {
+.btn-back-daily-prod-wrapper {
     position: absolute;
-    top: 0;
+    top: 5px;
     right: 0;
     transform: scale(0.65);
     transform-origin: right top;
 }
 
-    .planned-offline-btn-wrapper .arrow {
+    .btn-back-daily-prod-wrapper .arrow {
         width: 100%;
         height: 100%;
         display: inline-block;
@@ -434,7 +434,7 @@ header h1 {
 }
 
 .planned-buttons {
-    width: 100px;
+    width: 130px;
     height: 43px;
     display: inline-block;
     padding: 5px 8px 0 0;
@@ -3645,7 +3645,7 @@ button.swal2-cancel {
         transform: scale(0.85) translateX(-50%);
     }
 
-    .planned-offline-btn-wrapper {
+    .btn-back-daily-prod-wrapper {
         transform: scale(0.75);
     }
 
