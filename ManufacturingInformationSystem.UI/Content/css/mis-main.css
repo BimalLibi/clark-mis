@@ -312,7 +312,7 @@ header h1 {
 .header-btn-wrapper {
     position: absolute;
     top: 0;
-    left: 38%;
+    left: 50%;
     /* transform: translateX(-50%); */
     transform: scale(0.75) translateX(-50%);
     transform-origin: top;
@@ -659,6 +659,7 @@ header h1 {
     }
 
     .scan-btn,
+    .sub-btn,
     .andon-btn {
         width: 136px;
         height: 40px;
