@@ -238,9 +238,20 @@ namespace Service.Pattern.Service
             else
             {
                 var singleStageStatus = allSubScheduleStatusComplete.Where(x => x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId).ToList();
+
                 if (singleStageStatus.Count == 0)
                 {
                     UpdateSubScheduleProcessingStage(pickListStatus, userId);
+                }
+                else
+                {
+                    var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
+                        .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
+                        .FirstOrDefault();
+                    if (_subScheduleProcessingStage != null)
+                    {
+                        _subScheduleProcessingStageRepo.Delete(_subScheduleProcessingStage);
+                    }
                 }
             }
 
