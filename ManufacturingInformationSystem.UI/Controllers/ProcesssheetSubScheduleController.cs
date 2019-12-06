@@ -3,7 +3,9 @@ using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -24,12 +26,27 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Index()
         {
             ViewBag.Title = "SubSchedule";
+            ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
 
         public ActionResult SyncSubSchedulesFromProjectSheet()
         {
             return View();
+        }
+
+        public ActionResult GetSubSchedulePicklistViewByProject(Guid projectSheetId)
+        {
+            try
+            {
+                var result = _processSheetSubSchedulesService.GetSubSchedulePicklistByProjectSheet(projectSheetId);
+                return PartialView("_subSchedulePicklist", result);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"SubSchedules-{ex.Message}", ex);
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "Error");
+            }
         }
 
         public JsonResult QueueSubScheduleData()

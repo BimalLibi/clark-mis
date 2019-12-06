@@ -8,11 +8,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class ProcessSheetSubSchedulesDTO
     {
-        public ProcessSheetSubSchedulesDTO()
-        {
-            Stages = new List<SubSchedulesProcessingStagesDTO>();
-        }
-
         public Guid ProjectSheetId { get; set; }
         public bool IsDisplayed { get; set; }
         public string Name { get; set; }
@@ -20,7 +15,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Model { get; set; }
         public int SequenceNumber { get; set; }
         public string ProjectNumber { get; set; }
-        public List<SubSchedulesProcessingStagesDTO> Stages { get; set; }
+        public List<SubSchedulesProcessingStagesDTO> Stages { get; set; } = new List<SubSchedulesProcessingStagesDTO>();
     }
 
     public class SubSchedulesProcessingStagesDTO

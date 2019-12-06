@@ -83,9 +83,10 @@
 <input type="hidden" id="quality-module-1-id" value="@ViewBag.QualityModule1Id" />
 <input type="hidden" id="quality-module-2-id" value="@ViewBag.QualityModule2Id" />
 
-<div class="header-btn-wrapper">
-    @if (isScanRedirectionAvailable)
-    {
+
+@if (isScanRedirectionAvailable)
+{
+    <div class="header-btn-wrapper" style="left:38%">
         <div class="search-btn-wrapper flat-border">
             <a id="searchbtn" class="main-btn-details  main-btn">
                 <span class="main-btn-img"></span>
@@ -93,18 +94,21 @@
             </a>
         </div>
         <a href="/Scan" class="scan-btn">Scan Project</a>
+        <a href="/ProcessSheetSubSchedule" class="sub-btn">SUB-SCHEDULE</a>
         <a href="#" class="andon-btn"> <i class="icon-bulb"></i> Andon</a>
-    }
-    else
-    {
+    </div>
+}
+else
+{
+    <div class="header-btn-wrapper">
         <div class="search-btn-wrapper">
             <a id="searchbtn" class="main-btn-details  main-btn">
                 <span class="main-btn-img"></span>
                 <span>Search</span>
             </a>
         </div>
-    }
-</div>
+    </div>
+}
 
 
 <div id="planned-set-goals">

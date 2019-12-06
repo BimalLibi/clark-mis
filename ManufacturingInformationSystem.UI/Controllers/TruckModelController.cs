@@ -14,6 +14,7 @@ using System.Web;
 using System.Web.Helpers;
 using System.Web.Mvc;
 using ManufacturingInformationSystem.Entities.Model;
+using Service.Pattern.Utilities;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -41,12 +42,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ActionResult Index()
         {
             var configurations = this._commonService.GetAllConfiguration();
-            ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineOfflineDays".ToLower())).KeyValue;
-            ViewBag.LVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineOfflineDays".ToLower())).KeyValue;
-            ViewBag.CL3LineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineOfflineDays".ToLower())).KeyValue;
-            ViewBag.HVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("HVLineSubScheduleDays".ToLower())).KeyValue;
-            ViewBag.LVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("LVLineSubScheduleDays".ToLower())).KeyValue;
-            ViewBag.CL3LineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals("CL3LineSubScheduleDays".ToLower())).KeyValue;
+            ViewBag.HVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.HVLineOfflineDays.ToLower())).KeyValue;
+            ViewBag.LVLineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.LVLineOfflineDays.ToLower())).KeyValue;
+            ViewBag.CL3LineOfflineDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.CL3LineOfflineDays.ToLower())).KeyValue;
+            ViewBag.HVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.HVLineSubScheduleDays.ToLower())).KeyValue;
+            ViewBag.LVLineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.LVLineSubScheduleDays.ToLower())).KeyValue;
+            ViewBag.CL3LineSubScheduleDays = configurations.FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.CL3LineSubScheduleDays.ToLower())).KeyValue;
             return View();
         }
 

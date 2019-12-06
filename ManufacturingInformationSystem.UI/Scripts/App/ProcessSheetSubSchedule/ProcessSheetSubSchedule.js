@@ -7,33 +7,19 @@
         PROJECT_ITEM_ANIMATION_DURATION = 300,
         PERCENTAGE_ANIMATION_DURATION = 3000;
     var setSubSchedules = [];
-    var colorBlink = [];
     var pageSize = 6;
     var pageIndex = 1;
     var totalPages = 1;
-    var blinkColor = [];
     var setSubSchedulesApp;
     var ticker = $.connection.messageNotification;
 
     $.extend(ticker.client, {
-        broadcastStationChangeEvent: function (plannedSetGoals) {
-            setSubSchedules.mergeUniqueByProperty(plannedSetGoals, 'ProjectNumber');
-            renderSetGoalsElement();
-            //var browserName = getBrowserName();
-            //LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
-        },
-       
-        BlinkColor: function (valueForSignalr) {
-            for (var i = 0; i < colorBlink.length; i++) {
-
-                for (var j = 0; j < valueForSignalr.length; j++) {
-                    if (colorBlink[i].LocationId == valueForSignalr[j].LocationId) {
-                        colorBlink[i].Color = valueForSignalr[j].Color;
-                    }
-                }
-            }
-        }
-
+        //broadcastStationChangeEvent: function (plannedSetGoals) {
+        //    setSubSchedules.mergeUniqueByProperty(plannedSetGoals, 'ProjectNumber');
+        //    renderSetGoalsElement();
+        //    //var browserName = getBrowserName();
+        //    //LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+        //}
     });
 
     $.connection.hub.logging = true;
@@ -106,15 +92,15 @@
         var windowWidth = $(window).width();
         $('.list-container').slimScroll({ destroy: true });
 
-        var _height = '314px';
+        var _height = '450px';
         if (windowWidth >= 1400) {
-            _height = "405px"
+            _height = "505px"
         }
         if (windowWidth >= 1600) {
-            _height = "500px"
+            _height = "600px"
         }
         if (windowWidth >= 1920) {
-            _height = "546px"
+            _height = "750px"
         }
         setTimeout(function () {
             $('.list-container').slimScroll({
@@ -130,25 +116,22 @@
 
     var loadAllSubSchedules = function () {
         return $.when(
-            getSubSchedules(),
-            getColorForBlink()
-        ).then(function (setSubSchedulesResp, colorBlinkLoc) {
-            if (setSubSchedulesResp[0].success) {
-                setSubSchedules.mergeUniqueByProperty(setSubSchedulesResp[0].data, 'ProjectNumber');
+            getSubSchedules()
+        ).then(function (setSubSchedulesResp) {
+            if (setSubSchedulesResp.success) {
+                setSubSchedules.mergeUniqueByProperty(setSubSchedulesResp.data, 'ProjectNumber');
             }
-            debugger;
-            colorBlink = colorBlinkLoc[0].aaData;
-
+            
             var windowWidth = $(window).width();
-            var _height = '314px';
+            var _height = '450px';
             if (windowWidth >= 1400) {
-                _height = "405px"
+                _height = "505px"
             }
             if (windowWidth >= 1600) {
-                _height = "500px"
+                _height = "600px"
             }
             if (windowWidth >= 1920) {
-                _height = "546px"
+                _height = "750px"
             }
             setTimeout(function () {
                 $('.list-container').slimScroll({
@@ -185,37 +168,19 @@
     Vue.component('project-stages', {
         props: ['projectstages'],
         template:
-            '<span class="status-group"><span v-for="stage in projectstages" v-bind:class="stage.Color"></span></span>'
+            '<span class="status-group"><span v-for="stage in stages" v-bind:class="stage.Color"></span></span>',
+        computed: {
+            stages: function () {
+                return this.projectstages.sortBy('OrderNumber', 1, parseInt);
+            }
+        }
     });
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span>{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="projectitem.Stages"></project-stages></div>',
+        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="projectitem.Stages"></project-stages></div>',
     });
-
-    Vue.component('clock', {
-        props: ['clock'],
-        template:
-            '<span><span class="date">{{dateValue}}</span><span class="time">{{timeValue}}</span></span>',
-        data: function () {
-            return dateValueObject;
-        }
-    });
-
-    Vue.component('current-month', {
-        props: ['currentmonth'],
-        template:
-            '<span>{{currentMonth}}</span>',
-        data: function () {
-            return dateValueObject;
-        }
-    });
-
-    Vue.component('blink-item', {
-        props: ['blinkitem'],
-        template: '<h2 class="list-title" v-bind:class="blinkitem.Color">High Volume Line</h2>'
-    });
-
+       
     setInterval(function () {
         var now = new Date();
         if (now.getHours() < 12) {
@@ -236,7 +201,7 @@
         }
     }, 1000);
 
-    function createVueInstance(el, subSchedulesSource, station, blinkColor) {
+    function createVueInstance(el, subSchedulesSource) {
         var app = new Vue({
             el: el,
             data: {
@@ -245,23 +210,12 @@
                     lvlineDataSource: [],
                     class3lineDataSource: []
                 },
-                goals: subSchedulesSource,
-                bColor: colorBlink
+                goals: subSchedulesSource
             },
             computed: {
                 hvlineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["ClassLine"] == "hvline";
-                    });
-
-                    arr = AddDummyDataToArr(arr.sortBy('SequenceNumber', 1, parseInt));
-                    return arr;
-                },
-
-                blink: function () {
-
-                    var arr = this.bColor.filter(function (el) {
-                        return el;
                     });
 
                     arr = AddDummyDataToArr(arr.sortBy('SequenceNumber', 1, parseInt));
@@ -282,27 +236,19 @@
             },
             methods: {
                 organize: organize
-            },
-            watch: {
-
             }
         });
 
         return app;
     }
-
-    function getColorForBlink() {
-        return $.ajax({
-            type: "GET",
-            url: "/AndOn/GetColorForBlink"
-        });
-    };
+    
     function AddDummyDataToArr(arr) {
-        var pageSize = 11;
-        if (arr.length < 11) {
+        var pageSize = 15;
+        if (arr.length < 15) {
             var maxDummyData = pageSize - arr.length;
             for (var i = 0; i < maxDummyData; i++) {
                 arr.push({
+                    ProjectSheetId: "",
                     Name: "",
                     ClassLine: "",
                     ProjectNumber: "",
@@ -331,24 +277,6 @@
         }
         return arr;
     }
-    function animateGoalPercent(newValue, oldValue, vm, animatedProperty, animationDuration) {
-        var animationFrame;
-        function animate(time) {
-            TWEEN.update(time);
-            animationFrame = requestAnimationFrame(animate);
-        }
-        new TWEEN.Tween({ tweeningNumber: oldValue })
-            .easing(TWEEN.Easing.Quadratic.Out)
-            .to({ tweeningNumber: newValue }, animationDuration)
-            .onUpdate(function () {
-                vm[animatedProperty] = this.tweeningNumber.toFixed(0);
-            })
-            .onComplete(function () {
-                cancelAnimationFrame(animationFrame);
-            })
-            .start()
-        animationFrame = requestAnimationFrame(animate);
-    }
 
     function getSubSchedules() {
         return $.ajax({//Sub-Schedules list
@@ -356,7 +284,7 @@
             url: "/ProcessSheetSubSchedule/GetSubSchedules"
         });
     };
-    
+
     function renderSetGoalsElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
@@ -433,6 +361,7 @@
         setSubSchedulesApp.subSchedules.class3lineDataSource = [];
         for (var i = 0; i < pageSize * 2; i++) {
             setSubSchedulesApp.subSchedules.hvlineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -459,6 +388,7 @@
             });
 
             setSubSchedulesApp.subSchedules.lvlineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -485,6 +415,7 @@
             });
 
             setSubSchedulesApp.subSchedules.class3lineDataSource.push({
+                ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
                 ProjectNumber: "",
@@ -515,8 +446,8 @@
 
     $(function () {
         loadAllSubSchedules().then(function () {
-            setSubSchedulesApp = createVueInstance("#sub-schedules", setSubSchedules.sortBy('SequenceNumber', 1, parseInt), "Set Stages", colorBlink);
-            debugger;
+            setSubSchedulesApp = createVueInstance("#sub-schedules", setSubSchedules.sortBy('SequenceNumber', 1, parseInt));
+
             initializeLineDataSource(setSubSchedulesApp, pageSize);
 
             $("#sub-schedules").velocity("transition.fadeIn", {

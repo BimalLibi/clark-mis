@@ -1122,6 +1122,7 @@
     <Content Include="Content\css\main1.css" />
     <Content Include="Content\css\mis-main-bk.css" />
     <Content Include="Content\css\mis-main-non-interactive.css" />
+    <Content Include="Content\css\mis-main-subschedule.css" />
     <Content Include="Content\css\mis-main.css" />
     <Content Include="Content\css\production-status-board.css" />
     <Content Include="Content\css\reset.css" />
@@ -2457,6 +2458,7 @@
     <Content Include="Views\TaktTime\_editTaktTime.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\Index.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\SyncSubSchedulesFromProjectSheet.cshtml" />
+    <Content Include="Views\ProcessSheetSubSchedule\_subSchedulePicklist.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

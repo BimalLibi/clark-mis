@@ -13,7 +13,7 @@ namespace Service.Pattern.Service
     public interface IProjectSheetScheduleService
     {
         ValidationDTO SaveProjectScheduleList(List<ProjectSheetSchedule> entity);
-        ValidationDTO SaveProjectSchedule(ProjectSheetSchedule entity);
+        ValidationDTO SaveProjectSchedule(ProjectSheetSchedule entity, bool suppressUnitOfWork = false);
         IQueryable<ProjectSheetSchedule> GetAllProjectSheetSchedule();
         ValidationDTO UndoSchedule(Guid projectSheetId, Guid processStageId);
     }

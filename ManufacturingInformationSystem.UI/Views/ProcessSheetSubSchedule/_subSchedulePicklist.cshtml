@@ -1,0 +1,85 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ProcessSheetSubSchedulePickListDTO
+@{
+    Layout = "";
+}
+
+<div class="well">
+    <div class="col-md-4">
+        <span>SEQ# @Model.ProjectSheet.SequenceNumber</span>
+    </div>
+    <div class="col-md-2">
+        <span>SERIAL# </span><span>@Model.ProjectSheet.SerialNumber</span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="tbl-header">
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer gradient option2 table-variantOption" role="grid" aria-describedby="datatable_info">
+                <thead>
+                    <tr>
+                        <th class="sub-schedule-part">Part#</th>
+                        <th class="sub-schedule-desc">Description</th>
+                        <th class="sub-schedule-process">WELD</th>
+                        <th class="sub-schedule-process">PAINT</th>
+                        <th class="sub-schedule-option">Color Option</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div class="table2 tbl-content">
+            <table cellpadding="0" cellspacing="0" border="0" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
+                <tbody id="scrollbar">
+                    @if (Model.PickList.Count > 0)
+                    {
+                        foreach (var item in Model.PickList)
+                        {
+                            <tr class="sub-schedule-picklist">
+                                <td class="sub-schedule-part">@item.PartNumber</td>
+                                <td class="sub-schedule-desc">@item.Description</td>
+                                @foreach (var stage in item.Stages)
+                                {
+                                    if (stage.IsRequired)
+                                    {
+                                        if (stage.IsCompleted)
+                                        {
+                                            <td class="sub-schedule-process stage-col" data-id="@stage.Id" data-isrequired="@stage.IsRequired" data-iscompleted="@stage.IsCompleted" data-stageid="@stage.SubScheduleProcessingStageId" data-stagename="@stage.SubScheduleProcessingStageName">
+                                                <span class="status-group">
+                                                    <span class="status-green"></span>
+                                                </span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="sub-schedule-process stage-col" data-id="@stage.Id" data-isrequired="@stage.IsRequired" data-iscompleted="@stage.IsCompleted" data-stageid="@stage.SubScheduleProcessingStageId" data-stagename="@stage.SubScheduleProcessingStageName">
+                                                <span class="status-group">
+                                                    <span></span>
+                                                </span>
+                                            </td>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <td class="sub-schedule-process">
+                                            <span class="status-group">
+                                                <span class="status-black"></span>
+                                            </span>
+                                        </td>
+                                    }
+                                }
+                                <td class="sub-schedule-option">@item.ColorOption</td>
+                            </tr>
+                            <tr class="transparent-part"></tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="no-records">No records found.</td>
+                        </tr>
+                        <tr class="transparent-part"></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
