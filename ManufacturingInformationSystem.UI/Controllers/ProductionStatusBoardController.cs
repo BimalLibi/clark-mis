@@ -35,7 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             else
             {
                 ViewBag.Line = line;
-                ViewBag.TodayDate = DateTime.Today.ToString("MMMM dd, yyyy");
+                ViewBag.TodayDate = DateTime.Today.ToString("MMM dd");
                 return View();
             }
         }
