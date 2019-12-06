@@ -79,11 +79,22 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             var mthTarget = _taktTimeRepository.TableAsNoTracking.Where(t => DbFunctions.TruncateTime(t.TaktTimeDate) == thisMonth);
             var hvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "hv");
             var lvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "lv");
+            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h)).OrderByDescending(h => h);
+            var lastWorkingDay = DateTime.Now.AddDays(-1);
+            foreach (var item in holidayDateList)
+            {
+                if (lastWorkingDay != item && lastWorkingDay.DayOfWeek != DayOfWeek.Saturday && lastWorkingDay.DayOfWeek != DayOfWeek.Sunday)
+                {
+                    break;
+                }
+                else
+                {
+                    lastWorkingDay = lastWorkingDay.AddDays(-1);
+                }
+            }
 
-            var dateYesterday = DateTime.Now.AddDays(-1);
-
-            var hvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "hvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(dateYesterday)).Count();
-            var lvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "lvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(dateYesterday)).Count();
+            var hvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "hvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(lastWorkingDay)).Count();
+            var lvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "lvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(lastWorkingDay)).Count();
             return new ProductionStatusBoardValidationDTO
             {
                 HVLineData = (hvMTHTarget == null) ? "0" : (hvTruckScannedOffYesterdayCount != 0 ? Math.Round((double)(hvMTHTarget.ShiftDuration / hvTruckScannedOffYesterdayCount), 1).ToString() : "0"),
@@ -116,6 +127,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
                     var date = DateTime.Parse(item);
 
                     if (dateList.Contains(date))
+                    {
+                        noOfWorkingDays--;
+                    }
+                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
                     {
                         noOfWorkingDays--;
                     }
@@ -174,6 +189,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
                     {
                         noOfWorkingDays--;
                     }
+                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+                    {
+                        noOfWorkingDays--;
+                    }
                 }
             }
 
@@ -192,7 +211,6 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             var dateToday = DateTime.Now;
             var firstDayofThisMonth = new DateTime(dateToday.Year, dateToday.Month, 1);
-            var dateList = new List<DateTime>();
 
             var hvTruckScannedOffTillYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "hvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) >= DbFunctions.TruncateTime(firstDayofThisMonth) && DbFunctions.TruncateTime(x.ActualOfflineDate) < DbFunctions.TruncateTime(dateToday)).Count();
 
@@ -220,8 +238,20 @@ namespace Service.Pattern.Service.ProductionStatusBoard
         }
         public ProductionStatusBoardValidationDTO LineStopYesterday()
         {
-            var dateYesterday = DateTime.Now.AddDays(-1);
-            var result = GetLineStopData(dateYesterday,null);
+            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h)).OrderByDescending(h => h);
+            var lastWorkingDay = DateTime.Now.AddDays(-1);
+            foreach (var item in holidayDateList)
+            {
+                if (lastWorkingDay != item && lastWorkingDay.DayOfWeek != DayOfWeek.Saturday && lastWorkingDay.DayOfWeek != DayOfWeek.Sunday)
+                {
+                    break;
+                }
+                else
+                {
+                    lastWorkingDay = lastWorkingDay.AddDays(-1);
+                }
+            }
+            var result = GetLineStopData(lastWorkingDay, null);
 
             return new ProductionStatusBoardValidationDTO
             {
@@ -254,6 +284,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
                     var date = DateTime.Parse(item);
 
                     if (dateList.Contains(date))
+                    {
+                        noOfWorkingDays--;
+                    }
+                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
                     {
                         noOfWorkingDays--;
                     }
