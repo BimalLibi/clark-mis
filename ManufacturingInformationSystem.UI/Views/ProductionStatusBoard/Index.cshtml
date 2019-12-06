@@ -1,5 +1,6 @@
 ﻿@{
     ViewBag.Title = "Production Status Board";
+    var line = (string)ViewBag.Line;
 }
 <!DOCTYPE html>
 <html>
@@ -29,8 +30,8 @@
     <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Scripts/select-two/select2.min.css" rel="stylesheet" />
-    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
-    @*<link href="~/Content/css/mis-main-non-interactive.css" rel="stylesheet" />*@
+    @*<link href="~/Content/css/mis-main.css" rel="stylesheet" />*@
+    <link href="~/Content/css/mis-main-non-interactive.css" rel="stylesheet" />
     @*@RenderSection("css", required: false)*@
     <link href="~/Content/css/main.css" rel="stylesheet" />
     @*@RenderSection("inlinecss", required: false)*@
@@ -43,8 +44,20 @@
 </head>
 <body>
     <header class="clearfix">
-        <img class="logo" src="/Content/img/clark-100-years.png">
-        <div id="planned-set-goals-clock" class="right-content"><span><span class="date">@ViewBag.TodayDate</span></span></div>
+        <div><img class="logo" src="/Content/img/clark-100-years.png"></div>
+        <div class="text-center">
+            <h2>Line Operation Control</h2>
+            @if (line == "hvline")
+            {
+                <h3>HV LINE</h3>
+            }
+            else
+            {
+                <h3>LV LINE</h3>
+            }
+        </div>
+        
+        <div id="planned-set-goals-clock" class="right-content text-right"><span><span class="date">@ViewBag.TodayDate</span></span></div>
     </header>
 
     @{
@@ -54,26 +67,9 @@
 
     @if (ViewBag.Message == null)
     {
-        var line = (string)ViewBag.Line;
+       
         @Html.Hidden("Line", line)
         <div id="app">
-            <div class="row">
-                <div class="col-md-6">
-                    @if (line == "hvline")
-                    {
-                        <h3>HV LINE</h3>
-                    }
-                    else
-                    {
-                        <h3>LV LINE</h3>
-                    }
-                </div>
-                <div class="col-md-6">
-                    <h3>Line Operation Control</h3>
-                </div>
-
-            </div>
-
             <div class="row">
                 <div class="col-md-6">
 
@@ -182,19 +178,12 @@
                 </div>
             </div>
             <br />
-            <div class="row">
-                <div class="col-md-6">
-                    <h3>Takt Time</h3>
-                </div>
-                <div class="col-md-6">
-                    <h3>Line Stop</h3>
-                </div>
-            </div>
+
 
             <div class="row">
                 <div class="col-md-6">
                     <div class="totals">
-                        <span class="total-title">Today</span>
+                        <span class="total-title">Takt Time</span>
                         <div class="total-ongoing-status">
                             <div class="project-status-wrapper">
                                 <span class="project-status">Mth Target</span>
@@ -241,7 +230,7 @@
                 </div>
                 <div class="col-md-6">
                     <div class="totals">
-                        <span class="total-title">This Month</span>
+                        <span class="total-title">Line Stop</span>
                         <div class="total-ongoing-status">
                             <div class="project-status-wrapper">
                                 <span class="project-status">Daily Goal</span>

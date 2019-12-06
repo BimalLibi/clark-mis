@@ -6,17 +6,34 @@ body {
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
+    overflow-y:scroll;
 }
 
 header {
     padding: 15px;
 }
-
-.logo {
-    width: 29vh;
-    display: inline-block;
-    vertical-align: middle;
+header>div {
+    width:calc(100%/3);
+    float:left;
 }
+header h2, header h3{
+    color:#ffffff;
+    font-weight: 600;
+}
+    header h2 {
+        text-transform: uppercase;
+        color: rgb(156, 255, 230);
+        font-size: 5vh;
+        margin-bottom: 5px;
+    }
+    header h3 {
+        font-size: 4.5vh;
+    }
+    .logo {
+        width: 29vh;
+        display: inline-block;
+        vertical-align: middle;
+    }
 
 .date {
     display: block;
@@ -24,10 +41,6 @@ header {
     font-size: 3.5vh;
     font-weight: bold;
     color: rgb(255, 255, 255);
-}
-
-#app {
-    padding: 40px 0;
 }
 
 #app h3 {
@@ -38,13 +51,43 @@ header {
 }
 
 .totals {
-    margin: 0;
+    padding: 0 2vh 2vh 2vh;
+    text-align: center;
+}
+.total-title {
+    font-size: 2.5vh;
+    text-align: center;
+    padding: 1vh 5vh;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 0px 0px 1vh 1vh;
+    color: #000;
+    display: inline-block;
+    background: #e0e0e0;
+    background: linear-gradient(#e2e2e2, #afafaf);
 }
 
-
-
+.total-count {
+    border: 1vw solid rgb(27, 153, 246);
+}
 .total-complete-count {
     border: 2.5vh inset #59aff1;
+}
+.project-status {
+    background-color: #42d858;
+    width: 27vh;
+    color: #000 !important;
+    border: none;
+    line-height: 1.5;
+    font-size: 3vh;
+    margin-bottom: 2vh;
+}
+.project-status-wrapper {
+    text-align: center;
+}
+.total-ongoing-status {
+    margin-top: 2vh;
 }
 .total-ongoing-status .counts span {
     display: flex;
@@ -61,7 +104,12 @@ header {
 .total-ongoing-status .counts span small {
     font-size: 12px
 }
-
+.total-count {
+    border: 1vw solid rgb(27, 153, 246);
+}
+.variance-behind {
+    border: 1vw solid #ff6500;
+}
 @media (min-width: 1366px) {
     .total-ongoing-status .counts {
         height: 17vh;
