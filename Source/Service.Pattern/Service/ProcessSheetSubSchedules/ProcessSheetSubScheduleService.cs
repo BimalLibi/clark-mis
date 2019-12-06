@@ -199,9 +199,10 @@ namespace Service.Pattern.Service
             }
         }
 
-        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus)
+        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus, out bool isAllComplete)
         {
             Guid userId = GetUserId(pickListStatus.PassCode);
+            isAllComplete = false;
             var _curPickListStatus = _subSchedulePickListProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
             _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
@@ -254,6 +255,7 @@ namespace Service.Pattern.Service
 
                     // Set IsDisplayed to true to show in Production status page.
                     _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
+                    isAllComplete = true;
                 }
                 else
                 {
