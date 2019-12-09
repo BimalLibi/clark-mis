@@ -79,18 +79,11 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             var mthTarget = _taktTimeRepository.TableAsNoTracking.Where(t => DbFunctions.TruncateTime(t.TaktTimeDate) == thisMonth);
             var hvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "hv");
             var lvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "lv");
-            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h)).OrderByDescending(h => h);
+            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h).Date);
             var lastWorkingDay = DateTime.Now.AddDays(-1);
-            foreach (var item in holidayDateList)
+            while (holidayDateList.Contains(lastWorkingDay.Date) || lastWorkingDay.DayOfWeek == DayOfWeek.Saturday || lastWorkingDay.DayOfWeek == DayOfWeek.Sunday)
             {
-                if (lastWorkingDay != item && lastWorkingDay.DayOfWeek != DayOfWeek.Saturday && lastWorkingDay.DayOfWeek != DayOfWeek.Sunday)
-                {
-                    break;
-                }
-                else
-                {
-                    lastWorkingDay = lastWorkingDay.AddDays(-1);
-                }
+                lastWorkingDay = lastWorkingDay.AddDays(-1);
             }
 
             var hvTruckScannedOffYesterdayCount = _projectSheetRepository.TableAsNoTracking.Where(x => x.TruckModel.TruckModelCategory.Name.ToLower() == "hvline" && DbFunctions.TruncateTime(x.ActualOfflineDate) == DbFunctions.TruncateTime(lastWorkingDay)).Count();
@@ -121,16 +114,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             if (dateList.Any())
             {
-                var holidayDateList = _commonService.GetHolidayList();
-                foreach (var item in holidayDateList)
+                var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h).Date);
+                foreach (var date in dateList)
                 {
-                    var date = DateTime.Parse(item);
-
-                    if (dateList.Contains(date))
-                    {
-                        noOfWorkingDays--;
-                    }
-                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+                    if (holidayDateList.Contains(date.Date) || date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
                     {
                         noOfWorkingDays--;
                     }
@@ -180,16 +167,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             if (dateList.Any())
             {
-                var holidayDateList = _commonService.GetHolidayList();
-                foreach (var item in holidayDateList)
+                var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h).Date);
+                foreach (var date in dateList)
                 {
-                    var date = DateTime.Parse(item);
-
-                    if (dateList.Contains(date))
-                    {
-                        noOfWorkingDays--;
-                    }
-                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+                    if (holidayDateList.Contains(date.Date) || date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
                     {
                         noOfWorkingDays--;
                     }
@@ -238,18 +219,11 @@ namespace Service.Pattern.Service.ProductionStatusBoard
         }
         public ProductionStatusBoardValidationDTO LineStopYesterday()
         {
-            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h)).OrderByDescending(h => h);
+            var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h).Date);
             var lastWorkingDay = DateTime.Now.AddDays(-1);
-            foreach (var item in holidayDateList)
+            while (holidayDateList.Contains(lastWorkingDay.Date) || lastWorkingDay.DayOfWeek == DayOfWeek.Saturday || lastWorkingDay.DayOfWeek == DayOfWeek.Sunday)
             {
-                if (lastWorkingDay != item && lastWorkingDay.DayOfWeek != DayOfWeek.Saturday && lastWorkingDay.DayOfWeek != DayOfWeek.Sunday)
-                {
-                    break;
-                }
-                else
-                {
-                    lastWorkingDay = lastWorkingDay.AddDays(-1);
-                }
+                lastWorkingDay = lastWorkingDay.AddDays(-1);
             }
             var result = GetLineStopData(lastWorkingDay, null);
 
@@ -278,16 +252,10 @@ namespace Service.Pattern.Service.ProductionStatusBoard
 
             if (dateList.Any())
             {
-                var holidayDateList = _commonService.GetHolidayList();
-                foreach (var item in holidayDateList)
+                var holidayDateList = _commonService.GetHolidayList().Select(h => DateTime.Parse(h).Date);
+                foreach (var date in dateList)
                 {
-                    var date = DateTime.Parse(item);
-
-                    if (dateList.Contains(date))
-                    {
-                        noOfWorkingDays--;
-                    }
-                    else if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
+                    if (holidayDateList.Contains(date.Date) || date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday)
                     {
                         noOfWorkingDays--;
                     }
@@ -298,11 +266,6 @@ namespace Service.Pattern.Service.ProductionStatusBoard
                 HVLineData = (noOfWorkingDays == 0) ? "0" : (Math.Round(Convert.ToDecimal(result.HVLineData) / noOfWorkingDays)).ToString(),
                 LVLineData = (noOfWorkingDays == 0) ? "0" : (Math.Round(Convert.ToDecimal(result.LVLineData) / noOfWorkingDays)).ToString()
             };
-            //return new ProductionStatusBoardValidationDTO
-            //{
-            //    HVLineData = "0",
-            //    LVLineData = "0"
-            //};
         }
 
         public string TimeFormat(Int64 timeelapsed)
