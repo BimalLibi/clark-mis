@@ -229,21 +229,20 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             {
                 lastWorkingDay = lastWorkingDay.AddDays(-1);
             }
-            var result = GetLineStopData(lastWorkingDay, null);
+            var result = GetLineStopDataTillYesterday(lastWorkingDay);
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = result.HVLineData.ToString(), 
-                LVLineData = result.LVLineData.ToString() 
+                HVLineData = Math.Round(Convert.ToDouble(result.HVLineData), 1).ToString(), 
+                LVLineData = Math.Round(Convert.ToDouble(result.LVLineData), 1).ToString() 
             };
         }
         public ProductionStatusBoardValidationDTO LineStopAveMTD()
         {
             var dateToday = DateTime.Now;
-            var dateYesterday = dateToday.AddDays(-1);
             var firstDayofThisMonth = new DateTime(dateToday.Year, dateToday.Month, 1);
 
-            var result = GetLineStopData(firstDayofThisMonth, dateYesterday);
+            var result = GetLineStopDataTillYesterday(firstDayofThisMonth);
 
             var dateList = new List<DateTime>();
             var noOfWorkingDays = 0;
@@ -267,53 +266,20 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             }
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = (noOfWorkingDays == 0) ? "0" : (Math.Round(Convert.ToDecimal(result.HVLineData) / noOfWorkingDays)).ToString(),
-                LVLineData = (noOfWorkingDays == 0) ? "0" : (Math.Round(Convert.ToDecimal(result.LVLineData) / noOfWorkingDays)).ToString()
+                HVLineData = (noOfWorkingDays == 0) ? "0" : Math.Round(Convert.ToDecimal(result.HVLineData) / noOfWorkingDays, 1).ToString(),
+                LVLineData = (noOfWorkingDays == 0) ? "0" : Math.Round(Convert.ToDecimal(result.LVLineData) / noOfWorkingDays, 1).ToString()
             };
         }
 
-        public string TimeFormat(Int64 timeelapsed)
+        private ProductionStatusBoardValidationDTO GetLineStopDataTillYesterday(DateTime fromDate)
         {
-            var t = TimeSpan.FromMilliseconds(timeelapsed);
-            return string.Format("{0:D2}:{1:D2}:{2:D2}",
-                         t.Hours,
-                         t.Minutes,
-                         t.Seconds);
-        }
-        public DateTime? GetEndShiftTime()
-        {
-            var eventShift = _MISShiftEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.Date) == EntityFunctions.TruncateTime(DateTime.Today)).FirstOrDefault();
-            if (eventShift == null)
-            {
-                var previousDaysEvent = _MISShiftEventRepository.TableAsNoTracking.Where(q => EntityFunctions.TruncateTime(q.Date) < EntityFunctions.TruncateTime(DateTime.Today)).OrderByDescending(q => q.Date).FirstOrDefault();
-                if (previousDaysEvent != null)
-                {
-                    return previousDaysEvent.EndDate;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            else
-            {
-                return eventShift.EndDate;
-            }
-        }
-
-        private ProductionStatusBoardValidationDTO GetLineStopData(DateTime fromDate,DateTime? toDate)
-        {
-            var events = _andOnEventResponseRepository.GetAllQueryable().Where(e=> e.AndOnIssueLevel.Color == "Red");
-            if (toDate.HasValue)
-            {
-                events = events.Where(e => e.AndOnEvent.IsResolved == true && e.ResponseAwaitingFromDateTime >= fromDate && e.ResponseAwaitingFromDateTime <= toDate.Value && e.RespondedAtDateTime < toDate);
-            }
-            else
-            {
-                events = events.Where(e => e.AndOnEvent.IsResolved == true && e.ResponseAwaitingFromDateTime >= fromDate && e.ResponseAwaitingFromDateTime <= DateTime.Today && e.RespondedAtDateTime < DateTime.Today);
-            }
-            double hvLineData;
-            double lvLineData;
+            var events = _andOnEventRepository.GetAllQueryable().Where(e=> 
+            e.AndOnIssueLevel.Color == "Red"
+            //&& e.IsResolved == true
+            && (e.AndOnStation.AndOnLocation.Name == "lv" || e.AndOnStation.AndOnLocation.Name == "hv")
+            && e.IssueStartTime >= fromDate
+            && e.IssueStartTime < DateTime.Today
+            && e.IssueEndTime < DateTime.Today);
 
             if (!events.Any())
             {
@@ -324,24 +290,47 @@ namespace Service.Pattern.Service.ProductionStatusBoard
                 };
             }
 
-            var eventList = events.Select(e => new
+            var eventList = events.Select(e => new EventListDTO
             {
-                Location = e.AndOnEvent.AndOnStation.AndOnLocation.Name,
-                RedIssueLevelDuration = ((e.RespondedAtDateTime.Value - e.ResponseAwaitingFromDateTime)).TotalMilliseconds - (e.AndonStoppageDuration ?? 0)
+                EventId = e.Id,
+                Location = e.AndOnStation.AndOnLocation.Name,
+                RedIssueLevelDuration = DbFunctions.DiffMilliseconds(e.IssueStartTime, e.IssueEndTime)
             }).ToList();
 
-            var locationData = eventList.GroupBy(l => l.Location).Select(l => new
-            {
-                Location = l.Key,
-                TotalRedIssueLevelDuration = TimeSpan.FromMilliseconds(l.Sum(s => s.RedIssueLevelDuration)).TotalMinutes
-            });
-            hvLineData = locationData.Where(l => l.Location == "hv").FirstOrDefault().TotalRedIssueLevelDuration;
-            lvLineData = locationData.Where(l => l.Location == "lv").FirstOrDefault().TotalRedIssueLevelDuration;
+            var eventListId = eventList.Select(e => e.EventId);
+            var stoppage = _andOnEventStoppageRepository.GetAllQueryable()
+                .Where(s => eventListId.Contains(s.AndonEventId))
+                .Select(s => new EventStoppageDurationDTO
+                {
+                    EventId = s.AndonEventId,
+                    StoppageDuration = DbFunctions.DiffMilliseconds(s.IssueStartTime, s.IssueEndTime)
+                }).ToList();
+            var stoppageDuration =stoppage.GroupBy(g => g.EventId).Select(g => new EventStoppageDurationDTO
+                {
+                    EventId = g.Key,
+                    StoppageDuration = g.Sum(s => s.StoppageDuration.Value)
+                });
+            var locationData = (from e in eventList
+                                join s in stoppageDuration on e.EventId equals s.EventId into left
+                                from l in left.DefaultIfEmpty()
+                                select new
+                                {
+                                    e.Location,
+                                    RedIssueLevelDuration = e.RedIssueLevelDuration.Value - ((l == null) ? 0 : l.StoppageDuration.Value)
+                                })
+                .GroupBy(g => g.Location)
+                .Select(l => new LocationDataDTO
+                {
+                    Location = l.Key,
+                    TotalRedIssueLevelDuration = TimeSpan.FromMilliseconds(l.Sum(s => s.RedIssueLevelDuration)).TotalMinutes
+                });
+            var hvLineData = locationData.Where(l => l.Location == "hv").FirstOrDefault();
+            var lvLineData = locationData.Where(l => l.Location == "lv").FirstOrDefault();
 
             return new ProductionStatusBoardValidationDTO
             {
-                HVLineData = hvLineData.ToString(),
-                LVLineData = lvLineData.ToString() 
+                HVLineData = hvLineData == null ? "0" : hvLineData.TotalRedIssueLevelDuration.ToString(),
+                LVLineData = lvLineData == null ? "0" : lvLineData.TotalRedIssueLevelDuration.ToString()
             };
         }
     }

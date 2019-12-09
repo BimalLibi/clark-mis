@@ -71,7 +71,6 @@ namespace Service.Pattern.Service
             var color = _andOnColorRepository.TableAsNoTracking.Where(s => s.IssueLevelName == "Green").FirstOrDefault();
             //IQueryable<AndOnStation> andOnStation = _andOnStationRepository.GetAllQueryable();
             //IQueryable<AndOnStationStatus> andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable();
-            var andonEventResponseFlashData= _andonEventResponseFlashRepository.TableAsNoTracking.ToList();
             var station = (from q in _andOnStationRepository.TableAsNoTracking
                            join s in _andOnStationStatusRepository.TableAsNoTracking on q.Id equals s.AndOnStationId
                             into a
