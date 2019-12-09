@@ -183,18 +183,18 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="totals">
-                        <span class="total-title">Takt Time</span>
+                        <span class="total-title">Takt Time <small>(in min)</small></span>
                         <div class="total-ongoing-status">
                             <div class="project-status-wrapper">
                                 <span class="project-status">Mth Target</span>
                                 <div class="counts total-count">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.hvline.mthTarget }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.hvline.mthTarget }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.lvline.mthTarget }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.lvline.mthTarget }}</span>
                                     }
                                 </div>
                             </div>
@@ -203,11 +203,11 @@
                                 <div class="counts total-complete-count">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.hvline.yesterday }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.hvline.yesterday }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.lvline.yesterday }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.lvline.yesterday }}</span>
                                     }
                                 </div>
                             </div>
@@ -216,11 +216,11 @@
                                 <div class="counts variance-behind">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.hvline.averageMtd }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.hvline.averageMtd }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ taktTime.lvline.averageMtd }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ taktTime.lvline.averageMtd }}</span>
                                     }
                                 </div> <!---->
                             </div>
@@ -230,18 +230,18 @@
                 </div>
                 <div class="col-md-6">
                     <div class="totals">
-                        <span class="total-title">Line Stop</span>
+                        <span class="total-title">Line Stop <small>(in min)</small></span>
                         <div class="total-ongoing-status">
                             <div class="project-status-wrapper">
                                 <span class="project-status">Daily Goal</span>
                                 <div class="counts total-count">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.hvline.dailyGoal }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.hvline.dailyGoal }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.lvline.dailyGoal }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.lvline.dailyGoal }}</span>
                                     }
                                 </div>
                             </div>
@@ -250,11 +250,11 @@
                                 <div class="counts total-complete-count">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.hvline.yesterday }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.hvline.yesterday }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.lvline.yesterday }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.lvline.yesterday }}</span>
                                     }
                                 </div>
                             </div>
@@ -263,11 +263,11 @@
                                 <div class="counts variance-behind">
                                     @if (line == "hvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.hvline.aveMTD }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.hvline.aveMTD }}</span>
                                     }
                                     else if (line == "lvline")
                                     {
-                                        <span v-cloak><b>{{ lineStop.lvline.aveMTD }}</b> <small>min</small></span>
+                                        <span v-cloak>{{ lineStop.lvline.aveMTD }}</span>
                                     }
                                 </div> <!---->
                             </div>

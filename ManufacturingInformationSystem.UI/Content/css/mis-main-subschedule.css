@@ -1,6 +1,10 @@
 ﻿body {
     font-family: "Rajdhani", sans-serif;
-    background-color: #191919;
+    background-color: rgb(25, 25, 25);
+    background-image: url(../img/PlannedSetGoals/bg-planned-set-goals.jpg);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
 }
 
 .clearfix:after {
@@ -239,7 +243,7 @@ header h1 {
     }
 
     header h1 {
-        font-size: 30px;
+        font-size: 38px;
         font-weight: 700;
     }
 }
@@ -271,8 +275,39 @@ header h1 {
     }
 }
 
-/*for the responsive heading logo and time in large screen*/
+#subschedule-picklist .table-detail {
+    max-width: 768px;
+    margin: 0 auto !important;
+}
+#subschedule-picklist .well {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+    #subschedule-picklist .well span {
+        font-weight: 600;
+    }
+#subschedule-picklist .sub-schedule-part, #subschedule-picklist  .sub-schedule-desc {
+    width: auto !important;
+}
+#subschedule-picklist .table2 td {
+    width: auto
+}
+@media(min-width:768px){
+    #subschedule-picklist .sub-schedule-process {
+        width: 100px !important;
+    }
+}
 
+#subschedule-picklist .status-group {
+    padding-right: 0;
+    justify-content: center;
+    width: 100% !important;
+}
+#subschedule-picklist .tbl-content {
+    overflow: hidden;
+}
+/*for the responsive heading logo and time in large screen*/
 .overlay {
     z-index: 101;
 }
@@ -443,10 +478,10 @@ header h1 {
     border-left: 4px solid #ffffff;
     border-right: 0px solid transparent;
     border-bottom: 4px solid #ffffff;
-    border-radius: 50px 0 0 50px;
+    border-radius: 10px 0 0 10px;
     font-size: 13px;
     font-weight: 700;
-    color: #ffffff;
+    color: #000000;
     text-transform: uppercase;
     cursor: pointer;
 }
@@ -486,7 +521,7 @@ header h1 {
         height: 47px;
         width: 47px;
         padding: 10px 5px;
-        border: 1px solid #f6b905;
+        border: 1px solid #c2d840;
         border-radius: 50%;
         background-color: rgb(202, 126, 23);
         background: -moz-linear-gradient( top, rgb(202, 126, 23) 0%, rgb(238, 167, 13) 50%, rgb(220, 170, 1) 100% );
@@ -568,7 +603,7 @@ header h1 {
 
     header h1 {
         position: absolute;
-        top: 40%;
+        top: 18%;
         left: 50%;
         margin: 10px 0 0;
         -webkit-transform: translate(-50%, -50%);
@@ -687,7 +722,7 @@ header h1 {
     background: linear-gradient( to bottom, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#4c4c4c', endColorstr='#131313', GradientType=0);
     color: rgb(195, 214, 0);
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
 }
 
@@ -699,10 +734,13 @@ header h1 {
     width: 45%;
     display: flex;
     float: right;
+    float: right;
+    justify-content: flex-end;
+    padding-right: 13px;
 }
 
     .status-head span {
-        width: calc(100% / 6);
+        width: calc(100% / 5);
         display: inline-block;
         margin: 0 2% 0 0;
         text-align: center;
@@ -720,7 +758,7 @@ header h1 {
 
 @media (min-width: 1330px) {
     .status-head {
-        width: 45%;
+        width: 40%;
     }
 }
 
@@ -747,6 +785,10 @@ header h1 {
 }
 
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
+.hero-section {
+    max-width: 1170px;
+    margin: 0 auto;
+}
 
 .listing-wrapper {
     width: 100%;
@@ -782,7 +824,7 @@ header h1 {
 .list-title {
     margin: -90px 0 15px;
     /* font-size: 40px; */
-    font-size: 25px;
+    font-size: 28px;
     font-weight: 700;
     color: rgb(255, 255, 255);
     text-align: center;
@@ -829,6 +871,13 @@ header h1 {
             width: 70%;
         }
 
+span.status-group span {
+    height: 25px;
+    width: 25px;
+}
+.slimScrollBarY {
+    width: 18px !important;
+}
 @media (min-width: 1200px) {
     .listing-wrapper ul li {
         font-size: 25px;
@@ -872,7 +921,6 @@ header h1 {
 
 .status-group {
     width: 30% !important;
-    float: right;
 }
 
     .status-group .status-black {
@@ -1508,7 +1556,9 @@ table.table thead tr th {
     border-bottom-width: 0;
     border-left: 1px solid rgba(250, 250, 250, 0.2);
 }
-
+.table > thead > tr > th {
+    background: none;
+}
     /*for the header table*/
 
     table.table thead tr th:first-child {
@@ -2096,6 +2146,8 @@ figure.division1 {
     width: 45% !important;
     display: flex !important;
     float: right;
+    justify-content: flex-end;
+    padding-right: 8px;
 }
 
 @media (min-width: 1200px) {
@@ -2205,17 +2257,17 @@ figure.division1 {
 
 .grad1 {
     background: rgb(220, 170, 1);
-    background: -moz-linear-gradient( top, rgb(220, 170, 1) 0%, rgb(238, 167, 13) 50%, rgb(202, 126, 23) 100% );
-    background: -webkit-linear-gradient( top, rgb(220, 170, 1) 0%, rgb(238, 167, 13) 50%, rgb(202, 126, 23) 100% );
-    background: linear-gradient( to bottom, rgb(220, 170, 1) 0%, rgb(238, 167, 13) 50%, rgb(202, 126, 23) 100% );
+    background: -moz-linear-gradient( top, rgb(227, 247, 108) 0%, rgb(219, 247, 54) 50%, rgb(154, 175, 29) 100% );
+    background: -webkit-linear-gradient( top, rgb(227, 247, 108) 0%, rgb(219, 247, 54) 50%, rgb(154, 175, 29) 100% );
+    background: linear-gradient( to bottom, rgb(227, 247, 108) 0%, rgb(219, 247, 54) 50%, rgb(154, 175, 29) 100% );
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#dcaa01', endColorstr='#ca7e17', GradientType=0);
 }
 
 .grad2 {
     background: rgb(202, 126, 23);
-    background: -moz-linear-gradient( top, rgb(202, 126, 23) 0%, rgb(238, 167, 13) 50%, rgb(220, 170, 1) 100% );
-    background: -webkit-linear-gradient( top, rgb(202, 126, 23) 0%, rgb(238, 167, 13) 50%, rgb(220, 170, 1) 100% );
-    background: linear-gradient( to bottom, rgb(202, 126, 23) 0%, rgb(238, 167, 13) 50%, rgb(220, 170, 1) 100% );
+    background: -moz-linear-gradient( top, rgb(227, 255, 62) 0%, rgb(199, 220, 75) 50%, rgb(203, 226, 60) 100% );
+    background: -webkit-linear-gradient( top, rgb(227, 255, 62) 0%, rgb(199, 220, 75) 50%, rgb(203, 226, 60) 100% );
+    background: linear-gradient( to bottom, rgb(227, 255, 62) 0%, rgb(199, 220, 75) 50%, rgb(203, 226, 60) 100% );
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ca7e17', endColorstr='#dcaa01', GradientType=0);
 }
 
@@ -2226,7 +2278,6 @@ figure.division1 {
         padding: 6% 0; */
         width: calc(100% / 6);
         margin: -2% 2% 0 1%;
-        padding: 3.7% 0;
         border: 3px solid rgb(178, 178, 178);
         border-radius: 5px;
         box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.3) inset, 0 5px 4px 0 rgba(255, 255, 255, 0.3);
@@ -2234,29 +2285,24 @@ figure.division1 {
     }
 }
 
-@media (min-width: 1023px) {
+/*@media (min-width: 1023px) {
     .status-group span {
         padding: 2.8% 0;
     }
-}
+}*/
 
 @media (min-width: 1200px) {
     .status-group span {
-        padding: 4.5% 0;
+     
         margin: 0 2% 0 1%;
     }
 }
 
-@media (min-width: 1366px) {
-    .status-group span {
-        padding: 4.7% 0;
-    }
-}
+
 
 @media (min-width: 1600px) {
     .status-group span {
         margin: -2.5% 2% 0 1%;
-        padding: 5.5% 0;
     }
 }
 
