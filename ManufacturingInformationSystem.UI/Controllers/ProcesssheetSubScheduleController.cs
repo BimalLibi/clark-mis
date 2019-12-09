@@ -63,6 +63,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
                 if (result)
                 {
+                    var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
+                    _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully imported to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
                 }
                 else
