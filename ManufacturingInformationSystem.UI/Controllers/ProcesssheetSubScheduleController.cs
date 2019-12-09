@@ -1,4 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.HubCollection;
+using Newtonsoft.Json;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
@@ -14,12 +16,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class ProcessSheetSubScheduleController : Controller
     {
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
+        private readonly IProjectSheetService _projectSheetService;
+        private MessageNotification _notificationService;
 
         public ProcessSheetSubScheduleController(
-            IProcessSheetSubScheduleService processSheetSubSchedulesService
+            IProcessSheetSubScheduleService processSheetSubSchedulesService,
+            IProjectSheetService projectSheetService
             )
         {
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
+            _projectSheetService = projectSheetService;
+            _notificationService = MessageNotification.Instance;
         }
 
         // GET: SubSchedule
@@ -115,7 +122,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 string checkPickList = _processSheetSubSchedulesService.CheckPickListChangeStatus(pickListStatus);
                 if (checkPickList == "")
                 {
-                    var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus);
+                    bool isAllComplete;
+                    var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
+                    var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
+                    _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
+                    
+                    if (isAllComplete) // Broadcast to production status
+                    {
+                        List<Guid> _ids = new List<Guid>();
+                        _ids.Add(pickListStatus.ProjectSheetId);
+                        var data = _projectSheetService.GetGoalsByIds(_ids);
+                        var plannedSetGoals = data.plannedSetGoals;
+                        var plannedOfflineGoals = data.plannedOfflineGoals;
+                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                        _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+                    }
+
                     return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
                 }
                 else

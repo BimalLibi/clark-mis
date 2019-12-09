@@ -32,6 +32,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             set;
         }
 
+        public void BroadcastSubSchedulePicklistChangeEvent(List<ProcessSheetSubSchedulesDTO> subScheduleList)
+        {
+            Clients.All.broadcastSubSchedulePicklistChangeEvent(subScheduleList);
+        }
+
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
             var _setGoals = setGoals.Select(x=> new 

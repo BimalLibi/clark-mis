@@ -683,7 +683,7 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
-        public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity,  string qualitymodel, bool exporting = false)
+        public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
         {
             DataSet ds = new DataSet();
 
@@ -852,7 +852,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
             return ds;
         }
-    
+
         public List<GetSubSchedulesDTO> QueueSubScheduleData()
         {
             var dbContext = this._context as DbContext;
@@ -876,8 +876,11 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.CommandText = "SP_GetSubSchedules";
-            
-            dbContext.Database.Connection.Open();
+
+            if (dbContext.Database.Connection.State == ConnectionState.Closed)
+            {
+                dbContext.Database.Connection.Open();
+            }
 
             using (var reader = cmd.ExecuteReader())
             {

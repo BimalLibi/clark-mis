@@ -2,10 +2,7 @@
 
 (function () {
     var touchScrollStep = 1;
-    var SCREEN_PAUSE_DURATION = 5000,
-        PAGE_TRANSITION_DURATION = 2000,
-        PROJECT_ITEM_ANIMATION_DURATION = 300,
-        PERCENTAGE_ANIMATION_DURATION = 3000;
+    var PAGE_TRANSITION_DURATION = 2000;
     var setSubSchedules = [];
     var pageSize = 6;
     var pageIndex = 1;
@@ -14,12 +11,12 @@
     var ticker = $.connection.messageNotification;
 
     $.extend(ticker.client, {
-        //broadcastStationChangeEvent: function (plannedSetGoals) {
-        //    setSubSchedules.mergeUniqueByProperty(plannedSetGoals, 'ProjectNumber');
-        //    renderSetGoalsElement();
-        //    //var browserName = getBrowserName();
-        //    //LogBroadCast("project scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
-        //}
+        broadcastSubSchedulePicklistChangeEvent: function (subScheduleList) {
+            setSubSchedules.mergeUniqueByProperty(subScheduleList, 'ProjectNumber');
+            renderSetSubSchedulesElement();
+            var browserName = getBrowserName();
+            LogBroadCast("subschedule list scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, subScheduleSet: subScheduleList}));
+        }
     });
 
     $.connection.hub.logging = true;
@@ -152,19 +149,7 @@
             return rv;
         }, {});
     }
-
-    var dateValueObject = {
-        dateValue: moment().format("MMM DD, YYYY").toUpperCase(),
-        timeValue: moment().format("hh:mm:ss A"),
-        currentMonth: moment().format("MMMM").toUpperCase()
-    };
-
-    setInterval(function () {
-        dateValueObject.dateValue = moment().format("MMM DD, YYYY").toUpperCase();
-        dateValueObject.timeValue = moment().format("hh:mm:ss A");
-        dateValueObject.currentMonth = moment().format("MMMM").toUpperCase();
-    }, 1000);
-
+    
     Vue.component('project-stages', {
         props: ['projectstages'],
         template:
@@ -285,10 +270,10 @@
         });
     };
 
-    function renderSetGoalsElement() {
+    function renderSetSubSchedulesElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
-        var setGoalsLocal = setSubSchedules.sortBy('SequenceNumber', 0, parseInt);//.sortBy('plannedDate', 1);
+        var setGoalsLocal = setSubSchedules.sortBy('SequenceNumber', 0, parseInt);
         totalPages = setGoalsLocal.filter(function (el) { return el["ClassLine"] === "hvline" }).length;
 
         if (setGoalsLocal.filter(function (el) { return el["ClassLine"] === "lvline" }).length > totalPages) {
@@ -305,22 +290,22 @@
             totalPages = parseInt(totalPages / pageSize) + 1;
         }
 
-        var setGoalsLineWise = [];
-        setGoalsLineWise.push({
+        var setSubSchedulesLineWise = [];
+        setSubSchedulesLineWise.push({
             lineName: "hvline",
             items: setGoalsLocal.filter(function (el) { return el["ClassLine"] === "hvline" }).filter(function (e, i) {
                 return i >= startIndex && i <= endIndex;
             })
         });
 
-        setGoalsLineWise.push({
+        setSubSchedulesLineWise.push({
             lineName: "lvline",
             items: setGoalsLocal.filter(function (el) { return el["ClassLine"] === "lvline" }).filter(function (e, i) {
                 return i >= startIndex && i <= endIndex;
             })
         });
 
-        setGoalsLineWise.push({
+        setSubSchedulesLineWise.push({
             lineName: "class3line",
             items: setGoalsLocal.filter(function (el) { return el["ClassLine"] === "class3line" }).filter(function (e, i) {
                 return i >= startIndex && i <= endIndex;
@@ -328,7 +313,7 @@
         });
 
 
-        $(setGoalsLineWise).each(function (index, val) {
+        $(setSubSchedulesLineWise).each(function (index, val) {
             if (val.items.length > 0) {
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
@@ -340,6 +325,7 @@
                     } else {
                         i = j * 2 + 1;
                     }
+                    setSubSchedulesApp.subSchedules[linePropertyName][i].ProjectSheetId = val.items[j].ProjectSheetId;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].Name = val.items[j].Name;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].ClassLine = val.items[j].ClassLine;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].ProjectNumber = val.items[j].ProjectNumber;
@@ -347,8 +333,12 @@
                     setSubSchedulesApp.subSchedules[linePropertyName][i].SequenceNumber = val.items[j].SequenceNumber;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].NeedsAnimation = 1;
 
-                    for (var cnt = 0; cnt < 6; cnt++) {
+                    for (var cnt = 0; cnt < val.items[j].Stages.length; cnt++) {
+                        setSubSchedulesApp.subSchedules[linePropertyName][i].Stages[cnt].Id = val.items[j].Stages[cnt].Id;
+                        setSubSchedulesApp.subSchedules[linePropertyName][i].Stages[cnt].Name = val.items[j].Stages[cnt].Name;
+                        setSubSchedulesApp.subSchedules[linePropertyName][i].Stages[cnt].Status = val.items[j].Stages[cnt].Status;
                         setSubSchedulesApp.subSchedules[linePropertyName][i].Stages[cnt].Color = val.items[j].Stages[cnt].Color;
+                        setSubSchedulesApp.subSchedules[linePropertyName][i].Stages[cnt].OrderNumber = val.items[j].Stages[cnt].OrderNumber;
                     }
                 }
             }

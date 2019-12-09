@@ -9,7 +9,7 @@ namespace Service.Pattern.Service
 {
     public interface IProcessSheetSubScheduleService
     {
-        SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus);
+        SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus, out bool isAllComplete);
         string CheckPickListChangeStatus(ChangeSubSchedulePickListStatusDTO pickListStatus);
         ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId);
         List<ProcessSheetSubSchedulesDTO> GetSubSchedules();
