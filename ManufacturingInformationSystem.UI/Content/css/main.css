@@ -1420,3 +1420,17 @@ ul {
     padding: 0;
 }
 /*Quality Module Question Management CSS Ends*/
+
+.btn-center {
+    margin-left: 0px;
+    margin-right: 0px;
+    width: 100%;
+    height: calc(100vh - 105px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.btn-center input[type="button"]{
+    padding: 15px 40px;
+    font-size: 18px;
+}
