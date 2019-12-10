@@ -220,6 +220,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
+    <Compile Include="Controllers\ProcessSheetCTWTScheduleController.cs" />
     <Compile Include="Controllers\ProductionStatusBoardController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
@@ -2459,6 +2460,7 @@
     <Content Include="Views\ProcessSheetSubSchedule\Index.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\SyncSubSchedulesFromProjectSheet.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\_subSchedulePicklist.cshtml" />
+    <Content Include="Views\ProcessSheetCTWTSchedule\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
