@@ -1279,7 +1279,8 @@ namespace Service.Pattern.Service
             var result = this._projectSheetQualityModuleRepository.GetAllQueryable()
                 .Where(x => 
                     x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName) && 
-                    x.QualityModuleId.Equals(truckFamilyQuestionSet.QualityModuleId)
+                    x.QualityModuleId.Equals(truckFamilyQuestionSet.QualityModuleId) &&
+                    x.FinalApprovalDoneDateTime == null
                 )
                 .Select(x => new ProjectsInProductionDTO()
                 {
