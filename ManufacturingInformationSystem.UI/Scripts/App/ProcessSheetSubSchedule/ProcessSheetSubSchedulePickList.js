@@ -48,6 +48,8 @@ window.app.processSheetSubSchedule = (function ($) {
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
             }
         });
+
+        $(document).on('click', '.print-btn', fnPrintProcessSubScheduleDetail);
     }
 
     var ajaxLoader = function () {
@@ -85,7 +87,13 @@ window.app.processSheetSubSchedule = (function ($) {
         $(targetElement).find('#projectSheetData').html($(this).children().find('span.project').html().trim());
         fnGetSubSchedulePicklist();
     }
-
+    var fnPrintProcessSubScheduleDetail = function (e) {
+        e.preventDefault();
+        if (projectSheetId == 'undefined' || !projectSheetId) {
+            return;
+        }
+        window.open('/ProcessSheetSubSchedule/GetSubScheduleForPrintAsPdf?projectSheetId=' + projectSheetId, '_blank');
+    }
     var fnValidatePassCode = function (passcodeArg, $sender) {
         var passcodeValue = passcodeArg;
         if (passcodeValue === "") {

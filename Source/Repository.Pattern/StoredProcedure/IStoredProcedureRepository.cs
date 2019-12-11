@@ -46,5 +46,6 @@ namespace Repository.Pattern.Repositories
         List<GetSubSchedulesDTO> QueueSubScheduleData();
         List<SubSchedulePickListItemDTO> GetWLD_PNT_PickList(string projectSheetNumber);
         List<ProcessSheetSubSchedulesDTO> GetSubSchedules();
+        List<SubSchedulePickListPrintDTO> GetSubSchedulesPickListPrintByProjectSheet(Guid projectSheetId);
     }
 }

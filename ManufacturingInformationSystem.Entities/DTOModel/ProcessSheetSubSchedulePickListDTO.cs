@@ -52,4 +52,15 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Description { get; set; }
         public string ItemType { get; set; }
     }
+    public class SubSchedulePickListPrintDTO
+    {
+        public string ProjectNumber { get; set; }
+        public DateTime? PlannedSetDate { get; set; }
+        public string SerialNumber { get; set; }
+        public string TruckModelName { get; set; }
+        public string Description { get; set; }
+        public string PartNumber { get; set; }
+        public string ColorOption { get; set; }
+    }
+
 }

@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.UI.HubCollection;
 using Newtonsoft.Json;
+using Repository.Pattern.Repositories;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
@@ -17,15 +18,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly IStoredProcedureRepository _storedProcedureRepository;
         private MessageNotification _notificationService;
 
         public ProcessSheetSubScheduleController(
             IProcessSheetSubScheduleService processSheetSubSchedulesService,
-            IProjectSheetService projectSheetService
+            IProjectSheetService projectSheetService,
+            IStoredProcedureRepository storedProcedureRepository
             )
         {
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
             _projectSheetService = projectSheetService;
+            _storedProcedureRepository = storedProcedureRepository;
             _notificationService = MessageNotification.Instance;
         }
 
@@ -152,6 +156,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
+        }
+
+        public ActionResult GetSubScheduleForPrintAsPdf(Guid projectSheetId)
+        {
+            var result = new Rotativa.ActionAsPdf("GetSubScheduleForPrint", new { projectSheetId });
+            return result;
+        }
+        public ActionResult GetSubScheduleForPrint(Guid projectSheetId)
+        {
+            var result = _storedProcedureRepository.GetSubSchedulesPickListPrintByProjectSheet(projectSheetId);
+            return View(result);
         }
     }
 }
