@@ -9,6 +9,7 @@ namespace Service.Pattern.Service
 {
     public interface IProcessSheetCTWTScheduleService
     {
+        ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId);
         List<ProcessSheetCTWTSchedulesDTO> GetCTWTSchedules();
         bool SyncProjectSheetWithCTWTScheduleProcess(bool suppressUnitOfWork = false);
     }

@@ -30,6 +30,8 @@ namespace Service.Pattern.Service
         private readonly ICommonService _commonService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetCTWTScheduleProcessingStageStatusRepository _ctwtScheduleProcessingStageRepo;
+        private readonly ICTWTScheduleProcessingStageRepository _ctwtScheduleStageRepo;
 
         public ProcessSheetSubScheduleService(
             IAuthenticationHelper authenticationHelper,
@@ -45,7 +47,9 @@ namespace Service.Pattern.Service
             IUserManagementService userManagementService,
             ICommonService commonService,
             IProjectSheetScheduleService projectSheetScheduleService,
-            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
+            IProcessSheetCTWTScheduleProcessingStageStatusRepository ctwtScheduleProcessingStageRepo,
+            ICTWTScheduleProcessingStageRepository ctwtScheduleStageRepo
             )
         {
             _authenticationHelper = authenticationHelper;
@@ -62,6 +66,8 @@ namespace Service.Pattern.Service
             _commonService = commonService;
             _projectSheetScheduleService = projectSheetScheduleService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
+            _ctwtScheduleProcessingStageRepo = ctwtScheduleProcessingStageRepo;
+            _ctwtScheduleStageRepo = ctwtScheduleStageRepo;
         }
         #endregion
 
@@ -263,6 +269,12 @@ namespace Service.Pattern.Service
                 if (singleStageStatus.Count == 0 && pickListStatus.IsCompleted)
                 {
                     UpdateSubScheduleProcessingStage(pickListStatus, userId);
+
+                    // CTWT Schedules OP stage check and update
+                    if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint)
+                    {
+                        UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
+                    }
                 }
                 else
                 {
@@ -289,6 +301,28 @@ namespace Service.Pattern.Service
                 SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
                 SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
             };
+        }
+
+        private void UpdateCTWTScheduleProcessingStage(Guid projectSheetId, Guid userId)
+        {
+            var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
+                .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
+            var ctwtProcessingStage = _ctwtScheduleProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == projectSheetId && x.CTWTScheduleProcessingStageId == ctwtStageOP.Id)
+                .FirstOrDefault();
+
+            if (ctwtProcessingStage == null)
+            {
+                ProcessSheetCTWTScheduleProcessingStageStatus _ctwtProcessingStage = new ProcessSheetCTWTScheduleProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    ProjectSheetId = projectSheetId,
+                    CTWTScheduleProcessingStageId = ctwtStageOP.Id,
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now
+                };
+                _ctwtScheduleProcessingStageRepo.Insert(_ctwtProcessingStage);
+            }
         }
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)

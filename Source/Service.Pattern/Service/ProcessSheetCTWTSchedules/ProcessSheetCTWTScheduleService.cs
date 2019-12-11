@@ -1,4 +1,5 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Enum;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -129,6 +130,136 @@ namespace Service.Pattern.Service
             }
 
             return _lstCTWTSchedules;
+        }
+
+        public ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId)
+        {
+            var processCTWTSchedule = _processSheetCTWTSchedulesRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();
+            if (processCTWTSchedule == null)
+            {
+                return null;
+            }
+            var processPickList = _ctwtSchedulePickListRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).ToList();
+            if (processPickList.Count == 0)
+            {
+                bool isSaved = SaveCTWTPickListItems(projectSheetId); // Get picklist item from Baan and save.
+                if (!isSaved)
+                {
+                    return null;
+                }
+                return GetCTWTSchedulePickList(projectSheetId);
+            }
+            else
+            {
+                return GetCTWTSchedulePickList(projectSheetId); ;
+            }
+        }
+
+        private bool SaveCTWTPickListItems(Guid projectSheetId)
+        {
+            try
+            {
+                Guid userId = GetUserId();
+                string projectNumber = _processSheetCTWTSchedulesRepo.TableAsNoTracking
+                        .Join(_projectSheetRepository.TableAsNoTracking, ctw => ctw.ProjectSheetId, ps => ps.Id, (ctw, ps) => new { ctw, ps })
+                        .Where(p => p.ps.Id == projectSheetId)
+                        .Select(x => x.ps.ProjectNumber)
+                        .FirstOrDefault();
+
+                if (projectNumber == null)
+                {
+                    return false;
+                }
+                else
+                {
+                    var _lstItems = _storeProcedureRepository.GetWLD_PNT_PickList(projectNumber)
+                        .Where(x => (ItemPartServiceCodeEnum)Enum.Parse(typeof(ItemPartServiceCodeEnum), x.ItemType, true) == ItemPartServiceCodeEnum.CTW)
+                        .ToList();
+
+                    var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
+                            .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
+
+                    foreach (var item in _lstItems)
+                    {
+                        ProcessSheetCTWTSchedulePicklist _objPickList = new ProcessSheetCTWTSchedulePicklist
+                        {
+                            Id = Guid.NewGuid(),
+                            CreatedBy = userId,
+                            CreatedDate = DateTime.Now,
+                            ProjectSheetId = projectSheetId,
+                            PartNumber = item.Item,
+                            Description = item.Description
+                        };
+
+                        var variantOption = _storeProcedureRepository.GetVariantOptionByProjectSheet(projectNumber)
+                                    .Where(x => x.ProductFeature.Trim().ToLower() == "pain").FirstOrDefault();
+                        _objPickList.ColorOption = variantOption == null ? "GREEN" : variantOption.OptionDescription.Trim();
+                        _ctwtSchedulePickListRepo.Insert(_objPickList);
+
+                        ProcessSheetCTWTSchedulePicklistProcessingStage _objPickListStage = new ProcessSheetCTWTSchedulePicklistProcessingStage
+                        {
+                            Id = Guid.NewGuid(),
+                            ProcessSheetCTWTSchedulePicklistId = _objPickList.Id,
+                            CreatedBy = userId,
+                            CreatedDate = DateTime.Now,
+                            IsCompleted = false,
+                            CTWTScheduleProcessingStageId = ctwtStageOP.Id
+                        };
+
+                        _ctwtSchedulePickListProcessingStageRepo.Insert(_objPickListStage);
+                    }
+
+                    _unitOfWork.Commit();
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        private ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePickList(Guid projectSheetId)
+        {
+            var pickList = _projectSheetRepository.TableAsNoTracking
+                .GroupJoin(_ctwtSchedulePickListRepo.TableAsNoTracking, ps => ps.Id, sp => sp.ProjectSheetId, (ps, sp) => new { ps, sp })
+                .Where(y => y.ps.Id == projectSheetId)
+                .Select(x => new ProcessSheetCTWTSchedulePickListDTO
+                {
+                    ProjectSheet = new GetProjectSheetPickListDTO
+                    {
+                        Id = x.ps.Id,
+                        ProjectNumber = x.ps.ProjectNumber,
+                        SequenceNumber = x.ps.SequenceNumber,
+                        SerialNumber = x.ps.SerialNumber
+                    },
+                    PickList = x.sp.Select(pp => new CTWTSchedulePickListDTO
+                    {
+                        Id = pp.Id,
+                        Description = pp.Description,
+                        PartNumber = pp.PartNumber,
+                        ColorOption = pp.ColorOption
+                    }).ToList()
+                }).FirstOrDefault();
+
+            foreach (CTWTSchedulePickListDTO item in pickList.PickList)
+            {
+                var pickListStage = _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
+                    .Join(_ctwtScheduleStageRepo.TableAsNoTracking, pl => pl.CTWTScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
+                    .Where(x => x.pl.ProcessSheetCTWTSchedulePicklistId == item.Id)
+                    .Select(y => new CTWTSchedulePickListStagesDTO
+                    {
+                        Id = y.pl.Id,
+                        IsCompleted = y.pl.IsCompleted,
+                        OrderNumber = y.s.SequenceNumber,
+                        CTWTScheduleProcessingStageId = y.s.Id,
+                        CTWTScheduleProcessingStageName = y.s.Name
+                    }).OrderBy(z => z.OrderNumber).ToList();
+
+                item.Stages = pickListStage;
+            }
+
+            return pickList;
         }
 
         private Guid GetUserId(string passcode = "")

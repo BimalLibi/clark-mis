@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.HubCollection;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.HubCollection;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
@@ -55,6 +56,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult GetCTWTSchedulePicklistByProject(Guid projectSheetId)
+        {
+            try
+            {
+                var result = _processSheetCTWTSchedulesService.GetCTWTSchedulePicklistByProjectSheet(projectSheetId);
+                if (result == null)
+                {
+                    return Json(new { success = false, data = "", message = "ProjectSheetId not found." }, JsonRequestBehavior.AllowGet);
+                }
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"SubSchedules-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         public JsonResult GetCTWTSchedules()
         {
             try
@@ -65,6 +84,38 @@ namespace ManufacturingInformationSystem.UI.Controllers
             catch (Exception ex)
             {
                 Log.Error($"CTWTSchedules-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        public JsonResult ChangeSubSchedulePicklistStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        {
+            try
+            {
+                if (pickListStatus == null || pickListStatus.Id == Guid.Empty || pickListStatus.ProjectSheetId == Guid.Empty)
+                {
+                    return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
+                }
+
+                //string checkPickList = _processSheetCTWTSchedulesService.CheckPickListChangeStatus(pickListStatus);
+                //if (checkPickList == "")
+                //{
+                //    bool isAllComplete;
+                //    var result = _processSheetCTWTSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
+                //    var subScheduleList = _processSheetCTWTSchedulesService.GetSubSchedules();
+                //    _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
+
+                    return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
+                //}
+                //else
+                //{
+                //    return Json(new { success = false, data = "", message = checkPickList }, JsonRequestBehavior.AllowGet);
+                //}
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"SubSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }

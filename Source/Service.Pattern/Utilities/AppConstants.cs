@@ -22,5 +22,9 @@ namespace Service.Pattern.Utilities
 
         public const string SubStageWeld = "weld";
         public const string SubStagePaint = "paint";
+
+        public const string CTWTStageOP = "OP";
+        public const string CTWTStageCP = "CP";
+        public const string CTWTStageSet = "SET";
     }
 }
