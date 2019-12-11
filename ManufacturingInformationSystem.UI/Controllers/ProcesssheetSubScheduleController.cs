@@ -32,7 +32,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // GET: SubSchedule
         public ActionResult Index()
         {
-            ViewBag.Title = "SubSchedule";
+            ViewBag.Title = "Sub Schedule";
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }

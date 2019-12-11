@@ -4715,7 +4715,7 @@ div#enteredvalue_keyboard input,
 }
 
 /* new-schedule status css start */
-.sub-card>div, .list-sub-header>span {
+.sub-card>div, .list-sub-header {
     display: flex;
     flex-direction: row;
 }
