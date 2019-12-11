@@ -870,6 +870,23 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
+        public List<GetCTWTSchedulesDTO> QueueCTWTScheduleData()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandText = "SP_QueueCTWTSchedulesFromProjectSheet";
+
+            dbContext.Database.Connection.Open();
+
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<GetCTWTSchedulesDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
         public List<ProcessSheetSubSchedulesDTO> GetSubSchedules()
         {
             var dbContext = this._context as DbContext;
@@ -885,6 +902,26 @@ namespace Repository.Pattern.Ef6.Repositories
             using (var reader = cmd.ExecuteReader())
             {
                 var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProcessSheetSubSchedulesDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public List<ProcessSheetCTWTSchedulesDTO> GetCTWTSchedules()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandText = "SP_GetCTWTSchedules";
+
+            if (dbContext.Database.Connection.State == ConnectionState.Closed)
+            {
+                dbContext.Database.Connection.Open();
+            }
+
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProcessSheetCTWTSchedulesDTO>(reader).ToList();
                 dbContext.Database.Connection.Close();
                 return result;
             }

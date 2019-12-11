@@ -36,7 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         // GET: SubSchedule
         public ActionResult Index()
         {
-            ViewBag.Title = "SubSchedule";
+            ViewBag.Title = "Sub Schedule";
             ViewBag.PasscodeLength = ConfigurationManager.AppSettings["PasscodeLength"];
             return View();
         }
@@ -69,11 +69,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
-                    return Json(new { success = true, data = "", message = "Project Sheet data successfully imported to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = true, data = "", message = "Project Sheet data successfully synced." }, JsonRequestBehavior.AllowGet);
                 }
                 else
                 {
-                    return Json(new { success = false, data = "", message = "Error occurred while importing from Project Sheet data to Process Sheet Sub-Schedules." }, JsonRequestBehavior.AllowGet);
+                    return Json(new { success = false, data = "", message = "Error occurred while syncing Project Sheet data." }, JsonRequestBehavior.AllowGet);
                 }
             }
             catch (Exception ex)

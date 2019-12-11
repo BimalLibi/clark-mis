@@ -182,12 +182,29 @@ namespace Service.Pattern
 
         }
 
+        public DateTime AddDaysToGetEndWorkingDate(int days, DateTime _date)
+        {
+            var holidayDateList = GetHolidayList();
+
+            for (int i = 0; i < days; i++)
+            {
+                _date = _date.AddDays(1);
+                if (holidayDateList.Contains(_date.ToString("MM/dd/yyyy")))
+                    _date = _date.AddDays(1);
+                if ((int)_date.DayOfWeek == 6)
+                    _date = _date.AddDays(1);
+                if ((int)_date.DayOfWeek == 0)
+                    _date = _date.AddDays(1);
+            }
+            return _date;
+        }
+
         public ValidationDTO UpdateConfigOfflineNumberOfDays(string keySystemName, int day)
         {
             var result = new ValidationDTO();
             try
             {
-                if (day> 0)
+                if (day > 0)
                 {
                     var model = _applicationConfig.GetAllQueryable().Where(q => q.KeySystemName.ToLower() == keySystemName.ToLower()).FirstOrDefault();
                     model.KeyValue = day.ToString();
@@ -311,7 +328,7 @@ namespace Service.Pattern
             var issuelevel = _andOnColorRepository.TableAsNoTracking.OrderBy(q => q.IssueLevelOrder).FirstOrDefault();
             var selectedIssueLevel = _andOnColorRepository.TableAsNoTracking.Where(q => q.Id == model.IssueLevelId).Select(q => q.IssueLevelName).FirstOrDefault();
             var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == model.AndOnStationId).Select(q => q.Code).FirstOrDefault();
-            var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);            
+            var andOnStationStatus = _andOnStationStatusRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId);
             var andOnEvent = _andOnEventRepository.GetAllQueryable().Where(q => q.AndOnStationId == model.AndOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
 
             // if andonevent exists get previous data
@@ -662,7 +679,7 @@ namespace Service.Pattern
                 StationId = station.AndOnStationId,
                 LastIssueLevelRedDuration = locationMap.DurationForLastIssueLevelRed,
                 LastIssueLevelRedFullCycleCount = locationMap.FullCycleCountForLastIssueLevelRed,
-                ShouldFlashForPendingResponse = flashData == null ? false: flashData.ShouldFlash
+                ShouldFlashForPendingResponse = flashData == null ? false : flashData.ShouldFlash
             };
             List<LatestColorCodeDTO> ColorBlink = _andOnService.GetColorCodeForBlink();
             result.srLocationDTO = signalRValue;
@@ -1035,7 +1052,7 @@ namespace Service.Pattern
             //var selectedStation = _andOnStationRepository.TableAsNoTracking.Where(q => q.Id == andOnStationId).FirstOrDefault();
             //check outstanding issue
             var andOnEvent = _andOnEventRepository.TableAsNoTracking.Where(q => q.AndOnStationId == andOnStationId && EntityFunctions.TruncateTime(q.IssueStartTime) == EntityFunctions.TruncateTime(DateTime.Today) && (q.IsResolved == false || q.IsResolved == null)).FirstOrDefault();
-            if (andOnEvent==null)
+            if (andOnEvent == null)
             {
                 result.Output = false;
                 result.Message = "There is no outstanding event to respond.";
@@ -1043,7 +1060,7 @@ namespace Service.Pattern
             }
             var andonEventResponse = _andonEventResponseRepository.GetAllQueryable().Where(q => q.AndonEventId == andOnEvent.Id && EntityFunctions.TruncateTime(q.RespondedAtDateTime) == null).FirstOrDefault();
             var manualResponseType = _andonIssueResponseTypeRepository.TableAsNoTracking.Where(q => q.Name == AndonIssueResponseTypeConstant.MANUAL_RESPONSE).FirstOrDefault();
-            if (andonEventResponse==null)
+            if (andonEventResponse == null)
             {
                 result.Output = false;
                 result.Message = "There is no outstanding issue to respond.";

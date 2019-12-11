@@ -89,10 +89,15 @@
     <Compile Include="Repositories\IAndonEventResponseFlashRepository.cs" />
     <Compile Include="Repositories\IAndonEventResponseRepository.cs" />
     <Compile Include="Repositories\IAndonIssueResponseTypeRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulePicklistProcessingStageLogRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetCTWTSchedulePicklistProcessingStageRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulePicklistProcessingStageRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetCTWTSchedulePicklistRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulePicklistRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetCTWTScheduleProcessingStageStatusRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubScheduleProcessingStageStatusRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetCTWTSchedulesRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulesRepository.cs" />
     <Compile Include="Repositories\IQAIssueImagesRepository.cs" />
     <Compile Include="Repositories\IQualityCheckResultRepository.cs" />
@@ -115,6 +120,7 @@
     <Compile Include="Repositories\IQualityModuleRepository.cs" />
     <Compile Include="Repositories\IStationRepository.cs" />
     <Compile Include="Repositories\IProjectSheetQualityModuleRepository.cs" />
+    <Compile Include="Repositories\ICTWTScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\ISubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\ITaktTimeRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />

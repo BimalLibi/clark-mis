@@ -1,0 +1,287 @@
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Enum;
+using ManufacturingInformationSystem.Entities.Model;
+using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
+using Repository.Pattern.UnitOfWork;
+using Service.Pattern.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.Pattern.Service
+{
+    public class ProcessSheetCTWTScheduleService : IProcessSheetCTWTScheduleService
+    {
+        #region Initialization
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUnitOfWorkAsync _unitOfWork;
+        private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IStoredProcedureRepository _storeProcedureRepository;
+        private readonly IProcessSheetCTWTSchedulesRepository _processSheetCTWTSchedulesRepo;
+        private readonly ICTWTScheduleProcessingStageRepository _ctwtScheduleStageRepo;
+        private readonly IProcessSheetCTWTScheduleProcessingStageStatusRepository _ctwtScheduleProcessingStageRepo;
+        private readonly IProcessSheetCTWTSchedulePicklistRepository _ctwtSchedulePickListRepo;
+        private readonly IProcessSheetCTWTSchedulePicklistProcessingStageRepository _ctwtSchedulePickListProcessingStageRepo;
+        private readonly IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository _ctwtSchedulePickListProcessingStageLogRepo;
+        private readonly IUserManagementService _userManagementService;
+        private readonly ICommonService _commonService;
+        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+
+        public ProcessSheetCTWTScheduleService(
+            IAuthenticationHelper authenticationHelper,
+            IUnitOfWorkAsync unitOfWork,
+            IProjectSheetRepository projectSheetRepository,
+            IStoredProcedureRepository storeProcedureRepository,
+            IProcessSheetCTWTSchedulesRepository processSheetCTWTSchedulesRepo,
+            ICTWTScheduleProcessingStageRepository ctwtScheduleStageRepo,
+            IProcessSheetCTWTScheduleProcessingStageStatusRepository ctwtScheduleProcessingStageRepo,
+            IProcessSheetCTWTSchedulePicklistRepository ctwtSchedulePickListRepo,
+            IProcessSheetCTWTSchedulePicklistProcessingStageRepository ctwtSchedulePickListProcessingStageRepo,
+            IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository ctwtSchedulePickListProcessingStageLogRepo,
+            IUserManagementService userManagementService,
+            ICommonService commonService,
+            IProjectSheetScheduleService projectSheetScheduleService)
+        {
+            _authenticationHelper = authenticationHelper;
+            _unitOfWork = unitOfWork;
+            _projectSheetRepository = projectSheetRepository;
+            _storeProcedureRepository = storeProcedureRepository;
+            _processSheetCTWTSchedulesRepo = processSheetCTWTSchedulesRepo;
+            _ctwtScheduleStageRepo = ctwtScheduleStageRepo;
+            _ctwtScheduleProcessingStageRepo = ctwtScheduleProcessingStageRepo;
+            _ctwtSchedulePickListRepo = ctwtSchedulePickListRepo;
+            _ctwtSchedulePickListProcessingStageRepo = ctwtSchedulePickListProcessingStageRepo;
+            _ctwtSchedulePickListProcessingStageLogRepo = ctwtSchedulePickListProcessingStageLogRepo;
+            _userManagementService = userManagementService;
+            _commonService = commonService;
+            _projectSheetScheduleService = projectSheetScheduleService;
+        }
+
+        #endregion
+
+        #region CTWT Schedule Services
+        public bool SyncProjectSheetWithCTWTScheduleProcess(bool suppressUnitOfWork = false)
+        {
+            try
+            {
+                Guid userId = GetUserId();
+                List<GetCTWTSchedulesDTO> _lstProjectSheet = _storeProcedureRepository.QueueCTWTScheduleData();
+
+                // Get Sub-Schedules Class Line date from Application Config
+                var configurations = _commonService.GetAllConfiguration();
+                var HVLineSubScheduleDays = Convert.ToInt32(configurations
+                    .FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.HVLineSubScheduleDays.ToLower()))
+                    .KeyValue);
+
+                var HVLineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(HVLineSubScheduleDays, DateTime.Now).Date;
+
+                _lstProjectSheet = _lstProjectSheet
+                    .Where(x => x.ClassLine.Trim().ToLower() == AppConstants.HVLine && x.PlannedSetDate <= HVLineSubScheduleDate)
+                    .ToList();
+
+                foreach (ProcessSheetCTWTSchedules ctwtSchedule in from ps in _lstProjectSheet
+                                                                   let ctwtSchedule = new ProcessSheetCTWTSchedules
+                                                                   {
+                                                                       Id = Guid.NewGuid(),
+                                                                       ProjectSheetId = ps.Id,
+                                                                       CreatedBy = userId,
+                                                                       CreatedDate = DateTime.Now,
+                                                                       ScheduledDate = DateTime.Now,
+                                                                       IsDisplayed = true
+                                                                   }
+                                                                   select ctwtSchedule)
+                {
+                    _processSheetCTWTSchedulesRepo.Insert(ctwtSchedule);
+                }
+
+                if (!suppressUnitOfWork)
+                {
+                    _unitOfWork.Commit();
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+        public List<ProcessSheetCTWTSchedulesDTO> GetCTWTSchedules()
+        {
+            var _lstCTWTSchedules = _storeProcedureRepository.GetCTWTSchedules();
+
+            foreach (var item in _lstCTWTSchedules)
+            {
+                item.Stages = _ctwtScheduleStageRepo.TableAsNoTracking.Where(x => x.IsActive == true)
+               .GroupJoin(_ctwtScheduleProcessingStageRepo.TableAsNoTracking, ss => ss.Id, sp => sp.CTWTScheduleProcessingStageId,
+               (ss, sp) => new { ss, sp = sp.Where(o => o.ProjectSheetId == item.ProjectSheetId).FirstOrDefault() })
+               .Select(y => new CTWTSchedulesProcessingStagesDTO
+               {
+                   Id = y.ss.Id,
+                   Name = y.ss.Name,
+                   OrderNumber = y.ss.SequenceNumber,
+                   Color = y.sp == null ? "" : "status-green",
+                   Status = y.sp == null ? "InProcess" : "Complete"
+               }).OrderBy(z => z.OrderNumber).ToList();
+            }
+
+            return _lstCTWTSchedules;
+        }
+
+        public ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId)
+        {
+            var processCTWTSchedule = _processSheetCTWTSchedulesRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();
+            if (processCTWTSchedule == null)
+            {
+                return null;
+            }
+            var processPickList = _ctwtSchedulePickListRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).ToList();
+            if (processPickList.Count == 0)
+            {
+                bool isSaved = SaveCTWTPickListItems(projectSheetId); // Get picklist item from Baan and save.
+                if (!isSaved)
+                {
+                    return null;
+                }
+                return GetCTWTSchedulePickList(projectSheetId);
+            }
+            else
+            {
+                return GetCTWTSchedulePickList(projectSheetId); ;
+            }
+        }
+
+        private bool SaveCTWTPickListItems(Guid projectSheetId)
+        {
+            try
+            {
+                Guid userId = GetUserId();
+                string projectNumber = _processSheetCTWTSchedulesRepo.TableAsNoTracking
+                        .Join(_projectSheetRepository.TableAsNoTracking, ctw => ctw.ProjectSheetId, ps => ps.Id, (ctw, ps) => new { ctw, ps })
+                        .Where(p => p.ps.Id == projectSheetId)
+                        .Select(x => x.ps.ProjectNumber)
+                        .FirstOrDefault();
+
+                if (projectNumber == null)
+                {
+                    return false;
+                }
+                else
+                {
+                    var _lstItems = _storeProcedureRepository.GetWLD_PNT_PickList(projectNumber)
+                        .Where(x => (ItemPartServiceCodeEnum)Enum.Parse(typeof(ItemPartServiceCodeEnum), x.ItemType, true) == ItemPartServiceCodeEnum.CTW)
+                        .ToList();
+
+                    var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
+                            .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
+
+                    foreach (var item in _lstItems)
+                    {
+                        ProcessSheetCTWTSchedulePicklist _objPickList = new ProcessSheetCTWTSchedulePicklist
+                        {
+                            Id = Guid.NewGuid(),
+                            CreatedBy = userId,
+                            CreatedDate = DateTime.Now,
+                            ProjectSheetId = projectSheetId,
+                            PartNumber = item.Item,
+                            Description = item.Description
+                        };
+
+                        var variantOption = _storeProcedureRepository.GetVariantOptionByProjectSheet(projectNumber)
+                                    .Where(x => x.ProductFeature.Trim().ToLower() == "pain").FirstOrDefault();
+                        _objPickList.ColorOption = variantOption == null ? "GREEN" : variantOption.OptionDescription.Trim();
+                        _ctwtSchedulePickListRepo.Insert(_objPickList);
+
+                        ProcessSheetCTWTSchedulePicklistProcessingStage _objPickListStage = new ProcessSheetCTWTSchedulePicklistProcessingStage
+                        {
+                            Id = Guid.NewGuid(),
+                            ProcessSheetCTWTSchedulePicklistId = _objPickList.Id,
+                            CreatedBy = userId,
+                            CreatedDate = DateTime.Now,
+                            IsCompleted = false,
+                            CTWTScheduleProcessingStageId = ctwtStageOP.Id
+                        };
+
+                        _ctwtSchedulePickListProcessingStageRepo.Insert(_objPickListStage);
+                    }
+
+                    _unitOfWork.Commit();
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        private ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePickList(Guid projectSheetId)
+        {
+            var pickList = _projectSheetRepository.TableAsNoTracking
+                .GroupJoin(_ctwtSchedulePickListRepo.TableAsNoTracking, ps => ps.Id, sp => sp.ProjectSheetId, (ps, sp) => new { ps, sp })
+                .Where(y => y.ps.Id == projectSheetId)
+                .Select(x => new ProcessSheetCTWTSchedulePickListDTO
+                {
+                    ProjectSheet = new GetProjectSheetPickListDTO
+                    {
+                        Id = x.ps.Id,
+                        ProjectNumber = x.ps.ProjectNumber,
+                        SequenceNumber = x.ps.SequenceNumber,
+                        SerialNumber = x.ps.SerialNumber
+                    },
+                    PickList = x.sp.Select(pp => new CTWTSchedulePickListDTO
+                    {
+                        Id = pp.Id,
+                        Description = pp.Description,
+                        PartNumber = pp.PartNumber,
+                        ColorOption = pp.ColorOption
+                    }).ToList()
+                }).FirstOrDefault();
+
+            foreach (CTWTSchedulePickListDTO item in pickList.PickList)
+            {
+                var pickListStage = _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
+                    .Join(_ctwtScheduleStageRepo.TableAsNoTracking, pl => pl.CTWTScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
+                    .Where(x => x.pl.ProcessSheetCTWTSchedulePicklistId == item.Id)
+                    .Select(y => new CTWTSchedulePickListStagesDTO
+                    {
+                        Id = y.pl.Id,
+                        IsCompleted = y.pl.IsCompleted,
+                        OrderNumber = y.s.SequenceNumber,
+                        CTWTScheduleProcessingStageId = y.s.Id,
+                        CTWTScheduleProcessingStageName = y.s.Name
+                    }).OrderBy(z => z.OrderNumber).ToList();
+
+                item.Stages = pickListStage;
+            }
+
+            return pickList;
+        }
+
+        private Guid GetUserId(string passcode = "")
+        {
+            if (passcode != "")
+            {
+                var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passcode).FirstOrDefault();
+                if (user != null && user.Id != Guid.Empty)
+                {
+                    return user.Id;
+                }
+                throw new Exception("Passcode is invalid");
+            }
+            if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
+            {
+                return _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+            }
+            else
+            {
+                return _authenticationHelper.LoggedInUserID;
+            }
+        }
+        #endregion
+    }
+}

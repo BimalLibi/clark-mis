@@ -29,6 +29,9 @@ namespace Service.Pattern.Service
         private readonly IUserManagementService _userManagementService;
         private readonly ICommonService _commonService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+        private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetCTWTScheduleProcessingStageStatusRepository _ctwtScheduleProcessingStageRepo;
+        private readonly ICTWTScheduleProcessingStageRepository _ctwtScheduleStageRepo;
 
         public ProcessSheetSubScheduleService(
             IAuthenticationHelper authenticationHelper,
@@ -43,7 +46,10 @@ namespace Service.Pattern.Service
             IProcessSheetSubSchedulePicklistProcessingStageLogRepository subSchedulePickListProcessingStageLogRepo,
             IUserManagementService userManagementService,
             ICommonService commonService,
-            IProjectSheetScheduleService projectSheetScheduleService
+            IProjectSheetScheduleService projectSheetScheduleService,
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
+            IProcessSheetCTWTScheduleProcessingStageStatusRepository ctwtScheduleProcessingStageRepo,
+            ICTWTScheduleProcessingStageRepository ctwtScheduleStageRepo
             )
         {
             _authenticationHelper = authenticationHelper;
@@ -59,6 +65,9 @@ namespace Service.Pattern.Service
             _userManagementService = userManagementService;
             _commonService = commonService;
             _projectSheetScheduleService = projectSheetScheduleService;
+            _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
+            _ctwtScheduleProcessingStageRepo = ctwtScheduleProcessingStageRepo;
+            _ctwtScheduleStageRepo = ctwtScheduleStageRepo;
         }
         #endregion
 
@@ -82,9 +91,9 @@ namespace Service.Pattern.Service
                     .FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.CL3LineSubScheduleDays.ToLower()))
                     .KeyValue);
 
-                var HVLineSubScheduleDate = AddDaysToSubScheduleClassLineDate(HVLineSubScheduleDays, DateTime.Now).Date;
-                var LVLineSubScheduleDate = AddDaysToSubScheduleClassLineDate(LVLineSubScheduleDays, DateTime.Now).Date;
-                var CL3LineSubScheduleDate = AddDaysToSubScheduleClassLineDate(CL3LineSubScheduleDays, DateTime.Now).Date;
+                var HVLineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(HVLineSubScheduleDays, DateTime.Now).Date;
+                var LVLineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(LVLineSubScheduleDays, DateTime.Now).Date;
+                var CL3LineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(CL3LineSubScheduleDays, DateTime.Now).Date;
 
                 _lstProjectSheet = _lstProjectSheet
                     .Where(x => x.ClassLine.Trim().ToLower() == AppConstants.HVLine && x.PlannedSetDate <= HVLineSubScheduleDate)
@@ -107,6 +116,8 @@ namespace Service.Pattern.Service
                     _processSheetSubSchedulesRepo.Insert(subSchedule);
                 }
 
+                // Sync CTWT Schedules
+                _processSheetCTWTSchedulesService.SyncProjectSheetWithCTWTScheduleProcess(true);
                 _unitOfWork.Commit();
                 return true;
             }
@@ -114,23 +125,6 @@ namespace Service.Pattern.Service
             {
                 return false;
             }
-        }
-
-        private DateTime AddDaysToSubScheduleClassLineDate(int days, DateTime _date)
-        {
-            var holidayDateList = _commonService.GetHolidayList();
-
-            for (int i = 0; i < days; i++)
-            {
-                _date = _date.AddDays(1);
-                if (holidayDateList.Contains(_date.ToString("MM/dd/yyyy")))
-                    _date = _date.AddDays(1);
-                if ((int)_date.DayOfWeek == 6)
-                    _date = _date.AddDays(1);
-                if ((int)_date.DayOfWeek == 0)
-                    _date = _date.AddDays(1);
-            }
-            return _date;
         }
 
         private Guid GetUserId(string passcode = "")
@@ -275,6 +269,12 @@ namespace Service.Pattern.Service
                 if (singleStageStatus.Count == 0 && pickListStatus.IsCompleted)
                 {
                     UpdateSubScheduleProcessingStage(pickListStatus, userId);
+
+                    // CTWT Schedules OP stage check and update
+                    if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint)
+                    {
+                        UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
+                    }
                 }
                 else
                 {
@@ -301,6 +301,28 @@ namespace Service.Pattern.Service
                 SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
                 SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
             };
+        }
+
+        private void UpdateCTWTScheduleProcessingStage(Guid projectSheetId, Guid userId)
+        {
+            var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
+                .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
+            var ctwtProcessingStage = _ctwtScheduleProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == projectSheetId && x.CTWTScheduleProcessingStageId == ctwtStageOP.Id)
+                .FirstOrDefault();
+
+            if (ctwtProcessingStage == null)
+            {
+                ProcessSheetCTWTScheduleProcessingStageStatus _ctwtProcessingStage = new ProcessSheetCTWTScheduleProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    ProjectSheetId = projectSheetId,
+                    CTWTScheduleProcessingStageId = ctwtStageOP.Id,
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now
+                };
+                _ctwtScheduleProcessingStageRepo.Insert(_ctwtProcessingStage);
+            }
         }
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)

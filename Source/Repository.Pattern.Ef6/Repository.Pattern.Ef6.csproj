@@ -81,10 +81,15 @@
     <Compile Include="Repositories\AndonEventResponseFlashRepository.cs" />
     <Compile Include="Repositories\AndonEventResponseRepository.cs" />
     <Compile Include="Repositories\AndonIssueResponseTypeRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetCTWTSchedulePicklistProcessingStageLogRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulePicklistProcessingStageLogRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetCTWTSchedulePicklistProcessingStageRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulePicklistProcessingStageRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetCTWTSchedulePicklistRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulePicklistRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetCTWTScheduleProcessingStageStatusRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubScheduleProcessingStageStatusRepository.cs" />
+    <Compile Include="Repositories\ProcessSheetCTWTSchedulesRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulesRepository.cs" />
     <Compile Include="Repositories\QAIssueImagesRepository.cs" />
     <Compile Include="Repositories\QualityCheckResultRepository.cs" />
@@ -106,6 +111,7 @@
     <Compile Include="Repositories\SequenceMigrationRepository.cs" />
     <Compile Include="Repositories\QualityModuleRepository.cs" />
     <Compile Include="Repositories\ProjectSheetQualityModuleRepository.cs" />
+    <Compile Include="Repositories\CTWTScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\SubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\TaktTimeRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQualityModuleQuestionRangeRepository.cs" />
