@@ -789,7 +789,9 @@ header h1 {
     max-width: 1170px;
     margin: 0 auto;
 }
-
+.hero-section.big {
+    max-width: 1600px;
+}
 .listing-wrapper {
     width: 100%;
     margin: 90px 0 0 0;
@@ -872,8 +874,8 @@ header h1 {
         }
 
 span.status-group span {
-    height: 25px;
-    width: 25px;
+    height: 28px;
+    width: 35px;
 }
 .slimScrollBarY {
     width: 18px !important;
@@ -1633,7 +1635,9 @@ table.table2 {
         border-left: 0 none;
         border-radius: 5px 0 0 5px;
     }
-
+    .table2 thead {
+        border-radius: 5px 0 0 5px !important;
+    }
     /*for radius*/
 
     .table2 td:last-child {
@@ -3641,7 +3645,7 @@ button.swal2-cancel {
     transform: translateX(-50%);
 }
 
-#btnSaveComment {
+#btnSaveComment, .btn-success {
     background: linear-gradient( to bottom, rgb(164, 177, 6) 1%, rgb(116, 128, 4) 100% );
     border: none;
     color: #fff;
@@ -4710,3 +4714,47 @@ div#enteredvalue_keyboard input,
     display: none !important;
 }
 
+/* new-schedule status css start */
+.sub-card>div, .list-sub-header>span {
+    display: flex;
+    flex-direction: row;
+}
+.sub-card>div span.status-group, .list-sub-header .status-head {
+    width: auto !important;
+    margin-left: auto;
+}
+.list-sub-header .status-head span {
+    width: 35px;
+}
+.gradient-well {
+    padding: 10px 15px 10px 24px;
+    background: rgb(76, 76, 76);
+    background: -moz-linear-gradient( top, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
+    background: -webkit-linear-gradient( top, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
+    background: linear-gradient( to bottom, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#4c4c4c', endColorstr='#131313', GradientType=0);
+    color: rgb(195, 214, 0);
+    font-size: 18px;
+    font-weight: 600;
+}
+.table2 thead {
+    border-radius: 5px 0 0 5px !important;
+}
+#ChangePickListPopUp .modal-content {
+        background-color: #000;
+        margin: 20px auto;
+        padding: 20px 20px;
+        width: 100%;
+        max-width: 630px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 3px;
+        box-shadow: 0 0 50px 2px rgba(33, 33, 33, 0.5);
+        color: #fff;
+        background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
+        background-size: cover;
+        background-position: center center;
+}
+/* new-schedule status css start */

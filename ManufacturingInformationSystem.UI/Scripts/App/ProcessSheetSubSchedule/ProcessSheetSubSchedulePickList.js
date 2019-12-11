@@ -153,7 +153,7 @@ window.app.processSheetSubSchedule = (function ($) {
             el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #4d9447; font-weight:800'>Completed</strong>");
         }
         else {
-            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #791313; font-weight:800'>No Action</strong>");
+            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #da0808; font-weight:800'>No Action</strong>");
         }
     }
 

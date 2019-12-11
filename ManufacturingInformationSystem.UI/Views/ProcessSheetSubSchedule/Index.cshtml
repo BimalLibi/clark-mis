@@ -99,7 +99,7 @@
 
             .close-picklist:hover,
             .close-picklist:focus {
-                color: #421310;
+                color: #cdcdcd;
                 text-decoration: none;
                 cursor: pointer;
             }
@@ -175,14 +175,14 @@
         </a>
     </div>
 
-    <div class="clearfix hero-section">
+    <div class="clearfix hero-section big">
         <div class="listing-wrapper">
             <div>
                 <div>
                     <h2 class="list-title">High Volume Line</h2>
                 </div>
             </div>
-            <div class="list-header">
+            <div class="list-header list-sub-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
                     <span>W</span>
@@ -191,7 +191,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
+                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -204,7 +204,7 @@
                     <h2 class="list-title">Low Volume Line</h2>
                 </div>
             </div>
-            <div class="list-header">
+            <div class="list-header list-sub-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
                     <span>W</span>
@@ -213,7 +213,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in lvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
+                    <li v-for="item in lvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -226,7 +226,7 @@
                     <h2 class="list-title">Class 3 Line</h2>
                 </div>
             </div>
-            <div class="list-header">
+            <div class="list-header list-sub-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
                     <span>W</span>
@@ -235,7 +235,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in class3lineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
+                    <li v-for="item in class3lineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -335,8 +335,8 @@
             <span id="txtCurrentStatus"></span>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-undo-picklist-status">Undo</button>
-            <button type="button" class="btn btn-picklist-change">Complete</button>
+            <button type="button" class="btn btn-undo-picklist-status btn-cancel">Undo</button>
+            <button type="button" class="btn btn-picklist-change btn-success">Complete</button>
             <input type="hidden" value="" id="hdnId" />
             <input type="hidden" value="" id="hdnIsRequired" />
             <input type="hidden" value="" id="hdnStageId" />
