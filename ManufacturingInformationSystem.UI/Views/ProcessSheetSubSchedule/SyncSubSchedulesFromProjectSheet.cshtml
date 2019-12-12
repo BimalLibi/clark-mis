@@ -4,17 +4,16 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="row btn-center">
-    <div class="col-sm-12">
-        <span>*This button will sync Project Sheet data with Sub Schedule and CTWT. The sync criterias are as follows:</span>
+<div class="sync-wrapper btn-center">
+    <div class="project-sheet-wrapper text-center">
+        <span><strong>*This button will sync Project Sheet data with Sub Schedule and CTWT. The sync criterias are as follows:</strong></span>
         <ol>
             <li>Project number's Planned Set Date and Sequence Number must be set.</li>
             <li>Project number's Planned Set Date must be within current date and no. of business days configured for Sub Schedules Status for each class line.</li>
         </ol>
-    </div>
-    <div class="col-sm-12 text-center">
         <input type="button" id="btn-SubScheduleSync" class="btn btn-lg btn-success" value="Sync Sub-Schedule & CTWT" />
     </div>
+    
 </div>
 @section Scripts{
     <script>

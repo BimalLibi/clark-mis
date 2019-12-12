@@ -286,7 +286,18 @@ header h1 {
 }
     #subschedule-picklist .well span {
         font-weight: 600;
+        color: #fff;
+        font-size:25px;
     }
+#subschedule-picklist .table2 thead tr th:first-child {
+    border-radius: 5px 0 0 5px !important;
+}
+#subschedule-picklist .table2 thead tr th:last-child {
+    border-radius: 0 5px 5px 0 !important;
+}
+#subschedule-picklist .subschedule-btn-wrapper {
+    margin: 100px 150px 10px;
+}
 #subschedule-picklist .sub-schedule-part, #subschedule-picklist  .sub-schedule-desc {
     width: auto !important;
 }
@@ -926,9 +937,19 @@ span.status-group span {
 }
 
     .status-group .status-black {
-        background-color: rgb(0, 0, 0);
+        background-color: rgb(193, 193, 193);
+        position: relative;
     }
-
+        .status-group .status-black:before {
+            content: '';
+            width: 4px;
+            height: 32px;
+            position: absolute;
+            background-color: rgb(233, 37, 37);
+            top: -4px;
+            left: 50%;
+            transform: rotate(50deg);
+        }
     .status-group .status-green {
         border-color: rgb(100, 109, 11);
         box-shadow: none;
@@ -4756,5 +4777,14 @@ div#enteredvalue_keyboard input,
         background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
         background-size: cover;
         background-position: center center;
+}
+#ChangePickListPopUp .modal-header h2 {
+    font-size: 28px;
+}
+#ChangePickListPopUp .modal-body span {
+    font-size: 20px;
+}
+#ChangePickListPopUp .modal-footer button {
+    padding: 15px;
 }
 /* new-schedule status css start */

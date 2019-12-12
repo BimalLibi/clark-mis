@@ -1434,3 +1434,12 @@ ul {
     padding: 15px 40px;
     font-size: 18px;
 }
+
+.project-sheet-wrapper ol {
+    text-align: left;
+    font-size: 14px;
+    margin: 15px 0 30px 0;
+}
+.project-sheet-wrapper span {
+    font-size: 16px;
+}
