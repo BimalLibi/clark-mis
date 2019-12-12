@@ -8,6 +8,7 @@ window.app.processSheetSubSchedule = (function ($) {
     var overlay;
     var $passcode;
     var $passcodeOnly;
+    var clickFrom = "";
 
     var init = function (paramElement) {
         targetElement = paramElement;
@@ -29,27 +30,37 @@ window.app.processSheetSubSchedule = (function ($) {
 
         $(window).on("app.processSheetSubSchedule.validatePasscode", function (e, args) {
             e.preventDefault();
-            fnValidatePassCode(args.passcode, args.sender);
+            if (clickFrom == "picklist") {
+                fnValidatePassCode(args.passcode, args.sender);
+            } else if (clickFrom == "print") {
+                fnValidatePassCodeForPrint(args.passcode);
+            }
         });
 
         $passcode.keypress(function (e) {
             if (e.which === 13) {
-                fnValidatePassCode($passcode.val(), $passcode);
+                if (clickFrom == "picklist") {
+                    fnValidatePassCode($passcode.val(), $passcode);
+                }
             }
         });
 
         $(document).on('click', '#validate-passcode-mobile-view', function (e) {
             e.preventDefault();
-            fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
-        });
-
-        $passcodeOnly.keypress(function (e) {
-            if (e.which === 13) {
+            if (clickFrom == "picklist") {
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
             }
         });
 
-        $(document).on('click', '.print-btn', fnPrintProcessSubScheduleDetail);
+        $passcodeOnly.keypress(function (e) {
+            if (e.which === 13) {
+                if (clickFrom == "picklist") {
+                    fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
+                }
+            }
+        });
+
+        $(document).on('click', '.print-btn', fnOpenPassCodePopUp);
     }
 
     var ajaxLoader = function () {
@@ -92,8 +103,41 @@ window.app.processSheetSubSchedule = (function ($) {
         if (projectSheetId == 'undefined' || !projectSheetId) {
             return;
         }
-        window.open('/ProcessSheetSubSchedule/GetSubScheduleForPrintAsPdf?projectSheetId=' + projectSheetId, '_blank');
+
+        $('#subschedule-picklist').removeClass("open");
+        $('#subschedule-picklist').addClass("close");
+
+        overlay = document.querySelector('#passcode-overlay');
+        toggleOverlay();
+        forPrint = true;
+        $('#passcode').val('');
     }
+
+    var fnValidatePassCodeForPrint = function (passcodeArg) {
+        var passcodeValue = passcodeArg;
+        if (passcodeValue === "") {
+            return;
+        }
+        $.post('/ProcessSheetSubSchedule/ValidatePasscodeForPrint?passCode=' + passcodeValue)
+            .done(function (response) {
+                if (response.success) {
+                    $('#passcode-overlay').removeClass("open");
+                    $('#passcode-overlay').addClass("close");
+                    overlay = document.querySelector(targetElement);
+                    toggleOverlay();
+                    window.open('/ProcessSheetSubSchedule/GetSubScheduleForPrintAsPdf?projectSheetId=' + projectSheetId, '_blank');
+                } else {
+                    var message = response.message +
+                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    swal({
+                        html: message,
+                        timer: 10000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+    }
+
     var fnValidatePassCode = function (passcodeArg, $sender) {
         var passcodeValue = passcodeArg;
         if (passcodeValue === "") {
@@ -145,23 +189,25 @@ window.app.processSheetSubSchedule = (function ($) {
         toggleOverlay();
 
         $('#passcode').val('');
+        clickFrom = $(this).attr("data-from");
+        if (clickFrom == "picklist") {
+            var lineId = $(this).attr("data-id");
+            var isRequired = $(this).attr("data-isrequired");
+            var stageId = $(this).attr("data-stageid");
+            var stageName = $(this).attr("data-stagename");
+            var isCompleted = $(this).attr("data-iscompleted");
 
-        var lineId = $(this).attr("data-id");
-        var isRequired = $(this).attr("data-isrequired");
-        var stageId = $(this).attr("data-stageid");
-        var stageName = $(this).attr("data-stagename");
-        var isCompleted = $(this).attr("data-iscompleted");
-
-        var el = $(document).find("#ChangePickListPopUp");
-        el.find("#hdnId").val(lineId);
-        el.find("#hdnIsRequired").val(isRequired);
-        el.find("#hdnStageId").val(stageId);
-        el.find("#hdnStageName").val(stageName);
-        if (isCompleted === "True") {
-            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #4d9447; font-weight:800'>Completed</strong>");
-        }
-        else {
-            el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #da0808; font-weight:800'>No Action</strong>");
+            var el = $(document).find("#ChangePickListPopUp");
+            el.find("#hdnId").val(lineId);
+            el.find("#hdnIsRequired").val(isRequired);
+            el.find("#hdnStageId").val(stageId);
+            el.find("#hdnStageName").val(stageName);
+            if (isCompleted === "True") {
+                el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #4d9447; font-weight:800'>Completed</strong>");
+            }
+            else {
+                el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #da0808; font-weight:800'>No Action</strong>");
+            }
         }
     }
 
