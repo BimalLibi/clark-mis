@@ -4784,6 +4784,11 @@ div#enteredvalue_keyboard input,
 #ChangePickListPopUp .modal-body span {
     font-size: 20px;
 }
+#ChangePickListPopUp .modal-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
 #ChangePickListPopUp .modal-footer button {
     padding: 15px;
 }
