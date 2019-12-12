@@ -237,15 +237,7 @@ namespace Service.Pattern.Service
                         pickListStatus.IsCompleted = true;
                         pickListStatus.SubScheduleProcessingStageId = sstage.Id;
                         UpdateSubScheduleProcessingStage(pickListStatus, userId);
-                    }
-
-                    var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
-                       .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId)
-                       .FirstOrDefault();
-                    processSheetSubSchedule.IsDisplayed = false;
-                    processSheetSubSchedule.ModifiedBy = userId;
-                    processSheetSubSchedule.ModifiedDate = DateTime.Now;
-                    _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
+                    }                   
 
                     // Set IsDisplayed to true to show in Production status page.
                     _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);

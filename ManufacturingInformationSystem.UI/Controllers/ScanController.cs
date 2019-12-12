@@ -171,6 +171,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
                 notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+               
+                // Broadcast remove from subschedule
+                notificationService.BroadcastRemoveSubScheduleEvent(projectNumber);
             }
             else
             {
