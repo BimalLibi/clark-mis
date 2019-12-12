@@ -37,6 +37,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.broadcastSubSchedulePicklistChangeEvent(subScheduleList);
         }
 
+        public void BroadcastRemoveSubScheduleEvent(string projectNumber)
+        {
+            Clients.All.broadcastRemoveSubScheduleEvent(projectNumber);
+        }
+
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
             var _setGoals = setGoals.Select(x=> new 

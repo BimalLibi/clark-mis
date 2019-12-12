@@ -34,6 +34,7 @@ namespace Service.Pattern.Service
         private readonly IProcessingStageRepository _processStageRepo;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IProcessSheetSubSchedulesRepository _processSheetSubSchedulesRepo;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -46,7 +47,8 @@ namespace Service.Pattern.Service
             IScanStatusRepository scanStatusRepo,
             IProcessingStageRepository processStageRepo,
             IProjectSheetScheduleRepository projectSheetScheduleRepo,
-            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository
+            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
+            IProcessSheetSubSchedulesRepository processSheetSubSchedulesRepo
         )
         {
             this._authenticationHelper = authenticationHelper;
@@ -60,6 +62,7 @@ namespace Service.Pattern.Service
             this._processStageRepo = processStageRepo;
             this._projectSheetScheduleRepo = projectSheetScheduleRepo;
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
+            _processSheetSubSchedulesRepo = processSheetSubSchedulesRepo;
         }
 
         #endregion
@@ -147,6 +150,18 @@ namespace Service.Pattern.Service
             // Check 
             if (query != null)
             {
+                // Update subschedule status.
+                var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
+                      .Where(x => x.ProjectSheetId == model.Id)
+                      .FirstOrDefault();
+                if(processSheetSubSchedule != null)
+                {
+                    processSheetSubSchedule.IsDisplayed = false;
+                    processSheetSubSchedule.ModifiedBy = userId;
+                    processSheetSubSchedule.ModifiedDate = DateTime.Now;
+                    _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
+                }
+
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
             }
             return result;

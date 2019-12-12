@@ -164,7 +164,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        public ActionResult GetSubScheduleForPrintAsPdf(Guid projectSheetId)
+        public ActionResult WIPTraveler(Guid projectSheetId)
         {
             var result = new Rotativa.ActionAsPdf("GetSubScheduleForPrint", new { projectSheetId });
             return result;

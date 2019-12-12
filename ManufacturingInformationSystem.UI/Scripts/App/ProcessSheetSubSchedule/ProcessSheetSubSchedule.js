@@ -16,6 +16,12 @@
             renderSetSubSchedulesElement();
             var browserName = getBrowserName();
             LogBroadCast("subschedule list scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, subScheduleSet: subScheduleList}));
+        },
+
+        broadcastRemoveSubScheduleEvent: function (projectNumber) {
+            setSubSchedules.removeByProperty('ProjectNumber', projectNumber);  
+            var browserName = getBrowserName();
+            LogBroadCast("subschedule-projectnumber removed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
         }
     });
 
@@ -325,6 +331,7 @@
                     } else {
                         i = j * 2 + 1;
                     }
+
                     setSubSchedulesApp.subSchedules[linePropertyName][i].ProjectSheetId = val.items[j].ProjectSheetId;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].Name = val.items[j].Name;
                     setSubSchedulesApp.subSchedules[linePropertyName][i].ClassLine = val.items[j].ClassLine;
