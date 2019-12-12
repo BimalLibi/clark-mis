@@ -273,7 +273,8 @@ namespace Service.Pattern.Service
                     // CTWT Schedules OP stage check and update
                     if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint)
                     {
-                        UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
+                        // Check classline is equal to hvline
+                        //UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
                     }
                 }
                 else
