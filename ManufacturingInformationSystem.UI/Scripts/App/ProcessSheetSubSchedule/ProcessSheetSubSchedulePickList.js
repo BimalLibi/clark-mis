@@ -125,7 +125,7 @@ window.app.processSheetSubSchedule = (function ($) {
                     $('#passcode-overlay').addClass("close");
                     overlay = document.querySelector(targetElement);
                     toggleOverlay();
-                    window.open('/ProcessSheetSubSchedule/GetSubScheduleForPrintAsPdf?projectSheetId=' + projectSheetId, '_blank');
+                    window.open('/ProcessSheetSubSchedule/WIPTraveler?projectSheetId=' + projectSheetId, '_blank');
                 } else {
                     var message = response.message +
                         "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
