@@ -4,13 +4,16 @@
     int totalCount = Model.Count;
 }
 <style>
+    table {
+        margin-bottom: unset;
+    }
     td {
         font-weight: bold;
         font-size: 35px;
         padding-left: 50px;
         padding-right: 50px;
-        padding-top: 50px;
-        padding-bottom: 48px;
+        padding-top: 45px;
+        padding-bottom: 45px;
         margin-left: 50px;
         margin-right: 50px;
         margin-top: 45px;
@@ -19,8 +22,9 @@
     }
 
     th {
-        font-size: 72px;
+        font-size: 60px;
         text-align: center;
+        padding-bottom: 60px;
     }
 </style>
 @for (int i = 0; i < totalCount; i++)
