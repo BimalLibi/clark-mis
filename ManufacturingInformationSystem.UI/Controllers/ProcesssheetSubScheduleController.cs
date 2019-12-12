@@ -19,18 +19,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStoredProcedureRepository _storedProcedureRepository;
+        private readonly IUserManagementService _userManagementService;
+        private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private MessageNotification _notificationService;
 
         public ProcessSheetSubScheduleController(
             IProcessSheetSubScheduleService processSheetSubSchedulesService,
             IProjectSheetService projectSheetService,
-            IStoredProcedureRepository storedProcedureRepository
+            IStoredProcedureRepository storedProcedureRepository,
+            IUserManagementService userManagementService,
+            IBlacklistPasscodeService blacklistPasscodeService
             )
         {
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
             _projectSheetService = projectSheetService;
             _storedProcedureRepository = storedProcedureRepository;
             _notificationService = MessageNotification.Instance;
+            _userManagementService = userManagementService;
+            _blacklistPasscodeService = blacklistPasscodeService;
         }
 
         // GET: SubSchedule
@@ -167,6 +173,36 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _storedProcedureRepository.GetSubSchedulesPickListPrintByProjectSheet(projectSheetId);
             return View(result);
+        }
+
+        [HttpPost]
+        public JsonResult ValidatePasscodeForPrint(string passCode)
+        {
+            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
+            List<string> modules = new List<string>();
+            if (user != null && user.Id != Guid.Empty)
+            {
+                modules = _userManagementService.GetUserModules(user.Id);
+
+            }
+
+            if (user == null || user.Id == Guid.Empty || !modules.Contains("PrintPickList"))
+            {
+                return Json(new { success = false, message = "Invalid Passcode!!!" }, JsonRequestBehavior.AllowGet);
+            }
+            passCode = passCode.Trim();
+            var intPassCode = Int32.Parse(passCode);
+            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).Any();
+            if (isBlackListed)
+            {
+                return Json(new { success = false, message = "Invalid Passcode!!" }, JsonRequestBehavior.AllowGet);
+            }
+            return Json(new
+            {
+                success = true,
+                message = ""
+            }, JsonRequestBehavior.AllowGet);
+
         }
     }
 }

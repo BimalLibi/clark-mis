@@ -2,207 +2,72 @@
 @{
     Layout = null;
     int totalCount = Model.Count;
-    int totalBy4 = (int)totalCount / 4;
-    int remainder = totalCount % 4;
 }
 <style>
+    table {
+        margin-bottom: unset;
+    }
     td {
         font-weight: bold;
-        font-size: large;
-        padding-left: 25px;
-        padding-right: 25px;
-        padding-top: 22px;
-        padding-bottom: 22px;
-        margin-left: 25px;
-        margin-right: 25px;
-        margin-top: 22px;
-        margin-bottom: 22px;
-        border: 1px solid black;
+        font-size: 35px;
+        padding-left: 50px;
+        padding-right: 50px;
+        padding-top: 45px;
+        padding-bottom: 45px;
+        margin-left: 50px;
+        margin-right: 50px;
+        margin-top: 45px;
+        margin-bottom: 45px;
+        /*border: 1px solid black;*/
     }
 
     th {
-        font-size: xx-large;
+        font-size: 60px;
         text-align: center;
+        padding-bottom: 60px;
     }
 </style>
-<table>
-    @for (int i = 0; i < totalBy4; i = i++)
-    {
-        <tr>
-            <td>
-                <table>
-                    <thead>
-                        <tr>
-                            <th colspan="2">WIP TRAVELER</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Set Date:</td>
-                            <td> @Model[(i*4)].PlannedSetDate </td>
-                        </tr>
-                        <tr>
-                            <td>FG#: </td>
-                            <td> @Model[(i * 4)].TruckModelName </td>
-                        </tr>
-                        <tr>
-                            <td>Project#: </td>
-                            <td> @Model[(i * 4)].ProjectNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Serial#: </td>
-                            <td> @Model[(i * 4)].SerialNumber </td>
-                        </tr>
-                        <tr>
-                            <td style="padding-bottom: 5px;padding-top: 5px;"> @Model[(i * 4)].Description : </td>
-                            <td> @Model[(i * 4)].PartNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Color: </td>
-                            <td> @Model[(i * 4)].ColorOption </td>
-                        </tr>
-                        <tr>
-                            <td>Inspected by: </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>*planed</td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
-            <td>
-                <table>
-                    <thead>
-                        <tr>
-                            <th colspan="2">WIP TRAVELER</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Set Date:</td>
-                            <td> @Model[(i * 4) + 1].PlannedSetDate </td>
-                        </tr>
-                        <tr>
-                            <td>FG#: </td>
-                            <td> @Model[(i * 4) + 1].TruckModelName </td>
-                        </tr>
-                        <tr>
-                            <td>Project#: </td>
-                            <td> @Model[(i * 4) + 1].ProjectNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Serial#: </td>
-                            <td> @Model[(i * 4) + 1].SerialNumber </td>
-                        </tr>
-                        <tr>
-                            <td style="padding-bottom: 5px;padding-top: 5px;"> @Model[(i * 4) + 1].Description : </td>
-                            <td> @Model[(i * 4) + 1].PartNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Color: </td>
-                            <td> @Model[(i * 4) + 1].ColorOption </td>
-                        </tr>
-                        <tr>
-                            <td>Inspected by: </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>*planed</td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table>
-                    <thead>
-                        <tr>
-                            <th colspan="2">WIP TRAVELER</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Set Date:</td>
-                            <td> @Model[(i * 4) + 2].PlannedSetDate </td>
-                        </tr>
-                        <tr>
-                            <td>FG#: </td>
-                            <td> @Model[(i * 4) + 2].TruckModelName </td>
-                        </tr>
-                        <tr>
-                            <td>Project#: </td>
-                            <td> @Model[(i * 4) + 2].ProjectNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Serial#: </td>
-                            <td> @Model[(i * 4) + 2].SerialNumber </td>
-                        </tr>
-                        <tr>
-                            <td style="padding-bottom: 5px;padding-top: 5px;"> @Model[(i * 4) + 2].Description : </td>
-                            <td> @Model[(i * 4) + 2].PartNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Color: </td>
-                            <td> @Model[(i * 4) + 2].ColorOption </td>
-                        </tr>
-                        <tr>
-                            <td>Inspected by: </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>*planed</td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
-            <td>
-                <table>
-                    <thead>
-                        <tr>
-                            <th colspan="2">WIP TRAVELER</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Set Date:</td>
-                            <td> @Model[(i * 4) + 3].PlannedSetDate </td>
-                        </tr>
-                        <tr>
-                            <td>FG#: </td>
-                            <td> @Model[(i * 4) + 3].TruckModelName </td>
-                        </tr>
-                        <tr>
-                            <td>Project#: </td>
-                            <td> @Model[(i * 4) + 3].ProjectNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Serial#: </td>
-                            <td> @Model[(i * 4) + 3].SerialNumber </td>
-                        </tr>
-                        <tr>
-                            <td style="padding-bottom: 5px;padding-top: 5px;"> @Model[(i * 4) + 3].Description : </td>
-                            <td> @Model[(i * 4) + 3].PartNumber </td>
-                        </tr>
-                        <tr>
-                            <td>Color: </td>
-                            <td> @Model[(i * 4) + 3].ColorOption </td>
-                        </tr>
-                        <tr>
-                            <td>Inspected by: </td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>*planed</td>
-                            <td></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
-        </tr>
-    }
-</table>
+@for (int i = 0; i < totalCount; i++)
+{
+    <table>
+        <thead>
+            <tr>
+                <th colspan="2">WIP TRAVELER</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Set Date:</td>
+                <td> @Model[i].PlannedSetDate.Value.Date.ToShortDateString() </td>
+            </tr>
+            <tr>
+                <td>FG#: </td>
+                <td> @Model[i].TruckModelName </td>
+            </tr>
+            <tr>
+                <td>Project#: </td>
+                <td> @Model[i].ProjectNumber </td>
+            </tr>
+            <tr>
+                <td>Serial#: </td>
+                <td> @Model[i].SerialNumber </td>
+            </tr>
+            <tr>
+                <td style="padding-bottom: 0px;padding-top: 0px;"> @Model[i].Description : </td>
+                <td> @Model[i].PartNumber </td>
+            </tr>
+            <tr>
+                <td>Color: </td>
+                <td> @Model[i].ColorOption </td>
+            </tr>
+            <tr>
+                <td>Inspected by: </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>*planed</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+}
