@@ -181,7 +181,7 @@ window.app.processSheetSubSchedule = (function ($) {
 
     var fnOpenPassCodePopUp = function (e) {
         e.preventDefault();
-        
+
         $('#subschedule-picklist').removeClass("open");
         $('#subschedule-picklist').addClass("close");
 
@@ -203,9 +203,13 @@ window.app.processSheetSubSchedule = (function ($) {
             el.find("#hdnStageId").val(stageId);
             el.find("#hdnStageName").val(stageName);
             if (isCompleted === "True") {
+                el.find(".btn-picklist-change").attr("disabled", "disabled");
+                el.find(".btn-undo-picklist-status").removeAttr("disabled");
                 el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #4d9447; font-weight:800'>Completed</strong>");
             }
             else {
+                el.find(".btn-undo-picklist-status").attr("disabled", "disabled");
+                el.find(".btn-picklist-change").removeAttr("disabled");
                 el.find("#txtCurrentStatus").html("Current Status: <strong style='color: #da0808; font-weight:800'>No Action</strong>");
             }
         }
@@ -218,7 +222,7 @@ window.app.processSheetSubSchedule = (function ($) {
     var fnChangePickListStatus = function (e) {
         e.preventDefault();
         var isCompleted;
-        
+
         if ($(this).hasClass('btn-picklist-change')) {
             isCompleted = true;
         }
@@ -334,7 +338,7 @@ $j(function () {
     var $passcode = $(document).find('.passcode-wrapper #passcode');
 
     dials.click(function () {
-       
+
         index = dials.index(this);
         if (index == 9) {
             number.val(number.val() + "*");
