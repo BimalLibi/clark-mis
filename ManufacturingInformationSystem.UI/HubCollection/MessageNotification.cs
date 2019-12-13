@@ -42,6 +42,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.broadcastRemoveSubScheduleEvent(projectNumber);
         }
 
+        public void BroadcastCTWTSchedulePicklistChangeEvent(List<ProcessSheetCTWTSchedulesDTO> ctwtScheduleList)
+        {
+            Clients.All.broadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+        }
+
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
             var _setGoals = setGoals.Select(x=> new 
