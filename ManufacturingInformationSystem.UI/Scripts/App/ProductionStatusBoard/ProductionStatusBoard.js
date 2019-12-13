@@ -39,6 +39,10 @@
             renderOfflineGoalsElement();
             var browserName = getBrowserName();
             LogBroadCast("project scheduled/unscheduled", "Production Status Board", JSON.stringify({ machineName: machineName, browserName: browserName, plannedSet: plannedSetGoals, plannedOffline: plannedOfflineGoals, mth: mthOfflineGoals }));
+        },
+        refreshProductionStatusBoardData: function () {
+            console.log("here, refreshProductionStatusBoardData");
+            window.location.reload();
         }
     });
 
@@ -498,11 +502,11 @@
 
     $(function () {
         loadAllGoals().then(function () {
-            offlineGoalsApp = createVueInstance("#app");
-
+            offlineGoalsApp = createVueInstance("#app");            
             setInterval(function () {
-                offlineGoalsApp.$options.methods.refreshRunRate(offlineGoalsApp);
-            }, 2000);
+                var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
+                window.location = "/psb?line=" + line;
+            }, 120000);
         });
     });
 }());

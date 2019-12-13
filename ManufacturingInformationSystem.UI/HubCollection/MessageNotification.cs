@@ -134,6 +134,11 @@ namespace ManufacturingInformationSystem.UI.HubCollection
 
             Clients.All.BlinkColor(srLocationMapDTO);
         }
+
+        public void RefreshProductionStatusBoardData()
+        {
+            Clients.All.RefreshProductionStatusBoardData();
+        }
         //public void SendNotification(List<NotificationUserDTO> recipients)
         //{
         //    foreach (var item in recipients)
