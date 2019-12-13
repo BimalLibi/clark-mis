@@ -78,20 +78,60 @@
                         <div class="total-ongoing-status">
                             <table class="line-table">
                                 <thead>
-                                    <th></th>
-                                    <th> <span class="total-title">Today</span></th>
+                                    <tr>
+                                        <th></th>
+                                        <th><span class="total-title">Today</span></th>
+                                    </tr>
                                 </thead>
                                 <tr>
                                     <td><span class="project-status">Goals</span></td>
-                                    <td class="project-white"><span  v-cloak>11 </span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.hvline.total}} </span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.lvline.total}} </span>
+                                        }
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><span class="project-status">Run Rate</span></td>
-                                    <td class="project-white"> <span  v-cloak>10</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.hvline.runrate}}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.lvline.runrate}}</span>
+                                        }
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><span class="project-status">Actual</span></td>
-                                    <td  class="project-white"> <span v-cloak>8</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <div v-if="hvlineVariance<100">
+                                                <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                            </div>
+                                            <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100">
+                                                <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                            </div>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <div v-if="lvlineVariance<100">
+                                                <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                            </div>
+                                            <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100">
+                                                <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                            </div>
+
+                                        }
+                                    </td>
                                 </tr>
                             </table>
                             @*<div class="project-status-wrapper">
@@ -154,22 +194,52 @@
                         <div class="total-ongoing-status">
                             <table class="line-table">
                                 <thead>
-                                <th></th>
-                                <th>
-                                    <span class="total-title">This Month</span></th>
-                                    </thead>
-<tr>
-                                    <td><span class="project-status">Goals</span></td>
-                                    <td class="project-white"><span v-cloak>11 </span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="project-status">Run Rate</span></td>
-                                    <td class="project-white"> <span v-cloak>10</span></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="project-status">Mtd Actual</span></td>
-                                    <td class="project-white"> <span v-cloak>8</span></td>
-                                </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th><span class="total-title">This Month</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="project-status">Goals</span></td>
+                                        <td class="project-white">
+                                            @if (line == "hvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.hvline.offGoal }}</span>
+                                            }
+                                            else if (line == "lvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.lvline.offGoal }}</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="project-status">Run Rate</span></td>
+                                        <td class="project-white">
+                                            @if (line == "hvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.hvline.runRate }}</span>
+                                            }
+                                            else if (line == "lvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.lvline.runRate }}</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="project-status">Mtd Actual</span></td>
+                                        <td class="project-white">
+                                            @if (line == "hvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.hvline.MTDActual }}</span>
+                                            }
+                                            else if (line == "lvline")
+                                            {
+                                                <span v-cloak>{{ thisMonthAchievedGoals.lvline.MTDActual }}</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                </tbody>
                             </table>
                             @*<div class="project-status-wrapper">
             <span class="project-status">Goals</span>
@@ -219,21 +289,47 @@
 
                 <div class="col-md-6">
                     <div class="totals">
-                        <span class="total-title c-orange">Takt Time <small>(in min)</small></span>
+                        <span class="total-title c-orange">Takt Time</span>
                         <div class="total-ongoing-status">
                             <table class="line-table">
-
                                 <tr>
                                     <td><span class="project-status">Mth Target</span></td>
-                                    <td class="project-white"><span v-cloak>11 </span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.mthTarget }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.mthTarget }} min</span>
+                                        }
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><span class="project-status">Yesterday</span></td>
-                                    <td class="project-white"> <span v-cloak>10</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.yesterday }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.yesterday }} min</span>
+                                        }
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td><span class="project-status">Ave Mtd</span></td>
-                                    <td class="project-white"> <span v-cloak>8</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.averageMtd }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.averageMtd }} min</span>
+                                        }
+                                    </td>
                                 </tr>
                             </table>
                             @* <div class="project-status-wrapper">
@@ -281,22 +377,47 @@
                         </div>
                         <div class="col-md-6">
                             <div class="totals">
-                                <span class="total-title c-orange">Line Stop <small>(in min)</small></span>
+                                <span class="total-title c-orange">Line Stop</span>
                                 <div class="total-ongoing-status">
                                     <table class="line-table">
-
-
                                         <tr>
                                             <td><span class="project-status">Daily Goal</span></td>
-                                            <td class="project-white"><span v-cloak>11 </span></td>
+                                            <td class="project-white">
+                                                @if (line == "hvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.hvline.dailyGoal }} min</span>
+                                                }
+                                                else if (line == "lvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.lvline.dailyGoal }} min</span>
+                                                }
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td><span class="project-status">Yesterday</span></td>
-                                            <td class="project-white"> <span v-cloak>10</span></td>
+                                            <td class="project-white">
+                                                @if (line == "hvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.hvline.yesterday }} min</span>
+                                                }
+                                                else if (line == "lvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.lvline.yesterday }} min</span>
+                                                }
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td><span class="project-status">Ave Mtd</span></td>
-                                            <td class="project-white"> <span v-cloak>8</span></td>
+                                            <td class="project-white">
+                                                @if (line == "hvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.hvline.aveMTD }} min</span>
+                                                }
+                                                else if (line == "lvline")
+                                                {
+                                                    <span v-cloak>{{ lineStop.lvline.aveMTD }} min</span>
+                                                }
+                                            </td>
                                         </tr>
                                     </table>
                                     @* <div class="project-status-wrapper">
