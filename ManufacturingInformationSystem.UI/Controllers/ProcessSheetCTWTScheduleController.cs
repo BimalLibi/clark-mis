@@ -98,20 +98,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
                 }
 
-                //string checkPickList = _processSheetCTWTSchedulesService.CheckPickListChangeStatus(pickListStatus);
-                //if (checkPickList == "")
-                //{
-                //    bool isAllComplete;
-                //    var result = _processSheetCTWTSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
-                //    var subScheduleList = _processSheetCTWTSchedulesService.GetSubSchedules();
-                //    _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
+                string checkPickList = _processSheetCTWTSchedulesService.CheckCTWTPickListChangeStatus(pickListStatus);
+                if (checkPickList == "")
+                {
+                    var result = _processSheetCTWTSchedulesService.ChangeCTWTSchedulePickListStatus(pickListStatus);
+                    var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                    _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
 
                     return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
-                //}
-                //else
-                //{
-                //    return Json(new { success = false, data = "", message = checkPickList }, JsonRequestBehavior.AllowGet);
-                //}
+                }
+                else
+                {
+                    return Json(new { success = false, data = "", message = checkPickList }, JsonRequestBehavior.AllowGet);
+                }
             }
             catch (Exception ex)
             {

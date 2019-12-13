@@ -237,21 +237,14 @@ namespace Service.Pattern.Service
                         pickListStatus.IsCompleted = true;
                         pickListStatus.SubScheduleProcessingStageId = sstage.Id;
                         UpdateSubScheduleProcessingStage(pickListStatus, userId);
-                    }                   
+                    }
+
+                    // CTWT Schedules OP stage update
+                    UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
 
                     // Set IsDisplayed to true to show in Production status page.
                     _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
                     isAllComplete = true;
-                }
-                else
-                {
-                    var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
-                       .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId)
-                       .FirstOrDefault();
-                    processSheetSubSchedule.IsDisplayed = true;
-                    processSheetSubSchedule.ModifiedBy = userId;
-                    processSheetSubSchedule.ModifiedDate = DateTime.Now;
-                    _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
                 }
             }
             else
@@ -260,14 +253,7 @@ namespace Service.Pattern.Service
 
                 if (singleStageStatus.Count == 0 && pickListStatus.IsCompleted)
                 {
-                    UpdateSubScheduleProcessingStage(pickListStatus, userId);
-
-                    // CTWT Schedules OP stage check and update
-                    if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint)
-                    {
-                        // Check classline is equal to hvline
-                        //UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
-                    }
+                    UpdateSubScheduleProcessingStage(pickListStatus, userId);                   
                 }
                 else
                 {

@@ -262,6 +262,94 @@ namespace Service.Pattern.Service
             return pickList;
         }
 
+        public string CheckCTWTPickListChangeStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        {
+            var _curPickListStatus = _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
+                .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+
+            if (_curPickListStatus.IsCompleted == pickListStatus.IsCompleted)
+            {
+                return "Status unchanged.";
+            }
+
+            return "";
+        }
+
+        public CTWTSchedulePickListStagesDTO ChangeCTWTSchedulePickListStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        {
+            Guid userId = GetUserId(pickListStatus.PassCode);          
+            var _curPickListStatus = _ctwtSchedulePickListProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+            _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
+            _curPickListStatus.ModifiedBy = userId;
+            _curPickListStatus.ModifiedDate = DateTime.Now;
+            _ctwtSchedulePickListProcessingStageRepo.Update(_curPickListStatus); // Update isCompleted status.
+
+            // Insert to ProcessSheetSubSchedulePicklistProcessingStageLog table.
+            var _ctwtSchedulePickListStageLog = new ProcessSheetCTWTSchedulePicklistProcessingStageLog
+            {
+                Id = Guid.NewGuid(),
+                CreatedBy = userId,
+                ModifiedDate = DateTime.Now,
+                IsCompleted = pickListStatus.IsCompleted,
+                ProcessSheetCTWTSchedulePicklistProcessingStageId = _curPickListStatus.Id
+            };
+            _ctwtSchedulePickListProcessingStageLogRepo.Insert(_ctwtSchedulePickListStageLog);
+
+            // check if all processes are complete 
+            var allCTWTScheduleStatusComplete = _ctwtSchedulePickListRepo.TableAsNoTracking
+                   .Join(_ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking, pl => pl.Id, ps => ps.ProcessSheetCTWTSchedulePicklistId, (pl, ps) => new { pl, ps })
+                   .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && !x.ps.IsCompleted 
+                    && x.ps.Id != pickListStatus.Id && x.ps.CTWTScheduleProcessingStageId == pickListStatus.CTWTScheduleProcessingStageId)
+                   .Select(y => y.ps)
+                   .ToList();
+
+            if (allCTWTScheduleStatusComplete.Count == 0)
+            {
+                // Check and update ProcessSheetCTWTScheduleProcessingStageStatus table.
+                UpdateCTWTScheduleProcessingStage(pickListStatus, userId);
+            }
+
+            _unitOfWork.Commit();
+
+            return new CTWTSchedulePickListStagesDTO
+            {
+                Id = pickListStatus.Id,
+                IsCompleted = pickListStatus.IsCompleted,
+                CTWTScheduleProcessingStageId = pickListStatus.CTWTScheduleProcessingStageId,
+                CTWTScheduleProcessingStageName = pickListStatus.CTWTScheduleProcessingStageName
+            };
+        }
+
+        private void UpdateCTWTScheduleProcessingStage(ChangeCTWTSchedulePickListStatusDTO pickListStatus, Guid userId)
+        {
+            var _ctwtScheduleProcessingStage = _ctwtScheduleProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.CTWTScheduleProcessingStageId == pickListStatus.CTWTScheduleProcessingStageId)
+                .FirstOrDefault();
+            if (_ctwtScheduleProcessingStage == null && pickListStatus.IsCompleted)
+            {
+                var objSSProcessingStage = new ProcessSheetCTWTScheduleProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now,
+                    ProjectSheetId = pickListStatus.ProjectSheetId,
+                    CTWTScheduleProcessingStageId = pickListStatus.CTWTScheduleProcessingStageId
+                };
+                _ctwtScheduleProcessingStageRepo.Insert(objSSProcessingStage);
+            }
+            else if (_ctwtScheduleProcessingStage != null && !pickListStatus.IsCompleted)
+            {
+                _ctwtScheduleProcessingStageRepo.Delete(_ctwtScheduleProcessingStage);
+            }
+            else
+            {
+                _ctwtScheduleProcessingStage.ModifiedBy = userId;
+                _ctwtScheduleProcessingStage.ModifiedDate = DateTime.Now;
+                _ctwtScheduleProcessingStageRepo.Update(_ctwtScheduleProcessingStage);
+            }
+        }
+
         private Guid GetUserId(string passcode = "")
         {
             if (passcode != "")
