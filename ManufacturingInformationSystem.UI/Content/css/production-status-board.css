@@ -67,11 +67,10 @@ header h2, header h3{
     text-align: center;
     text-transform: uppercase;
     font-weight: 700;
-    border-radius: 0px 0px 1vh 1vh;
     color: #000;
     display: inline-block;
-    background: #e0e0e0;
-    background: linear-gradient(#e2e2e2, #afafaf);
+    width: 100%;
+    background-color: #f86200;
 }
 
 .total-count {
@@ -80,17 +79,68 @@ header h2, header h3{
 .total-complete-count {
     border: 1.8vh inset #59aff1;
 }
+/*table-line-table*/
+.line-table thead th {
+    text-align: center;
+    background-color: #fff;
+}
+.line-table tbody tr td:last-child {
+    background-color: #10394b;
+}
+.line-table tbody{
+    border:2px solid #000;
+}
+.line-table tbody tr:not(first-child) {
+    border-top:2px solid #000;
+}
+.line-table thead th span.total-title {
+    margin: 0;
+    color: #fff;
+}
+
+.line-table thead th:last-child {
+    background-color: #f86200;
+}
+
+.c-orange {
+    color: #f86200 !important;
+    border: 2px solid #f86200;
+    background: transparent;
+    width: inherit;
+}
+
+.row.bg-white {
+    background-color: #fff;
+}
+    .row.bg-white .col-md-6 {
+        background-color: #fff;
+    }
+.row.bg-white .totals{
+    background-color:#fff;
+}
 .project-status {
-    background-color: #42d858;
-    width: 21vh;
+    background-color: transparent;
+    width: 39vh;
     color: #000 !important;
     border: none;
     line-height: 2;
     font-size: 3vh;
-    margin-bottom: 2vh;
 }
 .project-status-wrapper {
     text-align: center;
+}
+.project-white {
+    display: block;
+    width: 39vh;
+    color: #fff !important;
+    border: none;
+    line-height: 2;
+    font-size: 3vh;
+    font-weight: 600;
+    padding: 0.4vh;
+    text-align: center;
+    text-transform: uppercase;
+    height: 7.7630vh;
 }
 .total-ongoing-status {
     margin-top: 2vh;
