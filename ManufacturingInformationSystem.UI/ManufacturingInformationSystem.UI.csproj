@@ -1123,6 +1123,7 @@
     <Content Include="Content\css\main1.css" />
     <Content Include="Content\css\mis-main-bk.css" />
     <Content Include="Content\css\mis-main-non-interactive.css" />
+    <Content Include="Content\css\mis-main-ctwtschedule.css" />
     <Content Include="Content\css\mis-main-subschedule.css" />
     <Content Include="Content\css\mis-main.css" />
     <Content Include="Content\css\production-status-board.css" />
@@ -1275,6 +1276,8 @@
     <Content Include="Scripts\ajaxloader.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\AdjustmentRootCause.js" />
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
+    <Content Include="Scripts\App\ProcessSheetCTWTSchedule\ProcessSheetCTWTSchedule.js" />
+    <Content Include="Scripts\App\ProcessSheetCTWTSchedule\ProcessSheetCTWTSchedulePickList.js" />
     <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedule.js" />
     <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedulePickList.js" />
     <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
@@ -2463,6 +2466,7 @@
     <Content Include="Views\ProcessSheetSubSchedule\_subSchedulePicklist.cshtml" />
     <Content Include="Views\ProcessSheetCTWTSchedule\Index.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\GetSubScheduleForPrint.cshtml" />
+    <Content Include="Views\ProcessSheetCTWTSchedule\_ctwtSchedulePicklist.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

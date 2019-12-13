@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -69,8 +70,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error($"SubSchedules-{ex.Message}", ex);
+                Log.Error($"CTWTSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public ActionResult GetCTWTSchedulePicklistViewByProject(Guid projectSheetId)
+        {
+            try
+            {
+                var result = _processSheetCTWTSchedulesService.GetCTWTSchedulePicklistByProjectSheet(projectSheetId);
+                return PartialView("_ctwtSchedulePicklist", result);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"SubSchedules-{ex.Message}", ex);
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "Error");
             }
         }
 
@@ -89,7 +104,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        public JsonResult ChangeSubSchedulePicklistStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        public JsonResult ChangeCTWTSchedulePicklistStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
         {
             try
             {
@@ -114,7 +129,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error($"SubSchedules-{ex.Message}", ex);
+                Log.Error($"CTWTSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }

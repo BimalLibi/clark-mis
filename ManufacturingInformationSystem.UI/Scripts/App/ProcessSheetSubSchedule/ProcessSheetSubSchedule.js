@@ -15,7 +15,7 @@
             setSubSchedules.mergeUniqueByProperty(subScheduleList, 'ProjectNumber');
             renderSetSubSchedulesElement();
             var browserName = getBrowserName();
-            LogBroadCast("subschedule list scanned", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, subScheduleSet: subScheduleList}));
+            LogBroadCast("subschedule list changed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, subScheduleSet: subScheduleList}));
         },
 
         broadcastRemoveSubScheduleEvent: function (projectNumber) {

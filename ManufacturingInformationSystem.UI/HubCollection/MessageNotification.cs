@@ -46,6 +46,10 @@ namespace ManufacturingInformationSystem.UI.HubCollection
         {
             Clients.All.broadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
         }
+        public void BroadcastRemoveCTWTScheduleEvent(string projectNumber)
+        {
+            Clients.All.broadcastRemoveCTWTScheduleEvent(projectNumber);
+        }
 
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {

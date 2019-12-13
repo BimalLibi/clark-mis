@@ -7,7 +7,7 @@
     <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
-    <link href="~/Content/css/mis-main-subschedule.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main-ctwtschedule.css" rel="stylesheet" />
     <link href="~/Content/css/keyboard.css" rel="stylesheet" />
     <link href="~/Content/sweetalert.css" rel="stylesheet" />
     <style>
@@ -35,19 +35,19 @@
         }
 
 
-        .sub-schedule-process {
+        .ctwt-schedule-process {
             text-align: center !important
         }
 
-        .sub-schedule-part {
+        .ctwt-schedule-part {
             width: 7% !important;
         }
 
-        .sub-schedule-desc {
+        .ctwt-schedule-desc {
             width: 12% !important;
         }
 
-        .subschedule-btn-wrapper {
+        .ctwtschedule-btn-wrapper {
             margin: 100px 20px 10px 20px;
         }
 
@@ -160,7 +160,7 @@
 
 <input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
 
-<div id="sub-schedules">
+<div id="ctwt-schedules">
     <header class="clearfix">
         <img class="logo" src="~/Content/img/logo-large.png" />
         <h1 class="head-title">CTWT Schedule Status</h1>
@@ -185,8 +185,9 @@
             <div class="list-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span>W</span>
-                    <span>P</span>
+                    <span>OP</span>
+                    <span>CP</span>
+                    <span>SET</span>
                 </span>
             </div>
             <div class="list-container">
@@ -201,7 +202,7 @@
 </div>
 
 <!--Project Detail Page-->
-<div id="subschedule-picklist" class="overlay overlay-scale">
+<div id="ctwtschedule-picklist" class="overlay overlay-scale">
     <div class="main-wrapper">
         <div class="container">
             <div class="header-gradient"><span id="projectSheetData"></span></div>
@@ -211,7 +212,7 @@
             </div>
 
             <input type="hidden" id="projectSheetId" value="" />
-            <div class="subschedule-btn-wrapper">
+            <div class="ctwtschedule-btn-wrapper">
                 <button class="btn-details print-btn" type="button" data-tab="Print">Print</button>
             </div>
             <div class="table-detail">
@@ -332,8 +333,8 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
     <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
-    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedulePickList.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    <script src='~/Scripts/App/ProcessSheetCTWTSchedule/ProcessSheetCTWTSchedule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    <script src='~/Scripts/App/ProcessSheetCTWTSchedule/ProcessSheetCTWTSchedulePickList.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 }
 
 

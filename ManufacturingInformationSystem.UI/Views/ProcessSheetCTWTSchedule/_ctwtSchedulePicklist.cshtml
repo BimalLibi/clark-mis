@@ -1,0 +1,71 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.ProcessSheetCTWTSchedulePickListDTO
+@{
+    Layout = "";
+}
+
+<div class="well gradient-well">
+    <div class="col-md-4">
+        <span>SEQ# @Model.ProjectSheet.SequenceNumber</span>
+    </div>
+    <div class="col-md-2">
+        <span>SERIAL# </span><span>@Model.ProjectSheet.SerialNumber</span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="table2 tbl-content">
+            <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered table-striped dataTable no-footer table-variantOption" role="grid" aria-describedby="datatable_info">
+                <thead class="gradient option2">
+                    <tr>
+                        <th class="sub-schedule-part">Part#</th>
+                        <th class="sub-schedule-desc">Description</th>
+                        <th class="sub-schedule-process">OP</th>
+                        <th class="sub-schedule-process">CP</th>
+                        <th class="sub-schedule-process">SET</th>
+                        <th class="sub-schedule-option">Color Option</th>
+                    </tr>
+                </thead>
+                <tbody id="scrollbar">
+                    @if (Model.PickList.Count > 0)
+                    {
+                        foreach (var item in Model.PickList)
+                        {
+                            <tr class="sub-schedule-picklist">
+                                <td class="sub-schedule-part">@item.PartNumber</td>
+                                <td class="sub-schedule-desc">@item.Description</td>
+                                @foreach (var stage in item.Stages)
+                                {
+                                    if (stage.IsCompleted)
+                                    {
+                                        <td class="sub-schedule-process stage-col" data-id="@stage.Id" data-iscompleted="@stage.IsCompleted" data-stageid="@stage.CTWTScheduleProcessingStageId" data-stagename="@stage.CTWTScheduleProcessingStageName" data-from="picklist">
+                                            <span class="status-group">
+                                                <span class="status-green"></span>
+                                            </span>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td class="sub-schedule-process stage-col" data-id="@stage.Id" data-iscompleted="@stage.IsCompleted" data-stageid="@stage.CTWTScheduleProcessingStageId" data-stagename="@stage.CTWTScheduleProcessingStageName" data-from="picklist">
+                                            <span class="status-group">
+                                                <span></span>
+                                            </span>
+                                        </td>
+                                    }
+                                }
+                                <td class="sub-schedule-option">@item.ColorOption</td>
+                            </tr>
+
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="no-records">No records found.</td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
