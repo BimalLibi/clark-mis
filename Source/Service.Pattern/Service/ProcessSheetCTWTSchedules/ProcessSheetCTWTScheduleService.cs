@@ -122,7 +122,7 @@ namespace Service.Pattern.Service
                .Select(y => new CTWTSchedulesProcessingStagesDTO
                {
                    Id = y.ss.Id,
-                   Name = y.ss.Name,
+                   Name = y.ss.Caption,
                    OrderNumber = y.ss.SequenceNumber,
                    Color = y.sp == null ? "" : "status-green",
                    Status = y.sp == null ? "InProcess" : "Complete"
@@ -130,6 +130,16 @@ namespace Service.Pattern.Service
             }
 
             return _lstCTWTSchedules;
+        }
+
+        public bool CanViewCTWTDetails(Guid projectSheetId)
+        {
+            var subStagesComplete = _ctwtScheduleProcessingStageRepo.TableAsNoTracking
+                .Join(_ctwtScheduleStageRepo.TableAsNoTracking, cps => cps.CTWTScheduleProcessingStageId, s => s.Id, (cps, s) => new { cps, s })
+                .Where(x => x.cps.ProjectSheetId == projectSheetId && x.s.Caption.Trim().ToUpper() == AppConstants.CTWTStageOP)
+                .FirstOrDefault();
+
+            return subStagesComplete == null ? false : true;
         }
 
         public ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId)
@@ -155,6 +165,46 @@ namespace Service.Pattern.Service
             }
         }
 
+        public void UnScheduleFromCTWTSchedules(Guid projectSheetId, Guid userId)
+        {
+            var processSheetCTWTSchedule = _processSheetCTWTSchedulesRepo.GetAllQueryable()
+                          .Where(x => x.ProjectSheetId == projectSheetId)
+                          .FirstOrDefault();
+            if (processSheetCTWTSchedule != null)
+            {
+                processSheetCTWTSchedule.IsDisplayed = false;
+                processSheetCTWTSchedule.ModifiedBy = userId;
+                processSheetCTWTSchedule.ModifiedDate = DateTime.Now;
+                _processSheetCTWTSchedulesRepo.Update(processSheetCTWTSchedule);
+            }
+        }
+
+        public void UpdateCTWTScheduleProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)
+        {
+            var ctwtStage = _ctwtScheduleStageRepo.TableAsNoTracking
+                .Where(x => x.Caption.Trim().ToLower() == stageName.ToLower()).FirstOrDefault();
+            var ctwtProcessingStage = _ctwtScheduleProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == projectSheetId && x.CTWTScheduleProcessingStageId == ctwtStage.Id)
+                .FirstOrDefault();
+
+            if (ctwtProcessingStage == null && !isDelete)
+            {
+                ProcessSheetCTWTScheduleProcessingStageStatus _ctwtProcessingStage = new ProcessSheetCTWTScheduleProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    ProjectSheetId = projectSheetId,
+                    CTWTScheduleProcessingStageId = ctwtStage.Id,
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now
+                };
+                _ctwtScheduleProcessingStageRepo.Insert(_ctwtProcessingStage);
+            }
+            else if (isDelete)
+            {
+                _ctwtScheduleProcessingStageRepo.Delete(ctwtProcessingStage);
+            }
+        }
+
         private bool SaveCTWTPickListItems(Guid projectSheetId)
         {
             try
@@ -173,11 +223,11 @@ namespace Service.Pattern.Service
                 else
                 {
                     var _lstItems = _storeProcedureRepository.GetWLD_PNT_PickList(projectNumber)
-                        .Where(x => (ItemPartServiceCodeEnum)Enum.Parse(typeof(ItemPartServiceCodeEnum), x.ItemType, true) == ItemPartServiceCodeEnum.CTW)
+                        .Where(x => (ItemPartServiceCodeEnum)Enum.Parse(typeof(ItemPartServiceCodeEnum), x.ItemType.Trim(), true) == ItemPartServiceCodeEnum.CTW)
                         .ToList();
 
-                    var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
-                            .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
+                    var ctwtStageCP = _ctwtScheduleStageRepo.TableAsNoTracking
+                            .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageCP.ToLower()).FirstOrDefault();
 
                     foreach (var item in _lstItems)
                     {
@@ -203,7 +253,7 @@ namespace Service.Pattern.Service
                             CreatedBy = userId,
                             CreatedDate = DateTime.Now,
                             IsCompleted = false,
-                            CTWTScheduleProcessingStageId = ctwtStageOP.Id
+                            CTWTScheduleProcessingStageId = ctwtStageCP.Id
                         };
 
                         _ctwtSchedulePickListProcessingStageRepo.Insert(_objPickListStage);
@@ -246,14 +296,14 @@ namespace Service.Pattern.Service
             {
                 var pickListStage = _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
                     .Join(_ctwtScheduleStageRepo.TableAsNoTracking, pl => pl.CTWTScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
-                    .Where(x => x.pl.ProcessSheetCTWTSchedulePicklistId == item.Id)
+                    .Where(x => x.pl.ProcessSheetCTWTSchedulePicklistId == item.Id && x.s.Caption.Trim().ToUpper() != AppConstants.CTWTStageSet)
                     .Select(y => new CTWTSchedulePickListStagesDTO
                     {
                         Id = y.pl.Id,
                         IsCompleted = y.pl.IsCompleted,
                         OrderNumber = y.s.SequenceNumber,
                         CTWTScheduleProcessingStageId = y.s.Id,
-                        CTWTScheduleProcessingStageName = y.s.Name
+                        CTWTScheduleProcessingStageName = y.s.Caption
                     }).OrderBy(z => z.OrderNumber).ToList();
 
                 item.Stages = pickListStage;
@@ -277,7 +327,7 @@ namespace Service.Pattern.Service
 
         public CTWTSchedulePickListStagesDTO ChangeCTWTSchedulePickListStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
         {
-            Guid userId = GetUserId(pickListStatus.PassCode);          
+            Guid userId = GetUserId(pickListStatus.PassCode);
             var _curPickListStatus = _ctwtSchedulePickListProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
             _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
@@ -299,7 +349,7 @@ namespace Service.Pattern.Service
             // check if all processes are complete 
             var allCTWTScheduleStatusComplete = _ctwtSchedulePickListRepo.TableAsNoTracking
                    .Join(_ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking, pl => pl.Id, ps => ps.ProcessSheetCTWTSchedulePicklistId, (pl, ps) => new { pl, ps })
-                   .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && !x.ps.IsCompleted 
+                   .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && !x.ps.IsCompleted
                     && x.ps.Id != pickListStatus.Id && x.ps.CTWTScheduleProcessingStageId == pickListStatus.CTWTScheduleProcessingStageId)
                    .Select(y => y.ps)
                    .ToList();

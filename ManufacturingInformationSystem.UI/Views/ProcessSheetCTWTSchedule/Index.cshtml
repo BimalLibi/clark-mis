@@ -192,7 +192,7 @@
             </div>
             <div class="list-container">
                 <ul class="lists flip-animate">
-                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card">
+                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card ctwt-card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
                 </ul>
@@ -285,8 +285,8 @@
 <div id="ChangePickListPopUp" class="modal-pickList">
     <div class="modal-content">
         <div class="modal-header">
-            <span class="close-picklist btn-close-picklist-modal">&times;</span>
-            <h2>Change Picklist Status</h2>
+            <span class="back-button btn-close-picklist-modal">&times;</span>
+            <h2>Change Counterweight Paint Status</h2>
         </div>
         <div class="modal-body">
             <span id="txtCurrentStatus"></span>

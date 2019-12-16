@@ -18,7 +18,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
     }
 
     var initEvent = function () {
-        $(document).on('click', '.lists li', fnProcessCTWTScheduleDetail);
+        $(document).on('click', '.lists li', fnCanOpenViewDetails);
         $(targetElement).on('click', '#back', fnBack);
         $("#passcode-overlay").on('click', '#back-passcode', fnBackPassCode);
         $(targetElement).on('click', '.stage-col', fnOpenPassCodePopUp);
@@ -83,35 +83,57 @@ window.app.processSheetCTWTSchedule = (function ($) {
         });
     };
 
-    var fnProcessCTWTScheduleDetail = function (e) {
-        e.preventDefault();
-        projectSheetId = $(this).attr('data-id');
-        if (projectSheetId == 'undefined' || !projectSheetId) {
-            return;
-        }
-
+    var fnProcessCTWTScheduleDetail = function (el) {
         $(targetElement).find('div .table-detail').html('');
         overlay = document.querySelector(targetElement);
         toggleOverlay();
         $('html, body').addClass('noScroll');
         $(targetElement).find('#projectSheetId').val(projectSheetId);
-        $(targetElement).find('#projectSheetData').html($(this).children().find('span.project').html().trim());
+        $(targetElement).find('#projectSheetData').html($(el).children().find('span.project').html().trim());
         fnGetCTWTSchedulePicklist();
     }
 
-    var fnPrintProcessCTWTScheduleDetail = function (e) {
+    var fnCanOpenViewDetails = function (e) {
         e.preventDefault();
+        projectSheetId = $(this).attr('data-id');
         if (projectSheetId == 'undefined' || !projectSheetId) {
             return;
         }
-
-        $('#ctwtschedule-picklist').removeClass("open");
-        $('#ctwtschedule-picklist').addClass("close");
-
-        overlay = document.querySelector('#passcode-overlay');
-        toggleOverlay();
-        forPrint = true;
-        $('#passcode').val('');
+        var that = this;
+        $.get('/processSheetCTWTSchedule/CanOpenViewDetails', { projectSheetId: projectSheetId }, function (response) {
+            if (response.success) {
+                if (response.data) {
+                    fnProcessCTWTScheduleDetail(that);
+                }
+                else {
+                    var message = "OP stage should be complete in order to view CTWT project details." +
+                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    swal({
+                        html: message,
+                        timer: 10000,
+                        showConfirmButton: false
+                    });
+                }
+            }
+            else {
+                var message = response.message +
+                    "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                swal({
+                    html: message,
+                    timer: 10000,
+                    showConfirmButton: false
+                });
+            }
+        }).fail(function (err) {
+            var message = "Error occurred. Query cannot be processed.";
+            swal({
+                text: message,
+                showCancelButton: true,
+                cancelButtonClass: 'btn-secondary waves-effect',
+                confirmButtonClass: 'btn-danger waves-effect waves-light'
+            });
+            return false;
+        });
     }
 
     var fnValidatePassCodeForPrint = function (passcodeArg) {
@@ -119,7 +141,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
         if (passcodeValue === "") {
             return;
         }
-        $.post('/processSheetCTWTSchedule/ValidatePasscodeForPrint?passCode=' + passcodeValue)
+        $.post('/processSheetSubSchedule/ValidatePasscodeForPrint?passCode=' + passcodeValue)
             .done(function (response) {
                 if (response.success) {
                     $('#passcode-overlay').removeClass("open");

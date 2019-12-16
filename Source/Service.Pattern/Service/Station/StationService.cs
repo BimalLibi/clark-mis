@@ -16,6 +16,7 @@ using System.Data.Entity.Infrastructure;
 using System.Data.Entity;
 using Newtonsoft.Json;
 using ManufacturingInformationSystem.Entities.Constants;
+using Service.Pattern.Utilities;
 
 namespace Service.Pattern.Service
 {
@@ -34,7 +35,8 @@ namespace Service.Pattern.Service
         private readonly IProcessingStageRepository _processStageRepo;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
-        private readonly IProcessSheetSubSchedulesRepository _processSheetSubSchedulesRepo;
+        private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
+        private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -48,7 +50,8 @@ namespace Service.Pattern.Service
             IProcessingStageRepository processStageRepo,
             IProjectSheetScheduleRepository projectSheetScheduleRepo,
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
-            IProcessSheetSubSchedulesRepository processSheetSubSchedulesRepo
+            IProcessSheetSubScheduleService processSheetSubSchedulesService,
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
         )
         {
             this._authenticationHelper = authenticationHelper;
@@ -62,7 +65,8 @@ namespace Service.Pattern.Service
             this._processStageRepo = processStageRepo;
             this._projectSheetScheduleRepo = projectSheetScheduleRepo;
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
-            _processSheetSubSchedulesRepo = processSheetSubSchedulesRepo;
+            _processSheetSubSchedulesService = processSheetSubSchedulesService;
+            _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
         }
 
         #endregion
@@ -90,15 +94,16 @@ namespace Service.Pattern.Service
         {
             try
             {
-                var ok=true;
+                var ok = true;
                 var _projectAssemblyLine = projectBarcode.Split('-')[0].ToLower();
                 var _station = stationBarcode.Split('-')[0].ToLower();
 
-               if(_projectAssemblyLine != _station){
-                   ok=false;
-               }
+                if (_projectAssemblyLine != _station)
+                {
+                    ok = false;
+                }
 
-               return ok;
+                return ok;
             }
             catch (Exception ex)
             {
@@ -110,7 +115,7 @@ namespace Service.Pattern.Service
         {
             var check = ConfigurationManager.AppSettings["CheckQAModuleValidationApproval"];
 
-            if(check.Equals("true"))
+            if (check.Equals("true"))
             {
                 var processingStageName = this._stationRepository.TableAsNoTracking
                 .Where(x =>
@@ -134,35 +139,28 @@ namespace Service.Pattern.Service
                     }
                 }
             }
-            
+
             return new ValidationDTO { Output = true };
         }
 
-        public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId)
+        public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId, out string processingStage)
         {
             //bool exist = false;
             var result = new ValidationDTO();
             result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
-            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b=>b.CreatedDate).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();
 
 
             // Check 
             if (query != null)
             {
-                // Update subschedule status.
-                var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
-                      .Where(x => x.ProjectSheetId == model.Id)
-                      .FirstOrDefault();
-                if(processSheetSubSchedule != null)
-                {
-                    processSheetSubSchedule.IsDisplayed = false;
-                    processSheetSubSchedule.ModifiedBy = userId;
-                    processSheetSubSchedule.ModifiedDate = DateTime.Now;
-                    _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
-                }
-
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                processingStage = query.ProcessingStage.Name;
+            }
+            else
+            {
+                processingStage = "";
             }
             return result;
         }
@@ -177,10 +175,19 @@ namespace Service.Pattern.Service
                 if (processingStage == "Set Station")
                 {
                     model.ActualSetDate = DateTime.Now;
+
+                    // Update subschedule status.
+                    _processSheetSubSchedulesService.UnScheduleFromSubSchedules(projectId, userId);
+
+                    // Update ctwt SET status.
+                    _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(projectId, userId, AppConstants.CTWTStageSet, false);
                 }
                 else if (processingStage == "Offline Station")
                 {
                     model.ActualOfflineDate = DateTime.Now;
+
+                    // Update subschedule status.
+                    _processSheetCTWTSchedulesService.UnScheduleFromCTWTSchedules(projectId, userId);
                 }
                 else if (processingStage == "Completion Station")
                 {
@@ -298,7 +305,7 @@ namespace Service.Pattern.Service
                     else
                     {
                         var count = 0;
-                        var isConsecutiveScan=this.IsConsecutiveScan(processingStage, _allScanLog.ToList(),out count);
+                        var isConsecutiveScan = this.IsConsecutiveScan(processingStage, _allScanLog.ToList(), out count);
                         foreach (var item in _previousAndCurrentScannedStages)
                         {
                             var scanStatusId = Guid.Empty;
@@ -347,35 +354,35 @@ namespace Service.Pattern.Service
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
 
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId,isLastStage))
+                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
-                                   {
-                                       name = st.ProcessingStage.Name,
-                                       status = st.ScanStatus.Name,
-                                       color = st.ScanStatus.ColorCode,
-                                       orderNumber = st.ProcessingStage.SequenceNumber
-                                   }).Concat(
+                    {
+                        name = st.ProcessingStage.Name,
+                        status = st.ScanStatus.Name,
+                        color = st.ScanStatus.ColorCode,
+                        orderNumber = st.ProcessingStage.SequenceNumber
+                    }).Concat(
                                        (from a in c
                                         where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
                                          .Contains(a.name)
                                         select a)
                                    ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
                     var _goalsSet = new ProjectGoals()
-                               {
-                                   name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                                   classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                                   model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
-                                   sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                                   plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate??null,
-                                   currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
-                                   projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
-                                   isDisplayed = true,
-                                   actualSetDate = (DateTime?)model.ActualSetDate?? null,
-                                   actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                                   //pss.ProjectSheetId,
-                                   stations = _obj
-                               };
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
 
                     var _goalsOffline = new ProjectGoals()
                     {
@@ -425,7 +432,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog,out int count)
+        private bool IsConsecutiveScan(string processingStage, List<ProjectSheetStationScanLog> _allScanLog, out int count)
         {
             bool isConsecutiveScan = false;
             count = 0;
@@ -444,7 +451,7 @@ namespace Service.Pattern.Service
             return isConsecutiveScan;
         }
 
-        private bool IsThisProjectScheduled(Guid projectSheetId,bool isLastStage)
+        private bool IsThisProjectScheduled(Guid projectSheetId, bool isLastStage)
         {
             if (isLastStage)
             {

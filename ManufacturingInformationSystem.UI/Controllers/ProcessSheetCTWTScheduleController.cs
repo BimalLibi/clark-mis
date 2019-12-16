@@ -103,6 +103,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult CanOpenViewDetails(Guid projectSheetId)
+        {
+            try
+            {
+                var result = _processSheetCTWTSchedulesService.CanViewCTWTDetails(projectSheetId);
+                return Json(new { success = true, message = "", data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"CTWTSchedules-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         [HttpPost]
         public JsonResult ChangeCTWTSchedulePicklistStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
         {

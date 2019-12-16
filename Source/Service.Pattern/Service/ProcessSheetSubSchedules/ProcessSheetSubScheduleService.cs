@@ -30,8 +30,6 @@ namespace Service.Pattern.Service
         private readonly ICommonService _commonService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
-        private readonly IProcessSheetCTWTScheduleProcessingStageStatusRepository _ctwtScheduleProcessingStageRepo;
-        private readonly ICTWTScheduleProcessingStageRepository _ctwtScheduleStageRepo;
 
         public ProcessSheetSubScheduleService(
             IAuthenticationHelper authenticationHelper,
@@ -47,9 +45,7 @@ namespace Service.Pattern.Service
             IUserManagementService userManagementService,
             ICommonService commonService,
             IProjectSheetScheduleService projectSheetScheduleService,
-            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
-            IProcessSheetCTWTScheduleProcessingStageStatusRepository ctwtScheduleProcessingStageRepo,
-            ICTWTScheduleProcessingStageRepository ctwtScheduleStageRepo
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
             )
         {
             _authenticationHelper = authenticationHelper;
@@ -66,8 +62,6 @@ namespace Service.Pattern.Service
             _commonService = commonService;
             _projectSheetScheduleService = projectSheetScheduleService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
-            _ctwtScheduleProcessingStageRepo = ctwtScheduleProcessingStageRepo;
-            _ctwtScheduleStageRepo = ctwtScheduleStageRepo;
         }
         #endregion
 
@@ -170,6 +164,20 @@ namespace Service.Pattern.Service
             return _lstSubSchedules;
         }
 
+        public void UnScheduleFromSubSchedules(Guid projectSheetId, Guid userId)
+        {
+            var processSheetSubSchedule = _processSheetSubSchedulesRepo.GetAllQueryable()
+                          .Where(x => x.ProjectSheetId == projectSheetId)
+                          .FirstOrDefault();
+            if (processSheetSubSchedule != null)
+            {
+                processSheetSubSchedule.IsDisplayed = false;
+                processSheetSubSchedule.ModifiedBy = userId;
+                processSheetSubSchedule.ModifiedDate = DateTime.Now;
+                _processSheetSubSchedulesRepo.Update(processSheetSubSchedule);
+            }
+        }
+
         public ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId)
         {
             var processSubSchedule = _processSheetSubSchedulesRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();
@@ -193,7 +201,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus, out bool isAllComplete)
+        public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus, out bool? isAllComplete)
         {
             Guid userId = GetUserId(pickListStatus.PassCode);
             isAllComplete = false;
@@ -240,11 +248,17 @@ namespace Service.Pattern.Service
                     }
 
                     // CTWT Schedules OP stage update
-                    UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId);
+                    _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, false);
 
                     // Set IsDisplayed to true to show in Production status page.
                     _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
                     isAllComplete = true;
+                }
+                else
+                {
+                    // CTWT Schedules OP stage update
+                    _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, true);
+                    isAllComplete = null;
                 }
             }
             else
@@ -280,29 +294,7 @@ namespace Service.Pattern.Service
                 SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
                 SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
             };
-        }
-
-        private void UpdateCTWTScheduleProcessingStage(Guid projectSheetId, Guid userId)
-        {
-            var ctwtStageOP = _ctwtScheduleStageRepo.TableAsNoTracking
-                .Where(x => x.Caption.Trim().ToLower() == AppConstants.CTWTStageOP.ToLower()).FirstOrDefault();
-            var ctwtProcessingStage = _ctwtScheduleProcessingStageRepo.GetAllQueryable()
-                .Where(x => x.ProjectSheetId == projectSheetId && x.CTWTScheduleProcessingStageId == ctwtStageOP.Id)
-                .FirstOrDefault();
-
-            if (ctwtProcessingStage == null)
-            {
-                ProcessSheetCTWTScheduleProcessingStageStatus _ctwtProcessingStage = new ProcessSheetCTWTScheduleProcessingStageStatus
-                {
-                    Id = Guid.NewGuid(),
-                    ProjectSheetId = projectSheetId,
-                    CTWTScheduleProcessingStageId = ctwtStageOP.Id,
-                    CreatedBy = userId,
-                    CreatedDate = DateTime.Now
-                };
-                _ctwtScheduleProcessingStageRepo.Insert(_ctwtProcessingStage);
-            }
-        }
+        }       
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)
         {
