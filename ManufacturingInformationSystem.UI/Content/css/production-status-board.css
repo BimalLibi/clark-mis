@@ -1,16 +1,14 @@
 ﻿
 body {
     font-family: "Rajdhani", sans-serif;
-    background-color: rgb(25, 25, 25);
-    background-image: url(../img/PlannedSetGoals/bg-planned-set-goals.jpg);
+    background-color:#000;
     background-repeat: no-repeat;
     background-position: top center;
     background-size: cover;
     overflow-y:scroll;
 }
-
 header {
-    padding: 15px;
+    padding: 20px 95px;
 }
 header>div {
     width:calc(100%/3);
@@ -28,6 +26,9 @@ header h2, header h3{
     }
     header h3 {
         font-size: 4.5vh;
+        display: inline-block;
+        background-color: #95b75d;
+        padding: 0 15px;
     }
     .logo {
         width: 29vh;
@@ -61,7 +62,7 @@ header h2, header h3{
         right: -2.2vh;
     }
 .total-title {
-    font-size: 2.5vh;
+    font-size: 3.5vh;
     text-align: center;
     padding: 1vh 5vh;
     text-align: center;
@@ -80,12 +81,15 @@ header h2, header h3{
     border: 1.8vh inset #59aff1;
 }
 /*table-line-table*/
+table.line-table {
+    background-color: #000;
+}
 .line-table thead th {
     text-align: center;
-    background-color: #fff;
+    background-color: #000;
 }
 .line-table tbody tr td:last-child {
-    background-color: #10394b;
+    background-color: #0A3783;
 }
 .line-table tbody{
     border:2px solid #000;
@@ -103,9 +107,9 @@ header h2, header h3{
 }
 
 .c-orange {
-    color: #f86200 !important;
+    color: #fff !important;
     border: 2px solid #f86200;
-    background: transparent;
+    background: #f86200;
     width: inherit;
 }
 
@@ -113,18 +117,20 @@ header h2, header h3{
     background-color: #fff;
 }
     .row.bg-white .col-md-6 {
-        background-color: #fff;
+        background-color: #000;
     }
-.row.bg-white .totals{
-    background-color:#fff;
-}
+
 .project-status {
-    background-color: transparent;
+    background-color: #CDCCCC;
     width: 39vh;
     color: #000 !important;
     border: none;
     line-height: 2;
+    font-weight: 700;
     font-size: 3vh;
+    margin: 0;
+    height: 7.45658835546476vh;
+    margin-bottom:0.75vh;
 }
 .project-status-wrapper {
     text-align: center;
@@ -136,11 +142,13 @@ header h2, header h3{
     border: none;
     line-height: 2;
     font-size: 3vh;
-    font-weight: 600;
+    font-weight: 700;
     padding: 0.4vh;
     text-align: center;
     text-transform: uppercase;
-    height: 7.7630vh;
+    height: 7.45658835546476vh;
+    letter-spacing: 1px;
+    margin-bottom: 0.75vh;
 }
 .total-ongoing-status {
     margin-top: 2vh;
