@@ -506,7 +506,7 @@
             setInterval(function () {
                 var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
                 window.location = "/psb?line=" + line;
-            }, 120000);
+            }, 15000);
         });
     });
 }());
