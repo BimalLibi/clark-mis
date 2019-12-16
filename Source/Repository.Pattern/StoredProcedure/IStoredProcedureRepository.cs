@@ -49,5 +49,6 @@ namespace Repository.Pattern.Repositories
         List<ProcessSheetCTWTSchedulesDTO> GetCTWTSchedules();
         List<GetCTWTSchedulesDTO> QueueCTWTScheduleData();
         List<SubSchedulePickListPrintDTO> GetSubSchedulesPickListPrintByProjectSheet(Guid projectSheetId);
+        List<CTWTSchedulePickListPrintDTO> GetCTWTSchedulesPickListPrintByProjectSheet(Guid projectSheetId);
     }
 }

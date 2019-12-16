@@ -2467,6 +2467,7 @@
     <Content Include="Views\ProcessSheetCTWTSchedule\Index.cshtml" />
     <Content Include="Views\ProcessSheetSubSchedule\GetSubScheduleForPrint.cshtml" />
     <Content Include="Views\ProcessSheetCTWTSchedule\_ctwtSchedulePicklist.cshtml" />
+    <Content Include="Views\ProcessSheetCTWTSchedule\GetCTWTScheduleForPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

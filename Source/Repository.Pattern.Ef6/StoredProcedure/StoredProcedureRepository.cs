@@ -971,7 +971,32 @@ namespace Repository.Pattern.Ef6.Repositories
                 dbContext.Database.Connection.Close();
                 return result;
             }
+        }
 
+        public List<CTWTSchedulePickListPrintDTO> GetCTWTSchedulesPickListPrintByProjectSheet(Guid projectSheetId)
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "SP_GetCTWTSchedulesPickListPrintByProjectSheet";
+
+            var parameters = new List<SqlParameter>();
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "projectSheetId",
+                Value = projectSheetId
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<CTWTSchedulePickListPrintDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
         }
 
     }

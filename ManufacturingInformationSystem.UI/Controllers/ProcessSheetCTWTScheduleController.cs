@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.UI.HubCollection;
+using Repository.Pattern.Repositories;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
@@ -16,15 +17,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
     {
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly IStoredProcedureRepository _storedProcedureRepository;
         private MessageNotification _notificationService;
 
         public ProcessSheetCTWTScheduleController(
             IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
-            IProjectSheetService projectSheetService
+            IProjectSheetService projectSheetService,
+            IStoredProcedureRepository storedProcedureRepository
             )
         {
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
             _projectSheetService = projectSheetService;
+            _storedProcedureRepository = storedProcedureRepository;
             _notificationService = MessageNotification.Instance;
         }
 
@@ -101,6 +105,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Log.Error($"CTWTSchedules-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
+        }
+
+        public ActionResult WIPTraveler(Guid projectSheetId)
+        {
+            var result = new Rotativa.ActionAsPdf("GetCTWTScheduleForPrint", new { projectSheetId });
+            return result;
+        }
+
+        public ActionResult GetCTWTScheduleForPrint(Guid projectSheetId)
+        {
+            var result = _storedProcedureRepository.GetCTWTSchedulesPickListPrintByProjectSheet(projectSheetId);
+            return View(result);
         }
 
         public JsonResult CanOpenViewDetails(Guid projectSheetId)
