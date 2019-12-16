@@ -24,6 +24,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStationService _stationService;
+        private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
 
 
         private MessageNotification notificationService;
@@ -33,6 +34,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IRoleManagementService roleManagementService,
             IBlacklistPasscodeService blacklistPasscodeService,
             IProjectSheetService projectSheetService,
+            IProcessSheetCTWTScheduleService processSheetCTWTScheduleService,
             IStationService stationService)
         {
             _authenticationHelper = authenticationHelper;
@@ -42,6 +44,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _blacklistPasscodeService = blacklistPasscodeService;
             _projectSheetService = projectSheetService;
             _stationService = stationService;
+            _processSheetCTWTScheduleService = processSheetCTWTScheduleService;
             this.notificationService = MessageNotification.Instance;
         }
         //
@@ -159,7 +162,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             if (user != null && user.Id != Guid.Empty)
             {
-                var result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id);
+                string processingStage = "";
+                var result = _stationService.SubmitScan(barCode.Trim(), projectNumber.Trim(), user.Id, out processingStage);
                 if (!result.Output)
                 {
                     return Json(new { success = false, message = "Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
@@ -172,12 +176,28 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
                 notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
 
-                // Broadcast remove from subschedule
-                string[] pNum = projectNumber.Split('-');
-                if(pNum.Length == 2)
+                if (processingStage == "Set Station")
                 {
-                    notificationService.BroadcastRemoveSubScheduleEvent(pNum[1].Trim());
-                }               
+                    // Broadcast remove from subschedule
+                    string[] pNum = projectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        notificationService.BroadcastRemoveSubScheduleEvent(pNum[1].Trim());                       
+                    }
+
+                    // Broadcast CTWT SET Stage change event
+                    var ctwtScheduleList = _processSheetCTWTScheduleService.GetCTWTSchedules();
+                    notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+                }
+                else if (processingStage == "Offline Station")
+                {
+                    // Broadcast remove from CTWT Schedule
+                    string[] pNum = projectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        notificationService.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
+                    }
+                }                             
             }
             else
             {

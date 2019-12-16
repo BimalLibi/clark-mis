@@ -275,47 +275,47 @@ header h1 {
     }
 }
 
-#subschedule-picklist .table-detail {
+#ctwtschedule-picklist .table-detail {
     max-width: 768px;
     margin: 0 auto !important;
 }
-#subschedule-picklist .well {
+#ctwtschedule-picklist .well {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
 }
-    #subschedule-picklist .well span {
+    #ctwtschedule-picklist .well span {
         font-weight: 600;
         color: #fff;
         font-size:25px;
     }
-#subschedule-picklist .table2 thead tr th:first-child {
+#ctwtschedule-picklist .table2 thead tr th:first-child {
     border-radius: 5px 0 0 5px !important;
 }
-#subschedule-picklist .table2 thead tr th:last-child {
+#ctwtschedule-picklist .table2 thead tr th:last-child {
     border-radius: 0 5px 5px 0 !important;
 }
-#subschedule-picklist .subschedule-btn-wrapper {
+#ctwtschedule-picklist .ctwtschedule-btn-wrapper {
     margin: 100px 150px 10px;
 }
-#subschedule-picklist .sub-schedule-part, #subschedule-picklist  .sub-schedule-desc {
+#ctwtschedule-picklist .ctwt-schedule-part, #ctwtschedule-picklist  .ctwt-schedule-desc {
     width: auto !important;
 }
-#subschedule-picklist .table2 td {
+#ctwtschedule-picklist .table2 td {
     width: auto
 }
 @media(min-width:768px){
-    #subschedule-picklist .sub-schedule-process {
+    #ctwtschedule-picklist .ctwt-schedule-process {
         width: 100px !important;
     }
 }
 
-#subschedule-picklist .status-group {
+#ctwtschedule-picklist .status-group {
     padding-right: 0;
     justify-content: center;
     width: 100% !important;
 }
-#subschedule-picklist .tbl-content {
+#ctwtschedule-picklist .tbl-content {
     overflow: hidden;
 }
 /*for the responsive heading logo and time in large screen*/
@@ -374,7 +374,7 @@ header h1 {
     left: 50px;
 }
 
-.scan-btn, sub-btn {
+.scan-btn {
     display: inline-block;
     width: 196px;
     height: 46px;
@@ -4722,15 +4722,15 @@ div#enteredvalue_keyboard input,
 }
 
 /* new-schedule status css start */
-.sub-card>div, .list-sub-header {
+.ctwt-card>div, .list-ctwt-header {
     display: flex;
     flex-direction: row;
 }
-.sub-card>div span.status-group, .list-sub-header .status-head {
+.ctwt-card>div span.status-group, .list-ctwt-header .status-head {
     width: auto !important;
     margin-left: auto;
 }
-.list-sub-header .status-head span {
+.list-ctwt-header .status-head span {
     width: 35px;
 }
 .gradient-well {

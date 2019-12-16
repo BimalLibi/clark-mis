@@ -21,6 +21,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IStoredProcedureRepository _storedProcedureRepository;
         private readonly IUserManagementService _userManagementService;
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
+        private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
         private MessageNotification _notificationService;
 
         public ProcessSheetSubScheduleController(
@@ -28,7 +29,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IProjectSheetService projectSheetService,
             IStoredProcedureRepository storedProcedureRepository,
             IUserManagementService userManagementService,
-            IBlacklistPasscodeService blacklistPasscodeService
+            IBlacklistPasscodeService blacklistPasscodeService,
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
             )
         {
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
@@ -37,6 +39,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _notificationService = MessageNotification.Instance;
             _userManagementService = userManagementService;
             _blacklistPasscodeService = blacklistPasscodeService;
+            _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
         }
 
         // GET: SubSchedule
@@ -73,8 +76,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
                 if (result)
                 {
+                    // Broadcast to Sub Schedule Status
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
+
+                    // Broadcast to CTWT Status
+                    var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                    _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully synced." }, JsonRequestBehavior.AllowGet);
                 }
                 else
@@ -134,20 +142,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 string checkPickList = _processSheetSubSchedulesService.CheckPickListChangeStatus(pickListStatus);
                 if (checkPickList == "")
                 {
-                    bool isAllComplete;
+                    bool? isAllComplete;
                     var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
                     
-                    if (isAllComplete) // Broadcast to production status
+                    if (isAllComplete == true || isAllComplete == null) // Broadcast to production status
                     {
-                        List<Guid> _ids = new List<Guid>();
-                        _ids.Add(pickListStatus.ProjectSheetId);
-                        var data = _projectSheetService.GetGoalsByIds(_ids);
-                        var plannedSetGoals = data.plannedSetGoals;
-                        var plannedOfflineGoals = data.plannedOfflineGoals;
-                        var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                        _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+                        if (isAllComplete == true)
+                        {
+                            List<Guid> _ids = new List<Guid>();
+                            _ids.Add(pickListStatus.ProjectSheetId);
+                            var data = _projectSheetService.GetGoalsByIds(_ids);
+                            var plannedSetGoals = data.plannedSetGoals;
+                            var plannedOfflineGoals = data.plannedOfflineGoals;
+                            var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                            _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals); 
+                        }
+
+                        var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                        _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
                     }
 
                     return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
