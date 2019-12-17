@@ -271,43 +271,39 @@ namespace Service.Pattern.Service
 
         private ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePickList(Guid projectSheetId)
         {
-            var pickList = _projectSheetRepository.TableAsNoTracking
-                .GroupJoin(_ctwtSchedulePickListRepo.TableAsNoTracking, ps => ps.Id, sp => sp.ProjectSheetId, (ps, sp) => new { ps, sp })
-                .Where(y => y.ps.Id == projectSheetId)
-                .Select(x => new ProcessSheetCTWTSchedulePickListDTO
-                {
-                    ProjectSheet = new GetProjectSheetPickListDTO
-                    {
-                        Id = x.ps.Id,
-                        ProjectNumber = x.ps.ProjectNumber,
-                        SequenceNumber = x.ps.SequenceNumber,
-                        SerialNumber = x.ps.SerialNumber
-                    },
-                    PickList = x.sp.Select(pp => new CTWTSchedulePickListDTO
-                    {
-                        Id = pp.Id,
-                        Description = pp.Description,
-                        PartNumber = pp.PartNumber,
-                        ColorOption = pp.ColorOption
-                    }).ToList()
-                }).FirstOrDefault();
-
-            foreach (CTWTSchedulePickListDTO item in pickList.PickList)
-            {
-                var pickListStage = _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
-                    .Join(_ctwtScheduleStageRepo.TableAsNoTracking, pl => pl.CTWTScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
-                    .Where(x => x.pl.ProcessSheetCTWTSchedulePicklistId == item.Id && x.s.Caption.Trim().ToUpper() != AppConstants.CTWTStageSet)
-                    .Select(y => new CTWTSchedulePickListStagesDTO
-                    {
-                        Id = y.pl.Id,
-                        IsCompleted = y.pl.IsCompleted,
-                        OrderNumber = y.s.SequenceNumber,
-                        CTWTScheduleProcessingStageId = y.s.Id,
-                        CTWTScheduleProcessingStageName = y.s.Caption
-                    }).OrderBy(z => z.OrderNumber).ToList();
-
-                item.Stages = pickListStage;
-            }
+            var pickList = (from ps in _projectSheetRepository.TableAsNoTracking
+                            join spl in _ctwtSchedulePickListRepo.TableAsNoTracking on ps.Id equals spl.ProjectSheetId into plist
+                            from spl in plist
+                            where ps.Id == projectSheetId
+                            select new ProcessSheetCTWTSchedulePickListDTO
+                            {
+                                ProjectSheet = new GetProjectSheetPickListDTO
+                                {
+                                    Id = ps.Id,
+                                    ProjectNumber = ps.ProjectNumber,
+                                    SequenceNumber = ps.SequenceNumber,
+                                    SerialNumber = ps.SerialNumber
+                                },
+                                PickList = plist.Select(x => new CTWTSchedulePickListDTO
+                                {
+                                    Id = x.Id,
+                                    Description = x.Description,
+                                    PartNumber = x.PartNumber,
+                                    ColorOption = x.ColorOption,
+                                    Stages = (from pps in _ctwtSchedulePickListProcessingStageRepo.TableAsNoTracking
+                                              join sstage in _ctwtScheduleStageRepo.TableAsNoTracking on pps.CTWTScheduleProcessingStageId equals sstage.Id
+                                              where pps.ProcessSheetCTWTSchedulePicklistId == x.Id
+                                              orderby sstage.SequenceNumber
+                                              select new CTWTSchedulePickListStagesDTO
+                                              {
+                                                  Id = pps.Id,
+                                                  IsCompleted = pps.IsCompleted,
+                                                  OrderNumber = sstage.SequenceNumber,
+                                                  CTWTScheduleProcessingStageId = sstage.Id,
+                                                  CTWTScheduleProcessingStageName = sstage.Name
+                                              }).ToList()
+                                }).ToList()
+                            }).FirstOrDefault();
 
             return pickList;
         }

@@ -267,7 +267,7 @@ namespace Service.Pattern.Service
 
                 if (singleStageStatus.Count == 0 && pickListStatus.IsCompleted)
                 {
-                    UpdateSubScheduleProcessingStage(pickListStatus, userId);                   
+                    UpdateSubScheduleProcessingStage(pickListStatus, userId);
                 }
                 else
                 {
@@ -294,7 +294,7 @@ namespace Service.Pattern.Service
                 SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
                 SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
             };
-        }       
+        }
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)
         {
@@ -343,44 +343,40 @@ namespace Service.Pattern.Service
 
         private ProcessSheetSubSchedulePickListDTO GetSubSchedulePickList(Guid projectSheetId)
         {
-            var pickList = _projectSheetRepository.TableAsNoTracking
-                .GroupJoin(_subSchedulePickListRepo.TableAsNoTracking, ps => ps.Id, sp => sp.ProjectSheetId, (ps, sp) => new { ps, sp })
-                .Where(y => y.ps.Id == projectSheetId)
-                .Select(x => new ProcessSheetSubSchedulePickListDTO
-                {
-                    ProjectSheet = new GetProjectSheetPickListDTO
-                    {
-                        Id = x.ps.Id,
-                        ProjectNumber = x.ps.ProjectNumber,
-                        SequenceNumber = x.ps.SequenceNumber,
-                        SerialNumber = x.ps.SerialNumber
-                    },
-                    PickList = x.sp.Select(pp => new SubSchedulePickListDTO
-                    {
-                        Id = pp.Id,
-                        Description = pp.Description,
-                        PartNumber = pp.PartNumber,
-                        ColorOption = pp.ColorOption
-                    }).ToList()
-                }).FirstOrDefault();
-
-            foreach (SubSchedulePickListDTO item in pickList.PickList)
-            {
-                var pickListStage = _subSchedulePickListProcessingStageRepo.TableAsNoTracking
-                    .Join(_subScheduleStageRepo.TableAsNoTracking, pl => pl.SubScheduleProcessingStageId, s => s.Id, (pl, s) => new { pl, s })
-                    .Where(x => x.pl.ProcessSheetSubSchedulePicklistId == item.Id)
-                    .Select(y => new SubSchedulePickListStagesDTO
-                    {
-                        Id = y.pl.Id,
-                        IsCompleted = y.pl.IsCompleted,
-                        IsRequired = y.pl.IsRequired,
-                        OrderNumber = y.s.SequenceNumber,
-                        SubScheduleProcessingStageId = y.s.Id,
-                        SubScheduleProcessingStageName = y.s.Name
-                    }).OrderBy(z => z.OrderNumber).ToList();
-
-                item.Stages = pickListStage;
-            }
+            var pickList = (from ps in _projectSheetRepository.TableAsNoTracking
+                            join spl in _subSchedulePickListRepo.TableAsNoTracking on ps.Id equals spl.ProjectSheetId into plist
+                            from spl in plist
+                            where ps.Id == projectSheetId
+                            select new ProcessSheetSubSchedulePickListDTO
+                            {
+                                ProjectSheet = new GetProjectSheetPickListDTO
+                                {
+                                    Id = ps.Id,
+                                    ProjectNumber = ps.ProjectNumber,
+                                    SequenceNumber = ps.SequenceNumber,
+                                    SerialNumber = ps.SerialNumber
+                                },
+                                PickList = plist.Select(x => new SubSchedulePickListDTO
+                                {
+                                    Id = x.Id,
+                                    Description = x.Description,
+                                    PartNumber = x.PartNumber,
+                                    ColorOption = x.ColorOption,
+                                    Stages = (from pps in _subSchedulePickListProcessingStageRepo.TableAsNoTracking
+                                              join sstage in _subScheduleStageRepo.TableAsNoTracking on pps.SubScheduleProcessingStageId equals sstage.Id
+                                              where pps.ProcessSheetSubSchedulePicklistId == x.Id
+                                              orderby sstage.SequenceNumber
+                                              select new SubSchedulePickListStagesDTO
+                                              {
+                                                  Id = pps.Id,
+                                                  IsCompleted = pps.IsCompleted,
+                                                  IsRequired = pps.IsRequired,
+                                                  OrderNumber = sstage.SequenceNumber,
+                                                  SubScheduleProcessingStageId = sstage.Id,
+                                                  SubScheduleProcessingStageName = sstage.Name
+                                              }).ToList()
+                                }).ToList()
+                            }).FirstOrDefault();
 
             return pickList;
         }
