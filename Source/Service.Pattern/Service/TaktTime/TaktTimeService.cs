@@ -98,7 +98,7 @@ namespace Service.Pattern.Service
 
                     result.Output = true;
                     result.AdditionalMessage = "Create Mode";
-                    result.Message = "Takt Time Successfully Created.";
+                    result.Message = "Line Operation Control Successfully Created.";
                 }
 
                 return result;
@@ -176,7 +176,7 @@ namespace Service.Pattern.Service
                 if (!getData.Exists(x => x.Id == entity.HVLineTaktTimeId) || !getData.Exists(x => x.Id == entity.LVLineTaktTimeId))
                 {
                     res.Output = false;
-                    res.Message = "Duplicate TaktTime";
+                    res.Message = "Duplicate Line Operation Control";
                     return res;
                 }
             }
@@ -245,7 +245,7 @@ namespace Service.Pattern.Service
                     this._unitOfWork.Commit();
                     result.Output = true;
                     result.AdditionalMessage = "Edit Mode";
-                    result.Message = "Takt Time Successfully Updated.";
+                    result.Message = "Line Operation Control Successfully Updated.";
                 }
 
                 return result;
@@ -275,13 +275,13 @@ namespace Service.Pattern.Service
                     this._taktTimeRepository.Delete(lvTaktTimeid);
                 }
                 ok.Output = _unitOfWork.Commit();
-                ok.Message = "Takt Time deleted successfully.";
+                ok.Message = "Line Operation Control deleted successfully.";
                 return ok;
             }
             catch (DbUpdateException ex)
             {
                 ok.Output = false;
-                ok.Message = "Cannot delete this Takt Time because of dependencies.";
+                ok.Message = "Cannot delete this Line Operation Control because of dependencies.";
                 return ok;
             }
             catch (Exception ex)
