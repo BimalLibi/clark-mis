@@ -502,11 +502,13 @@
 
     $(function () {
         loadAllGoals().then(function () {
-            offlineGoalsApp = createVueInstance("#app");            
-            setInterval(function () {
-                var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
-                window.location = "/psb?line=" + line;
-            }, 15000);
+            offlineGoalsApp = createVueInstance("#app"); 
+            if ($('#PauseRefresh').val() != "1") {
+                setInterval(function () {
+                    var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
+                    window.location = "/psb?line=" + line + "&pauseRefresh=0";
+                }, 15000);
+            }
         });
     });
 }());

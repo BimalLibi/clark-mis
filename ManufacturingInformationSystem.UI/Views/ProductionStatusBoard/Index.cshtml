@@ -1,6 +1,7 @@
 ﻿@{
     ViewBag.Title = "Production Status Board";
     var line = (string)ViewBag.Line;
+    var pauseRefresh = (int)ViewBag.PauseRefresh;
 }
 <!DOCTYPE html>
 <html>
@@ -69,6 +70,7 @@
     {
        
         @Html.Hidden("Line", line)
+        @Html.Hidden("PauseRefresh", pauseRefresh)
         <div id="app">
             <div class="row bg-white">
                 <div class="col-md-6">
@@ -293,7 +295,7 @@
                         <div class="total-ongoing-status">
                             <table class="line-table">
                                 <tr>
-                                    <td><span class="project-status">Mth Target</span></td>
+                                    <td><span class="project-status">Target</span></td>
                                     <td class="project-white">
                                         @if (line == "hvline")
                                         {
@@ -385,11 +387,11 @@
                                             <td class="project-white">
                                                 @if (line == "hvline")
                                                 {
-                                                    <span v-cloak>{{ lineStop.hvline.dailyGoal }} min</span>
+                                                    <span v-cloak>&lt; {{ lineStop.hvline.dailyGoal }} min</span>
                                                 }
                                                 else if (line == "lvline")
                                                 {
-                                                    <span v-cloak>{{ lineStop.lvline.dailyGoal }} min</span>
+                                                    <span v-cloak>&lt; {{ lineStop.lvline.dailyGoal }} min</span>
                                                 }
                                             </td>
                                         </tr>
