@@ -25,7 +25,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [Route("PSB")]
         [Route("ProductionStatusBoard")]
         [Route("ProductionStatusBoard/index")]
-        public ActionResult Index(string line)
+        public ActionResult Index(string line, int pauseRefresh)
         {
             if (line != "hvline" && line != "lvline")
             {
@@ -35,6 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             else
             {
                 ViewBag.Line = line;
+                ViewBag.PauseRefresh = pauseRefresh;
                 ViewBag.TodayDate = DateTime.Today.ToString("MMM dd");
                 return View();
             }
