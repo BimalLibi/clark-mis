@@ -45,9 +45,7 @@
 </head>
 <body>
     <header class="clearfix">
-        <div><img class="logo" src="/Content/img/clark-100-years.png"></div>
-        <div class="text-center">
-            <h2>Line Operation Control</h2>
+        <div>
             @if (line == "hvline")
             {
                 <h3>HV LINE</h3>
@@ -55,7 +53,11 @@
             else
             {
                 <h3>LV LINE</h3>
-            }
+            }@*<img class="logo" src="/Content/img/clark-100-years.png">*@
+        </div>
+        <div class="text-center">
+            <h2>Line Operation Control</h2>
+        
         </div>
         
         <div id="planned-set-goals-clock" class="right-content text-right"><span><span class="date">@ViewBag.TodayDate</span></span></div>
