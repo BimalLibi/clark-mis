@@ -98,21 +98,7 @@ window.app.processSheetSubSchedule = (function ($) {
         $(targetElement).find('#projectSheetData').html($(this).children().find('span.project').html().trim());
         fnGetSubSchedulePicklist();
     }
-    var fnPrintProcessSubScheduleDetail = function (e) {
-        e.preventDefault();
-        if (projectSheetId == 'undefined' || !projectSheetId) {
-            return;
-        }
-
-        $('#subschedule-picklist').removeClass("open");
-        $('#subschedule-picklist').addClass("close");
-
-        overlay = document.querySelector('#passcode-overlay');
-        toggleOverlay();
-        forPrint = true;
-        $('#passcode').val('');
-    }
-
+   
     var fnValidatePassCodeForPrint = function (passcodeArg) {
         var passcodeValue = passcodeArg;
         if (passcodeValue === "") {
