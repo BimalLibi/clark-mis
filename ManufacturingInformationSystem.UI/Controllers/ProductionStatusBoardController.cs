@@ -25,7 +25,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [Route("PSB")]
         [Route("ProductionStatusBoard")]
         [Route("ProductionStatusBoard/index")]
-        public ActionResult Index(string line, int pauseRefresh)
+        public ActionResult Index(string line, int pauseRefresh = 0)
         {
             if (line != "hvline" && line != "lvline")
             {

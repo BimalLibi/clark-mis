@@ -48,7 +48,7 @@ window.app.TaktTimeManagement = (function ($) {
                 var hv_id = $(this).attr("data-Id");
                 var lv_id = $(this).attr("data-lvId");
                 var param = { hvTaktTimeid: hv_id, lvTaktTimeid: lv_id };
-                var message = '<p>Are you sure you want to delete this Takt Time?</p>';
+                var message = '<p>Are you sure you want to delete this Line Operation Control?</p>';
                 warningBox(message, param, 'DELETE-TAKT-TIME');
             });
 
@@ -237,7 +237,7 @@ window.app.TaktTimeManagement = (function ($) {
             var hv_id = $(this).attr("data-Id");
             var lv_id = $(this).attr("data-lvId");
             var param = { hvTaktTimeid: hv_id, lvTaktTimeid: lv_id };
-            var message = '<p>Are you sure you want to delete this Takt Time?</p>';
+            var message = '<p>Are you sure you want to delete this Line Operation Control?</p>';
             warningBox(message, param);
         },
         fnDelete = function (param) {

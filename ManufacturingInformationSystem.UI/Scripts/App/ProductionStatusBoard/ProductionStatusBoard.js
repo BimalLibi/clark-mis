@@ -506,7 +506,7 @@
             if ($('#PauseRefresh').val() != "1") {
                 setInterval(function () {
                     var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
-                    window.location = "/psb?line=" + line + "&pauseRefresh=0";
+                    window.location = "/psb?line=" + line;
                 }, 15000);
             }
         });
