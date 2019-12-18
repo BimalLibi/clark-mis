@@ -106,7 +106,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
                     fnProcessCTWTScheduleDetail(that);
                 }
                 else {
-                    var message = "OP stage should be complete in order to view CTWT project details." +
+                    var message = "OP stage must be complete in order to view CTWT project details." +
                         "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
