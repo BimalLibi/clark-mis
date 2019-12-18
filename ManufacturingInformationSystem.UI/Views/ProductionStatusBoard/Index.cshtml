@@ -62,8 +62,16 @@
         </div>
 
         <div id="planned-set-goals-clock" class="right-content text-right"><span><span class="date">@ViewBag.TodayDate</span></span></div>
+        <div class="btn-back-production-status-board hidden">
+            <a class="planned-buttons grad1" href="/EngineerProcessSheetSnapshot?pagename=scan">
+                <span class="grad2">
+                    <span class="arrow"></span>
+                </span>
+                <span>Back</span>
+            </a>
+        </div>
     </header>
-    @Html.ActionLink("Back", "index", "eps", new { pagename = "scan"}, htmlAttributes: new { @class = "btn btn-primary hidden", @id = "backButton"})
+
     @{
         ViewBag.Title = "Index";
         Layout = null;

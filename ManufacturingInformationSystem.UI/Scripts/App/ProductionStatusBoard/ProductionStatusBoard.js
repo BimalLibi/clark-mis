@@ -502,7 +502,7 @@
 
     $(function () {
         if ($('#ShowBack').val() == "1") {
-            $('#backButton').removeClass("hidden");
+            $('.btn-back-production-status-board').removeClass("hidden");
         }
         loadAllGoals().then(function () {
             offlineGoalsApp = createVueInstance("#app"); 
