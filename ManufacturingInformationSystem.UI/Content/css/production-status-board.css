@@ -76,6 +76,7 @@ div#planned-set-goals-clock {
     }
     .totals::after {
         right: -2.2vh;
+        background-color: transparent;
     }
 .total-title {
     font-size: 5.5vh;
