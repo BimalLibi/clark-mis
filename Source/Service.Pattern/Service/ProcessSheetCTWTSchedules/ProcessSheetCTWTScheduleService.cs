@@ -199,9 +199,12 @@ namespace Service.Pattern.Service
                 };
                 _ctwtScheduleProcessingStageRepo.Insert(_ctwtProcessingStage);
             }
-            else if (isDelete)
+            else
             {
-                _ctwtScheduleProcessingStageRepo.Delete(ctwtProcessingStage);
+                if (ctwtProcessingStage != null && isDelete)
+                {
+                    _ctwtScheduleProcessingStageRepo.Delete(ctwtProcessingStage);
+                }
             }
         }
 
