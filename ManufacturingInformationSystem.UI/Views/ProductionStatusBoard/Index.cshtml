@@ -2,6 +2,7 @@
     ViewBag.Title = "Production Status Board";
     var line = (string)ViewBag.Line;
     var pauseRefresh = (int)ViewBag.PauseRefresh;
+    var showBack = (int)ViewBag.ShowBack;
 }
 <!DOCTYPE html>
 <html>
@@ -57,10 +58,18 @@
         </div>
         <div class="text-center">
             <h2>Line Operation Control</h2>
-        
+
         </div>
-        
+
         <div id="planned-set-goals-clock" class="right-content text-right"><span><span class="date">@ViewBag.TodayDate</span></span></div>
+        <div class="btn-back-production-status-board hidden">
+            <a class="planned-buttons grad1" href="/EngineerProcessSheetSnapshot?pagename=scan">
+                <span class="grad2">
+                    <span class="arrow"></span>
+                </span>
+                <span>Back</span>
+            </a>
+        </div>
     </header>
 
     @{
@@ -70,15 +79,16 @@
 
     @if (ViewBag.Message == null)
     {
-       
+
         @Html.Hidden("Line", line)
         @Html.Hidden("PauseRefresh", pauseRefresh)
+        @Html.Hidden("ShowBack", showBack)
         <div id="app">
             <div class="row bg-white">
                 <div class="col-md-6">
 
                     <div class="totals">
-                       
+
                         <div class="total-ongoing-status">
                             <table class="line-table">
                                 <thead>
@@ -139,62 +149,62 @@
                                 </tr>
                             </table>
                             @*<div class="project-status-wrapper">
-                                <span class="project-status">Goals</span>
-                                <div class="counts total-count">
-                                    @if (line == "hvline")
-                                    {
-                                        <span v-cloak>{{achievedGoals.hvline.total}} </span>
-                                    }
-                                    else if (line == "lvline")
-                                    {
-                                        <span v-cloak>{{achievedGoals.lvline.total}} </span>
-                                    }
-                                </div>
-                            </div>*@
+                                    <span class="project-status">Goals</span>
+                                    <div class="counts total-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.hvline.total}} </span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.lvline.total}} </span>
+                                        }
+                                    </div>
+                                </div>*@
                             @*<div class="project-status-wrapper">
-                                <span class="project-status goals">Run Rate</span>
-                                <div class="counts total-complete-count">
-                                    @if (line == "hvline")
-                                    {
-                                        <span v-cloak>{{achievedGoals.hvline.runrate}}</span>
-                                    }
-                                    else if (line == "lvline")
-                                    {
-                                        <span v-cloak>{{achievedGoals.lvline.runrate}}</span>
-                                    }
-                                </div>
-                            </div>*@
+                                    <span class="project-status goals">Run Rate</span>
+                                    <div class="counts total-complete-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.hvline.runrate}}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{achievedGoals.lvline.runrate}}</span>
+                                        }
+                                    </div>
+                                </div>*@
                             @*<div class="project-status-wrapper">
-                                <span class="project-status goals">Actual</span>
-                                <div class="counts variance-behind">
-                                    @if (line == "hvline")
-                                    {
-                                        <div v-if="hvlineVariance<100">
-                                            <span v-cloak>{{achievedGoals.hvline.actual}}</span>
-                                        </div>
-                                        <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100">
-                                            <span v-cloak>{{achievedGoals.hvline.actual}}</span>
-                                        </div>
-                                    }
-                                    else if (line == "lvline")
-                                    {
-                                        <div v-if="lvlineVariance<100">
-                                            <span v-cloak>{{achievedGoals.lvline.actual}}</span>
-                                        </div>
-                                        <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100">
-                                            <span v-cloak>{{achievedGoals.lvline.actual}}</span>
-                                        </div>
-                                
-                                    }
-                                </div> <!---->
-                            </div>*@
+                                    <span class="project-status goals">Actual</span>
+                                    <div class="counts variance-behind">
+                                        @if (line == "hvline")
+                                        {
+                                            <div v-if="hvlineVariance<100">
+                                                <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                            </div>
+                                            <div v-if="isNaN(hvlineVariance) || hvlineVariance>=100">
+                                                <span v-cloak>{{achievedGoals.hvline.actual}}</span>
+                                            </div>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <div v-if="lvlineVariance<100">
+                                                <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                            </div>
+                                            <div v-if="isNaN(lvlineVariance) || lvlineVariance>=100">
+                                                <span v-cloak>{{achievedGoals.lvline.actual}}</span>
+                                            </div>
+
+                                        }
+                                    </div> <!---->
+                                </div>*@
                         </div>
                     </div>
 
                 </div>
                 <div class="col-md-6">
                     <div class="totals">
-                       
+
                         <div class="total-ongoing-status">
                             <table class="line-table">
                                 <thead>
@@ -246,49 +256,49 @@
                                 </tbody>
                             </table>
                             @*<div class="project-status-wrapper">
-            <span class="project-status">Goals</span>
-            <div class="counts total-count">
-                @if (line == "hvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.hvline.offGoal }}</span>
-                }
-                else if (line == "lvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.lvline.offGoal }}</span>
-                }
-            </div>
-        </div>
-        <div class="project-status-wrapper">
-            <span class="project-status goals">Run Rate</span>
-            <div class="counts total-complete-count">
-                @if (line == "hvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.hvline.runRate }}</span>
-                }
-                else if (line == "lvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.lvline.runRate }}</span>
-                }
-            </div>
-        </div>
-        <div class="project-status-wrapper">
-            <span class="project-status goals">MTD Actual</span>
-            <div class="counts variance-behind">
-                @if (line == "hvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.hvline.MTDActual }}</span>
-                }
-                else if (line == "lvline")
-                {
-                    <span v-cloak>{{ thisMonthAchievedGoals.lvline.MTDActual }}</span>
-                }
-            </div> <!---->
-        </div>*@
+                                    <span class="project-status">Goals</span>
+                                    <div class="counts total-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.hvline.offGoal }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.lvline.offGoal }}</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">Run Rate</span>
+                                    <div class="counts total-complete-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.hvline.runRate }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.lvline.runRate }}</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">MTD Actual</span>
+                                    <div class="counts variance-behind">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.hvline.MTDActual }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ thisMonthAchievedGoals.lvline.MTDActual }}</span>
+                                        }
+                                    </div> <!---->
+                                </div>*@
                         </div>
                     </div>
 
                 </div>
-            <br />
+                <br />
 
 
                 <div class="col-md-6">
@@ -337,166 +347,166 @@
                                 </tr>
                             </table>
                             @* <div class="project-status-wrapper">
-                <span class="project-status">Mth Target</span>
-                <div class="counts total-count">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ taktTime.hvline.mthTarget }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ taktTime.lvline.mthTarget }}</span>
-                    }
-                </div>
-            </div>
-            <div class="project-status-wrapper">
-                <span class="project-status goals">Yesterday</span>
-                <div class="counts total-complete-count">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ taktTime.hvline.yesterday }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ taktTime.lvline.yesterday }}</span>
-                    }
-                </div>
-            </div>
-            <div class="project-status-wrapper">
-                <span class="project-status goals">Ave MTD</span>
-                <div class="counts variance-behind">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ taktTime.hvline.averageMtd }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ taktTime.lvline.averageMtd }}</span>
-                    }
-                </div> <!---->
-            </div> *@
-                        </div>
-                    </div>
-
-                        </div>
-                        <div class="col-md-6">
-                            <div class="totals">
-                                <span class="total-title c-orange">Line Stop</span>
-                                <div class="total-ongoing-status">
-                                    <table class="line-table">
-                                        <tr>
-                                            <td><span class="project-status">Daily Goal</span></td>
-                                            <td class="project-white">
-                                                @if (line == "hvline")
-                                                {
-                                                    <span v-cloak>&lt; {{ lineStop.hvline.dailyGoal }} min</span>
-                                                }
-                                                else if (line == "lvline")
-                                                {
-                                                    <span v-cloak>&lt; {{ lineStop.lvline.dailyGoal }} min</span>
-                                                }
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="project-status">Yesterday</span></td>
-                                            <td class="project-white">
-                                                @if (line == "hvline")
-                                                {
-                                                    <span v-cloak>{{ lineStop.hvline.yesterday }} min</span>
-                                                }
-                                                else if (line == "lvline")
-                                                {
-                                                    <span v-cloak>{{ lineStop.lvline.yesterday }} min</span>
-                                                }
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td><span class="project-status">Ave Mtd</span></td>
-                                            <td class="project-white">
-                                                @if (line == "hvline")
-                                                {
-                                                    <span v-cloak>{{ lineStop.hvline.aveMTD }} min</span>
-                                                }
-                                                else if (line == "lvline")
-                                                {
-                                                    <span v-cloak>{{ lineStop.lvline.aveMTD }} min</span>
-                                                }
-                                            </td>
-                                        </tr>
-                                    </table>
-                                    @* <div class="project-status-wrapper">
-                                       <span class="project-status">Daily Goal</span>
-                <div class="counts total-count">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ lineStop.hvline.dailyGoal }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ lineStop.lvline.dailyGoal }}</span>
-                    }
-                </div>
-            </div>
-            <div class="project-status-wrapper">
-                <span class="project-status goals">Yesterday</span>
-                <div class="counts total-complete-count">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ lineStop.hvline.yesterday }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ lineStop.lvline.yesterday }}</span>
-                    }
-                </div>
-            </div>
-            <div class="project-status-wrapper">
-                <span class="project-status goals">Ave MTD</span>
-                <div class="counts variance-behind">
-                    @if (line == "hvline")
-                    {
-                        <span v-cloak>{{ lineStop.hvline.aveMTD }}</span>
-                    }
-                    else if (line == "lvline")
-                    {
-                        <span v-cloak>{{ lineStop.lvline.aveMTD }}</span>
-                    }
-                </div> <!---->
-            </div>*@
+                                    <span class="project-status">Mth Target</span>
+                                    <div class="counts total-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.mthTarget }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.mthTarget }}</span>
+                                        }
+                                    </div>
                                 </div>
-                            </div>
-
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">Yesterday</span>
+                                    <div class="counts total-complete-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.yesterday }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.yesterday }}</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">Ave MTD</span>
+                                    <div class="counts variance-behind">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.hvline.averageMtd }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ taktTime.lvline.averageMtd }}</span>
+                                        }
+                                    </div> <!---->
+                                </div> *@
                         </div>
                     </div>
+
                 </div>
-                <script src="~/Scripts/vue.min.js"></script>
-                <script src="https://unpkg.com/vue-router"></script>
-                <script src="~/Scripts/jquery-1.10.2.min.js"></script>
-                <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
-                <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
-                <script type="text/javascript" src="~/admin-asset/js/plugins/bootstrap/bootstrap.min.js"></script>
-                <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
-                <script src="~/signalr/hubs"></script>
-                <scripts src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></scripts>
-                <script src="~/Scripts/moment.min.js"></script>
-                <script src="~/Scripts/velocity.min.js"></script>
-                <script src="~/Scripts/velocity.ui.js"></script>
-                <script src="~/Scripts/tween.js"></script>
-                <script src="~/Scripts/sweetalert.js"></script>
-                <script>
+                <div class="col-md-6">
+                    <div class="totals">
+                        <span class="total-title c-orange">Line Stop</span>
+                        <div class="total-ongoing-status">
+                            <table class="line-table">
+                                <tr>
+                                    <td><span class="project-status">Daily Goal</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>&lt; {{ lineStop.hvline.dailyGoal }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>&lt; {{ lineStop.lvline.dailyGoal }} min</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="project-status">Yesterday</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.hvline.yesterday }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.lvline.yesterday }} min</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="project-status">Ave Mtd</span></td>
+                                    <td class="project-white">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.hvline.aveMTD }} min</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.lvline.aveMTD }} min</span>
+                                        }
+                                    </td>
+                                </tr>
+                            </table>
+                            @* <div class="project-status-wrapper">
+                                                           <span class="project-status">Daily Goal</span>
+                                    <div class="counts total-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.hvline.dailyGoal }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.lvline.dailyGoal }}</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">Yesterday</span>
+                                    <div class="counts total-complete-count">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.hvline.yesterday }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.lvline.yesterday }}</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="project-status-wrapper">
+                                    <span class="project-status goals">Ave MTD</span>
+                                    <div class="counts variance-behind">
+                                        @if (line == "hvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.hvline.aveMTD }}</span>
+                                        }
+                                        else if (line == "lvline")
+                                        {
+                                            <span v-cloak>{{ lineStop.lvline.aveMTD }}</span>
+                                        }
+                                    </div> <!---->
+                                </div>*@
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <script src="~/Scripts/vue.min.js"></script>
+        <script src="https://unpkg.com/vue-router"></script>
+        <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/jquery/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="~/admin-asset/js/plugins/bootstrap/bootstrap.min.js"></script>
+        <script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
+        <script src="~/signalr/hubs"></script>
+        <scripts src="~/Scripts/jQuery-slimScroll-master/jquery.slimscroll.js"></scripts>
+        <script src="~/Scripts/moment.min.js"></script>
+        <script src="~/Scripts/velocity.min.js"></script>
+        <script src="~/Scripts/velocity.ui.js"></script>
+        <script src="~/Scripts/tween.js"></script>
+        <script src="~/Scripts/sweetalert.js"></script>
+        <script>
                     var machineName = '';//'@string.Join(",",Dns.GetHostEntry(Dns.GetHostName()).AddressList.Where(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork))';
                     $.getJSON("http://jsonip.com/?callback=?", function (data) {
 
                     }).then(function (resp) {
                         machineName = resp.ip;
                     });
-                </script>
-                <script src="~/Scripts/App/Common/array.js"></script>
-                <script src="~/Scripts/App/ProductionStatusBoard/ProductionStatusBoard.js"></script>
-            }
-            else
-            {
-                <h3>Invalid Request.</h3>
-            }
-        </body>
+        </script>
+        <script src="~/Scripts/App/Common/array.js"></script>
+        <script src="~/Scripts/App/ProductionStatusBoard/ProductionStatusBoard.js"></script>
+    }
+    else
+    {
+        <h3>Invalid Request.</h3>
+    }
+</body>
         </html>
