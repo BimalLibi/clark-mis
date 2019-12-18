@@ -501,6 +501,9 @@
     }
 
     $(function () {
+        if ($('#ShowBack').val() == "1") {
+            $('.btn-back-production-status-board').removeClass("hidden");
+        }
         loadAllGoals().then(function () {
             offlineGoalsApp = createVueInstance("#app"); 
             if ($('#PauseRefresh').val() != "1") {
