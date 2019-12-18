@@ -737,9 +737,7 @@ header h1 {
     font-weight: 600;
 }
 
-.seq-head {
-    margin: 0 20px 0 0;
-}
+
 
 .status-head {
     width: 45%;
@@ -753,7 +751,6 @@ header h1 {
     .status-head span {
         width: calc(100% / 5);
         display: inline-block;
-        margin: 0 2% 0 0;
         text-align: center;
     }
 
@@ -797,7 +794,7 @@ header h1 {
 
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
 .hero-section {
-    max-width: 1170px;
+    max-width: 830px;
     margin: 0 auto;
 }
 .hero-section.big {
@@ -815,7 +812,7 @@ header h1 {
 
 @media (min-width: 1366px) {
     .listing-wrapper {
-        width: 40.33%;
+        width: 100%;
         margin: 0 auto 0;
     }
 }
@@ -870,8 +867,8 @@ header h1 {
             width: 70%;
         }
 
-span.status-group span {
-    height: 28px;
+.status-group span {
+    height: 28px !important;
     width: 35px;
 }
 .slimScrollBarY {
@@ -2187,7 +2184,7 @@ figure.division1 {
 }
 
 .status-group span {
-    width: 20%;
+    /*width: 20%;*/
     height: 23px;
     /* margin: 0 5% 0 0; */
     margin: 0 2% 0 0;
@@ -2287,7 +2284,7 @@ figure.division1 {
         /* width: 15%;
         margin: 0 8% 0 2%;
         padding: 6% 0; */
-        width: calc(100% / 6);
+        /*width: calc(100% / 6);*/
         margin: -2% 2% 0 1%;
         border: 3px solid rgb(178, 178, 178);
         border-radius: 5px;
@@ -4726,7 +4723,8 @@ div#enteredvalue_keyboard input,
     display: flex;
     flex-direction: row;
 }
-.ctwt-card>div span.status-group, .list-ctwt-header .status-head {
+/*.ctwt-card>div .status-group,*/ 
+.list-ctwt-header .status-head {
     width: auto !important;
     margin-left: auto;
 }
@@ -4778,4 +4776,37 @@ div#enteredvalue_keyboard input,
 #ChangePickListPopUp .modal-footer button {
     padding: 15px;
 }
+
+.status-group > span {
+    text-align: center;
+}
+.ul-list .status-group {
+    display: flex !important;
+    justify-content: space-between;
+    width: 20% !important;
+}
+ul.lists.ul-list li > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+span.status-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.list-header.status-header .status-head {
+    width: 20%;
+}
+    .list-header.status-header .status-head span {
+        width: 35px;
+    }
 /* new-schedule status css start */

@@ -165,7 +165,7 @@ body {
 header {
     width: 100%;
     position: relative;
-    padding: 50px 10px 60px;
+    padding: 0px 10px 60px;
     background-color: rgba(0, 0, 0, 0.1);
     text-align: center;
 }
@@ -312,13 +312,12 @@ header h1 {
 .header-btn-wrapper {
     position: absolute;
     top: 0;
-    left: 50%;
+    left: 0;
     /* transform: translateX(-50%); */
-    transform: scale(0.75) translateX(-50%);
+    transform: scale(0.75);
     transform-origin: top;
     z-index: 100;
-    /* width: 100%; */
-    width: auto;
+    width: 100%;
     text-align: center;
 }
 
@@ -349,7 +348,7 @@ header h1 {
 }
 
 .flat-border .main-btn {
-    width: 186px;
+    width: 166px;
     padding: 15px 45px 15px 25px;
     border-radius: 0 0 0 30px;
     height: 46px;
@@ -357,12 +356,12 @@ header h1 {
 }
 
 .flat-border .main-btn-img {
-    left: 50px;
+    left: 35px;
 }
 
 .scan-btn, .sub-btn {
     display: inline-block;
-    width: 196px;
+    width: 166px;
     height: 46px;
     padding: 15px 25px 10px 25px;
     margin: 0 -4px 0 15px;
@@ -382,7 +381,7 @@ header h1 {
 
 .andon-btn {
     display: inline-block;
-    width: 196px;
+    width: 166px;
     height: 46px;
     padding: 15px 25px 10px 25px;
     margin: 0 0 0 15px;
@@ -412,7 +411,7 @@ header h1 {
     .icon-bulb:before {
         content: "";
         position: absolute;
-        left: 0;
+        left: -15px;
         top: 0;
         height: 100%;
         width: 100%;
@@ -559,7 +558,7 @@ header h1 {
     }
 
     .logo {
-        width: 120px;
+        width: 80px;
     }
 
     header h1 {
@@ -4083,6 +4082,7 @@ button.swal2-cancel {
 
     .header-btn-wrapper {
         transform: scale(0.85) translateX(-50%);
+        left: 42%;
     }
 
     .planned-offline-btn-wrapper {

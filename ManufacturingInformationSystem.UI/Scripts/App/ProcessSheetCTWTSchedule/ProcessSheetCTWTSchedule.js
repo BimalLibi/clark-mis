@@ -159,7 +159,7 @@
     Vue.component('project-stages', {
         props: ['projectstages'],
         template:
-            '<span class="status-group"><span v-for="stage in stages" v-bind:class="stage.Color"></span></span>',
+            '<div class="status-group"><span v-for="stage in stages" v-bind:class="stage.Color"></span></div>',
         computed: {
             stages: function () {
                 return this.projectstages.sortBy('OrderNumber', 1, parseInt);

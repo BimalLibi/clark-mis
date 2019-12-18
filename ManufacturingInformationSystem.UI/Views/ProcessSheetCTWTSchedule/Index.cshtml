@@ -182,7 +182,7 @@
                     <h2 class="list-title">High Volume Line</h2>
                 </div>
             </div>
-            <div class="list-header">
+            <div class="list-header status-header">
                 <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                 <span class="status-head">
                     <span>OP</span>
@@ -191,7 +191,7 @@
                 </span>
             </div>
             <div class="list-container">
-                <ul class="lists flip-animate">
+                <ul class="lists ul-list flip-animate">
                     <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card ctwt-card">
                         <project-item v-bind:projectitem="item"></project-item>
                     </li>
