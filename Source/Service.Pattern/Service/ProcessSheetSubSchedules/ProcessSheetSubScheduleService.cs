@@ -345,7 +345,7 @@ namespace Service.Pattern.Service
         {
             var pickList = (from ps in _projectSheetRepository.TableAsNoTracking
                             join spl in _subSchedulePickListRepo.TableAsNoTracking on ps.Id equals spl.ProjectSheetId into plist
-                            from spl in plist
+                            from spl in plist.DefaultIfEmpty()
                             where ps.Id == projectSheetId
                             select new ProcessSheetSubSchedulePickListDTO
                             {
