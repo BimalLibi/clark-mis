@@ -4785,22 +4785,22 @@ div#enteredvalue_keyboard input,
     width: 20% !important;
 }
 ul.lists.ul-list li > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+    display: block;
 }
-
 
 .list-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: block;
 }
+    .list-header.status-header span.seq-head {
+        margin-right: 6%;
+    }
 span.status-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+ul.lists.ul-list > li > div span.sequence-number {
+    margin-right: 6%;
 }
 .list-header.status-header .status-head {
     width: 20%;
