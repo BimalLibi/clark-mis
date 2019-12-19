@@ -509,7 +509,8 @@
             if ($('#PauseRefresh').val() != "1") {
                 setInterval(function () {
                     var line = ($('#Line').val() == "hvline") ? "lvline" : "hvline";
-                    window.location = "/psb?line=" + line;
+                    var showBack = ($('#ShowBack').val() == "1") ? "&showBack=1" : "";
+                    window.location = "/psb?line=" + line + showBack;
                 }, 15000);
             }
         });
