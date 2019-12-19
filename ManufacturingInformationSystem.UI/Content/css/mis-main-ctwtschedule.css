@@ -890,7 +890,6 @@ header h1 {
     width: 34px;
     display: inline-block;
     color: #0b87bf;
-    text-align: center;
 }
 
 @media (min-width: 1200px) and (max-width: 1365px) {
@@ -2302,7 +2301,7 @@ figure.division1 {
 @media (min-width: 1200px) {
     .status-group span {
      
-        margin: 0 2% 0 1%;
+        margin: -2.2% 2% 0 1%;
     }
 }
 
@@ -4792,7 +4791,7 @@ ul.lists.ul-list li > div {
     display: block;
 }
     .list-header.status-header span.seq-head {
-        margin-right: 6%;
+        margin-right: 5.2%;
     }
 span.status-head {
     display: flex;
