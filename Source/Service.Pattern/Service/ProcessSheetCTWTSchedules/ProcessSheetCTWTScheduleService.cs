@@ -305,7 +305,7 @@ namespace Service.Pattern.Service
                                                   CTWTScheduleProcessingStageId = sstage.Id,
                                                   CTWTScheduleProcessingStageName = sstage.Name
                                               }).ToList()
-                                }).ToList()
+                                }).OrderBy(z => z.PartNumber).ToList()
                             }).FirstOrDefault();
 
             return pickList;

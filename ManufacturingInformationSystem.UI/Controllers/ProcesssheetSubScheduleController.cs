@@ -200,10 +200,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             }
 
-            if (user == null || user.Id == Guid.Empty || !modules.Contains("PrintPickList"))
+            if (user == null || user.Id == Guid.Empty )
             {
                 return Json(new { success = false, message = "Invalid Passcode!!!" }, JsonRequestBehavior.AllowGet);
             }
+
             passCode = passCode.Trim();
             var intPassCode = Int32.Parse(passCode);
             var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).Any();
@@ -211,6 +212,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 return Json(new { success = false, message = "Invalid Passcode!!" }, JsonRequestBehavior.AllowGet);
             }
+
+            if (!modules.Contains("PrintPickList"))
+            {
+                return Json(new { success = false, message = "You are not authorized to access this feature." }, JsonRequestBehavior.AllowGet);
+            }
+
             return Json(new
             {
                 success = true,

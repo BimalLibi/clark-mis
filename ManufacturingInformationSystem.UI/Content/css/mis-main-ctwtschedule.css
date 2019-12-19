@@ -3613,7 +3613,6 @@ textarea.form-styled,
 }
 
 .swal2-modal {
-    width: 300px !important;
     padding: 40px 20px !important;
 }
 
@@ -4809,4 +4808,8 @@ span.status-head {
     .list-header.status-header .status-head span {
         width: 35px;
     }
+
+.picklist-label-style {
+    color: #a6d41a !important;
+}
 /* new-schedule status css start */

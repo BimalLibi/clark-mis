@@ -3,71 +3,83 @@
     Layout = null;
     int totalCount = Model.Count;
 }
-<style>
-    table {
-        margin-bottom: unset;
-    }
-    td {
-        font-weight: bold;
-        font-size: 35px;
-        padding-left: 50px;
-        padding-right: 50px;
-        padding-top: 45px;
-        padding-bottom: 45px;
-        margin-left: 50px;
-        margin-right: 50px;
-        margin-top: 45px;
-        margin-bottom: 45px;
-        /*border: 1px solid black;*/
-    }
 
-    th {
-        font-size: 55px;
-        text-align: center;
-        padding-bottom: 60px;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WIP Traveler</title>
+    <link rel="shortcut icon" href="~/content/img/favicon.ico">
+    <style>
+        table {
+            margin-bottom: unset;
+        }
+
+        td {
+            font-weight: bold;
+            font-size: 35px;
+            padding-left: 50px;
+            padding-right: 50px;
+            padding-top: 45px;
+            padding-bottom: 45px;
+            margin-left: 50px;
+            margin-right: 50px;
+            margin-top: 45px;
+            margin-bottom: 45px;
+            /*border: 1px solid black;*/
+        }
+
+        th {
+            font-size: 55px;
+            text-align: center;
+            padding-bottom: 60px;
+        }
+    </style>
+</head>
+<body>
+    @for (int i = 0; i < totalCount; i++)
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="2">WIP TRAVELER</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Set Date:</td>
+                    <td> @Model[i].PlannedSetDate.Value.Date.ToShortDateString() </td>
+                </tr>
+                <tr>
+                    <td>FG#: </td>
+                    <td> @Model[i].TruckModelName </td>
+                </tr>
+                <tr>
+                    <td>Project#: </td>
+                    <td> @Model[i].ProjectNumber </td>
+                </tr>
+                <tr>
+                    <td>Serial#: </td>
+                    <td> @Model[i].SerialNumber </td>
+                </tr>
+                <tr>
+                    <td style="padding-bottom: 0px;padding-top: 0px;"> @Model[i].Description : </td>
+                    <td> @Model[i].PartNumber </td>
+                </tr>
+                <tr>
+                    <td>Color: </td>
+                    <td> @Model[i].ColorOption </td>
+                </tr>
+                <tr>
+                    <td>Inspected by: </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>*planed</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
     }
-</style>
-@for (int i = 0; i < totalCount; i++)
-{
-    <table>
-        <thead>
-            <tr>
-                <th colspan="2">WIP TRAVELER</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Set Date:</td>
-                <td> @Model[i].PlannedSetDate.Value.Date.ToShortDateString() </td>
-            </tr>
-            <tr>
-                <td>FG#: </td>
-                <td> @Model[i].TruckModelName </td>
-            </tr>
-            <tr>
-                <td>Project#: </td>
-                <td> @Model[i].ProjectNumber </td>
-            </tr>
-            <tr>
-                <td>Serial#: </td>
-                <td> @Model[i].SerialNumber </td>
-            </tr>
-            <tr>
-                <td style="padding-bottom: 0px;padding-top: 0px;"> @Model[i].Description : </td>
-                <td> @Model[i].PartNumber </td>
-            </tr>
-            <tr>
-                <td>Color: </td>
-                <td> @Model[i].ColorOption </td>
-            </tr>
-            <tr>
-                <td>Inspected by: </td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>*planed</td>
-                <td></td>
-            </tr>
-        </tbody>
-    </table>
-}
+</body>
+</html>
+

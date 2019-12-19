@@ -114,7 +114,7 @@ window.app.processSheetSubSchedule = (function ($) {
                     window.open('/ProcessSheetSubSchedule/WIPTraveler?projectSheetId=' + projectSheetId, '_blank');
                 } else {
                     var message = response.message +
-                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                        "<br/ ><br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
                         timer: 10000,

@@ -4792,4 +4792,8 @@ div#enteredvalue_keyboard input,
 #ChangePickListPopUp .modal-footer button {
     padding: 15px;
 }
+
+.picklist-label-style {
+    color: #a6d41a !important;
+}
 /* new-schedule status css start */

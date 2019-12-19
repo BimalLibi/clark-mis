@@ -375,7 +375,7 @@ namespace Service.Pattern.Service
                                                   SubScheduleProcessingStageId = sstage.Id,
                                                   SubScheduleProcessingStageName = sstage.Name
                                               }).ToList()
-                                }).ToList()
+                                }).OrderBy(z => z.PartNumber).ToList()
                             }).FirstOrDefault();
 
             return pickList;

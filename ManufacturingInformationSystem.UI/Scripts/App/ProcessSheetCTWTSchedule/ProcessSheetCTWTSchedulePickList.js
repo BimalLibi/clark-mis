@@ -105,12 +105,13 @@ window.app.processSheetCTWTSchedule = (function ($) {
                 if (response.data) {
                     fnProcessCTWTScheduleDetail(that);
                 }
-                else {
-                    var message = "OP stage must be complete in order to view CTWT project details." +
-                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                else {                    
+                    var message = "<span style='font-weight:bold'>OP</span> stage must be complete in order to view <span style='font-weight:bold'>CTWT</span> project details.</span>" +
+                        "<br/ ><br /><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
-                        html: message,
+                        html:  message,
                         timer: 10000,
+                        width: 400,
                         showConfirmButton: false
                     });
                 }
@@ -121,6 +122,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
                 swal({
                     html: message,
                     timer: 10000,
+                    width: 300,
                     showConfirmButton: false
                 });
             }
@@ -128,6 +130,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
                 text: message,
+                width: 300,
                 showCancelButton: true,
                 cancelButtonClass: 'btn-secondary waves-effect',
                 confirmButtonClass: 'btn-danger waves-effect waves-light'
@@ -151,10 +154,11 @@ window.app.processSheetCTWTSchedule = (function ($) {
                     window.open('/processSheetCTWTSchedule/WIPTraveler?projectSheetId=' + projectSheetId, '_blank');
                 } else {
                     var message = response.message +
-                        "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                        "<br/ ><br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
                         timer: 10000,
+                        width: 300,
                         showConfirmButton: false
                     });
                 }
@@ -181,6 +185,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
                     swal({
                         html: message,
                         timer: 10000,
+                        width: 300,
                         showConfirmButton: false
                     });
                 }
@@ -194,6 +199,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
             var message = "Error occurred. Query cannot be processed.";
             swal({
                 text: message,
+                width: 300,
                 showCancelButton: true,
                 cancelButtonClass: 'btn-secondary waves-effect',
                 confirmButtonClass: 'btn-danger waves-effect waves-light'
@@ -277,6 +283,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
                     swal({
                         html: message,
                         timer: 10000,
+                        width: 300,
                         showConfirmButton: false
                     });
                 }
