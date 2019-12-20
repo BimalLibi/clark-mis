@@ -9,7 +9,6 @@ namespace Service.Pattern.Service
 {
     public interface IProcessSheetCTWTScheduleService
     {
-        bool CanViewCTWTDetails(Guid projectSheetId);
         CTWTSchedulePickListStagesDTO ChangeCTWTSchedulePickListStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus);
         string CheckCTWTPickListChangeStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus);
         ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId);

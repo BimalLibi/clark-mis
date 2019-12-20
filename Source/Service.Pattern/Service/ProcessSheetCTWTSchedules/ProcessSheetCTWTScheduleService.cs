@@ -132,16 +132,6 @@ namespace Service.Pattern.Service
             return _lstCTWTSchedules;
         }
 
-        public bool CanViewCTWTDetails(Guid projectSheetId)
-        {
-            var subStagesComplete = _ctwtScheduleProcessingStageRepo.TableAsNoTracking
-                .Join(_ctwtScheduleStageRepo.TableAsNoTracking, cps => cps.CTWTScheduleProcessingStageId, s => s.Id, (cps, s) => new { cps, s })
-                .Where(x => x.cps.ProjectSheetId == projectSheetId && x.s.Caption.Trim().ToUpper() == AppConstants.CTWTStageOP)
-                .FirstOrDefault();
-
-            return subStagesComplete == null ? false : true;
-        }
-
         public ProcessSheetCTWTSchedulePickListDTO GetCTWTSchedulePicklistByProjectSheet(Guid projectSheetId)
         {
             var processCTWTSchedule = _processSheetCTWTSchedulesRepo.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId).FirstOrDefault();

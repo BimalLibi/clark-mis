@@ -18,7 +18,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
     }
 
     var initEvent = function () {
-        $(document).on('click', '.lists li', fnCanOpenViewDetails);
+        $(document).on('click', '.lists li', fnProcessCTWTScheduleDetail);
         $(targetElement).on('click', '#back', fnBack);
         $("#passcode-overlay").on('click', '#back-passcode', fnBackPassCode);
         $(targetElement).on('click', '.stage-col', fnOpenPassCodePopUp);
@@ -83,60 +83,20 @@ window.app.processSheetCTWTSchedule = (function ($) {
         });
     };
 
-    var fnProcessCTWTScheduleDetail = function (el) {
-        $(targetElement).find('div .table-detail').html('');
-        overlay = document.querySelector(targetElement);
-        toggleOverlay();
-        $('html, body').addClass('noScroll');
-        $(targetElement).find('#projectSheetId').val(projectSheetId);
-        $(targetElement).find('#projectSheetData').html($(el).children().find('span.project').html().trim());
-        fnGetCTWTSchedulePicklist();
-    }
-
-    var fnCanOpenViewDetails = function (e) {
+    var fnProcessCTWTScheduleDetail = function (e) {
         e.preventDefault();
         projectSheetId = $(this).attr('data-id');
         if (projectSheetId == 'undefined' || !projectSheetId) {
             return;
         }
-        var that = this;
-        $.get('/processSheetCTWTSchedule/CanOpenViewDetails', { projectSheetId: projectSheetId }, function (response) {
-            if (response.success) {
-                if (response.data) {
-                    fnProcessCTWTScheduleDetail(that);
-                }
-                else {                    
-                    var message = "<span style='font-weight:bold'>OP</span> stage must be complete in order to view <span style='font-weight:bold'>CTWT</span> project details.</span>" +
-                        "<br/ ><br /><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                    swal({
-                        html:  message,
-                        timer: 10000,
-                        width: 400,
-                        showConfirmButton: false
-                    });
-                }
-            }
-            else {
-                var message = response.message +
-                    "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
-                swal({
-                    html: message,
-                    timer: 10000,
-                    width: 300,
-                    showConfirmButton: false
-                });
-            }
-        }).fail(function (err) {
-            var message = "Error occurred. Query cannot be processed.";
-            swal({
-                text: message,
-                width: 300,
-                showCancelButton: true,
-                cancelButtonClass: 'btn-secondary waves-effect',
-                confirmButtonClass: 'btn-danger waves-effect waves-light'
-            });
-            return false;
-        });
+
+        $(targetElement).find('div .table-detail').html('');
+        overlay = document.querySelector(targetElement);
+        toggleOverlay();
+        $('html, body').addClass('noScroll');
+        $(targetElement).find('#projectSheetId').val(projectSheetId);
+        $(targetElement).find('#projectSheetData').html($(this).children().find('span.project').html().trim());
+        fnGetCTWTSchedulePicklist();
     }
 
     var fnValidatePassCodeForPrint = function (passcodeArg) {
