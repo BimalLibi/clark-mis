@@ -51,7 +51,8 @@ namespace Service.Pattern.Service
                     LVRate = entity.LVRate,
                     HVLineStopGoal = entity.HVLineStopGoal,
                     LVLineStopGoal = entity.LVLineStopGoal,
-                    ShiftDuration = entity.ShiftDuration
+                    ShiftDuration = entity.ShiftDuration,
+                    ProductionDays = entity.ProductionDays
                 };
                 result = ValidateTaktTime(validateData);
                 ManufacturingInformationSystem.Entities.Model.TaktTime taktTimeHV = new ManufacturingInformationSystem.Entities.Model.TaktTime();
@@ -72,6 +73,7 @@ namespace Service.Pattern.Service
                     taktTimeHV.Rate = entity.HVRate;
                     taktTimeHV.LineStopGoal = entity.HVLineStopGoal;
                     taktTimeHV.ShiftDuration = entity.ShiftDuration;
+                    taktTimeHV.ProductionDays = entity.ProductionDays;
                     taktTimeHV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "hv").FirstOrDefault().Id;
 
                     _taktTimeRepository.Insert(taktTimeHV);
@@ -87,6 +89,7 @@ namespace Service.Pattern.Service
                     taktTimeLV.Rate = entity.LVRate;
                     taktTimeLV.LineStopGoal = entity.LVLineStopGoal;
                     taktTimeLV.ShiftDuration = entity.ShiftDuration;
+                    taktTimeLV.ProductionDays = entity.ProductionDays;
                     taktTimeLV.AndonLocationId = andonLocation.Where(x => x.Name.ToLower() == "lv").FirstOrDefault().Id;
 
                     _taktTimeRepository.Insert(taktTimeLV);
@@ -228,7 +231,7 @@ namespace Service.Pattern.Service
                     taktTimeHV.ShiftDuration = entity.ShiftDuration;
                     taktTimeHV.Rate = entity.HVRate;
                     taktTimeHV.LineStopGoal = entity.HVLineStopGoal;
-
+                    taktTimeHV.ProductionDays = entity.ProductionDays;
                     _taktTimeRepository.Update(taktTimeHV);
 
                     //For LV Line 
@@ -239,7 +242,7 @@ namespace Service.Pattern.Service
                     taktTimeLV.ShiftDuration = entity.ShiftDuration;
                     taktTimeLV.Rate = entity.LVRate;
                     taktTimeLV.LineStopGoal = entity.LVLineStopGoal;
-
+                    taktTimeLV.ProductionDays = entity.ProductionDays;
                     _taktTimeRepository.Update(taktTimeLV);
 
                     this._unitOfWork.Commit();

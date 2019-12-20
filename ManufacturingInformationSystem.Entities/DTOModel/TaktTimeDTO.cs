@@ -21,6 +21,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public Guid AndonLocationId { get; set; }
         public int HVLineTarget { get; set; }
         public int LVLineTarget { get; set; }
+        public int ProductionDays { get; set; }
         public Guid? CreatedBy { get; set; }
         public Guid? ModifiedBy { get; set; }
         public DateTime CreatedDate { get; set; }
@@ -52,6 +53,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Year { get; set; }
         public int HVLineTarget { get; set; }
         public int LVLineTarget { get; set; }
+        public int ProductionDays { get; set; }
     }
     public class TaktTimeEditDTO
     {
@@ -66,7 +68,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Year { get; set; }
         public int HVLineTarget { get; set; }
         public int LVLineTarget { get; set; }
-
+        public int ProductionDays { get; set; }
         public IEnumerable<SelectListItem> Years { get; set; }
         public IEnumerable<SelectListItem> Months { get; set; }
     }

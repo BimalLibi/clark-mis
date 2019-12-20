@@ -39,7 +39,18 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-xs-12 col-sm-6">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <label for="ProductionDays">No. of Production Days<span class="text-danger">*</span></label>
+                                            @Html.TextBoxFor(model => model.ProductionDays, new { @class = "form-control", @placeholder = "No. of Production Days", @id = "ProductionDays" })
+                                            @Html.ValidationMessageFor(q => q.ProductionDays, "", htmlAttributes: new { @class = "text-danger" })
 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
@@ -50,8 +61,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
+
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
@@ -62,30 +72,31 @@
                                         </div>
                                     </div>
                                 </div>
-
+                            </div>
+                            <div class="row">
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
-                                            <label for="HVLineTarget">HV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                            <label for="HVLineTarget">HV Line Target (# units)<span class="text-danger">*</span></label>
                                             @Html.TextBoxFor(model => model.HVLineTarget, new { @class = "form-control", @placeholder = "HV Line Target (in minutes)", @id = "HVLineTarget" })
                                             @Html.ValidationMessageFor(q => q.HVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
 
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
+
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
-                                            <label for="LVLineTarget">LV Line Target (in minutes)<span class="text-danger">*</span></label>
+                                            <label for="LVLineTarget">LV Line Target (# units)<span class="text-danger">*</span></label>
                                             @Html.TextBoxFor(model => model.LVLineTarget, new { @class = "form-control", @placeholder = "LV Line Target (in minutes)", @id = "LVLineTarget" })
                                             @Html.ValidationMessageFor(q => q.LVLineTarget, "", htmlAttributes: new { @class = "text-danger" })
 
                                         </div>
                                     </div>
                                 </div>
-
+                            </div>
+                            <div class="row">
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
@@ -96,8 +107,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
+
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
@@ -108,7 +118,8 @@
                                         </div>
                                     </div>
                                 </div>
-
+                            </div>
+                            <div class="row">
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">
@@ -119,8 +130,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
+
                                 <div class="col-xs-12 col-sm-6">
                                     <div class="form-group">
                                         <div class="col-md-12">

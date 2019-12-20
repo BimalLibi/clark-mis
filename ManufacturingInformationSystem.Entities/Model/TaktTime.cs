@@ -28,6 +28,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int Target { get; set; }
         [Required]
         public int LineStopGoal { get; set; }
+        [Required]
+        public int ProductionDays { get; set; }
         [ForeignKey("CreatedByUser")]
         [Required]
         public Guid? CreatedBy { get; set; }

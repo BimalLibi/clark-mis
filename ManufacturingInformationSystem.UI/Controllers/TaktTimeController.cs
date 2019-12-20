@@ -180,6 +180,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = new TaktTimeEditDTO
             {
                 ShiftDuration = hvLinequery.ShiftDuration,
+                ProductionDays = hvLinequery.ProductionDays,
                 HVLineTaktTimeId = hvLinequery.Id,
                 LVLineTaktTimeId = lvLinequery.Id,
                 HVLineTarget = hvLinequery.Target,
