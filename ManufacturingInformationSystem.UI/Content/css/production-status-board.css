@@ -31,9 +31,8 @@ header h2, header h3{
         margin-bottom: 5px;
     }
     header h3 {
-        font-size: 4.5vh;
+        font-size: 7vh;
         display: inline-block;
-        background-color: #95b75d;
         padding: 0 30px;
     }
     /*.logo {
