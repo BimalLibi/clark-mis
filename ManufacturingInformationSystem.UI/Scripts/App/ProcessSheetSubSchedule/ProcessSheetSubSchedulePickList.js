@@ -215,6 +215,7 @@ window.app.processSheetSubSchedule = (function ($) {
         else if ($(this).hasClass('btn-undo-picklist-status')) {
             isCompleted = false;
         }
+
         var el = $(document).find("#ChangePickListPopUp");
         var lineId = el.find("#hdnId").val();
         var isRequired = el.find("#hdnIsRequired").val() === "True" ? true : false;
@@ -240,7 +241,7 @@ window.app.processSheetSubSchedule = (function ($) {
                 if (response.success) {
                     fnGetSubSchedulePicklist();
                 } else {
-                    var message = response.message + "<br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
+                    var message = response.message + "<br/ ><br/ ><span class='error'>Please click anywhere in the screen to close the popup.</span>";
                     swal({
                         html: message,
                         timer: 10000,

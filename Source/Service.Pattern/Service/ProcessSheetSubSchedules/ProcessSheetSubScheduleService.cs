@@ -335,7 +335,33 @@ namespace Service.Pattern.Service
             }
             if (pickListStatus.IsCompleted && !_curPickListStatus.IsRequired)
             {
-                return $"You cannot complete the {pickListStatus.SubScheduleProcessingStageName} process as its not required.";
+                return $"You cannot complete the {pickListStatus.SubScheduleProcessingStageName} stage as its not required.";
+            }
+            if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint && pickListStatus.IsCompleted)
+            {
+                var wldStatus = _subSchedulePickListRepo.GetAllQueryable()
+                    .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                    .Join(_subScheduleStageRepo.GetAllQueryable(), xps => xps.ps.SubScheduleProcessingStageId, s => s.Id, (xps, s) => new { xps, s })
+                    .Where(y => y.s.Name.Trim().ToLower() == AppConstants.SubStageWeld && y.xps.pl.Id == _curPickListStatus.ProcessSheetSubSchedulePicklistId)
+                    .Select(z => z.xps.ps)
+                    .FirstOrDefault();
+                if (wldStatus.IsRequired && !wldStatus.IsCompleted)
+                {
+                    return "Please complete the Weld stage first.";
+                }
+            }
+            if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStageWeld && !pickListStatus.IsCompleted)
+            {
+                var pntStatus = _subSchedulePickListRepo.GetAllQueryable()
+                    .Join(_subSchedulePickListProcessingStageRepo.GetAllQueryable(), pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                    .Join(_subScheduleStageRepo.GetAllQueryable(), xps => xps.ps.SubScheduleProcessingStageId, s => s.Id, (xps, s) => new { xps, s })
+                    .Where(y => y.s.Name.Trim().ToLower() == AppConstants.SubStagePaint && y.xps.pl.Id == _curPickListStatus.ProcessSheetSubSchedulePicklistId)
+                    .Select(z => z.xps.ps)
+                    .FirstOrDefault();
+                if (pntStatus.IsRequired && pntStatus.IsCompleted)
+                {
+                    return "Please undo the Paint stage first.";
+                }
             }
 
             return "";
