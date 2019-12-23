@@ -137,5 +137,10 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<ProcessSheetCTWTSchedules> ProcessSheetCTWTSchedules { get; set; }
         public virtual DbSet<ProcessSheetCTWTSchedulePicklistProcessingStageLog> ProcessSheetCTWTSchedulePicklistProcessingStageLog { get; set; }
         public virtual DbSet<CTWTScheduleProcessingStage> CTWTScheduleProcessingStage { get; set; }
+        public virtual DbSet<ProcessSheetMaterialsProcessingStageStatus> ProcessSheetMaterialsProcessingStageStatus { get; set; }
+        public virtual DbSet<ProcessSheetMaterialsProcessingStage> ProcessSheetMaterialsProcessingStage { get; set; }
+        public virtual DbSet<ProcessSheetMaterials> ProcessSheetMaterials { get; set; }
+        public virtual DbSet<ProcessSheetMaterialsProcessingStageLog> ProcessSheetMaterialsProcessingStageLog { get; set; }
+        public virtual DbSet<MaterialsProcessingStage> MaterialsProcessingStage { get; set; }
     }
 }

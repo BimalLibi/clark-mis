@@ -30,6 +30,7 @@ namespace Service.Pattern.Service
         private readonly ICommonService _commonService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
 
         public ProcessSheetSubScheduleService(
             IAuthenticationHelper authenticationHelper,
@@ -45,7 +46,8 @@ namespace Service.Pattern.Service
             IUserManagementService userManagementService,
             ICommonService commonService,
             IProjectSheetScheduleService projectSheetScheduleService,
-            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
+            IProcessSheetMaterialsService processSheetMaterialsService
             )
         {
             _authenticationHelper = authenticationHelper;
@@ -62,6 +64,7 @@ namespace Service.Pattern.Service
             _commonService = commonService;
             _projectSheetScheduleService = projectSheetScheduleService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
+            _processSheetMaterialsService = processSheetMaterialsService;
         }
         #endregion
 
@@ -112,6 +115,10 @@ namespace Service.Pattern.Service
 
                 // Sync CTWT Schedules
                 _processSheetCTWTSchedulesService.SyncProjectSheetWithCTWTScheduleProcess(true);
+
+                // Sync Materials Schedules
+                _processSheetMaterialsService.SyncProjectSheetWithMaterials(true);
+
                 _unitOfWork.Commit();
                 return true;
             }

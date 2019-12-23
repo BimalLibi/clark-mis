@@ -103,6 +103,8 @@
     <Compile Include="Service\FileService\IFileService.cs" />
     <Compile Include="Service\PickListType\IPickListTypeService.cs" />
     <Compile Include="Service\PickListType\PickListTypeService.cs" />
+    <Compile Include="Service\ProcessSheetMaterials\IProcessSheetMaterialsService.cs" />
+    <Compile Include="Service\ProcessSheetMaterials\ProcessSheetMaterialsService.cs" />
     <Compile Include="Service\ProcessSheetCTWTSchedules\IProcessSheetCTWTScheduleService.cs" />
     <Compile Include="Service\ProcessSheetCTWTSchedules\ProcessSheetCTWTScheduleService.cs" />
     <Compile Include="Service\ProductionStatusBoard\IProductionStatusBoardService.cs" />

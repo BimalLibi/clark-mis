@@ -221,6 +221,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdjustmentRootCauseController.cs" />
     <Compile Include="Controllers\ProcessSheetCTWTScheduleController.cs" />
+    <Compile Include="Controllers\ProcessSheetMaterialsController.cs" />
     <Compile Include="Controllers\ProductionStatusBoardController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
@@ -2468,6 +2469,7 @@
     <Content Include="Views\ProcessSheetSubSchedule\GetSubScheduleForPrint.cshtml" />
     <Content Include="Views\ProcessSheetCTWTSchedule\_ctwtSchedulePicklist.cshtml" />
     <Content Include="Views\ProcessSheetCTWTSchedule\GetCTWTScheduleForPrint.cshtml" />
+    <Content Include="Views\ProcessSheetMaterials\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

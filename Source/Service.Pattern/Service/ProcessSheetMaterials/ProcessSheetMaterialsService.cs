@@ -1,0 +1,249 @@
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.Entities.Enum;
+using ManufacturingInformationSystem.Entities.Model;
+using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
+using Repository.Pattern.UnitOfWork;
+using Service.Pattern.Utilities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.Pattern.Service
+{
+    public class ProcessSheetMaterialsService : IProcessSheetMaterialsService
+    {
+        #region Initialization
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IUnitOfWorkAsync _unitOfWork;
+        private readonly IProjectSheetRepository _projectSheetRepository;
+        private readonly IStoredProcedureRepository _storeProcedureRepository;
+        private readonly IProcessSheetMaterialsRepository _processSheetMaterialsRepo;
+        private readonly IMaterialsProcessingStageRepository _materialsStageRepo;
+        private readonly IProcessSheetMaterialsProcessingStageStatusRepository _materialsProcessingStageStatusRepo;
+        private readonly IProcessSheetMaterialsProcessingStageRepository _materialsProcessingStageRepo;
+        private readonly IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository _ctwtSchedulePickListProcessingStageLogRepo;
+        private readonly IUserManagementService _userManagementService;
+        private readonly ICommonService _commonService;
+        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+
+        public ProcessSheetMaterialsService(
+            IAuthenticationHelper authenticationHelper,
+            IUnitOfWorkAsync unitOfWork,
+            IProjectSheetRepository projectSheetRepository,
+            IStoredProcedureRepository storeProcedureRepository,
+            IProcessSheetMaterialsRepository processSheetMaterialsRepo,
+            IMaterialsProcessingStageRepository materialsStageRepo,
+            IProcessSheetMaterialsProcessingStageStatusRepository materialsProcessingStageStatusRepo,
+            IProcessSheetMaterialsProcessingStageRepository materialsProcessingStageRepo,
+            IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository ctwtSchedulePickListProcessingStageLogRepo,
+            IUserManagementService userManagementService,
+            ICommonService commonService,
+            IProjectSheetScheduleService projectSheetScheduleService)
+        {
+            _authenticationHelper = authenticationHelper;
+            _unitOfWork = unitOfWork;
+            _projectSheetRepository = projectSheetRepository;
+            _storeProcedureRepository = storeProcedureRepository;
+            _processSheetMaterialsRepo = processSheetMaterialsRepo;
+            _materialsStageRepo = materialsStageRepo;
+            _materialsProcessingStageStatusRepo = materialsProcessingStageStatusRepo;
+            _materialsProcessingStageRepo = materialsProcessingStageRepo;
+            _ctwtSchedulePickListProcessingStageLogRepo = ctwtSchedulePickListProcessingStageLogRepo;
+            _userManagementService = userManagementService;
+            _commonService = commonService;
+            _projectSheetScheduleService = projectSheetScheduleService;
+        }
+
+        #endregion
+
+        #region Materials Services
+        public bool SyncProjectSheetWithMaterials(bool suppressUnitOfWork = false)
+        {
+            try
+            {
+                Guid userId = GetUserId();
+                List<GetMaterialsDTO> _lstProjectSheet = _storeProcedureRepository.QueueMaterialsData();
+
+                // Get Sub-Schedules Class Line date from Application Config
+                var configurations = _commonService.GetAllConfiguration();
+                var HVLineSubScheduleDays = Convert.ToInt32(configurations
+                    .FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.HVLineSubScheduleDays.ToLower()))
+                    .KeyValue);
+                var LVLineSubScheduleDays = Convert.ToInt32(configurations
+                    .FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.LVLineSubScheduleDays.ToLower()))
+                    .KeyValue);
+                var CL3LineSubScheduleDays = Convert.ToInt32(configurations
+                    .FirstOrDefault(x => x.KeySystemName.ToLower().Equals(AppConstants.CL3LineSubScheduleDays.ToLower()))
+                    .KeyValue);
+
+                var HVLineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(HVLineSubScheduleDays, DateTime.Now).Date;
+                var LVLineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(LVLineSubScheduleDays, DateTime.Now).Date;
+                var CL3LineSubScheduleDate = _commonService.AddDaysToGetEndWorkingDate(CL3LineSubScheduleDays, DateTime.Now).Date;
+
+                _lstProjectSheet = _lstProjectSheet
+                    .Where(x => x.ClassLine.Trim().ToLower() == AppConstants.HVLine && x.PlannedSetDate <= HVLineSubScheduleDate)
+                    .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == AppConstants.LVLine && x.PlannedSetDate <= LVLineSubScheduleDate))
+                    .Union(_lstProjectSheet.Where(x => x.ClassLine.Trim().ToLower() == AppConstants.Class3Line && x.PlannedSetDate <= CL3LineSubScheduleDate))
+                    .ToList();
+
+                foreach (ProcessSheetMaterials materials in from ps in _lstProjectSheet
+                                                                   let materials = new ProcessSheetMaterials
+                                                                   {
+                                                                       Id = Guid.NewGuid(),
+                                                                       ProjectSheetId = ps.Id,
+                                                                       CreatedBy = userId,
+                                                                       CreatedDate = DateTime.Now,
+                                                                       ScheduledDate = DateTime.Now,
+                                                                       IsDisplayed = true
+                                                                   }
+                                                                   select materials)
+                {
+                    _processSheetMaterialsRepo.Insert(materials);
+                }
+
+                if (!suppressUnitOfWork)
+                {
+                    _unitOfWork.Commit();
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+        }
+
+        public List<ProcessSheetMaterialsDTO> GetMaterials()
+        {
+            var _lstMaterials = _storeProcedureRepository.GetMaterials();
+
+            foreach (var item in _lstMaterials)
+            {
+                item.Stages = _materialsStageRepo.TableAsNoTracking.Where(x => x.IsActive == true)
+               .GroupJoin(_materialsProcessingStageStatusRepo.TableAsNoTracking, ss => ss.Id, sp => sp.MaterialsProcessingStageId,
+               (ss, sp) => new { ss, sp = sp.Where(o => o.ProjectSheetId == item.ProjectSheetId).FirstOrDefault() })
+               .Select(y => new MaterialsProcessingStagesDTO
+               {
+                   Id = y.ss.Id,
+                   Name = y.ss.Caption,
+                   OrderNumber = y.ss.SequenceNumber,
+                   Color = y.sp == null ? "" : "status-green",
+                   Status = y.sp == null ? "InProcess" : "Complete"
+               }).OrderBy(z => z.OrderNumber).ToList();
+            }
+
+            return _lstMaterials;
+        }        
+
+        public void UnScheduleFromMaterials(Guid projectSheetId, Guid userId)
+        {
+            var processSheetMaterials = _processSheetMaterialsRepo.GetAllQueryable()
+                          .Where(x => x.ProjectSheetId == projectSheetId)
+                          .FirstOrDefault();
+            if (processSheetMaterials != null)
+            {
+                processSheetMaterials.IsDisplayed = false;
+                processSheetMaterials.ModifiedBy = userId;
+                processSheetMaterials.ModifiedDate = DateTime.Now;
+                _processSheetMaterialsRepo.Update(processSheetMaterials);
+            }
+        }
+
+        public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)
+        {
+            var materialsStage = _materialsStageRepo.TableAsNoTracking
+                .Where(x => x.Caption.Trim().ToLower() == stageName.ToLower()).FirstOrDefault();
+            var materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == projectSheetId && x.MaterialsProcessingStageId == materialsStage.Id)
+                .FirstOrDefault();
+
+            if (materialsProcessingStageStatus == null && !isDelete)
+            {
+                ProcessSheetMaterialsProcessingStageStatus _materialsProcessingStageStatus = new ProcessSheetMaterialsProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    ProjectSheetId = projectSheetId,
+                    MaterialsProcessingStageId = materialsStage.Id,
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now
+                };
+                _materialsProcessingStageStatusRepo.Insert(_materialsProcessingStageStatus);
+            }
+            else
+            {
+                if (materialsProcessingStageStatus != null && isDelete)
+                {
+                    _materialsProcessingStageRepo.Delete(materialsProcessingStageStatus);
+                }
+            }
+        }       
+
+        //public string CheckMaterialsChangeStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        //{
+        //    var _curPickListStatus = _materialsProcessingStageRepo.TableAsNoTracking
+        //        .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+
+        //    if (_curPickListStatus.IsCompleted == pickListStatus.IsCompleted)
+        //    {
+        //        return "Status unchanged.";
+        //    }
+
+        //    return "";
+        //}
+      
+        private void UpdateMaterialsProcessingStage(ChangeCTWTSchedulePickListStatusDTO pickListStatus, Guid userId)
+        {
+            var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.MaterialsProcessingStageId == pickListStatus.CTWTScheduleProcessingStageId)
+                .FirstOrDefault();
+            if (_materialsProcessingStageStatus == null && pickListStatus.IsCompleted)
+            {
+                var objSSProcessingStage = new ProcessSheetMaterialsProcessingStageStatus
+                {
+                    Id = Guid.NewGuid(),
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now,
+                    ProjectSheetId = pickListStatus.ProjectSheetId,
+                    MaterialsProcessingStageId = pickListStatus.CTWTScheduleProcessingStageId
+                };
+                _materialsProcessingStageStatusRepo.Insert(objSSProcessingStage);
+            }
+            else if (_materialsProcessingStageStatus != null && !pickListStatus.IsCompleted)
+            {
+                _materialsProcessingStageRepo.Delete(_materialsProcessingStageStatus);
+            }
+            else
+            {
+                _materialsProcessingStageStatus.ModifiedBy = userId;
+                _materialsProcessingStageStatus.ModifiedDate = DateTime.Now;
+                _materialsProcessingStageStatusRepo.Update(_materialsProcessingStageStatus);
+            }
+        }
+
+        private Guid GetUserId(string passcode = "")
+        {
+            if (passcode != "")
+            {
+                var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passcode).FirstOrDefault();
+                if (user != null && user.Id != Guid.Empty)
+                {
+                    return user.Id;
+                }
+                throw new Exception("Passcode is invalid");
+            }
+            if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
+            {
+                return _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+            }
+            else
+            {
+                return _authenticationHelper.LoggedInUserID;
+            }
+        }
+        #endregion
+    }
+}

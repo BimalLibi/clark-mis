@@ -89,7 +89,12 @@
     <Compile Include="Repositories\IAndonEventResponseFlashRepository.cs" />
     <Compile Include="Repositories\IAndonEventResponseRepository.cs" />
     <Compile Include="Repositories\IAndonIssueResponseTypeRepository.cs" />
+    <Compile Include="Repositories\IMaterialsProcessingStageRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetMaterialsProcessingStageLogRepository.cs" />
     <Compile Include="Repositories\IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetMaterialsProcessingStageRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetMaterialsProcessingStageStatusRepository.cs" />
+    <Compile Include="Repositories\IProcessSheetMaterialsRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulePicklistProcessingStageLogRepository.cs" />
     <Compile Include="Repositories\IProcessSheetCTWTSchedulePicklistProcessingStageRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulePicklistProcessingStageRepository.cs" />

@@ -886,6 +886,23 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
+        
+        public List<GetMaterialsDTO> QueueMaterialsData()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandText = "SP_QueueMaterialsFromProjectSheet";
+
+            dbContext.Database.Connection.Open();
+
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<GetMaterialsDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
 
         public List<ProcessSheetSubSchedulesDTO> GetSubSchedules()
         {
@@ -922,6 +939,26 @@ namespace Repository.Pattern.Ef6.Repositories
             using (var reader = cmd.ExecuteReader())
             {
                 var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProcessSheetCTWTSchedulesDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+        public List<ProcessSheetMaterialsDTO> GetMaterials()
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandText = "SP_GetMaterials";
+
+            if (dbContext.Database.Connection.State == ConnectionState.Closed)
+            {
+                dbContext.Database.Connection.Open();
+            }
+
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<ProcessSheetMaterialsDTO>(reader).ToList();
                 dbContext.Database.Connection.Close();
                 return result;
             }
