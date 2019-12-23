@@ -24,7 +24,7 @@ namespace Service.Pattern.Service
         private readonly IMaterialsProcessingStageRepository _materialsStageRepo;
         private readonly IProcessSheetMaterialsProcessingStageStatusRepository _materialsProcessingStageStatusRepo;
         private readonly IProcessSheetMaterialsProcessingStageRepository _materialsProcessingStageRepo;
-        private readonly IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository _ctwtSchedulePickListProcessingStageLogRepo;
+        private readonly IProcessSheetMaterialsProcessingStageLogRepository _materialsProcessingStageLogRepo;
         private readonly IUserManagementService _userManagementService;
         private readonly ICommonService _commonService;
         private readonly IProjectSheetScheduleService _projectSheetScheduleService;
@@ -38,7 +38,7 @@ namespace Service.Pattern.Service
             IMaterialsProcessingStageRepository materialsStageRepo,
             IProcessSheetMaterialsProcessingStageStatusRepository materialsProcessingStageStatusRepo,
             IProcessSheetMaterialsProcessingStageRepository materialsProcessingStageRepo,
-            IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository ctwtSchedulePickListProcessingStageLogRepo,
+            IProcessSheetMaterialsProcessingStageLogRepository materialsProcessingStageLogRepo,
             IUserManagementService userManagementService,
             ICommonService commonService,
             IProjectSheetScheduleService projectSheetScheduleService)
@@ -51,7 +51,7 @@ namespace Service.Pattern.Service
             _materialsStageRepo = materialsStageRepo;
             _materialsProcessingStageStatusRepo = materialsProcessingStageStatusRepo;
             _materialsProcessingStageRepo = materialsProcessingStageRepo;
-            _ctwtSchedulePickListProcessingStageLogRepo = ctwtSchedulePickListProcessingStageLogRepo;
+            _materialsProcessingStageLogRepo = materialsProcessingStageLogRepo;
             _userManagementService = userManagementService;
             _commonService = commonService;
             _projectSheetScheduleService = projectSheetScheduleService;
@@ -90,16 +90,16 @@ namespace Service.Pattern.Service
                     .ToList();
 
                 foreach (ProcessSheetMaterials materials in from ps in _lstProjectSheet
-                                                                   let materials = new ProcessSheetMaterials
-                                                                   {
-                                                                       Id = Guid.NewGuid(),
-                                                                       ProjectSheetId = ps.Id,
-                                                                       CreatedBy = userId,
-                                                                       CreatedDate = DateTime.Now,
-                                                                       ScheduledDate = DateTime.Now,
-                                                                       IsDisplayed = true
-                                                                   }
-                                                                   select materials)
+                                                            let materials = new ProcessSheetMaterials
+                                                            {
+                                                                Id = Guid.NewGuid(),
+                                                                ProjectSheetId = ps.Id,
+                                                                CreatedBy = userId,
+                                                                CreatedDate = DateTime.Now,
+                                                                ScheduledDate = DateTime.Now,
+                                                                IsDisplayed = true
+                                                            }
+                                                            select materials)
                 {
                     _processSheetMaterialsRepo.Insert(materials);
                 }
@@ -137,7 +137,7 @@ namespace Service.Pattern.Service
             }
 
             return _lstMaterials;
-        }        
+        }
 
         public void UnScheduleFromMaterials(Guid projectSheetId, Guid userId)
         {
@@ -180,39 +180,69 @@ namespace Service.Pattern.Service
                     _materialsProcessingStageRepo.Delete(materialsProcessingStageStatus);
                 }
             }
-        }       
+        }
 
-        //public string CheckMaterialsChangeStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
-        //{
-        //    var _curPickListStatus = _materialsProcessingStageRepo.TableAsNoTracking
-        //        .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
-
-        //    if (_curPickListStatus.IsCompleted == pickListStatus.IsCompleted)
-        //    {
-        //        return "Status unchanged.";
-        //    }
-
-        //    return "";
-        //}
-      
-        private void UpdateMaterialsProcessingStage(ChangeCTWTSchedulePickListStatusDTO pickListStatus, Guid userId)
+        public string CheckMaterialsChangeStatus(MaterialsProcessStageDTO materialStatus)
         {
-            var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
-                .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.MaterialsProcessingStageId == pickListStatus.CTWTScheduleProcessingStageId)
-                .FirstOrDefault();
-            if (_materialsProcessingStageStatus == null && pickListStatus.IsCompleted)
+            var _curMaterialsStatus = _materialsProcessingStageRepo.TableAsNoTracking
+                .Where(x => x.Id == materialStatus.Id).FirstOrDefault();
+
+            if (_curMaterialsStatus.IsCompleted == materialStatus.IsCompleted)
             {
-                var objSSProcessingStage = new ProcessSheetMaterialsProcessingStageStatus
+                return "Status unchanged.";
+            }
+
+            return "";
+        }
+
+        public MaterialsProcessStageDTO GetMaterialStageStatus(MaterialsProcessStageDTO materialStatus)
+        {
+            var _materialsProcessStage = _materialsProcessingStageRepo.GetAllQueryable()
+                .Where(x => x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId && x.ProjectSheetId == materialStatus.ProjectSheetId)
+                .FirstOrDefault();
+
+            if (_materialsProcessStage == null)
+            {
+                var userId = GetUserId();
+                _materialsProcessStage = new ProcessSheetMaterialsProcessingStage
+                {
+                    Id = Guid.NewGuid(),
+                    ProjectSheetId = materialStatus.ProjectSheetId,
+                    MaterialsProcessingStageId = materialStatus.MaterialsProcessingStageId,
+                    IsCompleted = false,
+                    CreatedBy = userId,
+                    CreatedDate = DateTime.Now
+                };
+
+                _materialsProcessingStageRepo.Insert(_materialsProcessStage);
+                _unitOfWork.Commit();
+            }
+
+            materialStatus.Id = _materialsProcessStage.Id;
+            materialStatus.IsCompleted = _materialsProcessStage.IsCompleted;
+
+            return materialStatus;
+        }
+
+        public MaterialsProcessStageDTO UpdateMaterialsProcessingStage(MaterialsProcessStageDTO materialStatus)
+        {
+            var userId = GetUserId(materialStatus.Passcode);
+            var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == materialStatus.ProjectSheetId && x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId)
+                .FirstOrDefault();
+            if (_materialsProcessingStageStatus == null && materialStatus.IsCompleted)
+            {
+                var objMaterialsProcessingStage = new ProcessSheetMaterialsProcessingStageStatus
                 {
                     Id = Guid.NewGuid(),
                     CreatedBy = userId,
                     CreatedDate = DateTime.Now,
-                    ProjectSheetId = pickListStatus.ProjectSheetId,
-                    MaterialsProcessingStageId = pickListStatus.CTWTScheduleProcessingStageId
+                    ProjectSheetId = materialStatus.ProjectSheetId,
+                    MaterialsProcessingStageId = materialStatus.MaterialsProcessingStageId
                 };
-                _materialsProcessingStageStatusRepo.Insert(objSSProcessingStage);
+                _materialsProcessingStageStatusRepo.Insert(objMaterialsProcessingStage);
             }
-            else if (_materialsProcessingStageStatus != null && !pickListStatus.IsCompleted)
+            else if (_materialsProcessingStageStatus != null && !materialStatus.IsCompleted)
             {
                 _materialsProcessingStageRepo.Delete(_materialsProcessingStageStatus);
             }
@@ -222,6 +252,10 @@ namespace Service.Pattern.Service
                 _materialsProcessingStageStatus.ModifiedDate = DateTime.Now;
                 _materialsProcessingStageStatusRepo.Update(_materialsProcessingStageStatus);
             }
+
+            _unitOfWork.Commit();
+
+            return materialStatus;
         }
 
         private Guid GetUserId(string passcode = "")

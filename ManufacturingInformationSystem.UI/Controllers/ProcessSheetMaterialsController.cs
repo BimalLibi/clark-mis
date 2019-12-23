@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.UI.HubCollection;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.HubCollection;
 using Repository.Pattern.Repositories;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
@@ -78,7 +79,52 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error($"SubSchedules-{ex.Message}", ex);
+                Log.Error($"Materials-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public JsonResult GetMaterialsStageStatus(MaterialsProcessStageDTO materialStatus)
+        {
+            try
+            {
+                var result = _processSheetMaterialsService.GetMaterialStageStatus(materialStatus);
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Materials-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        public JsonResult ChangeMaterialsStageStatus(MaterialsProcessStageDTO materialStatus)
+        {
+            try
+            {
+                if (materialStatus == null || materialStatus.Id == Guid.Empty || materialStatus.ProjectSheetId == Guid.Empty)
+                {
+                    return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
+                }
+
+                string checkMaterialsStatus = _processSheetMaterialsService.CheckMaterialsChangeStatus(materialStatus);
+                if (checkMaterialsStatus == "")
+                {
+                    var result = _processSheetMaterialsService.UpdateMaterialsProcessingStage(materialStatus);
+                    var materialList = _processSheetMaterialsService.GetMaterials();
+                    _notificationService.BroadcastMaterialsChangeEvent(materialList);
+
+                    return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    return Json(new { success = false, data = "", message = checkMaterialsStatus }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Materials-{ex.Message}", ex);
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }

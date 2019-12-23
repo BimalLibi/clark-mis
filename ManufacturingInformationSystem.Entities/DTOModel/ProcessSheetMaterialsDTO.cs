@@ -33,4 +33,15 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public DateTime PlannedSetDate { get; set; }
         public string ClassLine { get; set; }
     }
+
+    public class MaterialsProcessStageDTO
+    {
+        public Guid Id { get; set; }
+        public Guid ProjectSheetId { get; set; }
+        public bool IsCompleted { get; set; }
+        public int OrderNumber { get; set; }
+        public string Passcode { get; set; }
+        public Guid MaterialsProcessingStageId { get; set; }
+        public string MaterialsProcessingStageName { get; set; }
+    }
 }
