@@ -68,5 +68,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
             }
         }
+
+        public JsonResult GetMaterials()
+        {
+            try
+            {
+                var result = _processSheetMaterialsService.GetMaterials();
+                return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"SubSchedules-{ex.Message}", ex);
+                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+            }
+        }
     }
 }
