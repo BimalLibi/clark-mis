@@ -257,6 +257,9 @@ namespace Service.Pattern.Service
                     // CTWT Schedules OP stage update
                     _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, false);
 
+                    // Materials Weld/Paint stage update
+                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
+
                     // Set IsDisplayed to true to show in Production status page.
                     _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
                     isAllComplete = true;
@@ -265,6 +268,9 @@ namespace Service.Pattern.Service
                 {
                     // CTWT Schedules OP stage update
                     _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, true);
+
+                    // Materials Weld/Paint stage update
+                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, true);
                     isAllComplete = null;
                 }
             }
@@ -272,9 +278,19 @@ namespace Service.Pattern.Service
             {
                 var singleStageStatus = allSubScheduleStatusComplete.Where(x => x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId).ToList();
 
-                if (singleStageStatus.Count == 0 && pickListStatus.IsCompleted)
+                if (singleStageStatus.Count == 0)
                 {
-                    UpdateSubScheduleProcessingStage(pickListStatus, userId);
+                    isAllComplete = null;
+                    // Update Material Weld/Paint status
+                    if (pickListStatus.IsCompleted)
+                    {
+                        UpdateSubScheduleProcessingStage(pickListStatus, userId);
+                        _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
+                    }
+                    else
+                    {
+                        _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, true);
+                    }
                 }
                 else
                 {

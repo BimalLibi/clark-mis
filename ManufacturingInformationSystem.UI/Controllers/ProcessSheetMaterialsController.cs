@@ -108,6 +108,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
                 }
 
+                if (string.IsNullOrEmpty(materialStatus.Passcode))
+                {
+                    return Json(new { success = false, data = "", message = "Passcode is invalid." }, JsonRequestBehavior.AllowGet);
+                }
+
                 string checkMaterialsStatus = _processSheetMaterialsService.CheckMaterialsChangeStatus(materialStatus);
                 if (checkMaterialsStatus == "")
                 {

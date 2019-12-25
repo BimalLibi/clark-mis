@@ -37,6 +37,7 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -51,7 +52,8 @@ namespace Service.Pattern.Service
             IProjectSheetScheduleRepository projectSheetScheduleRepo,
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
             IProcessSheetSubScheduleService processSheetSubSchedulesService,
-            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
+            IProcessSheetMaterialsService processSheetMaterialsService
         )
         {
             this._authenticationHelper = authenticationHelper;
@@ -67,6 +69,7 @@ namespace Service.Pattern.Service
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
+            _processSheetMaterialsService = processSheetMaterialsService;
         }
 
         #endregion
@@ -181,6 +184,9 @@ namespace Service.Pattern.Service
 
                     // Update ctwt SET status.
                     _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(projectId, userId, AppConstants.CTWTStageSet, false);
+
+                    // Update Materials SET status.
+                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(projectId, userId, AppConstants.CTWTStageSet, false);
                 }
                 else if (processingStage == "Offline Station")
                 {

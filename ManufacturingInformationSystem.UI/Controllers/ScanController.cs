@@ -25,6 +25,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStationService _stationService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
 
 
         private MessageNotification notificationService;
@@ -35,6 +36,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IBlacklistPasscodeService blacklistPasscodeService,
             IProjectSheetService projectSheetService,
             IProcessSheetCTWTScheduleService processSheetCTWTScheduleService,
+            IProcessSheetMaterialsService processSheetMaterialsService,
             IStationService stationService)
         {
             _authenticationHelper = authenticationHelper;
@@ -45,6 +47,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _projectSheetService = projectSheetService;
             _stationService = stationService;
             _processSheetCTWTScheduleService = processSheetCTWTScheduleService;
+            _processSheetMaterialsService = processSheetMaterialsService;
             this.notificationService = MessageNotification.Instance;
         }
         //
@@ -188,6 +191,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     // Broadcast CTWT SET Stage change event
                     var ctwtScheduleList = _processSheetCTWTScheduleService.GetCTWTSchedules();
                     notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+
+                    // Broadcast Materials SET Stage change event
+                    var materialsList = _processSheetMaterialsService.GetMaterials();
+                    notificationService.BroadcastMaterialsChangeEvent(materialsList);
                 }
                 else if (processingStage == "Offline Station")
                 {

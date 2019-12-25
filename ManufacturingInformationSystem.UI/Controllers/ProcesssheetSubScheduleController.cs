@@ -22,6 +22,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IUserManagementService _userManagementService;
         private readonly IBlacklistPasscodeService _blacklistPasscodeService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
         private MessageNotification _notificationService;
 
         public ProcessSheetSubScheduleController(
@@ -30,7 +31,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             IStoredProcedureRepository storedProcedureRepository,
             IUserManagementService userManagementService,
             IBlacklistPasscodeService blacklistPasscodeService,
-            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService
+            IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
+            IProcessSheetMaterialsService processSheetMaterialsService
             )
         {
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
@@ -40,6 +42,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _userManagementService = userManagementService;
             _blacklistPasscodeService = blacklistPasscodeService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
+            _processSheetMaterialsService = processSheetMaterialsService;
         }
 
         // GET: SubSchedule
@@ -146,10 +149,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
-                    
-                    if (isAllComplete == true || isAllComplete == null) // Broadcast to production status
+
+                    if (isAllComplete == true || isAllComplete == null)
                     {
-                        if (isAllComplete == true)
+                        if (isAllComplete == true) // Broadcast to production status
                         {
                             List<Guid> _ids = new List<Guid>();
                             _ids.Add(pickListStatus.ProjectSheetId);
@@ -157,9 +160,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             var plannedSetGoals = data.plannedSetGoals;
                             var plannedOfflineGoals = data.plannedOfflineGoals;
                             var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                            _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals); 
+                            _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
                         }
 
+                        // Materials broadcast
+                        var materialsList = _processSheetMaterialsService.GetMaterials();
+                        _notificationService.BroadcastMaterialsChangeEvent(materialsList);
+
+                        // CTWT broadcast
                         var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
                         _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
                     }
@@ -200,7 +208,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             }
 
-            if (user == null || user.Id == Guid.Empty )
+            if (user == null || user.Id == Guid.Empty)
             {
                 return Json(new { success = false, message = "Invalid Passcode!!!" }, JsonRequestBehavior.AllowGet);
             }
