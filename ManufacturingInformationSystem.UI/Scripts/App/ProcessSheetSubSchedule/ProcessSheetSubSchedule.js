@@ -279,7 +279,7 @@
     function renderSetSubSchedulesElement() {
         var startIndex = pageSize * (pageIndex - 1);
         var endIndex = startIndex + pageSize - 1;
-        var setGoalsLocal = setSubSchedules.sortBy('SequenceNumber', 0, parseInt);
+        var setGoalsLocal = setSubSchedules.sortBy('SequenceNumber', 1, parseInt);
         totalPages = setGoalsLocal.filter(function (el) { return el["ClassLine"] === "hvline" }).length;
 
         if (setGoalsLocal.filter(function (el) { return el["ClassLine"] === "lvline" }).length > totalPages) {

@@ -221,10 +221,33 @@ namespace Service.Pattern.Service
         public MaterialsProcessStageDTO UpdateMaterialsProcessingStage(MaterialsProcessStageDTO materialStatus)
         {
             var userId = GetUserId(materialStatus.Passcode);
-            var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
+            var _materialsProcessingStage = _materialsProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.ProjectSheetId == materialStatus.ProjectSheetId && x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId)
                 .FirstOrDefault();
 
+            if(_materialsProcessingStage == null)
+            {
+                var _materials = new ProcessSheetMaterialsProcessingStage
+                {
+                    Id = Guid.NewGuid(),
+                    MaterialsProcessingStageId = materialStatus.MaterialsProcessingStageId,
+                    ProjectSheetId = materialStatus.ProjectSheetId,
+                    CreatedDate = DateTime.Now,
+                    CreatedBy = userId,
+                    IsCompleted = materialStatus.IsCompleted
+                };
+
+                _materialsProcessingStageRepo.Insert(_materials);
+            }
+            else
+            {
+                _materialsProcessingStage.ModifiedBy = userId;
+                _materialsProcessingStage.ModifiedDate = DateTime.Now;
+                _materialsProcessingStage.IsCompleted = materialStatus.IsCompleted;
+                _materialsProcessingStageRepo.Update(_materialsProcessingStage);
+            }
+
+            // Insert to log
             var _materialsLog = new ProcessSheetMaterialsProcessingStageLog
             {
                 Id = Guid.NewGuid(),
@@ -233,8 +256,12 @@ namespace Service.Pattern.Service
                 CreatedBy = userId,
                 IsCompleted = materialStatus.IsCompleted
             };
+            _materialsProcessingStageLogRepo.Insert(_materialsLog);
 
-            _materialsProcessingStageLogRepo.Insert(_materialsLog); // Insert to log
+
+            var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
+                .Where(x => x.ProjectSheetId == materialStatus.ProjectSheetId && x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId)
+                .FirstOrDefault();
 
             if (_materialsProcessingStageStatus == null && materialStatus.IsCompleted)
             {
@@ -250,7 +277,7 @@ namespace Service.Pattern.Service
             }
             else if (_materialsProcessingStageStatus != null && !materialStatus.IsCompleted)
             {
-                _materialsProcessingStageRepo.Delete(_materialsProcessingStageStatus);
+                _materialsProcessingStageStatusRepo.Delete(_materialsProcessingStageStatus);
             }
             else
             {

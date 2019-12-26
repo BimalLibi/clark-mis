@@ -7,7 +7,7 @@
     <link href="~/Scripts/FullscreenOverlayStyles/css/style5.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
-    <link href="~/Content/css/mis-main-subschedule.css" rel="stylesheet" />
+    <link href="~/Content/css/mis-main-materials.css" rel="stylesheet" />
     <link href="~/Content/css/keyboard.css" rel="stylesheet" />
     <link href="~/Content/sweetalert.css" rel="stylesheet" />
     <style>
@@ -34,21 +34,6 @@
             display: none;
         }
 
-
-        .sub-schedule-process {
-            text-align: center !important
-        }
-
-        .sub-schedule-part {
-            width: 7% !important;
-        }
-
-        .sub-schedule-desc {
-            width: 12% !important;
-        }
-
-
-
         .print-btn {
             background-image: url(../../Content/img/project-sheet-detail-images/pick-list.png);
         }
@@ -61,7 +46,7 @@
             margin: 0 20px !important;
         }
 
-        .stage-col:hover {
+        .stage-kitted:hover {
             cursor: pointer;
         }
 
@@ -158,161 +143,149 @@
     </style>
 }
 
-<input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
+<div id="div-materials">
+    <input type="hidden" id="passcodeLength" value="@ViewBag.PasscodeLength" />
 
-<div id="sub-schedules">
-    <header class="clearfix">
-        <img class="logo" src="~/Content/img/logo-large.png" />
-        <h1 class="head-title">Sub-Schedule Status</h1>
-    </header>
+    <div id="materials-list">
+        <header class="clearfix">
+            <img class="logo" src="~/Content/img/logo-large.png" />
+            <h1 class="head-title">Materials Status</h1>
+        </header>
 
-    <div class="btn-back-daily-prod-wrapper">
-        <a class="planned-buttons grad1" href="/EngineerProcessSheetSnapshot?pagename=scan">
-            <span class="grad2">
-                <span class="arrow"></span>
-            </span>
-            <span>Back</span>
-        </a>
-    </div>
-
-    <div class="clearfix hero-section big">
-        <div class="listing-wrapper">
-            <div>
-                <div>
-                    <h2 class="list-title">High Volume Line</h2>
-                </div>
-            </div>
-            <div class="list-header list-sub-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>W</span>
-                    <span>P</span>
+        <div class="btn-back-daily-prod-wrapper">
+            <a class="planned-buttons grad1" href="/EngineerProcessSheetSnapshot?pagename=scan">
+                <span class="grad2">
+                    <span class="arrow"></span>
                 </span>
-            </div>
-            <div class="list-container">
-                <ul class="lists flip-animate">
-                    <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
-                        <project-item v-bind:projectitem="item"></project-item>
-                    </li>
-                </ul>
-            </div>
+                <span>Back</span>
+            </a>
         </div>
 
-        <div class="listing-wrapper">
-            <div>
+        <div class="clearfix hero-section big">
+            <div class="listing-wrapper">
                 <div>
-                    <h2 class="list-title">Low Volume Line</h2>
+                    <div>
+                        <h2 class="list-title">High Volume Line</h2>
+                    </div>
+                </div>
+                <div class="list-header list-sub-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>W</span>
+                        <span>P</span>
+                        <span>K</span>
+                        <span>S</span>
+                    </span>
+                </div>
+                <div class="list-container">
+                    <ul class="lists flip-animate">
+                        <li v-for="item in hvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
+                            <project-item v-bind:projectitem="item"></project-item>
+                        </li>
+                    </ul>
                 </div>
             </div>
-            <div class="list-header list-sub-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>W</span>
-                    <span>P</span>
-                </span>
-            </div>
-            <div class="list-container">
-                <ul class="lists flip-animate">
-                    <li v-for="item in lvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
-                        <project-item v-bind:projectitem="item"></project-item>
-                    </li>
-                </ul>
-            </div>
-        </div>
 
-        <div class="listing-wrapper">
-            <div>
+            <div class="listing-wrapper">
                 <div>
-                    <h2 class="list-title">Class 3 Line</h2>
+                    <div>
+                        <h2 class="list-title">Low Volume Line</h2>
+                    </div>
+                </div>
+                <div class="list-header list-sub-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>W</span>
+                        <span>P</span>
+                        <span>K</span>
+                        <span>S</span>
+                    </span>
+                </div>
+                <div class="list-container">
+                    <ul class="lists flip-animate">
+                        <li v-for="item in lvlineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
+                            <project-item v-bind:projectitem="item"></project-item>
+                        </li>
+                    </ul>
                 </div>
             </div>
-            <div class="list-header list-sub-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
-                <span class="status-head">
-                    <span>W</span>
-                    <span>P</span>
-                </span>
-            </div>
-            <div class="list-container">
-                <ul class="lists flip-animate">
-                    <li v-for="item in class3lineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
-                        <project-item v-bind:projectitem="item"></project-item>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
 
-<!--Project Detail Page-->
-<div id="subschedule-picklist" class="overlay overlay-scale">
-    <div class="main-wrapper">
-        <div class="container">
-            <div class="header-gradient"><span id="projectSheetData"></span></div>
-
-            <div class="clearfix hero-section detail-page ">
-                <input type="button" id="back" value="Back" class="back-button">
-            </div>
-
-            <input type="hidden" id="projectSheetId" value="" />
-            <div class="subschedule-btn-wrapper">
-                <button class="btn-details print-btn" type="button" data-tab="Print" data-from="print">Print</button>
-            </div>
-            <div class="table-detail">
+            <div class="listing-wrapper">
+                <div>
+                    <div>
+                        <h2 class="list-title">Class 3 Line</h2>
+                    </div>
+                </div>
+                <div class="list-header list-sub-header">
+                    <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+                    <span class="status-head">
+                        <span>W</span>
+                        <span>P</span>
+                        <span>K</span>
+                        <span>S</span>
+                    </span>
+                </div>
+                <div class="list-container">
+                    <ul class="lists flip-animate">
+                        <li v-for="item in class3lineGoals" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
+                            <project-item v-bind:projectitem="item"></project-item>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-@* Pin Overlay *@
-<div id="passcode-overlay" class="overlay overlay-scale">
-    <div class="main-wrapper">
-        <div class="clearfix hero-section detail-page">
-            <input type="button" id="back-passcode" value="Back" class="back-button" />
-            <div class="wrapper">
-                <div class="passcode-wrapper">
-                    <div class="passcode-wrap">
-                        <div class="content-box-1">
-                            <label for="passcodeOnly" class="search-label1">Enter Passcode</label>
-                            <div class="passcode-input">
-                                <input type="password" class="form-control number" id="passcodeOnly" name="passcodeOnly" value="" />
-                                <input type="button" id="validate-passcode-mobile-view" class="passcode-submit-button" value="Validate Passcode" />
+    @* Pin Overlay *@
+    <div id="passcode-overlay" class="overlay overlay-scale">
+        <div class="main-wrapper">
+            <div class="clearfix hero-section detail-page">
+                <input type="button" id="back-passcode" value="Back" class="back-button" />
+                <div class="wrapper">
+                    <div class="passcode-wrapper">
+                        <div class="passcode-wrap">
+                            <div class="content-box-1">
+                                <label for="passcodeOnly" class="search-label1">Enter Passcode</label>
+                                <div class="passcode-input">
+                                    <input type="password" class="form-control number" id="passcodeOnly" name="passcodeOnly" value="" />
+                                    <input type="button" id="validate-passcode-mobile-view" class="passcode-submit-button" value="Validate Passcode" />
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="content-box">
-                        <div class="row">
-                            <div class="passcode-overlay-title">
-                                <label for="passcode">Enter Passcode</label>
-                            </div>
-                            <div class="form-group dialpad-passcode">
-                                <div class="dialpad compact">
-                                    <div class="passcode-keypad-wrapper">
-                                        <input type="password" class="form-control number" id="passcode" name="passcode" value="" />
-                                        <div class="passcode-dials">
-                                            <ol>
-                                                <li class="digits"><p><strong>1</strong></p></li>
-                                                <li class="digits"><p><strong>2</strong></p></li>
-                                                <li class="digits"><p><strong>3</strong></p></li>
-                                                <li class="digits"><p><strong>4</strong></p></li>
-                                                <li class="digits"><p><strong>5</strong></p></li>
-                                                <li class="digits"><p><strong>6</strong></p></li>
-                                                <li class="digits"><p><strong>7</strong></p></li>
-                                                <li class="digits"><p><strong>8</strong></p></li>
-                                                <li class="digits"><p><strong>9</strong></p></li>
-                                                <li class="digits"><p><strong>*</strong></p></li>
-                                                <li class="digits"><p><strong>0</strong></p></li>
-                                                <li class="digits"><p><strong>#</strong></p></li>
-                                                <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
-                                                <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
-                                                <li class="digits passcode-pad-action">
-                                                    <p>
-                                                        <strong><i class="fa fa-sign-in"></i></strong> <sup>
-                                                            Done
-                                                        </sup>
-                                                    </p>
-                                                </li>
-                                            </ol>
+                        <div class="content-box">
+                            <div class="row">
+                                <div class="passcode-overlay-title">
+                                    <label for="passcode">Enter Passcode</label>
+                                </div>
+                                <div class="form-group dialpad-passcode">
+                                    <div class="dialpad compact">
+                                        <div class="passcode-keypad-wrapper">
+                                            <input type="password" class="form-control number" id="passcode" name="passcode" value="" />
+                                            <div class="passcode-dials">
+                                                <ol>
+                                                    <li class="digits"><p><strong>1</strong></p></li>
+                                                    <li class="digits"><p><strong>2</strong></p></li>
+                                                    <li class="digits"><p><strong>3</strong></p></li>
+                                                    <li class="digits"><p><strong>4</strong></p></li>
+                                                    <li class="digits"><p><strong>5</strong></p></li>
+                                                    <li class="digits"><p><strong>6</strong></p></li>
+                                                    <li class="digits"><p><strong>7</strong></p></li>
+                                                    <li class="digits"><p><strong>8</strong></p></li>
+                                                    <li class="digits"><p><strong>9</strong></p></li>
+                                                    <li class="digits"><p><strong>*</strong></p></li>
+                                                    <li class="digits"><p><strong>0</strong></p></li>
+                                                    <li class="digits"><p><strong>#</strong></p></li>
+                                                    <li class="digits"><p><strong><i class="fa fa-refresh"></i></strong><sup>Clear</sup></p></li>
+                                                    <li class="digits"><p><strong><i class="fa fa-times"></i></strong><sup>Delete</sup></p></li>
+                                                    <li class="digits passcode-pad-action">
+                                                        <p>
+                                                            <strong><i class="fa fa-sign-in"></i></strong> <sup>
+                                                                Done
+                                                            </sup>
+                                                        </p>
+                                                    </li>
+                                                </ol>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -323,24 +296,23 @@
             </div>
         </div>
     </div>
-</div>
 
-<div id="ChangePickListPopUp" class="modal-pickList">
-    <div class="modal-content">
-        <div class="modal-header">
-            <span class="back-button btn-close-picklist-modal">&times;</span>
-            <h2>Change Picklist Status</h2>
-        </div>
-        <div class="modal-body">
-            <span id="txtCurrentStatus"></span>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-undo-picklist-status btn-cancel">Undo</button>
-            <button type="button" class="btn btn-picklist-change btn-success">Complete</button>
-            <input type="hidden" value="" id="hdnId" />
-            <input type="hidden" value="" id="hdnIsRequired" />
-            <input type="hidden" value="" id="hdnStageId" />
-            <input type="hidden" value="" id="hdnStageName" />
+    <div id="ChangePickListPopUp" class="modal-pickList">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="back-button btn-close-picklist-modal">&times;</span>
+                <h2>Change Kitted Status</h2>
+            </div>
+            <div class="modal-body">
+                <span id="txtCurrentStatus"></span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-undo-picklist-status btn-cancel">Undo</button>
+                <button type="button" class="btn btn-picklist-change btn-success">Complete</button>
+                <input type="hidden" value="" id="hdnId" />
+                <input type="hidden" value="" id="hdnStageId" />
+                <input type="hidden" value="" id="hdnStageName" />
+            </div>
         </div>
     </div>
 </div>
@@ -376,8 +348,8 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
     <script src="~/Scripts/App/AndOn/andonlocationmap.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
-    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
-    <script src='~/Scripts/App/ProcessSheetSubSchedule/ProcessSheetSubSchedulePickList.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    <script src='~/Scripts/App/ProcessSheetMaterials/ProcessSheetMaterials.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
+    <script src='~/Scripts/App/ProcessSheetMaterials/ProcessSheetMaterialsStage.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 }
 
 

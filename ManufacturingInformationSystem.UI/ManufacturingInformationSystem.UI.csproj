@@ -1125,6 +1125,7 @@
     <Content Include="Content\css\mis-main-bk.css" />
     <Content Include="Content\css\mis-main-non-interactive.css" />
     <Content Include="Content\css\mis-main-ctwtschedule.css" />
+    <Content Include="Content\css\mis-main-materials.css" />
     <Content Include="Content\css\mis-main-subschedule.css" />
     <Content Include="Content\css\mis-main.css" />
     <Content Include="Content\css\production-status-board.css" />
@@ -1279,6 +1280,8 @@
     <Content Include="Scripts\App\AdjustmentRootCause\Create.js" />
     <Content Include="Scripts\App\ProcessSheetCTWTSchedule\ProcessSheetCTWTSchedule.js" />
     <Content Include="Scripts\App\ProcessSheetCTWTSchedule\ProcessSheetCTWTSchedulePickList.js" />
+    <Content Include="Scripts\App\ProcessSheetMaterials\ProcessSheetMaterials.js" />
+    <Content Include="Scripts\App\ProcessSheetMaterials\ProcessSheetMaterialsStage.js" />
     <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedule.js" />
     <Content Include="Scripts\App\ProcessSheetSubSchedule\ProcessSheetSubSchedulePickList.js" />
     <Content Include="Scripts\App\ProductionStatusBoard\ProductionStatusBoard.js" />
