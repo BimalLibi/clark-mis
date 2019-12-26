@@ -18,7 +18,6 @@ namespace Service.Pattern.Service
         #region Initialization
         private readonly IAuthenticationHelper _authenticationHelper;
         private readonly IUnitOfWorkAsync _unitOfWork;
-        private readonly IProjectSheetRepository _projectSheetRepository;
         private readonly IStoredProcedureRepository _storeProcedureRepository;
         private readonly IProcessSheetMaterialsRepository _processSheetMaterialsRepo;
         private readonly IMaterialsProcessingStageRepository _materialsStageRepo;
@@ -27,12 +26,10 @@ namespace Service.Pattern.Service
         private readonly IProcessSheetMaterialsProcessingStageLogRepository _materialsProcessingStageLogRepo;
         private readonly IUserManagementService _userManagementService;
         private readonly ICommonService _commonService;
-        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
 
         public ProcessSheetMaterialsService(
             IAuthenticationHelper authenticationHelper,
             IUnitOfWorkAsync unitOfWork,
-            IProjectSheetRepository projectSheetRepository,
             IStoredProcedureRepository storeProcedureRepository,
             IProcessSheetMaterialsRepository processSheetMaterialsRepo,
             IMaterialsProcessingStageRepository materialsStageRepo,
@@ -40,12 +37,10 @@ namespace Service.Pattern.Service
             IProcessSheetMaterialsProcessingStageRepository materialsProcessingStageRepo,
             IProcessSheetMaterialsProcessingStageLogRepository materialsProcessingStageLogRepo,
             IUserManagementService userManagementService,
-            ICommonService commonService,
-            IProjectSheetScheduleService projectSheetScheduleService)
+            ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
             _unitOfWork = unitOfWork;
-            _projectSheetRepository = projectSheetRepository;
             _storeProcedureRepository = storeProcedureRepository;
             _processSheetMaterialsRepo = processSheetMaterialsRepo;
             _materialsStageRepo = materialsStageRepo;
@@ -54,7 +49,6 @@ namespace Service.Pattern.Service
             _materialsProcessingStageLogRepo = materialsProcessingStageLogRepo;
             _userManagementService = userManagementService;
             _commonService = commonService;
-            _projectSheetScheduleService = projectSheetScheduleService;
         }
 
         #endregion
@@ -155,7 +149,7 @@ namespace Service.Pattern.Service
 
         public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)
         {
-            var materialsStage = _materialsStageRepo.TableAsNoTracking
+            var materialsStage = _materialsStageRepo.GetAllQueryable()
                 .Where(x => x.Caption.Trim().ToLower() == stageName.ToLower()).FirstOrDefault();
             var materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
                 .Where(x => x.ProjectSheetId == projectSheetId && x.MaterialsProcessingStageId == materialsStage.Id)
@@ -177,7 +171,7 @@ namespace Service.Pattern.Service
             {
                 if (materialsProcessingStageStatus != null && isDelete)
                 {
-                    _materialsProcessingStageRepo.Delete(materialsProcessingStageStatus);
+                    _materialsProcessingStageStatusRepo.Delete(materialsProcessingStageStatus);
                 }
             }
         }
@@ -230,6 +224,18 @@ namespace Service.Pattern.Service
             var _materialsProcessingStageStatus = _materialsProcessingStageStatusRepo.GetAllQueryable()
                 .Where(x => x.ProjectSheetId == materialStatus.ProjectSheetId && x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId)
                 .FirstOrDefault();
+
+            var _materialsLog = new ProcessSheetMaterialsProcessingStageLog
+            {
+                Id = Guid.NewGuid(),
+                ProcessSheetMaterialsProcessingStageId = materialStatus.Id,
+                ModifiedDate = DateTime.Now,
+                CreatedBy = userId,
+                IsCompleted = materialStatus.IsCompleted
+            };
+
+            _materialsProcessingStageLogRepo.Insert(_materialsLog); // Insert to log
+
             if (_materialsProcessingStageStatus == null && materialStatus.IsCompleted)
             {
                 var objMaterialsProcessingStage = new ProcessSheetMaterialsProcessingStageStatus

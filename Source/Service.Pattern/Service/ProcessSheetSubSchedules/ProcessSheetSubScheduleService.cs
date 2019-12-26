@@ -358,7 +358,7 @@ namespace Service.Pattern.Service
             }
             if (pickListStatus.IsCompleted && !_curPickListStatus.IsRequired)
             {
-                return $"You cannot complete the {pickListStatus.SubScheduleProcessingStageName} stage as its not required.";
+                return $"You cannot complete the {pickListStatus.SubScheduleProcessingStageName} as its not required.";
             }
             if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStagePaint && pickListStatus.IsCompleted)
             {
@@ -370,7 +370,7 @@ namespace Service.Pattern.Service
                     .FirstOrDefault();
                 if (wldStatus.IsRequired && !wldStatus.IsCompleted)
                 {
-                    return "Please complete the Weld stage first.";
+                    return "Please complete Weld first.";
                 }
             }
             if (pickListStatus.SubScheduleProcessingStageName.Trim().ToLower() == AppConstants.SubStageWeld && !pickListStatus.IsCompleted)
@@ -383,7 +383,7 @@ namespace Service.Pattern.Service
                     .FirstOrDefault();
                 if (pntStatus.IsRequired && pntStatus.IsCompleted)
                 {
-                    return "Please undo the Paint stage first.";
+                    return "Please undo Paint first.";
                 }
             }
 
