@@ -26,5 +26,9 @@ namespace Service.Pattern.Utilities
         public const string CTWTStageOP = "OP";
         public const string CTWTStageCP = "CP";
         public const string CTWTStageSet = "SET";
+
+        public const string StatusInProcess = "InProcess";
+        public const string StatusComplete = "Complete";
+        public const string StatusCompleteClass = "status-green";
     }
 }

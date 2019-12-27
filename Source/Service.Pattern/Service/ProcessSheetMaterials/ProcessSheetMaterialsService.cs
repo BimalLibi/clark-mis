@@ -125,8 +125,8 @@ namespace Service.Pattern.Service
                    Id = y.ss.Id,
                    Name = y.ss.Caption,
                    OrderNumber = y.ss.SequenceNumber,
-                   Color = y.sp == null ? "" : "status-green",
-                   Status = y.sp == null ? "InProcess" : "Complete"
+                   Color = y.sp == null ? "" : AppConstants.StatusCompleteClass,
+                   Status = y.sp == null ? AppConstants.StatusInProcess : AppConstants.StatusComplete
                }).OrderBy(z => z.OrderNumber).ToList();
             }
 
