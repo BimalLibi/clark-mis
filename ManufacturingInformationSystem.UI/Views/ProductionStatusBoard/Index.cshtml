@@ -1,8 +1,8 @@
 ﻿@{
     ViewBag.Title = "Production Status Board";
     var line = (string)ViewBag.Line;
-    var pauseRefresh = (int)ViewBag.PauseRefresh;
-    var showBack = (int)ViewBag.ShowBack;
+    var pauseRefresh = ViewBag.PauseRefresh == null ? 0 : (int)ViewBag.PauseRefresh;
+    var showBack = ViewBag.ShowBack == null ? 0 : (int)ViewBag.ShowBack;
 }
 <!DOCTYPE html>
 <html>
@@ -72,7 +72,7 @@
                 </a>
             </div>
         </div>
-      
+
     </header>
 
     @{
@@ -512,4 +512,4 @@
         <h3>Invalid Request.</h3>
     }
 </body>
-        </html>
+</html>
