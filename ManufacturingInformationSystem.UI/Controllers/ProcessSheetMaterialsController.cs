@@ -56,6 +56,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _processSheetMaterialsService.SyncProjectSheetWithMaterials();
                 if (result)
                 {
+                    // Broadcast to Materials
+                    var materialsList = _processSheetMaterialsService.GetMaterials();
+                    _notificationService.BroadcastMaterialsChangeEvent(materialsList);
+
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully imported." }, JsonRequestBehavior.AllowGet);
                 }
                 else

@@ -35,6 +35,24 @@ namespace ManufacturingInformationSystem.Console
                         WebRequest request = WebRequest.Create(url);
                         WebResponse response = request.GetResponse();
                     }
+                    else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "SyncSubSchedules")
+                    {
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/ProcessSheetSubSchedule/QueueSubScheduleData?fromConsole=true";
+                        WebRequest request = WebRequest.Create(url);
+                        WebResponse response = request.GetResponse();
+                    }
+                    else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "SyncCTWTSchedules")
+                    {
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/ProcessSheetCTWTSchedule/QueueCTWTScheduleData";
+                        WebRequest request = WebRequest.Create(url);
+                        WebResponse response = request.GetResponse();
+                    }
+                    else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "SyncMaterials")
+                    {
+                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/ProcessSheetMaterials/QueueMaterialsData";
+                        WebRequest request = WebRequest.Create(url);
+                        WebResponse response = request.GetResponse();
+                    }
                     else
                     {
                         var _projectSheetService = Bootstrapper.Resolve<IProjectSheetService>();

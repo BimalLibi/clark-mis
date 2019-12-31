@@ -47,6 +47,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = _processSheetCTWTSchedulesService.SyncProjectSheetWithCTWTScheduleProcess();
                 if (result)
                 {
+                    // Broadcast to CTWT Status
+                    var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                    _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully imported." }, JsonRequestBehavior.AllowGet);
                 }
                 else

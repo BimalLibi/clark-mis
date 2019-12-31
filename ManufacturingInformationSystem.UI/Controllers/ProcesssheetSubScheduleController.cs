@@ -72,24 +72,27 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        public JsonResult QueueSubScheduleData()
+        public JsonResult QueueSubScheduleData(bool fromConsole = false)
         {
             try
             {
-                var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess();
+                var result = _processSheetSubSchedulesService.SyncProjectSheetWithSubScheduleProcess(fromConsole);
                 if (result)
                 {
                     // Broadcast to Sub Schedule Status
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
 
-                    // Broadcast to CTWT Status
-                    var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
-                    _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+                    if (!fromConsole)
+                    {
+                        // Broadcast to CTWT Status
+                        var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                        _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
 
-                    // Broadcast to Materials
-                    var materialsList = _processSheetMaterialsService.GetMaterials();
-                    _notificationService.BroadcastMaterialsChangeEvent(materialsList);
+                        // Broadcast to Materials
+                        var materialsList = _processSheetMaterialsService.GetMaterials();
+                        _notificationService.BroadcastMaterialsChangeEvent(materialsList);
+                    }
 
                     return Json(new { success = true, data = "", message = "Project Sheet data successfully synced." }, JsonRequestBehavior.AllowGet);
                 }

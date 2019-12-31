@@ -69,7 +69,7 @@ namespace Service.Pattern.Service
         #endregion
 
         #region SubSchedule Services
-        public bool SyncProjectSheetWithSubScheduleProcess()
+        public bool SyncProjectSheetWithSubScheduleProcess(bool fromConsole = false)
         {
             try
             {
@@ -113,11 +113,14 @@ namespace Service.Pattern.Service
                     _processSheetSubSchedulesRepo.Insert(subSchedule);
                 }
 
-                // Sync CTWT Schedules
-                _processSheetCTWTSchedulesService.SyncProjectSheetWithCTWTScheduleProcess(true);
+                if (!fromConsole)
+                {
+                    // Sync CTWT Schedules
+                    _processSheetCTWTSchedulesService.SyncProjectSheetWithCTWTScheduleProcess(true);
 
-                // Sync Materials Schedules
-                _processSheetMaterialsService.SyncProjectSheetWithMaterials(true);
+                    // Sync Materials Schedules
+                    _processSheetMaterialsService.SyncProjectSheetWithMaterials(true);
+                }               
 
                 _unitOfWork.Commit();
                 return true;

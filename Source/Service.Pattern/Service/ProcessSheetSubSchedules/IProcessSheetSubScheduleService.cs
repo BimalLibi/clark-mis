@@ -13,7 +13,7 @@ namespace Service.Pattern.Service
         string CheckPickListChangeStatus(ChangeSubSchedulePickListStatusDTO pickListStatus);
         ProcessSheetSubSchedulePickListDTO GetSubSchedulePicklistByProjectSheet(Guid projectSheetId);
         List<ProcessSheetSubSchedulesDTO> GetSubSchedules();
-        bool SyncProjectSheetWithSubScheduleProcess();
+        bool SyncProjectSheetWithSubScheduleProcess(bool fromConsole = false);
         void UnScheduleFromSubSchedules(Guid projectSheetId, Guid userId);
     }
 }

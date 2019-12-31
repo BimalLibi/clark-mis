@@ -147,6 +147,16 @@ namespace Service.Pattern.Service
             }
         }
 
+        public void RemoveCompletedProjectNumbersFromMaterials()
+        {
+            var _completedMaterialsList = _processSheetMaterialsRepo.GetAllQueryable()
+                .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, psm => psm.ProjectSheetId, mps => mps.ProjectSheetId, (psm, mps) => new { psm, mps })
+                .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.mps.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
+                .Where(x=> x.xmps.psm.IsDisplayed == true)
+                .Select(y=> y.xmps.mps)
+                .ToList();
+        }
+
         public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)
         {
             var materialsStage = _materialsStageRepo.GetAllQueryable()
@@ -225,7 +235,7 @@ namespace Service.Pattern.Service
                 .Where(x => x.ProjectSheetId == materialStatus.ProjectSheetId && x.MaterialsProcessingStageId == materialStatus.MaterialsProcessingStageId)
                 .FirstOrDefault();
 
-            if(_materialsProcessingStage == null)
+            if (_materialsProcessingStage == null)
             {
                 var _materials = new ProcessSheetMaterialsProcessingStage
                 {
