@@ -18,10 +18,12 @@
             LogBroadCast("materials list changed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, materialsSet: materialList}));
         },
 
-        broadcastRemoveMaterialsEvent: function (projectNumber) {
-            materials.removeByProperty('ProjectNumber', projectNumber);  
+        broadcastRemoveMaterialsEvent: function (projectSheetIdList) {
+            projectSheetIdList.forEach(function (projectSheetId) {
+                materials.removeByProperty('ProjectSheetId', projectSheetId); 
+            });
             var browserName = getBrowserName();
-            LogBroadCast("materials-projectnumber removed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
+            LogBroadCast("materials-projectnumber removed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectSheetIdSet: projectSheetIdList }));
         }
     });
 

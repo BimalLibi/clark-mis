@@ -133,28 +133,29 @@ namespace Service.Pattern.Service
             return _lstMaterials;
         }
 
-        public void UnScheduleFromMaterials(Guid projectSheetId, Guid userId)
+        public List<Guid> RemoveCompletedProjectNumbersFromMaterials()
         {
-            var processSheetMaterials = _processSheetMaterialsRepo.GetAllQueryable()
-                          .Where(x => x.ProjectSheetId == projectSheetId)
-                          .FirstOrDefault();
-            if (processSheetMaterials != null)
-            {
-                processSheetMaterials.IsDisplayed = false;
-                processSheetMaterials.ModifiedBy = userId;
-                processSheetMaterials.ModifiedDate = DateTime.Now;
-                _processSheetMaterialsRepo.Update(processSheetMaterials);
-            }
-        }
-
-        public void RemoveCompletedProjectNumbersFromMaterials()
-        {
+            var userId = GetUserId();
             var _completedMaterialsList = _processSheetMaterialsRepo.GetAllQueryable()
                 .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, psm => psm.ProjectSheetId, mps => mps.ProjectSheetId, (psm, mps) => new { psm, mps })
                 .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.mps.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
-                .Where(x=> x.xmps.psm.IsDisplayed == true)
-                .Select(y=> y.xmps.mps)
+                .Where(x => x.xmps.psm.IsDisplayed == true)
+                .GroupBy(a => a.xmps.psm.ProjectSheetId)
+                .Where(grp => grp.Count() == (_materialsStageRepo.TableAsNoTracking.Count()))
+                .Select(res => res.FirstOrDefault().xmps.psm)
                 .ToList();
+
+            _completedMaterialsList.ForEach(row =>
+            {
+                row.IsDisplayed = false;
+                row.ModifiedBy = userId;
+                row.ModifiedDate = DateTime.Now;
+                _processSheetMaterialsRepo.Update(row);
+            });
+
+            _unitOfWork.Commit();
+
+            return _completedMaterialsList.Select(x => x.ProjectSheetId).ToList();
         }
 
         public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)

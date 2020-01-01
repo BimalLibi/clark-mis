@@ -57,9 +57,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
             Clients.All.broadcastMaterialsChangeEvent(materialsList);
         }
 
-        public void BroadcastRemoveMaterialsEvent(string projectNumber)
+        public void BroadcastRemoveMaterialsEvent(List<Guid> lstProjectSheetId)
         {
-            Clients.All.broadcastRemoveMaterialsEvent(projectNumber);
+            Clients.All.broadcastRemoveMaterialsEvent(lstProjectSheetId);
         }
 
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
