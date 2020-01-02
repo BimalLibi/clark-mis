@@ -315,7 +315,7 @@ namespace Service.Pattern.Service
             }
             if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
             {
-                return _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                return _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName).Select(q => q.Id).FirstOrDefault();
             }
             else
             {

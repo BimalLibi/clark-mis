@@ -8,6 +8,8 @@ namespace Service.Pattern.Utilities
 {
     public static class AppConstants
     {
+        public const string AdminDefaultUserName = "admin";
+
         public const string HVLineSubScheduleDays = "HVLineSubScheduleDays";
         public const string LVLineSubScheduleDays = "LVLineSubScheduleDays";
         public const string CL3LineSubScheduleDays = "CL3LineSubScheduleDays";
@@ -30,5 +32,9 @@ namespace Service.Pattern.Utilities
         public const string StatusInProcess = "InProcess";
         public const string StatusComplete = "Complete";
         public const string StatusCompleteClass = "status-green";
+
+        public const string VariantOptionProductFeaturePain = "pain";
+        public const string VariantOptionColorOptionGreen = "GREEN";
+        public const string VariantOptionColorOptionBlack = "BLACK";
     }
 }

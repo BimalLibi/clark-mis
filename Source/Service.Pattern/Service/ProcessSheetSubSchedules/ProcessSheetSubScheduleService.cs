@@ -120,7 +120,7 @@ namespace Service.Pattern.Service
 
                     // Sync Materials Schedules
                     _processSheetMaterialsService.SyncProjectSheetWithMaterials(true);
-                }               
+                }
 
                 _unitOfWork.Commit();
                 return true;
@@ -144,7 +144,7 @@ namespace Service.Pattern.Service
             }
             if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
             {
-                return _userManagementService.GetAllUser().Where(q => q.UserName == "admin").Select(q => q.Id).FirstOrDefault();
+                return _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName).Select(q => q.Id).FirstOrDefault();
             }
             else
             {
@@ -465,14 +465,14 @@ namespace Service.Pattern.Service
                         switch (Enum.Parse(typeof(ItemPartServiceCodeEnum), item.ItemType, true))
                         {
                             case ItemPartServiceCodeEnum.WLD:
-                                _objPickList.ColorOption = "BLACK";
+                                _objPickList.ColorOption = AppConstants.VariantOptionColorOptionBlack;
                                 _subSchedulePickListRepo.Insert(_objPickList);
                                 SavePickListProcessingStage(_objPickList.Id, true, true);
                                 break;
                             case ItemPartServiceCodeEnum.PNT:
                                 var variantOption = _storeProcedureRepository.GetVariantOptionByProjectSheet(projectNumber)
-                                    .Where(x => x.ProductFeature.Trim().ToLower() == "pain").FirstOrDefault();
-                                _objPickList.ColorOption = variantOption == null ? "GREEN" : variantOption.OptionDescription.Trim();
+                                    .Where(x => x.ProductFeature.Trim().ToLower() == AppConstants.VariantOptionProductFeaturePain).FirstOrDefault();
+                                _objPickList.ColorOption = variantOption == null ? AppConstants.VariantOptionColorOptionGreen : variantOption.OptionDescription.Trim();
                                 _subSchedulePickListRepo.Insert(_objPickList);
                                 SavePickListProcessingStage(_objPickList.Id, false, true);
                                 break;
