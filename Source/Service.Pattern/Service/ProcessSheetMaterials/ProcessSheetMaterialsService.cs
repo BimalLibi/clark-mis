@@ -26,6 +26,7 @@ namespace Service.Pattern.Service
         private readonly IProcessSheetMaterialsProcessingStageLogRepository _materialsProcessingStageLogRepo;
         private readonly IUserManagementService _userManagementService;
         private readonly ICommonService _commonService;
+        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
 
         public ProcessSheetMaterialsService(
             IAuthenticationHelper authenticationHelper,
@@ -37,6 +38,7 @@ namespace Service.Pattern.Service
             IProcessSheetMaterialsProcessingStageRepository materialsProcessingStageRepo,
             IProcessSheetMaterialsProcessingStageLogRepository materialsProcessingStageLogRepo,
             IUserManagementService userManagementService,
+            IProjectSheetScheduleService projectSheetScheduleService,
             ICommonService commonService)
         {
             _authenticationHelper = authenticationHelper;
@@ -49,6 +51,7 @@ namespace Service.Pattern.Service
             _materialsProcessingStageLogRepo = materialsProcessingStageLogRepo;
             _userManagementService = userManagementService;
             _commonService = commonService;
+            _projectSheetScheduleService = projectSheetScheduleService;
         }
 
         #endregion
@@ -117,7 +120,18 @@ namespace Service.Pattern.Service
 
             foreach (var item in _lstMaterials)
             {
-                item.Stages = _materialsStageRepo.TableAsNoTracking.Where(x => x.IsActive == true)
+                IQueryable<MaterialsProcessingStage> _materialStages;
+
+                if (item.ClassLine.Trim().ToLower() == AppConstants.HVLine)
+                {
+                    _materialStages = _materialsStageRepo.TableAsNoTracking.Where(x => x.IsActive == true);
+                }
+                else
+                {
+                    _materialStages = _materialsStageRepo.TableAsNoTracking.Where(x => x.IsActive == true && x.Caption.Trim() != AppConstants.CTWTStageCP);
+                }
+
+                item.Stages = _materialStages
                .GroupJoin(_materialsProcessingStageStatusRepo.TableAsNoTracking, ss => ss.Id, sp => sp.MaterialsProcessingStageId,
                (ss, sp) => new { ss, sp = sp.Where(o => o.ProjectSheetId == item.ProjectSheetId).FirstOrDefault() })
                .Select(y => new MaterialsProcessingStagesDTO
@@ -136,16 +150,30 @@ namespace Service.Pattern.Service
         public List<Guid> RemoveCompletedProjectNumbersFromMaterials()
         {
             var userId = GetUserId();
-            var _completedMaterialsList = _processSheetMaterialsRepo.GetAllQueryable()
-                .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, psm => psm.ProjectSheetId, mps => mps.ProjectSheetId, (psm, mps) => new { psm, mps })
-                .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.mps.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
-                .Where(x => x.xmps.psm.IsDisplayed == true)
+            var _lstMaterials = _storeProcedureRepository.GetMaterials();
+
+            var _completedHVlineMaterialList = _lstMaterials
+                .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, m => m.ProjectSheetId, psm => psm.ProjectSheetId, (m, psm) => new { m, psm })
+                .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.psm.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
+                .Where(x => x.xmps.m.ClassLine.Trim().ToLower() == AppConstants.HVLine)
                 .GroupBy(a => a.xmps.psm.ProjectSheetId)
                 .Where(grp => grp.Count() == (_materialsStageRepo.TableAsNoTracking.Count()))
-                .Select(res => res.FirstOrDefault().xmps.psm)
-                .ToList();
+                .Select(res => res.FirstOrDefault().xmps.psm);
 
-            _completedMaterialsList.ForEach(row =>
+            var _completedOtherlinesMaterialList = _lstMaterials
+               .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, m => m.ProjectSheetId, psm => psm.ProjectSheetId, (m, psm) => new { m, psm })
+               .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.psm.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
+               .Where(x => x.xmps.m.ClassLine.Trim().ToLower() != AppConstants.HVLine)
+               .GroupBy(a => a.xmps.psm.ProjectSheetId)
+               .Where(grp => grp.Count() == (_materialsStageRepo.TableAsNoTracking.Count()) - 1)
+               .Select(res => res.FirstOrDefault().xmps.psm);
+
+            var allCompletedMaterialList = _completedHVlineMaterialList.Concat(_completedOtherlinesMaterialList)
+                .Join(_processSheetMaterialsRepo.GetAllQueryable(), com => com.ProjectSheetId, pm => pm.ProjectSheetId, (com, pm) => new { com, pm })
+                .Distinct()
+                .Select(x => x.pm).ToList();
+
+            allCompletedMaterialList.ForEach(row =>
             {
                 row.IsDisplayed = false;
                 row.ModifiedBy = userId;
@@ -155,7 +183,7 @@ namespace Service.Pattern.Service
 
             _unitOfWork.Commit();
 
-            return _completedMaterialsList.Select(x => x.ProjectSheetId).ToList();
+            return allCompletedMaterialList.Select(x => x.ProjectSheetId).ToList();
         }
 
         public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)

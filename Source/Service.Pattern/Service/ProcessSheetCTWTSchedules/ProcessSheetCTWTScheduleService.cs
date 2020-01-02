@@ -28,7 +28,7 @@ namespace Service.Pattern.Service
         private readonly IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository _ctwtSchedulePickListProcessingStageLogRepo;
         private readonly IUserManagementService _userManagementService;
         private readonly ICommonService _commonService;
-        private readonly IProjectSheetScheduleService _projectSheetScheduleService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
 
         public ProcessSheetCTWTScheduleService(
             IAuthenticationHelper authenticationHelper,
@@ -43,7 +43,7 @@ namespace Service.Pattern.Service
             IProcessSheetCTWTSchedulePicklistProcessingStageLogRepository ctwtSchedulePickListProcessingStageLogRepo,
             IUserManagementService userManagementService,
             ICommonService commonService,
-            IProjectSheetScheduleService projectSheetScheduleService)
+            IProcessSheetMaterialsService processSheetMaterialsService)
         {
             _authenticationHelper = authenticationHelper;
             _unitOfWork = unitOfWork;
@@ -57,7 +57,7 @@ namespace Service.Pattern.Service
             _ctwtSchedulePickListProcessingStageLogRepo = ctwtSchedulePickListProcessingStageLogRepo;
             _userManagementService = userManagementService;
             _commonService = commonService;
-            _projectSheetScheduleService = projectSheetScheduleService;
+            _processSheetMaterialsService = processSheetMaterialsService;
         }
 
         #endregion
@@ -314,9 +314,11 @@ namespace Service.Pattern.Service
             return "";
         }
 
-        public CTWTSchedulePickListStagesDTO ChangeCTWTSchedulePickListStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
+        public CTWTSchedulePickListStagesDTO ChangeCTWTSchedulePickListStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus, out bool isAllComplete)
         {
             Guid userId = GetUserId(pickListStatus.PassCode);
+            isAllComplete = false;
+
             var _curPickListStatus = _ctwtSchedulePickListProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
             _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
@@ -347,6 +349,16 @@ namespace Service.Pattern.Service
             {
                 // Check and update ProcessSheetCTWTScheduleProcessingStageStatus table.
                 UpdateCTWTScheduleProcessingStage(pickListStatus, userId);
+                isAllComplete = true;
+
+                if (pickListStatus.IsCompleted)
+                {
+                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageCP, false);
+                }
+                else
+                {
+                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageCP, true);
+                }
             }
 
             _unitOfWork.Commit();

@@ -168,7 +168,7 @@
             }
         },
         methods: {
-            getClassName(stage) {
+            getClassName: function (stage) {
                 return stage.Name.trim().toUpperCase() === "KITTED" && stage.Id !== '' ? "stage-kitted" : "";
             }
         }
@@ -176,7 +176,20 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="projectitem.Stages"></project-stages></div>',
+        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="setStages(projectitem)"></project-stages></div>',
+        methods: {
+            setStages: function (projectItem) {
+                if (projectItem.ClassLine.trim().toLowerCase() === "hvline") {
+                    return projectItem.Stages;
+                }
+                else {
+                    var stages = projectItem.Stages.filter(function (stage) {
+                        return stage.Name !== "CP";
+                    });
+                    return stages;
+                }
+            }
+        }
     });
        
     setInterval(function () {
@@ -216,20 +229,20 @@
                         return el["ClassLine"] == "hvline";
                     });
 
-                    arr = AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt));
+                    arr = AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt), 'hvline');
                     return arr;
                 },
                 lvlineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["ClassLine"] == "lvline";
                     });
-                    return AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt));
+                    return AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt), 'lvline');
                 },
                 class3lineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["ClassLine"] == "class3line";
                     });
-                    return AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt));
+                    return AddDummyDataToArr(arr.sortBy('SequenceNumber', 0, parseInt), 'class3line');
                 }
             },
             methods: {
@@ -240,7 +253,7 @@
         return app;
     }
     
-    function AddDummyDataToArr(arr) {
+    function AddDummyDataToArr(arr, ClassLine) {
         var pageSize = 15;
         if (arr.length < 15) {
             var maxDummyData = pageSize - arr.length;
@@ -248,7 +261,7 @@
                 arr.push({
                     ProjectSheetId: "",
                     Name: "",
-                    ClassLine: "",
+                    ClassLine: ClassLine,
                     ProjectNumber: "",
                     Model: '',
                     SequenceNumber: '',
@@ -271,17 +284,24 @@
                         },
                         {
                             Id: '',
-                            Name: 'Kitted',
+                            Name: 'CP',
                             Status: 'NoAction',
                             Color: '',
                             OrderNumber: 3
                         },
                         {
                             Id: '',
-                            Name: 'Set',
+                            Name: 'Kitted',
                             Status: 'NoAction',
                             Color: '',
                             OrderNumber: 4
+                        },
+                        {
+                            Id: '',
+                            Name: 'Set',
+                            Status: 'NoAction',
+                            Color: '',
+                            OrderNumber: 5
                         }
                     ]
                 })
@@ -404,17 +424,24 @@
                     },
                     {
                         Id: '',
-                        Name: 'Kitted',
+                        Name: 'CP',
                         Status: 'NoAction',
                         Color: '',
                         OrderNumber: 3
                     },
                     {
                         Id: '',
-                        Name: 'Set',
+                        Name: 'Kitted',
                         Status: 'NoAction',
                         Color: '',
                         OrderNumber: 4
+                    },
+                    {
+                        Id: '',
+                        Name: 'Set',
+                        Status: 'NoAction',
+                        Color: '',
+                        OrderNumber: 5
                     }
                 ]
             });

@@ -16,6 +16,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
     public class ProcessSheetCTWTScheduleController : Controller
     {
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
+        private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IStoredProcedureRepository _storedProcedureRepository;
         private MessageNotification _notificationService;
@@ -23,12 +24,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public ProcessSheetCTWTScheduleController(
             IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
             IProjectSheetService projectSheetService,
-            IStoredProcedureRepository storedProcedureRepository
+            IStoredProcedureRepository storedProcedureRepository,
+            IProcessSheetMaterialsService processSheetMaterialsService
             )
         {
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
             _projectSheetService = projectSheetService;
             _storedProcedureRepository = storedProcedureRepository;
+            _processSheetMaterialsService = processSheetMaterialsService;
             _notificationService = MessageNotification.Instance;
         }
 
@@ -122,7 +125,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var result = _storedProcedureRepository.GetCTWTSchedulesPickListPrintByProjectSheet(projectSheetId);
             return View(result);
         }
-        
+
         [HttpPost]
         public JsonResult ChangeCTWTSchedulePicklistStatus(ChangeCTWTSchedulePickListStatusDTO pickListStatus)
         {
@@ -136,9 +139,20 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 string checkPickList = _processSheetCTWTSchedulesService.CheckCTWTPickListChangeStatus(pickListStatus);
                 if (checkPickList == "")
                 {
-                    var result = _processSheetCTWTSchedulesService.ChangeCTWTSchedulePickListStatus(pickListStatus);
-                    var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
-                    _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+                    bool isAllComplete;
+                    var result = _processSheetCTWTSchedulesService.ChangeCTWTSchedulePickListStatus(pickListStatus, out isAllComplete);
+
+                    if (isAllComplete)
+                    {
+                        // Broadcast to CTWT Schedule Status.
+                        var ctwtScheduleList = _processSheetCTWTSchedulesService.GetCTWTSchedules();
+                        _notificationService.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+
+                        // Materials broadcast
+                        var materialsList = _processSheetMaterialsService.GetMaterials();
+                        _notificationService.BroadcastMaterialsChangeEvent(materialsList);
+
+                    }
 
                     return Json(new { success = true, data = "" }, JsonRequestBehavior.AllowGet);
                 }
