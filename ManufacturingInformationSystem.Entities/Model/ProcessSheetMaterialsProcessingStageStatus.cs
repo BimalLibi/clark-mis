@@ -21,6 +21,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid ProjectSheetId { get; set; }
         public virtual ProjectSheet ProjectSheet { get; set; }
 
+        public bool IsNotRequired { get; set; }
+
         [Required]
         [ForeignKey("MaterialsProcessingStage")]
         public Guid MaterialsProcessingStageId { get; set; }

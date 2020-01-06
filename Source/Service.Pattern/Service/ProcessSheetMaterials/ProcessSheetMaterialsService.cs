@@ -139,7 +139,7 @@ namespace Service.Pattern.Service
                    Id = y.ss.Id,
                    Name = y.ss.Caption,
                    OrderNumber = y.ss.SequenceNumber,
-                   Color = y.sp == null ? "" : AppConstants.StatusCompleteClass,
+                   Color = y.sp == null ? "" : y.sp.IsNotRequired ? AppConstants.StatusNotRequiredClass : AppConstants.StatusCompleteClass,
                    Status = y.sp == null ? AppConstants.StatusInProcess : AppConstants.StatusComplete
                }).OrderBy(z => z.OrderNumber).ToList();
             }
@@ -161,7 +161,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)
+        public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete, bool isNotRequired = false)
         {
             var materialsStage = _materialsStageRepo.GetAllQueryable()
                 .Where(x => x.Caption.Trim().ToLower() == stageName.ToLower()).FirstOrDefault();
@@ -175,6 +175,7 @@ namespace Service.Pattern.Service
                 {
                     Id = Guid.NewGuid(),
                     ProjectSheetId = projectSheetId,
+                    IsNotRequired = isNotRequired,
                     MaterialsProcessingStageId = materialsStage.Id,
                     CreatedBy = userId,
                     CreatedDate = DateTime.Now

@@ -338,6 +338,10 @@
     <Compile Include="Migrations\201912230720357_MaterialsChange.Designer.cs">
       <DependentUpon>201912230720357_MaterialsChange.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202001060558135_SubScheduleMaterialsIsNotRequiredAdded.cs" />
+    <Compile Include="Migrations\202001060558135_SubScheduleMaterialsIsNotRequiredAdded.Designer.cs">
+      <DependentUpon>202001060558135_SubScheduleMaterialsIsNotRequiredAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -571,6 +575,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201912230720357_MaterialsChange.resx">
       <DependentUpon>201912230720357_MaterialsChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202001060558135_SubScheduleMaterialsIsNotRequiredAdded.resx">
+      <DependentUpon>202001060558135_SubScheduleMaterialsIsNotRequiredAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

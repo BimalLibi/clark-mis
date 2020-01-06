@@ -32,6 +32,7 @@ namespace Service.Pattern.Utilities
         public const string StatusInProcess = "InProcess";
         public const string StatusComplete = "Complete";
         public const string StatusCompleteClass = "status-green";
+        public const string StatusNotRequiredClass = "status-black";
 
         public const string VariantOptionProductFeaturePain = "pain";
         public const string VariantOptionColorOptionGreen = "GREEN";

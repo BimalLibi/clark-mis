@@ -166,7 +166,7 @@ namespace Service.Pattern.Service
                    Id = y.ss.Id,
                    Name = y.ss.Name,
                    OrderNumber = y.ss.SequenceNumber,
-                   Color = y.sp == null ? "" : AppConstants.StatusCompleteClass,
+                   Color = y.sp == null ? "" : y.sp.IsNotRequired ? AppConstants.StatusNotRequiredClass : AppConstants.StatusCompleteClass,
                    Status = y.sp == null ? AppConstants.StatusInProcess : AppConstants.StatusComplete
                }).OrderBy(z => z.OrderNumber).ToList();
             }
@@ -247,14 +247,17 @@ namespace Service.Pattern.Service
 
                 if (pickListStatus.IsCompleted)
                 {
-                    // Check and update remaining stages in ProcessSheetSubScheduleProcessingStageStatus if any.
+                    // Check and update remaining not required stages in ProcessSheetSubScheduleProcessingStageStatus if any.
                     var _subScheduleStage = _subScheduleStageRepo.TableAsNoTracking
                         .Where(x => x.Id != pickListStatus.SubScheduleProcessingStageId).ToList();
                     foreach (var sstage in _subScheduleStage)
                     {
                         pickListStatus.IsCompleted = true;
                         pickListStatus.SubScheduleProcessingStageId = sstage.Id;
-                        UpdateSubScheduleProcessingStage(pickListStatus, userId);
+                        UpdateSubScheduleProcessingStage(pickListStatus, userId, true);
+
+                        // Materials Weld/Paint stage update
+                        _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, sstage.Name, false, true);
                     }
 
                     // CTWT Schedules OP stage update
@@ -323,7 +326,7 @@ namespace Service.Pattern.Service
             };
         }
 
-        private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId)
+        private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId, bool isNotRequired = false)
         {
             var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
                 .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
@@ -336,6 +339,7 @@ namespace Service.Pattern.Service
                     CreatedBy = userId,
                     CreatedDate = DateTime.Now,
                     ProjectSheetId = pickListStatus.ProjectSheetId,
+                    IsNotRequired = isNotRequired,
                     SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId
                 };
                 _subScheduleProcessingStageRepo.Insert(objSSProcessingStage);
@@ -343,12 +347,6 @@ namespace Service.Pattern.Service
             else if (_subScheduleProcessingStage != null && !pickListStatus.IsCompleted)
             {
                 _subScheduleProcessingStageRepo.Delete(_subScheduleProcessingStage);
-            }
-            else
-            {
-                _subScheduleProcessingStage.ModifiedBy = userId;
-                _subScheduleProcessingStage.ModifiedDate = DateTime.Now;
-                _subScheduleProcessingStageRepo.Update(_subScheduleProcessingStage);
             }
         }
 
