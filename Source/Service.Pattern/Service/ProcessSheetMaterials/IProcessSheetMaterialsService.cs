@@ -12,7 +12,7 @@ namespace Service.Pattern.Service
         string CheckMaterialsChangeStatus(MaterialsProcessStageDTO pickListStatus);
         List<ProcessSheetMaterialsDTO> GetMaterials();
         MaterialsProcessStageDTO GetMaterialStageStatus(MaterialsProcessStageDTO materialStatus);
-        List<Guid> RemoveCompletedProjectNumbersFromMaterials();
+        void UnShcheduleFromMaterials(Guid projectSheetId, Guid userId);
         bool SyncProjectSheetWithMaterials(bool suppressUnitOfWork = false);
         void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete);
         MaterialsProcessStageDTO UpdateMaterialsProcessingStage(MaterialsProcessStageDTO materialStatus);

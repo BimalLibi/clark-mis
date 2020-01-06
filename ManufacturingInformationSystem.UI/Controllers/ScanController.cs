@@ -204,7 +204,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         notificationService.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
                     }
-                }                             
+                }
+                else if (processingStage == "Closed Station")
+                {
+                    // Broadcast remove from Materials Status
+                    string[] pNum = projectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        notificationService.BroadcastRemoveMaterialsEvent(pNum[1].Trim());
+                    }
+                }
             }
             else
             {

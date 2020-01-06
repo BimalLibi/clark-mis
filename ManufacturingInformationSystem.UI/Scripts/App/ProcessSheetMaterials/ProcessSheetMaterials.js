@@ -15,15 +15,13 @@
             materials.mergeUniqueByProperty(materialList, 'ProjectNumber');
             renderSetMaterialsElement();
             var browserName = getBrowserName();
-            LogBroadCast("materials list changed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, materialsSet: materialList}));
+            LogBroadCast("materials list changed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, materialsSet: materialList }));
         },
 
-        broadcastRemoveMaterialsEvent: function (projectSheetIdList) {
-            projectSheetIdList.forEach(function (projectSheetId) {
-                materials.removeByProperty('ProjectSheetId', projectSheetId); 
-            });
+        broadcastRemoveMaterialsEvent: function (projectNumber) {
+            materials.removeByProperty('ProjectNumber', projectNumber);
             var browserName = getBrowserName();
-            LogBroadCast("materials-projectnumber removed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectSheetIdSet: projectSheetIdList }));
+            LogBroadCast("materials-projectnumber removed", "Interactive UI", JSON.stringify({ machineName: machineName, browserName: browserName, projectNumber: projectNumber }));
         }
     });
 
@@ -126,7 +124,7 @@
             if (setMaterialsResp.success) {
                 materials.mergeUniqueByProperty(setMaterialsResp.data, 'ProjectNumber');
             }
-            
+
             var windowWidth = $(window).width();
             var _height = '450px';
             if (windowWidth >= 1400) {
@@ -157,7 +155,7 @@
             return rv;
         }, {});
     }
-    
+
     Vue.component('project-stages', {
         props: ['projectstages'],
         template:
@@ -191,7 +189,7 @@
             }
         }
     });
-       
+
     setInterval(function () {
         var now = new Date();
         if (now.getHours() < 12) {
@@ -252,7 +250,7 @@
 
         return app;
     }
-    
+
     function AddDummyDataToArr(arr, ClassLine) {
         var pageSize = 15;
         if (arr.length < 15) {

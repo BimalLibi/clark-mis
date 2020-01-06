@@ -53,12 +53,6 @@ namespace ManufacturingInformationSystem.Console
                         WebRequest request = WebRequest.Create(url);
                         WebResponse response = request.GetResponse();
                     }
-                    else if (System.Configuration.ConfigurationManager.AppSettings["AppSetting"] == "RefreshMaterials")
-                    {
-                        var url = System.Configuration.ConfigurationManager.AppSettings["HostedURL"] + "/ProcessSheetMaterials/RemoveCompletedProjectNumberFromMaterials";
-                        WebRequest request = WebRequest.Create(url);
-                        WebResponse response = request.GetResponse();
-                    }
                     else
                     {
                         var _projectSheetService = Bootstrapper.Resolve<IProjectSheetService>();

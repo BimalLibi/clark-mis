@@ -74,25 +74,25 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        public JsonResult RemoveCompletedProjectNumberFromMaterials()
-        {
-            try
-            {
-                var projectSheetIdList = _processSheetMaterialsService.RemoveCompletedProjectNumbersFromMaterials();
-                if(projectSheetIdList.Count > 0)
-                {
-                    // Broadcast to Materials
-                    _notificationService.BroadcastRemoveMaterialsEvent(projectSheetIdList);
-                }                
+        //public JsonResult RemoveCompletedProjectNumberFromMaterials()
+        //{
+        //    try
+        //    {
+        //        var projectSheetIdList = _processSheetMaterialsService.UnShcheduleFromMaterials();
+        //        if(projectSheetIdList.Count > 0)
+        //        {
+        //            // Broadcast to Materials
+        //            _notificationService.BroadcastRemoveMaterialsEvent(projectSheetIdList);
+        //        }                
 
-                return Json(new { success = true, data = "", message = "Materials Status successfully updated." }, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-                Log.Error($"Materials-{ex.Message}", ex);
-                return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
-            }
-        }
+        //        return Json(new { success = true, data = "", message = "Materials Status successfully updated." }, JsonRequestBehavior.AllowGet);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Log.Error($"Materials-{ex.Message}", ex);
+        //        return Json(new { success = false, message = "The process cannot be continued because of error." }, JsonRequestBehavior.AllowGet);
+        //    }
+        //}
 
         public JsonResult GetMaterials()
         {

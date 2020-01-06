@@ -179,7 +179,7 @@ namespace Service.Pattern.Service
                 {
                     model.ActualSetDate = DateTime.Now;
 
-                    // Update subschedule status.
+                    // Unschedule project number from subschedule status.
                     _processSheetSubSchedulesService.UnScheduleFromSubSchedules(projectId, userId);
 
                     // Update ctwt SET status.
@@ -201,6 +201,9 @@ namespace Service.Pattern.Service
                 }
                 else if (processingStage == "Closed Station")
                 {
+                    // Unschedule project number from Material Status.
+                    _processSheetMaterialsService.UnShcheduleFromMaterials(projectId, userId);
+
                     model.ProjectCloseDate = DateTime.Now;
                 }
 

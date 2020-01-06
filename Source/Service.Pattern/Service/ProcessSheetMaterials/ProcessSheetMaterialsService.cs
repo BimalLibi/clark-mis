@@ -147,43 +147,18 @@ namespace Service.Pattern.Service
             return _lstMaterials;
         }
 
-        public List<Guid> RemoveCompletedProjectNumbersFromMaterials()
+        public void UnShcheduleFromMaterials(Guid projectSheetId, Guid userId)
         {
-            var userId = GetUserId();
-            var _lstMaterials = _storeProcedureRepository.GetMaterials();
-
-            var _completedHVlineMaterialList = _lstMaterials
-                .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, m => m.ProjectSheetId, psm => psm.ProjectSheetId, (m, psm) => new { m, psm })
-                .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.psm.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
-                .Where(x => x.xmps.m.ClassLine.Trim().ToLower() == AppConstants.HVLine)
-                .GroupBy(a => a.xmps.psm.ProjectSheetId)
-                .Where(grp => grp.Count() == (_materialsStageRepo.TableAsNoTracking.Count()))
-                .Select(res => res.FirstOrDefault().xmps.psm);
-
-            var _completedOtherlinesMaterialList = _lstMaterials
-               .Join(_materialsProcessingStageStatusRepo.TableAsNoTracking, m => m.ProjectSheetId, psm => psm.ProjectSheetId, (m, psm) => new { m, psm })
-               .Join(_materialsStageRepo.TableAsNoTracking, xmps => xmps.psm.MaterialsProcessingStageId, ms => ms.Id, (xmps, ms) => new { xmps, ms })
-               .Where(x => x.xmps.m.ClassLine.Trim().ToLower() != AppConstants.HVLine)
-               .GroupBy(a => a.xmps.psm.ProjectSheetId)
-               .Where(grp => grp.Count() == (_materialsStageRepo.TableAsNoTracking.Count()) - 1)
-               .Select(res => res.FirstOrDefault().xmps.psm);
-
-            var allCompletedMaterialList = _completedHVlineMaterialList.Concat(_completedOtherlinesMaterialList)
-                .Join(_processSheetMaterialsRepo.GetAllQueryable(), com => com.ProjectSheetId, pm => pm.ProjectSheetId, (com, pm) => new { com, pm })
-                .Distinct()
-                .Select(x => x.pm).ToList();
-
-            allCompletedMaterialList.ForEach(row =>
+            var processSheetMaterials = _processSheetMaterialsRepo.GetAllQueryable()
+                         .Where(x => x.ProjectSheetId == projectSheetId)
+                         .FirstOrDefault();
+            if (processSheetMaterials != null)
             {
-                row.IsDisplayed = false;
-                row.ModifiedBy = userId;
-                row.ModifiedDate = DateTime.Now;
-                _processSheetMaterialsRepo.Update(row);
-            });
-
-            _unitOfWork.Commit();
-
-            return allCompletedMaterialList.Select(x => x.ProjectSheetId).ToList();
+                processSheetMaterials.IsDisplayed = false;
+                processSheetMaterials.ModifiedBy = userId;
+                processSheetMaterials.ModifiedDate = DateTime.Now;
+                _processSheetMaterialsRepo.Update(processSheetMaterials);
+            }
         }
 
         public void UpdateMaterialsProcessingStage(Guid projectSheetId, Guid userId, string stageName, bool isDelete)

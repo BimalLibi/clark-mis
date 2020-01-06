@@ -284,10 +284,11 @@ namespace Service.Pattern.Service
                 if (singleStageStatus.Count == 0)
                 {
                     isAllComplete = null;
+                    UpdateSubScheduleProcessingStage(pickListStatus, userId);
+
                     // Update Material Weld/Paint status
                     if (pickListStatus.IsCompleted)
                     {
-                        UpdateSubScheduleProcessingStage(pickListStatus, userId);
                         _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
                     }
                     else
