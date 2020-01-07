@@ -62,14 +62,7 @@
                     <div class="col-md-12">
                         <label>Category<span class="text-danger">*</span></label>
                         <div class="btn-group bootstrap-select form-control">
-                            @if (Model.HasBeenReferenced)
-                            {
-                                @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category", disabled = "disabled" })
-                            }
-                            else
-                            {
-                                @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })
-                            }
+                            @Html.DropDownListFor(q => q.CategoryId, _questionCategory, "--Select Catetory--", new { @class = "dropdown-toggle", @required = "required", @id = "Category" })
                             @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
                         </div>
                     </div>
@@ -80,14 +73,7 @@
                     <div class="col-md-12">
                         <label>Severity Level<span class="text-danger">*</span></label>
                         <div class="btn-group bootstrap-select form-control">
-                            @if (Model.HasBeenReferenced)
-                            {
-                                @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity", disabled = "disabled" })
-                            }
-                            else
-                            {
-                                @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity" })
-                            }
+                            @Html.DropDownListFor(q => q.SeverityId, _questionSeverity, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "Severity" })
                             @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
                         </div>
                     </div>
