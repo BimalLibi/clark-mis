@@ -61,7 +61,37 @@ window.app.processSheetSubSchedule = (function ($) {
         });
 
         $(document).on('click', '.print-btn', fnOpenPassCodePopUp);
+
+        $(window).resize(function () { // For slimscroll     
+            var subScheduleGrid = $('#div-subschedule-picklist').find('.tbl-content') || null;
+            if (subScheduleGrid) {
+                subScheduleGrid.slimScroll({ destroy: true });
+                initSlimScroll();
+            }
+        });
     }
+
+    var initSlimScroll = function () {
+        var scrollTop = $(window).scrollTop();
+        var elementOffset = 0;
+
+        if ($('#div-subschedule-picklist').find('.tbl-header').length > 0) {
+            elementOffset = $('.tbl-header').offset().top;
+        }
+
+        var distance = (elementOffset - scrollTop);
+        var tableHeight = $(window).height() - distance - $('#div-subschedule-picklist').find('.tbl-header').height();
+
+        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70; //to fixed scroll going down issue
+        $('#div-subschedule-picklist').find('.tbl-content').slimScroll({
+            size: '14px',
+            width: '100%',
+            axis: 'y',
+            height: _horiheight + 'px',
+            alwaysVisible: true,
+            touchScrollStep: 1
+        });
+    };
 
     var ajaxLoader = function () {
         if ($('#loadingDiv').length == 0) {
@@ -98,7 +128,7 @@ window.app.processSheetSubSchedule = (function ($) {
         $(targetElement).find('#projectSheetData').html($(this).children().find('span.project').html().trim());
         fnGetSubSchedulePicklist();
     }
-   
+
     var fnValidatePassCodeForPrint = function (passcodeArg) {
         var passcodeValue = passcodeArg;
         if (passcodeValue === "") {
@@ -153,6 +183,7 @@ window.app.processSheetSubSchedule = (function ($) {
     var fnGetSubSchedulePicklist = function () {
         $.get('/ProcessSheetSubSchedule/GetSubSchedulePicklistViewByProject', { projectSheetId: projectSheetId }, function (response) {
             $(targetElement).find('div .table-detail').html(response);
+            initSlimScroll();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({

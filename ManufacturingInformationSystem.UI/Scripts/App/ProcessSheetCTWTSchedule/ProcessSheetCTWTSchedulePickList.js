@@ -61,7 +61,37 @@ window.app.processSheetCTWTSchedule = (function ($) {
         });
 
         $(document).on('click', '.print-btn', fnOpenPassCodePopUp);
+
+        $(window).resize(function () { // For slimscroll     
+            var ctwtScheduleGrid = $('#div-ctwt-picklist').find('.tbl-content') || null;
+            if (ctwtScheduleGrid) {
+                ctwtScheduleGrid.slimScroll({ destroy: true });
+                initSlimScroll();
+            }
+        });
     }
+
+    var initSlimScroll = function () {
+        var scrollTop = $(window).scrollTop();
+        var elementOffset = 0;
+
+        if ($('#div-ctwt-picklist').find('.tbl-header').length > 0) {
+            elementOffset = $('.tbl-header').offset().top;
+        }
+
+        var distance = (elementOffset - scrollTop);
+        var tableHeight = $(window).height() - distance - $('#div-ctwt-picklist').find('.tbl-header').height();
+
+        var _horiheight = $(window).width() <= 768 ? 360 : tableHeight - 70; //to fixed scroll going down issue
+        $('#div-ctwt-picklist').find('.tbl-content').slimScroll({
+            size: '14px',
+            width: '100%',
+            axis: 'y',
+            height: _horiheight + 'px',
+            alwaysVisible: true,
+            touchScrollStep: 1
+        });
+    };
 
     var ajaxLoader = function () {
         if ($('#loadingDiv').length == 0) {
@@ -155,6 +185,7 @@ window.app.processSheetCTWTSchedule = (function ($) {
     var fnGetCTWTSchedulePicklist = function () {
         $.get('/processSheetCTWTSchedule/GetCTWTSchedulePicklistViewByProject', { projectSheetId: projectSheetId }, function (response) {
             $(targetElement).find('div .table-detail').html(response);
+            initSlimScroll();
         }).fail(function (err) {
             var message = "Error occurred. Query cannot be processed.";
             swal({

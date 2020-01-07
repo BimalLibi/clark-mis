@@ -279,32 +279,36 @@ header h1 {
     max-width: 768px;
     margin: 0 auto !important;
 }
+
 #subschedule-picklist .well {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
 }
+
     #subschedule-picklist .well span {
         font-weight: 600;
         color: #fff;
-        font-size:25px;
+        font-size: 25px;
     }
+
 #subschedule-picklist .table2 thead tr th:first-child {
     border-radius: 5px 0 0 5px !important;
 }
+
 #subschedule-picklist .table2 thead tr th:last-child {
     border-radius: 0 5px 5px 0 !important;
 }
+
 #subschedule-picklist .subschedule-btn-wrapper {
     margin: 100px 150px 10px;
 }
-#subschedule-picklist .sub-schedule-part, #subschedule-picklist  .sub-schedule-desc {
+
+#subschedule-picklist .sub-schedule-part, #subschedule-picklist .sub-schedule-desc {
     width: auto !important;
 }
-#subschedule-picklist .table2 td {
-    width: auto
-}
-@media(min-width:768px){
+
+@media(min-width:768px) {
     #subschedule-picklist .sub-schedule-process {
         width: 100px !important;
     }
@@ -315,6 +319,7 @@ header h1 {
     justify-content: center;
     width: 100% !important;
 }
+
 #subschedule-picklist .tbl-content {
     overflow: hidden;
 }
@@ -800,9 +805,11 @@ header h1 {
     max-width: 1170px;
     margin: 0 auto;
 }
-.hero-section.big {
-    max-width: 1600px;
-}
+
+    .hero-section.big {
+        max-width: 1600px;
+    }
+
 .listing-wrapper {
     width: 100%;
     margin: 90px 0 0 0;
@@ -888,9 +895,11 @@ span.status-group span {
     height: 28px;
     width: 35px;
 }
+
 .slimScrollBarY {
     width: 18px !important;
 }
+
 @media (min-width: 1200px) {
     .listing-wrapper ul li {
         font-size: 25px;
@@ -940,6 +949,7 @@ span.status-group span {
         background-color: rgb(193, 193, 193);
         position: relative;
     }
+
         .status-group .status-black:before {
             content: '';
             width: 4px;
@@ -950,6 +960,7 @@ span.status-group span {
             left: 50%;
             transform: rotate(50deg);
         }
+
     .status-group .status-green {
         border-color: rgb(100, 109, 11);
         box-shadow: none;
@@ -1349,11 +1360,9 @@ span.status-group span {
 }
 
 @media (max-width: 569px) {
-    
 }
 
 @media (min-width: 570px) {
-   
 }
 
 .home {
@@ -1527,7 +1536,6 @@ button.btn-details.quality-inspection-approved {
 /***/
 
 @media (max-width: 569px) {
-    
 }
 
 /*** Gradient Table Start***/
@@ -1579,28 +1587,29 @@ table.table thead tr th {
     border-bottom-width: 0;
     border-left: 1px solid rgba(250, 250, 250, 0.2);
 }
+
 .table > thead > tr > th {
     background: none;
 }
-    /*for the header table*/
+/*for the header table*/
 
-    table.table thead tr th:first-child {
-        border-left: none;
-    }
+table.table thead tr th:first-child {
+    border-left: none;
+}
 
-    table.table thead tr th::after {
-        content: "";
-        height: 100%;
-        position: absolute;
-        right: -1px;
-        top: 0;
-        width: 1px;
-        box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
-    }
+table.table thead tr th::after {
+    content: "";
+    height: 100%;
+    position: absolute;
+    right: -1px;
+    top: 0;
+    width: 1px;
+    box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.3);
+}
 
-    table.table thead tr th:last-child::after {
-        display: none;
-    }
+table.table thead tr th:last-child::after {
+    display: none;
+}
 
 /****Gradient Table End for header***/
 
@@ -1656,18 +1665,19 @@ table.table2 {
         border-left: 0 none;
         border-radius: 5px 0 0 5px;
     }
-    .table2 thead {
-        border-radius: 5px 0 0 5px !important;
-    }
-    /*for radius*/
 
-    .table2 td:last-child {
-        border-radius: 0 5px 5px 0;
-    }
+.table2 thead {
+    border-radius: 5px 0 0 5px !important;
+}
+/*for radius*/
 
-    .table2 td.no-records {
-        border-radius: 5px;
-    }
+.table2 td:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.table2 td.no-records {
+    border-radius: 5px;
+}
 
 /*for radius*/
 
@@ -1781,10 +1791,6 @@ table.table tbody tr:nth-of-type(2n) {
 /* End Support Files Breadcrumb */
 
 @media (max-width: 1365px) {
-    table.gradient {
-        width: 1000px;
-    }
-
     table.table thead tr th {
         font-size: 12px;
     }
@@ -1909,11 +1915,9 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-   
 }
 
 @media (min-width: 1024px) {
-   
 }
 
 @media (min-width: 1366px) {
@@ -1951,7 +1955,6 @@ figure.division1 {
 }
 
 @media (min-width: 540px) {
-   
 }
 
 .wrapper > #step1 {
@@ -1961,7 +1964,7 @@ figure.division1 {
 .content-box-1 {
     width: 100%;
     display: flex;
-    flex-direction: column;   
+    flex-direction: column;
     margin: 0 auto;
     padding: 40px 10px;
     background-color: rgba(0, 0, 0, 0.6);
@@ -1971,11 +1974,10 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-    
 }
 
 @media (min-width: 1024px) {
-    
+
     /*for the search page of EngineerProcessSheetSnapShot*/
 }
 
@@ -2039,7 +2041,6 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-  
 }
 
 #search-planned-goals .wrapper {
@@ -2120,11 +2121,9 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-    
 }
 
 @media (min-width: 1024px) {
-   
 }
 
 @media (min-width: 992px) {
@@ -2318,7 +2317,6 @@ figure.division1 {
 
 @media (min-width: 1200px) {
     .status-group span {
-     
         margin: 0 2% 0 1%;
     }
 }
@@ -4736,17 +4734,20 @@ div#enteredvalue_keyboard input,
 }
 
 /* new-schedule status css start */
-.sub-card>div, .list-sub-header {
+.sub-card > div, .list-sub-header {
     display: flex;
     flex-direction: row;
 }
-.sub-card>div span.status-group, .list-sub-header .status-head {
-    width: auto !important;
-    margin-left: auto;
-}
-.list-sub-header .status-head span {
-    width: 35px;
-}
+
+    .sub-card > div span.status-group, .list-sub-header .status-head {
+        width: auto !important;
+        margin-left: auto;
+    }
+
+        .list-sub-header .status-head span {
+            width: 35px;
+        }
+
 .gradient-well {
     padding: 10px 15px 10px 24px;
     background: rgb(76, 76, 76);
@@ -4758,40 +4759,46 @@ div#enteredvalue_keyboard input,
     font-size: 18px;
     font-weight: 600;
 }
+
 .table2 thead {
     border-radius: 5px 0 0 5px !important;
 }
+
 #ChangePickListPopUp .modal-content {
-        background-color: #000;
-        margin: 20px auto;
-        padding: 20px 20px;
-        width: 100%;
-        max-width: 630px;
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 3px;
-        box-shadow: 0 0 50px 2px rgba(33, 33, 33, 0.5);
-        color: #fff;
-        background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
-        background-size: cover;
-        background-position: center center;
+    background-color: #000;
+    margin: 20px auto;
+    padding: 20px 20px;
+    width: 100%;
+    max-width: 630px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 3px;
+    box-shadow: 0 0 50px 2px rgba(33, 33, 33, 0.5);
+    color: #fff;
+    background-image: url(../img/project-sheet-detail-images/location-bg.jpg);
+    background-size: cover;
+    background-position: center center;
 }
+
 #ChangePickListPopUp .modal-header h2 {
     font-size: 28px;
 }
+
 #ChangePickListPopUp .modal-body span {
     font-size: 20px;
 }
+
 #ChangePickListPopUp .modal-footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
 }
-#ChangePickListPopUp .modal-footer button {
-    padding: 15px;
-}
+
+    #ChangePickListPopUp .modal-footer button {
+        padding: 15px;
+    }
 
 .picklist-label-style {
     color: #a6d41a !important;
