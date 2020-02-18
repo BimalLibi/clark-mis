@@ -29,6 +29,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetUserProfile";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -57,6 +58,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "UserManagement_ListOfUsers";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -86,6 +88,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "spGetVariantOptionByProjectSheet";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -115,6 +118,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "spGetCBOMByProjectSheet";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -144,6 +148,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "spGetPickListByProjectSheet";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -173,6 +178,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "Sp_GetProjectFromBAAN";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -232,6 +238,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "Sp_ImportProjectFromBAAN";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -263,6 +270,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "Sp_GetProjectByProjectNumberFROMBAAN";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
             parameters.Add(new SqlParameter()
@@ -287,6 +295,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "Sp_GetPlannedSetAndOfflineDate";
+            cmd.CommandTimeout = 300;
 
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
@@ -304,6 +313,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "AndOnReport";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -339,6 +349,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForQualityFail";
+            cmd.CommandTimeout = 300;
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
             {
@@ -411,6 +422,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 try
                 {
                     da.Fill(ds);
@@ -457,6 +469,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForQualitySummary";
+            cmd.CommandTimeout = 300;
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
             {
@@ -494,6 +507,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 da.Fill(table);
             }
 
@@ -506,6 +520,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForReport1";
+            cmd.CommandTimeout = 300;
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
             {
@@ -558,11 +573,12 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 try
                 {
                     da.Fill(ds);
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
                     return ds;
                 }
@@ -577,6 +593,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForReport5";
+            cmd.CommandTimeout = 300;
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
             {
@@ -629,6 +646,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 try
                 {
                     da.Fill(ds);
@@ -647,6 +665,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForReport2And3";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -742,6 +761,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 try
                 {
                     da.Fill(ds);
@@ -761,6 +781,7 @@ namespace Repository.Pattern.Ef6.Repositories
             var cmd = dbContext.Database.Connection.CreateCommand();
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.CommandText = "GetSchemaForReport4";
+            cmd.CommandTimeout = 300;
 
             var parameters = new List<SqlParameter>();
 
@@ -840,6 +861,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
                 cmd.Parameters.AddRange(parameters.ToArray());
                 cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
                 try
                 {
                     da.Fill(ds);
