@@ -150,6 +150,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, data = "", message = "Invalid request." }, JsonRequestBehavior.AllowGet);
                 }
 
+                var projectnumber = _projectSheetService.GetById(pickListStatus.ProjectSheetId)?.ProjectNumber;
+                Log.Info($"SubSchedules- Project Number: {projectnumber} => Changing {pickListStatus.SubScheduleProcessingStageName} stage status to {(pickListStatus.IsCompleted ? "Completed" : "Incomplete")}.");
+
                 string checkPickList = _processSheetSubSchedulesService.CheckPickListChangeStatus(pickListStatus);
                 if (checkPickList == "")
                 {
@@ -157,7 +160,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var result = _processSheetSubSchedulesService.ChangeSubSchedulePickListStatus(pickListStatus, out isAllComplete);
                     var subScheduleList = _processSheetSubSchedulesService.GetSubSchedules();
                     _notificationService.BroadcastSubSchedulePicklistChangeEvent(subScheduleList);
-
+                    Log.Info($"SubSchedules- Project Number: {projectnumber} => {pickListStatus.SubScheduleProcessingStageName} stage status changed to {(pickListStatus.IsCompleted ? "Completed" : "Incomplete")}.");
                     if (isAllComplete == true || isAllComplete == null)
                     {
                         if (isAllComplete == true) // Broadcast to production status
@@ -169,6 +172,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             var plannedOfflineGoals = data.plannedOfflineGoals;
                             var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
                             _notificationService.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+                            Log.Info($"SubSchedules- Project Number: {projectnumber} => Subschedule stage completed and published in Production Status Screen");
                         }
 
                         // Materials broadcast
