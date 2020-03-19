@@ -213,121 +213,143 @@ namespace Service.Pattern.Service
 
         public SubSchedulePickListStagesDTO ChangeSubSchedulePickListStatus(ChangeSubSchedulePickListStatusDTO pickListStatus, out bool? isAllComplete)
         {
-            Guid userId = GetUserId(pickListStatus.PassCode);
-            isAllComplete = false;
-            var _curPickListStatus = _subSchedulePickListProcessingStageRepo.GetAllQueryable()
-                .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
-            _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
-            _curPickListStatus.ModifiedBy = userId;
-            _curPickListStatus.ModifiedDate = DateTime.Now;
-            _subSchedulePickListProcessingStageRepo.Update(_curPickListStatus); // Update isCompleted status.
-
-            // Insert to ProcessSheetSubSchedulePicklistProcessingStageLog table.
-            var _subSchedulePickListStageLog = new ProcessSheetSubSchedulePicklistProcessingStageLog
+            try
             {
-                Id = Guid.NewGuid(),
-                CreatedBy = userId,
-                ModifiedDate = DateTime.Now,
-                IsCompleted = pickListStatus.IsCompleted,
-                ProcessSheetSubSchedulePicklistProcessingStageId = _curPickListStatus.Id
-            };
-            _subSchedulePickListProcessingStageLogRepo.Insert(_subSchedulePickListStageLog);
+                Guid userId = GetUserId(pickListStatus.PassCode);
+                isAllComplete = false;
+                var _curPickListStatus = _subSchedulePickListProcessingStageRepo.GetAllQueryable()
+                    .Where(x => x.Id == pickListStatus.Id).FirstOrDefault();
+                _curPickListStatus.IsCompleted = pickListStatus.IsCompleted;
+                _curPickListStatus.ModifiedBy = userId;
+                _curPickListStatus.ModifiedDate = DateTime.Now;
+                _subSchedulePickListProcessingStageRepo.Update(_curPickListStatus); // Update isCompleted status.
 
-            // check if all processes are complete 
-            var allSubScheduleStatusComplete = _subSchedulePickListRepo.TableAsNoTracking
-                   .Join(_subSchedulePickListProcessingStageRepo.TableAsNoTracking, pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
-                   .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && (!x.ps.IsCompleted && x.ps.IsRequired) && x.ps.Id != pickListStatus.Id)
-                   .Select(y => y.ps)
-                   .ToList();
-
-            if (allSubScheduleStatusComplete.Count == 0)
-            {
-                // Check and update ProcessSheetSubScheduleProcessingStageStatus table.
-                UpdateSubScheduleProcessingStage(pickListStatus, userId);
-
-                if (pickListStatus.IsCompleted)
+                // Insert to ProcessSheetSubSchedulePicklistProcessingStageLog table.
+                var _subSchedulePickListStageLog = new ProcessSheetSubSchedulePicklistProcessingStageLog
                 {
-                    // Check and update remaining not required stages in ProcessSheetSubScheduleProcessingStageStatus if any.
-                    var _subScheduleStage = _subScheduleStageRepo.TableAsNoTracking
-                        .Where(x => x.Id != pickListStatus.SubScheduleProcessingStageId).ToList();
-                    foreach (var sstage in _subScheduleStage)
-                    {
-                        pickListStatus.IsCompleted = true;
-                        pickListStatus.SubScheduleProcessingStageId = sstage.Id;
-                        UpdateSubScheduleProcessingStage(pickListStatus, userId, true);
+                    Id = Guid.NewGuid(),
+                    CreatedBy = userId,
+                    ModifiedDate = DateTime.Now,
+                    IsCompleted = pickListStatus.IsCompleted,
+                    ProcessSheetSubSchedulePicklistProcessingStageId = _curPickListStatus.Id
+                };
+                _subSchedulePickListProcessingStageLogRepo.Insert(_subSchedulePickListStageLog);
 
-                        // Materials Weld/Paint stage update
-                        _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, sstage.Name, false, true);
-                    }
+                // check if all processes are complete 
+                var allSubScheduleStatusComplete = _subSchedulePickListRepo.TableAsNoTracking
+                       .Join(_subSchedulePickListProcessingStageRepo.TableAsNoTracking, pl => pl.Id, ps => ps.ProcessSheetSubSchedulePicklistId, (pl, ps) => new { pl, ps })
+                       .Where(x => x.pl.ProjectSheetId == pickListStatus.ProjectSheetId && (!x.ps.IsCompleted && x.ps.IsRequired) && x.ps.Id != pickListStatus.Id)
+                       .Select(y => y.ps)
+                       .ToList();
 
-                    // CTWT Schedules OP stage update
-                    _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, false);
-
-                    // Materials Weld/Paint stage update
-                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
-
-                    // Set IsDisplayed to true to show in Production status page.
-                    var result = _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
-                    if(result.Message != null && result.Message != "")
-                    {
-                        throw new Exception(result.Message);
-                    }
-                    isAllComplete = true;
-                }
-                else
+                if (allSubScheduleStatusComplete.Count == 0)
                 {
-                    // CTWT Schedules OP stage update
-                    _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, true);
-
-                    // Materials Weld/Paint stage update
-                    _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, true);
-                    isAllComplete = null;
-                }
-            }
-            else
-            {
-                var singleStageStatus = allSubScheduleStatusComplete.Where(x => x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId).ToList();
-
-                if (singleStageStatus.Count == 0)
-                {
-                    isAllComplete = null;
+                    // Check and update ProcessSheetSubScheduleProcessingStageStatus table.
                     UpdateSubScheduleProcessingStage(pickListStatus, userId);
 
-                    // Update Material Weld/Paint status
                     if (pickListStatus.IsCompleted)
                     {
+                        // Check and update remaining not required stages in ProcessSheetSubScheduleProcessingStageStatus if any.
+                        var _subScheduleStage = _subScheduleStageRepo.TableAsNoTracking
+                            .Where(x => x.Id != pickListStatus.SubScheduleProcessingStageId).ToList();
+                        foreach (var sstage in _subScheduleStage)
+                        {
+                            pickListStatus.IsCompleted = true;
+                            pickListStatus.SubScheduleProcessingStageId = sstage.Id;
+                            UpdateSubScheduleProcessingStage(pickListStatus, userId, true);
+
+                            // Materials Weld/Paint stage update
+                            _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, sstage.Name, false, true);
+                        }
+
+                        // CTWT Schedules OP stage update
+                        _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, false);
+
+                        // Materials Weld/Paint stage update
                         _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
+
+                        // Set IsDisplayed to true to show in Production status page.
+                        var result = _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
+                        if (result.Message != null && result.Message != "")
+                        {
+                            throw new Exception(result.Message);
+                        }
+                        isAllComplete = true;
                     }
                     else
                     {
+                        // CTWT Schedules OP stage update
+                        _processSheetCTWTSchedulesService.UpdateCTWTScheduleProcessingStage(pickListStatus.ProjectSheetId, userId, AppConstants.CTWTStageOP, true);
+
+                        // Materials Weld/Paint stage update
                         _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, true);
+                        isAllComplete = null;
                     }
                 }
                 else
                 {
-                    if (!pickListStatus.IsCompleted)
+                    var singleStageStatus = allSubScheduleStatusComplete.Where(x => x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId).ToList();
+
+                    if (singleStageStatus.Count == 0)
                     {
-                        var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
-                        .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
-                        .FirstOrDefault();
-                        if (_subScheduleProcessingStage != null)
+                        isAllComplete = null;
+                        UpdateSubScheduleProcessingStage(pickListStatus, userId);
+
+                        // Update Material Weld/Paint status
+                        if (pickListStatus.IsCompleted)
                         {
-                            _subScheduleProcessingStageRepo.Delete(_subScheduleProcessingStage);
+                            _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
+                        }
+                        else
+                        {
+                            _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, true);
+                        }
+                    }
+                    else
+                    {
+                        if (!pickListStatus.IsCompleted)
+                        {
+                            var _subScheduleProcessingStage = _subScheduleProcessingStageRepo.GetAllQueryable()
+                            .Where(x => x.ProjectSheetId == pickListStatus.ProjectSheetId && x.SubScheduleProcessingStageId == pickListStatus.SubScheduleProcessingStageId)
+                            .FirstOrDefault();
+                            if (_subScheduleProcessingStage != null)
+                            {
+                                _subScheduleProcessingStageRepo.Delete(_subScheduleProcessingStage);
+                            }
                         }
                     }
                 }
+
+                _unitOfWork.Commit();
+
+                return new SubSchedulePickListStagesDTO
+                {
+                    Id = pickListStatus.Id,
+                    IsCompleted = pickListStatus.IsCompleted,
+                    IsRequired = pickListStatus.IsRequired,
+                    SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
+                    SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
+                };
             }
-
-            _unitOfWork.Commit();
-
-            return new SubSchedulePickListStagesDTO
+            catch (System.Data.Entity.Validation.DbEntityValidationException e)
             {
-                Id = pickListStatus.Id,
-                IsCompleted = pickListStatus.IsCompleted,
-                IsRequired = pickListStatus.IsRequired,
-                SubScheduleProcessingStageId = pickListStatus.SubScheduleProcessingStageId,
-                SubScheduleProcessingStageName = pickListStatus.SubScheduleProcessingStageName
-            };
+                string rs = "";
+                foreach (var eve in e.EntityValidationErrors)
+                {
+                    rs = string.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:", eve.Entry.Entity.GetType().Name, eve.Entry.State);
+                   // Console.WriteLine(rs);
+
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        rs += "<br />" + string.Format("- Property: \"{0}\", Error: \"{1}\"", ve.PropertyName, ve.ErrorMessage);
+                    }
+                }
+                throw new Exception(rs);
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
         }
 
         private void UpdateSubScheduleProcessingStage(ChangeSubSchedulePickListStatusDTO pickListStatus, Guid userId, bool isNotRequired = false)

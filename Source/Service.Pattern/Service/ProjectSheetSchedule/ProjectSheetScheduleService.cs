@@ -185,10 +185,15 @@ namespace Service.Pattern.Service
                     result.Message = result.Output ? message : "The query cannnot be processed because of error.";
                     return result;
                 }                
-            }
-            catch
+            }            
+            catch (Exception ex)
             {
                 result.Output = false;
+                if (supressUnitOfWork)
+                {
+                    result.Message = $"{ex.Message} ==> {ex.StackTrace}";
+                    return result;
+                }
                 result.Message = "The query cannnot be processed because of error.";
                 return result;
             }
