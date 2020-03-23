@@ -139,9 +139,15 @@ namespace Service.Pattern.Service
                 if (!this.ISProjectAlreadyScheduled(entity.ProjectSheetId))
                 {
                     entity.Id = Guid.NewGuid();
-                    entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+                    if (!supressUnitOfWork)
+                    {
+                        entity.CreatedBy = _authenticationHelper.LoggedInUserID;
+                    }
                     entity.CreatedDate = DateTime.Now;
-                    entity.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    if (!supressUnitOfWork)
+                    {
+                        entity.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    }
                     entity.ModifiedDate = DateTime.Now;
                     entity.ScheduledDate = DateTime.Now;
                     _projectSheetScheduleRepository.Insert(entity);
@@ -151,7 +157,10 @@ namespace Service.Pattern.Service
                 {
                     var _itemToUpdate = _projectSheetScheduleRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetId == entity.ProjectSheetId);
                     _itemToUpdate.IsDisplayed = entity.IsDisplayed;
-                    _itemToUpdate.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    if (!supressUnitOfWork)
+                    {
+                        _itemToUpdate.ModifiedBy = _authenticationHelper.LoggedInUserID;
+                    }
                     _itemToUpdate.ModifiedDate = DateTime.Now;
                     _itemToUpdate.ScheduledDate = DateTime.Now;
 

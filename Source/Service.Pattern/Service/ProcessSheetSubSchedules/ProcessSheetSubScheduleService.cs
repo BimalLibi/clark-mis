@@ -265,7 +265,7 @@ namespace Service.Pattern.Service
                         _processSheetMaterialsService.UpdateMaterialsProcessingStage(pickListStatus.ProjectSheetId, userId, pickListStatus.SubScheduleProcessingStageName, false);
 
                         // Set IsDisplayed to true to show in Production status page.
-                        var result = _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId }, true);
+                        var result = _projectSheetScheduleService.SaveProjectSchedule(new ProjectSheetSchedule { IsDisplayed = true, ProjectSheetId = pickListStatus.ProjectSheetId, CreatedBy = userId, ModifiedBy = userId }, true);
                         if (result.Message != null && result.Message != "")
                         {
                             throw new Exception(result.Message);
