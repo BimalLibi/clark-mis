@@ -412,14 +412,10 @@ namespace Service.Pattern.Service
                 }
                 throw new Exception("Passcode is invalid");
             }
-            if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
-            {
-                return _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName).Select(q => q.Id).FirstOrDefault();
-            }
-            else
-            {
-                return _authenticationHelper.LoggedInUserID;
-            }
+
+            return _authenticationHelper.LoggedInUserID == null ?
+                _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName)
+                .Select(q => q.Id).FirstOrDefault() : _authenticationHelper.LoggedInUserID;
         }
         #endregion
     }

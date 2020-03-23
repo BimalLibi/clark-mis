@@ -142,14 +142,10 @@ namespace Service.Pattern.Service
                 }
                 throw new Exception("Passcode is invalid");
             }
-            if (string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName))
-            {
-                return _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName).Select(q => q.Id).FirstOrDefault();
-            }
-            else
-            {
-                return _authenticationHelper.LoggedInUserID;
-            }
+
+            return _authenticationHelper.LoggedInUserID == null ?
+                _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName)
+                .Select(q => q.Id).FirstOrDefault() : _authenticationHelper.LoggedInUserID;
         }
 
         public List<ProcessSheetSubSchedulesDTO> GetSubSchedules()
@@ -337,7 +333,7 @@ namespace Service.Pattern.Service
                 foreach (var eve in e.EntityValidationErrors)
                 {
                     rs = string.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:", eve.Entry.Entity.GetType().Name, eve.Entry.State);
-                   // Console.WriteLine(rs);
+                    // Console.WriteLine(rs);
 
                     foreach (var ve in eve.ValidationErrors)
                     {
@@ -346,7 +342,7 @@ namespace Service.Pattern.Service
                 }
                 throw new Exception(rs);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw ex;
             }
