@@ -18,7 +18,7 @@
 
         td {
             font-weight: bold;
-            font-size: 45px;
+            font-size: 42px;
             height: 45px;
             width: 435px;
             padding: 20px;
@@ -28,6 +28,10 @@
             font-size: 55px;
             text-align: center;
             padding-bottom: 52px;
+        }
+
+        .tdNumber{
+            font-size: 80px !important;
         }
     </style>
 </head>
@@ -51,7 +55,7 @@
                 </tr>
                 <tr>
                     <td>Project#: </td>
-                    <td> @Model[i].ProjectNumber </td>
+                    <td class="tdNumber"> @Model[i].ProjectNumber </td>
                 </tr>
                 <tr>
                     <td>Serial#: </td>
@@ -59,7 +63,7 @@
                 </tr>
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;"> @Model[i].Description : </td>
-                    <td> @Model[i].PartNumber </td>
+                    <td class="tdNumber"> @Model[i].PartNumber </td>
                 </tr>
                 <tr>
                     <td>Color: </td>
