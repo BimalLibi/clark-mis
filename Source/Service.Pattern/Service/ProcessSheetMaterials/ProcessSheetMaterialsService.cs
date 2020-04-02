@@ -212,7 +212,7 @@ namespace Service.Pattern.Service
 
             if (_materialsProcessStage == null)
             {
-                var userId = GetUserId();
+                var userId = GetUserId(materialStatus.Passcode);
                 _materialsProcessStage = new ProcessSheetMaterialsProcessingStage
                 {
                     Id = Guid.NewGuid(),
@@ -318,9 +318,9 @@ namespace Service.Pattern.Service
                 throw new Exception("Passcode is invalid");
             }
 
-            return _authenticationHelper.LoggedInUserID == null ?
-                _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName)
-                .Select(q => q.Id).FirstOrDefault() : _authenticationHelper.LoggedInUserID;
+            return string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName) ?
+           _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName)
+           .Select(q => q.Id).FirstOrDefault() : _authenticationHelper.LoggedInUserID;
         }
         #endregion
     }

@@ -143,7 +143,7 @@ namespace Service.Pattern.Service
                 throw new Exception("Passcode is invalid");
             }
 
-            return _authenticationHelper.LoggedInUserID == null ?
+            return string.IsNullOrEmpty(_authenticationHelper.LoggedInUserName) ?
                 _userManagementService.GetAllUser().Where(q => q.UserName == AppConstants.AdminDefaultUserName)
                 .Select(q => q.Id).FirstOrDefault() : _authenticationHelper.LoggedInUserID;
         }
