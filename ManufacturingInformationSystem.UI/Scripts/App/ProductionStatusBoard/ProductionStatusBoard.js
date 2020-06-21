@@ -6,6 +6,7 @@
 
     var offlineGoalsApp;
 
+    var hvThisMonthProductionRate, lvThisMonthProductionRate;
     var hvtaktTimeMTHTarget, hvtaktTimeYesterday, hvtaktTimeAveMTD;
     var hvthisMonthOffGoal, hvthisMonthRunRate, hvthisMonthMTDActual;
     var hvlineStopDailyGoal, hvlineStopYesterday, hvlineStopAveMTD;
@@ -137,6 +138,7 @@
             GetTaktTimeMTHTarget(),
             GetTaktTimeYesterday(),
 
+            GetThisMonthProductionRate(),
             GetThisMonthGoal(),
             GetThisMonthRunRate(),
             GetThisMonthMTDActual(),
@@ -151,6 +153,7 @@
             getTaktTimeAverageMtd,
             getTaktTimeMTHTarget,
             getTaktTimeYesterday,
+            getThisMonthProductionRate,
             getThisMonthGoal,
             getThisMonthRunRate,
             getThisMonthMTDActual,
@@ -174,6 +177,10 @@
                 lvtaktTimeYesterday = getTaktTimeYesterday[0].data.lvline;
             }
 
+            if (getThisMonthProductionRate[0].success) {
+                hvThisMonthProductionRate = getThisMonthProductionRate[0].data.hvline;
+                lvThisMonthProductionRate = getThisMonthProductionRate[0].data.lvline;
+            }
             if (getThisMonthGoal[0].success) {
                 hvthisMonthOffGoal = getThisMonthGoal[0].data.hvline;
                 lvthisMonthOffGoal = getThisMonthGoal[0].data.lvline;
@@ -262,12 +269,12 @@
                 goals: offlineGoals.sortBy('sequenceNumber', 0, parseInt),
                 achievedGoals: {
                     hvline: {
-                        total: CalculateTotalGoals("hvline"),
+                        total: hvThisMonthProductionRate, //CalculateTotalGoals("hvline"),
                         runrate: CalculateRunRate(CalculateTotalGoals("hvline")),
                         actual: CalulateAchievedGoals("hvline")
                     },
                     lvline: {
-                        total: CalculateTotalGoals("lvline"),
+                        total: lvThisMonthProductionRate, //CalculateTotalGoals("lvline"),
                         runrate: CalculateRunRate(CalculateTotalGoals("lvline")),
                         actual: CalulateAchievedGoals("lvline")
                     }
@@ -327,11 +334,11 @@
             },
             watch: {
                 goals: function () {
-                    this.achievedGoals.hvline.total = CalculateTotalGoals("hvline");
+                    this.achievedGoals.hvline.total = hvThisMonthProductionRate; //CalculateTotalGoals("hvline");
                     this.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline"));
                     this.achievedGoals.hvline.actual = CalulateAchievedGoals("hvline");
 
-                    this.achievedGoals.lvline.total = CalculateTotalGoals("lvline");
+                    this.achievedGoals.lvline.total = lvThisMonthProductionRate; //CalculateTotalGoals("lvline");
                     this.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline"));
                     this.achievedGoals.lvline.actual = CalulateAchievedGoals("lvline");
                 }
@@ -459,6 +466,12 @@
         return $.ajax({
             type: "GET",
             url: "/ProductionStatusBoard/GetThisMonthRunRate"
+        });
+    }
+    function GetThisMonthProductionRate() {
+        return $.ajax({
+            type: "GET",
+            url: "/ProductionStatusBoard/GetThisMonthProductionRate"
         });
     }
     function GetThisMonthMTDActual() {

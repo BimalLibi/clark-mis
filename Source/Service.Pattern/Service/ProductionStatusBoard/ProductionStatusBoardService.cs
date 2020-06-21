@@ -61,6 +61,19 @@ namespace Service.Pattern.Service.ProductionStatusBoard
             _commonService = commonService;
         }
 
+        public ProductionStatusBoardValidationDTO GetThisMonthProductionRate()
+        {
+            var thisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            var mthTarget = _taktTimeRepository.TableAsNoTracking.Where(t => DbFunctions.TruncateTime(t.TaktTimeDate) == thisMonth);
+            var hvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "hv");
+            var lvMTHTarget = mthTarget.FirstOrDefault(t => t.AndOnLocation.Name == "lv");
+
+            return new ProductionStatusBoardValidationDTO
+            {
+                HVLineData = (hvMTHTarget == null) ? "0" : Convert.ToString(hvMTHTarget.Rate),
+                LVLineData = (lvMTHTarget == null) ? "0" : Convert.ToString(lvMTHTarget.Rate)
+            };
+        }
 
         public ProductionStatusBoardValidationDTO TaktTimeMTHTarget()
         {

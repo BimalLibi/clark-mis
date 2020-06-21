@@ -100,6 +100,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Message = ""
             }, JsonRequestBehavior.AllowGet);
         }
+
+        public JsonResult GetThisMonthProductionRate()
+        {
+            var result = _productionStatusBoardService.GetThisMonthProductionRate();
+            return Json(new
+            {
+                success = true,
+                data = new
+                {
+                    hvline = result.HVLineData,
+                    lvline = result.LVLineData
+                },
+                Message = ""
+            }, JsonRequestBehavior.AllowGet);
+        }
+
         public JsonResult GetThisMonthRunRate()
         {
             var result = _productionStatusBoardService.ThisMonthRunRate();

@@ -17,5 +17,6 @@ namespace Service.Pattern.Service.ProductionStatusBoard
         ProductionStatusBoardValidationDTO LineStopDailyGoal();
         ProductionStatusBoardValidationDTO LineStopYesterday();
         ProductionStatusBoardValidationDTO LineStopAveMTD();
+        ProductionStatusBoardValidationDTO GetThisMonthProductionRate();
     }
 }
