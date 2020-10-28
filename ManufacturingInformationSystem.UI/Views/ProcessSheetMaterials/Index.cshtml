@@ -140,6 +140,20 @@
             .btn-undo-picklist-status:disabled, .btn-picklist-change:disabled {
                 cursor: not-allowed !important;
             }
+
+        #btn-physical-count {
+            margin: 35px 0px 0px 0px;
+        }
+
+            #btn-physical-count a {
+                border: 3px solid #ffffff;
+                border-radius: 5px;
+                font-weight: 700;
+                font-size: 14px;
+                padding: 5px;
+                color: white;
+                background: rgba(0, 0, 0, 0) linear-gradient(to bottom, rgb(89, 175, 241) 0%, rgb(35, 83, 119) 100%) repeat scroll 0 0;
+            }
     </style>
 }
 
@@ -149,6 +163,11 @@
     <div id="materials-list">
         <header class="clearfix">
             <img class="logo" src="~/Content/img/logo-large.png" />
+            <div id="btn-physical-count">
+                <a href='http://mis.clarkmhc.com/physical-inventory-system'>
+                    <span>PHYSICAL INVENTORY SYSTEM</span>
+                </a>
+            </div>
             <h1 class="head-title">Materials Status</h1>
         </header>
 
