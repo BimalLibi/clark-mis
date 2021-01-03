@@ -1819,6 +1819,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                  ConstructCell(x.EstimatedCost.ToString(), CellValues.Number),
                  ConstructCell(x.ProductionOrdersStatus, CellValues.String),
                  ConstructCell(x.JobCard, CellValues.String),
+                 ConstructCell(x.BarcodeNumber, CellValues.String),
+                 ConstructCell(x.CurrentStation, CellValues.String),
+                 ConstructCell(x.CurrentStationDate, CellValues.Date),
                  ConstructCell(x.Notes, CellValues.String),
                  ConstructCell(x.MFGNotes, CellValues.String)
                  );
@@ -2101,6 +2104,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ConstructCell("EST COST", CellValues.String),
             ConstructCell("PRODUCTION ORDER STATUS", CellValues.String),
             ConstructCell("JOB CARD", CellValues.String),
+            ConstructCell("BARCODE", CellValues.String),
+            ConstructCell("CURRENT STATION", CellValues.String),
+            ConstructCell("CURRENT STATION DATE", CellValues.String),
             ConstructCell("NOTES", CellValues.String),
             ConstructCell("MFG NOTES", CellValues.String)
             );
