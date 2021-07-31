@@ -341,10 +341,7 @@ namespace Service.Pattern.Service
         /// <returns></returns>
         public IQueryable<MISImport> GetProjectsFromMISImport()
         {
-
-         
-            List<string> _importedProjects = _projectSheetRepository.GetAllQueryable().Select(x => x.ProjectNumber).ToList();
-            var _data = _misImportRepo.TableAsNoTracking.Where(x => !_importedProjects.Contains(x.ProjectNumber));
+            var _data = _misImportRepo.TableAsNoTracking.Where(x => !_projectSheetRepository.TableAsNoTracking.Any(c => c.ProjectNumber == x.ProjectNumber));
             return _data;
         }
 
