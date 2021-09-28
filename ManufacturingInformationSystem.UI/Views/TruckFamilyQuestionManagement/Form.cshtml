@@ -90,6 +90,14 @@ F
                 <div class="col-sm-12 col-left">
                     <button class="btn btn-primary btn-reorder">Save Order</button>
                     <button class="btn btn-success btn-export" id="btn-export">Export Questions</button>
+
+                    <div class="pull-right">
+                        <label for="search-table">Search: </label>
+                        <input type="search" list="searchQuestionsDataList" class="input-sm autocomplete" placeholder="Search" id="search-table-textbox" />
+                        <datalist id="searchQuestionsDataList">
+                        </datalist>
+                    </div>
+
                     <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
                         <thead>
                             <tr>

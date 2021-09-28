@@ -679,5 +679,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
+
+        //===========
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult GetAllQuestionlist(Guid truckFamilyQualityModuleQuestionSetId)
+        {
+            var questions = this._truckFamilyQuestionManagementService.GetAllQuestion()
+                .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId)
+                .Select(x => x.Question).ToList();
+
+
+            return Json(new
+            {
+                DataList = questions
+            }, JsonRequestBehavior.AllowGet);
+        }
+
     }
 }

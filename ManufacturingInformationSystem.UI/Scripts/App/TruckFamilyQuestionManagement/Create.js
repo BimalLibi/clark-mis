@@ -24,7 +24,55 @@ window.app.QuestionCreate = (function ($) {
         $('#rangePerModelRow').hide();
         fnReorder();
         refreshGrid();
+
+        autoCompleteFn();
     },
+
+        autoCompleteFn = function () {
+
+
+
+            $("#table-list_filter").hide();
+
+            $.ajax({
+                url: "/TruckFamilyQuestionManagement/GetAllQuestionlist",
+                type: "get", //send it through get method
+                data: {
+                    truckFamilyQualityModuleQuestionSetId: $("#TruckFamilyQualityModuleQuestionSetId").val(),
+                },
+                success: function (response) {
+
+                    var htm = "";
+                    for (var i = 0; i < response.DataList.length; i++) {
+                        htm += '<option value="' + response.DataList[i] + '" />'
+                    }
+
+                    $('#searchQuestionsDataList').html(htm);
+                },
+                error: function (xhr) {
+                    //Do Something to handle error
+                }
+            });
+
+
+
+            $("#search-table-textbox").on('keyup change', function (i) {
+
+                var searchKeyword = $(this).val().trim() || '';
+
+                callTableSearch(searchKeyword);
+
+            })
+
+        };
+
+    callTableSearch = function (searchKeyword) {
+
+        let value = searchKeyword || '';
+
+        var table = view.DataTable();
+        table.search(value).draw();
+    }
 
         initEvent = function () {
             if ($('#Category').hasClass("select2-hidden-accessible")) {
@@ -492,7 +540,38 @@ window.app.QuestionCreate = (function ($) {
                 "bProcessing": false,
                 "bPaginate": false,
                 "bAutoWidth": false,
-                "searching": false,
+
+                "searching": true,
+                //"searchPanes": {
+                //    viewTotal: true,
+                //    columns: [0, 3, 4]
+                //},
+                dom: 'Plfrtip',
+                ////columnDefs: [
+                ////    {
+                ////        orderable: false,
+                ////        className: 'select-checkbox',
+                ////        searchPanes: {
+                ////            show: true,
+                ////            options: [
+                ////                {
+                ////                    label: 'Checked',
+                ////                    value: function (rowData, rowIdx) {
+                ////                        return this.row(rowIdx, { selected: true }).any();
+                ////                    }
+                ////                },
+                ////                {
+                ////                    label: 'Un-Checked',
+                ////                    value: function (rowData, rowIdx) {
+                ////                        return this.row(rowIdx, { selected: true }).any() === false;
+                ////                    }
+                ////                }
+                ////            ]
+                ////        },
+                ////        targets: [0]
+                ////    },
+                ////],
+
                 "destroy": true,
                 "bServerSide": true,
                 "scrollX": true,
@@ -715,7 +794,7 @@ window.app.QuestionCreate = (function ($) {
             return defer.promise();
         },
 
-        fnShowProjectsInProduction = function (data, operation, questionId='') {
+        fnShowProjectsInProduction = function (data, operation, questionId) {
             var projectListItem = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
             for (var item in data) {
                 projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
