@@ -540,38 +540,8 @@ window.app.QuestionCreate = (function ($) {
                 "bProcessing": false,
                 "bPaginate": false,
                 "bAutoWidth": false,
-
-                "searching": true,
-                //"searchPanes": {
-                //    viewTotal: true,
-                //    columns: [0, 3, 4]
-                //},
-                dom: 'Plfrtip',
-                ////columnDefs: [
-                ////    {
-                ////        orderable: false,
-                ////        className: 'select-checkbox',
-                ////        searchPanes: {
-                ////            show: true,
-                ////            options: [
-                ////                {
-                ////                    label: 'Checked',
-                ////                    value: function (rowData, rowIdx) {
-                ////                        return this.row(rowIdx, { selected: true }).any();
-                ////                    }
-                ////                },
-                ////                {
-                ////                    label: 'Un-Checked',
-                ////                    value: function (rowData, rowIdx) {
-                ////                        return this.row(rowIdx, { selected: true }).any() === false;
-                ////                    }
-                ////                }
-                ////            ]
-                ////        },
-                ////        targets: [0]
-                ////    },
-                ////],
-
+                "searching": true,              
+                "dom": 'Plfrtip',                
                 "destroy": true,
                 "bServerSide": true,
                 "scrollX": true,
