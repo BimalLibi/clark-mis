@@ -578,10 +578,10 @@ id="quality-module-comment"
                     }
                 },
                 onFocus: function (event) {
-                    
+
                     var this$ = this;
                     $(event.target).keyboard({
-                        beforeClose: function (e, keyboard, el) {                           
+                        beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
                         },
                         //beforeInsert: function (e, keyboard, el, textToAdd) {
@@ -596,7 +596,7 @@ id="quality-module-comment"
                     $(event.target).getkeyboard().reveal();
 
 
-                    
+
                     keyboardScreeLayout_Comment(event.target);
                 },
                 onInputChange: function (inputValue) {
@@ -2327,8 +2327,8 @@ id="quality-module-comment"
         });
     };
 
-    var keyboardScreeLayout_Comment = function (targetedElement) {        
-        
+    var keyboardScreeLayout_Comment = function (targetedElement) {
+
         $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
         $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
 
@@ -2342,18 +2342,18 @@ id="quality-module-comment"
         dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 3px 3px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;font-size: 15px;"class="pull-right">Cancel</button>';
         dd += '</div>'
 
-        let switchHtml = `<div class="col-md-4" style="width: 10%; margin-left:10px;">` + dd +'</div>';
-        
+        let switchHtml = `<div class="col-md-4" style="width: 10%; margin-left:10px;">` + dd + '</div>';
+
 
         $('#new-keybord-commentLayout').append(switchHtml);
 
         $("#checkbox-switch-keyboard").on("change", function () {
-           
+
             if (this.checked) {
                 //screen keyboard
                 $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").show();
                 $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', true);
-                $('div.ui-keyboard-preview-wrapper textarea').off('keyup keypress');
+                $('div.ui-keyboard-preview-wrapper textarea').off('keypress');
 
                 $("#btn_offkeyboard_accept,#btn_offkeyboard_cancel").hide();
                 $("#btn_offkeyboard_accept").off('click');
@@ -2364,12 +2364,18 @@ id="quality-module-comment"
 
                 $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").hide();
                 $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', false);
-               // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
-                $('div.ui-keyboard-preview-wrapper textarea').off('keyup keypress').on('keyup keypress', function (e) {
+                // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
+                $('div.ui-keyboard-preview-wrapper textarea').on('keypress', function (e) {
 
-                    if (e.keyCode == 13) {                        
+                   // e.preventDefault();
+                  
+                    if (e.keyCode == 13) {
                         e.preventDefault();
-                        return false;                        
+
+                        let previousValue = $(this).val();
+
+                        $(this).val(previousValue + '\n');
+                        return false;
                     }
 
                 });
@@ -2382,7 +2388,7 @@ id="quality-module-comment"
 
                 });
                 $("#btn_offkeyboard_cancel").off('click').on('click', function (e) {
-                    
+
 
                     $('div.ui-keyboard-preview-wrapper textarea').val('');
 
@@ -2416,7 +2422,7 @@ id="quality-module-comment"
 
         //$(this).val(previousValue + e.key);
     }
-    
+
 
     var createVueInstance = function () {
         vm = new Vue({
