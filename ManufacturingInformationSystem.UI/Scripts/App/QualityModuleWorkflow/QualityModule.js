@@ -186,7 +186,7 @@
         var url = '/QualityModuleWorkflow/GetQualityStatus?projectNumber=' + fnGetProjectNumber() + '&qualityModuleId=' + fnGetQualityModuleId();
         getRequest(url)
             .then(function (res) {
-                $(window).trigger('app.qualityModule.getQualityInspectionStatus', { status: res.data.Status, selector$: qualityMenu$ } );
+                $(window).trigger('app.qualityModule.getQualityInspectionStatus', { status: res.data.Status, selector$: qualityMenu$ });
             })
             .fail(function (err) {
                 console.log('Error Retrieving Quality Status');
@@ -222,7 +222,7 @@
 
             vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
         } else {
-             //Model is for the Record Answer 
+            //Model is for the Record Answer 
             vm.questions = vm.questions.map(function (item) {
                 if (item.Id === model.data.Id) {
                     item = Object.assign({}, item, model.data);
@@ -420,13 +420,15 @@
                         </quality-module-question-type>
 
                         <textarea class="form-control" placeholder="Comment"
-                                readonly
+                                
 id="quality-module-comment"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   v-model="comment"
                                   v-on:focus="onFocus">
                         </textarea>
+
+
                     </div>
 
                     <div v-if="areallanswersvalid && !isqualityinspectionapproved && index === maxindex">
@@ -576,13 +578,26 @@ id="quality-module-comment"
                     }
                 },
                 onFocus: function (event) {
+                    
                     var this$ = this;
                     $(event.target).keyboard({
-                        beforeClose: function (e, keyboard, el) {
+                        beforeClose: function (e, keyboard, el) {                           
                             this$.comment = e.target.value;
-                        }
-                    });                    
+                        },
+                        //beforeInsert: function (e, keyboard, el, textToAdd) {
+                        //    console.log(`beforeInsert (keydown): ${textToAdd}`);
+                        //    return textToAdd;
+                        //},
+                        //change: function (e, keyboard, el) {
+                        //    console.log(`change (keyup): ${keyboard.last.key}`);
+                        //}
+
+                    });
                     $(event.target).getkeyboard().reveal();
+
+
+                    
+                    keyboardScreeLayout_Comment(event.target);
                 },
                 onInputChange: function (inputValue) {
                     this.enteredvalue = inputValue;
@@ -781,7 +796,7 @@ id="quality-module-comment"
                     return this.question.UpperLimit;
                 }
             },
-            methods: { 
+            methods: {
                 getInputValue: function () {
                     if (this.question.HadIssue) {
                         if (!this.question.IsVerified) {
@@ -919,10 +934,10 @@ id="quality-module-comment"
                 onPassFailChange: function () {
                     // Toggle the visibility of Picklists --point to watch 
                     this.qualitycheckresultid = event.currentTarget.value;
-                    this.showpicklist = (this.qualitycheckresultid === this.failedqualitycheckresultid); 
+                    this.showpicklist = (this.qualitycheckresultid === this.failedqualitycheckresultid);
                     this.$emit('onPassFailChange', this.qualitycheckresultid);
                 },
-                onPicklistSelect: function (event) { 
+                onPicklistSelect: function (event) {
                     var picklistid = event.currentTarget.value;
                     var index = this.picklistids.indexOf(picklistid);
                     if (index === -1) {
@@ -1303,7 +1318,7 @@ id="quality-module-comment"
                 ininputdisabled: function () {
                     return !this.isuservalidqualityinspector;
                 },
-                iscommentdisabled: function() {
+                iscommentdisabled: function () {
                     return !this.isuservalidqualityinspector && !this.isqarepairuser && !this.isuserqaadmin;
                 }
             },
@@ -1507,18 +1522,18 @@ id="quality-module-comment"
                 startimageupload: function (event) {
                     //this.showImage = !this.showImage;
                     //if (this.showImage) {
-                        if (location.protocol === 'https:') {
-                            // show an option to open camera or upload image
-                            this.showuploadoptions = true;
-                        }
+                    if (location.protocol === 'https:') {
+                        // show an option to open camera or upload image
+                        this.showuploadoptions = true;
+                    }
 
-                        if (location.protocol === 'http:') {
-                            // allow user to upload image
-                            this.$refs.file.click();
+                    if (location.protocol === 'http:') {
+                        // allow user to upload image
+                        this.$refs.file.click();
 
-                            //// Test Camera
-                            //this.showuploadoptions = true;
-                        }
+                        //// Test Camera
+                        //this.showuploadoptions = true;
+                    }
                     //}
                 },
                 onfilechange: function (event) {
@@ -2181,7 +2196,7 @@ id="quality-module-comment"
                 }
             }
         });
-        
+
         // Resolved Questions Components
         Vue.component('resolved-questions', {
             props: ['qualitymodulename', 'question'],
@@ -2311,6 +2326,97 @@ id="quality-module-comment"
             }
         });
     };
+
+    var keyboardScreeLayout_Comment = function (targetedElement) {        
+        
+        $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
+        $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
+
+        var checked = "checked";
+        var dd = '<label style="color: white;">Screen Keyboard</label> <hr/> <span style="color: white;font-family: Helvetica;font-weight: 700;">On</span> ';
+        dd += '<label class="switchk">';
+        dd += '<input id="checkbox-switch-keyboard"  type="checkbox" style="opacity:0; min-height:0; display: none;" ' + checked + ' >';
+        dd += '<span></span> </label> <span style="color: white;font-family: Helvetica;font-weight: 700;">Off</span>';
+        dd += ' <div style="padding: 25px 5px 0px 5px;">';
+        dd += '<button type="button" id="btn_offkeyboard_accept" style="display:none; padding: 3px 3px; border: none;background-color: #5cc554;color: #ffffff;border-radius: 5px;margin-top: 0px;font-size: 15px;" class="pull-left">Accept</button>';
+        dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 3px 3px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;font-size: 15px;"class="pull-right">Cancel</button>';
+        dd += '</div>'
+
+        let switchHtml = `<div class="col-md-4" style="width: 10%; margin-left:10px;">` + dd +'</div>';
+        
+
+        $('#new-keybord-commentLayout').append(switchHtml);
+
+        $("#checkbox-switch-keyboard").on("change", function () {
+           
+            if (this.checked) {
+                //screen keyboard
+                $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").show();
+                $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', true);
+                $('div.ui-keyboard-preview-wrapper textarea').off('keyup keypress');
+
+                $("#btn_offkeyboard_accept,#btn_offkeyboard_cancel").hide();
+                $("#btn_offkeyboard_accept").off('click');
+                $("#btn_offkeyboard_cancel").off('click');
+            }
+            else {
+                // physical keyboard
+
+                $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").hide();
+                $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', false);
+               // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
+                $('div.ui-keyboard-preview-wrapper textarea').off('keyup keypress').on('keyup keypress', function (e) {
+
+                    if (e.keyCode == 13) {                        
+                        e.preventDefault();
+                        return false;                        
+                    }
+
+                });
+
+                $("#btn_offkeyboard_accept,#btn_offkeyboard_cancel").show();
+
+                $("#btn_offkeyboard_accept").off('click').on('click', function (e) {
+
+                    $(targetedElement).getkeyboard().accept();
+
+                });
+                $("#btn_offkeyboard_cancel").off('click').on('click', function (e) {
+                    
+
+                    $('div.ui-keyboard-preview-wrapper textarea').val('');
+
+                    $('#checkbox-switch-keyboard').click();
+
+                    $(targetedElement).getkeyboard().close();
+
+
+                });
+
+                /*$(targetedElement)*/
+            }
+        })
+
+        $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', true);
+    }
+
+
+    var offScreenKeybord_KeyupEvent = function (e, targetedElement) {
+
+        debugger;
+
+        if (e.keyCode == 13) {
+            debugger;
+            // do Something
+            alert('enter pressed');
+            return false;
+        }
+        //var previousValue = $(this).val();
+        ////$('div.ui-keyboard-preview-wrapper textarea').append(e.key);
+
+        //$(this).val(previousValue + e.key);
+    }
+    
 
     var createVueInstance = function () {
         vm = new Vue({

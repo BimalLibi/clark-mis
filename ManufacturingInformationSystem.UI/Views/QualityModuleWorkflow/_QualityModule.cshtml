@@ -3,9 +3,65 @@
     Layout = null;
 }
 
+
 <head>
+
     <link href="~/assets/plugins/toastr/toastr.min.css" rel="stylesheet" />
 </head>
+<style>
+    .switchk input:checked + span {
+        background-color: #95b75d;
+    }
+
+    .switchk span {
+        position: relative;
+        width: 50px;
+        height: 30px;
+        -moz-border-radius: 30px;
+        -webkit-border-radius: 30px;
+        border-radius: 30px;
+        background-color: #b64645;
+        border: 1px solid #E5E5E5;
+        display: inline-block;
+        -webkit-transition: all 200ms ease;
+        -moz-transition: all 200ms ease;
+        -ms-transition: all 200ms ease;
+        -o-transition: all 200ms ease;
+        transition: all 200ms ease;
+        border-color: rgba(0, 0, 0, 0.1);
+        left: 0px;
+    }
+
+    .switchk {
+        cursor: pointer;
+        position: relative;
+    }
+
+        .switchk input:checked + span:after {
+            left: 21px;
+        }
+
+        .switchk span:after {
+            content: "";
+            position: absolute;
+            background-color: #fff;
+            width: 26px;
+            top: 1px;
+            bottom: 1px;
+            left: 1px;
+            -moz-border-radius: 30px;
+            -webkit-border-radius: 30px;
+            border-radius: 30px;
+            -moz-box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
+            -webkit-box-shadow: 1px 1px 3px rgb(0 0 0 / 25%);
+            box-shadow: 1px 1px 3px rgb(0 0 0 / 25%);
+            -webkit-transition: all 200ms ease;
+            -moz-transition: all 200ms ease;
+            -ms-transition: all 200ms ease;
+            -o-transition: all 200ms ease;
+            transition: all 200ms ease;
+        }
+</style>
 <div class="table-detail">
     <div id="quality-module-app">
         @*<p style="color: white">{{ isuserloggedin }} | {{ user.username || 'User Not Logged In' }}</p>*@
