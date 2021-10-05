@@ -85,6 +85,49 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult GetProjectQualityModuleQuestionsForSearch(string projectNumber, Guid qualityModuleId)
+        {
+            try
+            {
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
+                if (projectSheetQualityModuleDTO == null)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Quality process has not started.",
+                        hasQualityModuleStarted = false
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+                    ////for demo 
+                    //foreach (var item in projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs)
+                    //{
+                    //    item.Question += "_SearchDemo";
+                    //}
+                    return Json(new
+                    {
+                        success = true,
+                        hasQualityModuleStarted = true,
+                        data = projectSheetQualityModuleDTO
+                    }, JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
         [UserIdAuthorize(Module = "")]
         [HttpPost]
         public JsonResult StartProjectSheetQualityProcess(StartProjectSheetQualityProcessRequest startProjectSheetQualityProcessRequest)

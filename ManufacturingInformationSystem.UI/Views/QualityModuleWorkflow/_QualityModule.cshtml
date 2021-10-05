@@ -143,6 +143,8 @@
                         <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Remaining<span class="count"> {{ unresolvedissuescount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions<span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions<span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a>
+                        <a href="javascript:;" :class="{ 'active': isSearchSection }" v-on:click="toggleIssueSection('search')">Search<span class="count skipped-question-count">{{ searchquestioncount }}</span></a>
+
                     </nav>
 
                     <div class="tab-content">
@@ -197,7 +199,7 @@
 
                         @*<skipped-questions v-else></skipped-questions>*@
 
-                        <div v-else="isResolvedSection">
+                        <div v-else-if="isResolvedSection">
                             <div v-if="resolvedquestions.length">
                                 <div class="grid-well" v-for="item in resolvedquestions" v-cloak>
                                     <resolved-questions :question="item"
@@ -212,11 +214,52 @@
                                 </div>
                             </div>
                         </div>
+
+
+                        @*Search Questions Section*@
+                    <div v-else-if="isSearchSection">
+
+                        <div class="row">
+                            <input type="search" list="searchDataList" id="search-question-textbox"
+                                   class="form-control" placeholder="Search Question"
+                                   v-on:keyup="changedSearchQuestionKeyword" />
+                            <datalist id="searchDataList">
+                                <option v-for="item in searchDatalistquestionlist">{{item.Question}}</option>
+                            </datalist>
+                        </div>
+                        <br />
+
+                        <div v-if="searchquestionlist.length">
+
+                            <div class="grid-well" v-for="item in searchquestionlist" v-cloak>
+                                <search-questions :isuserloggedin="isuserloggedin"
+                                                  :user="user"
+                                                  :question="item"
+                                                  v-on:onskippedquestionselect="onskippedquestionselect">
+                                </search-questions>
+                            </div>
+
+
+                        </div>
+
+                        <div v-else class="grid-well" v-cloak>
+                            <div class="question-title-wrap">
+                                <h4 class="question-title">No Search Questions</h4>
+                            </div>
+                        </div>
+
                     </div>
+
+
+                    </div>
+
+
+
                 </div>
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <script src="~/assets/plugins/toastr/toastr.min.js"></script>

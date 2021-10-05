@@ -194,6 +194,7 @@
     };
 
     var fnUpdateVueProps = function (model) {
+
         if (!model.data.QuestionTypeId) {
             // When model.data is an array of questions
             var projectInfo = {
@@ -232,7 +233,23 @@
         }
 
         fnGetQualityInspectionStatus();
+
+        console.log($('#searchQuestionsDataList').html());
+        console.log($('#searchQuestionsDataList').length);
+        console.log($('#searchQuestionsDataList'));
     };
+
+    var renderSearchQuestions = function (list) {
+        debugger;
+        console.log(list);
+        let htmlList = '';
+
+        for (var i = 0; i < list.length; i++) {
+            htmlList += `<option value="${list[i].Question}" />`;
+        }
+        $('#searchQuestionsDataList').html(htmlList);
+    }
+
 
     var fnGetQualityModuleQuestions = function () {
         var qualityModuleId = fnGetQualityModuleId();
@@ -247,6 +264,36 @@
             })
             .fail(function (err) {
                 var message = 'Error Retrieving Quality Module Questions';
+                swalAlert(message);
+            });
+    };
+
+    var fnGetQualityModuleQuestions_SearchSection = function () {
+        var qualityModuleId = fnGetQualityModuleId();
+        var projectNumber = fnGetProjectNumber();
+
+        var url = '/QualityModuleWorkflow/GetProjectQualityModuleQuestionsForSearch?projectNumber=' + projectNumber + '&qualityModuleId=' + qualityModuleId;
+        getRequest(url)
+            .then(function (res) {
+                if (res.success) {
+                    // fnUpdateVueProps(res);
+
+                    vm.searchQuestionArr = res.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
+                        return item;
+                    }).sort(function (a, b) {
+                        return a.SequenceNumber - b.SequenceNumber;
+                    });
+
+                    vm.searchQuestionDisplayArr = res.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
+                        return item;
+                    }).sort(function (a, b) {
+                        return a.SequenceNumber - b.SequenceNumber;
+                    });
+
+                }
+            })
+            .fail(function (err) {
+                var message = 'Error Retrieving Quality Module Questions For Search';
                 swalAlert(message);
             });
     };
@@ -324,7 +371,12 @@
         fnGetQualityCheckResultOptions();
         fnGetPicklistOptions();
         fnGetAdjustmentRootCauseOptions();
+
+        fnGetQualityModuleQuestions_SearchSection();
+
     };
+
+
 
     // Vue Part Starts
     var createVueComponents = function () {
@@ -2325,6 +2377,25 @@ id="quality-module-comment"
                 }
             }
         });
+
+        // Search Questions Components
+        Vue.component('search-questions', {
+            props: ['isuserloggedin', 'question', 'user'],
+            template: `
+                <div class="question-title-wrap" 
+                        v-on:click.prevent="answer">
+                    <h4 class="question-title">
+                        {{ question.Question }}
+                    </h4>
+                </div>
+            `,
+            methods: {
+                answer: function (event) {
+                    this.$emit('onskippedquestionselect', this.question);
+                }
+            }
+        });
+
     };
 
     var keyboardScreeLayout_Comment = function (targetedElement) {
@@ -2367,8 +2438,8 @@ id="quality-module-comment"
                 // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
                 $('div.ui-keyboard-preview-wrapper textarea').on('keypress', function (e) {
 
-                   // e.preventDefault();
-                  
+                    // e.preventDefault();
+
                     if (e.keyCode == 13) {
                         e.preventDefault();
 
@@ -2455,7 +2526,10 @@ id="quality-module-comment"
                 currentquestionindex: 1,
                 isIssuesSection: true,
                 isSkippedSection: false,
-                isResolvedSection: false
+                isResolvedSection: false,
+                isSearchSection: false,
+                searchQuestionArr: [],
+                searchQuestionDisplayArr:[],
             },
             computed: {
                 isuservalidqualityinspector: function () {
@@ -2585,7 +2659,23 @@ id="quality-module-comment"
                 },
                 isqualityinspectionapproved: function () {
                     return this.qualitymoduleinfo.finalapproveddate !== null;
-                }
+                },
+
+                searchDatalistquestionlist: function () {
+                    return this.searchQuestionArr.filter(function (item) {
+                        return item.QualityInspectorId === null;
+                    });
+                },
+                searchquestioncount: function () {
+                    return this.searchDatalistquestionlist.length;
+                },
+                searchquestionlist: function () {
+                    return this.searchQuestionDisplayArr.filter(function (item) {
+                        return item.QualityInspectorId === null;
+                    });
+                },
+                
+
             },
             methods: {
                 startqualityinspection: function (event) {
@@ -2632,15 +2722,23 @@ id="quality-module-comment"
                         this.isIssuesSection = true;
                         this.isSkippedSection = false;
                         this.isResolvedSection = false;
-                        this.isRe
+                        this.isSearchSection = false;
                     } else if (sectionType === 'skipped') {
                         this.isIssuesSection = false;
                         this.isSkippedSection = true;
                         this.isResolvedSection = false;
-                    } else {
+                        this.isSearchSection = false;
+                    } else if (sectionType === 'resolved') {
                         this.isIssuesSection = false;
                         this.isSkippedSection = false;
                         this.isResolvedSection = true;
+                        this.isSearchSection = false;
+                    }
+                    else {
+                        this.isIssuesSection = false;
+                        this.isSkippedSection = false;
+                        this.isResolvedSection = false;
+                        this.isSearchSection = true;
                     }
                 },
                 save: function (entity) {
@@ -2721,7 +2819,31 @@ id="quality-module-comment"
                             var message = 'Error Unapproving Question';
                             swalAlert(message);
                         });
-                }
+                },
+
+                changedSearchQuestionKeyword: function (e, v) {
+
+                    e.preventDefault();
+
+                    var seachKeyword = $('#search-question-textbox').val().trim().toLowerCase();
+                  
+                    if (seachKeyword) {
+                        // if keyword has value
+                        var filteredList = this.searchQuestionArr.filter(function (item) {
+                            return item.Question.toLowerCase().indexOf(seachKeyword) >= 0;
+                        });
+                        this.searchQuestionDisplayArr = filteredList;
+                    }
+                    else {
+                        // if empty keyword
+                        var filteredList = this.searchQuestionArr.filter(function (item) {
+                            return item.QualityInspectorId === null;
+                        });
+
+                        this.searchQuestionDisplayArr = filteredList;
+                    }                                    
+                },               
+
             },
             created: function () {
                 var user = app.engineerProjectSheet.getLoggedInUser();
@@ -2747,10 +2869,15 @@ id="quality-module-comment"
         });
     };
 
+
     var onDocumentReady = function () {
         initEvent();
         initUI();
+
+        //var list = [{ Question: 'H1' }, { Question:'H2' }]
+        //renderSearchQuestions(list);
     };
+
 
     return {
         onDocumentReady: onDocumentReady
@@ -2759,3 +2886,5 @@ id="quality-module-comment"
 }(jQuery));
 
 jQuery(app.qualityModule.onDocumentReady);
+
+
