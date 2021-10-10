@@ -630,7 +630,7 @@ id="quality-module-comment"
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
-                            $(event.target).css("background-color", "black");
+                            $(event.target).css("background-color", "");
                         },
                         //beforeInsert: function (e, keyboard, el, textToAdd) {
                         //    console.log(`beforeInsert (keydown): ${textToAdd}`);

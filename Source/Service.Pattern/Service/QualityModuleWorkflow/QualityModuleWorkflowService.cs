@@ -45,7 +45,7 @@ namespace Service.Pattern.Service
                         ITruckFamilyQuestionSetManagementRepository truckFamilyQuestionSetManagementRepository,
                         IProjectSheetRepository projectSheetRepository,
                         ITruckModelRepository truckModelRepository,
-                        IAuthenticationHelper authenticationHelper, 
+                        IAuthenticationHelper authenticationHelper,
                         IQAPicklistRepository qAPicklistRepository,
                         IAdjustmentRootCauseRepository adjustmentRootCauseRepository,
                         IQualityCheckResultRepository qualityCheckResultRepository,
@@ -138,7 +138,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository
                             .TableAsNoTracking
-                            .Where(c => 
+                            .Where(c =>
                                 c.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id == projectSheetQualityModuleId
                             );
 
@@ -160,7 +160,7 @@ namespace Service.Pattern.Service
                 .TableAsNoTracking
                 .Where(x => x.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id.Equals(projectSheetQualityModuleId));
 
-            foreach(var item in projectSheetQualityModuleDetails)
+            foreach (var item in projectSheetQualityModuleDetails)
             {
                 item.ProjectSheetQualityModuleQuestionIssueImagesDTOs = projectSheetQualityModuleDetailIssueImages
                     .Where(x => x.ProjectSheetQualityModuleDetailId.Equals(item.Id))
@@ -222,7 +222,7 @@ namespace Service.Pattern.Service
                     ProjectSheetId = projectSheetQualityModule.ProjectSheetId,
                     QualityModuleId = projectSheetQualityModule.QualityModuleId,
                     QualityModuleName = projectSheetQualityModule.QualityModule.Caption,
-                    FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
+                    FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null ? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
                     FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
@@ -231,6 +231,33 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
 
                 return projectSheetQualityModuleDTO;
+            }
+        }
+
+        public List<ProjectSheetQualityModuleQuestionDTO> GetProjectSheetQualityModuleQuestionsForSearch(string projectNumber, Guid qualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Where(c => c.ProjectSheet.ProjectNumber == projectNumber && c.QualityModuleId == qualityModuleId).FirstOrDefault();
+            if (projectSheetQualityModule == null)
+            {
+                return null;
+            }
+            else
+            {
+
+                List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
+                    .Where(x => x.ProjectSheetQualityModuleId.Equals(projectSheetQualityModule.Id))
+                    .OrderBy(x=>x.SequenceNumber)
+                    .Select(x => new ProjectSheetQualityModuleQuestionDTO
+                    {
+                        Id = x.Id,
+                        Question = x.TruckFamilyQualityModuleQuestion.Question,
+                         
+                    }).ToList();
+
+
+
+                return projectSheetQualityModuleDetails;
             }
         }
 
@@ -267,7 +294,7 @@ namespace Service.Pattern.Service
 
             // TODO: check if quality process can be started or not (ie if the project number has already gone past set station but has not gone past completed station)
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(c => c.ProjectNumber == projectNumber && c.CurrentStationId.HasValue).FirstOrDefault();
-            if(projectSheet == null)
+            if (projectSheet == null)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -282,7 +309,7 @@ namespace Service.Pattern.Service
             var currentStationSequenceNumber = projectSheet.CurrentStation.ProcessingStage.SequenceNumber;
 
             // CHeck if the Project lies in either of the QA Stations viz "Offline Station", "QA Station", "Adjustment Station" and "Paint Inspection Station"
-            if(currentStationSequenceNumber < stationFromSequenceNumber || currentStationSequenceNumber > stationToSequenceNumber)
+            if (currentStationSequenceNumber < stationFromSequenceNumber || currentStationSequenceNumber > stationToSequenceNumber)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -302,7 +329,7 @@ namespace Service.Pattern.Service
             //        ValidationMessage = "Quality process cannot be started because the project has gone past quality station."
             //    };
             //}
-            
+
 
             return new ProcessSheetQualityModuleValidationDTO()
             {
@@ -331,7 +358,7 @@ namespace Service.Pattern.Service
                                                projectSheetItem = projectSheetItem
                                            }).ToList();
 
-            if(truckFamilyQuestionSets.Count() == 0)
+            if (truckFamilyQuestionSets.Count() == 0)
             {
                 throw new Exception("Questions has not been setup for this truck family and quality module.");
             }
@@ -361,7 +388,7 @@ namespace Service.Pattern.Service
             foreach (var truckFamilyQuestionSetItem in truckFamilyQuestionSets)
             {
                 var requiresRange = false;
-                var truckFamilyQualityModuleQuestionRangeId = Guid.Empty; 
+                var truckFamilyQualityModuleQuestionRangeId = Guid.Empty;
                 if (truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.QuestionType.Name.Contains("Range"))
                 {
                     requiresRange = true;
@@ -388,7 +415,7 @@ namespace Service.Pattern.Service
                     SequenceNumber = ++currentSequenceNumber,
                     TruckFamilyQualityModuleQuestionId = truckFamilyQuestionSetItem.truckFamilyQuestionManagementItem.Id,
                     TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId :
-                        (Guid?)null                          
+                        (Guid?)null
                 };
 
                 this._projectSheetQualityModuleDetailRepository.Insert(projectSheetQualityModuleDetail);
@@ -403,7 +430,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be skipped if the question has not been answered
-            if(projectSheetQualityModuleDetail.QualityCheckResultId.HasValue)
+            if (projectSheetQualityModuleDetail.QualityCheckResultId.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -420,7 +447,7 @@ namespace Service.Pattern.Service
                     IsValid = false,
                     ValidationMessage = "Question cannot be skipped because its already skipped."
                 };
-            }            
+            }
 
             return new ProcessSheetQualityModuleValidationDTO()
             {
@@ -463,7 +490,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be marked as in repair if the question has been answered as failed
-            if(!projectSheetQualityModuleDetail.HadIssue.HasValue)
+            if (!projectSheetQualityModuleDetail.HadIssue.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -522,7 +549,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be marked as fixed if the question is marked as in repair
-            if(!projectSheetQualityModuleDetail.QualityRepairPersonId.HasValue)
+            if (!projectSheetQualityModuleDetail.QualityRepairPersonId.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -532,7 +559,7 @@ namespace Service.Pattern.Service
             }
 
             // Question cannot be marked as fixed if the question is already marked as fixed
-            if(projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsFixed.Value)
+            if (projectSheetQualityModuleDetail.IsFixed.HasValue && projectSheetQualityModuleDetail.IsFixed.Value)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -548,9 +575,9 @@ namespace Service.Pattern.Service
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotFixed(Guid projectSheetQualityModuleDetailId)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-                        
+
             // Question can be marked as not fixed if the question is marked as fixed
-            if (!projectSheetQualityModuleDetail.IsFixed.HasValue 
+            if (!projectSheetQualityModuleDetail.IsFixed.HasValue
                 || !projectSheetQualityModuleDetail.IsFixed.Value
                 )
             {
@@ -587,7 +614,7 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
             //projectSheetQualityModuleDetail.Comment = comment;
 
-            projectSheetQualityModuleDetail.Comment = projectSheetQualityModuleDetail.Comment + System.Environment.NewLine + "------ Repair Not Fixed -------" + System.Environment.NewLine  + comment;
+            projectSheetQualityModuleDetail.Comment = projectSheetQualityModuleDetail.Comment + System.Environment.NewLine + "------ Repair Not Fixed -------" + System.Environment.NewLine + comment;
 
             // Change CheckIn Status
             //projectSheetQualityModuleDetail.QualityRepairPersonId = null;
@@ -605,7 +632,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Question can be marked as verified if the question is marked as fixed
-            if (!(projectSheetQualityModuleDetail.IsFixed.HasValue 
+            if (!(projectSheetQualityModuleDetail.IsFixed.HasValue
                 && projectSheetQualityModuleDetail.IsFixed.Value
                 ))
             {
@@ -642,7 +669,7 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
             projectSheetQualityModuleDetail.Comment = comment;
-            
+
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
 
@@ -655,12 +682,12 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
             {
                 var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetail.Id).ToList();
-                foreach(var projectSheetQualityModuleDetailPickList in projectSheetQualityModuleDetailPickLists)
+                foreach (var projectSheetQualityModuleDetailPickList in projectSheetQualityModuleDetailPickLists)
                 {
                     this._projectSheetQualityModuleDetailPickListRepository.Delete(projectSheetQualityModuleDetailPickList.Id);
                 }
 
-                if(picklistIds != null)
+                if (picklistIds != null)
                 {
                     foreach (var pickListId in picklistIds)
                     {
@@ -677,7 +704,7 @@ namespace Service.Pattern.Service
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
             {
-                projectSheetQualityModuleDetail.InputValue = enteredValue;                
+                projectSheetQualityModuleDetail.InputValue = enteredValue;
             }
 
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.INPUT_VALUE_WITH_RANGE)
@@ -687,7 +714,7 @@ namespace Service.Pattern.Service
 
                 if (enteredValue.Value >= lowerLimit && enteredValue.Value <= upperLimit)
                 {
-                    projectSheetQualityModuleDetail.InputValue = enteredValue;                    
+                    projectSheetQualityModuleDetail.InputValue = enteredValue;
                 }
                 else
                 {
@@ -710,9 +737,9 @@ namespace Service.Pattern.Service
             var passedQualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
 
             // Quality process can be approved if all the questions have passed
-            if(this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c=> c.ProjectSheetQualityModuleId == projectSheetQualityModuleId
-                &&
-                (c.QualityCheckResultId != passedQualityCheckResultId)).Any())
+            if (this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId
+                 &&
+                 (c.QualityCheckResultId != passedQualityCheckResultId)).Any())
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -722,7 +749,7 @@ namespace Service.Pattern.Service
             }
 
             // Quality process cannot be approved if it has already been approved
-            if(this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c=>c.Id == projectSheetQualityModuleId && c.FinalApprovalDoneBy.HasValue).Any())
+            if (this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleId && c.FinalApprovalDoneBy.HasValue).Any())
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -768,14 +795,14 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
             // Answer can be recorded if the question has not been answered
-            if(projectSheetQualityModuleDetail.QualityCheckResultId.HasValue)
+            if (projectSheetQualityModuleDetail.QualityCheckResultId.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
                     ValidationMessage = "This question cannot be answered as it has already been answered."
                 };
-            }          
+            }
 
             return new ProcessSheetQualityModuleValidationDTO()
             {
@@ -804,7 +831,7 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
             {
                 projectSheetQualityModuleDetail.QualityCheckResultId = recordAnswerDTO.QualityCheckResultId;
-                if(qualityCheckResults.Where(c=>c.Id == recordAnswerDTO.QualityCheckResultId).First().Name == QualityCheckResultConstants.FAILED)
+                if (qualityCheckResults.Where(c => c.Id == recordAnswerDTO.QualityCheckResultId).First().Name == QualityCheckResultConstants.FAILED)
                 {
                     projectSheetQualityModuleDetail.HadIssue = true;
                 }
@@ -816,7 +843,7 @@ namespace Service.Pattern.Service
                 if (qualityCheckResults.Where(c => c.Id == recordAnswerDTO.QualityCheckResultId).First().Name == QualityCheckResultConstants.FAILED)
                 {
                     projectSheetQualityModuleDetail.HadIssue = true;
-                    if(recordAnswerDTO.PicklistIds != null)
+                    if (recordAnswerDTO.PicklistIds != null)
                     {
                         foreach (var pickListId in recordAnswerDTO.PicklistIds)
                         {
@@ -851,7 +878,7 @@ namespace Service.Pattern.Service
                 var upperLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.UpperLimit;
                 var lowerLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.LowerLimit;
 
-                if(recordAnswerDTO.EnteredValue.Value >= lowerLimit && recordAnswerDTO.EnteredValue.Value <= upperLimit)
+                if (recordAnswerDTO.EnteredValue.Value >= lowerLimit && recordAnswerDTO.EnteredValue.Value <= upperLimit)
                 {
                     projectSheetQualityModuleDetail.InputValue = recordAnswerDTO.EnteredValue;
                     projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
@@ -861,7 +888,7 @@ namespace Service.Pattern.Service
                     projectSheetQualityModuleDetail.FailedValue = recordAnswerDTO.EnteredValue;
                     projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.FAILED).First().Id;
                     projectSheetQualityModuleDetail.HadIssue = true;
-                } 
+                }
             }
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
@@ -903,7 +930,7 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
             {
                 // check if value is provided
-                if(!recordAnswerDTO.EnteredValue.HasValue)
+                if (!recordAnswerDTO.EnteredValue.HasValue)
                 {
                     return new ProcessSheetQualityModuleValidationDTO()
                     {
@@ -990,7 +1017,7 @@ namespace Service.Pattern.Service
                     var upperLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.UpperLimit;
                     var lowerLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.LowerLimit;
 
-                    if(recordAnswerDTO.EnteredValue < lowerLimit || recordAnswerDTO.EnteredValue > upperLimit)
+                    if (recordAnswerDTO.EnteredValue < lowerLimit || recordAnswerDTO.EnteredValue > upperLimit)
                     {
                         return new ProcessSheetQualityModuleValidationDTO()
                         {
@@ -1011,7 +1038,7 @@ namespace Service.Pattern.Service
         {
             ProjectSheetQualityModuleDTO myVar = new ProjectSheetQualityModuleDTO();
             var projectSheetQualityModuleDTO = this.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
-            if(projectSheetQualityModuleDTO == null )
+            if (projectSheetQualityModuleDTO == null)
             {
                 return new QualityInspectionStatusDTO { Status = QualityStatusConstants.NOT_STARTED };
             }
@@ -1020,11 +1047,11 @@ namespace Service.Pattern.Service
                 if (projectSheetQualityModuleDTO.FinalApprovalDoneDateTime.HasValue)
                 {
                     return new QualityInspectionStatusDTO { Status = QualityStatusConstants.APPROVED };
-                } 
+                }
                 else
                 {
                     var anyIssue = this.HasQualityInspectionAnyIssue(projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs);
-                    if(anyIssue)
+                    if (anyIssue)
                     {
                         var anyIssueFixingNotStarted = this.AnyIssueFixingNotStarted(projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs);
                         if (anyIssueFixingNotStarted)
@@ -1035,7 +1062,7 @@ namespace Service.Pattern.Service
                         {
                             return new QualityInspectionStatusDTO { Status = QualityStatusConstants.STARTED };
                         }
-                    } 
+                    }
                     else
                     {
                         return new QualityInspectionStatusDTO { Status = QualityStatusConstants.STARTED };
@@ -1063,7 +1090,7 @@ namespace Service.Pattern.Service
         public bool RecordIssueImage(Guid projectSheetQualityModuleDetailId, string targetFolderPath)
         {
             var isDuplicateImage = this._qaIssueImagesRepository.GetAllQueryable().Where(x => x.ImageUrl.Equals(targetFolderPath)).Any();
-            if(!isDuplicateImage)
+            if (!isDuplicateImage)
             {
                 var model = new QAIssueImages
                 {
@@ -1080,7 +1107,7 @@ namespace Service.Pattern.Service
                 return this._unitOfWork.Commit();
             }
             return true;
-            
+
         }
 
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeReset(Guid projectSheetQualityModuleDetailId)
@@ -1100,7 +1127,7 @@ namespace Service.Pattern.Service
             }
 
             // Question can be reset if Final Approval has not been done
-            if(projectSheetQualityModuleDetail.ProjectSheetQualityModule.FinalApprovalDoneBy.HasValue)
+            if (projectSheetQualityModuleDetail.ProjectSheetQualityModule.FinalApprovalDoneBy.HasValue)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -1108,7 +1135,7 @@ namespace Service.Pattern.Service
                     ValidationMessage = "Quesion can't be reset because it has been approved."
                 };
             }
-           
+
             return new ProcessSheetQualityModuleValidationDTO()
             {
                 IsValid = true
@@ -1129,7 +1156,7 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.Comment = null;
 
             projectSheetQualityModuleDetail.IsSkipped = null;
-            
+
             projectSheetQualityModuleDetail.QualityCheckResultId = null;
 
             projectSheetQualityModuleDetail.AdjustmentRootCauseId = null;
@@ -1173,7 +1200,7 @@ namespace Service.Pattern.Service
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.Find(projectSheetQualityModuleId);
 
             // Check if quality module has been approved
-            if(projectSheetQualityModule.FinalApprovalDoneDateTime == null)
+            if (projectSheetQualityModule.FinalApprovalDoneDateTime == null)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {

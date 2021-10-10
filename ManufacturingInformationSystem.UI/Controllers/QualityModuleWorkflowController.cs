@@ -57,7 +57,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     return Json(new
                     {
-                        success = false,    
+                        success = false,
                         message = "Quality process has not started.",
                         hasQualityModuleStarted = false
                     }, JsonRequestBehavior.AllowGet);
@@ -89,8 +89,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(projectNumber, qualityModuleId);
-                if (projectSheetQualityModuleDTO == null)
+                var projectSheetQualityModuleDTOs = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestionsForSearch(projectNumber, qualityModuleId);
+                if (projectSheetQualityModuleDTOs == null)
                 {
                     return Json(new
                     {
@@ -101,11 +101,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 else
                 {
-                    ////for demo 
-                    //foreach (var item in projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs)
-                    //{
-                    //    item.Question += "_SearchDemo";
-                    //}
+                    var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO
+                    {
+                         ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDTOs
+                    };
                     return Json(new
                     {
                         success = true,
@@ -133,7 +132,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult StartProjectSheetQualityProcess(StartProjectSheetQualityProcessRequest startProjectSheetQualityProcessRequest)
         {
             try
-            {                
+            {
                 // Check if quality process can be started 
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeStarted(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId);
                 if (!validationResult.IsValid)
@@ -145,7 +144,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         hasQualityModuleStarted = false,
                         data = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestions(startProjectSheetQualityProcessRequest.ProjectNumber, startProjectSheetQualityProcessRequest.QualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
-                }                              
+                }
 
 
                 // start the quality process
@@ -186,7 +185,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         success = false,
                         message = validationResult.ValidationMessage,
-                        data = this._qualityModuleWorkflowService.GetQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId) 
+                        data = this._qualityModuleWorkflowService.GetQuestion(skipQuestionRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
                 }
 
@@ -531,12 +530,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult GetAllPickList()
         {
             try
-            {                
+            {
                 return Json(new
                 {
                     success = true,
                     message = "QA picklist loaded successfully.",
-                    data = this._qualityModuleWorkflowService.GetActivePickList().Select(c=> new {
+                    data = this._qualityModuleWorkflowService.GetActivePickList().Select(c => new
+                    {
                         Id = c.Id,
                         Name = c.Name,
                         PicklistTypeId = c.PicklistTypeId,
@@ -565,7 +565,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = true,
                     message = "Adjustment root causes loaded successfully.",
-                    data = this._qualityModuleWorkflowService.GetActiveAdjustmentRootCauses().Select(c => new {
+                    data = this._qualityModuleWorkflowService.GetActiveAdjustmentRootCauses().Select(c => new
+                    {
                         Id = c.Id,
                         Name = c.Name,
                         DisplayOrder = c.DisplayOrder
