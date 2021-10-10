@@ -233,15 +233,10 @@
         }
 
         fnGetQualityInspectionStatus();
-
-        console.log($('#searchQuestionsDataList').html());
-        console.log($('#searchQuestionsDataList').length);
-        console.log($('#searchQuestionsDataList'));
+       
     };
 
-    var renderSearchQuestions = function (list) {
-        debugger;
-        console.log(list);
+    var renderSearchQuestions = function (list) {      
         let htmlList = '';
 
         for (var i = 0; i < list.length; i++) {
@@ -635,6 +630,7 @@ id="quality-module-comment"
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
+                            $(event.target).css("background-color", "black");
                         },
                         //beforeInsert: function (e, keyboard, el, textToAdd) {
                         //    console.log(`beforeInsert (keydown): ${textToAdd}`);
@@ -2393,38 +2389,55 @@ id="quality-module-comment"
                 answer: function (event) {
                     this.$emit('onskippedquestionselect', this.question);
                 }
-            }
+            },
+
         });
 
     };
 
     var keyboardScreeLayout_Comment = function (targetedElement) {
-
-        $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
+        
         $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
+        $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
+        $('div.ui-keyboard-preview-wrapper input[type="text"]').css("background-color", "black");
+        
+
 
         var checked = "checked";
-        var dd = '<label style="color: white;">Screen Keyboard</label> <hr/> <span style="color: white;font-family: Helvetica;font-weight: 700;">On</span> ';
-        dd += '<label class="switchk">';
-        dd += '<input id="checkbox-switch-keyboard"  type="checkbox" style="opacity:0; min-height:0; display: none;" ' + checked + ' >';
-        dd += '<span></span> </label> <span style="color: white;font-family: Helvetica;font-weight: 700;">Off</span>';
-        dd += ' <div style="padding: 25px 5px 0px 5px;">';
-        dd += '<button type="button" id="btn_offkeyboard_accept" style="display:none; padding: 3px 3px; border: none;background-color: #5cc554;color: #ffffff;border-radius: 5px;margin-top: 0px;font-size: 15px;" class="pull-left">Accept</button>';
-        dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 3px 3px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;font-size: 15px;"class="pull-right">Cancel</button>';
+        var dd = '<label style="color: white;">KEYBOARD</label> <hr/> ';
+
+        //dd += '<span style="color: white;font-family: Helvetica;font-weight: 700;">On</span> ';
+        //dd += '<label class="switchk">';
+        //dd += '<input id="checkbox-switch-keyboard"  type="checkbox" style="opacity:0; min-height:0; display: none;" ' + checked + ' >';
+        //dd += '<span></span> </label> <span style="color: white;font-family: Helvetica;font-weight: 700;">Off</span>';
+
+        dd += '<div class="flex-label-wrap" style="padding: 1px 50px 1px 50px;"> <small style="color:white;">On</small>';
+        dd += '<label class="switch" style="margin-left: 10px;"> <input id="checkbox-switch-keyboard" type="checkbox" value=""> <span class="slider round red"></span></label>';
+        dd += '<small style="color:white;">Off</small></div>';
+
+        dd += ' <div style="padding: 10px 5px 10px 5px;">';
+        dd += '<button type="button" id="btn_offkeyboard_accept" style="display:none; padding: 4px 15px; border: none;background-color: #5cc554;color: #ffffff;border-radius: 5px;margin-top: 0px;" class="pull-left">Accept</button>';
+        dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 4px 15px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;"class="pull-right">Cancel</button>';
         dd += '</div>'
 
-        let switchHtml = `<div class="col-md-4" style="width: 10%; margin-left:10px;">` + dd + '</div>';
+        let switchHtml = `<div class="col-md-4" style="width: 15%; margin-left:1px;">` + dd + '</div>';
 
 
         $('#new-keybord-commentLayout').append(switchHtml);
 
         $("#checkbox-switch-keyboard").on("change", function () {
 
-            if (this.checked) {
+            debugger;
+            if (!this.checked) {
                 //screen keyboard
-                $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").show();
-                $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', true);
-                $('div.ui-keyboard-preview-wrapper textarea').off('keypress');
+
+                // default behavior , make ui-keyboard-keyset-normal shown
+                $("div.ui-keyboard-keyset.ui-keyboard-keyset-normal").show();
+                // default behavior , make ui-keyboard-keyset-shift not showing
+                $("div.ui-keyboard-keyset.ui-keyboard-keyset-shift").hide();
+
+                $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').attr('readonly', true);
+                $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').off('keypress keyup');
 
                 $("#btn_offkeyboard_accept,#btn_offkeyboard_cancel").hide();
                 $("#btn_offkeyboard_accept").off('click');
@@ -2433,19 +2446,40 @@ id="quality-module-comment"
             else {
                 // physical keyboard
 
-                $("div[class='ui-keyboard-keyset ui-keyboard-keyset-normal'").hide();
-                $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', false);
-                // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
-                $('div.ui-keyboard-preview-wrapper textarea').on('keypress', function (e) {
+                // hide both normal and shift keyboard layout
+                $("div.ui-keyboard-keyset").hide();
 
-                    // e.preventDefault();
+                $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').attr('readonly', false);
+                // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
+                $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').on('keypress', function (e) {
+
+                    // e.stopPropagation();
+                    // e.stopImmediatePropagation();
+
+                    //// e.preventDefault();
+                    // if (e.keyCode==20) {
+                    //     //If caps lock is pressed, auto screenkeyboard will appear 
+                    //     e.preventDefault();
+                    //     debugger;
+                    //     return false;
+                    // }
 
                     if (e.keyCode == 13) {
+                        // when enter is pressed , stop auto submit ajax call
                         e.preventDefault();
-
                         let previousValue = $(this).val();
-
                         $(this).val(previousValue + '\n');
+
+                        return false;
+                    }
+
+                });
+                $('div.ui-keyboard-preview-wrapper textarea').on('keyup', function (e) {
+
+                    if (e.keyCode == 20) {
+                        //If caps lock is pressed, auto screenkeyboard will appear 
+                        // e.preventDefault();
+                        $("div.ui-keyboard-keyset").hide();
                         return false;
                     }
 
@@ -2461,11 +2495,12 @@ id="quality-module-comment"
                 $("#btn_offkeyboard_cancel").off('click').on('click', function (e) {
 
 
-                    $('div.ui-keyboard-preview-wrapper textarea').val('');
+                    $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').val('');
 
                     $('#checkbox-switch-keyboard').click();
 
                     $(targetedElement).getkeyboard().close();
+                    // $(targetedElement).getkeyboard().toggle();
 
 
                 });
@@ -2474,26 +2509,8 @@ id="quality-module-comment"
             }
         })
 
-        $('div.ui-keyboard-preview-wrapper textarea').attr('readonly', true);
+        $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').attr('readonly', true);
     }
-
-
-    var offScreenKeybord_KeyupEvent = function (e, targetedElement) {
-
-        debugger;
-
-        if (e.keyCode == 13) {
-            debugger;
-            // do Something
-            alert('enter pressed');
-            return false;
-        }
-        //var previousValue = $(this).val();
-        ////$('div.ui-keyboard-preview-wrapper textarea').append(e.key);
-
-        //$(this).val(previousValue + e.key);
-    }
-
 
     var createVueInstance = function () {
         vm = new Vue({
@@ -2529,7 +2546,7 @@ id="quality-module-comment"
                 isResolvedSection: false,
                 isSearchSection: false,
                 searchQuestionArr: [],
-                searchQuestionDisplayArr:[],
+                searchQuestionDisplayArr: [],
             },
             computed: {
                 isuservalidqualityinspector: function () {
@@ -2674,7 +2691,7 @@ id="quality-module-comment"
                         return item.QualityInspectorId === null;
                     });
                 },
-                
+
 
             },
             methods: {
@@ -2821,29 +2838,77 @@ id="quality-module-comment"
                         });
                 },
 
-                changedSearchQuestionKeyword: function (e, v) {
-
+                changedSearchQuestionKeyword: function (e) {
+                    
                     e.preventDefault();
 
-                    var seachKeyword = $('#search-question-textbox').val().trim().toLowerCase();
-                  
-                    if (seachKeyword) {
+                    //var searchkeyword = $('#search-question-textbox').val().trim().toLowerCase();
+                    var searchkeyword = e.target.value.trim().toLowerCase();
+
+                    if (searchkeyword) {
+
                         // if keyword has value
-                        var filteredList = this.searchQuestionArr.filter(function (item) {
-                            return item.Question.toLowerCase().indexOf(seachKeyword) >= 0;
+                        var filteredList = vm.searchQuestionArr.filter(function (item) {
+                            return item.Question.toLowerCase().indexOf(searchkeyword) >= 0;
                         });
-                        this.searchQuestionDisplayArr = filteredList;
+                        vm.searchQuestionDisplayArr = filteredList;
                     }
                     else {
-                        // if empty keyword
-                        var filteredList = this.searchQuestionArr.filter(function (item) {
+                        //// if empty keyword
+                        var filteredList = vm.searchQuestionArr.filter(function (item) {
                             return item.QualityInspectorId === null;
                         });
 
-                        this.searchQuestionDisplayArr = filteredList;
-                    }                                    
-                },               
+                        vm.searchQuestionDisplayArr = filteredList;
+                    }
+                },
+                onFocusSearchQuestionKeyword: function (event) {
 
+                   
+                    var this$ = this;
+
+                    $(event.target).keyboard({
+                        beforeClose: function (e, keyboard, el) {
+                            $('#search-question-textbox').val(e.target.value);
+                            $(event.target).css("background-color", "");
+                        },
+
+                        //change: function (e, keyboard, el) {
+                        //    debugger;
+                        //    var searchkeyWord = $('#search-question-textbox').val().trim().toLowerCase();
+                        //    console.log('onchange',searchkeyWord);
+                        //}
+
+                    });
+                    $(event.target).getkeyboard().reveal();
+
+                    keyboardScreeLayout_Comment(event.target);
+
+                    $('#search-question-textbox').on('change', function (e) {
+                        e.preventDefault();
+
+                        var searchkeyword = $('#search-question-textbox').val().toLowerCase();
+
+                        if (searchkeyword.length > 2) {
+
+                            // if keyword has value
+                            var filteredList = vm.searchQuestionArr.filter(function (item) {
+                                return item.Question.toLowerCase().indexOf(searchkeyword) >= 0;
+                            });
+                            vm.searchQuestionDisplayArr = filteredList;
+                        }
+                        else {
+                            //// if empty keyword
+                            var filteredList = vm.searchQuestionArr.filter(function (item) {
+                                return item.QualityInspectorId === null;
+                            });
+
+                            vm.searchQuestionDisplayArr = filteredList;
+                        }
+
+                    });
+
+                },
             },
             created: function () {
                 var user = app.engineerProjectSheet.getLoggedInUser();

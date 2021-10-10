@@ -8,59 +8,13 @@
 
     <link href="~/assets/plugins/toastr/toastr.min.css" rel="stylesheet" />
 </head>
-<style>
-    .switchk input:checked + span {
-        background-color: #95b75d;
+<style>   
+    .ui-keyboard-keyset .ui-keyboard-button {
+        min-width: 5em !important;
+        margin: .3em !important;
+        height: 4em !important;
     }
 
-    .switchk span {
-        position: relative;
-        width: 50px;
-        height: 30px;
-        -moz-border-radius: 30px;
-        -webkit-border-radius: 30px;
-        border-radius: 30px;
-        background-color: #b64645;
-        border: 1px solid #E5E5E5;
-        display: inline-block;
-        -webkit-transition: all 200ms ease;
-        -moz-transition: all 200ms ease;
-        -ms-transition: all 200ms ease;
-        -o-transition: all 200ms ease;
-        transition: all 200ms ease;
-        border-color: rgba(0, 0, 0, 0.1);
-        left: 0px;
-    }
-
-    .switchk {
-        cursor: pointer;
-        position: relative;
-    }
-
-        .switchk input:checked + span:after {
-            left: 21px;
-        }
-
-        .switchk span:after {
-            content: "";
-            position: absolute;
-            background-color: #fff;
-            width: 26px;
-            top: 1px;
-            bottom: 1px;
-            left: 1px;
-            -moz-border-radius: 30px;
-            -webkit-border-radius: 30px;
-            border-radius: 30px;
-            -moz-box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.25);
-            -webkit-box-shadow: 1px 1px 3px rgb(0 0 0 / 25%);
-            box-shadow: 1px 1px 3px rgb(0 0 0 / 25%);
-            -webkit-transition: all 200ms ease;
-            -moz-transition: all 200ms ease;
-            -ms-transition: all 200ms ease;
-            -o-transition: all 200ms ease;
-            transition: all 200ms ease;
-        }
 </style>
 <div class="table-detail">
     <div id="quality-module-app">
@@ -220,12 +174,17 @@
                     <div v-else-if="isSearchSection">
 
                         <div class="row">
-                            <input type="search" list="searchDataList" id="search-question-textbox"
-                                   class="form-control" placeholder="Search Question"
-                                   v-on:keyup="changedSearchQuestionKeyword" />
-                            <datalist id="searchDataList">
-                                <option v-for="item in searchDatalistquestionlist">{{item.Question}}</option>
-                            </datalist>
+                            
+                            <input type="text" id="search-question-textbox" 
+                                   placeholder="Search Question"
+                                   class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted"
+                                   style="border-radius: 5px; border-color: #c5c4c4; "
+                                   role="textbox" tabindex="-1" aria-haspopup="true" 
+                                   v-on:focus="onFocusSearchQuestionKeyword">
+
+                            @*<datalist id="searchDataList" style="height:5.1em;overflow:hidden">
+            <option v-for="item in searchDatalistquestionlist">{{item.Question}}</option>
+        </datalist>*@
                         </div>
                         <br />
 

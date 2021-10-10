@@ -685,15 +685,40 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetAllQuestionlist(Guid truckFamilyQualityModuleQuestionSetId)
         {
+
             var questions = this._truckFamilyQuestionManagementService.GetAllQuestion()
-                .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId)
-                .Select(x => x.Question).ToList();
+              .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
 
+            
+            var result = questions.Select(c => new
+            {
+                Id = c.Id,
+                Question = c.Question,
+                HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
+                IsActive = c.IsActive,
+                Sequence = c.SequenceNumber
 
+            });
             return Json(new
             {
-                DataList = questions
+                //param.sEcho,
+                //iTotalRecords = station.Count(),
+                iTotalDisplayRecords = questions.Count(),
+                DataList = result.ToList(),
             }, JsonRequestBehavior.AllowGet);
+
+            //==================
+            //var questions = this._truckFamilyQuestionManagementService.GetAllQuestion()
+            //    .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId)
+            //    .Select(x => x.Question).ToList();
+
+
+            //return Json(new
+            //{
+            //    DataList = questions
+            //}, JsonRequestBehavior.AllowGet);
+
+
         }
 
     }

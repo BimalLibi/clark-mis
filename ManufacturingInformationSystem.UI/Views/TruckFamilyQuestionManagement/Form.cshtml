@@ -87,16 +87,21 @@ F
     <div class="col-md-6 col-sm-12">
         <div class="well">
             <div class="row">
-                <div class="col-sm-12 col-left">
+                <div class="col-sm-12">
+
                     <button class="btn btn-primary btn-reorder">Save Order</button>
                     <button class="btn btn-success btn-export" id="btn-export">Export Questions</button>
 
-                    <div class="pull-right">
-                        <label for="search-table">Search: </label>
-                        <input type="search" list="searchQuestionsDataList" class="input-sm autocomplete" placeholder="Search" id="search-table-textbox" />
-                        <datalist id="searchQuestionsDataList">
-                        </datalist>
+
+                    <div class="dataTables_filter">
+                        <label for="search-table">
+                            Search:
+                            <input type="search" list="searchQuestionsDataList" class="form-control input-sm input-small" placeholder="Search" id="search-table-textbox" />
+                            <datalist id="searchQuestionsDataList">
+                            </datalist>
+                        </label>
                     </div>
+
 
                     <table id="table-list" class="table table-striped datatable_simples drag-question-table" style="cursor: pointer;" role="grid" aria-describedby="datatable_info">
                         <thead>
