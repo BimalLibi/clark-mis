@@ -125,6 +125,48 @@ namespace Service.Pattern.Service
                     x.BarCode.Equals(barcode) && x.IsActive
                 ).FirstOrDefault().ProcessingStage.Name;
 
+
+                // new validation inforced
+                if (processingStageName.Equals(ProcessingStageConstants.QA_STATION))
+                {
+                    //inspection sacn requested
+                    var inspectionRule_QAOfflineNotStarted = this.CanProjectBeScanned_ForInspectionStation(barcode, barcodeNumber);
+                    return inspectionRule_QAOfflineNotStarted;
+
+                }
+                else if (processingStageName.Equals(ProcessingStageConstants.CLOSED_STATION))
+                {
+                    //inspection sacn requested
+                    var closedRule_QACompletionScan = this.CanProjectBeScanned_ForClosedStation(barcode, barcodeNumber);
+                    return closedRule_QACompletionScan;
+
+                }
+                else if (processingStageName.Equals(ProcessingStageConstants.COMPLETION_STATION))
+                {
+                    //inspection sacn requested
+                    var completionRule1_QAEitherOfflineOrFinalNotStart = this.CanProjectBeScanned_ForCompletionStation(barcode, barcodeNumber);
+
+                    var completionRule2_QAStationNotScan = this.CanProjectBeScanned_ForCompletionStation(barcode, barcodeNumber);
+
+                    if (completionRule1_QAEitherOfflineOrFinalNotStart.Output && completionRule2_QAStationNotScan.Output)
+                    {
+                        return new ValidationDTO { Output = true };
+                    }
+                    // find invalid rule result and return 
+                    else if (completionRule1_QAEitherOfflineOrFinalNotStart.Output == false)
+                    {
+                        return completionRule1_QAEitherOfflineOrFinalNotStart;
+                    }
+                    else if (completionRule2_QAStationNotScan.Output == false)
+                    {
+                        return completionRule2_QAStationNotScan;
+                    }
+
+                }
+
+
+                //==== previous logic 
+
                 if (processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
                 {
                     var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
@@ -624,5 +666,140 @@ namespace Service.Pattern.Service
 
         #endregion
 
+        #region Scan-Validation
+        public ValidationDTO CanProjectBeScanned_ForInspectionStation(string barcode, string barcodeNumber)
+        {
+
+            var processingStageName = this._stationRepository.TableAsNoTracking
+            .Where(x =>
+                x.BarCode.Equals(barcode) && x.IsActive
+            ).FirstOrDefault().ProcessingStage.Name;
+
+
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+            var anyQualityInspectionFound = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Any(x => x.ProjectSheetId.Equals(projectSheet.Id));
+
+            if (anyQualityInspectionFound)
+            {
+                return new ValidationDTO
+                {
+                    Message = "Quality Modules Inspection has already been started. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+
+            return new ValidationDTO { Output = true };
+        }
+
+        public ValidationDTO CanProjectBeScanned_ForCompletionStation(string barcode, string barcodeNumber)
+        {
+
+            var processingStageName = this._stationRepository.TableAsNoTracking
+            .Where(x =>
+                x.BarCode.Equals(barcode) && x.IsActive
+            ).FirstOrDefault().ProcessingStage.Name;
+
+
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+            var projectSheetQualityModules = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
+                .ToList();
+
+            if (projectSheetQualityModules.Any() == false)
+            {
+                return new ValidationDTO
+                {
+                    Message = "Quality Modules Inspection has not been started. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+            else if (projectSheetQualityModules.Any(x => x.FinalApprovalDoneDateTime == null))
+            {
+                return new ValidationDTO
+                {
+                    Message = "Quality Modules Inspection for QA final has not been completed. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+
+
+
+
+            return new ValidationDTO { Output = true };
+        }
+
+        public ValidationDTO CanProjectBeScanned_ForClosedStation(string barcode, string barcodeNumber)
+        {
+
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+
+            if (projectSheet == null)
+            {
+                return new ValidationDTO
+                {
+                    Message = "ProjectSheet not found. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+            else if (projectSheet.CurrentStationId.HasValue == false)
+            {
+                return new ValidationDTO
+                {
+                    Message = "ProjectSheet Station not found. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+
+            if (projectSheet.CurrentStation.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
+            {
+                return new ValidationDTO
+                {
+                    Message = "ProjectSheet Current Station is not in completion-station. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+            //}
+
+
+            return new ValidationDTO { Output = true };
+        }
+
+        public ValidationDTO CanProjectBeScanned_InspectionScan_ForCompletionStation(string barcode, string barcodeNumber)
+        {
+
+
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+            if (projectSheet == null)
+            {
+                return new ValidationDTO
+                {
+                    Message = "ProjectSheet not found. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+
+            var projectSheetStationScanLog_QAStation = this._projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId.Equals(projectSheet.Id) && x.Station.Name.ToLower().Equals(ProcessingStageConstants.QA_STATION.ToLower())).FirstOrDefault();
+
+
+            if (projectSheetStationScanLog_QAStation == null)
+            {
+                return new ValidationDTO
+                {
+                    Message = "ProjectSheet Station Inspection is not scanned. So scan cannot be completed.",
+                    Output = false
+                };
+            }
+
+
+
+            return new ValidationDTO { Output = true };
+        }
+
+        #endregion
     }
 }
