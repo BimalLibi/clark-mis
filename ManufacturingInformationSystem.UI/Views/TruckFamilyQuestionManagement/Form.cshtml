@@ -18,6 +18,33 @@
         body {
             height: auto;
         }
+
+        .dataTables_filterSearch {
+            float: left;
+            padding-left: 5px;
+            padding: 5px 0px 5px;
+            border-bottom: 1px solid #E5E5E5;
+            font-size: 12px;
+        }
+
+        dataTables_filterSearch label {
+            display: block;
+            padding: 0px;
+            line-height: 26px;
+            height: auto;
+            margin: 0px;
+            font-weight: normal;
+        }
+
+        .dataTables_filterSearch input {
+            width: 100%;
+        }
+
+        .btn-resetsearch {
+            background-color: #e53030 !important;
+            border: #e53030 !important;
+        }
+
     </style>
 }
 
@@ -92,14 +119,18 @@ F
                     <button class="btn btn-primary btn-reorder">Save Order</button>
                     <button class="btn btn-success btn-export" id="btn-export">Export Questions</button>
 
+                    <div class="row">
+                        <div class="dataTables_filterSearch col-md-9">
 
-                    <div class="dataTables_filter">
-                        <label for="search-table">
-                            Search:
                             <input type="search" list="searchQuestionsDataList" class="form-control input-sm input-small" placeholder="Search" id="search-table-textbox" />
                             <datalist id="searchQuestionsDataList">
                             </datalist>
-                        </label>
+
+                        </div>
+                        <div style="padding: 5px 0px 5px;" class="col-md-3">
+                            <button id="btn-reset-search" class="btn btn-primary btn-resetsearch pull-right">Reset Search</button>
+                        </div>
+
                     </div>
 
 

@@ -27,219 +27,227 @@ window.app.QuestionCreate = (function ($) {
         //refreshGrid();
 
         autoCompleteFn();
-        refreshGrid_Client();
-       
+        // refreshGrid_Client();
+
     },
 
-    refreshGrid_Client = function () {
-      
-        var table = view.DataTable({
-            data: tableDataArr,
-            "orderSequence": ["desc"],
-            "searching": true,
-            "dom": 'Plfrtip',
+        refreshGrid_Client = function () {
 
-            "aoColumnDefs": [
-                {
-                    "mData": 'Sequence',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [0]
-                },
-                {
-                    "mData": 'Question',
-                    "bSearchable": true,
-                    "bSortable": false,
-                    "aTargets": [1]
-                },
-                {
-                    "mData": 'IsActive',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [2],
-                    "mRender": function (data, type, full) {
-                        var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
-                        return isActiveCell;
-                    }
-                },
-                {
-                    "mData": 'Id',
-                    "aTargets": [3],
-                    "bSortable": false,
-                    "bSearchable": false,
-                    "mRender": function (data, type, full) {
-                        var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
-                            + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+            var table = view.DataTable({
+                data: tableDataArr,
+                "orderSequence": ["desc"],
+                "searching": true,
+                "dom": 'Plfrtip',
 
-                        if (!full.HasBeenReferenced) {
-                            actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                "aoColumnDefs": [
+                    {
+                        "mData": 'Sequence',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [0]
+                    },
+                    {
+                        "mData": 'Question',
+                        "bSearchable": true,
+                        "bSortable": false,
+                        "aTargets": [1]
+                    },
+                    {
+                        "mData": 'IsActive',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [2],
+                        "mRender": function (data, type, full) {
+                            var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                            return isActiveCell;
                         }
+                    },
+                    {
+                        "mData": 'Id',
+                        "aTargets": [3],
+                        "bSortable": false,
+                        "bSearchable": false,
+                        "mRender": function (data, type, full) {
+                            var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
 
-                        return actionButton;
-                    }
-                }
+                            if (!full.HasBeenReferenced) {
+                                actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                            }
 
-
-            ],
-
-
-        });
-        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-        table.on('search.dt', function () {
-           
-            var regex = /\<(.*?)/;
-            var searchValue = table.search();
-            if (regex.test(searchValue)) {
-                $('.dataTables_filter input[type="search"]').val("");
-                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                table.search("");
-            }
-            
-        });
-        // tableStyles();
-
-        $("#table-list_filter,#table-list_length").hide();
-        $('#search-table-textbox').on('keyup', function (e) {
-            
-            let value = $(this).val() || '';
-
-            if (value.length == 0 || value.length > 2) {
-                var table = view.DataTable();
-                table.search(value).draw();
-            }
-            else {
-                return;
-            }
-            
-        });
-    },
-
-    refreshGrid = function () {
-        var table = view.DataTable({
-            "orderSequence": ["desc"],
-            "bProcessing": false,
-            "bPaginate": false,
-            "bAutoWidth": false,
-            "searching": true,
-            "dom": 'Plfrtip',
-            "destroy": true,
-            "bServerSide": true,
-            "scrollX": true,
-            "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllQuestion?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val(),
-            "sPagination": false,
-            //"pagingType": "simple_numbers",
-            //"responsive": true,
-            "aoColumnDefs": [
-                {
-                    "mData": 'Sequence',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [0]
-                },
-                {
-                    "mData": 'Question',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [1]
-                },
-                {
-                    "mData": 'IsActive',
-                    "bSearchable": false,
-                    "bSortable": false,
-                    "aTargets": [2],
-                    "mRender": function (data, type, full) {
-                        var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
-                        return isActiveCell;
-                    }
-                },
-                {
-                    "mData": 'Id',
-                    "aTargets": [3],
-                    "bSortable": false,
-                    "bSearchable": false,
-                    "mRender": function (data, type, full) {
-                        var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
-                            + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
-
-                        if (!full.HasBeenReferenced) {
-                            actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                            return actionButton;
                         }
-
-                        return actionButton;
                     }
+
+
+                ],
+
+
+            });
+            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+            table.on('search.dt', function () {
+
+                var regex = /\<(.*?)/;
+                var searchValue = table.search();
+                if (regex.test(searchValue)) {
+                    $('.dataTables_filter input[type="search"]').val("");
+                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                    table.search("");
                 }
 
+            });
+            // tableStyles();
 
-            ],
+            $("#table-list_filter,#table-list_length").hide();
+            $('#search-table-textbox').on('keyup', function (e) {
 
-            "fnDrawCallback": function (oSettings) {
-                $(oSettings.aoColumns[0].nTh).attr("class", "");
+                let value = $(this).val() || '';
 
-            },
-            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                $('.page-content').css('height', $('.page-container').height());
-            },
-            "oLanguage": {
-                "sLengthMenu": "_MENU_ ",
-                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-            }
-            //"createdRow": function (row, data, index) {
-            //    var pageInfo = table.page.info();
-            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-            //}
-
-        });
-        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-        table.on('search.dt', function () {
-            var regex = /\<(.*?)/;
-            var searchValue = table.search();
-            if (regex.test(searchValue)) {
-                $('.dataTables_filter input[type="search"]').val("");
-                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                table.search("");
-            }
-        });
-        // tableStyles();
-    },
-
-
-
-    autoCompleteFn = function () {
-
-       
-        $.ajax({
-            url: "/TruckFamilyQuestionManagement/GetAllQuestionlist",
-            type: "get", //send it through get method
-            async: false,
-            data: {
-                truckFamilyQualityModuleQuestionSetId: $("#TruckFamilyQualityModuleQuestionSetId").val(),
-            },
-            success: function (response) {
-
-                //debugger;
-                var htm = "";
-                for (var i = 0; i < response.DataList.length; i++) {
-                    htm += '<option value="' + response.DataList[i].Question + '" />'
+                if (value.length == 0 || value.length > 2) {
+                    var table = view.DataTable();
+                    table.search(value).draw();
+                }
+                else {
+                    return;
                 }
 
-                $('#searchQuestionsDataList').html(htm);
+            });
 
-                tableDataArr = response.DataList;
-            },
-            error: function (xhr) {
-                //Do Something to handle error
-                tableDataArr = [];
-            }
-        });
+            $('#btn-reset-search').on('click', function (e) {
+
+                var textValue = $('#search-table-textbox').val();
+                if (textValue.length > 0) {
+                    $('#search-table-textbox').val('').trigger('keyup');
+                }
+
+            });
+        },
+
+        //refreshGrid = function () {
+        //    var table = view.DataTable({
+        //        "orderSequence": ["desc"],
+        //        "bProcessing": false,
+        //        "bPaginate": false,
+        //        "bAutoWidth": false,
+        //        "searching": true,
+        //        "dom": 'Plfrtip',
+        //        "destroy": true,
+        //        "bServerSide": true,
+        //        "scrollX": true,
+        //        "sAjaxSource": "/TruckFamilyQuestionManagement/GetAllQuestion?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val(),
+        //        "sPagination": false,
+        //        //"pagingType": "simple_numbers",
+        //        //"responsive": true,
+        //        "aoColumnDefs": [
+        //            {
+        //                "mData": 'Sequence',
+        //                "bSearchable": false,
+        //                "bSortable": false,
+        //                "aTargets": [0]
+        //            },
+        //            {
+        //                "mData": 'Question',
+        //                "bSearchable": false,
+        //                "bSortable": false,
+        //                "aTargets": [1]
+        //            },
+        //            {
+        //                "mData": 'IsActive',
+        //                "bSearchable": false,
+        //                "bSortable": false,
+        //                "aTargets": [2],
+        //                "mRender": function (data, type, full) {
+        //                    var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+        //                    return isActiveCell;
+        //                }
+        //            },
+        //            {
+        //                "mData": 'Id',
+        //                "aTargets": [3],
+        //                "bSortable": false,
+        //                "bSearchable": false,
+        //                "mRender": function (data, type, full) {
+        //                    var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+        //                        + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+
+        //                    if (!full.HasBeenReferenced) {
+        //                        actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+        //                            + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+        //                    }
+
+        //                    return actionButton;
+        //                }
+        //            }
 
 
-    };
-    callTableSearch = function (searchKeyword) {
+        //        ],
 
-       
-    }
+        //        "fnDrawCallback": function (oSettings) {
+        //            $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+        //        },
+        //        "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+        //            $('.page-content').css('height', $('.page-container').height());
+        //        },
+        //        "oLanguage": {
+        //            "sLengthMenu": "_MENU_ ",
+        //            "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+        //        }
+        //        //"createdRow": function (row, data, index) {
+        //        //    var pageInfo = table.page.info();
+        //        //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+        //        //}
+
+        //    });
+        //    $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+        //    table.on('search.dt', function () {
+        //        var regex = /\<(.*?)/;
+        //        var searchValue = table.search();
+        //        if (regex.test(searchValue)) {
+        //            $('.dataTables_filter input[type="search"]').val("");
+        //            notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+        //            table.search("");
+        //        }
+        //    });
+        //    // tableStyles();
+        //},
+
+
+
+        autoCompleteFn = function () {
+
+
+            $.ajax({
+                url: "/TruckFamilyQuestionManagement/GetAllQuestionlist",
+                type: "get", //send it through get method
+                async: false,
+                data: {
+                    truckFamilyQualityModuleQuestionSetId: $("#TruckFamilyQualityModuleQuestionSetId").val(),
+                },
+                success: function (response) {
+
+                    //debugger;
+                    var htm = "";
+                    for (var i = 0; i < response.DataList.length; i++) {
+                        htm += '<option value="' + response.DataList[i].Question + '" />'
+                    }
+
+                    $('#searchQuestionsDataList').html(htm);
+
+                    tableDataArr = response.DataList;
+
+                    refreshGrid_Client();
+                },
+                error: function (xhr) {
+                    //Do Something to handle error
+                    tableDataArr = [];
+                }
+            });
+
+
+        };
+
 
 
 
@@ -438,6 +446,7 @@ window.app.QuestionCreate = (function ($) {
 
             $(document).on('click', '.btn-reorder', startReorder);
 
+
             $(document).off('click', '.btnAdd');
 
             $(document).on('click', '.btnAdd', function (e) {
@@ -573,7 +582,8 @@ window.app.QuestionCreate = (function ($) {
             $("#success-box").find(".mb-control-close").on('click', function (e) {
                 e.preventDefault();
                 $("#table-list").load();
-                refreshGrid();
+                // refreshGrid();
+                autoCompleteFn();
                 if (lastQuestionId) {
                     var questionId = lastQuestionId;
                     var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
@@ -597,6 +607,7 @@ window.app.QuestionCreate = (function ($) {
                     lastQuestionId = '';
                     successBox(message);
                     //refreshGrid();
+                    autoCompleteFn();
                 } else {
                     errorBox(message);
                 }
@@ -623,6 +634,7 @@ window.app.QuestionCreate = (function ($) {
                     projectInProductionModal.modal('hide');
                     successBox(message);
                     //refreshGrid();
+                    autoCompleteFn();
                 } else {
                     errorBox(message);
                 }
@@ -660,6 +672,7 @@ window.app.QuestionCreate = (function ($) {
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
             loadEditQuestionSection(questionId, questionSetId);
             //refreshGrid();
+            autoCompleteFn();
 
         },
 
@@ -1329,6 +1342,7 @@ window.app.QuestionCreate = (function ($) {
                 $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
             }
         };
+
 
     return {
         onDocumentReady: onDocumentReady

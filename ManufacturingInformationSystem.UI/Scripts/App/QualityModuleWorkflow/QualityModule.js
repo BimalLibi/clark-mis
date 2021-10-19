@@ -467,8 +467,7 @@
                         </quality-module-question-type>
 
                         <textarea class="form-control" placeholder="Comment"
-                                
-id="quality-module-comment"
+                                id="quality-module-comment"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
                                   v-model="comment"
@@ -907,9 +906,11 @@ id="quality-module-comment"
                         beforeClose: function (e, keyboard, el) {
                             this$.inputvalue = e.target.value;
                             this$.$emit('onInputChange', this$.inputvalue);
+                            
                         }
                     });
                     $(event.target).getkeyboard().reveal();
+                   
                 }
             }
         });
@@ -1161,7 +1162,7 @@ id="quality-module-comment"
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
-                                readonly
+                                
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -1388,9 +1389,12 @@ id="quality-module-comment"
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
+                            $(event.target).css("background-color", "");
                         }
                     });
                     $(event.target).getkeyboard().reveal();
+
+                    keyboardScreeLayout_Comment(event.target);
                 },
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
@@ -1649,7 +1653,7 @@ id="quality-module-comment"
                             <div>
                                 <p>New Value</p>
                                 <span class="new-value">
-                                    <input type="text" readonly
+                                    <input type="text"
                                         class="form-control test-class"
                                         id="issue-enteredvalue"
                                         :disabled="ininputdisabled" 
@@ -1848,7 +1852,7 @@ id="quality-module-comment"
                             <div class="issue-modal-body">
                                
                              <textarea class="form-control" placeholder="Comment"
-                                readonly
+                                
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
@@ -1878,9 +1882,12 @@ id="quality-module-comment"
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
+                            $(event.target).css("background-color", "");
                         }
                     });
                     $(event.target).getkeyboard().reveal();
+
+                    keyboardScreeLayout_Comment(event.target);
                 },
                 savecomment: function () {
                     // Need to call MarkIssuseAsNotFixed Endpoint
