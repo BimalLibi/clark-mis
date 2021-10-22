@@ -15,6 +15,8 @@ using System.Web.UI.WebControls;
 using System.IO;
 using System.Web.UI;
 using System.Data;
+using Service.Pattern.Utilities;
+using System.Configuration;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -31,6 +33,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ITruckFamilyQuestionSetManagementService _truckFamilyQuestionSetManagementService;
         private readonly ITruckFamilyQualityModuleQuestionRangeService _truckFamilyQualityModuleQuestionRangeService;
         private readonly ITruckModelService _truckModelService;
+        private readonly IFileService _fileService;
+        private readonly ITruckFamilyQuestionManagementFileService _truckFamilyQuestionManagementFileService
+
         public TruckFamilyQuestionManagementController(IAuthenticationHelper authenticationHelper,
             IQAQuestionCategoryService qaQuestionCategoryService,
             IQAQuestionSeverityService qaQuestionSeverityService,
@@ -40,7 +45,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ITruckFamilyQuestionManagementService truckFamilyQuestionManagementService,
             ITruckFamilyQuestionSetManagementService truckFamilyQuestionSetManagementService,
             ITruckFamilyQualityModuleQuestionRangeService truckFamilyQualityModuleQuestionRangeService,
-            IProcessingStageService processingStageService)
+            IProcessingStageService processingStageService, IFileService fileService)
         {
             _authenticationHelper = authenticationHelper;
             _processingStageService = processingStageService;
@@ -52,6 +57,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _pickListType = pickListType;
             _truckModelService = truckModelService;
             _truckFamilyQualityModuleQuestionRangeService = truckFamilyQualityModuleQuestionRangeService;
+            _fileService = fileService;
         }
 
         // GET: /
@@ -67,7 +73,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult GetAllQuestion(jQueryDataTableParamModel param, Guid truckFamilyQualityModuleQuestionSetId)
         {
             var question = this._truckFamilyQuestionManagementService.GetAllQuestion()
-                .Where(c=>c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
+                .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
 
             IQueryable<TruckFamilyQualityModuleQuestion> filteredStation;
             if (!string.IsNullOrEmpty(param.sSearch))
@@ -101,12 +107,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var result = filteredStation.Select(c => new
             {
-                Id=c.Id,
+                Id = c.Id,
                 Question = c.Question,
                 HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
                 IsActive = c.IsActive,
-                Sequence=c.SequenceNumber
-                
+                Sequence = c.SequenceNumber
+
             });
             return Json(new
             {
@@ -146,18 +152,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var sortDirection = Request["sSortDir_0"];
 
-            
+
             filteredStation = filteredStation.OrderByDescending(orderingFunction).ThenByDescending(c => c.ModelName).AsQueryable();
-            
+
 
             //var displayedTruckModelList = filteredStation.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
             var result = filteredStation.Select(c => new
             {
-                TruckModel=c.ModelName,
-                UpperLimit=c.UpperLimit,
-                LowerLimit=c.LowerLimit,
-                IsActive=c.IsActiveRange               
+                TruckModel = c.ModelName,
+                UpperLimit = c.UpperLimit,
+                LowerLimit = c.LowerLimit,
+                IsActive = c.IsActiveRange
             }).ToList();
             return Json(new
             {
@@ -183,7 +189,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             try
             {
-                if(ProjectSheetIds == null)
+                if (ProjectSheetIds == null)
                 {
                     ProjectSheetIds = new List<Guid>();
                 }
@@ -191,15 +197,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 bool continueWithAnotherOperation = ProjectSheetIds.Any();
                 result = _truckFamilyQuestionManagementService.EditReorder(model, questionSetId, continueWithAnotherOperation);
 
-                if(continueWithAnotherOperation)
+                if (continueWithAnotherOperation)
                 {
                     var applyQuestionChangeToProjectsResult = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
                         model.Items.Select(c => c.QuestionId).ToList(), ProjectSheetIds, "CHANGE_SEQUENCE", new List<TruckModelQuestionRangeDTO>(), null, 0);
                     result.Output = result.Output && applyQuestionChangeToProjectsResult.Output;
-                    if(applyQuestionChangeToProjectsResult.Output)
+                    if (applyQuestionChangeToProjectsResult.Output)
                     {
                         result.Message += " " + applyQuestionChangeToProjectsResult.Message;
-                    } else
+                    }
+                    else
                     {
                         result.Message = applyQuestionChangeToProjectsResult.Message;
                     }
@@ -231,8 +238,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
-            
-            return View("Form",obj);
+
+            return View("Form", obj);
         }
 
         [HttpGet]
@@ -251,7 +258,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             data.Columns.Add("Category");
             data.Columns.Add("Severity");
 
-            int index =1;
+            int index = 1;
             foreach (var item in question.ToList())
             {
                 DataRow row = data.NewRow();
@@ -262,7 +269,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 row["Severity"] = item.QAQuestionSeverity.Name;
                 data.Rows.Add(row);
             }
-           
+
 
             var grid = new GridView();
             grid.DataSource = data;
@@ -326,8 +333,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.picklistType = new SelectList(_pickListType.GetAllPickListType().OrderBy(x => x.Name), "Id", "Name");
-            
-            return View("subFormEdit", new QuestionDTO() {
+
+            return View("subFormEdit", new QuestionDTO()
+            {
                 CategoryId = query.CategoryId,
                 Question = query.Question,
                 SeverityId = query.SeverityId,
@@ -336,12 +344,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 QuestionIsActive = query.IsActive,
                 IsRangePerModel = query.IsRangePerModel,
                 HasBeenReferenced = query.ProjectSheetQualityModuleDetails.Any()
-        });
+            });
         }
 
         [HttpGet]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public ActionResult IsRangePerModel(Guid questionSetId ,string Mode)
+        public ActionResult IsRangePerModel(Guid questionSetId, string Mode)
         {
             QuestionDTO obj = new QuestionDTO();
             if (Mode == "new")
@@ -364,7 +372,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var data = _truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).ToList();
                 ViewBag.truckModels = new SelectList(data, "Id", "Name");
                 ViewBag.truckModelDdl = new SelectList(_truckModelService.GetAllTruckModel().Where(x => x.TruckFamilyName == truckFamily).OrderBy(x => x.Name).ToList(), "Id", "Name");
-                
+
                 ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
                 ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
@@ -376,7 +384,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public ActionResult AllModelRange(Guid questionSetId,string Mode)
+        public ActionResult AllModelRange(Guid questionSetId, string Mode)
         {
             QuestionDTO obj = new QuestionDTO();
             if (Mode == "new")
@@ -413,7 +421,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = result.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new
                 {
@@ -421,7 +429,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-           
+
         }
 
         [HttpPost]
@@ -479,7 +487,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //            result = new ValidationDTO();
         //            result.Output = true;
         //            result.Message = "";
-                    
+
         //            if (continueWithAnotherOperation)
         //            {
         //                result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
@@ -510,9 +518,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //    }
         //}
 
-        
-       [HttpPost]
-       [CustomAuthorize(Module = "QAQuestionManagement")]
+
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult AddRangeForAllModel(QuestionDTO model, List<Guid> ProjectSheetIds)
         {
             var result = new ValidationDTO();
@@ -533,7 +541,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
                         (new Guid[] { model.Id }).ToList(),
-                        ProjectSheetIds, 
+                        ProjectSheetIds,
                         "CHANGE_RANGE_FOR_ALL_MODEL",
                         addRangeResult.TruckModelQuestionRanges,
                         null,
@@ -572,8 +580,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if (continueWithAnotherOperation)
                 {
                     result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
-                        (new Guid[] { model.Id }).ToList(), 
-                        ProjectSheetIds, 
+                        (new Guid[] { model.Id }).ToList(),
+                        ProjectSheetIds,
                         "CHANGE_RANGE_PER_MODEL",
                         addRangeResult.TruckModelQuestionRanges,
                         null,
@@ -592,7 +600,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
         }
-                
+
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult Delete(Guid Id)
         {
@@ -601,7 +609,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var result = this._truckFamilyQuestionManagementService.Delete(Id);
                 return Json(new { success = result.Output, message = result.Message }, JsonRequestBehavior.AllowGet);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
@@ -614,7 +622,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             // Id => TruckFamilyQualityModuleQuestionId
             try
             {
-                if(ProjectSheetIds == null)
+                if (ProjectSheetIds == null)
                 {
                     ProjectSheetIds = new List<Guid>();
                 }
@@ -623,17 +631,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ValidationDTO result = new ValidationDTO();
                 result.Output = true;
                 result.Message = "";
-                if(continueWithAnotherOperation)
+                if (continueWithAnotherOperation)
                 {
                     result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
-                        (new Guid[] { Id }).ToList(), 
-                        ProjectSheetIds, 
+                        (new Guid[] { Id }).ToList(),
+                        ProjectSheetIds,
                         "CHANGE_STATUS",
                         new List<TruckModelQuestionRangeDTO>(), null, 0);
                 }
                 return Json(new
                 {
-                    success = result.Output && changeStatusResult.Output, message = (changeStatusResult.Output ? changeStatusResult.Message : "") + "\n" + result.Message
+                    success = result.Output && changeStatusResult.Output,
+                    message = (changeStatusResult.Output ? changeStatusResult.Message : "") + "\n" + result.Message
                 }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -689,7 +698,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var questions = this._truckFamilyQuestionManagementService.GetAllQuestion()
               .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
 
-            
+
             var result = questions.Select(c => new
             {
                 Id = c.Id,
@@ -720,6 +729,120 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
         }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult UpdateQuestionFile()
+        {
+            try
+            {
+
+                HttpPostedFileBase file = Request.Files[0] as HttpPostedFileBase;
+                var truckFamilyQualityModuleQuestionId = Guid.Parse(Request.Params["truckFamilyQualityModuleQuestionId"]);
+                var fileSectionName = Request.Params["fileSectionName"].ToLower();
+
+                var truckFamilyQuestion = this._truckFamilyQuestionManagementService.GetAllQuestion().FirstOrDefault(c => c.Id == truckFamilyQualityModuleQuestionId);
+
+                if (truckFamilyQuestion == null)
+                {
+                    return Json(new { success = false, message = "Question Not Found" }, JsonRequestBehavior.AllowGet);
+                }
+
+
+                var fileSize = file.ContentLength;
+                var fileExtension = Path.GetExtension(file.FileName).ToLower();
+
+                //Check Extension
+                if (fileSectionName.Equals("pdf"))
+                {
+                    if (fileExtension == ".pdf")
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Failed to Upload Image, Invalid File Extension"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+                else if (fileSectionName.Equals("video"))
+                {
+                    if (fileExtension == ".mp4")
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Failed to Upload Image, Invalid File Extension"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+
+                //Check File Size
+                if (this._fileService.IsFileSizeValid(fileSize) == false)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "File Size is Invalid"
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+                
+
+                // Check if the Image is within MaxfileSize
+                if (this._fileService.IsFileSizeValid(fileSize))
+                {
+                    // Base URl to Upload TruckFamilyQuestionManagementFile
+                    var baseUrl = ConfigurationManager.AppSettings["TruckFamilyQuestionManagementFilePath"];
+
+                    // Set the truckFamilyQualityModuleQuestionId as FolderName to upload file
+                    var fileUploadFolder = truckFamilyQuestion.Id.ToString();
+
+
+                    var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), file);
+
+                    // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
+                    var result = this._qualityModuleWorkflowService.RecordIssueImage(projectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+
+                    if (result)
+                    {
+                        return Json(new
+                        {
+                            success = true,
+                            message = "Image Uploaded Successfully",
+                            data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Failed to Upload Image"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+
+
+
+
+
+
+            }
+            catch (Exception ex)
+            {
+
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+
+
+
+        }
+
 
     }
 }

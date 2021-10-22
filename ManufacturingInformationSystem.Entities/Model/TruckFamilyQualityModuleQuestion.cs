@@ -64,5 +64,7 @@ namespace ManufacturingInformationSystem.Entities.Model
             get;
             set;
         }
+
+        public string QuestionInstruction { get; set; }
     }
 }

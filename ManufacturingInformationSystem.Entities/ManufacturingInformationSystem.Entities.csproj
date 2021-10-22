@@ -173,6 +173,7 @@
     <Compile Include="Model\MaterialsProcessingStage.cs" />
     <Compile Include="Model\SubScheduleProcessingStage.cs" />
     <Compile Include="Model\TaktTime.cs" />
+    <Compile Include="Model\TruckFamilyQualityModuleQuestionFile.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestionRange.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestion.cs" />
     <Compile Include="Model\QAPicklist.cs" />
