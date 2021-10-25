@@ -2434,7 +2434,7 @@
 
         $("#checkbox-switch-keyboard").on("change", function () {
 
-            debugger;
+             
             if (!this.checked) {
                 //screen keyboard
 

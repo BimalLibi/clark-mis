@@ -27,103 +27,161 @@ window.app.QuestionCreate = (function ($) {
         //refreshGrid();
 
         autoCompleteFn();
-        // refreshGrid_Client();
+        refreshGrid_Client();
 
     },
 
-        refreshGrid_Client = function () {
+        autoCompleteFn = function () {
 
-            var table = view.DataTable({
-                data: tableDataArr,
-                "orderSequence": ["desc"],
-                "searching": true,
-                "dom": 'Plfrtip',
 
-                "aoColumnDefs": [
-                    {
-                        "mData": 'Sequence',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [0]
-                    },
-                    {
-                        "mData": 'Question',
-                        "bSearchable": true,
-                        "bSortable": false,
-                        "aTargets": [1]
-                    },
-                    {
-                        "mData": 'IsActive',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [2],
-                        "mRender": function (data, type, full) {
-                            var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
-                            return isActiveCell;
-                        }
-                    },
-                    {
-                        "mData": 'Id',
-                        "aTargets": [3],
-                        "bSortable": false,
-                        "bSearchable": false,
-                        "mRender": function (data, type, full) {
-                            var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
-                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+            $.ajax({
+                url: "/TruckFamilyQuestionManagement/GetAllQuestionlist",
+                type: "get", //send it through get method
+                async: false,
+                data: {
+                    truckFamilyQualityModuleQuestionSetId: $("#TruckFamilyQualityModuleQuestionSetId").val(),
+                },
+                success: function (response) {
 
-                            if (!full.HasBeenReferenced) {
-                                actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
-                            }
-
-                            return actionButton;
-                        }
+                    //debugger;
+                    var htm = "";
+                    for (var i = 0; i < response.DataList.length; i++) {
+                        htm += '<option value="' + response.DataList[i].Question + '" />'
                     }
 
+                    $('#searchQuestionsDataList').html(htm);
 
-                ],
+                    tableDataArr = response.DataList;
 
 
-            });
-            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-            table.on('search.dt', function () {
-
-                var regex = /\<(.*?)/;
-                var searchValue = table.search();
-                if (regex.test(searchValue)) {
-                    $('.dataTables_filter input[type="search"]').val("");
-                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                    table.search("");
+                },
+                error: function (xhr) {
+                    //Do Something to handle error
+                    tableDataArr = [];
                 }
-
-            });
-            // tableStyles();
-
-            $("#table-list_filter,#table-list_length").hide();
-            $('#search-table-textbox').on('keyup', function (e) {
-
-                let value = $(this).val() || '';
-
-                if (value.length == 0 || value.length > 2) {
-                    var table = view.DataTable();
-                    table.search(value).draw();
-                }
-                else {
-                    return;
-                }
-
             });
 
-            $('#btn-reset-search').on('click', function (e) {
 
-                var textValue = $('#search-table-textbox').val();
-                if (textValue.length > 0) {
-                    $('#search-table-textbox').val('').trigger('keyup');
+        };
+
+    refreshGrid_Client = function () {
+
+        var table = view.DataTable({
+            data: tableDataArr,
+            "orderSequence": ["desc"],
+            "searching": true,            
+            "dom": 'Plfrtip',
+              
+            "bAutoWidth": false,
+            
+            "aoColumnDefs": [
+                {
+                    "mData": 'Sequence',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [0]
+                },
+                {
+                    "mData": 'Question',
+                    "bSearchable": true,
+                    "bSortable": false,
+                    "aTargets": [1]
+                },
+                {
+                    "mData": 'IsActive',
+                    "bSearchable": false,
+                    "bSortable": false,
+                    "aTargets": [2],
+                    "mRender": function (data, type, full) {
+                        var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                        return isActiveCell;
+                    }
+                },
+                {
+                    "mData": 'Id',
+                    "aTargets": [3],
+                    "bSortable": false,
+                    "bSearchable": false,
+                    "mRender": function (data, type, full) {
+                        var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+                            + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+
+                        if (!full.HasBeenReferenced) {
+                            actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                        }
+
+                        return actionButton;
+                    }
                 }
 
-            });
-        },
 
+            ],
+
+            "fnDrawCallback": function (oSettings) {
+                $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+            },
+            "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                $('.page-content').css('height', $('.page-container').height());
+            },
+            "oLanguage": {
+                "sLengthMenu": "_MENU_ ",
+                "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+            },
+            //"createdRow": function (row, data, index) {
+            //    var pageInfo = table.page.info();
+            //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+            //}
+
+
+        });
+
+       
+
+
+        $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+        table.on('search.dt', function () {
+
+            var regex = /\<(.*?)/;
+            var searchValue = table.search();
+            if (regex.test(searchValue)) {
+                $('.dataTables_filter input[type="search"]').val("");
+                notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                table.search("");
+            }
+
+        });
+        // tableStyles();
+
+        $("#table-list_filter,#table-list_length").hide();
+        $('#search-table-textbox').on('keyup', function (e) {
+
+            let value = $(this).val() || '';
+
+            if (value.length == 0 || value.length > 2) {
+                var table = view.DataTable();
+                table.search(value).draw();
+            }
+            else {
+                return;
+            }
+
+        });
+
+        $('#btn-reset-search').on('click', function (e) {
+
+            var textValue = $('#search-table-textbox').val();
+            if (textValue.length > 0) {
+                $('#search-table-textbox').val('').trigger('keyup');
+            }
+
+        });
+
+       
+    },
+
+       
         //refreshGrid = function () {
         //    var table = view.DataTable({
         //        "orderSequence": ["desc"],
@@ -215,187 +273,154 @@ window.app.QuestionCreate = (function ($) {
 
 
 
-        autoCompleteFn = function () {
 
 
-            $.ajax({
-                url: "/TruckFamilyQuestionManagement/GetAllQuestionlist",
-                type: "get", //send it through get method
-                async: false,
-                data: {
-                    truckFamilyQualityModuleQuestionSetId: $("#TruckFamilyQualityModuleQuestionSetId").val(),
-                },
-                success: function (response) {
 
-                    //debugger;
-                    var htm = "";
-                    for (var i = 0; i < response.DataList.length; i++) {
-                        htm += '<option value="' + response.DataList[i].Question + '" />'
-                    }
+        initEvent = function () {
+            if ($('#Category').hasClass("select2-hidden-accessible")) {
+                $('#Category').select2('destroy');
+            }
+            $('#Category').select2({
+                placeholder: "Select a Category",
+                width: "100%"
+            });
 
-                    $('#searchQuestionsDataList').html(htm);
+            if ($('#QuestionType').hasClass("select2-hidden-accessible")) {
+                $('#QuestionType').select2('destroy');
+            }
+            $('#QuestionType').select2({
+                placeholder: "Select a Question Type",
+                width: "100%"
+            });
 
-                    tableDataArr = response.DataList;
+            if ($('#Severity').hasClass("select2-hidden-accessible")) {
+                $('#Severity').select2('destroy');
+            }
 
-                    refreshGrid_Client();
-                },
-                error: function (xhr) {
-                    //Do Something to handle error
-                    tableDataArr = [];
-                }
+            $('#Severity').select2({
+                placeholder: "Select a Severity",
+                width: "100%"
+            });
+
+            if ($('#TruckModel').hasClass("select2-hidden-accessible")) {
+                $('#TruckModel').select2('destroy');
+            }
+
+            $('#TruckModel').select2({
+                placeholder: "Select a TruckModel",
+                width: "100%"
             });
 
 
-        };
-
-
-
-
-    initEvent = function () {
-        if ($('#Category').hasClass("select2-hidden-accessible")) {
-            $('#Category').select2('destroy');
-        }
-        $('#Category').select2({
-            placeholder: "Select a Category",
-            width: "100%"
-        });
-
-        if ($('#QuestionType').hasClass("select2-hidden-accessible")) {
-            $('#QuestionType').select2('destroy');
-        }
-        $('#QuestionType').select2({
-            placeholder: "Select a Question Type",
-            width: "100%"
-        });
-
-        if ($('#Severity').hasClass("select2-hidden-accessible")) {
-            $('#Severity').select2('destroy');
-        }
-
-        $('#Severity').select2({
-            placeholder: "Select a Severity",
-            width: "100%"
-        });
-
-        if ($('#TruckModel').hasClass("select2-hidden-accessible")) {
-            $('#TruckModel').select2('destroy');
-        }
-
-        $('#TruckModel').select2({
-            placeholder: "Select a TruckModel",
-            width: "100%"
-        });
-
-
-        if ($('#PicklistType').hasClass("select2-hidden-accessible")) {
-            $('#PicklistType').select2('destroy');
-        }
-
-        $('#PicklistType').select2({
-            placeholder: "Select a Picklist Type",
-            width: "100%"
-        });
-
-        //$("#QuestionType").off('change');
-        $("#QuestionType").change(function (e) {
-            e.preventDefault();
-            var questionType = $(this).val();
-            if (questionType === PASS_FAIL_WITH_PICKLIST_QUESTION_TYPE_ID) {
-                $('#pickListRow').show();
-                $('#rangePerModelRow').hide();
-                $('#questionRange').html('');
-            } else if (questionType === INPUT_VALUE_WITH_RANGE) {
-                $('#rangePerModelRow').show();
-                $('#pickListRow').hide();
-                $('#RangeCheck :checkbox').trigger('change');
-            } else if (questionType === PASS_FAIL_QUESTION_TYPE_ID || questionType === PASS_FAIL_WITH_INPUTBOX) {
-                $('#pickListRow').hide();
-                $('#rangePerModelRow').hide();
-                $('#questionRange').html('');
-            } else {
-                $('#pickListRow').hide();
-                $('#rangePerModelRow').hide();
-                $('#questionRange').html('');
+            if ($('#PicklistType').hasClass("select2-hidden-accessible")) {
+                $('#PicklistType').select2('destroy');
             }
-        });
 
-        $('#RangeCheck :checkbox').off('change');
+            $('#PicklistType').select2({
+                placeholder: "Select a Picklist Type",
+                width: "100%"
+            });
 
-        $('#RangeCheck :checkbox').on('change', function () {
-            if (this.checked) {
-                var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=new";
-                $.ajax({
-                    url: url
-                }).done(function (response) {
-                    $('#questionRange').html(response);
-                    $.validator.unobtrusive.parse("#IsRangePerModel");
-                    initEvent();
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    //notification(message, error);
-                    errorBox(message);
-                    return false;
-                });;
-            } else {
-                var newUrl = "/TruckFamilyQuestionManagement/AllModelRange?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=new";
-                $.ajax({
-                    url: newUrl
-                }).done(function (response) {
-                    $('#questionRange').html(response);
-                    $.validator.unobtrusive.parse("#notIsRangePerModel");
-                    initEvent();
+            //$("#QuestionType").off('change');
+            $("#QuestionType").change(function (e) {
+                e.preventDefault();
+                var questionType = $(this).val();
+                if (questionType === PASS_FAIL_WITH_PICKLIST_QUESTION_TYPE_ID) {
+                    $('#pickListRow').show();
+                    $('#rangePerModelRow').hide();
+                    $('#questionRange').html('');
+                } else if (questionType === INPUT_VALUE_WITH_RANGE) {
+                    $('#rangePerModelRow').show();
+                    $('#pickListRow').hide();
+                    $('#RangeCheck :checkbox').trigger('change');
+                } else if (questionType === PASS_FAIL_QUESTION_TYPE_ID || questionType === PASS_FAIL_WITH_INPUTBOX) {
+                    $('#pickListRow').hide();
+                    $('#rangePerModelRow').hide();
+                    $('#questionRange').html('');
+                } else {
+                    $('#pickListRow').hide();
+                    $('#rangePerModelRow').hide();
+                    $('#questionRange').html('');
+                }
+            });
 
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    //notification(message, error);
-                    errorBox(message);
-                    return false;
-                });
+            $('#RangeCheck :checkbox').off('change');
 
-            }
-        });
+            $('#RangeCheck :checkbox').on('change', function () {
+                if (this.checked) {
+                    var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=new";
+                    $.ajax({
+                        url: url
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#IsRangePerModel");
+                        initEvent();
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        //notification(message, error);
+                        errorBox(message);
+                        return false;
+                    });;
+                } else {
+                    var newUrl = "/TruckFamilyQuestionManagement/AllModelRange?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=new";
+                    $.ajax({
+                        url: newUrl
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#notIsRangePerModel");
+                        initEvent();
 
-        $('#RangeCheckEdit :checkbox').off('change');
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        //notification(message, error);
+                        errorBox(message);
+                        return false;
+                    });
 
-        $('#RangeCheckEdit :checkbox').on('change', function () {
-            if (this.checked) {
-                var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=edit";
-                $.ajax({
-                    url: url
-                }).done(function (response) {
-                    $('#questionRange').html(response);
-                    $.validator.unobtrusive.parse("#IsRangePerModel");
-                    initEvent();
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    //notification(message, error);
-                    errorBox(message);
-                    return false;
-                });;
-            } else {
-                var newUrl = "/TruckFamilyQuestionManagement/AllModelRange?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=edit";
-                $.ajax({
-                    url: newUrl
-                }).done(function (response) {
-                    $('#questionRange').html(response);
-                    $.validator.unobtrusive.parse("#notIsRangePerModel");
-                    initEvent();
+                }
+            });
 
-                }).fail(function (err) {
-                    var message = "Error occurred. Query cannot be processed.";
-                    //notification(message, error);
-                    errorBox(message);
-                    return false;
-                });;
+            $('#RangeCheckEdit :checkbox').off('change');
 
-            }
-        });
+            $('#RangeCheckEdit :checkbox').on('change', function () {
+                if (this.checked) {
+                    var url = "/TruckFamilyQuestionManagement/IsRangePerModel?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=edit";
+                    $.ajax({
+                        url: url
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#IsRangePerModel");
+                        initEvent();
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        //notification(message, error);
+                        errorBox(message);
+                        return false;
+                    });;
+                } else {
+                    var newUrl = "/TruckFamilyQuestionManagement/AllModelRange?questionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val() + "&Mode=edit";
+                    $.ajax({
+                        url: newUrl
+                    }).done(function (response) {
+                        $('#questionRange').html(response);
+                        $.validator.unobtrusive.parse("#notIsRangePerModel");
+                        initEvent();
 
-        $(document).on('click', '#btn-export', function () {
-            var url = "/TruckFamilyQuestionManagement/ExportQuestions?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
-            window.location = url;
-        });
-    },
+                    }).fail(function (err) {
+                        var message = "Error occurred. Query cannot be processed.";
+                        //notification(message, error);
+                        errorBox(message);
+                        return false;
+                    });;
+
+                }
+            });
+
+            $(document).on('click', '#btn-export', function () {
+                var url = "/TruckFamilyQuestionManagement/ExportQuestions?truckFamilyQualityModuleQuestionSetId=" + $("#TruckFamilyQualityModuleQuestionSetId").val();
+                window.location = url;
+            });
+        },
 
         initUI = function () {
             $(document).on('click', '.btn-submit', fnSave);
@@ -581,9 +606,16 @@ window.app.QuestionCreate = (function ($) {
 
             $("#success-box").find(".mb-control-close").on('click', function (e) {
                 e.preventDefault();
-                $("#table-list").load();
-                // refreshGrid();
                 autoCompleteFn();
+
+                // $("#table-list").load();
+                // refreshGrid();
+                // autoCompleteFn();
+
+                var table = $("#table-list").DataTable();
+                table.clear().rows.add(tableDataArr).draw()
+
+
                 if (lastQuestionId) {
                     var questionId = lastQuestionId;
                     var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
@@ -595,6 +627,7 @@ window.app.QuestionCreate = (function ($) {
         },
 
         fnDelete = function (id) {
+
             $.ajax({
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/Delete?Id=' + id,
@@ -607,7 +640,7 @@ window.app.QuestionCreate = (function ($) {
                     lastQuestionId = '';
                     successBox(message);
                     //refreshGrid();
-                    autoCompleteFn();
+                    //autoCompleteFn();
                 } else {
                     errorBox(message);
                 }
@@ -634,7 +667,7 @@ window.app.QuestionCreate = (function ($) {
                     projectInProductionModal.modal('hide');
                     successBox(message);
                     //refreshGrid();
-                    autoCompleteFn();
+                    //autoCompleteFn();
                 } else {
                     errorBox(message);
                 }
@@ -672,7 +705,7 @@ window.app.QuestionCreate = (function ($) {
             var questionSetId = $("#TruckFamilyQualityModuleQuestionSetId").val();
             loadEditQuestionSection(questionId, questionSetId);
             //refreshGrid();
-            autoCompleteFn();
+            // autoCompleteFn();
 
         },
 
@@ -859,8 +892,11 @@ window.app.QuestionCreate = (function ($) {
 
         fnShowProjectsInProduction = function (data, operation, questionId) {
             var projectListItem = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
+
+            projectListItem += "<label class='checkbox-wrap'>Select All<input type='checkbox' id='select-all-projects-upper' /><span class='checkmark'></span></label>";
+
             for (var item in data) {
-                projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' /> <span class='checkmark'></span></label></li>";
+                projectListItem += "<li data-project-id='" + data[item].Id + "'>" + "<label class='checkbox-wrap'>" + data[item].ProjectNumber + "<input type='checkbox' class='checkbox-project-item' /> <span class='checkmark'></span></label></li>";
             }
             projectListItem += "<label class='checkbox-wrap select-all-projects'>Select All<input type='checkbox' /><span class='checkmark'></span></label>";
 
@@ -868,7 +904,8 @@ window.app.QuestionCreate = (function ($) {
             $("#projects-in-production").append(projectListItem);
 
             $('.select-all-projects input').on('change', function () {
-                if ($(this).is(':checked')) {
+                let isChecked = $(this).is(':checked');
+                if (isChecked) {
                     $("#projects-in-production li").each(function (index, element) {
                         var input$ = $(element).find('input');
                         input$.prop('checked', true);
@@ -877,8 +914,29 @@ window.app.QuestionCreate = (function ($) {
                     $("#projects-in-production li").each(function (index, element) {
                         $(element).find('input').prop('checked', false);
                     });
+
                 }
+
+                $('#select-all-projects-upper').prop('checked', isChecked);
+
             });
+
+            $('#select-all-projects-upper').on('change', function () {
+                let isChecked = $(this).is(':checked');
+                if (isChecked) {
+                    $("#projects-in-production li").each(function (index, element) {
+                        var input$ = $(element).find('input');
+                        input$.prop('checked', true);
+                    });
+                } else {
+                    $("#projects-in-production li").each(function (index, element) {
+                        $(element).find('input').prop('checked', false);
+                    });
+
+                }
+
+                $('.select-all-projects input').prop('checked', isChecked);
+            })
 
             $("#projects-in-production li").each(function (index, value) {
                 if ($(value).find("input").prop('checked')) {
@@ -889,6 +947,21 @@ window.app.QuestionCreate = (function ($) {
             if (questionId) {
                 $("#projects-in-production").attr('new-question-id', questionId);
             }
+
+            $(".checkbox-project-item").on('change', function () {
+                // let isChecked = $(this).is(':checked');
+                let AllSelectedArr = [];
+                $(".checkbox-project-item").each(function (i, e) { AllSelectedArr.push($(this).is(':checked')) })
+                let isAllSelected = AllSelectedArr.every(function (x) { return x == true });
+                if (isAllSelected) {
+                    $('.select-all-projects input').prop('checked', true);
+                    $('#select-all-projects-upper').prop('checked', true);
+                }
+                else {
+                    $('.select-all-projects input').prop('checked', false);
+                    $('#select-all-projects-upper').prop('checked', false);
+                }
+            });
 
             projectInProductionModal.data("operation", operation);
             projectInProductionModal.modal({ backdrop: 'static' });
@@ -1017,6 +1090,7 @@ window.app.QuestionCreate = (function ($) {
 
             $.when(fnSaveQuestion(form.serialize()))
                 .done(function (response) {
+
                     if (response.success) {
                         if (response.mode === "Create Mode" && response.questionIsActive) {
                             questionIds.push({

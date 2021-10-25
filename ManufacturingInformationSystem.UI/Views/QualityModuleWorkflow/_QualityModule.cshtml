@@ -8,13 +8,17 @@
 
     <link href="~/assets/plugins/toastr/toastr.min.css" rel="stylesheet" />
 </head>
-<style>   
+<style>
     .ui-keyboard-keyset .ui-keyboard-button {
         min-width: 5em !important;
         margin: .3em !important;
         height: 4em !important;
     }
-
+    .searchQuestionTextBox {
+        border-radius: 5px;
+        border-color: #c5c4c4;
+        height:50px;
+    }
 </style>
 <div class="table-detail">
     <div id="quality-module-app">
@@ -171,43 +175,39 @@
 
 
                         @*Search Questions Section*@
-                    <div v-else-if="isSearchSection">
-
-                        <div class="row">
+                        <div v-else-if="isSearchSection">
                             
-                            <input type="text" id="search-question-textbox" 
-                                   placeholder="Search Question"
-                                   class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted"
-                                   style="border-radius: 5px; border-color: #c5c4c4; "
-                                   role="textbox" tabindex="-1" aria-haspopup="true" 
-                                   v-on:focus="onFocusSearchQuestionKeyword">
-
-                            @*<datalist id="searchDataList" style="height:5.1em;overflow:hidden">
-            <option v-for="item in searchDatalistquestionlist">{{item.Question}}</option>
-        </datalist>*@
-                        </div>
-                        <br />
-
-                        <div v-if="searchquestionlist.length">
-
-                            <div class="grid-well" v-for="item in searchquestionlist" v-cloak>
-                                <search-questions :isuserloggedin="isuserloggedin"
-                                                  :user="user"
-                                                  :question="item"
-                                                  v-on:onskippedquestionselect="onskippedquestionselect">
-                                </search-questions>
+                            <div class="row">
+                                <input type="text" id="search-question-textbox"
+                                       placeholder="Search Question"
+                                       class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"                                       
+                                       role="textbox" tabindex="-1" aria-haspopup="true"
+                                       v-on:focus="onFocusSearchQuestionKeyword">
                             </div>
 
+                           
+                            <br />
 
-                        </div>
+                            <div v-if="searchquestionlist.length">
 
-                        <div v-else class="grid-well" v-cloak>
-                            <div class="question-title-wrap">
-                                <h4 class="question-title">No Search Questions</h4>
+                                <div class="grid-well" v-for="item in searchquestionlist" v-cloak>
+                                    <search-questions :isuserloggedin="isuserloggedin"
+                                                      :user="user"
+                                                      :question="item"
+                                                      v-on:onskippedquestionselect="onskippedquestionselect">
+                                    </search-questions>
+                                </div>
+
+
                             </div>
-                        </div>
 
-                    </div>
+                            <div v-else class="grid-well" v-cloak>
+                                <div class="question-title-wrap">
+                                    <h4 class="question-title">No Search Questions</h4>
+                                </div>
+                            </div>
+
+                        </div>
 
 
                     </div>
