@@ -120,6 +120,7 @@
     <Compile Include="Repositories\SubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\TaktTimeRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQualityModuleQuestionRangeRepository.cs" />
+    <Compile Include="Repositories\TruckFamilyQuestionManagementFileRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\TruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\UserNotificationMatrixRepository.cs" />

@@ -17,6 +17,7 @@ using System.Web.UI;
 using System.Data;
 using Service.Pattern.Utilities;
 using System.Configuration;
+using Service.Pattern.Service.TruckFamilyQuestionManagementFile;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -34,7 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly ITruckFamilyQualityModuleQuestionRangeService _truckFamilyQualityModuleQuestionRangeService;
         private readonly ITruckModelService _truckModelService;
         private readonly IFileService _fileService;
-        private readonly ITruckFamilyQuestionManagementFileService _truckFamilyQuestionManagementFileService
+        private readonly ITruckFamilyQuestionManagementFileService _truckFamilyQuestionManagementFileService;
 
         public TruckFamilyQuestionManagementController(IAuthenticationHelper authenticationHelper,
             IQAQuestionCategoryService qaQuestionCategoryService,
@@ -45,7 +46,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ITruckFamilyQuestionManagementService truckFamilyQuestionManagementService,
             ITruckFamilyQuestionSetManagementService truckFamilyQuestionSetManagementService,
             ITruckFamilyQualityModuleQuestionRangeService truckFamilyQualityModuleQuestionRangeService,
-            IProcessingStageService processingStageService, IFileService fileService)
+            IProcessingStageService processingStageService, IFileService fileService, ITruckFamilyQuestionManagementFileService truckFamilyQuestionManagementFileService)
         {
             _authenticationHelper = authenticationHelper;
             _processingStageService = processingStageService;
@@ -58,6 +59,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             _truckModelService = truckModelService;
             _truckFamilyQualityModuleQuestionRangeService = truckFamilyQualityModuleQuestionRangeService;
             _fileService = fileService;
+            _truckFamilyQuestionManagementFileService = truckFamilyQuestionManagementFileService;
         }
 
         // GET: /
@@ -801,7 +803,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), file);
 
                     // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
-                    var result = this._qualityModuleWorkflowService.RecordIssueImage(projectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+                    var result = this._truckFamilyQuestionManagementFileService.RecordIssueImage(projectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
 
                     if (result)
                     {

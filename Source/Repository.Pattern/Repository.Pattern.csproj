@@ -128,6 +128,7 @@
     <Compile Include="Repositories\ICTWTScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\ISubScheduleProcessingStageRepository.cs" />
     <Compile Include="Repositories\ITaktTimeRepository.cs" />
+    <Compile Include="Repositories\ITruckFamilyQuestionManagementFileRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionManagementRepository.cs" />
     <Compile Include="Repositories\ITruckFamilyQuestionSetManagementRepository.cs" />
     <Compile Include="Repositories\IUserMatrixNotificationRepository.cs" />

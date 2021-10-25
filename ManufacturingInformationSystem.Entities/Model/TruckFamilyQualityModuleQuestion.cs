@@ -21,7 +21,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid TruckFamilyQualityModuleQuestionSetId { get; set; }
         public virtual TruckFamilyQualityModuleQuestionSet TruckFamilyQualityModuleQuestionSet { get; set; }
 
-        [Required(ErrorMessage="This field is required")]
+        [Required(ErrorMessage = "This field is required")]
         public string Question { get; set; }
 
         [ForeignKey("QuestionType")]
@@ -66,5 +66,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         }
 
         public string QuestionInstruction { get; set; }
+        public virtual ICollection<TruckFamilyQualityModuleQuestionFile> TruckFamilyQualityModuleQuestionFiles { get; set; }
+
     }
 }
