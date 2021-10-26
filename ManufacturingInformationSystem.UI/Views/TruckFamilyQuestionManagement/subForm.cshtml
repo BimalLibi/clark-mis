@@ -33,7 +33,7 @@
 
 
 <form id="CreateQuestionForm" data-parsley-validate="" novalidate="" class="form-horizontal">
-    <div class="well">        
+    <div class="well">
         <div class="row">
             <div class="col-xs-6 col-sm-6 col-md-6">
                 <button type="button" class="btn btn-success btnAdd mg-bottom15">
@@ -136,12 +136,24 @@
                 {
                     Html.RenderPartial("perModelRange", Model);
                 }
-                else if(Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
+                else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
                 {
                     Html.RenderPartial("allModelRange", Model);
                 }
             </div>
         </div>
+
+        @*<div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <label for="Name">Inspection Process</label>
+                        @Html.TextAreaFor(model => model.InspectionProcess, new { @class = "form-control", @placeholder = "Inspection Process", @id = "TextArea_InspectionProcess" })
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
         <button class="btn btn-primary btn-submit">Save</button>
         <button type="button" class="btn btn-default btnCancel btn-uniform">
             Cancel

@@ -1103,7 +1103,7 @@ window.app.QuestionCreate = (function ($) {
                                         if (response.data.length) {
                                             fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION", questionIds[0].QuestionId);
                                         }
-                                    } else {
+                                    } else {                                       
                                         if (message.toLowerCase().indexOf("error") !== -1) {
                                             errorBox(message);
                                         } else {
@@ -1120,6 +1120,7 @@ window.app.QuestionCreate = (function ($) {
 
                         successBox(response.message);
                     } else {
+                        message = response.message;
                         if (message.toLowerCase().indexOf("error") !== -1) {
                             errorBox(message);
                         } else {
@@ -1325,6 +1326,7 @@ window.app.QuestionCreate = (function ($) {
                             fnShowProjectsInProduction(response.data, "REORDER");
                         }
                     } else {
+                        message = response.message;
                         if (message.toLowerCase().indexOf("error") !== -1) {
                             errorBox(message);
                         } else {

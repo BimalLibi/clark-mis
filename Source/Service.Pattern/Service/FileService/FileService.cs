@@ -73,6 +73,29 @@ namespace Service.Pattern
             };
         }
 
+        public SaveFileDTO SaveFileWithNewFileName(string baseUrl, string fileUploadFolder, HttpPostedFileBase file)
+        {
+
+            var targetFolderPath = HostingEnvironment.MapPath(Path.Combine(baseUrl, fileUploadFolder));
+            this.CreateDirectory(targetFolderPath);
+
+            var newFileName = $"{DateTime.Now.ToString("yyyyddMHHmmss")}{Path.GetExtension(file.FileName).ToLower()}";            
+            var targetFileName = Path.Combine(targetFolderPath, newFileName);
+
+            //this.DeleteFile(targetFileName);
+
+            file.SaveAs(targetFileName);
+
+            var relativePath = this.getRelativepath(baseUrl, fileUploadFolder, newFileName);
+            return new SaveFileDTO
+            {
+                Success = true,
+                Message = "File Uploaded Successfully",
+                UploadPath = relativePath,
+            };
+        }
+
+
         public SaveFileDTO SaveBase64Image(string baseUrl, string saveFolderName, string filename, byte[] imageBytes)
         {
             var relativePath = this.getRelativepath(baseUrl, saveFolderName, filename);
