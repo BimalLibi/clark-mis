@@ -123,6 +123,7 @@
     <Compile Include="DTOModel\ProductionStatusBoardDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
     <Compile Include="DTOModel\TaktTimeDTO.cs" />
+    <Compile Include="DTOModel\TruckFamilyQuestionFileDTO.cs" />
     <Compile Include="DTOModel\TruckModelQuestionRangeDTO.cs" />
     <Compile Include="DTOModel\ProjectsInProductionDTO.cs" />
     <Compile Include="DTOModel\QAApplicationModuleDTO.cs" />
@@ -173,6 +174,7 @@
     <Compile Include="Model\MaterialsProcessingStage.cs" />
     <Compile Include="Model\SubScheduleProcessingStage.cs" />
     <Compile Include="Model\TaktTime.cs" />
+    <Compile Include="Model\TruckFamilyQualityModuleQuestionFile.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestionRange.cs" />
     <Compile Include="Model\TruckFamilyQualityModuleQuestion.cs" />
     <Compile Include="Model\QAPicklist.cs" />

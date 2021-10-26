@@ -142,5 +142,7 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<ProcessSheetMaterials> ProcessSheetMaterials { get; set; }
         public virtual DbSet<ProcessSheetMaterialsProcessingStageLog> ProcessSheetMaterialsProcessingStageLog { get; set; }
         public virtual DbSet<MaterialsProcessingStage> MaterialsProcessingStage { get; set; }
+
+        public virtual DbSet<TruckFamilyQualityModuleQuestionFile>  TruckFamilyQualityModuleQuestionFiles { get; set; }
     }
 }

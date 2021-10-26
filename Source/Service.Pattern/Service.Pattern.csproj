@@ -153,6 +153,8 @@
     <Compile Include="Service\TaktTime\TaktTimeService.cs" />
     <Compile Include="Service\TruckFamilyQualityModuleQuestionRange\ITruckFamilyQualityModuleQuestionRangeService.cs" />
     <Compile Include="Service\TruckFamilyQualityModuleQuestionRange\TruckFamilyQualityModuleQuestionRangeService.cs" />
+    <Compile Include="Service\TruckFamilyQuestionManagementFile\ITruckFamilyQuestionManagementFileService.cs" />
+    <Compile Include="Service\TruckFamilyQuestionManagementFile\TruckFamilyQuestionManagementFileService.cs" />
     <Compile Include="Service\TruckFamilyQuestionManagement\ITruckFamilyQuestionManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionManagement\TruckFamilyQuestionManagementService.cs" />
     <Compile Include="Service\TruckFamilyQuestionSetManagement\ITruckFamilyQuestionSetManagementService.cs" />
