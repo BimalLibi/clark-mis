@@ -778,17 +778,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                 }
 
-                //Check File Size
-                if (this._fileService.IsFileSizeValid(fileSize) == false)
-                {
-                    return Json(new
-                    {
-                        success = false,
-                        message = "File Size is Invalid"
-                    }, JsonRequestBehavior.AllowGet);
-                }
-
-                
 
                 // Check if the Image is within MaxfileSize
                 if (this._fileService.IsFileSizeValid(fileSize))
@@ -803,25 +792,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var fileUploadResult = this._fileService.SaveFile(baseUrl, fileUploadFolder.ToString(), file);
 
                     // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
-                    var result = this._truckFamilyQuestionManagementFileService.RecordIssueImage(projectSheetQualityModuleDetailId, fileUploadResult.UploadPath);
+                    var truckFamilyQuestionFileDTO = new TruckFamilyQuestionFileDTO
+                    {
+                        FileSectionName = fileSectionName,
+                        SaveFileDTO = fileUploadResult,
+                        TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
+                    };
+                    var result = this._truckFamilyQuestionManagementFileService.SaveQAQuestionFile(truckFamilyQuestionFileDTO);
 
-                    if (result)
+
+                    return Json(new
                     {
-                        return Json(new
-                        {
-                            success = true,
-                            message = "Image Uploaded Successfully",
-                            data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
-                        }, JsonRequestBehavior.AllowGet);
-                    }
-                    else
+                        success = result.Output,
+                        message = result.Message,
+                        data = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileByQuestionId(truckFamilyQualityModuleQuestionId)
+                    }, JsonRequestBehavior.AllowGet);
+
+                }
+                else
+                {
+                    return Json(new
                     {
-                        return Json(new
-                        {
-                            success = false,
-                            message = "Failed to Upload Image"
-                        }, JsonRequestBehavior.AllowGet);
-                    }
+                        success = false,
+                        message = "File Size Is Invalid",
+                    }, JsonRequestBehavior.AllowGet);
                 }
 
 
@@ -841,10 +835,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
 
-
-
         }
 
+        [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult GetQuestionFileDetail(Guid truckFamilyQualityModuleQuestionId)
+        {
 
+            var questionFile = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()
+              .FirstOrDefault(c => c.IsActive && c.TruckFamilyQualityModuleQuestionId == truckFamilyQualityModuleQuestionId);
+
+            var resultTruckFamilyQualityModuleQuestionFile = new
+            {
+                Id = questionFile?.Id,
+                TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
+                PDFFileURL = questionFile?.PDFFileURL,
+                VideoFileURL = questionFile?.VideoFileURL,
+            };
+
+            return Json(new
+            {
+                success = true,
+                data = resultTruckFamilyQualityModuleQuestionFile
+            }, JsonRequestBehavior.AllowGet);
+
+        }
     }
 }

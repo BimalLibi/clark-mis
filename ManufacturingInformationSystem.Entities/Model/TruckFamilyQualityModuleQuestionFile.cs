@@ -24,7 +24,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string PDFFileURL { get; set; }
         public string VideoFileURL { get; set; }
 
-
+        public bool IsActive { get; set; }
 
         [ForeignKey("CreatedByUser")]
         [Required]

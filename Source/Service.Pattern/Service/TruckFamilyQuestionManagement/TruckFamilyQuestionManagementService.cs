@@ -561,6 +561,7 @@ namespace Service.Pattern.Service
                         }
                     }
 
+                    tfQuestion.InspectionProcess = entity.InspectionProcess;
 
                     _truckFamilyQuestionManagementRepository.Insert(tfQuestion);
 
@@ -736,6 +737,7 @@ namespace Service.Pattern.Service
                     model.PicklistTypeId = (entity.PicklistTypeId == Guid.Empty || entity.PicklistTypeId == null) ? model.PicklistTypeId : entity.PicklistTypeId;
                     model.CategoryId = entity.CategoryId == Guid.Empty ? model.CategoryId : entity.CategoryId;
                     model.SeverityId = entity.SeverityId == Guid.Empty ? model.SeverityId : entity.SeverityId; ;
+                    model.InspectionProcess = entity.InspectionProcess;
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();

@@ -65,7 +65,7 @@ namespace ManufacturingInformationSystem.Entities.Model
             set;
         }
 
-        public string QuestionInstruction { get; set; }
+        public string InspectionProcess { get; set; }
         public virtual ICollection<TruckFamilyQualityModuleQuestionFile> TruckFamilyQualityModuleQuestionFiles { get; set; }
 
     }

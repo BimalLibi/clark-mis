@@ -9,13 +9,14 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 {
     public class TruckFamilyQuestionFileDTO
     {
-        public Guid? Id { get; set; }
-
         [Required]
         public Guid TruckFamilyQualityModuleQuestionId { get; set; }
 
-        public string PDFFileURL { get; set; }
-        public string VideoFileURL { get; set; }
+        [Required]
+        public SaveFileDTO SaveFileDTO { get; set; }
+
+        [Required]
+        public string FileSectionName { get; set; }
 
 
     }
