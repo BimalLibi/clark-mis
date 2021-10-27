@@ -681,7 +681,7 @@ namespace Service.Pattern.Service
             var anyQualityInspectionFound = this._projectSheetQualityModuleRepository.TableAsNoTracking
                 .Any(x => x.ProjectSheetId.Equals(projectSheet.Id));
 
-            if (anyQualityInspectionFound)
+            if (anyQualityInspectionFound == false)
             {
                 return new ValidationDTO
                 {
