@@ -1,0 +1,117 @@
+﻿@model  ManufacturingInformationSystem.Entities.DTOModel.QualityModuleWorkflowIssueRemaningPrintDTO
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WIP Traveler</title>
+    <link rel="shortcut icon" href="~/content/img/favicon.ico">
+    <style>
+        .ContentCenter {
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-family: Arial, Helvetica, sans-serif !important;
+        }
+
+        td, th {
+            border: 2px solid #dddddd;
+            text-align: center;
+            padding: 8px;
+        }
+
+        tbody tr td {
+            font-size: x-large;
+            font-weight: bolder;
+        }
+
+        tfoot tr {
+            height: 50px;
+        }
+
+        #ContentInfo h1 {
+            font-size: 50px;
+            font-weight: bolder;
+        }
+
+
+        /*  td {
+            font-weight: bold;
+            font-size: 42px;
+            height: 45px;
+            width: 435px;
+            padding: 20px;
+        }
+
+        th {
+            font-size: 55px;
+            text-align: center;
+            padding-bottom: 52px;
+        }*/
+
+
+    </style>
+</head>
+<body>
+    <div class="ContentCenter">
+        <div id="ContentInitalTable">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="4">Enter legible initals / date when process completed in box below</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pre-Paint Repairs</td>
+                        <td>Verified / Release to Paint</td>
+                        <td>Post-Paint Adjusted</td>
+                        <td>Verified / Release to Park</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div id="ContentInfo">
+
+            <div class="row">
+                <h1>Quality Adjustments</h1>
+                <h3><u>(sheet to remain with truck and in truck folder)</u></h3>
+            </div>
+
+            <div class="row">
+                <label class="pull-left"> <u>Project Number:</u>  <input type="text" readonly value="@Model.ProjectNumber" /></label>
+                <label class="pull-right"> <u>Serial Number:</u>  <input type="text" readonly value="@Model.SerialNumber" /></label>
+            </div>
+
+        </div>
+
+        <div id="ContentIssueList">
+           
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+
+

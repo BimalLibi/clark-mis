@@ -18,13 +18,15 @@ namespace Service.Pattern.Service
     public class QualityModuleService : IQualityModuleService
     {
         private IQualityModuleRepository _qualityModuleRepository;
+        private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
 
         #region Initialization
         public QualityModuleService(
             IQualityModuleRepository qualityModuleRepository
-            )
+, IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository)
         {
             this._qualityModuleRepository = qualityModuleRepository;
+            _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
         }
 
         #endregion
@@ -48,6 +50,6 @@ namespace Service.Pattern.Service
         }
         #endregion
 
-
+        
     }
 }

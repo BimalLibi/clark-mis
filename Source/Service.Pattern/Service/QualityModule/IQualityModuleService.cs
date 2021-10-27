@@ -14,6 +14,6 @@ namespace Service.Pattern.Service
     {
         IQueryable<QualityModule> GetAll();
         QualityModule GetById(Guid Id);
-        QualityModule GetByName(string moduleName);
+        QualityModule GetByName(string moduleName);        
     }
 }

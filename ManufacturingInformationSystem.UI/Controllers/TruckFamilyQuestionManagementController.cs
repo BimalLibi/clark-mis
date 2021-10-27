@@ -734,8 +734,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        //[CustomAuthorize(Module = "QAQuestionManagement")]
-        [AllowAnonymous]
+        [CustomAuthorize(Module = "QAQuestionManagement")]        
         public JsonResult UpdateQuestionFile()
         {
             try
@@ -851,7 +850,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
-        [AllowAnonymous]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetQuestionFileDetail(Guid truckFamilyQualityModuleQuestionId)
         {
             var questionFile = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()

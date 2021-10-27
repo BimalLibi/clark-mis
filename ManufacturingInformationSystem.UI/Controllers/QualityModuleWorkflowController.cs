@@ -3,6 +3,7 @@ using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
 using Repository.Pattern.Infrastructure.Core;
+using Repository.Pattern.Repositories;
 using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
@@ -25,6 +26,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQualityModuleWorkflowService _qualityModuleWorkflowService;
         private readonly IQualityModuleService _qualityModuleService;
         private readonly IProjectSheetService _projectSheetService;
+        private readonly IStoredProcedureRepository _storedProcedureRepository;
 
         public QualityModuleWorkflowController(
                 IQualityModuleWorkflowService qualityModuleWorkflowService,
@@ -32,13 +34,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IProjectSheetService projectSheetService,
                 IAuthenticationHelper authenticationHelper,
                 IFileService fileService
-            )
+, IStoredProcedureRepository storedProcedureRepository)
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
             this._qualityModuleService = qualityModuleService;
             this._projectSheetService = projectSheetService;
             this._authenticationHelper = authenticationHelper;
             this._fileService = fileService;
+            _storedProcedureRepository = storedProcedureRepository;
         }
         #endregion
 
@@ -103,7 +106,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     var projectSheetQualityModuleDTO = new ProjectSheetQualityModuleDTO
                     {
-                         ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDTOs
+                        ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDTOs
                     };
                     return Json(new
                     {
@@ -943,6 +946,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
+        }
+
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "")]
+        public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
+        {
+            var result = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId });
+            return result;
+        }
+
+        public ActionResult GetIssueRemainingPDFForPrint(Guid projectSheetId)
+        {
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectSheetId);
+            return View(result);
         }
     }
 }

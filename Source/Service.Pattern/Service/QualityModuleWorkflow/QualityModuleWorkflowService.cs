@@ -1275,6 +1275,35 @@ namespace Service.Pattern.Service
         }
         #endregion
 
+        #region IssueRemaining 
+        public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(Guid projectSheetId)
+        {
+            var data = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue);
+
+            var resultList = (from m1 in _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue).ToList()
+
+                              select new
+                              {
+
+                              }
+
+                          ).ToList();
+
+            var result = new QualityModuleWorkflowIssueRemaningPrintDTO
+            {
+                ProjectNumber = data.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
+                SerialNumber = data.ProjectSheetQualityModule.ProjectSheet.SerialNumber,
+                PrintedDate = DateTime.Now,
+
+            };
+
+            return result;
+
+        }
+
+        #endregion
+
+        #region PrivateMethods
         private void DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
         {
             var picklists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable()
@@ -1325,6 +1354,7 @@ namespace Service.Pattern.Service
         private bool AnyQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
         {
             return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
-        }
+        } 
+        #endregion
     }
 }
