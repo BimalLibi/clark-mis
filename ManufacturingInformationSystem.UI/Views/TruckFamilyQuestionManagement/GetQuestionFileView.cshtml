@@ -4,52 +4,111 @@
 }
 
 <form id="QuestionFileForm">
-    
+
     <input type="hidden" id="questionId" value="@Model.QuestionId" />
 
-    <div class="row" >
-        <h1>File</h1>
+    <div class="row">
+
+        @foreach (var item in Model.QuestionFileList)
+        {
+            <div class="col-md-6">
+
+                <label>@item.FileSelectionName.ToUpper()</label>
+                <input type="file" accept="@item.ExtensionAllowed" class="btn-changefile" data-fileselectionname="@item.FileSelectionName" />
+
+                @if (item.Id.HasValue)
+                {
+                    //if File is found
+
+                    if (item.FileSelectionName.ToLower().Equals("pdf"))
+                    {
+                        <div class="row">
+                            <a href="@item.FileURL">@item.DisplayFileName</a>
+                        </div>
+                    }
+                    else if (item.FileSelectionName.ToLower().Equals("video"))
+                    {
+                        <div class="row">
+                            <video width="320" height="240" controls>
+                                <source src="@item.FileURL" type="video/mp4">
+                                <source src="@item.FileURL" type="video/ogg">
+                                Your browser does not support the video tag.
+                            </video>
+
+                            <a target="_blank" href="@item.FileURL">@item.DisplayFileName</a>
+                        </div>
+
+                    }
+                    <br />
+                    <button class="btn btn-danger  pull-left btn-deletefile" data-fileid="@item.Id.Value"
+                            data-questionid="@item.QualityModuleQuestionId" data-fileselectionname="@item.FileSelectionName">
+                        Delete File
+                    </button>
+
+
+                }
+                else
+                {
+                    @*//if no file found
+
+                        if (item.FileSelectionName.ToLower().Equals("pdf"))
+                        {
+                            <label>PDF File Not Uploaded</label>
+                        }
+                        else if (item.FileSelectionName.ToLower().Equals("video"))
+                        {
+                            <label>Video File Not Uploaded</label>
+                        }*@
+
+
+                }
+
+
+
+            </div>
+        }
+
     </div>
 
     @*<div class="row">
-        <div class="col-md-12">
-            <div class="form-group">
-                <label for="QuestionPDFFile">PDF</label>
-                <input type="file" class="form-control" id="QuestionPDFFile" name="QuestionPDFFile" />
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="QuestionPDFFile">PDF</label>
+                    <input type="file" class="form-control" id="QuestionPDFFile" name="QuestionPDFFile" />
 
-                @if (string.IsNullOrEmpty(Model.PDFFileURL) == false)
-                {
-                    <p> <a href="@Model.PDFFileURL">Open a PDF File</a>.</p>
-                }
-                else
-                {
-                    <p>No PDF File</p>
-                }
+                    @if (string.IsNullOrEmpty(Model.PDFFileURL) == false)
+                    {
+                        <p> <a href="@Model.PDFFileURL">Open a PDF File</a>.</p>
+                    }
+                    else
+                    {
+                        <p>No PDF File</p>
+                    }
 
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
-        <div class="col-md-12">
-            <div class="form-group">
-                <label for="QuestionVideoFile">Video</label>
-                <input type="file" class="form-control" id="QuestionVideoFile" name="QuestionVideoFile" />
-                @if (string.IsNullOrEmpty(Model.VideoFileURL) == false)
-                {
-                    <video width="320" height="240" controls>
-                        <source src="@Model.VideoFileURL" type="video/mp4">
-                        <source src="@Model.VideoFileURL" type="video/ogg">
-                        Your browser does not support the video tag.
-                    </video>
-                }
-                else
-                {
-                    <p>No Video File</p>
-                }
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="QuestionVideoFile">Video</label>
+                    <input type="file" class="form-control" id="QuestionVideoFile" name="QuestionVideoFile" />
+                    @if (string.IsNullOrEmpty(Model.VideoFileURL) == false)
+                    {
+                        <video width="320" height="240" controls>
+                            <source src="@Model.VideoFileURL" type="video/mp4">
+                            <source src="@Model.VideoFileURL" type="video/ogg">
+                            Your browser does not support the video tag.
+                        </video>
+                    }
+                    else
+                    {
+                        <p>No Video File</p>
+                    }
 
+                </div>
             </div>
-        </div>
-    </div>*@
+        </div>*@
 
 </form>

@@ -73,7 +73,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
 
             return result;
         }
-        
+
         public ValidationDTO SaveQAQuestionFile(TruckFamilyQuestionFileDTO truckFamilyQuestionFileDTO)
         {
             try
@@ -98,7 +98,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
                 var requestedQuestionFileFound = _truckFamilyQuestionManagementFileRepository.TableAsNoTracking.FirstOrDefault(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQuestionFileDTO.QuestionId) && x.FileSelectionName.ToLower().Equals(truckFamilyQuestionFileDTO.FileSectionName.ToLower()));
 
                 var loggedInUser = _authenticationHelper.LoggedInUserID;
-                // var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
+                //var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
 
                 if (requestedQuestionFileFound == null)
                 {
@@ -124,7 +124,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
                 else
                 {
                     //delete physical file existing record fileurl , even if fails it continue        
-                    var deleteStatus = this.DeleteFile(requestedQuestionFileFound.FileURL);
+                    var deleteStatus = this.DeleteFileByPath(requestedQuestionFileFound.FileURL);
 
                     //second update new fileurl
                     requestedQuestionFileFound.FileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath;
@@ -134,7 +134,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
                     requestedQuestionFileFound.IsActive = true;
 
                     requestedQuestionFileFound.ModifiedDate = DateTime.Now;
-                    requestedQuestionFileFound.ModifiedBy = loggedInUser;
+                   // requestedQuestionFileFound.ModifiedBy = loggedInUser;
 
                     _truckFamilyQuestionManagementFileRepository.Update(requestedQuestionFileFound);
 
@@ -149,6 +149,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             }
             catch (Exception ex)
             {
+
                 return new ValidationDTO
                 {
                     Output = false,
@@ -182,7 +183,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             // var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
 
             //delete physical file existing record fileurl , even if fails it continue        
-            var deleteStatus = this.DeleteFile(requestedQuestionFileFound.FileURL);
+            var deleteStatus = this.DeleteFileByPath(requestedQuestionFileFound.FileURL);
             //if (deleteStatus==false)
             //{               
             //    return new ValidationDTO
@@ -193,7 +194,8 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             //}
 
 
-            requestedQuestionFileFound.IsActive = true;
+            requestedQuestionFileFound.IsActive = false;
+            //requestedQuestionFileFound.FileURL = null;
             requestedQuestionFileFound.ModifiedDate = DateTime.Now;
             requestedQuestionFileFound.ModifiedBy = loggedInUser;
 
@@ -209,7 +211,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
 
         }
 
-        private bool DeleteFile(string fileURL)
+        public bool DeleteFileByPath(string fileURL)
         {
             //delete physical file and update existing pdf URL record                       
             var fullFilePath = HostingEnvironment.MapPath(Path.Combine(fileURL));

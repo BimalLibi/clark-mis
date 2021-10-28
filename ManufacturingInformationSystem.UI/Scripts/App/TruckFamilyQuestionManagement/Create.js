@@ -47,7 +47,7 @@ window.app.QuestionCreate = (function ($) {
 
                     tableDataArr = response.DataList;
 
-                    var autoCompleteArrSort = response.DataList.map(x => x.Question).sort();                    
+                    var autoCompleteArrSort = response.DataList.map(x => x.Question).sort();
                     var htm = "";
                     for (var i = 0; i < autoCompleteArrSort.length; i++) {
                         htm += '<option value="' + autoCompleteArrSort[i] + '" />'
@@ -55,7 +55,7 @@ window.app.QuestionCreate = (function ($) {
 
                     $('#searchQuestionsDataList').html(htm);
 
-                   
+
                 },
                 error: function (xhr) {
                     //Do Something to handle error
@@ -116,7 +116,7 @@ window.app.QuestionCreate = (function ($) {
                                 + '" title="Delete"><i class="fa fa-times"></i></button> ';
                         }
 
-                        
+
 
 
                         return actionButton;
@@ -635,12 +635,11 @@ window.app.QuestionCreate = (function ($) {
 
             $(document).on('click', '.btnGetQuestionFileView', fnSetQuestionFile);
 
-            $(document).on('change', '#QuestionPDFFile', function (e) {
-                e.preventDefault();
+            $(document).on('click', '.btn-deletefile', fnDeleteQuestionFile);
 
-                
+            $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
 
-            });
+
 
         },
 
@@ -1436,15 +1435,86 @@ window.app.QuestionCreate = (function ($) {
             }
         };
     fnSetQuestionFile = function (e) {
+
         e.preventDefault();
         var id = $(this).attr("data-Id");
+
+        var question = ($(this).parent().parent().find("td:eq(1)").text()) || "";
+
         $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: id }, function (response) {
             frmDialogQuestionFile.find('div.modal-body').html(response);
             frmDialogQuestionFile.modal({ backdrop: 'static' });
-            frmDialogQuestionFile.find('.modal-title').html('Question Files');
+            frmDialogQuestionFile.find('.modal-title').html(question);
         });
 
     };
+
+    fnDeleteQuestionFile = function (e) {
+
+        e.preventDefault();
+        var fileId = $(this).attr("data-fileid");
+        //var questionid = $(this).attr("data-questionid");
+        var questionId = $('#questionId').val();
+
+
+        var formData = { questionFileId: fileId }; //
+
+        $.ajax({
+            url: "/TruckFamilyQuestionManagement/DeleteQuestionFile",
+            type: "POST",
+            data: formData,
+            async: false,
+            success: function (data, textStatus, jqXHR) {
+                debugger;
+                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
+                    frmDialogQuestionFile.find('div.modal-body').html(response);
+                    //frmDialogQuestionFile.modal({ backdrop: 'static' });
+                    //frmDialogQuestionFile.find('.modal-title').html(question);
+                });
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+        });
+
+    };
+
+    fnChangeQuestionFile = function (e) {
+        debugger;
+        e.preventDefault();
+        var fileSelectionName = $(this).attr("data-fileselectionname");
+        var questionId = $('#questionId').val();
+
+        var file_data = this.files[0];
+        var form_data = new FormData();
+        form_data.append("file", file_data);
+        form_data.append('questionId', questionId);
+        form_data.append('fileSectionName', fileSelectionName);
+
+        console.log(file_data);
+
+        $.ajax({
+            url: "/TruckFamilyQuestionManagement/UpdateQuestionFile",
+            type: "POST",
+            data: form_data,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function (data, textStatus, jqXHR) {
+                debugger;
+                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
+                    frmDialogQuestionFile.find('div.modal-body').html(response);
+                    //frmDialogQuestionFile.modal({ backdrop: 'static' });
+                    //frmDialogQuestionFile.find('.modal-title').html(question);
+                });
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+        });
+
+    };
+
 
 
     return {

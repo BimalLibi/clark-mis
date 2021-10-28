@@ -733,14 +733,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
-        [HttpPost]
+        [HttpPost]        
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult UpdateQuestionFile()
         {
+            var exceptionFileDeletePath = string.Empty;
             try
             {
-                var questionFileId = Request.Params["QuestionFileId"];
-                var questionId = Guid.Parse(Request.Params["QuestionId"]);
+                //var questionFileId = Request.Params["QuestionFileId"];
+                var questionId = Guid.Parse(Request.Params["questionId"]);
                 var fileSectionName = Request.Params["fileSectionName"].ToLower();
                 HttpPostedFileBase file = Request.Files[0] as HttpPostedFileBase;
 
@@ -791,7 +792,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
                     var fileUploadResult = this._fileService.SaveFileWithNewFileName(baseUrl, fileUploadFolder, file);
-
+                    exceptionFileDeletePath = fileUploadResult.UploadPath;
 
                     // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
                     var truckFamilyQuestionFileDTO = new TruckFamilyQuestionFileDTO
@@ -839,14 +840,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }, JsonRequestBehavior.AllowGet);
                 }
 
-
-
-
-
-
             }
             catch (Exception ex)
             {
+                var deletefile = this._truckFamilyQuestionManagementFileService.DeleteFileByPath(exceptionFileDeletePath);
 
                 Log.Error(ex.ToString(), ex);
                 return Json(new
@@ -919,17 +916,69 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult GetQuestionFileView(Guid questionId)
         {
-            var questionFiles = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileListByQuestionId(questionId);
-            var result = new QuestionFilesViewInfoDTO
+
+            var questionFileList = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileListByQuestionId(questionId);
+
+
+            //need to return all filesection file upload UI by default
+            // constants value must be implemented
+            var result = new List<QuestionFilesViewDTO>();
+
+            #region PDF Section Logic
+            var pdfList = questionFileList.Where(x => x.FileSelectionName.ToLower().Equals(QuestionFileSelectionNameConstants.PDF.ToLower())).ToList();
+
+            if (pdfList.Any())
             {
-                QuestionId = questionId,
-                QuestionFileList = questionFiles
+                var pdf = pdfList.First();
+                pdf.ExtensionAllowed = string.Join(",", new List<string> { ".pdf" });
+                result.Add(pdf);
+            }
+            else
+            {
+                result.Add(new QuestionFilesViewDTO
+                {
+                    Id = null,
+                    FileSelectionName = QuestionFileSelectionNameConstants.PDF.ToLower(),
+                    QualityModuleQuestionId = questionId,
+                    FileURL = null,
+                    ExtensionAllowed = string.Join(",", new List<string> { ".pdf" })
+                });
+            }
+            #endregion
+
+            #region Video Section Logic
+            var videoList = questionFileList.Where(x => x.FileSelectionName.ToLower().Equals(QuestionFileSelectionNameConstants.VIDEO.ToLower())).ToList();
+
+            if (videoList.Any())
+            {                
+                var video = videoList.First();
+                video.ExtensionAllowed = string.Join(",", new List<string> { ".mp4" });
+                result.Add(video);
+            }
+            else
+            {
+                result.Add(new QuestionFilesViewDTO
+                {
+                    Id = null,
+                    FileSelectionName = QuestionFileSelectionNameConstants.VIDEO.ToLower(),
+                    QualityModuleQuestionId = questionId,
+                    FileURL = null,
+                    ExtensionAllowed = string.Join(",", new List<string> { ".mp4" })
+                });
+            }
+            #endregion
+
+
+            var modelData = new QuestionFilesViewInfoDTO
+            {
+                QuestionId = questionId,                
+                QuestionFileList = result
             };
 
-            return View(questionFiles);
+            return View(modelData);
         }
 
-        [HttpPost]
+        [HttpPost]        
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult DeleteQuestionFile(Guid questionFileId)
         {

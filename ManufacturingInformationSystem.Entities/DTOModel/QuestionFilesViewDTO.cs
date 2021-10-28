@@ -18,6 +18,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string FileSelectionName { get; set; }
         public string DisplayFileExtension { get; set; }
         public bool IsActive { get; set; }
-        
+        public string ExtensionAllowed { get; set; }
     }
 }
