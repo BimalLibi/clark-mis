@@ -18,6 +18,8 @@ window.app.QuestionCreate = (function ($) {
     var tableDataArrOrg = [];
     var view = $('#table-list');
     var views = null;
+    var frmDialogQuestionFile = $('#set-QuestionFile');
+
     var onDocumentReady = function () {
         initEvent();
         initUI();
@@ -43,17 +45,17 @@ window.app.QuestionCreate = (function ($) {
                 },
                 success: function (response) {
 
-                    //debugger;
+                    tableDataArr = response.DataList;
+
+                    var autoCompleteArrSort = response.DataList.map(x => x.Question).sort();                    
                     var htm = "";
-                    for (var i = 0; i < response.DataList.length; i++) {
-                        htm += '<option value="' + response.DataList[i].Question + '" />'
+                    for (var i = 0; i < autoCompleteArrSort.length; i++) {
+                        htm += '<option value="' + autoCompleteArrSort[i] + '" />'
                     }
 
                     $('#searchQuestionsDataList').html(htm);
 
-                    tableDataArr = response.DataList;
-
-
+                   
                 },
                 error: function (xhr) {
                     //Do Something to handle error
@@ -69,11 +71,11 @@ window.app.QuestionCreate = (function ($) {
         var table = view.DataTable({
             data: tableDataArr,
             "orderSequence": ["desc"],
-            "searching": true,            
+            "searching": true,
             "dom": 'Plfrtip',
-              
+
             "bAutoWidth": false,
-            
+
             "aoColumnDefs": [
                 {
                     "mData": 'Sequence',
@@ -111,6 +113,10 @@ window.app.QuestionCreate = (function ($) {
                                 + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
                         }
 
+                        actionButton += '<button class="btn btn-warning no-border btnGetQuestionFileView" data-Id="' + data
+                            + '" title="Files"><i class="fa fa-file"></i>&nbsp Files</button> ';
+
+
                         return actionButton;
                     }
                 }
@@ -137,7 +143,7 @@ window.app.QuestionCreate = (function ($) {
 
         });
 
-       
+
 
 
         $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
@@ -178,10 +184,10 @@ window.app.QuestionCreate = (function ($) {
 
         });
 
-       
+
     },
 
-       
+
         //refreshGrid = function () {
         //    var table = view.DataTable({
         //        "orderSequence": ["desc"],
@@ -624,6 +630,16 @@ window.app.QuestionCreate = (function ($) {
                     renderAddMode();
                 }
             });
+
+            $(document).on('click', '.btnGetQuestionFileView', fnSetQuestionFile);
+
+            $(document).on('change', '#QuestionPDFFile', function (e) {
+                e.preventDefault();
+
+                
+
+            });
+
         },
 
         fnDelete = function (id) {
@@ -748,7 +764,6 @@ window.app.QuestionCreate = (function ($) {
             });
         },
 
-
         refreshRangeGrid = function (questionId, rangeType) {
             var aoColumnDefs = [];
             if (rangeType == 'allmodel') {
@@ -854,7 +869,7 @@ window.app.QuestionCreate = (function ($) {
 
             if (questionIds.length && truckFamilyName) {
                 $.ajax({
-                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',
+                    url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',
                     type: 'POST',
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
@@ -1103,7 +1118,7 @@ window.app.QuestionCreate = (function ($) {
                                         if (response.data.length) {
                                             fnShowProjectsInProduction(response.data, "ADD_NEW_QUESTION", questionIds[0].QuestionId);
                                         }
-                                    } else {                                       
+                                    } else {
                                         if (message.toLowerCase().indexOf("error") !== -1) {
                                             errorBox(message);
                                         } else {
@@ -1418,6 +1433,16 @@ window.app.QuestionCreate = (function ($) {
                 $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
             }
         };
+    fnSetQuestionFile = function (e) {
+        e.preventDefault();
+        var id = $(this).attr("data-Id");
+        $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: id }, function (response) {
+            frmDialogQuestionFile.find('div.modal-body').html(response);
+            frmDialogQuestionFile.modal({ backdrop: 'static' });
+            frmDialogQuestionFile.find('.modal-title').html('Question Files');
+        });
+
+    };
 
 
     return {

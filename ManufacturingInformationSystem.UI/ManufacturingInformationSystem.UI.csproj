@@ -2474,6 +2474,7 @@
     <Content Include="Views\ProcessSheetCTWTSchedule\GetCTWTScheduleForPrint.cshtml" />
     <Content Include="Views\ProcessSheetMaterials\Index.cshtml" />
     <Content Include="Views\QualityModuleWorkflow\GetIssueRemainingPDFForPrint.cshtml" />
+    <Content Include="Views\TruckFamilyQuestionManagement\GetQuestionFileView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

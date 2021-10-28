@@ -233,10 +233,10 @@
         }
 
         fnGetQualityInspectionStatus();
-       
+
     };
 
-    var renderSearchQuestions = function (list) {      
+    var renderSearchQuestions = function (list) {
         let htmlList = '';
 
         for (var i = 0; i < list.length; i++) {
@@ -629,22 +629,13 @@
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
-                            $(event.target).css("background-color", "");
+                            $(event.target).css("font-size", "");
                         },
-                        //beforeInsert: function (e, keyboard, el, textToAdd) {
-                        //    console.log(`beforeInsert (keydown): ${textToAdd}`);
-                        //    return textToAdd;
-                        //},
-                        //change: function (e, keyboard, el) {
-                        //    console.log(`change (keyup): ${keyboard.last.key}`);
-                        //}
-
                     });
+                    
                     $(event.target).getkeyboard().reveal();
-
-
-
                     keyboardScreeLayout_Comment(event.target);
+                   
                 },
                 onInputChange: function (inputValue) {
                     this.enteredvalue = inputValue;
@@ -906,11 +897,11 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.inputvalue = e.target.value;
                             this$.$emit('onInputChange', this$.inputvalue);
-                            
+
                         }
                     });
                     $(event.target).getkeyboard().reveal();
-                   
+
                 }
             }
         });
@@ -1389,12 +1380,13 @@
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
-                            $(event.target).css("background-color", "");
+                            $(event.target).css("font-size", "");
                         }
                     });
+                 
                     $(event.target).getkeyboard().reveal();
-
                     keyboardScreeLayout_Comment(event.target);
+                    
                 },
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
@@ -1882,12 +1874,13 @@
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
-                            $(event.target).css("background-color", "");
+                            $(event.target).css("font-size", "");
                         }
-                    });
+                    }); 
+                    
                     $(event.target).getkeyboard().reveal();
-
                     keyboardScreeLayout_Comment(event.target);
+                   
                 },
                 savecomment: function () {
                     // Need to call MarkIssuseAsNotFixed Endpoint
@@ -2403,15 +2396,17 @@
     };
 
     var keyboardScreeLayout_Comment = function (targetedElement) {
-        
+
+       
         $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
         $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
-        $('div.ui-keyboard-preview-wrapper input[type="text"]').css("background-color", "black");
-        
+        //$('div.ui-keyboard-preview-wrapper input[type="text"]').css("background-color", "black");
+
+        $('div.ui-keyboard-preview-wrapper input.ui-keyboard-preview').css("font-size", "x-large");
 
 
         var checked = "checked";
-        var dd = '<label style="color: white;">KEYBOARD</label> <hr/> ';
+        var dd = '<label class="labelKeyboard">KEYBOARD</label> <hr/> ';
 
         //dd += '<span style="color: white;font-family: Helvetica;font-weight: 700;">On</span> ';
         //dd += '<label class="switchk">';
@@ -2422,9 +2417,11 @@
         dd += '<label class="switch" style="margin-left: 10px;"> <input id="checkbox-switch-keyboard" type="checkbox" value=""> <span class="slider round red"></span></label>';
         dd += '<small style="color:white;">Off</small></div>';
 
-        dd += ' <div style="padding: 10px 5px 10px 5px;">';
-        dd += '<button type="button" id="btn_offkeyboard_accept" style="display:none; padding: 4px 15px; border: none;background-color: #5cc554;color: #ffffff;border-radius: 5px;margin-top: 0px;" class="pull-left">Accept</button>';
-        dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 4px 15px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;"class="pull-right">Cancel</button>';
+        dd += ' <div id="divKeyboardAcceptCancel">';
+        //dd += '<button type="button" id="btn_offkeyboard_accept" style="display:none; padding: 4px 15px; border: none;background-color: #5cc554;color: #ffffff;border-radius: 5px;margin-top: 0px;" class="pull-left">Accept</button>';
+        //dd += '<button type="button" id="btn_offkeyboard_cancel" style="display:none; padding: 4px 15px; border: none;background-color: #e53030;color: #ffffff;border-radius: 5px;margin-top: 0px;"class="pull-right">Cancel</button>';
+        dd += '<button style="display:none;" id="btn_offkeyboard_accept" class="btnKeyboardAccept pull-left">Accept</button>';
+        dd += '<button style="display:none;" id="btn_offkeyboard_cancel" class="btnKeyboardCancel pull-right">Cancel</button>';
         dd += '</div>'
 
         let switchHtml = `<div class="col-md-4" style="width: 15%; margin-left:1px;">` + dd + '</div>';
@@ -2434,7 +2431,7 @@
 
         $("#checkbox-switch-keyboard").on("change", function () {
 
-             
+
             if (!this.checked) {
                 //screen keyboard
 
@@ -2846,7 +2843,7 @@
                 },
 
                 changedSearchQuestionKeyword: function (e) {
-                    
+
                     e.preventDefault();
 
                     //var searchkeyword = $('#search-question-textbox').val().trim().toLowerCase();
@@ -2871,13 +2868,13 @@
                 },
                 onFocusSearchQuestionKeyword: function (event) {
 
-                   
+
                     var this$ = this;
 
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             $('#search-question-textbox').val(e.target.value);
-                            $(event.target).css("background-color", "");
+                            $(event.target).css("font-size", "");
                         },
 
                         //change: function (e, keyboard, el) {
@@ -2886,12 +2883,14 @@
                         //    console.log('onchange',searchkeyWord);
                         //}
 
-                    });
-                    $(event.target).getkeyboard().reveal();
+                    });                   
 
+                    
+                    $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
 
-                    $('#search-question-textbox').on('change', function (e) {
+
+                    $('#search-question-textbox').off('change').on('change', function (e) {
                         e.preventDefault();
 
                         var searchkeyword = $('#search-question-textbox').val().toLowerCase();
@@ -2913,6 +2912,11 @@
                             vm.searchQuestionDisplayArr = filteredList;
                         }
 
+                    });
+
+                    $('#btnResetSearch').off('click').on("click", function (e) {
+                        e.preventDefault();                       
+                        $('#search-question-textbox').val('').trigger('change');
                     });
 
                 },

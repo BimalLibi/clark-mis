@@ -33,9 +33,17 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             return _truckFamilyQuestionManagementFileRepository.TableAsNoTracking;
         }
 
-        public TruckFamilyQualityModuleQuestionFile GetQAQuestionFileByQuestionId(Guid truckFamilyQualityModuleQuestionId)
+        public QuestionFilesViewDTO GetQAQuestionFileByQuestionId(Guid questionId)
         {
-            var result = _truckFamilyQuestionManagementFileRepository.Queryable().FirstOrDefault(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId));
+            var result = _truckFamilyQuestionManagementFileRepository.Queryable()
+                .Where(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(questionId))
+                .Select(x => new QuestionFilesViewDTO
+                {
+                    Id = x.Id,
+                    QualityModuleQuestionId = x.TruckFamilyQualityModuleQuestionId,
+                    PDFFileURL = x.PDFFileURL,
+                    VideoFileURL = x.VideoFileURL
+                }).FirstOrDefault();
 
             return result;
         }

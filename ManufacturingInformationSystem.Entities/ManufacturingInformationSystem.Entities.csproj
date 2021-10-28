@@ -123,6 +123,7 @@
     <Compile Include="DTOModel\ProductionStatusBoardDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
     <Compile Include="DTOModel\QualityModuleWorkflowIssueRemaningPrintDTO.cs" />
+    <Compile Include="DTOModel\QuestionFilesViewDTO.cs" />
     <Compile Include="DTOModel\TaktTimeDTO.cs" />
     <Compile Include="DTOModel\TruckFamilyQuestionFileDTO.cs" />
     <Compile Include="DTOModel\TruckModelQuestionRangeDTO.cs" />

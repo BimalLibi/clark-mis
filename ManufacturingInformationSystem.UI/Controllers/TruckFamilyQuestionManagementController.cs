@@ -660,7 +660,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsOnProduction(QuestionIds);
+                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsInProductionByTruckFamily(QuestionIds);
                 return Json(new
                 {
                     success = true,
@@ -699,24 +699,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
 
             var questions = this._truckFamilyQuestionManagementService.GetAllQuestion()
-              .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId);
+                .Where(c => c.TruckFamilyQualityModuleQuestionSetId == truckFamilyQualityModuleQuestionSetId)
+                .Select(c => new
+                {
+                    Id = c.Id,
+                    Question = c.Question,
+                    HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
+                    IsActive = c.IsActive,
+                    Sequence = c.SequenceNumber
 
+                })
+               // .OrderBy(x=>x.Question)
+                .ToList();
 
-            var result = questions.Select(c => new
-            {
-                Id = c.Id,
-                Question = c.Question,
-                HasBeenReferenced = c.ProjectSheetQualityModuleDetails.Any(),
-                IsActive = c.IsActive,
-                Sequence = c.SequenceNumber
-
-            });
             return Json(new
-            {
-                //param.sEcho,
-                //iTotalRecords = station.Count(),
+            {                
                 iTotalDisplayRecords = questions.Count(),
-                DataList = result.ToList(),
+                DataList = questions,
             }, JsonRequestBehavior.AllowGet);
 
             //==================
@@ -734,7 +733,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpPost]
-        [CustomAuthorize(Module = "QAQuestionManagement")]        
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult UpdateQuestionFile()
         {
             try
@@ -808,7 +807,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     var resultTruckFamilyQualityModuleQuestionFile = new
                     {
                         Id = resultData.Id,
-                        TruckFamilyQualityModuleQuestionId = resultData.TruckFamilyQualityModuleQuestionId,
+                        TruckFamilyQualityModuleQuestionId = resultData.QualityModuleQuestionId,
                         PDFFileURL = resultData.PDFFileURL,
                         VideoFileURL = resultData.VideoFileURL,
                     };
@@ -870,6 +869,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 data = resultTruckFamilyQualityModuleQuestionFile
             }, JsonRequestBehavior.AllowGet);
 
+        }
+
+        [HttpGet]
+        public ActionResult GetQuestionFileView(Guid questionId)
+        {
+            var questionFile = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileByQuestionId(questionId);
+            if (questionFile == null)
+            {
+                questionFile = new QuestionFilesViewDTO
+                {
+                    QualityModuleQuestionId = questionId,
+                };
+
+            }
+
+            return View(questionFile);
         }
     }
 }

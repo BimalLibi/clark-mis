@@ -14,10 +14,42 @@
         margin: .3em !important;
         height: 4em !important;
     }
+
     .searchQuestionTextBox {
         border-radius: 5px;
         border-color: #c5c4c4;
-        height:50px;
+        height: 50px;
+        margin-right: 5px;
+    }
+
+    .labelKeyboard {
+        font-family: Rajdhani;
+        font-size: larger;
+        color: white;
+    }
+
+    .btnKeyboardAccept {
+        padding: 8px 20px;
+        border: none;
+        background-color: #5cc554;
+        font-size: 16px;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btnKeyboardCancel {
+        padding: 8px 20px;
+        border: none;
+        background-color: #e53030;
+        font-size: 16px;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    #divKeyboardAcceptCancel {
+        padding: 5px 5px 5px 5px;
     }
 </style>
 <div class="table-detail">
@@ -176,16 +208,17 @@
 
                         @*Search Questions Section*@
                         <div v-else-if="isSearchSection">
-                            
-                            <div class="row">
+
+                            <div class="row" style="display:flex;">
                                 <input type="text" id="search-question-textbox"
                                        placeholder="Search Question"
-                                       class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"                                       
+                                       class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
                                        role="textbox" tabindex="-1" aria-haspopup="true"
                                        v-on:focus="onFocusSearchQuestionKeyword">
+                                <button id="btnResetSearch" class="btnKeyboardCancel pull-right">Reset Search</button>
                             </div>
 
-                           
+
                             <br />
 
                             <div v-if="searchquestionlist.length">

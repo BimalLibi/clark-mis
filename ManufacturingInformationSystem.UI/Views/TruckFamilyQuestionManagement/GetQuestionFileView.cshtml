@@ -1,0 +1,60 @@
+﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionFilesViewDTO
+@{
+    Layout = "";
+}
+
+<form id="QuestionFileForm">
+    <input type="hidden" id="questionId" value="@Model.QualityModuleQuestionId" />
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label for="QuestionPDFFile">PDF</label>
+                <input type="file" class="form-control" id="QuestionPDFFile" name="QuestionPDFFile" />
+
+                @if (string.IsNullOrEmpty(Model.PDFFileURL) == false)
+                {
+                    <p> <a href="@Model.PDFFileURL">Open a PDF File</a>.</p>
+                }
+                else
+                {
+                    <p>No PDF File</p>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label for="QuestionVideoFile">Video</label>
+                <input type="file" class="form-control" id="QuestionVideoFile" name="QuestionVideoFile" />
+                @if (string.IsNullOrEmpty(Model.VideoFileURL) == false)
+                {
+                    <video width="320" height="240" controls>
+                        <source src="@Model.VideoFileURL" type="video/mp4">
+                        <source src="@Model.VideoFileURL" type="video/ogg">
+                        Your browser does not support the video tag.
+                    </video>
+                }
+                else
+                {
+                    <p>No Video File</p>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</form>
+
+
+
+@section scripts{
+    <script>
+
+       
+        
+    </script>
+}

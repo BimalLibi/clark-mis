@@ -11,7 +11,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
     public interface ITruckFamilyQuestionManagementFileService
     {
         IQueryable<TruckFamilyQualityModuleQuestionFile> GetAllQAQuestionFiles();
-        TruckFamilyQualityModuleQuestionFile GetQAQuestionFileByQuestionId(Guid truckFamilyQualityModuleQuestionId);
+        QuestionFilesViewDTO GetQAQuestionFileByQuestionId(Guid truckFamilyQualityModuleQuestionId);
         ValidationDTO SaveQAQuestionFile(TruckFamilyQuestionFileDTO truckFamilyQuestionFileDTO);
     }
 }

@@ -1274,6 +1274,8 @@ namespace Service.Pattern.Service
             return projectSheets;
         }
 
+       
+
         public List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds, string truckFamilyName)
         {
 
@@ -1308,6 +1310,25 @@ namespace Service.Pattern.Service
             return result;
         }
 
+        public List<ProjectSheet> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds)
+        {
+            var truckFamilyQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionIds[0]);
+            var truckFamilyQuestionSet = this._truckFamilyQuestionSetManagementRepository.Find(truckFamilyQuestion.TruckFamilyQualityModuleQuestionSetId);
+
+
+            var result = this._projectSheetQualityModuleRepository.GetAllQueryable()
+               .Where(x => x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyQuestionSet.TruckFamily)
+                   && x.QualityModuleId.Equals(truckFamilyQuestionSet.QualityModuleId))
+               .GroupBy(x => x.ProjectSheetId).ToList()
+               .Where(x => x.All(y => y.FinalApprovalDoneDateTime == null)).SelectMany(x => x.ToList())
+               .Select(x => new ProjectSheet()
+               {
+                   Id = x.ProjectSheet.Id,
+                   ProjectNumber = x.ProjectSheet.ProjectNumber,
+               }).OrderBy(q => q.ProjectNumber).ToList();
+
+            return result;
+        }
         #endregion
 
         public List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamily(string qualityModule, string modelFamily)
