@@ -346,6 +346,10 @@
     <Compile Include="Migrations\202110260630159_QAQuestionFileTableAdded.Designer.cs">
       <DependentUpon>202110260630159_QAQuestionFileTableAdded.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202110282007492_QAQuestionFileReDesign.cs" />
+    <Compile Include="Migrations\202110282007492_QAQuestionFileReDesign.Designer.cs">
+      <DependentUpon>202110282007492_QAQuestionFileReDesign.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -585,6 +589,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202110260630159_QAQuestionFileTableAdded.resx">
       <DependentUpon>202110260630159_QAQuestionFileTableAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202110282007492_QAQuestionFileReDesign.resx">
+      <DependentUpon>202110282007492_QAQuestionFileReDesign.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
