@@ -19,10 +19,11 @@ namespace ManufacturingInformationSystem.Entities.Model
         [ForeignKey("TruckFamilyQualityModuleQuestion")]
         public Guid TruckFamilyQualityModuleQuestionId { get; set; }
         public virtual TruckFamilyQualityModuleQuestion TruckFamilyQualityModuleQuestion { get; set; }
-
         
-        public string PDFFileURL { get; set; }
-        public string VideoFileURL { get; set; }
+        public string FileURL { get; set; } 
+        public string FileSelectionName { get; set; }
+        public string DisplayFileName { get; set; }
+        public string DisplayFileSize { get; set; }
 
         public bool IsActive { get; set; }
 
@@ -40,6 +41,6 @@ namespace ManufacturingInformationSystem.Entities.Model
 
         [NotMapped]
         public ObjectState ObjectState { get; set; }
-      
+        public string DisplayFileExtension { get; set; }
     }
 }

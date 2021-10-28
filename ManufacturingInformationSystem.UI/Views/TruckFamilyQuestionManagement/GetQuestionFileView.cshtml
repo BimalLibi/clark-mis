@@ -1,12 +1,17 @@
-﻿@model ManufacturingInformationSystem.Entities.DTOModel.QuestionFilesViewDTO
+﻿@model  ManufacturingInformationSystem.Entities.DTOModel.QuestionFilesViewInfoDTO
 @{
     Layout = "";
 }
 
 <form id="QuestionFileForm">
-    <input type="hidden" id="questionId" value="@Model.QualityModuleQuestionId" />
+    
+    <input type="hidden" id="questionId" value="@Model.QuestionId" />
 
-    <div class="row">
+    <div class="row" >
+        <h1>File</h1>
+    </div>
+
+    @*<div class="row">
         <div class="col-md-12">
             <div class="form-group">
                 <label for="QuestionPDFFile">PDF</label>
@@ -45,16 +50,6 @@
 
             </div>
         </div>
-    </div>
+    </div>*@
 
 </form>
-
-
-
-@section scripts{
-    <script>
-
-       
-        
-    </script>
-}

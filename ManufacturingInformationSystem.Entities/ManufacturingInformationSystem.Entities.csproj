@@ -105,6 +105,7 @@
     <Compile Include="Constants\ProcessingStageConstants.cs" />
     <Compile Include="Constants\QualityCheckResultConstants.cs" />
     <Compile Include="Constants\QualityStatusConstants.cs" />
+    <Compile Include="Constants\QuestionFileSelectionNameConstants.cs" />
     <Compile Include="Constants\QuestionTypeConstants.cs" />
     <Compile Include="DTOModel\AndOnBulbDTO.cs" />
     <Compile Include="DTOModel\AndOnIssueLevelDTO.cs" />
@@ -125,6 +126,7 @@
     <Compile Include="DTOModel\QualityIssueRemaningDTO.cs" />
     <Compile Include="DTOModel\QualityModuleWorkflowIssueRemaningPrintDTO.cs" />
     <Compile Include="DTOModel\QuestionFilesViewDTO.cs" />
+    <Compile Include="DTOModel\QuestionFilesViewInfoDTO.cs" />
     <Compile Include="DTOModel\TaktTimeDTO.cs" />
     <Compile Include="DTOModel\TruckFamilyQuestionFileDTO.cs" />
     <Compile Include="DTOModel\TruckModelQuestionRangeDTO.cs" />

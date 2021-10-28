@@ -1278,25 +1278,37 @@ namespace Service.Pattern.Service
         #region IssueRemaining 
         public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(Guid projectSheetId)
         {
-            var data = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue);
+            var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue).ProjectSheetQualityModule;
 
-            var qualityIssueRemaningList = (from m1 in _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue).ToList()
+            var projectSheetQualityModuleDetails = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue)
+                .ToList()
+                .Select(x => new QualityIssueRemaningDTO
+                {
+                    QualityModuleDetailId = x.Id,
+                    Questions = x.TruckFamilyQualityModuleQuestion.Question,
+                    RepairedBy = x.QualityRepairPerson?.FirstName,
+                    QAInspector = x.QualityInspector?.FirstName,
+                    Comment = x?.Comment,
 
-                              select new QualityIssueRemaningDTO
-                              {
+                    IssueImages = _qaIssueImagesRepository.GetAllQueryable()
+                    .Where(y=>y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
+                    .Select(y=>y.ImageUrl).ToList(),
 
-                              }
+                    //QAIssueImages = x.QAIssueImages.ToList()
+                }).ToList();
 
-                          ).ToList();
+
+
+          
 
             var result = new QualityModuleWorkflowIssueRemaningPrintDTO
             {
-                ProjectNumber = data.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
-                SerialNumber = data.ProjectSheetQualityModule.ProjectSheet.SerialNumber,
+                ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
+                SerialNumber = projectSheetQualityModule.ProjectSheet.SerialNumber,
                 PrintedDate = DateTime.Now,
-                NumberOfIssueRemaing = qualityIssueRemaningList.Count,
+                NumberOfIssueRemaing = projectSheetQualityModuleDetails.Count,
                 NumberOfSkippedQuestion = 1,
-                QualityIssueRemaningList = qualityIssueRemaningList,
+                QualityIssueRemaningList = projectSheetQualityModuleDetails,
             };
 
             return result;

@@ -83,5 +83,7 @@ namespace ManufacturingInformationSystem.Entities.Model
             get;
             set;
         }
+
+        public virtual ICollection<QAIssueImages>  QAIssueImages { get; set; }
     }
 }

@@ -9,108 +9,127 @@
     <title>Question Issues Remaining</title>
     <link rel="shortcut icon" href="~/content/img/favicon.ico">
     <style>
-        .ContentCenter {
-            max-width: 100%;
-            margin: auto;
-            background: white;
-            padding: 10px;
-            text-align: center;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
+        body {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
             font-family: Arial, Helvetica, sans-serif !important;
         }
 
-        td, th {
-            border: 2px solid #dddddd;
-            text-align: center;
-            padding: 8px;
+        table,
+        td {
+            border: 2px solid black;
+            padding: 10px 8px;
         }
 
-        tbody tr td {
-            font-size: x-large;
-            font-weight: bolder;
+            table.borderless_table,
+            .borderless_table th,
+            .borderless_table td {
+                border: 0;
+                padding: 0;
+            }
+
+            table.borderless_table {
+                border-collapse: separate;
+                border-spacing: 20px;
+            }
+
+        table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
         }
 
-        tfoot tr {
-            height: 50px;
+        .inner-table td {
+            padding: 10px 8px;
         }
-
-        #ContentInfo h1 {
-            font-size: 50px;
-            font-weight: bolder;
-        }
-
-
-        /*  td {
-            font-weight: bold;
-            font-size: 42px;
-            height: 45px;
-            width: 435px;
-            padding: 20px;
-        }
-
-        th {
-            font-size: 55px;
-            text-align: center;
-            padding-bottom: 52px;
-        }*/
-
-
     </style>
 </head>
-<body>
-    <div class="ContentCenter">
+<body style="width: 75vw;margin: 30px auto;">
+    <table>
+        <tbody style="border: 1px solid black;">
+            <tr style="text-align: center;">
+                <td colspan="4"><i><b>Enter legible initials / date when process completed in box below</b></i></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;font-size: 25px;">Pre - Paint Repairs</td>
+                <td style="text-align: center;font-size: 25px;">Verified / Release to Paint</td>
+                <td style="text-align: center;font-size: 25px;">Post Paint Adjusted</td>
+                <td style="text-align: center;font-size: 25px;">Verified / Release to Park</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="font-size: 50px;text-align: center;font-weight: bold;">Quality Adjustments</p>
+    <table class="borderless_table">
+        <tbody>
+            <tr style="text-align: center;">
+                <td colspan="2"><b><u>(Sheet to remain with truck and in truck folder)</u></b></td>
+            </tr>
+            <tr>
+                <td>
+                    <span><u><b>Project Number:</b></u></span>
+                    <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.ProjectNumber</span>
+                </td>
+                <td>
+                    <span><u><b>Serial Number:</b></u></span>
+                    <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.SerialNumber</span>
+                </td>
+            </tr>
 
-        <div id="ContentInitalTable">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th colspan="4">Enter legible initals / date when process completed in box below</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Pre-Paint Repairs</td>
-                        <td>Verified / Release to Paint</td>
-                        <td>Post-Paint Adjusted</td>
-                        <td>Verified / Release to Park</td>
-                    </tr>
-                </tbody>
+            @foreach (var item in Model.QualityIssueRemaningList)
+            {
+                @*@{
+                    string hasIssuePicture = item.IssueImages.Any() == true ? "Yes" : "No";
 
-                <tfoot>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
+                }*@
+                <tr>
+                    <td style="border: 2px solid black">
+                        <p style="padding: 8px;">
+                            @item.Questions<br />@item.Comment <br />Picture in Mis: @item.HasIssueImage
+                        </p>
+                    </td>
+                    <td>
+                        <table class="inner-table">
+                            <tbody>
+                                <tr>
+                                    <td style="border:2px solid black"><u><b>QA Inspector</b></u></td>
+                                    <td style="border:2px solid black">
+                                        <u><b>Repaired By:</b></u>Be sure to complete
+                                        matching section in MIS
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:2px solid black">@item.QAInspector</td>
+                                    <td style="border:2px solid black">@item.QAInspector</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            }
 
-        <div id="ContentInfo">
-
-            <div class="row">
-                <h1>Quality Adjustments</h1>
-                <h3><u>(sheet to remain with truck and in truck folder)</u></h3>
-            </div>
-
-            <div class="row">
-                <label class="pull-left"> <u>Project Number:</u>  <input type="text" readonly value="@Model.ProjectNumber" /></label>
-                <label class="pull-right"> <u>Serial Number:</u>  <input type="text" readonly value="@Model.SerialNumber" /></label>
-            </div>
-
-        </div>
-
-        <div id="ContentIssueList">
-           
-        </div>
-
-    </div>
-
+        </tbody>
+    </table>
+    @*<table class="borderless_table">
+            <tbody>
+                <tr>
+                    <td>
+                        <p>page__ of __</p>
+                        <p># of issues remaining</p>
+                    </td>
+                    <td style="text-align: right;">
+                        <p>Printed Date:</p>
+                        <p># Skipped Questions</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>*@
 </body>
 </html>
 

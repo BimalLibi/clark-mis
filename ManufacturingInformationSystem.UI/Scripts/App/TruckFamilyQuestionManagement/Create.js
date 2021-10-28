@@ -106,15 +106,17 @@ window.app.QuestionCreate = (function ($) {
                     "bSearchable": false,
                     "mRender": function (data, type, full) {
                         var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
-                            + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                            + '" title="Edit"><i class="fa fa-pencil"></i></button> ';
+
+                        actionButton += '<button class="btn btn-success no-border btnGetQuestionFileView" data-Id="' + data
+                            + '" title="Files"><i class="fa fa-upload"></i></button> ';
 
                         if (!full.HasBeenReferenced) {
                             actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                                + '" title="Delete"><i class="fa fa-times"></i></button> ';
                         }
 
-                        actionButton += '<button class="btn btn-warning no-border btnGetQuestionFileView" data-Id="' + data
-                            + '" title="Files"><i class="fa fa-file"></i>&nbsp Files</button> ';
+                        
 
 
                         return actionButton;

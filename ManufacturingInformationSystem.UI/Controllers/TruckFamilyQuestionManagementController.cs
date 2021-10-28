@@ -18,6 +18,7 @@ using System.Data;
 using Service.Pattern.Utilities;
 using System.Configuration;
 using Service.Pattern.Service.TruckFamilyQuestionManagementFile;
+using ManufacturingInformationSystem.Entities.Constants;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -709,11 +710,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     Sequence = c.SequenceNumber
 
                 })
-               // .OrderBy(x=>x.Question)
+                // .OrderBy(x=>x.Question)
                 .ToList();
 
             return Json(new
-            {                
+            {
                 iTotalDisplayRecords = questions.Count(),
                 DataList = questions,
             }, JsonRequestBehavior.AllowGet);
@@ -738,25 +739,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var truckFamilyQualityModuleQuestionId = Guid.Parse(Request.Params["truckFamilyQualityModuleQuestionId"]);
+                var questionFileId = Request.Params["QuestionFileId"];
+                var questionId = Guid.Parse(Request.Params["QuestionId"]);
                 var fileSectionName = Request.Params["fileSectionName"].ToLower();
-
-
                 HttpPostedFileBase file = Request.Files[0] as HttpPostedFileBase;
-
-                var truckFamilyQuestion = this._truckFamilyQuestionManagementService.GetAllQuestion().FirstOrDefault(c => c.Id == truckFamilyQualityModuleQuestionId);
-
-                if (truckFamilyQuestion == null)
-                {
-                    return Json(new { success = false, message = "Question Not Found" }, JsonRequestBehavior.AllowGet);
-                }
-
 
                 var fileSize = file.ContentLength;
                 var fileExtension = Path.GetExtension(file.FileName).ToLower();
 
                 //Check Extension
-                if (fileSectionName.Equals("pdf"))
+                if (fileSectionName.Equals(QuestionFileSelectionNameConstants.PDF.ToLower()))
                 {
                     if (fileExtension != ".pdf")
                     {
@@ -767,7 +759,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         }, JsonRequestBehavior.AllowGet);
                     }
                 }
-                else if (fileSectionName.Equals("video"))
+                else if (fileSectionName.Equals(QuestionFileSelectionNameConstants.VIDEO.ToLower()))
                 {
                     if (fileExtension != ".mp4")
                     {
@@ -779,6 +771,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                 }
 
+
+
+                var truckFamilyQuestion = this._truckFamilyQuestionManagementService.GetAllQuestion().FirstOrDefault(c => c.Id == questionId);
+
+                if (truckFamilyQuestion == null)
+                {
+                    return Json(new { success = false, message = "Question Not Found" }, JsonRequestBehavior.AllowGet);
+                }
 
                 // Check if the Image is within MaxfileSize
                 if (this._fileService.IsFileSizeValid(fileSize))
@@ -792,31 +792,41 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                     var fileUploadResult = this._fileService.SaveFileWithNewFileName(baseUrl, fileUploadFolder, file);
 
+
                     // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
                     var truckFamilyQuestionFileDTO = new TruckFamilyQuestionFileDTO
                     {
-                        FileSectionName = fileSectionName,
                         SaveFileDTO = fileUploadResult,
-                        TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
+                        DisplayFileName = file.FileName,
+                        DisplayFileSize = fileSize,
+                        DisplayFileExtension = fileExtension,
+                        FileSectionName = fileSectionName,
+                        QuestionId = questionId,
                     };
                     var result = this._truckFamilyQuestionManagementFileService.SaveQAQuestionFile(truckFamilyQuestionFileDTO);
 
 
-                    var resultData = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileByQuestionId(truckFamilyQualityModuleQuestionId);
+                    var resultData = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()
+                        .FirstOrDefault(x => x.IsActive && x.FileSelectionName.ToLower().Equals(fileSectionName.ToLower()) && x.TruckFamilyQualityModuleQuestionId.Equals(questionId));
 
-                    var resultTruckFamilyQualityModuleQuestionFile = new
+                    if (resultData == null)
                     {
-                        Id = resultData.Id,
-                        TruckFamilyQualityModuleQuestionId = resultData.QualityModuleQuestionId,
-                        PDFFileURL = resultData.PDFFileURL,
-                        VideoFileURL = resultData.VideoFileURL,
-                    };
+                        return Json(new { success = false, message = "Internal Error, Couldn't Receive Uploaded file Information" }, JsonRequestBehavior.AllowGet);
+                    }
+
 
                     return Json(new
                     {
                         success = result.Output,
                         message = result.Message,
-                        data = resultTruckFamilyQualityModuleQuestionFile
+                        data = new
+                        {
+                            Id = resultData.Id,
+                            TruckFamilyQualityModuleQuestionId = resultData.TruckFamilyQualityModuleQuestionId,
+                            FileURL = resultData.FileURL,
+                            DisplayFileName = resultData.DisplayFileName,
+                            FileSelectionName = resultData.FileSelectionName,
+                        }
                     }, JsonRequestBehavior.AllowGet);
 
                 }
@@ -850,23 +860,57 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         [CustomAuthorize(Module = "QAQuestionManagement")]
-        public JsonResult GetQuestionFileDetail(Guid truckFamilyQualityModuleQuestionId)
+        public JsonResult GetQuestionFileDetail(Guid questionId)
         {
-            var questionFile = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()
-              .FirstOrDefault(c => c.IsActive && c.TruckFamilyQualityModuleQuestionId == truckFamilyQualityModuleQuestionId);
+            var questionFileList = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileListByQuestionId(questionId);
 
-            var resultTruckFamilyQualityModuleQuestionFile = new
+
+            //need to return all filesection file upload UI by default
+            // constants value must be implemented
+            var result = new List<QuestionFilesViewDTO>();
+
+            #region PDF Section Logic
+            var pdfList = questionFileList.Where(x => x.FileSelectionName.ToLower().Equals(QuestionFileSelectionNameConstants.PDF.ToLower())).ToList();
+
+            if (pdfList.Any())
             {
-                Id = questionFile?.Id,
-                TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
-                PDFFileURL = questionFile?.PDFFileURL,
-                VideoFileURL = questionFile?.VideoFileURL,
-            };
+                result.Add(pdfList.First());
+            }
+            else
+            {
+                result.Add(new QuestionFilesViewDTO
+                {
+                    Id = null,
+                    FileSelectionName = QuestionFileSelectionNameConstants.PDF.ToLower(),
+                    QualityModuleQuestionId = questionId,
+                    FileURL = null,
+                });
+            }
+            #endregion
+
+            #region Video Section Logic
+            var videoList = questionFileList.Where(x => x.FileSelectionName.ToLower().Equals(QuestionFileSelectionNameConstants.VIDEO.ToLower())).ToList();
+
+            if (videoList.Any())
+            {
+                result.Add(videoList.First());
+            }
+            else
+            {
+                result.Add(new QuestionFilesViewDTO
+                {
+                    Id = null,
+                    FileSelectionName = QuestionFileSelectionNameConstants.VIDEO.ToLower(),
+                    QualityModuleQuestionId = questionId,
+                    FileURL = null,
+                });
+            }
+            #endregion
 
             return Json(new
             {
                 success = true,
-                data = resultTruckFamilyQualityModuleQuestionFile
+                data = result
             }, JsonRequestBehavior.AllowGet);
 
         }
@@ -875,27 +919,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult GetQuestionFileView(Guid questionId)
         {
-            var questionFile = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileByQuestionId(questionId);
-            if (questionFile == null)
+            var questionFiles = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileListByQuestionId(questionId);
+            var result = new QuestionFilesViewInfoDTO
             {
-                questionFile = new QuestionFilesViewDTO
-                {
-                    QualityModuleQuestionId = questionId,
-                };
+                QuestionId = questionId,
+                QuestionFileList = questionFiles
+            };
 
-            }
-
-            return View(questionFile);
+            return View(questionFiles);
         }
 
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult DeleteQuestionFile(Guid questionFileId)
         {
+            var result = _truckFamilyQuestionManagementFileService.DeleteQuestionFile(questionFileId);
+
             return Json(new
             {
-                success = true,
-                data = questionFileId
+                success = result.Output,
+                message = result.Message,
             }, JsonRequestBehavior.AllowGet);
         }
     }

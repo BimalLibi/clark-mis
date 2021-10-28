@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.DTOModel;
+﻿using ManufacturingInformationSystem.Entities.Constants;
+using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Infrastructure.Core;
 using Repository.Pattern.Repositories;
@@ -33,7 +34,7 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             return _truckFamilyQuestionManagementFileRepository.TableAsNoTracking;
         }
 
-        public QuestionFilesViewDTO GetQAQuestionFileByQuestionId(Guid questionId)
+        public List<QuestionFilesViewDTO> GetQAQuestionFileListByQuestionId(Guid questionId)
         {
             var result = _truckFamilyQuestionManagementFileRepository.Queryable()
                 .Where(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(questionId))
@@ -41,114 +42,107 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
                 {
                     Id = x.Id,
                     QualityModuleQuestionId = x.TruckFamilyQualityModuleQuestionId,
-                    PDFFileURL = x.PDFFileURL,
-                    VideoFileURL = x.VideoFileURL
-                }).FirstOrDefault();
+                    FileURL = x.FileURL,
+                    DisplayFileName = x.DisplayFileName,
+                    DisplayFileSize = x.DisplayFileSize,
+                    FileSelectionName = x.FileSelectionName,
+                    DisplayFileExtension = x.DisplayFileExtension,
+                    IsActive = x.IsActive,
+                })
+                .ToList();
 
             return result;
         }
 
+        public QuestionFilesViewDTO GetQAQuestionFile(Guid questionFileId)
+        {
+            var result = _truckFamilyQuestionManagementFileRepository.Queryable()
+                .Where(x => x.IsActive && x.Id.Equals(questionFileId))
+                .Select(x => new QuestionFilesViewDTO
+                {
+                    Id = x.Id,
+                    QualityModuleQuestionId = x.TruckFamilyQualityModuleQuestionId,
+                    FileURL = x.FileURL,
+                    DisplayFileName = x.DisplayFileName,
+                    DisplayFileSize = x.DisplayFileSize,
+                    FileSelectionName = x.FileSelectionName,
+                    DisplayFileExtension = x.DisplayFileExtension,
+                    IsActive = x.IsActive,
+                })
+                .FirstOrDefault();
+
+            return result;
+        }
+        
         public ValidationDTO SaveQAQuestionFile(TruckFamilyQuestionFileDTO truckFamilyQuestionFileDTO)
         {
             try
             {
-                var result = new ValidationDTO();
-
-                var truckFamilyQuestionManagementFile = _truckFamilyQuestionManagementFileRepository.TableAsNoTracking.FirstOrDefault(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQuestionFileDTO.TruckFamilyQualityModuleQuestionId));
-
-                var loggedInUser = _authenticationHelper.LoggedInUserID;
-                // var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
-
-                //detect if requested file is pdf or video type
-                if (truckFamilyQuestionFileDTO.FileSectionName.ToLower().Equals("pdf"))
-                {
-                    if (truckFamilyQuestionManagementFile == null)
-                    {
-
-                        _truckFamilyQuestionManagementFileRepository.Insert(new TruckFamilyQualityModuleQuestionFile
-                        {
-                            Id = Guid.NewGuid(),
-                            TruckFamilyQualityModuleQuestionId = truckFamilyQuestionFileDTO.TruckFamilyQualityModuleQuestionId,
-                            PDFFileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath,
-                            VideoFileURL = null,
-                            IsActive = true,
-                            CreatedBy = loggedInUser,
-                            CreatedDate = DateTime.Now,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedBy = loggedInUser,
-
-                        });
-                        result.Output = _unitOfWork.Commit();
-                    }
-                    else
-                    {
-                        //delete physical file and update existing pdf URL record                       
-                        var fullPDFilePath = HostingEnvironment.MapPath(Path.Combine(truckFamilyQuestionManagementFile.PDFFileURL));
-
-                        if (File.Exists(fullPDFilePath))
-                        {
-                            File.Delete(fullPDFilePath);
-                        }
-
-                        truckFamilyQuestionManagementFile.PDFFileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath;
-                        truckFamilyQuestionManagementFile.ModifiedDate = DateTime.Now;
-                        truckFamilyQuestionManagementFile.ModifiedBy = loggedInUser;
-
-                        _truckFamilyQuestionManagementFileRepository.Update(truckFamilyQuestionManagementFile);
-
-                        result.Output = _unitOfWork.Commit();
-
-                    }
-
-                }
-                else if (truckFamilyQuestionFileDTO.FileSectionName.ToLower().Equals("video"))
-                {
-                    if (truckFamilyQuestionManagementFile == null)
-                    {
-                        _truckFamilyQuestionManagementFileRepository.Insert(new TruckFamilyQualityModuleQuestionFile
-                        {
-                            Id = Guid.NewGuid(),
-                            TruckFamilyQualityModuleQuestionId = truckFamilyQuestionFileDTO.TruckFamilyQualityModuleQuestionId,
-                            PDFFileURL = null,
-                            VideoFileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath,
-                            IsActive = true,
-                            CreatedBy = loggedInUser,
-                            CreatedDate = DateTime.Now,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedBy = loggedInUser,
-                        });
-                        result.Output = _unitOfWork.Commit();
-                    }
-                    else
-                    {
-                        //delete physical file and update existing pdf URL record                       
-                        var fullVideoilePath = HostingEnvironment.MapPath(Path.Combine(truckFamilyQuestionManagementFile.VideoFileURL));
-
-                        if (File.Exists(fullVideoilePath))
-                        {
-                            File.Delete(fullVideoilePath);
-                        }
-
-                        truckFamilyQuestionManagementFile.VideoFileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath;
-                        truckFamilyQuestionManagementFile.ModifiedDate = DateTime.Now;
-                        truckFamilyQuestionManagementFile.ModifiedBy = loggedInUser;
-
-                        _truckFamilyQuestionManagementFileRepository.Update(truckFamilyQuestionManagementFile);
-
-                        result.Output = _unitOfWork.Commit();
-
-                    }
-
-                }
-                else
+                // first validate if requested fileselectionname is valid or not 
+                var isValidFileSelectionName = new List<string> {
+                    QuestionFileSelectionNameConstants.PDF.ToLower(),
+                    QuestionFileSelectionNameConstants.VIDEO.ToLower()
+                }.Contains(truckFamilyQuestionFileDTO.FileSectionName.ToLower());
+                if (isValidFileSelectionName == false)
                 {
                     // generate error
                     return new ValidationDTO
                     {
                         Output = false,
-                        Message = "Invalid Request, File Not Matched"
+                        Message = "Invalid Request, File Selection Not Matched."
                     };
                 }
+
+                var result = new ValidationDTO();
+
+                var requestedQuestionFileFound = _truckFamilyQuestionManagementFileRepository.TableAsNoTracking.FirstOrDefault(x => x.IsActive && x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQuestionFileDTO.QuestionId) && x.FileSelectionName.ToLower().Equals(truckFamilyQuestionFileDTO.FileSectionName.ToLower()));
+
+                var loggedInUser = _authenticationHelper.LoggedInUserID;
+                // var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
+
+                if (requestedQuestionFileFound == null)
+                {
+                    //create new , with FileSelectionName
+
+                    _truckFamilyQuestionManagementFileRepository.Insert(new TruckFamilyQualityModuleQuestionFile
+                    {
+                        Id = Guid.NewGuid(),
+                        TruckFamilyQualityModuleQuestionId = truckFamilyQuestionFileDTO.QuestionId,
+                        FileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath,
+                        DisplayFileName = truckFamilyQuestionFileDTO.DisplayFileName,
+                        DisplayFileSize = truckFamilyQuestionFileDTO.DisplayFileSize.ToString(),
+                        DisplayFileExtension = truckFamilyQuestionFileDTO.DisplayFileExtension,
+                        FileSelectionName = truckFamilyQuestionFileDTO.FileSectionName,
+                        IsActive = true,
+                        CreatedBy = loggedInUser,
+                        CreatedDate = DateTime.Now,
+                        ModifiedDate = DateTime.Now,
+                        ModifiedBy = loggedInUser,
+                    });
+                    result.Output = _unitOfWork.Commit();
+                }
+                else
+                {
+                    //delete physical file existing record fileurl , even if fails it continue        
+                    var deleteStatus = this.DeleteFile(requestedQuestionFileFound.FileURL);
+
+                    //second update new fileurl
+                    requestedQuestionFileFound.FileURL = truckFamilyQuestionFileDTO.SaveFileDTO.UploadPath;
+                    requestedQuestionFileFound.DisplayFileName = truckFamilyQuestionFileDTO.DisplayFileName;
+                    requestedQuestionFileFound.DisplayFileSize = truckFamilyQuestionFileDTO.DisplayFileSize.ToString();
+                    requestedQuestionFileFound.DisplayFileExtension = truckFamilyQuestionFileDTO.DisplayFileExtension;
+                    requestedQuestionFileFound.IsActive = true;
+
+                    requestedQuestionFileFound.ModifiedDate = DateTime.Now;
+                    requestedQuestionFileFound.ModifiedBy = loggedInUser;
+
+                    _truckFamilyQuestionManagementFileRepository.Update(requestedQuestionFileFound);
+
+                    result.Output = _unitOfWork.Commit();
+
+
+                }
+
 
                 result.Message = "Truck Family Question File Updated Successfully.";
                 return result;
@@ -167,9 +161,55 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
 
         }
 
-        
 
-        private void DeleteFile(string fileURL)
+
+        public ValidationDTO DeleteQuestionFile(Guid questionFileId)
+        {
+
+            var requestedQuestionFileFound = _truckFamilyQuestionManagementFileRepository.TableAsNoTracking.FirstOrDefault(x => x.IsActive && x.Id.Equals(questionFileId));
+
+            if (requestedQuestionFileFound == null)
+            {
+                // generate error
+                return new ValidationDTO
+                {
+                    Output = false,
+                    Message = "Invalid Request, Question File Not Found."
+                };
+            }
+
+            var loggedInUser = _authenticationHelper.LoggedInUserID;
+            // var loggedInUser = new Guid("506A4D2B-C845-4974-A60A-974BC3C08A2A");
+
+            //delete physical file existing record fileurl , even if fails it continue        
+            var deleteStatus = this.DeleteFile(requestedQuestionFileFound.FileURL);
+            //if (deleteStatus==false)
+            //{               
+            //    return new ValidationDTO
+            //    {
+            //        Output = false,
+            //        Message = "Invalid Request, Question File Do Not Exists."
+            //    };
+            //}
+
+
+            requestedQuestionFileFound.IsActive = true;
+            requestedQuestionFileFound.ModifiedDate = DateTime.Now;
+            requestedQuestionFileFound.ModifiedBy = loggedInUser;
+
+            _truckFamilyQuestionManagementFileRepository.Update(requestedQuestionFileFound);
+
+            var result = new ValidationDTO
+            {
+                Message = "Truck Family Question File Deleted Successfully.",
+                Output = _unitOfWork.Commit(),
+            };
+
+            return result;
+
+        }
+
+        private bool DeleteFile(string fileURL)
         {
             //delete physical file and update existing pdf URL record                       
             var fullFilePath = HostingEnvironment.MapPath(Path.Combine(fileURL));
@@ -177,7 +217,10 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
             if (File.Exists(fullFilePath))
             {
                 File.Delete(fullFilePath);
+                return true;
             }
+
+            return false;
         }
     }
 }

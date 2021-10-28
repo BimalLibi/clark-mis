@@ -949,18 +949,39 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
 
-        [HttpGet]
-        //[CustomAuthorize(Module = "")]
-        public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
-        {
-            var result = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId });
-            return result;
-        }
+        //[HttpGet]
+        ////[CustomAuthorize(Module = "")]
+        //public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
+        //{
+        //    var result = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId });
+        //    return result;
+        //}
 
         public ActionResult GetIssueRemainingPDFForPrint(Guid projectSheetId)
         {
             var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectSheetId);
             return View(result);
+        }
+
+        [HttpGet]
+       // [UserIdAuthorize(Module = "")]
+        public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
+        {
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectSheetId);
+            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId })
+            {
+                CustomSwitches =
+                    "--footer-left \" Page: [page] of [toPage]" +
+                    " Issue Remaining: " + result.NumberOfIssueRemaing.ToString() +
+                    $" Printed Date: " + result.PrintedDate.ToShortDateString() +
+                    " Skiped Question: " + result.NumberOfSkippedQuestion.ToString() + "\" " +
+
+                  " --footer-line --footer-font-size \"12\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
+
+
+            };
+
+            return pdfResult;
         }
     }
 }
