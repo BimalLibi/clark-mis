@@ -872,6 +872,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         }
 
         [HttpGet]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
         public ActionResult GetQuestionFileView(Guid questionId)
         {
             var questionFile = this._truckFamilyQuestionManagementFileService.GetQAQuestionFileByQuestionId(questionId);
@@ -885,6 +886,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             return View(questionFile);
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult DeleteQuestionFile(Guid questionFileId)
+        {
+            return Json(new
+            {
+                success = true,
+                data = questionFileId
+            }, JsonRequestBehavior.AllowGet);
         }
     }
 }

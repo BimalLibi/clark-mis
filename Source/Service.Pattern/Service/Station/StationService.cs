@@ -146,7 +146,7 @@ namespace Service.Pattern.Service
                     //inspection sacn requested
                     var completionRule1_QAEitherOfflineOrFinalNotStart = this.CanProjectBeScanned_ForCompletionStation(barcode, barcodeNumber);
 
-                    var completionRule2_QAStationNotScan = this.CanProjectBeScanned_ForCompletionStation(barcode, barcodeNumber);
+                    var completionRule2_QAStationNotScan = this.CanProjectBeScanned_InspectionScan_ForCompletionStation(barcode, barcodeNumber);
 
                     if (completionRule1_QAEitherOfflineOrFinalNotStart.Output && completionRule2_QAStationNotScan.Output)
                     {
@@ -685,7 +685,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "Quality Modules Inspection has already been started. So scan cannot be completed.",
+                    Message = "Scan Unsuccessful! This Project has not been scanned in QA Offline Station.",
                     Output = false
                 };
             }
@@ -712,7 +712,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "Quality Modules Inspection has not been started. So scan cannot be completed.",
+                    Message = "QA Offline and/or QA Final has not started for this Project.",
                     Output = false
                 };
             }
@@ -749,7 +749,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "ProjectSheet Station not found. So scan cannot be completed.",
+                    Message = "Scan Unsuccessful! This Project has not been scanned in Set Station.",
                     Output = false
                 };
             }
@@ -758,7 +758,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "ProjectSheet Current Station is not in completion-station. So scan cannot be completed.",
+                    Message = "Scan Unsuccessful! This Project has not been scanned in Completion Station.",
                     Output = false
                 };
             }
@@ -790,7 +790,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "ProjectSheet Station Inspection is not scanned. So scan cannot be completed.",
+                    Message = "Scan Unsuccessful! This Project has not been scanned in QA Station.",
                     Output = false
                 };
             }

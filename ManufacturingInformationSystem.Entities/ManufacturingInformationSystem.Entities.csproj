@@ -122,6 +122,7 @@
     <Compile Include="DTOModel\ProcessSheetSubSchedulePickListDTO.cs" />
     <Compile Include="DTOModel\ProductionStatusBoardDTO.cs" />
     <Compile Include="DTOModel\QAModuleReportDto.cs" />
+    <Compile Include="DTOModel\QualityIssueRemaningDTO.cs" />
     <Compile Include="DTOModel\QualityModuleWorkflowIssueRemaningPrintDTO.cs" />
     <Compile Include="DTOModel\QuestionFilesViewDTO.cs" />
     <Compile Include="DTOModel\TaktTimeDTO.cs" />

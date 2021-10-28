@@ -247,12 +247,12 @@ namespace Service.Pattern.Service
 
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
                     .Where(x => x.ProjectSheetQualityModuleId.Equals(projectSheetQualityModule.Id))
-                    .OrderBy(x=>x.SequenceNumber)
+                    .OrderBy(x => x.SequenceNumber)
                     .Select(x => new ProjectSheetQualityModuleQuestionDTO
                     {
                         Id = x.Id,
                         Question = x.TruckFamilyQualityModuleQuestion.Question,
-                         
+
                     }).ToList();
 
 
@@ -1280,9 +1280,9 @@ namespace Service.Pattern.Service
         {
             var data = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue);
 
-            var resultList = (from m1 in _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue).ToList()
+            var qualityIssueRemaningList = (from m1 in _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId) && x.HadIssue.HasValue).ToList()
 
-                              select new
+                              select new QualityIssueRemaningDTO
                               {
 
                               }
@@ -1294,7 +1294,9 @@ namespace Service.Pattern.Service
                 ProjectNumber = data.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
                 SerialNumber = data.ProjectSheetQualityModule.ProjectSheet.SerialNumber,
                 PrintedDate = DateTime.Now,
-
+                NumberOfIssueRemaing = qualityIssueRemaningList.Count,
+                NumberOfSkippedQuestion = 1,
+                QualityIssueRemaningList = qualityIssueRemaningList,
             };
 
             return result;
@@ -1354,7 +1356,7 @@ namespace Service.Pattern.Service
         private bool AnyQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
         {
             return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
-        } 
+        }
         #endregion
     }
 }

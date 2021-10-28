@@ -167,5 +167,17 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
 
         }
 
+        
+
+        private void DeleteFile(string fileURL)
+        {
+            //delete physical file and update existing pdf URL record                       
+            var fullFilePath = HostingEnvironment.MapPath(Path.Combine(fileURL));
+
+            if (File.Exists(fullFilePath))
+            {
+                File.Delete(fullFilePath);
+            }
+        }
     }
 }
