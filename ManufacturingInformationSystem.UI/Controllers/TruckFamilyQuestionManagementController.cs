@@ -733,7 +733,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         }
 
-        [HttpPost]        
+        [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult UpdateQuestionFile()
         {
@@ -759,6 +759,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             message = "Failed to Upload Image, Invalid File Extension"
                         }, JsonRequestBehavior.AllowGet);
                     }
+
+                    if (this.IsPDFFileSizeValid(fileSize) == false)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Failed to Upload Image, Invalid File Size"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+
+
+
                 }
                 else if (fileSectionName.Equals(QuestionFileSelectionNameConstants.VIDEO.ToLower()))
                 {
@@ -768,6 +780,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         {
                             success = false,
                             message = "Failed to Upload Image, Invalid File Extension"
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                    if (this.IsVideoFileSizeValid(fileSize) == false)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Failed to Upload Image, Invalid File Size"
                         }, JsonRequestBehavior.AllowGet);
                     }
                 }
@@ -781,64 +801,55 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new { success = false, message = "Question Not Found" }, JsonRequestBehavior.AllowGet);
                 }
 
-                // Check if the Image is within MaxfileSize
-                if (this._fileService.IsFileSizeValid(fileSize))
+
+                // Base URl to Upload TruckFamilyQuestionManagementFile
+                var baseUrl = ConfigurationManager.AppSettings["TruckFamilyQuestionManagementFilePath"];
+
+                // Set the truckFamilyQualityModuleQuestionId as FolderName to upload file
+                var fileUploadFolder = truckFamilyQuestion.Id.ToString();
+
+
+                var fileUploadResult = this._fileService.SaveFileWithNewFileName(baseUrl, fileUploadFolder, file);
+                exceptionFileDeletePath = fileUploadResult.UploadPath;
+
+                // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
+                var truckFamilyQuestionFileDTO = new TruckFamilyQuestionFileDTO
                 {
-                    // Base URl to Upload TruckFamilyQuestionManagementFile
-                    var baseUrl = ConfigurationManager.AppSettings["TruckFamilyQuestionManagementFilePath"];
+                    SaveFileDTO = fileUploadResult,
+                    DisplayFileName = file.FileName,
+                    DisplayFileSize = fileSize,
+                    DisplayFileExtension = fileExtension,
+                    FileSectionName = fileSectionName,
+                    QuestionId = questionId,
+                };
+                var result = this._truckFamilyQuestionManagementFileService.SaveQAQuestionFile(truckFamilyQuestionFileDTO);
 
-                    // Set the truckFamilyQualityModuleQuestionId as FolderName to upload file
-                    var fileUploadFolder = truckFamilyQuestion.Id.ToString();
+
+                var resultData = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()
+                    .FirstOrDefault(x => x.IsActive && x.FileSelectionName.ToLower().Equals(fileSectionName.ToLower()) && x.TruckFamilyQualityModuleQuestionId.Equals(questionId));
+
+                if (resultData == null)
+                {
+                    return Json(new { success = false, message = "Internal Error, Couldn't Receive Uploaded file Information" }, JsonRequestBehavior.AllowGet);
+                }
 
 
-                    var fileUploadResult = this._fileService.SaveFileWithNewFileName(baseUrl, fileUploadFolder, file);
-                    exceptionFileDeletePath = fileUploadResult.UploadPath;
-
-                    // Save url and truckFamilyQualityModuleQuestionId to QAIssuesImage Table
-                    var truckFamilyQuestionFileDTO = new TruckFamilyQuestionFileDTO
+                return Json(new
+                {
+                    success = result.Output,
+                    message = result.Message,
+                    data = new
                     {
-                        SaveFileDTO = fileUploadResult,
-                        DisplayFileName = file.FileName,
-                        DisplayFileSize = fileSize,
-                        DisplayFileExtension = fileExtension,
-                        FileSectionName = fileSectionName,
-                        QuestionId = questionId,
-                    };
-                    var result = this._truckFamilyQuestionManagementFileService.SaveQAQuestionFile(truckFamilyQuestionFileDTO);
-
-
-                    var resultData = this._truckFamilyQuestionManagementFileService.GetAllQAQuestionFiles()
-                        .FirstOrDefault(x => x.IsActive && x.FileSelectionName.ToLower().Equals(fileSectionName.ToLower()) && x.TruckFamilyQualityModuleQuestionId.Equals(questionId));
-
-                    if (resultData == null)
-                    {
-                        return Json(new { success = false, message = "Internal Error, Couldn't Receive Uploaded file Information" }, JsonRequestBehavior.AllowGet);
+                        Id = resultData.Id,
+                        TruckFamilyQualityModuleQuestionId = resultData.TruckFamilyQualityModuleQuestionId,
+                        FileURL = resultData.FileURL,
+                        DisplayFileName = resultData.DisplayFileName,
+                        FileSelectionName = resultData.FileSelectionName,
                     }
+                }, JsonRequestBehavior.AllowGet);
 
 
-                    return Json(new
-                    {
-                        success = result.Output,
-                        message = result.Message,
-                        data = new
-                        {
-                            Id = resultData.Id,
-                            TruckFamilyQualityModuleQuestionId = resultData.TruckFamilyQualityModuleQuestionId,
-                            FileURL = resultData.FileURL,
-                            DisplayFileName = resultData.DisplayFileName,
-                            FileSelectionName = resultData.FileSelectionName,
-                        }
-                    }, JsonRequestBehavior.AllowGet);
 
-                }
-                else
-                {
-                    return Json(new
-                    {
-                        success = false,
-                        message = "File Size Is Invalid",
-                    }, JsonRequestBehavior.AllowGet);
-                }
 
             }
             catch (Exception ex)
@@ -853,6 +864,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
 
+        }
+
+        public bool IsPDFFileSizeValid(int fileSize)
+        {
+            var maxFileSize = ConfigurationManager.AppSettings["MaxQuestionPDFUploadSize"];
+            Int64 maximumFileSize = Convert.ToInt64(maxFileSize);
+
+            return fileSize >= maximumFileSize ? false : true;
+        }
+        public bool IsVideoFileSizeValid(int fileSize)
+        {
+            var maxFileSize = ConfigurationManager.AppSettings["MaxQuestionVideoUploadSize"];
+            Int64 maximumFileSize = Convert.ToInt64(maxFileSize);
+
+            return fileSize >= maximumFileSize ? false : true;
         }
 
         [HttpGet]
@@ -931,6 +957,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 var pdf = pdfList.First();
                 pdf.ExtensionAllowed = string.Join(",", new List<string> { ".pdf" });
+                pdf.AllowedFileSize = "100";
+                pdf.Info = "(Max File Size: " + pdf.AllowedFileSize + " MB)";
                 result.Add(pdf);
             }
             else
@@ -950,9 +978,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var videoList = questionFileList.Where(x => x.FileSelectionName.ToLower().Equals(QuestionFileSelectionNameConstants.VIDEO.ToLower())).ToList();
 
             if (videoList.Any())
-            {                
+            {
                 var video = videoList.First();
                 video.ExtensionAllowed = string.Join(",", new List<string> { ".mp4" });
+                video.AllowedFileSize = "500";
+                video.Info = "(Max File Size: " + video.AllowedFileSize + " MB - Allowed extension type: " + video.ExtensionAllowed + ")";
                 result.Add(video);
             }
             else
@@ -971,14 +1001,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var modelData = new QuestionFilesViewInfoDTO
             {
-                QuestionId = questionId,                
+                QuestionId = questionId,
                 QuestionFileList = result
             };
 
             return View(modelData);
         }
 
-        [HttpPost]        
+        [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult DeleteQuestionFile(Guid questionFileId)
         {

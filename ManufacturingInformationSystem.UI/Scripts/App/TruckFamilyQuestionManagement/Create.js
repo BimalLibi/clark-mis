@@ -1465,7 +1465,7 @@ window.app.QuestionCreate = (function ($) {
             data: formData,
             async: false,
             success: function (data, textStatus, jqXHR) {
-                debugger;
+                
                 $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
                     frmDialogQuestionFile.find('div.modal-body').html(response);
                     //frmDialogQuestionFile.modal({ backdrop: 'static' });
@@ -1480,7 +1480,7 @@ window.app.QuestionCreate = (function ($) {
     };
 
     fnChangeQuestionFile = function (e) {
-        debugger;
+        
         e.preventDefault();
         var fileSelectionName = $(this).attr("data-fileselectionname");
         var questionId = $('#questionId').val();
@@ -1501,7 +1501,7 @@ window.app.QuestionCreate = (function ($) {
             processData: false,
             async: false,
             success: function (data, textStatus, jqXHR) {
-                debugger;
+                
                 $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
                     frmDialogQuestionFile.find('div.modal-body').html(response);
                     //frmDialogQuestionFile.modal({ backdrop: 'static' });

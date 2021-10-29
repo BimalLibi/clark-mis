@@ -13,7 +13,7 @@
         {
             <div class="col-md-6">
 
-                <label>@item.FileSelectionName.ToUpper()</label>
+                <label>@item.FileSelectionName.ToUpper()</label><span> @item.Info</span>
                 <input type="file" accept="@item.ExtensionAllowed" class="btn-changefile" data-fileselectionname="@item.FileSelectionName" />
 
                 @if (item.Id.HasValue)
@@ -22,20 +22,21 @@
 
                     if (item.FileSelectionName.ToLower().Equals("pdf"))
                     {
-                        <div class="row">
-                            <a href="@item.FileURL">@item.DisplayFileName</a>
+                        <div class="row" style="margin-top:40px;">
+                            <label>FileName: </label> <a target="_blank" href="@item.FileURL"> @item.DisplayFileName</a>
                         </div>
                     }
                     else if (item.FileSelectionName.ToLower().Equals("video"))
                     {
-                        <div class="row">
-                            <video width="320" height="240" controls>
+                        <div class="row" style="margin-top:40px;">
+                            <video width="320" controls>
                                 <source src="@item.FileURL" type="video/mp4">
                                 <source src="@item.FileURL" type="video/ogg">
                                 Your browser does not support the video tag.
                             </video>
-
-                            <a target="_blank" href="@item.FileURL">@item.DisplayFileName</a>
+                            <label>(To save video: Right click on the video and select Save)</label>
+                            <br />
+                            <label>FileName: </label><a target="_blank" href="@item.FileURL"> @item.DisplayFileName</a>
                         </div>
 
                     }

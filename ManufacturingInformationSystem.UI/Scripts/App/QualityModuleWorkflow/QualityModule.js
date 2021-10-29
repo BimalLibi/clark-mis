@@ -632,10 +632,10 @@
                             $(event.target).css("font-size", "");
                         },
                     });
-                    
+
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
-                   
+
                 },
                 onInputChange: function (inputValue) {
                     this.enteredvalue = inputValue;
@@ -1136,7 +1136,7 @@
 
         // Displays Issues List
         Vue.component('issues', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
+            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses','onAdjustmentRootCauseSelect'],
             template: `
 <!--
 <transition name="issueitem">
@@ -1239,6 +1239,7 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
+                            <button type="button" class="btnKeyboardCancel" v-on:click="onAdjustmentRootCauseSelect">Print Issues </button>
                         </div>
                     </div>
 
@@ -1383,10 +1384,10 @@
                             $(event.target).css("font-size", "");
                         }
                     });
-                 
+
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
-                    
+
                 },
                 onInputChange: function (enteredvalue) {
                     this.enteredvalue = enteredvalue;
@@ -1824,6 +1825,9 @@
                 onAdjustmentRootCauseSelect: function (event) {
                     this.selectedcauseid = event.target.value;
                 },
+                OnPrintIssuePDF: function (event) {
+                    alert('');                    
+                },
                 close: function (event) {
                     this.selectedcauseid = '';
                     this.$emit('close', false);
@@ -1876,11 +1880,11 @@
                             this$.comment = e.target.value;
                             $(event.target).css("font-size", "");
                         }
-                    }); 
-                    
+                    });
+
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
-                   
+
                 },
                 savecomment: function () {
                     // Need to call MarkIssuseAsNotFixed Endpoint
@@ -2397,7 +2401,7 @@
 
     var keyboardScreeLayout_Comment = function (targetedElement) {
 
-       
+
         $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
         $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
         //$('div.ui-keyboard-preview-wrapper input[type="text"]').css("background-color", "black");
@@ -2883,9 +2887,9 @@
                         //    console.log('onchange',searchkeyWord);
                         //}
 
-                    });                   
+                    });
 
-                    
+
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
 
@@ -2915,7 +2919,7 @@
                     });
 
                     $('#btnResetSearch').off('click').on("click", function (e) {
-                        e.preventDefault();                       
+                        e.preventDefault();
                         $('#search-question-textbox').val('').trigger('change');
                     });
 
