@@ -1136,7 +1136,7 @@
 
         // Displays Issues List
         Vue.component('issues', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses','onAdjustmentRootCauseSelect'],
+            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
 <!--
 <transition name="issueitem">
@@ -1235,11 +1235,15 @@
                                         :disabled="isverfiedcheckboxdisabled" 
                                         :value="isverified"
                                         :checked="isverified"
-                                        v-on:change="verify">
+                                        v-on:change="verify">   
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
-                            <button type="button" class="btnKeyboardCancel" v-on:click="onAdjustmentRootCauseSelect">Print Issues </button>
+
+                            <span v-if="showPrintIssue">
+                                <button v-on:click="OnPrintIssuePDF" type="button" class="btnKeyboardCancel" >Print Issues </button>
+                            </span>
+                            
                         </div>
                     </div>
 
@@ -1283,7 +1287,8 @@
                     loadcameramodal: false,
                     showImage: false,
                     iscommentrequired: false,
-                    ispicklistrequired: false
+                    ispicklistrequired: false,
+                    showPrintIssue: true,
                 };
             },
             computed: {
@@ -1623,7 +1628,32 @@
                             console.log('Always method called');
                         });
                     }
-                }
+                },
+                OnPrintIssuePDF: function () {
+                    var projectNumber = fnGetProjectNumber();
+
+                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber })
+                        .done(function (response) {
+                            //window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')
+                            //window.open("data:application/pdf;base64, " + response, '_blank', 'scrollbars=1,height=600,width:800');
+
+                            var base64 = response
+                            const blob = base64ToBlob(base64, 'application/pdf');
+                            const url = URL.createObjectURL(blob);
+
+                            window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+
+                            //pdfWindow.document.write("<iframe width='100%' height='100%' src='" + url + "'></iframe>");
+
+
+                        })
+                        .fail(function (error) {
+                            alert('err');
+                            console.log(error);
+                        });
+
+                },
+
             },
             watch: {
                 question: function (newValue, oldValue) {
@@ -1824,9 +1854,6 @@
                 },
                 onAdjustmentRootCauseSelect: function (event) {
                     this.selectedcauseid = event.target.value;
-                },
-                OnPrintIssuePDF: function (event) {
-                    alert('');                    
                 },
                 close: function (event) {
                     this.selectedcauseid = '';
@@ -2924,6 +2951,8 @@
                     });
 
                 },
+
+
             },
             created: function () {
                 var user = app.engineerProjectSheet.getLoggedInUser();
@@ -2948,6 +2977,16 @@
             }
         });
     };
+
+    var base64ToBlob = function (base64, type = "application/octet-stream") {
+        const binStr = atob(base64);
+        const len = binStr.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+            arr[i] = binStr.charCodeAt(i);
+        }
+        return new Blob([arr], { type: type });
+    }
 
 
     var onDocumentReady = function () {

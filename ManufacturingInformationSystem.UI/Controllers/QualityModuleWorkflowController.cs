@@ -957,18 +957,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //    return result;
         //}
 
-        public ActionResult GetIssueRemainingPDFForPrint(Guid projectSheetId)
+        public ActionResult GetIssueRemainingPDFForPrint(string projectNumber)
         {
-            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectSheetId);
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectNumber);
             return View(result);
         }
 
         [HttpGet]
        // [UserIdAuthorize(Module = "")]
-        public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
+        public string GetIssueRemainingPDF(string projectNumber)
         {
-            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectSheetId);
-            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId })
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectNumber);
+            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber })
             {
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
@@ -981,7 +981,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             };
 
-            return pdfResult;
+            byte[] applicationPDFData = pdfResult.BuildPdf(ControllerContext);
+            string base64EncodedPDF = System.Convert.ToBase64String(applicationPDFData);
+
+
+            return base64EncodedPDF;
         }
     }
 }

@@ -1315,6 +1315,45 @@ namespace Service.Pattern.Service
 
         }
 
+        public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(string projectNumber)
+        {
+            var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue).ProjectSheetQualityModule;
+
+            var projectSheetQualityModuleDetails = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue)
+                .ToList()
+                .Select(x => new QualityIssueRemaningDTO
+                {
+                    QualityModuleDetailId = x.Id,
+                    Questions = x.TruckFamilyQualityModuleQuestion.Question,
+                    RepairedBy = x.QualityRepairPerson?.FirstName,
+                    QAInspector = x.QualityInspector?.FirstName,
+                    Comment = x?.Comment,
+
+                    IssueImages = _qaIssueImagesRepository.GetAllQueryable()
+                    .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
+                    .Select(y => y.ImageUrl).ToList(),
+
+                    //QAIssueImages = x.QAIssueImages.ToList()
+                }).ToList();
+
+
+
+
+
+            var result = new QualityModuleWorkflowIssueRemaningPrintDTO
+            {
+                ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
+                SerialNumber = projectSheetQualityModule.ProjectSheet.SerialNumber,
+                PrintedDate = DateTime.Now,
+                NumberOfIssueRemaing = projectSheetQualityModuleDetails.Count,
+                NumberOfSkippedQuestion = 1,
+                QualityIssueRemaningList = projectSheetQualityModuleDetails,
+            };
+
+            return result;
+
+        }
+
         #endregion
 
         #region PrivateMethods
