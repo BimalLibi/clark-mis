@@ -1318,6 +1318,9 @@ namespace Service.Pattern.Service
         public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(string projectNumber)
         {
             var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue).ProjectSheetQualityModule;
+           
+            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(y => y.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && y.QualityInspectorId.Equals(null)).Count();
+
 
             var projectSheetQualityModuleDetails = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue)
                 .ToList()
@@ -1346,7 +1349,7 @@ namespace Service.Pattern.Service
                 SerialNumber = projectSheetQualityModule.ProjectSheet.SerialNumber,
                 PrintedDate = DateTime.Now,
                 NumberOfIssueRemaing = projectSheetQualityModuleDetails.Count,
-                NumberOfSkippedQuestion = 1,
+                NumberOfSkippedQuestion = skippedQuestions,
                 QualityIssueRemaningList = projectSheetQualityModuleDetails,
             };
 
