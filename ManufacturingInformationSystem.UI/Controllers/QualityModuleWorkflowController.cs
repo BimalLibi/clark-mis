@@ -26,22 +26,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQualityModuleWorkflowService _qualityModuleWorkflowService;
         private readonly IQualityModuleService _qualityModuleService;
         private readonly IProjectSheetService _projectSheetService;
-        private readonly IStoredProcedureRepository _storedProcedureRepository;
+        private readonly ITruckFamilyQuestionManagementFileRepository _truckFamilyQuestionManagementFileRepository;
+
 
         public QualityModuleWorkflowController(
                 IQualityModuleWorkflowService qualityModuleWorkflowService,
                 IQualityModuleService qualityModuleService,
                 IProjectSheetService projectSheetService,
                 IAuthenticationHelper authenticationHelper,
-                IFileService fileService
-, IStoredProcedureRepository storedProcedureRepository)
+                IFileService fileService, ITruckFamilyQuestionManagementFileRepository truckFamilyQuestionManagementFileRepository)
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
             this._qualityModuleService = qualityModuleService;
             this._projectSheetService = projectSheetService;
             this._authenticationHelper = authenticationHelper;
             this._fileService = fileService;
-            _storedProcedureRepository = storedProcedureRepository;
+            _truckFamilyQuestionManagementFileRepository = truckFamilyQuestionManagementFileRepository;
         }
         #endregion
 
@@ -66,7 +66,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }, JsonRequestBehavior.AllowGet);
                 }
                 else
-                {
+                {                    
                     return Json(new
                     {
                         success = true,
@@ -946,29 +946,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-        }
+        }       
 
-
-        //[HttpGet]
-        ////[CustomAuthorize(Module = "")]
-        //public ActionResult GetIssueRemainingPDF(Guid projectSheetId)
-        //{
-        //    var result = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectSheetId });
-        //    return result;
-        //}
-
-        public ActionResult GetIssueRemainingPDFForPrint(string projectNumber)
+        public ActionResult GetIssueRemainingPDFForPrint(string projectNumber,Guid qualityModuleId)
         {
-            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectNumber);
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
             return View(result);
         }
 
-        [HttpGet]
+        [HttpGet]   
        // [UserIdAuthorize(Module = "")]
-        public string GetIssueRemainingPDF(string projectNumber)
+        public string GetIssueRemainingPDF(string projectNumber,Guid qualityModuleId)
         {
-            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModal(projectNumber);
-            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber })
+            // c.QualityModuleId == qualityModuleId
+
+            var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
+            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber , qualityModuleId })
             {
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
@@ -986,6 +979,35 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
             return base64EncodedPDF;
+        }
+
+        [HttpGet]
+        public JsonResult GetQuestionFilesPDF(Guid questionId)
+        {
+          
+            try
+            {
+                // Check if Question can be marked as not approved      
+                var result = _truckFamilyQuestionManagementFileRepository;
+               
+                return Json(new
+                {
+                    success = true,
+                    message = "Quality Module Marked as Unapproved Successfully",
+                    data = ""
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }

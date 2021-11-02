@@ -51,6 +51,11 @@
     #divKeyboardAcceptCancel {
         padding: 5px 5px 5px 5px;
     }
+
+    div#questionFiles-overlay {
+        padding: 40px;
+        z-index: 999;
+    }
 </style>
 <div class="table-detail">
     <div id="quality-module-app">
@@ -257,3 +262,22 @@
 <script src="~/assets/plugins/toastr/toastr.min.js"></script>
 <script src="~/Scripts/App/QualityModuleWorkflow/QualityModule.js"></script>
 @*<script src="~/Scripts/vue-slimscroll.js"></script>*@
+
+@* Pin Overlay For Adding Comment  *@
+<div id="questionFiles-overlay" class="overlay overlay-scale">
+    <div class="main-wrapper">
+        <div class="clearfix hero-section detail-page">
+            <input type="button" id="btnCloseQuestionFile" value="Back" class="back-button" />
+            <input type="hidden" id="questionId" value="" />
+            <div class="wrapper" style="text-align: left; color:white;">
+
+                <div class="content-box">
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

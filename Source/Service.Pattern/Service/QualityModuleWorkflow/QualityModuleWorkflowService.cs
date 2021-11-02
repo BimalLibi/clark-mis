@@ -129,7 +129,19 @@ namespace Service.Pattern.Service
                                     VerifiedByName = c.VerifiedBy != null ? c.VerifiedBy.UserName : "",
                                     VerifiedDateTime = c.VerifiedDateTime,
                                     QuestionType = c.TruckFamilyQualityModuleQuestion.QuestionType.Name,
-                                    QuestionTypeId = c.TruckFamilyQualityModuleQuestion.QuestionTypeId
+                                    QuestionTypeId = c.TruckFamilyQualityModuleQuestion.QuestionTypeId,
+                                    InspectionProcess = c.TruckFamilyQualityModuleQuestion.InspectionProcess,
+                                    QuestionFiles = c.TruckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionFiles.Where(f => f.IsActive).Select(f => new QuestionFilesViewDTO
+                                    {
+                                        Id = f.Id,
+                                        FileURL = f.FileURL,
+                                        FileSelectionName = f.FileSelectionName,
+                                        DisplayFileName = f.DisplayFileName,
+                                        QualityModuleQuestionId = f.TruckFamilyQualityModuleQuestionId,
+                                        IsActive = f.IsActive,
+                                        
+
+                                    }).ToList(),
                                 });
 
         }
@@ -226,7 +238,9 @@ namespace Service.Pattern.Service
                     FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
+
                 PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
+
                 this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
                 projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
 
@@ -1291,15 +1305,15 @@ namespace Service.Pattern.Service
                     Comment = x?.Comment,
 
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
-                    .Where(y=>y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
-                    .Select(y=>y.ImageUrl).ToList(),
+                    .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
+                    .Select(y => y.ImageUrl).ToList(),
 
                     //QAIssueImages = x.QAIssueImages.ToList()
                 }).ToList();
 
 
 
-          
+
 
             var result = new QualityModuleWorkflowIssueRemaningPrintDTO
             {
@@ -1315,11 +1329,13 @@ namespace Service.Pattern.Service
 
         }
 
-        public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(string projectNumber)
+        public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber, Guid qualityModuleId)
         {
-            var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue).ProjectSheetQualityModule;
-           
-            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(y => y.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && y.QualityInspectorId.Equals(null)).Count();
+            var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber)
+            //&& x.ProjectSheetQualityModuleId.Equals(qualityModuleId)
+            ).ProjectSheetQualityModule;
+
+            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.QualityInspectorId.Equals(null)).Count();
 
 
             var projectSheetQualityModuleDetails = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue)

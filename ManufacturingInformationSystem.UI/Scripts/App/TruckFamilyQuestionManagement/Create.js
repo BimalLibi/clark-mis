@@ -1509,6 +1509,12 @@ window.app.QuestionCreate = (function ($) {
                 });
             },
             error: function (jqXHR, textStatus, errorThrown) {
+                alert('err');
+                console.log(jqXHR, textStatus, errorThrown);
+                var message = "Error occurred. Query cannot be processed.";
+                //notification(message, error);
+                errorBox(message);
+                return false;
 
             }
         });

@@ -447,6 +447,10 @@
                                 v-on:click.prevent="resetquestion">
                             Reset
                         </button>
+
+                        <button v-if="question.QuestionFiles.length>0" v-on:click="showQuestionFilesBox(question.QuestionFiles)" type="button" class="btnKeyboardCancel pull-left"><i class="fa fa-file"></i> Files</button>
+                            
+
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
                                 v-on:click="nextQuestion">
@@ -455,6 +459,8 @@
                     </div>
                     <div v-if="index < maxindex">
                         <label>{{question.Question}}</label>
+                        <label style="font-size:14px;font-weight: 400;">{{question.InspectionProcess}}</label>
+                        </br>
 
                         <quality-module-question-type :areinputsandbuttondisabled="areinputsandbuttondisabled"
                                                       :isanswered="isanswered"
@@ -537,7 +543,7 @@
                     comment: this.question.Comment,
                     picklistids: this.getselectedpicklists(),
                     iscommentrequired: false,
-                    ispicklistrequired: false
+                    ispicklistrequired: false,
                 };
             },
             watch: {
@@ -611,7 +617,8 @@
                 },
                 isqualityapprovedprevbtnclassspresent: function () {
                     return this.index < this.maxindex && this.isqualityinspectionapproved;
-                }
+                },
+
             },
             methods: {
                 getselectedpicklists: function () {
@@ -748,7 +755,62 @@
                     if (this.index < this.maxindex) {
                         this.$emit('onchangequestion', this.index + 1);
                     }
-                }
+                },
+                showQuestionFilesBox: function (filesArr) {
+                    debugger;
+                    console.log(filesArr);
+
+                    $('#questionFiles-overlay').addClass('open');
+                    $('#btnCloseQuestionFile').off('click').on('click', function () {
+                        $('#questionFiles-overlay').removeClass('open');
+
+                    });
+
+
+                    var pdfHTML = `<div class="row"> <label>PDF</label><div class="row"><span>No PDF Found.</span></div></div>`;
+                    var videoHTML = `<div class="row"> <label>Video</label><div class="row"><span>No Video Found.</span></div></div>`;
+
+                    if (Array.isArray(filesArr)) {
+
+                        for (var i = 0; i < filesArr.length; i++) {
+                            // render pdf accordingly 
+                            if (filesArr[i].FileSelectionName == 'pdf') {
+                                pdfHTML = '';
+
+                                pdfHTML += '<div class="row"> <label>PDF</label><div class="row">';                                
+                                // pdfHTML += '<label>FileName: </label> <a href="#" onclick="alert(\'hi\');" >';
+                                pdfHTML += '<label>FileName: </label> <a style="color:white;" href="#" data-url="' + filesArr[i].FileURL + '" class="viewQuestionPDFFile" >';
+                                pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true"></i>' + filesArr[i].DisplayFileName + '</a>';
+                                pdfHTML += '</div></div>';
+                            }
+
+                            if (filesArr[i].FileSelectionName == 'video') {
+                                videoHTML = '';
+                                videoHTML += '<div class="row"> <label>Video</label> <div class="row">';
+                                videoHTML += '<video  controls="">';
+                                videoHTML += '<source src="' + filesArr[i].FileURL + '" type = "video/mp4" > '
+                                    + '<source src="' + filesArr[i].FileURL + '" type="video/ogg">Your browser does not support the video tag.</video>';
+                                videoHTML += '</div></div>';
+                            }                            
+                        }
+                    }
+
+
+                    $('div#questionFiles-overlay .content-box').html(pdfHTML + videoHTML);
+
+                    $(".viewQuestionPDFFile").off('click').on('click', function (e) {
+
+                        var fileURL = $(this).attr('data-url');
+                        window.open(fileURL, "_blank", 'scrollbars=1,height=600,width:800');
+
+                    })
+
+
+
+
+
+                },
+
             }
         });
 
@@ -773,10 +835,10 @@
                             :qualitycheckresultoptions="qualitycheckresultoptions"
                             v-on:onPassFailChange="onPassFailChange">
                         </pass-fail-question-type>
-                    </div>
+                    </div >
 
-                    <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" :key="question.QuestionType"> 
-                        <pass-fail-question-type-with-input 
+        <div v-if="question.QuestionType === 'Pass / Fail with Input Box'" : key="question.QuestionType">
+            <pass-fail-question-type-with-input 
                             :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :qualitycheckresultid="qualitycheckresultid"
                             :qualitycheckresultoptions="qualitycheckresultoptions"
@@ -784,11 +846,11 @@
                             v-on:onPassFailChange="onPassFailChange"
                             v-on:onInputChange="onInputChange">
                         </pass-fail-question-type-with-input> 
-                    </div>
+                    </div >
 
-                    <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" :key="question.QuestionType">
-                        <pass-fail-pick-multiple 
-                            class="pass-fail-pick-multiple"
+        <div v-if="question.QuestionType === 'Pass / Fail - Pick Multiple'" : key="question.QuestionType">
+            <pass-fail-pick-multiple
+                class="pass-fail-pick-multiple"
                             :areinputsandbuttondisabled="areinputsandbuttondisabled"
                             :isanswered="isanswered"
                             :qualitycheckresultid="qualitycheckresultid"
@@ -799,10 +861,10 @@
                             v-on:onPassFailChange="onPassFailChange"
                             v-on:onPicklistSelect="onPicklistSelect">
                         </pass-fail-pick-multiple>
-                    </div>
+                    </div >
                     
-                </div>
-            `,
+                </div >
+        `,
             data: function () {
                 return {
                     inputvalue: this.getInputValue()
@@ -862,7 +924,7 @@
                     var maxInteger = 8,
                         maxFractional = 4,
 
-                        regex = new RegExp(`([+-]?\\d{${maxInteger}}(?:\\.\\d{0,${maxFractional}})?)`);
+                        regex = new RegExp(`([+-] ?\\d{ ${maxInteger}}(?: \\.\\d{ 0, ${maxFractional}}) ?)`);
                     $(event.target).keyboard({
                         layout: 'custom',
                         customLayout: {
@@ -909,39 +971,39 @@
         Vue.component('pass-fail-pick-multiple', {
             props: ['areinputsandbuttondisabled', 'isanswered', 'qualitycheckresultid', 'picklisttypeid', 'selectedpicklists', 'qualitycheckresultoptions', 'picklistoptions'],
             template: `
-                <div>
-                   <div class="pass-fail-question">
-                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+    < div >
+    <div class="pass-fail-question">
+        <div v-for="item in qualitycheckresultoptions" :key="item.Id">
                         <button 
                             :value="item.Id"
                             :class="{
-                                'btn': true,
+            'btn': true,
                                 'btn-green': (item.Name === 'Passed'),
                                 'btn-red': (item.Name === 'Failed'),
                                 'selected': (qualitycheckresultid === item.Id)
                             }"
-                            :disabled="areinputsandbuttondisabled" 
+                            :disabled="areinputsandbuttondisabled"
                             v-on:click.prevent="onPassFailChange">
                                 <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
-                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
-                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+        <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+        {{ (item.Name === "Passed") ? 'Pass' : 'Fail'}}
                         </button>
-                    </div>
-                   </div>
+                    </div >
+                   </div >
 
-                    <div v-if="showpicklist || isfailedanswer" class="pick-wrap">
-                        <h3>Picklists</h3>
-                        <button v-for="item in picklists" class="btn" 
-                            :key="item.Id" 
+    <div v-if="showpicklist || isfailedanswer" class="pick-wrap">
+        <h3>Picklists</h3>
+        <button v-for="item in picklists" class="btn" 
+                            :key="item.Id"
                             :value="item.Id"
                             :class="selected(item.Id)"
                             :disabled="areinputsandbuttondisabled"
                             v-on:click="onPicklistSelect">
                             {{ item.Name }}
                         </button>
-                    </div>
-                </div>
-            `,
+                    </div >
+                </div >
+    `,
             data: function () {
                 return {
                     showpicklist: false,
@@ -998,25 +1060,25 @@
         Vue.component('pass-fail-question-type', {
             props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions'],
             template: `
-                <div>
-                    <div v-for="item in qualitycheckresultoptions" :key="item.Id">
-                        <button 
+    < div >
+    <div v-for="item in qualitycheckresultoptions" : key="item.Id">
+        <button 
                             :value="item.Id"
                             :class="{
-                                'btn': true,
+            'btn': true,
                                 'btn-green': (item.Name === 'Passed'),
                                 'btn-red': (item.Name === 'Failed'),
                                 'selected': (qualitycheckresultid === item.Id)
                             }"
-                            :disabled="areinputsandbuttondisabled" 
+                            :disabled="areinputsandbuttondisabled"
                             v-on:click.prevent="onPassFailChange">
                                 <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
-                                <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
-                                {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+        <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+        {{ (item.Name === "Passed") ? 'Pass' : 'Fail'}}
                         </button>
-                    </div>
-                </div>
-            `,
+                    </div >
+                </div >
+    `,
             methods: {
                 onPassFailChange: function (event) {
                     this.qualitycheckresultid = event.currentTarget.value;
@@ -1028,32 +1090,32 @@
         Vue.component('pass-fail-question-type-with-input', {
             props: ['areinputsandbuttondisabled', 'qualitycheckresultid', 'qualitycheckresultoptions', 'question'],
             template: `
-                <div>
-                    <div class="pass-fail-question">
-                        <div v-for="item in qualitycheckresultoptions" :key="item.Id">
+    < div >
+    <div class="pass-fail-question">
+        <div v-for="item in qualitycheckresultoptions" :key="item.Id">
                             <button 
                                 :value="item.Id"
                                 :class="{
-                                    'btn': true,
+            'btn': true,
                                     'btn-green': (item.Name === 'Passed'),
                                     'btn-red': (item.Name === 'Failed'),
                                     'selected': (qualitycheckresultid === item.Id)
                                 }"
-                                :disabled="areinputsandbuttondisabled" 
+                                :disabled="areinputsandbuttondisabled"
                                 v-on:click.prevent="onPassFailChange">
                                     <span v-if="item.Name === 'Passed'"> <img src="/Content/img/dashboard-icons/ico-tick.png" /> </span>
-                                    <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
-                                    {{ (item.Name === "Passed") ? 'Pass' : 'Fail' }}
+        <span v-else> <img src="/Content/img/dashboard-icons/ico-cancel.png" /> </span>
+        {{ (item.Name === "Passed") ? 'Pass' : 'Fail'}}
                             </button>
-                        </div>
-                    </div>
-                    <input type="number" class="form-control" readonly
-                            id="enteredvalue"
-                            :disabled="areinputsandbuttondisabled" 
-                            v-model="inputvalue"
-                            v-on:focus.prevent="onFocus" /> 
-                </div>
-            `,
+                        </div >
+                    </div >
+    <input type="number" class="form-control" readonly
+        id="enteredvalue"
+                            : disabled="areinputsandbuttondisabled"
+        v-model="inputvalue"
+        v-on:focus.prevent="onFocus" /> 
+                </div >
+    `,
             data: function () {
                 return {
                     inputvalue: this.getInputValue()
@@ -1082,7 +1144,7 @@
                     var maxInteger = 8,
                         maxFractional = 4,
 
-                        regex = new RegExp(`([+-]?\\d{${maxInteger}}(?:\\.\\d{0,${maxFractional}})?)`);
+                        regex = new RegExp(`([+-] ?\\d{ ${maxInteger}}(?: \\.\\d{ 0, ${maxFractional}}) ?)`);
                     $(event.target).keyboard({
                         layout: 'custom',
                         customLayout: {
@@ -1138,10 +1200,15 @@
         Vue.component('issues', {
             props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
-<!--
-<transition name="issueitem">
--->
+    < !--
+< transition name = "issueitem" >
+    -->
                 <div>
+                    <div v-if="isPrintIssuesValid" class="question-title-wrap">
+                        <span >
+                            <button v-on:click="OnPrintIssuePDF" type="button" class="btnKeyboardCancel pull-left " >Print Issues </button>
+                        </span>
+                    </div>
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
 
@@ -1173,8 +1240,8 @@
                                     :disabled='!isuservalidqualityinspector'
                                     v-on:click="startimageupload">
                                        <i :class="['fa', 'fa-camera']"></i>
-                                </button>
-                            </div>
+                                </button >
+                            </div >
 
                             <issue-images 
                                 :question="question">
@@ -1198,7 +1265,7 @@
                                     {{ question.QualityRepairPersonName }}
                                 </div>
                             </div>
-                        </div>
+                        </div >
 
                         <div class="content-right">
                             <div class="status flex-grid">
@@ -1240,12 +1307,10 @@
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
 
-                            <span v-if="showPrintIssue">
-                                <button v-on:click="OnPrintIssuePDF" type="button" class="btnKeyboardCancel" >Print Issues </button>
-                            </span>
                             
-                        </div>
-                    </div>
+                            
+                        </div >
+                    </div >
 
                     <adjustment-root-cause-modal
                         :show="showadjustmentrootcausemodal"
@@ -1270,11 +1335,11 @@
                         v-on:change="onfilechange"
                         v-on:close="onmodalclose">
                     </upload-options-modal>
-                </div>
-<!--
-</transition>
--->
-            `,
+                </div >
+< !--
+</transition >
+    -->
+    `,
             data: function () {
                 return {
                     projectsheetqualitymoduledetailid: this.question.Id,
@@ -1288,7 +1353,7 @@
                     showImage: false,
                     iscommentrequired: false,
                     ispicklistrequired: false,
-                    showPrintIssue: true,
+                    showPrintIssue: false,
                 };
             },
             computed: {
@@ -1366,7 +1431,12 @@
                 },
                 iscommentdisabled: function () {
                     return !this.isuservalidqualityinspector && !this.isqarepairuser && !this.isuserqaadmin;
+                },
+
+                isPrintIssuesValid: function () {
+                    return vm.unresolvedissuescount > 0;
                 }
+
             },
             methods: {
                 getInspectionDate: function (str) {
@@ -1631,8 +1701,9 @@
                 },
                 OnPrintIssuePDF: function () {
                     var projectNumber = fnGetProjectNumber();
+                    var qualityModuleId = fnGetQualityModuleId();
 
-                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber })
+                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
                         .done(function (response) {
                             //window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')
                             //window.open("data:application/pdf;base64, " + response, '_blank', 'scrollbars=1,height=600,width:800');
@@ -1668,7 +1739,7 @@
         Vue.component('issue-type', {
             props: ['ininputdisabled', 'question'],
             template: `
-                     <div :class="['question-title-wrap']">
+    < div : class="['question-title-wrap']" >
                         <div v-if="hasinput" :key="question.QuestionType" :class="['flex-badge']">
                             <div>
                                 <p>Old Value</p><span class="badge old-value">{{ question.FailedValue }}</span>
@@ -1702,9 +1773,9 @@
                                     <h4>No Picklist Selected</h4>
                                 </p>
                             </div>
-                        </div>
-                    </div>
-                `,
+                        </div >
+                    </div >
+    `,
             data: function () {
                 return {
                     enteredvalue: this.question.InputValue || ''
@@ -1738,7 +1809,7 @@
                     var maxInteger = 8,
                         maxFractional = 4,
 
-                        regex = new RegExp(`([+-]?\\d{${maxInteger}}(?:\\.\\d{0,${maxFractional}})?)`);
+                        regex = new RegExp(`([+-] ?\\d{ ${maxInteger}}(?: \\.\\d{ 0, ${maxFractional}}) ?)`);
                     $(event.target).keyboard({
                         layout: 'custom',
                         customLayout: {
@@ -1792,36 +1863,36 @@
         Vue.component('adjustment-root-cause-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid', 'comment', 'adjustmentrootcauses'],
             template: `
-                <transition name="modal">
-                    <div class="modal-mask" v-show="show">
-                        <div class="modal-container content-modal">
-                            <div class="issue-modal-header">
-                                <h3 class="text-center label-border form-label"">Adjustment Root Cause</h3>
-                            </div>
-                            <div class="issue-modal-body">
-                                <div class="pick-wrap">
-                                    <button v-for="item in adjustmentrootcauses" class="btn" 
-                                        :key="item.Id" 
+    < transition name = "modal" >
+        <div class="modal-mask" v-show="show">
+            <div class="modal-container content-modal">
+                <div class="issue-modal-header">
+                    <h3 class="text-center label-border form-label"">Adjustment Root Cause</h3>
+                </div>
+                <div class="issue-modal-body">
+                    <div class="pick-wrap">
+                        <button v-for="item in adjustmentrootcauses" class="btn" 
+                                        :key="item.Id"
                                         :value="item.Id"
                                         :class="{'selected': (item.Id === selectedcauseid)}"
                                         v-on:click="onAdjustmentRootCauseSelect">
-        
+
                                         {{ item.Name }}
                                     </button>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button class="modal-default-button adjustment-btn-confirm" v-on:click="fixIssue()">
-                                    OK
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-default-button adjustment-btn-confirm" v-on:click="fixIssue()">
+                    OK
                                 </button>
-                                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
-                                    Cancel
+                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
+                    Cancel
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-                </transition>
-            `,
+            </div>
+        </div>
+                    </div >
+                </transition >
+    `,
             data: function () {
                 return {
                     selectedcauseid: ''
@@ -1866,34 +1937,34 @@
         Vue.component('mark-issue-as-not-fixed-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
             template: `
-                <transition name="modal">
-                    <div class="modal-mask" v-show="show">
-                        <div class="modal-container content-modal">
-                            <div class="issue-modal-header">
-                                <h3 class="text-center label-border form-label"">Comment</h3>
-                            </div>
-                            <div class="issue-modal-body">
-                               
-                             <textarea class="form-control" placeholder="Comment"
-                                
-                                id="issue-comment"
+    < transition name = "modal" >
+        <div class="modal-mask" v-show="show">
+            <div class="modal-container content-modal">
+                <div class="issue-modal-header">
+                    <h3 class="text-center label-border form-label"">Comment</h3>
+                </div>
+                <div class="issue-modal-body">
+
+                    <textarea class="form-control" placeholder="Comment"
+
+                        id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
                             </textarea>
 
-                            </div>
-                            <div class="modal-footer">
-                                <button class="modal-default-button adjustment-btn-confirm" v-on:click="savecomment()">
-                                    OK
+            </div>
+            <div class="modal-footer">
+                <button class="modal-default-button adjustment-btn-confirm" v-on:click="savecomment()">
+                    OK
                                 </button>
-                                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
-                                    Cancel
+                <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
+                    Cancel
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-                </transition>
-            `,
+            </div>
+        </div>
+                    </div >
+                </transition >
+    `,
             data: function () {
                 return {
                     comment: ''
@@ -1951,7 +2022,7 @@
         Vue.component('upload-options-modal', {
             props: ['show', 'isuserloggedin', 'projectsheetqualitymoduledetailid'],
             template: `
-                <transition name="modal">
+    < transition name = "modal" >
                     <div class="modal-mask" v-show="show">
                         <div class="modal-container content-modal" :class="cameramode">
                             <div class="issue-modal-header">
@@ -1987,13 +2058,13 @@
                                 <button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="isimagecaptured = !isimagecaptured">Try Another</button>
                                 <button id="snap" :class="['btn-cancel']" v-if="showcamerawindow && isimagecaptured" v-on:click="save()">Save</button>
                                 <button class="modal-default-button adjustment-btn-cancel" v-on:click="close">
-                                    Cancel
+            Cancel
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-                </transition>
-            `,
+                            </div >
+                        </div >
+                    </div >
+                </transition >
+    `,
             data: function () {
                 return {
                     showcamerawindow: false,
@@ -2154,29 +2225,29 @@
         // Component to display list of issue images in Issues list
         Vue.component('issue-images', {
             template: `
-                <div>
-                    <div :class="['issue-images-list']" v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
-<!--
-                        <div 
-                            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
-                            v-on:click="onimageclick(i)"
+    < div >
+    <div : class="['issue-images-list']" v-if="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs.length">
+        <!--
+                        <div
+            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
+            v-on:click="onimageclick(i)"
                             :key="item.ImageUrl"
-                            :style="{ backgroundImage: 'url(' + item.ImageUrl + ')' }"
+                            :style="{backgroundImage: 'url(' + item.ImageUrl + ')' }"
                         >
 -->
-                        <div 
-                            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
-                            v-on:click="onimageclick(i)"
+                        <div
+            v-for="(item, i) in question.ProjectSheetQualityModuleQuestionIssueImagesDTOs"
+            v-on:click="onimageclick(i)"
                             :key="item.ImageUrl"
                         >
                             <img :src="item.ImageUrl"/>
                         </div>
-                    </div>
+                    </div >
 
-                    <issue-images-slideshow :images="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs" :index="index" v-on:close="index = null"></issue-images-slideshow>
+    <issue-images-slideshow : images="question.ProjectSheetQualityModuleQuestionIssueImagesDTOs" : index="index" v-on:close="index = null"></issue-images-slideshow>
                 
-                </div>
-            `,
+                </div >
+    `,
             props: ['question'],
             data: function () {
                 return {
@@ -2194,7 +2265,7 @@
         Vue.component('issue-images-slideshow', {
             props: ['index', 'images'],
             template: `
-                <transition name="modal">
+    < transition name = "modal" >
                     <div class="modal-mask" v-if="imgIndex !== null">
                         <div class="modal-container content-modal issue-img-modal">
                             <button class="issue-modal-close" @click="close">&times;</button>
@@ -2209,14 +2280,14 @@
                                     v-if="imgIndex === i">
                                     <img :src="item.ImageUrl" />
                                 </div>
-                            </div>
+                            </div >
 
-                            <button class="issue_image_next" v-if="isMultiple" @click.stop="onNext">&rsaquo;</button>
-                        </div>
+    <button class="issue_image_next" v-if="isMultiple" @click.stop="onNext" >& rsaquo;</button >
+                        </div >
 
-                    </div>
-                </transition>
-            `,
+                    </div >
+                </transition >
+    `,
             data: function () {
                 return {
                     imgIndex: this.index
@@ -2262,13 +2333,13 @@
         Vue.component('skipped-questions', {
             props: ['isuserloggedin', 'question', 'user'],
             template: `
-                <div class="question-title-wrap" 
-                        v-on:click.prevent="answer">
-                    <h4 class="question-title">
-                        {{ question.Question }}
-                    </h4>
-                </div>
-            `,
+    < div class="question-title-wrap"
+v - on: click.prevent = "answer" >
+    <h4 class="question-title">
+        {{ question.Question }}
+    </h4>
+                </div >
+    `,
             methods: {
                 answer: function (event) {
                     this.$emit('onskippedquestionselect', this.question);
@@ -2280,7 +2351,7 @@
         Vue.component('resolved-questions', {
             props: ['qualitymodulename', 'question'],
             template: `
-                <div>
+    < div >
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
                     </div>
@@ -2315,7 +2386,7 @@
                             </div>
 
                             
-                        </div>
+                        </div >
 
                         <div class="content-right">
                             <div class="status flex-grid">
@@ -2353,10 +2424,10 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            `,
+                        </div >
+                    </div >
+                </div >
+    `,
             data: function () {
                 return {
                     projectsheetqualitymoduledetailid: this.question.Id,
@@ -2409,13 +2480,13 @@
         Vue.component('search-questions', {
             props: ['isuserloggedin', 'question', 'user'],
             template: `
-                <div class="question-title-wrap" 
-                        v-on:click.prevent="answer">
-                    <h4 class="question-title">
-                        {{ question.Question }}
-                    </h4>
-                </div>
-            `,
+    < div class="question-title-wrap"
+v - on: click.prevent = "answer" >
+    <h4 class="question-title">
+        {{ question.Question }}
+    </h4>
+                </div >
+    `,
             methods: {
                 answer: function (event) {
                     this.$emit('onskippedquestionselect', this.question);
@@ -2455,7 +2526,7 @@
         dd += '<button style="display:none;" id="btn_offkeyboard_cancel" class="btnKeyboardCancel pull-right">Cancel</button>';
         dd += '</div>'
 
-        let switchHtml = `<div class="col-md-4" style="width: 15%; margin-left:1px;">` + dd + '</div>';
+        let switchHtml = `< div class="col-md-4" style = "width: 15%; margin-left:1px;" > ` + dd + '</div>';
 
 
         $('#new-keybord-commentLayout').append(switchHtml);
@@ -2986,6 +3057,14 @@
             arr[i] = binStr.charCodeAt(i);
         }
         return new Blob([arr], { type: type });
+    }
+
+    var OpenPDFForQuestion = function (e) {
+        debugger;
+        var fileURL = $(this).attr('data-url');
+
+        window.open(fileURL, "_blank", 'scrollbars=1,height=600,width:800');
+
     }
 
 
