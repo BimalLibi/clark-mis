@@ -53,25 +53,66 @@
     }
 
     div#questionFiles-overlay {
-        padding: 40px;
+        /* padding: 40px;*/
         z-index: 999;
     }
 
-    label.questionInspectionProcessView{
+    label.questionInspectionProcessView {
         font-size: 14px;
         font-weight: 400;
         text-align: left;
     }
+
     button.btnPrintIssue {
         padding: 8px 20px;
-        border: none;        
+        border: none;
         background-color: #95b75d;
-        border-color: #95b75d;       
+        border-color: #95b75d;
         color: white;
         border-radius: 4px;
         cursor: pointer;
     }
 
+    .modal-override {
+        background: unset;
+        padding: 0 !important;
+    }
+
+        .modal-override .hero-section {
+            display: block !important;
+        }
+
+        .modal-override .passcode-wrapper .content-box {
+            width: 100%;
+        }
+
+        .modal-override .passcode-wrapper{
+            margin-top: 50px;
+        }
+        .modal-override .content-box label {
+            font-size: 20px;
+        }
+
+        .modal-override .content-box .row {
+            width: 100%;
+        }
+
+        .modal-override .row:not(:last-child) {
+            margin-bottom: 25px;
+        }
+
+        .modal-override .viewQuestionPDFFile {
+            font-size: 25px;
+        }
+
+        .modal-override hr{
+            width:100%;
+        }
+
+    #search-question-textbox {
+        font-family: Helvetica, Arial, sans-serif;
+        resize: none;
+    }
 
 </style>
 <div class="table-detail">
@@ -165,9 +206,8 @@
                             <div v-if="failedquestions.length">
 
                                 <print-issues-display :isuserloggedin="isuserloggedin"
-                                        :isuserqaadmin="isuserqaadmin"
-                                        :user="user"
-                                        >
+                                                      :isuserqaadmin="isuserqaadmin"
+                                                      :user="user">
                                 </print-issues-display>
 
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
@@ -239,11 +279,11 @@
                         <div v-else-if="isSearchSection">
 
                             <div class="row" style="display:flex;">
-                                <input type="text" id="search-question-textbox"
+                                <textarea type="text" id="search-question-textbox"
                                        placeholder="Search Question"
                                        class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
                                        role="textbox" tabindex="-1" aria-haspopup="true"
-                                       v-on:focus="onFocusSearchQuestionKeyword">
+                                       v-on:focus="onFocusSearchQuestionKeyword"></textarea>
                                 <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
                             </div>
 
@@ -288,17 +328,19 @@
 @*<script src="~/Scripts/vue-slimscroll.js"></script>*@
 
 @* Pin Overlay For Adding Comment  *@
-<div id="questionFiles-overlay" class="overlay overlay-scale">
+<div id="questionFiles-overlay" class="overlay overlay-scale modal-override">
     <div class="main-wrapper">
         <div class="clearfix hero-section detail-page">
             <input type="button" id="btnCloseQuestionFile" value="Back" class="back-button" />
             <input type="hidden" id="questionId" value="" />
             <div class="wrapper" style="text-align: left; color:white;">
 
-                <div class="content-box">
+                <div class="passcode-wrapper">
+                    <div class="content-box">
 
+                    </div>
                 </div>
-
+               
             </div>
 
         </div>

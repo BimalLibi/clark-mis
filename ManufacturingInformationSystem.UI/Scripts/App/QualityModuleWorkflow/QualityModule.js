@@ -777,16 +777,16 @@
                             if (filesArr[i].FileSelectionName == 'pdf') {
                                 pdfHTML = '';
 
-                                pdfHTML += '<div class="row"> <label>PDF</label><div class="row">';
+                                pdfHTML += '<div class="row"> <label style="margin-bottom:15px;display:block;" >PDF</label><div class="row">';
                                 // pdfHTML += '<label>FileName: </label> <a href="#" onclick="alert(\'hi\');" >';
                                 pdfHTML += '<label>FileName: </label> <a style="color:white;" href="#" data-url="' + filesArr[i].FileURL + '" class="viewQuestionPDFFile" >';
-                                pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true"></i>' + filesArr[i].DisplayFileName + '</a>';
-                                pdfHTML += '</div></div>';
+                                pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true">     </i>' + filesArr[i].DisplayFileName + '</a>';
+                                pdfHTML += '</div></div> <hr/>';
                             }
 
                             if (filesArr[i].FileSelectionName == 'video') {
                                 videoHTML = '';
-                                videoHTML += '<div class="row"> <label>Video</label> <div class="row">';
+                                videoHTML += '<div class="row"> <label style="margin-bottom:15px;display:block;">Video</label> <div class="row">';
                                 videoHTML += '<video  controls="">';
                                 videoHTML += '<source src="' + filesArr[i].FileURL + '" type = "video/mp4" > '
                                     + '<source src="' + filesArr[i].FileURL + '" type="video/ogg">Your browser does not support the video tag.</video>';
