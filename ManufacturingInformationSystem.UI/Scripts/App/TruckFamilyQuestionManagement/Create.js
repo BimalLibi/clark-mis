@@ -883,7 +883,8 @@ window.app.QuestionCreate = (function ($) {
 
             if (questionIds.length && truckFamilyName) {
                 $.ajax({
-                    url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',
+                    /*url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',*/
+                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',                    
                     type: 'POST',
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
