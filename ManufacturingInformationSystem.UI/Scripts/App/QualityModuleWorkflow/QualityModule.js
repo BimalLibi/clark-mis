@@ -194,7 +194,7 @@
     };
 
     var fnUpdateVueProps = function (model) {
-
+        debugger;
         if (!model.data.QuestionTypeId) {
             // When model.data is an array of questions
             var projectInfo = {
@@ -233,17 +233,17 @@
         }
 
         fnGetQualityInspectionStatus();
-
+        fnGetQualityModuleQuestions_SearchSection();
     };
 
-    var renderSearchQuestions = function (list) {
-        let htmlList = '';
+    //var renderSearchQuestions = function (list) {
+    //    let htmlList = '';
 
-        for (var i = 0; i < list.length; i++) {
-            htmlList += `<option value="${list[i].Question}" />`;
-        }
-        $('#searchQuestionsDataList').html(htmlList);
-    }
+    //    for (var i = 0; i < list.length; i++) {
+    //        htmlList += `<option value="${list[i].Question}" />`;
+    //    }
+    //    $('#searchQuestionsDataList').html(htmlList);
+    //}
 
 
     var fnGetQualityModuleQuestions = function () {
@@ -757,8 +757,6 @@
                     }
                 },
                 showQuestionFilesBox: function (filesArr) {
-                    debugger;
-                    console.log(filesArr);
 
                     $('#questionFiles-overlay').addClass('open');
                     $('#btnCloseQuestionFile').off('click').on('click', function () {
@@ -777,7 +775,7 @@
                             if (filesArr[i].FileSelectionName == 'pdf') {
                                 pdfHTML = '';
 
-                                pdfHTML += '<div class="row"> <label>PDF</label><div class="row">';                                
+                                pdfHTML += '<div class="row"> <label>PDF</label><div class="row">';
                                 // pdfHTML += '<label>FileName: </label> <a href="#" onclick="alert(\'hi\');" >';
                                 pdfHTML += '<label>FileName: </label> <a style="color:white;" href="#" data-url="' + filesArr[i].FileURL + '" class="viewQuestionPDFFile" >';
                                 pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true"></i>' + filesArr[i].DisplayFileName + '</a>';
@@ -791,7 +789,7 @@
                                 videoHTML += '<source src="' + filesArr[i].FileURL + '" type = "video/mp4" > '
                                     + '<source src="' + filesArr[i].FileURL + '" type="video/ogg">Your browser does not support the video tag.</video>';
                                 videoHTML += '</div></div>';
-                            }                            
+                            }
                         }
                     }
 
@@ -2815,6 +2813,7 @@ v - on: click.prevent = "answer" >
                             if (res.success) {
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
+
                             } else {
                                 swal({
                                     type: 'error',
@@ -3057,14 +3056,6 @@ v - on: click.prevent = "answer" >
             arr[i] = binStr.charCodeAt(i);
         }
         return new Blob([arr], { type: type });
-    }
-
-    var OpenPDFForQuestion = function (e) {
-        debugger;
-        var fileURL = $(this).attr('data-url');
-
-        window.open(fileURL, "_blank", 'scrollbars=1,height=600,width:800');
-
     }
 
 

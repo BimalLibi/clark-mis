@@ -457,6 +457,7 @@ window.app.QuestionCreate = (function ($) {
             });
 
             $(document).on('click', '#warning-box .btn-Ok', function (e) {
+                debugger;
                 e.preventDefault();
                 $('#warning-box').removeClass('open');
                 var obj = $(this).data('param');
@@ -466,6 +467,9 @@ window.app.QuestionCreate = (function ($) {
                     fnDelete(params.id);
                 } else if (operation == "CHANGE-QUESTION-STATUS") {
                     fnChangeQuestionStatus(params);
+                }
+                else if (operation == "DELETE-QUESTION-FILE") {
+                    fnDeleteQuestionFile(params);
                 }
                 $(this).data('param', "");
                 $(this).data('operation', '');
@@ -635,7 +639,15 @@ window.app.QuestionCreate = (function ($) {
 
             $(document).on('click', '.btnGetQuestionFileView', fnSetQuestionFile);
 
-            $(document).on('click', '.btn-deletefile', fnDeleteQuestionFile);
+            $(document).on('click', '.btn-deletefile', function (e) {
+                e.preventDefault();
+
+                var fileId = $(this).attr("data-fileid")
+                var param = { questionFileId: fileId }
+
+                var message = '<p>Are you sure you want to delete this file?</p>';
+                warningBox(message, param, 'DELETE-QUESTION-FILE');
+            });
 
             $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
 
@@ -1449,38 +1461,42 @@ window.app.QuestionCreate = (function ($) {
 
     };
 
-    fnDeleteQuestionFile = function (e) {
+    fnDeleteQuestionFile = function (param) {
 
-        e.preventDefault();
-        var fileId = $(this).attr("data-fileid");
-        //var questionid = $(this).attr("data-questionid");
-        var questionId = $('#questionId').val();
+        //e.preventDefault();
+        //var fileId = $(this).attr("data-fileid");       
+        
 
-
-        var formData = { questionFileId: fileId }; //
+        // var param = { questionFileId: fileId }; //
+        $('#loadingDiv').show();
 
         $.ajax({
             url: "/TruckFamilyQuestionManagement/DeleteQuestionFile",
             type: "POST",
-            data: formData,
+            data: param,
             async: false,
             success: function (data, textStatus, jqXHR) {
-                
-                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
+
+                debugger;
+                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: $('#questionId').val() }, function (response) {
+                    debugger;
                     frmDialogQuestionFile.find('div.modal-body').html(response);
                     //frmDialogQuestionFile.modal({ backdrop: 'static' });
                     //frmDialogQuestionFile.find('.modal-title').html(question);
                 });
+
+                $('#loadingDiv').hide();
             },
             error: function (jqXHR, textStatus, errorThrown) {
 
+                $('#loadingDiv').hide();
             }
         });
 
     };
 
     fnChangeQuestionFile = function (e) {
-        
+
         e.preventDefault();
         var fileSelectionName = $(this).attr("data-fileselectionname");
         var questionId = $('#questionId').val();
@@ -1491,7 +1507,7 @@ window.app.QuestionCreate = (function ($) {
         form_data.append('questionId', questionId);
         form_data.append('fileSectionName', fileSelectionName);
 
-        console.log(file_data);
+        $('#loadingDiv').show();
 
         $.ajax({
             url: "/TruckFamilyQuestionManagement/UpdateQuestionFile",
@@ -1501,21 +1517,23 @@ window.app.QuestionCreate = (function ($) {
             processData: false,
             async: false,
             success: function (data, textStatus, jqXHR) {
-                
+
                 $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
                     frmDialogQuestionFile.find('div.modal-body').html(response);
                     //frmDialogQuestionFile.modal({ backdrop: 'static' });
                     //frmDialogQuestionFile.find('.modal-title').html(question);
                 });
+
+                $('#loadingDiv').hide();
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                alert('err');
+                
                 console.log(jqXHR, textStatus, errorThrown);
-                var message = "Error occurred. Query cannot be processed.";
+                //var message = "Error occurred. Query cannot be processed.";
                 //notification(message, error);
-                errorBox(message);
+                errorBox(errorThrown);
                 return false;
-
+                $('#loadingDiv').hide();
             }
         });
 
