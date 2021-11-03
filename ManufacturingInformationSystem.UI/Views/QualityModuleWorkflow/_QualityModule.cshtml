@@ -163,6 +163,13 @@
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
                             <div v-if="failedquestions.length">
+
+                                <print-issues-display :isuserloggedin="isuserloggedin"
+                                        :isuserqaadmin="isuserqaadmin"
+                                        :user="user"
+                                        >
+                                </print-issues-display>
+
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
                                     <issues :isuserloggedin="isuserloggedin"
                                             :isuserqaadmin="isuserqaadmin"

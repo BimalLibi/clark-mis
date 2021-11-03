@@ -1196,21 +1196,54 @@
 
         // Issues Components
 
+        // Displays Issues Print Button
+        Vue.component('print-issues-display', {
+            props: ['isuserloggedin', 'isuserqaadmin', 'user'],
+            template: `
+               <div v-if="isPrintIssuesValidTest" class="question-title-wrap">
+                        <span>
+                            <button v-on:click="OnPrintIssuePDFTest" type="button" class="btnPrintIssue pull-left " >Print Issues </button>
+                        </span>
+                    </div>
+            `,
+            computed: {
+
+                isPrintIssuesValidTest: function () {
+                    var isValid = vm.unresolvedissuescount > 0;
+                    return isValid;
+                }
+            },
+            methods: {
+                OnPrintIssuePDFTest: function () {
+                    var projectNumber = fnGetProjectNumber();
+                    var qualityModuleId = fnGetQualityModuleId();
+
+                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
+                        .done(function (response) {
+                            var base64 = response
+                            const blob = base64ToBlob(base64, 'application/pdf');
+                            const url = URL.createObjectURL(blob);
+
+                            window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+
+                        })
+                        .fail(function (error) {
+                            alert('err');
+                            console.log(error);
+                        });
+
+                },
+            }
+        });
+
         // Displays Issues List
         Vue.component('issues', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses',],
+            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
 <!--
 <transition name="issueitem">
 -->
-                <div>
-
-                    <div v-if="isPrintIssuesValid" class="question-title-wrap">
-                        <span >
-                            <button v-on:click="OnPrintIssuePDF" type="button" class="btnPrintIssue pull-left " >Print Issues </button>
-                        </span>
-                    </div>
-
+                <div>                   
                     <div class="question-title-wrap">
                         <h4 class="question-title">{{ question.Question }}</h4>
 
@@ -1433,8 +1466,8 @@
                     return !this.isuservalidqualityinspector && !this.isqarepairuser && !this.isuserqaadmin;
                 },
                 isPrintIssuesValid: function () {
-                    
-                    var isValid = vm.unresolvedissuescount > 0;                    
+
+                    var isValid = vm.unresolvedissuescount > 0;
                     return isValid;
                 }
             },
