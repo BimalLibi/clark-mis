@@ -649,7 +649,8 @@ window.app.QuestionCreate = (function ($) {
                 warningBox(message, param, 'DELETE-QUESTION-FILE');
             });
 
-            $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
+        $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
+        $(document).on('hidden.bs.modal', '#set-QuestionFile', fnOnFileModalClose);
 
 
 
@@ -1517,20 +1518,26 @@ window.app.QuestionCreate = (function ($) {
             processData: false,
             async: false,
             success: function (data, textStatus, jqXHR) {
-
-                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
-                    frmDialogQuestionFile.find('div.modal-body').html(response);
-                    //frmDialogQuestionFile.modal({ backdrop: 'static' });
-                    //frmDialogQuestionFile.find('.modal-title').html(question);
-                });
-
+               
+                console.log(data);
                 $('#loadingDiv').hide();
+
+                if (data.success) {
+                    $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
+                        frmDialogQuestionFile.find('div.modal-body').html(response);
+                        //frmDialogQuestionFile.modal({ backdrop: 'static' });
+                        //frmDialogQuestionFile.find('.modal-title').html(question);
+                    });
+                    successBox(data.message);
+                }
+                else {
+                    errorBox(data.message);
+                }
+               
+                
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                
-                console.log(jqXHR, textStatus, errorThrown);
-                //var message = "Error occurred. Query cannot be processed.";
-                //notification(message, error);
+                               
                 errorBox(errorThrown);
                 return false;
                 $('#loadingDiv').hide();
@@ -1538,8 +1545,13 @@ window.app.QuestionCreate = (function ($) {
         });
 
     };
+    
 
+    fnOnFileModalClose = function () {
+       $("#set-QuestionFile div.modal-body").html('');        
+    }
 
+  
 
     return {
         onDocumentReady: onDocumentReady

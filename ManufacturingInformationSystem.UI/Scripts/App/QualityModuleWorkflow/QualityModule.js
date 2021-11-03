@@ -762,6 +762,8 @@
 
                     $('#questionFiles-overlay').addClass('open');
                     $('#btnCloseQuestionFile').off('click').on('click', function () {
+
+                        $('div#questionFiles-overlay .content-box').html("");
                         $('#questionFiles-overlay').removeClass('open');
 
                     });
