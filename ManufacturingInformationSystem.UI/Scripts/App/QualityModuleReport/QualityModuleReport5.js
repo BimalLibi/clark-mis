@@ -7,7 +7,7 @@ if (!window.app) {
 
 window.app.QualityModuleReport5 = (function ($) {
     var view = $('#table-list');
-    var table;
+    var table;    
 
     var onDocumentReady = function () {
         initEvent();
@@ -86,6 +86,8 @@ window.app.QualityModuleReport5 = (function ($) {
             $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
         },
         refreshGrid = function (dataTableColumn) {
+            var dataSrcList = [];
+
 
             var fromDate = $('#fromDate').val();
             var toDate = $('#toDate').val();
@@ -110,8 +112,9 @@ window.app.QualityModuleReport5 = (function ($) {
                     "url": "/QualityModuleReport/GetQualityModelReport5",
                     "type": "POST",
                     "dataSrc": function (response) {
-                        let resultList = JSON.parse(response.aaData);
-                        return resultList;
+                        // let resultList = JSON.parse(response.aaData);
+                        dataSrcList = JSON.parse(response.aaData);
+                        return dataSrcList;
                     },
                     "data": function (aoData) {
                         aoData.fromDate = $('#fromDate').val();
@@ -154,6 +157,10 @@ window.app.QualityModuleReport5 = (function ($) {
                 }
             });
             tableStyles();
+
+            view.on('draw.dt', function () {
+                fn_RenderTFootTable(dataSrcList, dataTableColumn);
+            });
         },
         fnAndOnReportExport = function () {
             var fromDate = $('#fromDate').val();
@@ -161,7 +168,7 @@ window.app.QualityModuleReport5 = (function ($) {
             var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : ""
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
             window.location.href = "/QualityModuleReport/ExportQualityModelReport5?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&severity=" + severity;
-        },       
+        },
         notification = function (message, type) {
             if (type.toLowerCase() == "error") {
                 $('#error-box .mb-content').empty();
@@ -201,6 +208,146 @@ window.app.QualityModuleReport5 = (function ($) {
             $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
 
         };
+
+    ////Tfoot Summary 
+    //fn_RenderTFootTable = function (dataList = []) {
+    //    console.log(dataList);
+    //    if (Array.isArray(dataList)) {
+
+    //        var foot = $('#table-list').find('tfoot');
+    //        if (!foot.length)
+    //            foot = $('<tfoot>').appendTo("#table-list"); 
+
+    //        if (dataList.length > 0) {
+
+    //            var sum_SelfInspection = dataList.reduce((accumulator, curr) => { return accumulator + curr['SelfInspection'] }, 0)
+    //            var sum_MaterialsOrAssembly = dataList.reduce((accumulator, curr) => { return accumulator + curr['MaterialsOrAssembly'] }, 0)
+    //            var sum_Wet = dataList.reduce((accumulator, curr) => { return accumulator + curr['Wet'] }, 0)
+    //            var sum_Leaks = dataList.reduce((accumulator, curr) => { return accumulator + curr['Leaks'] }, 0)
+    //            var sum_Fluid = dataList.reduce((accumulator, curr) => { return accumulator + curr['Fluid'] }, 0)
+    //            var sum_Assembly = dataList.reduce((accumulator, curr) => { return accumulator + curr['Assembly'] }, 0)
+    //            var sum_TorqueMarks = dataList.reduce((accumulator, curr) => { return accumulator + curr['TorqueMarks'] }, 0)
+    //            var sum_Torque = dataList.reduce((accumulator, curr) => { return accumulator + curr['Torque'] }, 0)
+    //            var sum_Function = dataList.reduce((accumulator, curr) => { return accumulator + curr['Function'] }, 0)
+    //            var sum_Bu = dataList.reduce((accumulator, curr) => { return accumulator + curr['Bu'] }, 0)
+    //            var sum_Sq = dataList.reduce((accumulator, curr) => { return accumulator + curr['Sq'] }, 0)
+    //            var sum_Paint = dataList.reduce((accumulator, curr) => { return accumulator + curr['Paint'] }, 0)
+    //            var sum_Quality = dataList.reduce((accumulator, curr) => { return accumulator + curr['Quality'] }, 0)
+    //            var sum_SupplierQualityRejectPart = dataList.reduce((accumulator, curr) => { return accumulator + curr['SupplierQualityRejectPart'] }, 0)
+    //            var sum_AssemblyError = dataList.reduce((accumulator, curr) => { return accumulator + curr['AssemblyError'] }, 0)
+    //            var sum_BomConfigError = dataList.reduce((accumulator, curr) => { return accumulator + curr['BomConfigError'] }, 0)
+    //            var sum_PickListError = dataList.reduce((accumulator, curr) => { return accumulator + curr['PickListError'] }, 0)
+    //            var sum_EngineeringError = dataList.reduce((accumulator, curr) => { return accumulator + curr['EngineeringError'] }, 0)
+    //            var sum_ProcessSheetError = dataList.reduce((accumulator, curr) => { return accumulator + curr['ProcessSheetError'] }, 0)
+    //            var sum_EngProdSupOrQamRemovedAsCheckCriteria = dataList.reduce((accumulator, curr) => { return accumulator + curr['EngProdSupOrQamRemovedAsCheckCriteria'] }, 0)
+
+    //            const count_Project = dataList.filter((item) => { return item['Project'] != null }).length || 0;
+    //            const count_SearialNumber = dataList.filter((item) => { return item['SerialNumber'] != null }).length || 0;
+               
+
+    //            var tfootRow = `<tr><td> </td>
+    //                            <td>${count_Project}</td>
+    //                            <td>${count_SearialNumber}</td>
+                                
+    //                            <td>${sum_SelfInspection}</td>
+    //                            <td>${sum_MaterialsOrAssembly}</td>
+    //                            <td>${sum_Wet}</td>
+    //                            <td>${sum_Leaks}</td>
+    //                            <td>${sum_Fluid}</td>
+    //                            <td>${sum_Assembly}</td>
+    //                            <td>${sum_TorqueMarks}</td>
+    //                            <td>${sum_Torque}</td>
+    //                            <td>${sum_Function}</td>
+    //                            <td>${sum_Bu}</td>
+    //                            <td>${sum_Sq}</td>
+    //                            <td>${sum_Paint}</td>
+    //                            <td>${sum_Quality}</td>
+    //                            <td>${sum_SupplierQualityRejectPart}</td>
+    //                            <td>${sum_AssemblyError}</td>
+    //                            <td>${sum_BomConfigError}</td>
+    //                            <td>${sum_PickListError}</td>
+    //                            <td>${sum_EngineeringError}</td>
+    //                            <td>${sum_ProcessSheetError}</td>
+    //                            <td>${sum_EngProdSupOrQamRemovedAsCheckCriteria}</td>
+    //                        </tr>`;
+
+    //            foot.append($(tfootRow));
+    //        }
+    //        else {
+    //            foot.remove();
+    //        }
+
+    //    }
+
+    //};
+
+    fn_RenderTFootTable = function (dataList = [], dataTableColumn) {
+        //console.log(dataTableColumn);
+        //console.log(dataList);
+        if (Array.isArray(dataList)) {
+            console.clear();
+            console.log(dataList);
+
+            var foot = $('#table-list').find('tfoot');
+            if (!foot.length) {
+                foot = $('<tfoot>').appendTo("#table-list");
+            }
+            else {
+                foot.html('');
+            }
+
+
+            if (dataList.length > 0) {
+
+                var tfootRow = `<tr>`;
+
+                dataTableColumn.forEach(function (item, index, arr) {
+                    //console.log("item: " + item.mData + " at index: " + index
+                    //    //+ " in the array: " + arr
+                    //);
+
+                    if (item.mData == 'Project') {
+                        var count = dataList.filter((element) => { return element[item.mData] != null }).length || 0
+                        /* tfootRow += `<td>${item.title}-${count}</td>`;*/
+                        tfootRow += `<td>${count}</td>`;
+                    }
+                    else {
+
+                        var isSumable = dataList
+                            .filter((element) => { return element[item.mData] != null })
+                            .reduce((acc, currentItem) => {
+                                var currentValue = currentItem[item.mData];
+                                console.log(currentValue);
+
+                                if (currentValue != null) {
+                                    return !isNaN(parseFloat(currentItem[item.mData])) && !isNaN(currentItem[item.mData]);
+                                }
+
+
+                            }, {});
+                        if (typeof (isSumable) == 'boolean' && isSumable) {
+                            var sum = dataList.reduce((accumulator, curr) => { return accumulator + curr[item.mData] }, 0)
+                            tfootRow += `<td>${sum}</td>`;
+                        }
+                        else {
+                            tfootRow += `<td> </td>`;
+                        }
+
+
+                    }
+
+
+                });
+                tfootRow += `</tr>`;
+
+                foot.append($(tfootRow));
+            }
+            
+        }
+
+    };
+
+
 
     return {
         onDocumentReady: onDocumentReady

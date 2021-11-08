@@ -7,7 +7,7 @@ if (!window.app) {
 
 window.app.QualityModuleReport1 = (function ($) {
     var view = $('#table-list');
-    var table;//= view.DataTable();  
+    var table;//= view.DataTable();      
 
     var onDocumentReady = function () {
         initEvent();
@@ -49,7 +49,9 @@ window.app.QualityModuleReport1 = (function ($) {
                 //    return;
                 //}
 
-                table.ajax.reload(); 
+                table.ajax.reload();
+
+                /*fn_RenderTFootTable(dataSrcList);*/
             });
 
             $("#btnExport").on("click", function (e) {
@@ -60,7 +62,7 @@ window.app.QualityModuleReport1 = (function ($) {
             $("#btnResetSearchFilter").on("click", function (e) {
                 e.preventDefault();
                 fnClearAllFilter();
-                table.ajax.reload(); 
+                table.ajax.reload();
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();
@@ -70,7 +72,7 @@ window.app.QualityModuleReport1 = (function ($) {
         fnClearAllFilter = function (e) {
             var d = new Date();
             $('#fromDate').val(window.moment(d).format("MM/DD/YYYY"));
-            $('#toDate').val(window.moment(d).format("MM/DD/YYYY")); 
+            $('#toDate').val(window.moment(d).format("MM/DD/YYYY"));
             $("#truckmodelfamily").select2("val", "");
             $("#severity").select2("val", "");
 
@@ -83,7 +85,7 @@ window.app.QualityModuleReport1 = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
-                $("#report-header-table").html(response.config.HTMLTable); 
+                $("#report-header-table").html(response.config.HTMLTable);
 
                 refreshGrid(response.config.DataTableColumns);
             }).fail(function (err) {
@@ -103,9 +105,10 @@ window.app.QualityModuleReport1 = (function ($) {
             $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
         },
         refreshGrid = function (dataTableColumn) {
+            var dataSrcList = [];
 
             var fromDate = $('#fromDate').val();
-            var toDate = $('#toDate').val(); 
+            var toDate = $('#toDate').val();
             if (fromDate === '' || toDate === '') {
                 //swal(
                 //    '',
@@ -114,8 +117,10 @@ window.app.QualityModuleReport1 = (function ($) {
                 //);
                 notification("Please select From Date and To Date.", 'warning');
                 return;
-            } 
-            
+            }
+
+
+
             table = view.DataTable({
                 "responsive": false,
                 "deferRender": true,
@@ -127,22 +132,23 @@ window.app.QualityModuleReport1 = (function ($) {
                 "bDestroy": true,
                 "bServerSide": true,
                 "scrollX": true,
-                "paging": false, 
+                "paging": false,
                 "ajax": {
                     "url": "/QualityModuleReport/GetQualityModelReport1",
                     "type": "POST",
-                    "dataSrc": function (response) {  
-                        let resultList = JSON.parse(response.aaData); 
+                    "dataSrc": function (response) {
+                        let resultList = JSON.parse(response.aaData);
+                        dataSrcList = JSON.parse(response.aaData);
                         return resultList;
                     },
-                    "data": function (aoData) { 
+                    "data": function (aoData) {
                         aoData.fromDate = $('#fromDate').val();
-                        aoData.toDate = $('#toDate').val(); 
-                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : ""; 
+                        aoData.toDate = $('#toDate').val();
+                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val().join(',') : "";
                         aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
                     },
                     "aoColumnDefs": dataTableColumn
-                }, 
+                },
                 "pagingType": "simple_numbers",
                 "aoColumnDefs": dataTableColumn,
 
@@ -176,6 +182,14 @@ window.app.QualityModuleReport1 = (function ($) {
                 }
             });
             tableStyles();
+
+            $('#table-list').on('draw.dt', function () {
+                fn_RenderTFootTable(dataSrcList, dataTableColumn);
+            });
+
+            ////Render tfoot summary 
+            //fn_RenderTFootTable(dataSrcList);
+
         },
         fnAndOnReportExport = function () {
             var fromDate = $('#fromDate').val();
@@ -231,6 +245,49 @@ window.app.QualityModuleReport1 = (function ($) {
             $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
 
         };
+
+    fn_RenderTFootTable = function (dataList = [], dataTableColumn) {
+        if (Array.isArray(dataList)) {           
+            var foot = $('#table-list').find('tfoot');
+            if (!foot.length) {
+                foot = $('<tfoot>').appendTo("#table-list");
+            }
+            else {
+                foot.html('');
+            }
+
+            if (dataList.length > 0) {
+                var tfootRow = `<tr>`;
+                dataTableColumn.forEach(function (item, index, arr) {                  
+                    if (item.mData == 'Project') {
+                        var count = dataList.filter((element) => { return element[item.mData] != null }).length || 0
+                        /* tfootRow += `<td>${item.title}-${count}</td>`;*/
+                        tfootRow += `<td>${count}</td>`;
+                    }
+                    else {
+
+                        var isSumable = dataList
+                            .filter((element) => { return element[item.mData] != null })
+                            .reduce((acc, currentItem) => {
+                                var currentValue = currentItem[item.mData];                               
+                                if (currentValue != null) {
+                                    return !isNaN(parseFloat(currentItem[item.mData])) && !isNaN(currentItem[item.mData]);
+                                }
+                            }, {});
+                        if (typeof (isSumable) == 'boolean' && isSumable) {
+                            var sum = dataList.reduce((accumulator, curr) => { return accumulator + curr[item.mData] }, 0)
+                            tfootRow += `<td>${sum}</td>`;
+                        }
+                        else {
+                            tfootRow += `<td> </td>`;
+                        }
+                    }
+                });
+                tfootRow += `</tr>`;
+                foot.append($(tfootRow));
+            }
+        }
+    };
 
     return {
         onDocumentReady: onDocumentReady

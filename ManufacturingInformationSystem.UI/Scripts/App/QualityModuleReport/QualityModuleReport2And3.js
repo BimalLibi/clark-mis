@@ -9,9 +9,10 @@ window.app.QualityModuleReport2And3 = (function ($) {
     var view = $('#table-list');
     var table;//= view.DataTable();  
 
+
     var onDocumentReady = function () {
-        initEvent(); 
-     },
+        initEvent();
+    },
         initEvent = function () {
             $('#truckmodelfamily').select2({
                 placeholder: "Select Family",
@@ -71,14 +72,14 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 fnAndOnReportExport();
             });
 
-            $("#btnResetSearchFilter").on("click", function (e) { 
+            $("#btnResetSearchFilter").on("click", function (e) {
                 e.preventDefault();
                 fnClearAllFilter();
                 //if (table) {
                 //    table.destroy();
                 //}
                 $("#report-header-table").html("");
-                $("#table-list tbody").html(""); 
+                $("#table-list tbody").html("");
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();
@@ -88,23 +89,23 @@ window.app.QualityModuleReport2And3 = (function ($) {
         fnClearAllFilter = function (e) {
             var d = new Date();
             $('#fromDate').val(window.moment(d).format("MM/DD/YYYY"));
-            $('#toDate').val(window.moment(d).format("MM/DD/YYYY")); 
+            $('#toDate').val(window.moment(d).format("MM/DD/YYYY"));
             $("#truckmodelfamily").select2("val", "");
-            $("#severity").select2("val", ""); 
-            $("#categories").val(""); 
-            $("#adjrootcause").val(""); 
-            $("#qualitymodel").select2("val", ""); 
-            
+            $("#severity").select2("val", "");
+            $("#categories").val("");
+            $("#adjrootcause").val("");
+            $("#qualitymodel").select2("val", "");
+
         },
-        initUI = function () {  
+        initUI = function () {
             if (table) {
                 table.destroy();
-            } 
-            $("#report-header-table").html(""); 
-            $("#table-list tbody").html(""); 
-           
+            }
+            $("#report-header-table").html("");
+            $("#table-list tbody").html("");
+
             var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
-            var categories = $("#categories").val(); 
+            var categories = $("#categories").val();
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
             var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
@@ -114,8 +115,9 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
-                $("#report-header-table").html(response.config.HTMLTable); 
-
+                $("#report-header-table").html(response.config.HTMLTable);
+                console.log(response.config.HTMLTable);
+                console.log(response.config.DataTableColumns);
                 refreshGrid(response.config.DataTableColumns);
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
@@ -135,8 +137,10 @@ window.app.QualityModuleReport2And3 = (function ($) {
         },
         refreshGrid = function (dataTableColumn) {
 
+            var dataSrcList = [];
+
             var fromDate = $('#fromDate').val();
-            var toDate = $('#toDate').val(); 
+            var toDate = $('#toDate').val();
             if (fromDate === '' || toDate === '') {
                 //swal(
                 //    '',
@@ -145,8 +149,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 //);
                 notification("Please select From Date and To Date.", 'warning');
                 return;
-            } 
-            
+            }
+
             table = view.DataTable({
                 "responsive": false,
                 "deferRender": true,
@@ -158,25 +162,26 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 "bDestroy": true,
                 "bServerSide": true,
                 "scrollX": true,
-                "paging": false, 
+                "paging": false,
                 "ajax": {
                     "url": "/QualityModuleReport/GetQualityModelReport2And3",
                     "type": "POST",
-                    "dataSrc": function (response) {  
-                        let resultList = JSON.parse(response.aaData); 
-                        return resultList;
+                    "dataSrc": function (response) {
+                        //let resultList = JSON.parse(response.aaData);
+                        dataSrcList = JSON.parse(response.aaData);
+                        return dataSrcList;
                     },
-                    "data": function (aoData) { 
+                    "data": function (aoData) {
                         aoData.fromDate = $('#fromDate').val();
-                        aoData.toDate = $('#toDate').val(); 
-                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : ""; 
-                        aoData.categories = $("#categories").val(); 
-                        aoData.adjRootCause = $("#adjrootcause").val(); 
+                        aoData.toDate = $('#toDate').val();
+                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
+                        aoData.categories = $("#categories").val();
+                        aoData.adjRootCause = $("#adjrootcause").val();
                         aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
                         aoData.qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
                     },
                     "aoColumnDefs": dataTableColumn
-                }, 
+                },
                 "pagingType": "simple_numbers",
                 "aoColumnDefs": dataTableColumn,
 
@@ -196,7 +201,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 "createdRow": function (row, data, index) {
                     var pageInfo = table.page.info();
                     $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-                }
+                },
+
 
             });
             $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
@@ -210,13 +216,23 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 }
             });
             tableStyles();
+
+            view.on('draw.dt', function () {
+
+                setTimeout(
+                    function () {
+                        //do something special                        
+                        fn_RenderTFootTable(dataSrcList, dataTableColumn);
+                    }, 1000);
+
+            });
         },
         fnAndOnReportExport = function () {
             var fromDate = $('#fromDate').val();
             var toDate = $('#toDate').val();
             var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : ""
             var categories = $("#categories").val();
-            var adjRootCause = $("#adjrootcause").val(); 
+            var adjRootCause = $("#adjrootcause").val();
             var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
@@ -269,6 +285,118 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
 
         };
+
+    //Tfoot Summary 
+    //fn_RenderTFootTable = function (dataList = [], dataTableColumn) {
+    //    console.log(dataList);
+    //    if (Array.isArray(dataList)) {
+
+    //        var foot = $('#table-list').find('tfoot');
+    //        if (!foot.length)
+    //            foot = $('<tfoot>').appendTo("#table-list");
+
+    //        if (dataList.length > 0) {
+                
+    //            var tfootRow = `<tr><td> </td>`;
+
+    //            dataTableColumn.filter(x => x.mData != null).forEach(function (item, index, arr) {
+    //                console.log("item: " + item.mData + " at index: " + index
+    //                    //+ " in the array: " + arr
+    //                );
+
+    //                if (item.mData == 'Project' || item.mData == 'SerialNumber') {
+    //                    var count = dataList.filter((element) => { return element[item.mData] != null }).length || 0
+    //                    /* tfootRow += `<td>${item.title}-${count}</td>`;*/
+    //                    tfootRow += `<td>${count}</td>`;
+    //                }
+    //                else {
+    //                    var sum = dataList.reduce((accumulator, curr) => { return accumulator + curr[item.mData] }, 0)
+    //                    tfootRow += `<td>${sum}</td>`;
+    //                }
+                   
+
+    //            });
+    //            tfootRow += `</tr>`;
+
+    //            foot.append($(tfootRow));
+    //        }
+    //        else {
+    //            foot.remove();
+    //        }
+
+    //    }
+
+    //};
+
+    fn_RenderTFootTable = function (dataList = [], dataTableColumn) {
+        //console.log(dataTableColumn);
+        //console.log(dataList);
+        if (Array.isArray(dataList)) {
+            console.clear();
+            console.log(dataList);
+
+            var foot = $('#table-list').find('tfoot');
+            if (!foot.length) {
+                foot = $('<tfoot>').appendTo("#table-list");
+            }
+            else {
+                foot.html('');
+            }
+
+
+            if (dataList.length > 0) {
+
+                var tfootRow = `<tr>`;
+
+                dataTableColumn.forEach(function (item, index, arr) {
+                    //console.log("item: " + item.mData + " at index: " + index
+                    //    //+ " in the array: " + arr
+                    //);
+
+                    if (item.mData == 'Project') {
+                        var count = dataList.filter((element) => { return element[item.mData] != null }).length || 0
+                        /* tfootRow += `<td>${item.title}-${count}</td>`;*/
+                        tfootRow += `<td>${count}</td>`;
+                    }
+                    else {
+                       
+                        var isSumable = dataList
+                            .filter((element) => { return element[item.mData] != null })
+                            .reduce((acc, currentItem) => {
+                                var currentValue = currentItem[item.mData];
+                                console.log(currentValue);
+
+                                if (currentValue != null) {
+                                    return !isNaN(parseFloat(currentItem[item.mData])) && !isNaN(currentItem[item.mData]);
+                                }
+
+
+                            }, {});
+                        if (typeof (isSumable) == 'boolean' && isSumable) {
+                            var sum = dataList.reduce((accumulator, curr) => { return accumulator + curr[item.mData] }, 0)
+                            tfootRow += `<td>${sum}</td>`;
+                        }
+                        else {
+                            tfootRow += `<td></td>`;
+                        }
+
+
+                    }
+
+
+                });
+                tfootRow += `</tr>`;
+
+                foot.append($(tfootRow));
+            }
+            
+
+        }
+
+    };
+
+
+
 
     return {
         onDocumentReady: onDocumentReady
