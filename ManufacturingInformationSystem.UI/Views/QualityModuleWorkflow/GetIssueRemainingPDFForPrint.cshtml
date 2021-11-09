@@ -57,7 +57,7 @@
                 <td style="text-align: center;font-size: 25px;">Post Paint Adjusted</td>
                 <td style="text-align: center;font-size: 25px;">Verified / Release to Park</td>
             </tr>
-            <tr>
+            <tr style="height:50px;">
                 <td></td>
                 <td></td>
                 <td></td>
@@ -65,7 +65,7 @@
             </tr>
         </tbody>
     </table>
-    <p style="font-size: 50px;text-align: center;font-weight: bold;">Quality Adjustments</p>
+    <p style="font-size:40px;text-align: center;font-weight: bold;">Quality Adjustments</p>
     <table class="borderless_table">
         <tbody>
             <tr style="text-align: center;">
@@ -85,13 +85,15 @@
             @foreach (var item in Model.QualityIssueRemaningList)
             {
                 @*@{
-                    string hasIssuePicture = item.IssueImages.Any() == true ? "Yes" : "No";
+                        string hasIssuePicture = item.IssueImages.Any() == true ? "Yes" : "No";
 
-                }*@
+                    }*@
                 <tr>
                     <td style="border: 2px solid black">
                         <p style="padding: 8px;">
-                            @item.Questions<br />@item.Comment <br />Picture in Mis: @item.HasIssueImage
+                            @item.Questions
+                            <br />@item.Comment 
+                            <br /><b>Picture in MIS:</b> @item.HasIssueImage
                         </p>
                     </td>
                     <td>
@@ -106,7 +108,7 @@
                                 </tr>
                                 <tr>
                                     <td style="border:2px solid black">@item.QAInspector</td>
-                                    <td style="border:2px solid black">@item.QAInspector</td>
+                                    <td style="border:2px solid black"> </td>
                                 </tr>
                             </tbody>
                         </table>
