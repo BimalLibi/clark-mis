@@ -775,9 +775,9 @@
                     var pdfHTML = `<div class="row"> </div>`;
                     var videoHTML = `<div class="row"></div>`;
 
+                    var isBothFileExists = filesArr.length > 1;
 
-                    if (Array.isArray(filesArr)) {
-
+                    if (Array.isArray(filesArr)) {                       
                         for (var i = 0; i < filesArr.length; i++) {
                             // render pdf accordingly 
                             if (filesArr[i].FileSelectionName == 'pdf') {
@@ -787,8 +787,9 @@
                                 // pdfHTML += '<label>FileName: </label> <a href="#" onclick="alert(\'hi\');" >';
                                 pdfHTML += '<label>FileName: </label> <a style="color:white;" href="#" data-url="' + filesArr[i].FileURL + '" class="viewQuestionPDFFile" >';
                                 pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true">     </i>' + filesArr[i].DisplayFileName + '</a>';
-                                pdfHTML += '</div></div> <hr/>';
+                                pdfHTML += '</div></div>';
                             }
+                           
 
                             if (filesArr[i].FileSelectionName == 'video') {
                                 videoHTML = '';
@@ -801,19 +802,16 @@
                         }
                     }
 
+                    if (isBothFileExists) {
+                        pdfHTML += '<hr/>';
+                    }
 
                     $('div#questionFiles-overlay .content-box').html(pdfHTML + videoHTML);
 
                     $(".viewQuestionPDFFile").off('click').on('click', function (e) {
-
                         var fileURL = $(this).attr('data-url');
                         window.open(fileURL, "_blank", 'scrollbars=1,height=600,width:800');
-
                     })
-
-
-
-
 
                 },
 
