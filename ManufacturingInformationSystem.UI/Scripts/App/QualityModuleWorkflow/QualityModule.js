@@ -769,8 +769,12 @@
                     });
 
 
-                    var pdfHTML = `<div class="row"> <label>PDF</label><div class="row"><span>No PDF Found.</span></div></div>`;
-                    var videoHTML = `<div class="row"> <label>Video</label><div class="row"><span>No Video Found.</span></div></div>`;
+                    //var pdfHTML = `<div class="row"> <label>PDF</label><div class="row"><span>No PDF Found.</span></div></div>`;
+                    //var videoHTML = `<div class="row"> <label>Video</label><div class="row"><span>No Video Found.</span></div></div>`;
+
+                    var pdfHTML = `<div class="row"> </div>`;
+                    var videoHTML = `<div class="row"></div>`;
+
 
                     if (Array.isArray(filesArr)) {
 
