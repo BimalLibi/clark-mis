@@ -80,6 +80,13 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 //}
                 $("#report-header-table").html("");
                 $("#table-list tbody").html("");
+
+                var foot = $('#table-list').find('tfoot');
+                if (foot.length) {
+                    foot.html('');
+                }
+
+
             });
             //$("#btnExport").on("click", function (e) {
             //    e.preventDefault();

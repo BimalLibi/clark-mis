@@ -967,9 +967,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     "--footer-left \" Page: [page] of [toPage]" +
                     " | Issues Remaining: " + result.NumberOfIssueRemaing.ToString() +
                     $" | Printed Date: " + result.PrintedDate.ToShortDateString() +
-                    " | Skipped Questions: " + result.NumberOfSkippedQuestion.ToString() + "\" " +
+                    " | Skipped Questions: " + result.NumberOfSkippedQuestion.ToString() +
+                    " | Project Number: " + result.ProjectNumber + "\" " +
 
-                  " --footer-line --footer-font-size \"12\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
+                  " --footer-line --footer-font-size \"9\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
 
 
             };

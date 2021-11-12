@@ -50,6 +50,12 @@ window.app.QualityModuleReport5 = (function ($) {
                 e.preventDefault();
                 fnClearAllFilter();
                 table.ajax.reload();
+
+                var foot = $('#table-list').find('tfoot');
+                if (foot.length) {
+                    foot.html('');
+                }                
+
             });
         },
         fnClearAllFilter = function (e) {
