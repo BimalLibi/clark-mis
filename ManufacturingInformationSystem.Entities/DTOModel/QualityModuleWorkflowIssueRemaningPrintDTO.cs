@@ -14,5 +14,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<QualityIssueRemaningDTO> QualityIssueRemaningList { get; set; }
         public int NumberOfIssueRemaing { get; set; }
         public int NumberOfSkippedQuestion { get; set; }
+        public string QualityModuleTypeName { get; set; }
     }
 }

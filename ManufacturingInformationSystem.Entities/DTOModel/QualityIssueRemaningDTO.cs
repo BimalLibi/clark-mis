@@ -17,5 +17,21 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<string> IssueImages { get; set; }
         //public List<QAIssueImages> QAIssueImages { get; set; }
         public string HasIssueImage { get { return this.IssueImages.Any() ? "Yes" : "No"; } }
+
+        public string QuestionTypeName { get; set; }
+        public QualityIssueRemaningQuestionTypeAnswerDTO QuestionAnswer { get; set; }
+    }
+
+    public class QualityIssueRemaningQuestionTypeAnswerDTO
+    {        
+        public string PASSFAIL_WITH_PICKLIST_Answer { get; set; }
+        public string INPUT_VALUE_WITH_RANGE_UpperLimit { get; set; }
+        public string INPUT_VALUE_WITH_RANGE_LowerLimit { get; set; }
+        public string INPUT_VALUE_WITH_RANGE_InputValue { get; set; }
+        public string INPUT_VALUE_WITH_RANGE_FailedValue { get; set; }
+
+        public string PASSFAIL_WITH_INPUT_BOX_OldValue { get; set; }
+        public string PASSFAIL_WITH_INPUT_BOX_NewValue { get; set; }
+
     }
 }

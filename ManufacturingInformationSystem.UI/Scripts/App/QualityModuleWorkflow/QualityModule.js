@@ -777,7 +777,7 @@
 
                     var isBothFileExists = filesArr.length > 1;
 
-                    if (Array.isArray(filesArr)) {                       
+                    if (Array.isArray(filesArr)) {
                         for (var i = 0; i < filesArr.length; i++) {
                             // render pdf accordingly 
                             if (filesArr[i].FileSelectionName == 'pdf') {
@@ -789,7 +789,7 @@
                                 pdfHTML += '<i class="fa fa-file-pdf-o" aria-hidden="true">     </i>' + filesArr[i].DisplayFileName + '</a>';
                                 pdfHTML += '</div></div>';
                             }
-                           
+
 
                             if (filesArr[i].FileSelectionName == 'video') {
                                 videoHTML = '';
@@ -1219,21 +1219,32 @@
             },
             methods: {
                 OnPrintIssuePDFTest: function () {
+
                     var projectNumber = fnGetProjectNumber();
-                    var qualityModuleId = fnGetQualityModuleId();
+                    var qualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
 
-                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
-                        .done(function (response) {
-                            var base64 = response
-                            const blob = base64ToBlob(base64, 'application/pdf');
-                            const url = URL.createObjectURL(blob);
+                    console.log(vm);
+                    
+                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF',
+                        { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
+                        .done(function (base64response) {
 
-                            window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+                            if (base64response == null || base64response.length == 0) {
+                                var message = 'Request Not Valid';
+                                swalAlert(message);
+
+                            }
+                            else {
+                                const blob = base64ToBlob(base64response, 'application/pdf');
+                                const url = URL.createObjectURL(blob);
+                                window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+                            }
 
                         })
                         .fail(function (error) {
-                            alert('err');
-                            console.log(error);
+                            var message = 'Error on Requesting Issues Print';
+                            swalAlert(message);
+
                         });
 
                 },
@@ -2691,6 +2702,7 @@
                 isSearchSection: false,
                 searchQuestionArr: [],
                 searchQuestionDisplayArr: [],
+                CurrentQuestionIssueRemainingIdArr: [],
             },
             computed: {
                 isuservalidqualityinspector: function () {
@@ -2724,7 +2736,19 @@
                     return this.questions.filter(x => x.HadIssue).length || 0;
                 },
                 unresolvedissuescount: function () {
-                    return this.questions.filter(x => x.HadIssue && !x.IsVerified).length || 0;
+
+                    
+                    //vm.CurrentQuestionIssueRemainingIdArr = [];
+                    var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified);
+                    if (IssueQuestions.length) {
+                        var CurrentQuestionIssueRemainingIds = IssueQuestions.map(x => x.Id);
+                        console.log(CurrentQuestionIssueRemainingIds);
+
+                        vm.CurrentQuestionIssueRemainingIdArr = CurrentQuestionIssueRemainingIds;
+
+                    }
+
+                    return IssueQuestions.length || 0;
                 },
                 resolvedissuescount: function () {
                     return this.questions.filter(x => x.HadIssue && x.IsVerified).length || 0;

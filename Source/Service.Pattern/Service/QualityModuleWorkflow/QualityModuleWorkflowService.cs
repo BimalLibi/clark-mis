@@ -139,7 +139,7 @@ namespace Service.Pattern.Service
                                         DisplayFileName = f.DisplayFileName,
                                         QualityModuleQuestionId = f.TruckFamilyQualityModuleQuestionId,
                                         IsActive = f.IsActive,
-                                        
+
 
                                     }).ToList(),
                                 });
@@ -1331,15 +1331,22 @@ namespace Service.Pattern.Service
 
         public QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber, Guid qualityModuleId)
         {
-            var projectSheetQualityModule = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber)
-            //&& x.ProjectSheetQualityModuleId.Equals(qualityModuleId)
-            ).ProjectSheetQualityModule;
+            var questionsLists = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                .Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.HadIssue.HasValue && (x.IsVerified == null || x.IsVerified == false)).ToList();
 
-            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.QualityInspectorId.Equals(null)).Count();
+            if (questionsLists.Count == 0)
+            {
+                return null;
+            }
 
+            var projectSheetQualityModule = questionsLists.First().ProjectSheetQualityModule;
 
-            var projectSheetQualityModuleDetails = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.HadIssue.HasValue)
-                .ToList()
+            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.QualityInspectorId.Equals(null))?.Count() ?? 0;
+
+            var data = questionsLists.Select(x => x.TruckFamilyQualityModuleQuestion).ToList();
+            int xx = 1;
+
+            var projectSheetQualityModuleDetails = questionsLists.ToList()
                 .Select(x => new QualityIssueRemaningDTO
                 {
                     QualityModuleDetailId = x.Id,
@@ -1347,12 +1354,15 @@ namespace Service.Pattern.Service
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
                     Comment = x?.Comment,
-
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
                     .Select(y => y.ImageUrl).ToList(),
 
+                    QuestionTypeName = x.TruckFamilyQualityModuleQuestion.QuestionType.Name,
+
                     //QAIssueImages = x.QAIssueImages.ToList()
+                    QuestionAnswer = GetQuestionTypeAnswerDTO(x)
+
                 }).ToList();
 
 
@@ -1367,10 +1377,65 @@ namespace Service.Pattern.Service
                 NumberOfIssueRemaing = projectSheetQualityModuleDetails.Count,
                 NumberOfSkippedQuestion = skippedQuestions,
                 QualityIssueRemaningList = projectSheetQualityModuleDetails,
+                QualityModuleTypeName = projectSheetQualityModule.QualityModule.Caption,
             };
 
             return result;
 
+        }
+
+        private QualityIssueRemaningQuestionTypeAnswerDTO GetQuestionTypeAnswerDTO(ProjectSheetQualityModuleDetail x)
+        {
+            if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL))
+            {
+                return new QualityIssueRemaningQuestionTypeAnswerDTO
+                {
+
+                };
+            }
+            else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
+            {
+                return new QualityIssueRemaningQuestionTypeAnswerDTO
+                {
+                    PASSFAIL_WITH_INPUT_BOX_OldValue = x.FailedValue?.ToString() ?? "",
+                    PASSFAIL_WITH_INPUT_BOX_NewValue = x.InputValue?.ToString() ?? "",
+                };
+            }
+            else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
+            {
+                var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository.TableAsNoTracking
+                           .Where(c => c.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id == x.ProjectSheetQualityModuleId);
+
+                var pickLists = projectSheetQualityModuleDetailPickLists
+                    .Where(p => p.ProjectSheetQualityModuleDetailId.Equals(x.Id))
+                    .Select(q => q.PickList.Name).ToList();
+                string answer = "";
+                if (pickLists.Count > 0)
+                {
+                    answer = string.Join(",", pickLists);
+                }
+
+
+
+                return new QualityIssueRemaningQuestionTypeAnswerDTO
+                {
+                    PASSFAIL_WITH_PICKLIST_Answer = answer,
+                };
+            }
+            else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
+            {
+                return new QualityIssueRemaningQuestionTypeAnswerDTO
+                {
+                    INPUT_VALUE_WITH_RANGE_UpperLimit = x.TruckFamilyQualityModuleQuestionRange.UpperLimit.ToString(),
+                    INPUT_VALUE_WITH_RANGE_LowerLimit = x.TruckFamilyQualityModuleQuestionRange.LowerLimit.ToString(),
+                    INPUT_VALUE_WITH_RANGE_InputValue = x.InputValue?.ToString() ?? "",
+                    INPUT_VALUE_WITH_RANGE_FailedValue = x.FailedValue?.ToString() ?? "",
+                };
+            }
+            else
+            {
+                return null;
+            }
         }
 
         #endregion
@@ -1427,6 +1492,8 @@ namespace Service.Pattern.Service
         {
             return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
         }
+
+
         #endregion
     }
 }

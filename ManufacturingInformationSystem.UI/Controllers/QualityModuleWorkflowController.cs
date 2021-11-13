@@ -66,7 +66,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }, JsonRequestBehavior.AllowGet);
                 }
                 else
-                {                    
+                {
                     return Json(new
                     {
                         success = true,
@@ -946,22 +946,31 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-        }       
+        }
 
-        public ActionResult GetIssueRemainingPDFForPrint(string projectNumber,Guid qualityModuleId)
+        public ActionResult GetIssueRemainingPDFForPrint(string projectNumber, Guid qualityModuleId)
         {
             var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
             return View(result);
-        }
+        }      
 
-        [HttpGet]   
-       // [UserIdAuthorize(Module = "")]
-        public string GetIssueRemainingPDF(string projectNumber,Guid qualityModuleId)
+        [HttpGet]
+        // [UserIdAuthorize(Module = "")]
+        public string GetIssueRemainingPDF(string projectNumber, Guid qualityModuleId)
         {
-            // c.QualityModuleId == qualityModuleId
+            // c.QualityModuleId == qualityModuleId            
+            if (string.IsNullOrEmpty(projectNumber) || qualityModuleId == null || Guid.Empty.Equals(qualityModuleId))
+            {
+                return null;
+            }
 
             var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
-            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber , qualityModuleId })
+            if (result == null)
+            {
+                return null;
+            }
+
+            var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber, qualityModuleId })
             {
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
@@ -982,15 +991,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return base64EncodedPDF;
         }
 
+
         [HttpGet]
         public JsonResult GetQuestionFilesPDF(Guid questionId)
         {
-          
+
             try
             {
                 // Check if Question can be marked as not approved      
                 var result = _truckFamilyQuestionManagementFileRepository;
-               
+
                 return Json(new
                 {
                     success = true,
