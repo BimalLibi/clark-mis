@@ -1224,7 +1224,7 @@
                     var qualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
 
                     console.log(vm);
-                    
+
                     $.get('/QualityModuleWorkflow/GetIssueRemainingPDF',
                         { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
                         .done(function (base64response) {
@@ -1472,7 +1472,12 @@
                     //return (!this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified) && !this.isuservalidqualityinspector;
                 },
                 isverfiedcheckboxdisabled: function () {
-                    return !this.isuserloggedin || !this.isuservalidqualityinspector || !this.isrepaired || this.isverified;
+                   
+                    var result = (!this.isuserloggedin || !this.isuservalidqualityinspector);
+                    //|| !this.isrepaired
+                    //|| this.isverified
+                    console.log('isverfiedcheckboxdisabled => ',result);
+                    return result;
                 },
                 ininputdisabled: function () {
                     return !this.isuservalidqualityinspector;
@@ -1643,6 +1648,9 @@
                     }
                 },
                 verify: function (event) {
+
+                    var value = $(this).is(':checked');
+                   
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
@@ -1684,6 +1692,31 @@
                                 });
                         }
 
+                    }
+                    else {
+                        // make unverified
+                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: ProjectSheetQualityModuleDetailId}))
+                            .then(function (res) {
+                                if (res.success) {
+                                    //showSuccessToast(res.message, 'success');
+                                    swal({
+                                        type: 'success',
+                                        text: res.message,
+                                        timer: 3000,
+                                        showConfirmButton: false
+                                    });
+                                    //fnUpdateVueProps(res);
+                                } else {
+                                    this.isverified = false;
+                                    swalAlert(res.message);
+                                    //fnUpdateVueProps(res);
+                                }
+                            })
+                            .fail(function (err) {
+                                var message = 'Error Marking the Issue as Verified';
+                                this.isverified = false;
+                                swalAlert(message);
+                            });
                     }
 
                 },
@@ -2707,6 +2740,7 @@
             computed: {
                 isuservalidqualityinspector: function () {
                     if (this.user) {
+                        console.log('User modules => ', this.user.modules);
                         if (this.qualitymoduleinfo.qualitymodulename === 'QA Offline') {
                             return this.user.modules.includes('QualityInspection1');
                         } else if (this.qualitymoduleinfo.qualitymodulename === 'QA Final') {
@@ -2737,7 +2771,7 @@
                 },
                 unresolvedissuescount: function () {
 
-                    
+
                     //vm.CurrentQuestionIssueRemainingIdArr = [];
                     var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified);
                     if (IssueQuestions.length) {
@@ -2800,7 +2834,10 @@
                 isverified: function () {
                     var obj = this.questions[this.currentquestionindex - 1];
                     if (obj) {
-                        return obj.HadIssue && obj.IsVerified;
+                        var result = obj.HadIssue && obj.IsVerified == true;
+                        console.log('IsVerify=> ', result);
+
+                        return result;
                     } else {
                         return false;
                     }

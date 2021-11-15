@@ -42,6 +42,7 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleDTO MarkQualityModuleAsUnApproved(Guid projectSheetQualityModuleId);
         List<ProjectSheetQualityModuleQuestionDTO> GetProjectSheetQualityModuleQuestionsForSearch(string projectNumber, Guid qualityModuleId);
         QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(Guid projectSheetId);
-        QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber,Guid qualityModuleId);        
+        QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber,Guid qualityModuleId);
+        ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId);
     }
 }

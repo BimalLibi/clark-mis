@@ -667,8 +667,10 @@ namespace Service.Pattern.Service
         #endregion
 
         #region Scan-Validation
+        
         public ValidationDTO CanProjectBeScanned_ForInspectionStation(string barcode, string barcodeNumber)
         {
+            //QA Station(INSP Station) scan will not take if QA offline is not started
 
             var processingStageName = this._stationRepository.TableAsNoTracking
             .Where(x =>
@@ -685,7 +687,7 @@ namespace Service.Pattern.Service
             {
                 return new ValidationDTO
                 {
-                    Message = "Scan Unsuccessful! This Project has not been scanned in QA Offline Station.",
+                    Message = "Scan Unsuccessful! QA Offline Inspection has to be started before the Project can be scanned in QA Offline Station.",
                     Output = false
                 };
             }
@@ -695,7 +697,7 @@ namespace Service.Pattern.Service
 
         public ValidationDTO CanProjectBeScanned_ForCompletionStation(string barcode, string barcodeNumber)
         {
-
+            // QA Completion(Completion) scan will not take if either QA offline and/or QA final not started.
             var processingStageName = this._stationRepository.TableAsNoTracking
             .Where(x =>
                 x.BarCode.Equals(barcode) && x.IsActive
@@ -733,7 +735,7 @@ namespace Service.Pattern.Service
 
         public ValidationDTO CanProjectBeScanned_ForClosedStation(string barcode, string barcodeNumber)
         {
-
+            // QA closed(Closed) scan will not take if no QA completion scan
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
 
 
@@ -770,7 +772,7 @@ namespace Service.Pattern.Service
 
         public ValidationDTO CanProjectBeScanned_InspectionScan_ForCompletionStation(string barcode, string barcodeNumber)
         {
-
+            // QA completion (Completion) scan will not take if no QA station scans
 
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
 

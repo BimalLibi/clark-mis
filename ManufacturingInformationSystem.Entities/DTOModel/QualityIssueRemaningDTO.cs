@@ -32,6 +32,9 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public string PASSFAIL_WITH_INPUT_BOX_OldValue { get; set; }
         public string PASSFAIL_WITH_INPUT_BOX_NewValue { get; set; }
-
+        public bool IS_INPUT_VALUE_WITH_RANGE { get; set; } = false;
+        public bool IS_PASSFAIL_WITH_PICKLIST { get; set; } = false;
+        public bool IS_PASSFAIL_WITH_INPUT_BOX { get; set; } = false;
+        public bool IS_PASSFAIL { get; set; } = false;
     }
 }

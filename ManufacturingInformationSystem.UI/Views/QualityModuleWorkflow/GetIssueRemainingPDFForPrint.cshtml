@@ -96,12 +96,11 @@
                     }*@
                 <tr>
                     <td style="border: 2px solid black">
-                        <p style="padding: 8px;">
-                            <i> @item.QuestionTypeName </i><br />
+                        <p style="padding: 8px;">                            
                             <b> @item.Questions </b><br />
                             @if (item.QuestionTypeName.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
                             {
-                                <i>(@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit), Failed Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, Input Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_InputValue</i>
+                                <i>(@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit), Failed Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, Input Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_InputValue</i> <br />
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL))
                             {
@@ -109,11 +108,11 @@
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
                             {
-                                <i>Failed Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, Input Value = @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_InputValue</i>
+                                <i>Old Value = @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_OldValue, Input Value = @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_NewValue</i><br />
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
                             {
-                                <i>@item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i>
+                                <i>@item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i> <br />
                             }
 
 

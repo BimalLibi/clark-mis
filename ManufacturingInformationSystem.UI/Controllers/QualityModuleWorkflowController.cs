@@ -429,6 +429,42 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [UserIdAuthorize(Module = "")]
         [HttpPost]
+        public JsonResult MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
+        {
+            try
+            {
+                //Condition for validation
+                     
+                //// Mark question as verified
+                //var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(
+                //    projectSheetQualityModuleDetailId
+                //    //markQuestionAsVerifiedRequest.Comment,
+                //    //markQuestionAsVerifiedRequest.EnteredValue,
+                //    //markQuestionAsVerifiedRequest.PicklistIds
+                //    );
+                return Json(new
+                {
+                    success = true,
+                    message = "Question marked as \"Not Verified\".",
+                   // data = projectSheetQualityModuleDetailDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
         public JsonResult ApproveProjectSheetQualityProcess(ApproveProjectSheetQualityProcessRequest approveProjectSheetQualityProcessRequest)
         {
             try
