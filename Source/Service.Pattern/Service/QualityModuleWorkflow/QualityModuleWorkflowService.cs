@@ -1458,17 +1458,15 @@ namespace Service.Pattern.Service
             {
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
                 {
-                    IS_PASSFAIL = true,
                 };
             }
             else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
             {
                 
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {
-                    IS_PASSFAIL_WITH_INPUT_BOX = true,
+                {                    
                     PASSFAIL_WITH_INPUT_BOX_OldValue = x.FailedValue?.ToString("#.##"),
-                    PASSFAIL_WITH_INPUT_BOX_NewValue = x.InputValue?.ToString("#.##"),
+                    //PASSFAIL_WITH_INPUT_BOX_NewValue = x.InputValue?.ToString("#.##"),
                 };
             }
             else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
@@ -1488,19 +1486,17 @@ namespace Service.Pattern.Service
 
 
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {
-                    IS_PASSFAIL_WITH_PICKLIST = true,
+                {                    
                     PASSFAIL_WITH_PICKLIST_Answer = pickListAnswer,
                 };
             }
             else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
             {
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {
-                    IS_INPUT_VALUE_WITH_RANGE = true,
-                    INPUT_VALUE_WITH_RANGE_UpperLimit = x.TruckFamilyQualityModuleQuestionRange.UpperLimit.ToString("#.##"),
-                    INPUT_VALUE_WITH_RANGE_LowerLimit = x.TruckFamilyQualityModuleQuestionRange.LowerLimit.ToString("#.##"),
-                    INPUT_VALUE_WITH_RANGE_InputValue = x.InputValue?.ToString("#.##"),
+                {                    
+                    INPUT_VALUE_WITH_RANGE_UpperLimit = x.TruckFamilyQualityModuleQuestionRange.UpperLimit.ToString("0.##"),
+                    INPUT_VALUE_WITH_RANGE_LowerLimit = x.TruckFamilyQualityModuleQuestionRange.LowerLimit.ToString("0.##"),
+                    //INPUT_VALUE_WITH_RANGE_InputValue = x.InputValue?.ToString("#.##"),
                     INPUT_VALUE_WITH_RANGE_FailedValue = x.FailedValue?.ToString("#.##"),
                 };
             }

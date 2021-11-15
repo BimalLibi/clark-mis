@@ -434,7 +434,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 //Condition for validation
-                     
+
                 //// Mark question as verified
                 //var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(
                 //    projectSheetQualityModuleDetailId
@@ -446,7 +446,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = true,
                     message = "Question marked as \"Not Verified\".",
-                   // data = projectSheetQualityModuleDetailDTO
+                    // data = projectSheetQualityModuleDetailDTO
                 }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -988,7 +988,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var result = _qualityModuleWorkflowService.GetIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
             return View(result);
-        }      
+        }
 
         [HttpGet]
         // [UserIdAuthorize(Module = "")]
@@ -1011,9 +1011,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
                     " | Issues Remaining: " + result.NumberOfIssueRemaing.ToString() +
-                    $" | Printed Date: " + result.PrintedDate.ToShortDateString() +
+                    " | Printed Date: " + result.PrintedDate.ToShortDateString() +
                     " | Skipped Questions: " + result.NumberOfSkippedQuestion.ToString() +
-                    " | Project Number: " + result.ProjectNumber + "\" " +
+                    " | Project Number: " + result.ProjectNumber +
+                    " | " + result.QualityModuleTypeName + "\" " +
 
                   " --footer-line --footer-font-size \"9\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
 
