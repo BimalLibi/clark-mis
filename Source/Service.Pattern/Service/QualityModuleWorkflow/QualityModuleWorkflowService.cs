@@ -745,78 +745,70 @@ namespace Service.Pattern.Service
             return projectSheetQualityModuleDetails.First();
         }
 
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotVerified(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+
+            //// Question can be marked as verified if the question is marked as fixed
+            //if (!(projectSheetQualityModuleDetail.IsFixed.HasValue
+            //    && projectSheetQualityModuleDetail.IsFixed.Value
+            //    ))
+            //{
+            //    return new ProcessSheetQualityModuleValidationDTO()
+            //    {
+            //        IsValid = false,
+            //        ValidationMessage = "Question cannot be marked as Not verified because its not marked as fixed."
+            //    };
+            //}
+
+            if (projectSheetQualityModuleDetail.IsVerified.HasValue == false)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as not verified because its not verified yet."
+                };
+            }
+            // Question cannot be marked as verified if the question is already marked as not verified
+            if (projectSheetQualityModuleDetail.IsVerified.Value == false)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be marked as not verified because its already marked as not verified."
+                };
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {
-            var qualityCheckResults = this._qualityCheckResultRepository.TableAsNoTracking.ToList();
-
+            
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+            
 
-            projectSheetQualityModuleDetail.IsVerified = true;
-            projectSheetQualityModuleDetail.VerifiedDateTime = DateTime.Now;
-            projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
-            projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
-          
+            projectSheetQualityModuleDetail.IsVerified = false;
+            projectSheetQualityModuleDetail.VerifiedDateTime = null;
+            // projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
+            //projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
+            
+            //projectSheetQualityModuleDetail.IsFixed = false;
+            //projectSheetQualityModuleDetail.FixedDateTime = null;
+
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
 
-            // set value by question type
-            if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL)
-            {
-
-            }
-
-            //if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_PICKLIST)
-            //{
-            //    var projectSheetQualityModuleDetailPickLists = this._projectSheetQualityModuleDetailPickListRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetail.Id).ToList();
-            //    foreach (var projectSheetQualityModuleDetailPickList in projectSheetQualityModuleDetailPickLists)
-            //    {
-            //        this._projectSheetQualityModuleDetailPickListRepository.Delete(projectSheetQualityModuleDetailPickList.Id);
-            //    }
-
-            //    if (picklistIds != null)
-            //    {
-            //        foreach (var pickListId in picklistIds)
-            //        {
-            //            var projectSheetQualityModuleDetailPickList = new ProjectSheetQualityModuleDetailPickList();
-            //            projectSheetQualityModuleDetailPickList.CreatedBy = this._authenticationHelper.LoggedInUserID;
-            //            projectSheetQualityModuleDetailPickList.CreatedDate = DateTime.Now;
-            //            projectSheetQualityModuleDetailPickList.Id = Guid.NewGuid();
-            //            projectSheetQualityModuleDetailPickList.PickListId = pickListId;
-            //            projectSheetQualityModuleDetailPickList.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetail.Id;
-            //            this._projectSheetQualityModuleDetailPickListRepository.Insert(projectSheetQualityModuleDetailPickList);
-            //        }
-            //    }
-            //}
-
-            //if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX)
-            //{
-            //    projectSheetQualityModuleDetail.InputValue = enteredValue;
-            //}
-
-            //if (projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestion.QuestionType.Name == ManufacturingInformationSystem.Entities.Constants.QuestionTypeConstants.INPUT_VALUE_WITH_RANGE)
-            //{
-            //    var upperLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.UpperLimit;
-            //    var lowerLimit = projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionRange.LowerLimit;
-
-            //    if (enteredValue.Value >= lowerLimit && enteredValue.Value <= upperLimit)
-            //    {
-            //        projectSheetQualityModuleDetail.InputValue = enteredValue;
-            //    }
-            //    else
-            //    {
-            //        throw new Exception("New values do not fall between lower and upper limit.");
-            //    }
-            //}
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
             this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
 
-            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-
-            this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-
+           
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1417,7 +1409,7 @@ namespace Service.Pattern.Service
             var projectSheetQualityModule = questionsLists.First().ProjectSheetQualityModule;
 
             var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.QualityInspectorId.Equals(null))?.Count() ?? 0;
-           
+
             var projectSheetQualityModuleDetails = questionsLists.ToList()
                 .Select(x => new QualityIssueRemaningDTO
                 {
@@ -1462,9 +1454,9 @@ namespace Service.Pattern.Service
             }
             else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
             {
-                
+
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {                    
+                {
                     PASSFAIL_WITH_INPUT_BOX_OldValue = x.FailedValue?.ToString("#.##"),
                     //PASSFAIL_WITH_INPUT_BOX_NewValue = x.InputValue?.ToString("#.##"),
                 };
@@ -1477,7 +1469,7 @@ namespace Service.Pattern.Service
                            .Select(q => q.PickList.Name)
                            .ToList();
 
-                string pickListAnswer = null;               
+                string pickListAnswer = null;
                 if (projectSheetQualityModuleDetailPickLists.Count > 0)
                 {
                     pickListAnswer = string.Join(",", projectSheetQualityModuleDetailPickLists);
@@ -1486,14 +1478,14 @@ namespace Service.Pattern.Service
 
 
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {                    
+                {
                     PASSFAIL_WITH_PICKLIST_Answer = pickListAnswer,
                 };
             }
             else if (x.TruckFamilyQualityModuleQuestion.QuestionType.Name.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
             {
                 return new QualityIssueRemaningQuestionTypeAnswerDTO
-                {                    
+                {
                     INPUT_VALUE_WITH_RANGE_UpperLimit = x.TruckFamilyQualityModuleQuestionRange.UpperLimit.ToString("0.##"),
                     INPUT_VALUE_WITH_RANGE_LowerLimit = x.TruckFamilyQualityModuleQuestionRange.LowerLimit.ToString("0.##"),
                     //INPUT_VALUE_WITH_RANGE_InputValue = x.InputValue?.ToString("#.##"),

@@ -1206,7 +1206,7 @@
             template: `
                <div v-if="isPrintIssuesValidTest" class="question-title-wrap">
                         <span>
-                            <button v-on:click="OnPrintIssuePDFTest" type="button" class="btnPrintIssue pull-left " >Print Issues </button>
+                            <button v-on:click="OnPrintIssuePDF" type="button" class="btnPrintIssue pull-left " >Print Issues </button>
                         </span>
                     </div>
             `,
@@ -1218,12 +1218,9 @@
                 }
             },
             methods: {
-                OnPrintIssuePDFTest: function () {
-
+                OnPrintIssuePDF: function () {
                     var projectNumber = fnGetProjectNumber();
                     var qualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
-
-                    console.log(vm);
 
                     $.get('/QualityModuleWorkflow/GetIssueRemainingPDF',
                         { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
@@ -1472,11 +1469,12 @@
                     //return (!this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified) && !this.isuservalidqualityinspector;
                 },
                 isverfiedcheckboxdisabled: function () {
-                   
-                    var result = (!this.isuserloggedin || !this.isuservalidqualityinspector);
-                    //|| !this.isrepaired
-                    //|| this.isverified
-                    console.log('isverfiedcheckboxdisabled => ',result);
+
+                    var result = (!this.isuserloggedin
+                        || !this.isuservalidqualityinspector
+                        || !this.isrepaired
+                        || this.isverified
+                    );
                     return result;
                 },
                 ininputdisabled: function () {
@@ -1649,8 +1647,6 @@
                 },
                 verify: function (event) {
 
-                    var value = $(this).is(':checked');
-                   
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
@@ -1693,31 +1689,7 @@
                         }
 
                     }
-                    else {
-                        // make unverified
-                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: ProjectSheetQualityModuleDetailId}))
-                            .then(function (res) {
-                                if (res.success) {
-                                    //showSuccessToast(res.message, 'success');
-                                    swal({
-                                        type: 'success',
-                                        text: res.message,
-                                        timer: 3000,
-                                        showConfirmButton: false
-                                    });
-                                    //fnUpdateVueProps(res);
-                                } else {
-                                    this.isverified = false;
-                                    swalAlert(res.message);
-                                    //fnUpdateVueProps(res);
-                                }
-                            })
-                            .fail(function (err) {
-                                var message = 'Error Marking the Issue as Verified';
-                                this.isverified = false;
-                                swalAlert(message);
-                            });
-                    }
+
 
                 },
                 startimageupload: function (event) {
@@ -2431,7 +2403,7 @@
 
         // Resolved Questions Components
         Vue.component('resolved-questions', {
-            props: ['qualitymodulename', 'question'],
+            props: ['qualitymodulename', 'question', 'isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'user'],
             template: `
                 <div>
                     <div class="question-title-wrap">
@@ -2500,9 +2472,10 @@
                             <div class="flex-label-wrap">
                                 <label class="switch">
                                     <input type="checkbox" 
-                                        :disabled="true" 
+                                        :disabled="isUserValidToMakeNotVerify"
                                         :value="isverified"
-                                        :checked="isverified">
+                                        :checked="isverified"
+                                        v-on:change="makeNotVerify">
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
@@ -2532,7 +2505,18 @@
                 },
                 isverified: function () {
                     return this.question.IsVerified;
-                }
+                },
+
+                isUserValidToMakeNotVerify: function () {
+
+
+                    var result = (!this.isuserloggedin
+                        || !this.isuservalidqualityinspector
+                        //|| !this.isrepaired
+                        //|| this.isverified
+                    );
+                    return false;
+                },
             },
             methods: {
                 getInspectionDate: function (str) {
@@ -2546,7 +2530,49 @@
                         var day = date.getDate();
                         return day + '/' + month + '/' + year;
                     }
-                }
+                },
+                makeNotVerify: function (event) {
+                  
+                    if (event.target.checked == false) {
+
+                        // make unverified
+                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid }))
+                            .then(function (res) {                                
+                                if (res.success) {
+                                    //showSuccessToast(res.message, 'success');
+                                    swal({
+                                        type: 'success',
+                                        text: res.message,
+                                        timer: 3000,
+                                        showConfirmButton: false
+                                    });
+                                    fnUpdateVueProps(res);
+                                } else {
+                                   
+                                    event.target.checked = true;
+                                    swalAlert(res.message);
+                                    fnUpdateVueProps(res);
+                                }
+                            })
+                            .fail(function (err, x, y) {
+
+                                var message = '';
+                                if (err.status == 530) {
+                                    message = 'Error Marking the Issue as Not Verified, User Not LoggedIn.';
+                                }
+                                else {
+                                    message = 'Error Marking the Issue as Not Verified';
+                                }
+                                
+                                swalAlert(message);
+                                event.target.checked = true;
+                            });
+
+
+                    }
+
+                },
+
             },
             watch: {
                 question: function (newValue, oldValue) {
@@ -2641,17 +2667,6 @@
                 // $('div.ui-keyboard-preview-wrapper textarea').off('keyup').on('keyup', offScreenKeybord_KeyupEvent(targetedElement));
                 $('div.ui-keyboard-preview-wrapper textarea,input.ui-keyboard-preview').on('keypress', function (e) {
 
-                    // e.stopPropagation();
-                    // e.stopImmediatePropagation();
-
-                    //// e.preventDefault();
-                    // if (e.keyCode==20) {
-                    //     //If caps lock is pressed, auto screenkeyboard will appear 
-                    //     e.preventDefault();
-                    //     debugger;
-                    //     return false;
-                    // }
-
                     if (e.keyCode == 13) {
                         // when enter is pressed , stop auto submit ajax call
                         e.preventDefault();
@@ -2660,7 +2675,6 @@
 
                         return false;
                     }
-
                 });
                 $('div.ui-keyboard-preview-wrapper textarea').on('keyup', function (e) {
 
@@ -2735,12 +2749,10 @@
                 isSearchSection: false,
                 searchQuestionArr: [],
                 searchQuestionDisplayArr: [],
-                CurrentQuestionIssueRemainingIdArr: [],
             },
             computed: {
                 isuservalidqualityinspector: function () {
                     if (this.user) {
-                        console.log('User modules => ', this.user.modules);
                         if (this.qualitymoduleinfo.qualitymodulename === 'QA Offline') {
                             return this.user.modules.includes('QualityInspection1');
                         } else if (this.qualitymoduleinfo.qualitymodulename === 'QA Final') {
@@ -2770,17 +2782,12 @@
                     return this.questions.filter(x => x.HadIssue).length || 0;
                 },
                 unresolvedissuescount: function () {
-
-
                     //vm.CurrentQuestionIssueRemainingIdArr = [];
                     var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified);
-                    if (IssueQuestions.length) {
-                        var CurrentQuestionIssueRemainingIds = IssueQuestions.map(x => x.Id);
-                        console.log(CurrentQuestionIssueRemainingIds);
-
-                        vm.CurrentQuestionIssueRemainingIdArr = CurrentQuestionIssueRemainingIds;
-
-                    }
+                    //if (IssueQuestions.length) {
+                    //    var CurrentQuestionIssueRemainingIds = IssueQuestions.map(x => x.Id);                        
+                    //    vm.CurrentQuestionIssueRemainingIdArr = CurrentQuestionIssueRemainingIds;
+                    //}
 
                     return IssueQuestions.length || 0;
                 },
@@ -2835,8 +2842,6 @@
                     var obj = this.questions[this.currentquestionindex - 1];
                     if (obj) {
                         var result = obj.HadIssue && obj.IsVerified == true;
-                        console.log('IsVerify=> ', result);
-
                         return result;
                     } else {
                         return false;
@@ -3070,27 +3075,15 @@
                 },
                 onFocusSearchQuestionKeyword: function (event) {
 
-
-                    var this$ = this;
-
                     $(event.target).keyboard({
                         beforeClose: function (e, keyboard, el) {
                             $('#search-question-textbox').val(e.target.value);
                             $(event.target).css("font-size", "");
                         },
-
-                        //change: function (e, keyboard, el) {
-                        //    debugger;
-                        //    var searchkeyWord = $('#search-question-textbox').val().trim().toLowerCase();
-                        //    console.log('onchange',searchkeyWord);
-                        //}
-
                     });
-
 
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
-
 
                     $('#search-question-textbox').off('change').on('change', function (e) {
                         e.preventDefault();

@@ -44,6 +44,18 @@
         .inner-table td {
             padding: 10px 8px;
         }
+
+        p#mainTitle {
+            font-size: 40px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        p#subTitle {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
     </style>
 </head>
 <body style="width: 75vw;margin: 30px auto;">
@@ -66,8 +78,8 @@
             </tr>
         </tbody>
     </table>
-    <p style="font-size:40px;text-align: center;font-weight: bold;">Quality Adjustments</p>
-    <p style="text-align:center;"><span><u><b>@Model.QualityModuleTypeName</b></u></span></p>
+    <p id="mainTitle">Quality Adjustments</p>
+    <p id="subTitle"><span><u><b>@Model.QualityModuleTypeName</b></u></span></p>
     <table class="borderless_table">
         <tbody>
             <tr style="text-align: center;">

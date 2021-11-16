@@ -427,26 +427,34 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [UserIdAuthorize(Module = "")]
+        [UserIdAuthorize(Module = "QAManager")]
         [HttpPost]
         public JsonResult MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {
             try
             {
                 //Condition for validation
+                // Check if question can be marked as verified
+                ProcessSheetQualityModuleValidationDTO validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsNotVerified(projectSheetQualityModuleDetailId);
 
-                //// Mark question as verified
-                //var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(
-                //    projectSheetQualityModuleDetailId
-                //    //markQuestionAsVerifiedRequest.Comment,
-                //    //markQuestionAsVerifiedRequest.EnteredValue,
-                //    //markQuestionAsVerifiedRequest.PicklistIds
-                //    );
+                if (validationResult.IsValid == false)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+
+                // Mark question as not verified
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(projectSheetQualityModuleDetailId);
                 return Json(new
                 {
                     success = true,
                     message = "Question marked as \"Not Verified\".",
-                    // data = projectSheetQualityModuleDetailDTO
+                    data = projectSheetQualityModuleDetailDTO
                 }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
