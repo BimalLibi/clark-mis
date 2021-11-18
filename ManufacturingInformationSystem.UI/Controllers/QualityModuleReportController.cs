@@ -420,7 +420,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             // columns name is primary key GUID of question which needs to be replaced by question title in final output
             var columnLength = data.Columns.Count;
             var questionLookup = new List<Guid>();
-            for(int index = 2; index < columnLength; index++)
+            for(int index = 4; index < columnLength; index++)
             {
                 questionLookup.Add(Guid.Parse(data.Columns[index].ColumnName.Replace("_", "-")));
             }
@@ -434,7 +434,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             columnLength = gridHeaderRow.Cells.Count;
             
             // replace column header having primary key by question title
-            for(int index = 2; index < columnLength; index++)
+            for(int index = 4; index < columnLength; index++)
             {
                 gridHeaderRow.Cells[index].Text = questions.Where(c => c.Id == Guid.Parse(gridHeaderRow.Cells[index].Text.Replace("_", "-"))).First().Question;
             }

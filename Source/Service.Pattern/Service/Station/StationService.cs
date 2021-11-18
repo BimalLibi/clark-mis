@@ -126,32 +126,12 @@ namespace Service.Pattern.Service
                 ).FirstOrDefault().ProcessingStage.Name;
 
 
-
-                //==== previous logic 
-                if (processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
-                {
-                    var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
-                    var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
-                        .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
-                        .Any(x => !x.FinalApprovalDoneBy.HasValue);
-
-                    if (anyQualityInspectionNotApproved)
-                    {
-                        return new ValidationDTO
-                        {
-                            Message = "Quality Modules Inspection has not been approved. So scan cannot be completed.",
-                            Output = false
-                        };
-                    }
-                }
-
-
                 //==== new validation inforced
                 if (processingStageName.Equals(ProcessingStageConstants.QA_STATION))
                 {
                     //inspection sacn requested
                     var inspectionRule_QAOfflineNotStarted = this.CanProjectBeScanned_ForInspectionStation(barcode, barcodeNumber);
-                    if (inspectionRule_QAOfflineNotStarted.Output==false)
+                    if (inspectionRule_QAOfflineNotStarted.Output == false)
                     {
                         return inspectionRule_QAOfflineNotStarted;
                     }
@@ -160,12 +140,26 @@ namespace Service.Pattern.Service
                 else if (processingStageName.Equals(ProcessingStageConstants.CLOSED_STATION))
                 {
                     //inspection sacn requested
-                    var closedRule_QACompletionScan = this.CanProjectBeScanned_ForClosedStation(barcode, barcodeNumber);
-                    if (closedRule_QACompletionScan.Output == false)
-                    {
-                        return closedRule_QACompletionScan;
-                    }
+                    var closedRule1_QACompletionScan = this.CanProjectBeScanned_ForClosedStation(barcode, barcodeNumber);
+                    var closedRule2_InspectionApproveScan = this.CanProjectBeScanned_InspectionApproveScan(barcode, barcodeNumber);
 
+                    if (closedRule1_QACompletionScan.Item1 == false || closedRule2_InspectionApproveScan.Item1 == false)
+                    {
+                        //display all possible Invalid Reason in bulleted list accordingly
+                        var errorMessage = "Scan Unsuccessful!<ul class=\"errorListStyle\">";
+
+                        var errorDTOList = closedRule1_QACompletionScan.Item2
+                            .Union(closedRule2_InspectionApproveScan.Item2)                           
+                            .ToList();
+
+                        foreach (var item in errorDTOList)
+                        {
+                            errorMessage += $"<li>{item.Message}</li>";
+                        }
+                        errorMessage += "</ul>";
+
+                        return new ValidationDTO { Output = false, Message = errorMessage };
+                    }
 
                 }
                 else if (processingStageName.Equals(ProcessingStageConstants.COMPLETION_STATION))
@@ -173,14 +167,18 @@ namespace Service.Pattern.Service
                     //inspection sacn requested
                     var completionRule1_QAEitherOfflineOrFinalNotStart = this.CanProjectBeScanned_ForCompletionStation(barcode, barcodeNumber);
                     var completionRule2_QAStationNotScan = this.CanProjectBeScanned_InspectionScan_ForCompletionStation(barcode, barcodeNumber);
+                    var completionRule3_InspectionApproveScan = this.CanProjectBeScanned_InspectionApproveScan(barcode, barcodeNumber);
 
-
-                    if (completionRule1_QAEitherOfflineOrFinalNotStart.Item1 == false || completionRule2_QAStationNotScan.Item1 == false)
+                    if (completionRule1_QAEitherOfflineOrFinalNotStart.Item1 == false || completionRule2_QAStationNotScan.Item1 == false || completionRule3_InspectionApproveScan.Item1 == false)
                     {
                         //display all possible Invalid Reason in bulleted list accordingly
-                        var errorMessage = "Scan Unsuccessful!<ul>";
+                        var errorMessage = "Scan Unsuccessful!<ul class=\"errorListStyle\">";
 
-                        var errorDTOList = completionRule1_QAEitherOfflineOrFinalNotStart.Item2.Union(completionRule2_QAStationNotScan.Item2).ToList();
+                        var errorDTOList = completionRule1_QAEitherOfflineOrFinalNotStart.Item2
+                            .Union(completionRule2_QAStationNotScan.Item2)
+                            .Union(completionRule3_InspectionApproveScan.Item2)
+                            .ToList();
+
                         foreach (var item in errorDTOList)
                         {
                             errorMessage += $"<li>{item.Message}</li>";
@@ -196,10 +194,31 @@ namespace Service.Pattern.Service
                 }
 
 
+                ////==== previous logic 
+                //if (processingStageName == ProcessingStageConstants.COMPLETION_STATION || processingStageName == ProcessingStageConstants.CLOSED_STATION)
+                //{
+                //    var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+                //    var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                //        .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
+                //        .Any(x => !x.FinalApprovalDoneBy.HasValue);
+
+                //    if (anyQualityInspectionNotApproved)
+                //    {
+                //        return new ValidationDTO
+                //        {
+                //            Message = "Quality Modules Inspection has not been approved. So scan cannot be completed.",
+                //            Output = false
+                //        };
+                //    }
+                //}
+
             }
 
             return new ValidationDTO { Output = true };
         }
+
+
 
         public ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId, out string processingStage)
         {
@@ -765,41 +784,53 @@ namespace Service.Pattern.Service
             return Tuple.Create(false, result);
         }
 
-        public ValidationDTO CanProjectBeScanned_ForClosedStation(string barcode, string barcodeNumber)
+        public Tuple<bool, List<ValidationDTO>> CanProjectBeScanned_ForClosedStation(string barcode, string barcodeNumber)
         {
             // QA closed(Closed) scan will not take if no QA completion scan
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
 
+            var result = new List<ValidationDTO>();
+
 
             if (projectSheet == null)
             {
-                return new ValidationDTO
+                result.Add(new ValidationDTO
                 {
                     Message = "ProjectSheet not found. So scan cannot be completed.",
                     Output = false
-                };
+                });
+                return Tuple.Create(false, result);
             }
-            else if (projectSheet.CurrentStationId.HasValue == false)
+
+            if (projectSheet.CurrentStationId.HasValue == false)
             {
-                return new ValidationDTO
+                result.Add(new ValidationDTO
                 {
                     Message = "Scan Unsuccessful! This Project has not been scanned in Set Station.",
                     Output = false
-                };
+                });
             }
 
             if (projectSheet.CurrentStation.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
             {
-                return new ValidationDTO
+                result.Add(new ValidationDTO
                 {
                     Message = "Scan Unsuccessful! This Project has not been scanned in Completion Station.",
                     Output = false
-                };
+                });
             }
             //}
 
+            if (result.Count == 0)
+            {
+                // return its valid
+                return Tuple.Create(true, result);
+            }
 
-            return new ValidationDTO { Output = true };
+            // return invalid response
+            return Tuple.Create(false, result);
+
+
         }
 
         public Tuple<bool, List<ValidationDTO>> CanProjectBeScanned_InspectionScan_ForCompletionStation(string barcode, string barcodeNumber)
@@ -835,6 +866,38 @@ namespace Service.Pattern.Service
                 });
 
             }
+
+            if (result.Count == 0)
+            {
+                // return its valid
+                return Tuple.Create(true, result);
+            }
+
+            // return invalid response
+            return Tuple.Create(false, result);
+        }
+
+        //Previous Logic
+        public Tuple<bool, List<ValidationDTO>> CanProjectBeScanned_InspectionApproveScan(string barcode, string barcodeNumber)
+        {
+
+            var result = new List<ValidationDTO>();
+
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+
+            var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
+                .Any(x => !x.FinalApprovalDoneBy.HasValue);
+
+            if (anyQualityInspectionNotApproved)
+            {
+                result.Add(new ValidationDTO
+                {
+                    Message = "Quality Modules Inspection has not been approved.",
+                    Output = false
+                });
+            }
+
 
             if (result.Count == 0)
             {

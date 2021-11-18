@@ -85,7 +85,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 if (foot.length) {
                     foot.html('');
                 }
-
+                
+                $('div.dataTables_scrollBody').hide();
 
             });
             //$("#btnExport").on("click", function (e) {

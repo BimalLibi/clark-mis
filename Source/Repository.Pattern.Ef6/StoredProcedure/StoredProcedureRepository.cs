@@ -703,7 +703,7 @@ namespace Repository.Pattern.Ef6.Repositories
         }
 
         public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
-        {
+            {
             DataSet ds = new DataSet();
 
             var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
