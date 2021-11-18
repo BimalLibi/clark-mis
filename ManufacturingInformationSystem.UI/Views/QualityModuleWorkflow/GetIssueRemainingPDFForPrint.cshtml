@@ -50,11 +50,13 @@
             text-align: center;
             font-weight: bold;
             margin-bottom: 10px;
+            margin-top: 20px;
         }
+
         p#subTitle {
             text-align: center;
             margin-top: 0;
-            margin-bottom: 15px;
+            margin-bottom: 0;
         }
     </style>
 </head>
@@ -94,7 +96,7 @@
                     <span><u><b>Serial Number:</b></u></span>
                     <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.SerialNumber</span>
                 </td>
-            </tr>            
+            </tr>
             @foreach (var item in Model.QualityIssueRemaningList)
             {
                 @*@{
@@ -107,7 +109,9 @@
                             <b> @item.Questions </b><br />
                             @if (item.QuestionTypeName.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
                             {
-                                <i>Old Value: @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, (@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit)</i> <br />
+                                <i style="font-size: 15px;">
+                                    Old Value: @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, (@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit)
+                                </i> <br />
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL))
                             {
@@ -115,11 +119,11 @@
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
                             {
-                                <i>Old Value: @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_OldValue</i><br />
+                                <i style="font-size: 15px;">Old Value: @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_OldValue</i><br />
                             }
                             else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
                             {
-                                <i>Picklist: @item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i> <br />
+                                <i style="font-size: 15px;">Picklist: @item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i> <br />
                             }
 
 

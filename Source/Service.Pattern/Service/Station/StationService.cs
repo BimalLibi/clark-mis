@@ -146,7 +146,7 @@ namespace Service.Pattern.Service
                     if (closedRule1_QACompletionScan.Item1 == false || closedRule2_InspectionApproveScan.Item1 == false)
                     {
                         //display all possible Invalid Reason in bulleted list accordingly
-                        var errorMessage = "Scan Unsuccessful!<ul class=\"errorListStyle\">";
+                        var errorMessage = "<b style='font-weight:600;'>Scan Unsuccessful!</b><ul class=\"errorListStyle\">";
 
                         var errorDTOList = closedRule1_QACompletionScan.Item2
                             .Union(closedRule2_InspectionApproveScan.Item2)                           
@@ -172,7 +172,7 @@ namespace Service.Pattern.Service
                     if (completionRule1_QAEitherOfflineOrFinalNotStart.Item1 == false || completionRule2_QAStationNotScan.Item1 == false || completionRule3_InspectionApproveScan.Item1 == false)
                     {
                         //display all possible Invalid Reason in bulleted list accordingly
-                        var errorMessage = "Scan Unsuccessful!<ul class=\"errorListStyle\">";
+                        var errorMessage = "<b style='font-weight: 600;'>Scan Unsuccessful!</b><ul class=\"errorListStyle\">";
 
                         var errorDTOList = completionRule1_QAEitherOfflineOrFinalNotStart.Item2
                             .Union(completionRule2_QAStationNotScan.Item2)
@@ -752,7 +752,7 @@ namespace Service.Pattern.Service
                 .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
                 .ToList();
 
-            if (projectSheetQualityModules.Any() == false)
+            if (projectSheetQualityModules.Any(x=>x.QualityModule.Name.Equals("Quality Module1")) == false)
             {
                 result.Add(new ValidationDTO
                 {
@@ -762,13 +762,25 @@ namespace Service.Pattern.Service
                 });
 
             }
+            if (projectSheetQualityModules.Any(x => x.QualityModule.Name.Equals("Quality Module2"))==false)
+            {
+                result.Add(new ValidationDTO
+                {
+                    // Message = "QA Offline and/or QA Final has not started for this Project.",
+                    Message = "QA Final Inspection has not been started.",
+                    Output = false
+                });
 
-            if (projectSheetQualityModules.Any(x => x.FinalApprovalDoneDateTime == null))
+            }
+
+            if (projectSheetQualityModules.Any(x => ( 
+            x.QualityModule.Name.Equals("Quality Module2")==false || x.QualityModule.Name.Equals("Quality Module2"))
+            &&  x.FinalApprovalDoneDateTime == null))
             {
                 result.Add(new ValidationDTO
                 {
                     // Message = "Quality Modules Inspection for QA final has not been completed. So scan cannot be completed.",
-                    Message = "QA Final Inspection has not been started.",
+                    Message = "QA Final Inspection has not been completed.",
                     Output = false
                 });
             }

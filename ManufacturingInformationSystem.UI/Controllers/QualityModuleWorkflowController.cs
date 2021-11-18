@@ -1024,7 +1024,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     " | Project Number: " + result.ProjectNumber +
                     " | " + result.QualityModuleTypeName + "\" " +
 
-                  " --footer-line --footer-font-size \"9\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
+                  " --footer-line --footer-font-size \"8\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
 
 
             };
