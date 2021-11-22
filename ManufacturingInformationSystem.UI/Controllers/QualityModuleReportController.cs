@@ -402,6 +402,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var draw = Convert.ToInt32(Request["draw"]);
             var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily,categories,adjRootCause, severity, qualitymodel, false);
 
+            
             return Json(new
             {
                 sEcho = draw,

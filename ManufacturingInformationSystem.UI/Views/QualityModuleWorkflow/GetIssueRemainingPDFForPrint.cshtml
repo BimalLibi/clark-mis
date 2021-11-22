@@ -51,6 +51,7 @@
             font-weight: bold;
             margin-bottom: 10px;
         }
+
         p#subTitle {
             text-align: center;
             margin-top: 0;
@@ -78,7 +79,15 @@
             </tr>
         </tbody>
     </table>
-    <p id="mainTitle">Quality Adjustments</p>
+
+    @if (Model.QualityModuleTypeName.Equals("QA Final"))
+    {
+        <p id="mainTitle">Quality Final</p>
+    }
+    else
+    {
+        <p id="mainTitle">Quality Offline</p>
+    }
     <p id="subTitle"><span><u><b>@Model.QualityModuleTypeName</b></u></span></p>
     <table class="borderless_table">
         <tbody>
@@ -94,7 +103,7 @@
                     <span><u><b>Serial Number:</b></u></span>
                     <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.SerialNumber</span>
                 </td>
-            </tr>            
+            </tr>
             @foreach (var item in Model.QualityIssueRemaningList)
             {
                 @*@{

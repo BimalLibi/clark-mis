@@ -16,9 +16,9 @@ using ManufacturingInformationSystem.Entities.Model;
 namespace Service.Pattern.Service
 {
     public class QualityModuleReportService : IQualityModuleReportService
-    { 
+    {
         #region Initialization
-        private readonly IUnitOfWorkAsync _unitOfWork; 
+        private readonly IUnitOfWorkAsync _unitOfWork;
         private readonly IStoredProcedureRepository _storedProcedureRepository;
         private readonly IQAQuestionCategoryRepository _qAQuestionCategoryRepository;
         private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
@@ -43,14 +43,15 @@ namespace Service.Pattern.Service
             var result = new QAModuleReportDTO();
             var reportColumns = GetReportColumnName();
             reportColumns.Reverse();
-            reportColumns.Add(new DataTableColumn {
+            reportColumns.Add(new DataTableColumn
+            {
                 mData = null,
                 aTargets = new int[] { 0 },
                 bSearchable = false,
-                bSortable = false, 
+                bSortable = false,
                 title = "S.N."
             });
-            reportColumns.Reverse(); 
+            reportColumns.Reverse();
             var htmlTable = new StringBuilder();
             foreach (var column in reportColumns)
             {
@@ -65,20 +66,20 @@ namespace Service.Pattern.Service
         {
             var result = new QAModuleReportDTO();
             var reportDataTable = new System.Data.DataTable("reportTable");
-             
+
             //perpare my result here
-            var dataSet = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber,serialNumber, modelFamily, questionSet);
+            var dataSet = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet);
 
             var countRow = dataSet.Tables[0].AsEnumerable().Select(x => new
             {
                 TotalCount = x.Field<Int32>("TotalRecordCount")
             }).FirstOrDefault();
-            reportDataTable = dataSet.Tables[1]; 
+            reportDataTable = dataSet.Tables[1];
 
-            var json =JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
-            
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+
             result.TotalDataCount = countRow.TotalCount;
-            result.TableData =json.Replace("\r\n", "");
+            result.TableData = json.Replace("\r\n", "");
             result.TotalDisplayRecord = countRow.TotalCount;
             return result;
 
@@ -149,11 +150,11 @@ namespace Service.Pattern.Service
 
 
             #endregion
-             
+
         }
 
         public DataTable GetQualityModuleFailedReportDataTable(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet)
-        { 
+        {
             var data = _storedProcedureRepository.GetQualityModuleFailedReport(skip, maxResultCount, fromDate, toDate, projectNUmber, serialNumber, modelFamily, questionSet, true);
 
             return data.Tables[1];
@@ -188,7 +189,7 @@ namespace Service.Pattern.Service
 
 
         private List<DataTableColumn> GetReportColumnName()
-        { 
+        {
             var result = _storedProcedureRepository.GetSchemaForQualityFail();
 
             return result.Select((x, index) => new DataTableColumn
@@ -274,20 +275,20 @@ namespace Service.Pattern.Service
             var reportDataTable = new System.Data.DataTable("reportTable");
 
             //perpare my result here
-            reportDataTable = _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);  
+            reportDataTable = _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);
             var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
 
             result.TotalDataCount = reportDataTable.Rows.Count;
             result.TableData = json.Replace("\r\n", "");
             result.TotalDisplayRecord = reportDataTable.Rows.Count;
-            return result;   
+            return result;
         }
 
 
         public DataTable GetQualityModuleSummaryReportDataTable(DateTime? fromDate, DateTime? toDate, string modelFamily)
         {
             return _storedProcedureRepository.GetQualityModuleSummaryReport(fromDate, toDate, modelFamily);
-        } 
+        }
 
         private List<DataTableColumn> GetSummaryReportColumnName()
         {
@@ -299,8 +300,8 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { index + 1 },
                 title = x.Caption.ToCapitizeString(),
                 //width = x.width
-            }).ToList(); 
-          
+            }).ToList();
+
         }
         #endregion
 
@@ -320,10 +321,10 @@ namespace Service.Pattern.Service
                 aTargets = new int[] { 0 },
                 bSearchable = false,
                 bSortable = false,
-                title = "S.N." 
+                title = "S.N."
             });
 
-        
+
             reportColumns.Reverse();
             var htmlTable = new StringBuilder();
             var borderClass = "";
@@ -332,17 +333,18 @@ namespace Service.Pattern.Service
                 borderClass = (categoryRange.Contains(column.aTargets[0])) ? "apply-border" : string.Empty;
                 htmlTable.Append($"<th class='{borderClass}'>{column.mData}</th>");
             }
-            result.DataTableColumns = reportColumns.Select(x=> new DataTableColumn {
+            result.DataTableColumns = reportColumns.Select(x => new DataTableColumn
+            {
                 aTargets = x.aTargets,
                 bSearchable = x.bSearchable,
                 bSortable = x.bSortable,
                 mData = x.mData,
-                title = x.title, 
-                sClass = (categoryRange.Contains(x.aTargets[0])) ? "apply-border" : string.Empty 
+                title = x.title,
+                sClass = (categoryRange.Contains(x.aTargets[0])) ? "apply-border" : string.Empty
             });
             result.HTMLTable = htmlTable.ToString();
             return result;
-        }      
+        }
 
         public QAModuleReportDTO GetQualityModuleReport1Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
         {
@@ -350,20 +352,20 @@ namespace Service.Pattern.Service
             var reportDataTable = new System.Data.DataTable("reportTable");
 
             //perpare my result here
-            var dataSet = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate,  modelFamily, severity, exporting);
-             
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate, modelFamily, severity, exporting);
+
             reportDataTable = dataSet.Tables[0];
 
-            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented); 
-            result.TableData = json.Replace("\r\n", ""); 
+            var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
+            result.TableData = json.Replace("\r\n", "");
             return result;
         }
 
         public DataTable GetQualityModuleReport1DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false)
         {
-            var data = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate, modelFamily, severity, exporting); 
+            var data = _storedProcedureRepository.GetQualityModuleReport1Detail(fromDate, toDate, modelFamily, severity, exporting);
             return data.Tables[0];
-        } 
+        }
 
         private List<DataTableColumn> GetReport1ColumnName()
         {
@@ -373,8 +375,8 @@ namespace Service.Pattern.Service
             {
                 mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),//x.Caption.FirstCharToUpper(),
                 aTargets = new int[] { index + 1 },
-                title = x.Caption.ToCapitizeString() 
-            }).ToList(); 
+                title = x.Caption.ToCapitizeString()
+            }).ToList();
         }
         #endregion
 
@@ -459,6 +461,7 @@ namespace Service.Pattern.Service
         {
             var result = new QAModuleReportDTO();
             var reportColumns = GetReport2And3ColumnName(modelFamily, categories, severity, qualitymodel);
+
             reportColumns.Reverse();
             reportColumns.Add(new DataTableColumn
             {
@@ -484,26 +487,50 @@ namespace Service.Pattern.Service
             var result = new QAModuleReportDTO();
             var reportDataTable = new System.Data.DataTable("reportTable");
 
+            DataTable sortedReportTable = new DataTable();
             //perpare my result here
-            var dataSet = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity,qualitymodel , exporting);
+            var dataSet = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity, qualitymodel, exporting);
             try
             {
                 reportDataTable = dataSet.Tables[0];
+                sortedReportTable = reportDataTable.Clone();
+                Dictionary<string, int> sortedColumns = new Dictionary<string, int>();
+
+                //string[] columnNames = sortedReportTable.Columns.Cast<DataColumn>()
+                //                 .Select(x => x.ColumnName)
+                //                 //.TakeWhile(x=>x.)
+                //                 .ToArray();
+
+                var qualityModuleReport2and3DTOs = reportDataTable.ToQualityModuleReport2and3DTOList();
+
+                //var values = sortedReportTable.GetColumnValues(columnNames);
+                reportDataTable.ToSortHighestToLowestColumnList(qualityModuleReport2and3DTOs);
+               
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                 
-            } 
+                var message = ex.Message;
+            }
+
+
 
             var json = JsonConvert.SerializeObject(reportDataTable.ToDynamicList(), Formatting.Indented);
             result.TableData = json.Replace("\r\n", "");
             return result;
         }
 
+
         public DataTable GetQualityModuleReport2And3DataTable(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
         {
-            var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily,categories,adjRootCause, severity,qualitymodel, exporting);
-            return data.Tables[0];
+            var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity, qualitymodel, exporting);
+
+            var reportDataTable = data.Tables[0];
+
+            var qualityModuleReport2and3DTOs = reportDataTable.ToQualityModuleReport2and3DTOList();
+
+            reportDataTable.ToSortHighestToLowestColumnList(qualityModuleReport2and3DTOs);
+
+            return reportDataTable;
         }
 
 
@@ -520,7 +547,7 @@ namespace Service.Pattern.Service
         }
 
         #endregion
-         
+
         #region Report 4
         public QAModuleReportDTO GetInitQualityModuleReport4(string questions)
         {
@@ -594,4 +621,88 @@ namespace Service.Pattern.Service
 
 
     }
+
+    public static class DataTableExtensions
+    {
+        public static void SetColumnsOrder(this DataTable table, params String[] columnNames)
+        {
+            int columnIndex = 0;
+            foreach (var columnName in columnNames)
+            {
+                var data = table.Columns[columnName];
+
+                table.Columns[columnName].SetOrdinal(columnIndex);
+                columnIndex++;
+            }
+        }
+
+        public static Dictionary<string, int> GetColumnValues(this DataTable table, params String[] columnNames)
+        {
+            var result = new Dictionary<string, int>();
+
+            foreach (var columnName in columnNames)
+            {
+                string[] columnValue = table.AsEnumerable().Select(s => s.Field<string>(columnName)).ToArray<string>();
+
+                int x = 0;
+            }
+
+            return result;
+        }
+
+        public static List<QualityModuleReport2and3DTO> ToQualityModuleReport2and3DTOList(this DataTable dt)
+        {
+            var dictionary = new Dictionary<string, List<int>>();
+
+            foreach (DataRow row in dt.Rows)
+            {
+                foreach (DataColumn column in dt.Columns)
+                {
+                    if (column.Ordinal > 3)
+                    {
+                        if (!dictionary.ContainsKey(column.ColumnName))
+                            dictionary.Add(column.ColumnName, new List<int>());
+
+                        var objectData = row[column];
+                        var objectValue = Convert.ToString(objectData);
+                        int n = 0;
+                        bool isNumeric = int.TryParse(objectValue, out n);
+
+                        dictionary[column.ColumnName].Add(n);
+                    }
+                }
+            }
+
+            var result = new List<QualityModuleReport2and3DTO>();
+            int ordinalIndex = 4;
+            foreach (var item in dictionary)
+            {
+                result.Add(new QualityModuleReport2and3DTO
+                {
+                    ColumnName = item.Key,
+                    ColumnValueList = item.Value,
+                    OldOrdinalIndex = ordinalIndex++,
+                    TotalSum = item.Value.Sum()
+                });
+            }
+
+            return result.OrderByDescending(x=>x.TotalSum).ToList();
+        }
+
+        public static void ToSortHighestToLowestColumnList(this DataTable dt, List<QualityModuleReport2and3DTO> newSortedList)
+        {
+
+            int columnIndex = 4;
+            foreach (var columnSorted in newSortedList)
+            {
+                var data = dt.Columns[columnSorted.ColumnName];
+
+                dt.Columns[columnSorted.ColumnName].SetOrdinal(columnIndex);
+                columnIndex++;
+            }
+        }
+
+
+    }
+
 }
