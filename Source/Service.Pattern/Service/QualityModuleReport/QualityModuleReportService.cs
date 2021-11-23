@@ -493,8 +493,8 @@ namespace Service.Pattern.Service
             try
             {
                 reportDataTable = dataSet.Tables[0];
-                sortedReportTable = reportDataTable.Clone();
-                Dictionary<string, int> sortedColumns = new Dictionary<string, int>();
+                //sortedReportTable = reportDataTable.Clone();
+                //Dictionary<string, int> sortedColumns = new Dictionary<string, int>();
 
                 //string[] columnNames = sortedReportTable.Columns.Cast<DataColumn>()
                 //                 .Select(x => x.ColumnName)
@@ -545,6 +545,9 @@ namespace Service.Pattern.Service
                 title = x.Caption.ToCapitizeString()
             }).ToList();
         }
+
+       
+
 
         #endregion
 
