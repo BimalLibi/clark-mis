@@ -1,11 +1,16 @@
-﻿using ManufacturingInformationSystem.UI.CustomAttribute;
+﻿using ManufacturingInformationSystem.Entities.DTOModel;
+using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
+using Newtonsoft.Json;
+using Repository.Infrastructure.Extensions;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web.Mvc;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -23,7 +28,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public readonly IAdjustmentRootCauseService _adjustmentRootCauseService;
         private readonly IQAQuestionSeverityService _qAQuestionSeverityService;
         private readonly ITruckFamilyQuestionManagementService _truckFamilyQuestionManagementService;
-          
+
         public QualityModuleReportController(
             IAuthenticationHelper authenticationHelper,
             IQualityModuleReportService qualityModuleReportService,
@@ -61,8 +66,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Id = c.Id,
                 Name = c.Caption
             }), "Id", "Name");
-            return View("QualityModuleFailedReport"); 
-        } 
+            return View("QualityModuleFailedReport");
+        }
 
         #region Quality Module Failed Report
         [HttpGet]
@@ -202,15 +207,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
             {
                 Name = c
-            }), "Name", "Name"); 
+            }), "Name", "Name");
 
             ViewBag.QAQuestionSeveritySelectList = new SelectList(this._qAQuestionSeverityService.GetAllQAQuestionSeverity()
                 .OrderBy(x => x.DisplayOrder)
                 .Select(c => new
-            {
-                Id = c.Id,
-                Name = c.Name 
-            }), "Id", "Name");
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }), "Id", "Name");
 
             return View("QualityModuleReport1");
         }
@@ -231,13 +236,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult GetQualityModelReport1(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity)
-        { 
-            var draw = Convert.ToInt32(Request["draw"]); 
+        {
+            var draw = Convert.ToInt32(Request["draw"]);
             var data = _qualityModuleReportService.GetQualityModuleReport1Data(fromDate, toDate, truckmodelfamily, severity, false);
 
             return Json(new
             {
-                sEcho = draw, 
+                sEcho = draw,
                 iTotalRecords = data.TotalDataCount,
                 iTotalDisplayRecords = data.TotalDisplayRecord,
                 aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
@@ -248,7 +253,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelReport1(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity)
-        { 
+        {
             var data = _qualityModuleReportService.GetQualityModuleReport1DataTable(fromDate, toDate, truckmodelfamily, severity, true);
 
             var grid = new GridView();
@@ -347,18 +352,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult Report2And3()
         {
-            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().OrderBy(c=>c).Select(c => new
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().OrderBy(c => c).Select(c => new
             {
                 Name = c
             }), "Name", "Name");
 
-            ViewBag.QAQuestionCategorySelectList = new SelectList(this._qAQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(c=>c.Name).Where(x => x.IsActive).Select(c => new
+            ViewBag.QAQuestionCategorySelectList = new SelectList(this._qAQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(c => c.Name).Where(x => x.IsActive).Select(c => new
             {
                 Id = c.Id,
                 Name = c.Name
             }), "Id", "Name");
 
-            ViewBag.AdjRootCauseSelectList = new SelectList(this._adjustmentRootCauseService.GetAllAdjustmentRootCause().OrderBy(c=>c.Name).Where(x => x.IsActive).Select(c => new
+            ViewBag.AdjRootCauseSelectList = new SelectList(this._adjustmentRootCauseService.GetAllAdjustmentRootCause().OrderBy(c => c.Name).Where(x => x.IsActive).Select(c => new
             {
                 Id = c.Id,
                 Name = c.Name
@@ -386,9 +391,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
+        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity, string qualitymodel, DateTime? fromDate, DateTime? toDate, string adjRootCause)
         {
-            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity, qualitymodel);
+            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity, qualitymodel, fromDate, toDate, adjRootCause);
             return Json(new
             {
                 config = result
@@ -400,7 +405,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult GetQualityModelReport2And3(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
         {
             var draw = Convert.ToInt32(Request["draw"]);
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily,categories,adjRootCause, severity, qualitymodel, false);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, false);
+
+            //var requestRecordFound = JsonConvert.DeserializeObject<List<object>>(Convert.ToString(data.TableData));
+            //QAModuleReportDTO reorderColumn = null;
+
+            //if (requestRecordFound.Count > 0)
+            //{
+            //    reorderColumn = this.GetReport2And3SortedColumnName(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel);
+            //}
 
             return Json(new
             {
@@ -408,37 +421,59 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 iTotalRecords = data.TotalDataCount,
                 iTotalDisplayRecords = data.TotalDisplayRecord,
                 aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+                                                    // columnReorder = reorderColumn,
             }, JsonRequestBehavior.AllowGet);
         }
-         
+
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelReport2And3(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
         {
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTableAndSortedList(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
+
+            var dataTable = data.Item1;
+            var sortedColumnList = data.Item2;
 
             // columns name is primary key GUID of question which needs to be replaced by question title in final output
-            var columnLength = data.Columns.Count;
+            var columnLength = dataTable.Columns.Count;
             var questionLookup = new List<Guid>();
-            for(int index = 4; index < columnLength; index++)
+            for (int index = 4; index < columnLength; index++)
             {
-                questionLookup.Add(Guid.Parse(data.Columns[index].ColumnName.Replace("_", "-")));
+                questionLookup.Add(Guid.Parse(dataTable.Columns[index].ColumnName.Replace("_", "-")));
             }
             var questions = _qualityModuleReportService.GetTruckFamilyQualityModuleQuestions(questionLookup);
 
             var grid = new GridView();
-            grid.DataSource = data;
+            grid.DataSource = dataTable;
             grid.DataBind();
 
             var gridHeaderRow = grid.HeaderRow;
             columnLength = gridHeaderRow.Cells.Count;
-            
+
             // replace column header having primary key by question title
-            for(int index = 4; index < columnLength; index++)
+            for (int index = 4; index < columnLength; index++)
             {
                 gridHeaderRow.Cells[index].Text = questions.Where(c => c.Id == Guid.Parse(gridHeaderRow.Cells[index].Text.Replace("_", "-"))).First().Question;
             }
-            
+
+            // for footer             
+            for (int i = 0; i < sortedColumnList.Count; i++)
+            {
+                var item = sortedColumnList[i];
+                grid.FooterRow.Cells[i].Text = item.FooterValueString;
+
+                if (string.IsNullOrEmpty(item.FooterValueString) == false)
+                {
+                    grid.FooterRow.Cells[i].Font.Bold = true;
+                    grid.FooterRow.BackColor = System.Drawing.Color.Beige;
+                    //grid.FooterRow.Cells[1].HorizontalAlign = HorizontalAlign.Left;
+                }
+
+            }
+
+            // Tip: this make footer visible in excel file
+            grid.FooterRow.Visible = true;
+
             Response.ClearContent();
             Response.Buffer = true;
             Response.AddHeader("content-disposition", "attachment; filename=Summary_by_category_report_" + DateTime.Now.Ticks + ".xls");
@@ -538,15 +573,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamily(qualityModule, modelFamily); 
-                return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet); 
+                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamily(qualityModule, modelFamily);
+                return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
 
-                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet); 
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
             }
-          
+
         }
     }
 }

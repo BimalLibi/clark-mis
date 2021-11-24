@@ -80,7 +80,15 @@
             </tr>
         </tbody>
     </table>
-    <p id="mainTitle">Quality Adjustments</p>
+
+    @if (Model.QualityModuleTypeName.Equals("QA Final"))
+    {
+        <p id="mainTitle">Quality Final</p>
+    }
+    else
+    {
+        <p id="mainTitle">Quality Offline</p>
+    }
     <p id="subTitle"><span><u><b>@Model.QualityModuleTypeName</b></u></span></p>
     <table class="borderless_table">
         <tbody>

@@ -85,7 +85,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
                 if (foot.length) {
                     foot.html('');
                 }
-                
+
                 $('div.dataTables_scrollBody').hide();
 
             });
@@ -112,20 +112,27 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $("#report-header-table").html("");
             $("#table-list tbody").html("");
 
+            //var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
+            //var categories = $("#categories").val();
+            //var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+            //var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
+
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
             var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
             var categories = $("#categories").val();
+            var adjRootCause = $("#adjrootcause").val();
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
             var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
             $.ajax({
                 type: 'GET',
-                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity + '&qualitymodel=' + qualitymodel,
+                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity + '&qualitymodel=' + qualitymodel + '&fromDate=' + fromDate + '&toDate=' + toDate + '&adjRootCause=' + adjRootCause,
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
+                console.log('inital data => ', response)
                 $("#report-header-table").html(response.config.HTMLTable);
-                console.log(response.config.HTMLTable);
-                console.log(response.config.DataTableColumns);
                 refreshGrid(response.config.DataTableColumns);
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
@@ -177,6 +184,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
                     "dataSrc": function (response) {
                         //let resultList = JSON.parse(response.aaData);
                         dataSrcList = JSON.parse(response.aaData);
+                        console.log('GetQualityModelReport2And3 =>', response);
+                       
                         return dataSrcList;
                     },
                     "data": function (aoData) {
@@ -229,7 +238,6 @@ window.app.QualityModuleReport2And3 = (function ($) {
 
                 setTimeout(
                     function () {
-                        //do something special                        
                         fn_RenderTFootTable(dataSrcList, dataTableColumn);
                     }, 1000);
 
@@ -304,7 +312,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
     //            foot = $('<tfoot>').appendTo("#table-list");
 
     //        if (dataList.length > 0) {
-                
+
     //            var tfootRow = `<tr><td> </td>`;
 
     //            dataTableColumn.filter(x => x.mData != null).forEach(function (item, index, arr) {
@@ -321,7 +329,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
     //                    var sum = dataList.reduce((accumulator, curr) => { return accumulator + curr[item.mData] }, 0)
     //                    tfootRow += `<td>${sum}</td>`;
     //                }
-                   
+
 
     //            });
     //            tfootRow += `</tr>`;
@@ -340,8 +348,6 @@ window.app.QualityModuleReport2And3 = (function ($) {
         //console.log(dataTableColumn);
         //console.log(dataList);
         if (Array.isArray(dataList)) {
-            console.clear();
-            console.log(dataList);
 
             var foot = $('#table-list').find('tfoot');
             if (!foot.length) {
@@ -367,12 +373,11 @@ window.app.QualityModuleReport2And3 = (function ($) {
                         tfootRow += `<td>${count}</td>`;
                     }
                     else {
-                       
+
                         var isSumable = dataList
                             .filter((element) => { return element[item.mData] != null })
                             .reduce((acc, currentItem) => {
                                 var currentValue = currentItem[item.mData];
-                                console.log(currentValue);
 
                                 if (currentValue != null) {
                                     return !isNaN(parseFloat(currentItem[item.mData])) && !isNaN(currentItem[item.mData]);
@@ -397,7 +402,7 @@ window.app.QualityModuleReport2And3 = (function ($) {
 
                 foot.append($(tfootRow));
             }
-            
+
 
         }
 
