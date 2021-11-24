@@ -112,17 +112,26 @@ window.app.QualityModuleReport2And3 = (function ($) {
             $("#report-header-table").html("");
             $("#table-list tbody").html("");
 
+            //var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
+            //var categories = $("#categories").val();
+            //var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+            //var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
+
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
             var truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
             var categories = $("#categories").val();
+            var adjRootCause = $("#adjrootcause").val();
             var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
             var qualitymodel = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val().join(',') : "";
 
             $.ajax({
                 type: 'GET',
-                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity + '&qualitymodel=' + qualitymodel,
+                url: '/QualityModuleReport/InitQualityModelReport2And3?modelFamily=' + truckmodelfamily + '&categories=' + categories + '&severity=' + severity + '&qualitymodel=' + qualitymodel + '&fromDate=' + fromDate + '&toDate=' + toDate + '&adjRootCause=' + adjRootCause,
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
+                console.log('inital data => ', response)
                 $("#report-header-table").html(response.config.HTMLTable);
                 refreshGrid(response.config.DataTableColumns);
             }).fail(function (err) {
@@ -175,11 +184,8 @@ window.app.QualityModuleReport2And3 = (function ($) {
                     "dataSrc": function (response) {
                         //let resultList = JSON.parse(response.aaData);
                         dataSrcList = JSON.parse(response.aaData);
-                        console.log('GetQualityModelReport2And3 =>', dataSrcList);
-                        if (dataSrcList.length > 0) {
-                            // call rerender Table 
-                            $.getJSON("/QualityModuleReport/GetQualityModelReport2And3",)
-                        }
+                        console.log('GetQualityModelReport2And3 =>', response);
+                       
                         return dataSrcList;
                     },
                     "data": function (aoData) {

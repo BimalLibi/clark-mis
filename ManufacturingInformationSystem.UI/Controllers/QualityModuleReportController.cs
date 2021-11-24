@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
+using Newtonsoft.Json;
 using Repository.Infrastructure.Extensions;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
@@ -390,19 +391,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
+        public JsonResult InitQualityModelReport2And3(string modelFamily, string categories, string severity, string qualitymodel, DateTime? fromDate, DateTime? toDate, string adjRootCause)
         {
-            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity, qualitymodel);
+            var result = _qualityModuleReportService.GetInitQualityModuleReport2And3(modelFamily, categories, severity, qualitymodel, fromDate, toDate, adjRootCause);
             return Json(new
             {
                 config = result
             }, JsonRequestBehavior.AllowGet);
         }
-
-        [HttpGet]
-        //[CustomAuthorize(Module = "QualityModuleReport")]
-
-
 
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
@@ -411,12 +407,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var draw = Convert.ToInt32(Request["draw"]);
             var data = _qualityModuleReportService.GetQualityModuleReport2And3Data(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, false);
 
-            QAModuleReportDTO reorderColumn = null;
+            //var requestRecordFound = JsonConvert.DeserializeObject<List<object>>(Convert.ToString(data.TableData));
+            //QAModuleReportDTO reorderColumn = null;
 
-            if (data.TotalDataCount > 0)
-            {
-                reorderColumn = this.GetReport2And3SortedColumnName(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel);
-            }
+            //if (requestRecordFound.Count > 0)
+            //{
+            //    reorderColumn = this.GetReport2And3SortedColumnName(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel);
+            //}
 
             return Json(new
             {
@@ -424,66 +421,30 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 iTotalRecords = data.TotalDataCount,
                 iTotalDisplayRecords = data.TotalDisplayRecord,
                 aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
-                columnReorder = reorderColumn,
+                                                    // columnReorder = reorderColumn,
             }, JsonRequestBehavior.AllowGet);
         }
-
-
-        private QAModuleReportDTO GetReport2And3SortedColumnName(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
-        {
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
-
-            var report2and3DTOList = data.ToQualityModuleReport2and3DTOList();
-
-            var sortedDataTableColumnLits = report2and3DTOList.Select((x, index) => new DataTableColumn
-            {
-                mData = x.ColumnName.ChangeToCamelCase().RemoveAllSpecialCharacters(),
-                aTargets = new int[] { index + 1 },
-                title = x.ColumnName
-            }).ToList();
-
-            sortedDataTableColumnLits.Reverse();
-            sortedDataTableColumnLits.Add(new DataTableColumn
-            {
-                mData = null,
-                aTargets = new int[] { 0 },
-                bSearchable = false,
-                bSortable = false,
-                title = "S.N."
-            });
-            sortedDataTableColumnLits.Reverse();
-            var htmlTable = new StringBuilder();
-            foreach (var column in sortedDataTableColumnLits)
-            {
-                htmlTable.Append("<th>" + column.mData + "</th>");
-            }
-            var result = new QAModuleReportDTO();
-
-            result.DataTableColumns = sortedDataTableColumnLits;
-            result.HTMLTable = htmlTable.ToString();
-            return result;
-
-
-        }
-
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelReport2And3(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string categories, string adjRootCause, string severity, string qualitymodel)
         {
-            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTable(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
+            var data = _qualityModuleReportService.GetQualityModuleReport2And3DataTableAndSortedList(fromDate, toDate, truckmodelfamily, categories, adjRootCause, severity, qualitymodel, true);
+
+            var dataTable = data.Item1;
+            var sortedColumnList = data.Item2;
 
             // columns name is primary key GUID of question which needs to be replaced by question title in final output
-            var columnLength = data.Columns.Count;
+            var columnLength = dataTable.Columns.Count;
             var questionLookup = new List<Guid>();
             for (int index = 4; index < columnLength; index++)
             {
-                questionLookup.Add(Guid.Parse(data.Columns[index].ColumnName.Replace("_", "-")));
+                questionLookup.Add(Guid.Parse(dataTable.Columns[index].ColumnName.Replace("_", "-")));
             }
             var questions = _qualityModuleReportService.GetTruckFamilyQualityModuleQuestions(questionLookup);
 
             var grid = new GridView();
-            grid.DataSource = data;
+            grid.DataSource = dataTable;
             grid.DataBind();
 
             var gridHeaderRow = grid.HeaderRow;
@@ -495,14 +456,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 gridHeaderRow.Cells[index].Text = questions.Where(c => c.Id == Guid.Parse(gridHeaderRow.Cells[index].Text.Replace("_", "-"))).First().Question;
             }
 
-            var footerRow = grid.FooterRow;
-            footerRow.Cells[0].Font.Bold = true;
-            footerRow.Cells[3].Font.Bold = true;
-            footerRow.Cells[0].HorizontalAlign = HorizontalAlign.Center;
-            footerRow.Cells[3].HorizontalAlign = HorizontalAlign.Center;
-            footerRow.Cells[0].Text = "Total Sales";
-            footerRow.Cells[3].Text = 12.ToString("F");
+            // for footer             
+            for (int i = 0; i < sortedColumnList.Count; i++)
+            {
+                var item = sortedColumnList[i];
+                grid.FooterRow.Cells[i].Text = item.FooterValueString;
 
+                if (string.IsNullOrEmpty(item.FooterValueString) == false)
+                {
+                    grid.FooterRow.Cells[i].Font.Bold = true;
+                    grid.FooterRow.BackColor = System.Drawing.Color.Beige;
+                    //grid.FooterRow.Cells[1].HorizontalAlign = HorizontalAlign.Left;
+                }
+
+            }
+
+            // Tip: this make footer visible in excel file
+            grid.FooterRow.Visible = true;
 
             Response.ClearContent();
             Response.Buffer = true;
