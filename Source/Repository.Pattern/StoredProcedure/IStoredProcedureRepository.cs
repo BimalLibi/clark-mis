@@ -52,5 +52,6 @@ namespace Repository.Pattern.Repositories
         List<CTWTSchedulePickListPrintDTO> GetCTWTSchedulesPickListPrintByProjectSheet(Guid projectSheetId);
         List<ProcessSheetMaterialsDTO> GetMaterials();
         List<GetMaterialsDTO> QueueMaterialsData();
+        DataSet GetQualityModuleReport7QueryData(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, string questionId, bool exporting = false);
     }
 }

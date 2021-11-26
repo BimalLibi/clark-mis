@@ -1058,5 +1058,71 @@ namespace Repository.Pattern.Ef6.Repositories
             }
         }
 
+        #region Report7
+
+        public DataSet GetQualityModuleReport7QueryData(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, string questionId, bool exporting = false)
+        {
+            DataSet ds = new DataSet();
+
+            var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
+            using (var con = new SqlConnection(connectionString))
+            using (var cmd = new SqlCommand("GetQualityModuleReport7Details", con))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                var parameters = new List<SqlParameter>();
+
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "fromDate",
+                    Value = !fromDate.HasValue ? null : fromDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "toDate",
+                    Value = !toDate.HasValue ? null : toDate
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "modelFamily",
+                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "severity",
+                    Value = string.IsNullOrEmpty(severity) ? null : severity
+                });
+                parameters.Add(new SqlParameter()
+                {
+                    ParameterName = "questionId",
+                    Value = string.IsNullOrEmpty(questionId) ? null : questionId
+                });
+
+                if (exporting)
+                {
+                    parameters.Add(new SqlParameter()
+                    {
+                        ParameterName = "exporting",
+                        Value = 1
+                    });
+                }
+
+                cmd.Parameters.AddRange(parameters.ToArray());
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 300;
+                try
+                {
+                    da.Fill(ds);
+                }
+                catch (Exception e)
+                {
+                    return ds;
+                }
+            }
+
+            return ds;
+        }
+
+
+        #endregion
     }
 }

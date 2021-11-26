@@ -167,6 +167,14 @@
                         </a>
                     </li>
                 }
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
+                {
+                    <li class="has_sub" id="QualityModuleReport1">
+                        <a href="/QualityModuleReport/Report7" class="w waves-effect ">
+                            <span class="xn-text"> Comment Summary By Model Question</span>
+                        </a>
+                    </li>
+                }s
                 <li class="has_sub" id="qausermanual">
                     <a href="/resources/qausermanual.pdf" target="_blank" class="w waves-effect">
                         <span class="xn-text"> User Manual</span>

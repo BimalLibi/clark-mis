@@ -1,0 +1,176 @@
+﻿@{
+    ViewBag.Title = "Comment Summary By Model Question";
+    var fromDate = DateTime.Now.ToString("MM/dd/yyyy");
+    var endDate = DateTime.Now.ToString("MM/dd/yyyy");
+    ViewBag.Layout = "~/Views/Shared/_Layout.cshtml";
+    var TruckFamiliesSelectList = (IEnumerable<SelectListItem>)ViewBag.TruckFamiliesSelectList;
+    var SeveritySelectList = (IEnumerable<SelectListItem>)ViewBag.QAQuestionSeveritySelectList;
+    var QualityModelSelectList = (IEnumerable<SelectListItem>)ViewBag.QualityModelSelectList;
+
+}
+@section breadCrumb{
+
+    <ul class="breadcrumb">
+        <li><a href="/Home/Index">Home</a></li>
+        <li class="active">@ViewBag.Title</li>
+    </ul>
+}
+<style>
+    table.dataTable tbody tr td:last-child {
+        text-align: left;
+        background-color: none !important;
+    }
+
+    /*table {
+        white-space: nowrap;
+    }*/
+
+    table.dataTable {
+        margin: 0 auto;
+        width: 100%;
+        clear: both;
+        border-collapse: collapse;
+        table-layout: fixed;
+        /*word-wrap: break-word;*/
+        word-wrap: normal;
+    }
+
+    .btn .fa {
+        margin-left: -5px;
+    }
+        table.dataTable thead tr th {
+            width: 90px !important;
+        }
+
+            table.dataTable thead tr th:nth-child(1) {
+                width: 10px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(3) {
+                width: 100px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(4) {
+                width: 100px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(8) {
+                width: 70px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(10) {
+                width: 70px !important;
+            }
+
+            table.dataTable thead tr th:nth-child(11) {
+                width: 70px !important;
+            }
+
+    #table-list tbody tr td {
+        background-color: lightgray !important;
+    }
+
+    .apply-border {
+        border-right: 2px solid gray !important;
+    }
+
+    table.table tfoot tr td {
+        padding: 4px 15px;
+    }
+
+    table.table tfoot tr {
+        border-top: 3px solid #6E6E6E;
+        border-bottom: 3px solid #6E6E6E;
+    }
+
+</style>
+<div class="row">
+    <div class="col-sm-6">
+    </div>
+
+</div>
+<div class="row" id="test">
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="clearfix">
+                <div class="tab-pane active" id="tab-first">
+                    <!-- PAGE CONTENT WRAPPER -->
+                    <input type="hidden" id="pageTitle" value="Comment Summary By Model Question" />
+                    <div class="panel-heading shadow-header">
+                        <div class="row">
+                            <div class="form-group  col-md-3 col-sm-6">
+                                <label>Date From</label>
+                                <input type="text" class="date form-control" id="fromDate" name="fromDate" value="@fromDate" />
+                            </div>
+                            <div class="form-group  col-md-3 col-sm-6">
+                                <label>Date To</label>
+                                <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
+                            </div>
+                            <div class="form-group col-md-3 col-sm-6">
+                                <label>Family</label>
+                                @Html.DropDownList("truckmodelfamily", TruckFamiliesSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "truckmodelfamily", @id = "truckmodelfamily" })
+                            </div>
+                            <div class="form-group col-md-3 col-sm-6">
+                                <label>Severity</label>
+                                @Html.DropDownList("severity", SeveritySelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "severity", @id = "severity", @multiple = "multiple" })
+                            </div>
+                            <div class="form-group col-md-3 col-sm-6">
+                                <label>QA Question Set</label>
+                                @Html.DropDownList("qualitymodel", QualityModelSelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "qualitymodel", @id = "qualitymodel" })
+                            </div>
+                            <div class="form-group col-md-3 col-sm-6">
+                                <label>Questions</label>
+                                <select class="form-control select2" name="questions" id="questions">
+                                    <option value='' selected>Select Question</option>
+                                </select>
+                                @* @Html.DropDownList("categories", QAQuestionCategorySelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "categories", @id = "categories" })*@
+                            </div>
+                            <div class="form-group col-md-1 col-sm-2">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnSearch" class="btn btn-success add-btn">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                            <div class="form-group col-md-1 col-sm-2">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="button" id="btnResetSearchFilter" class="btn btn-warning add-btn">
+                                    <i class="fa fa-refresh"></i> Reset
+                                </button>
+                            </div>
+                            @*<div class="form-group col-md-1 col-sm-2">
+                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                <button type="submit" id="btnExport" class="btn btn-info add-btn">
+                                    <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export
+                                </button>
+                            </div>*@
+                        </div>
+                    </div>
+                    <div class="panel-body" style="padding: 30px 30px 30px;">
+                        <div class="row clearfix" style="display: block; height: auto; overflow-x: auto;" id="QAModelReport">
+                            <div class="table-responsive">
+                                <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                                    <thead>
+                                        <tr id="report-header-table"></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <link href="~/Content/sweetalert.css" rel="stylesheet" />
+    <script src="~/Scripts/sweetalert.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/modules/drilldown.js"></script>
+    <script src="~/Scripts/App/QualityModuleReport/QualityModuleReport7.js"></script>
+    <script>
+    </script>
+}

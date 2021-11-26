@@ -583,5 +583,89 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
         }
+
+        [Route("QualityModuleReport/report7")]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult Report7()
+        {
+            ViewBag.TruckFamiliesSelectList = new SelectList(this._truckFamilyService.GetTruckFamily().Select(c => new
+            {
+                Name = c
+            }), "Name", "Name");
+
+            ViewBag.QAQuestionSeveritySelectList = new SelectList(this._qAQuestionSeverityService.GetAllQAQuestionSeverity()
+                .OrderBy(x => x.DisplayOrder)
+                .Select(c => new
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                }), "Id", "Name");
+
+            ViewBag.QualityModelSelectList = new SelectList(this._qualityModuleService.GetAll().Select(c => new
+            {
+                Id = c.Id,
+                Name = c.Caption
+            }), "Id", "Name");
+
+
+            return View("QualityModuleReport7");
+        }
+
+        #region Comment summary by model question Report
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult InitQualityModelReport7()
+        {
+            var result = _qualityModuleReportService.GetInitQualityModuleReport7();
+            return Json(new
+            {
+                config = result
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult GetQualityModelReport7(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity, string questions)
+        {
+            var draw = Convert.ToInt32(Request["draw"]);
+            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, truckmodelfamily, severity, questions, false);
+
+            return Json(new
+            {
+                sEcho = 0,
+                iTotalRecords = data.TotalDataCount,
+                iTotalDisplayRecords = data.TotalDisplayRecord,
+                aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public ActionResult ExportQualityModelReport7(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity, string questions)
+        {
+            var data = _qualityModuleReportService.GetQualityModuleReport7ExportExcelData(fromDate, toDate, truckmodelfamily, severity, questions, true);
+
+            var grid = new GridView();
+            grid.DataSource = data;
+            grid.DataBind();
+            Response.ClearContent();
+            Response.Buffer = true;
+            Response.AddHeader("content-disposition", "attachment; filename=Inspection_summary_report_" + DateTime.Now.Ticks + ".xls");
+            Response.ContentType = "application/ms-excel";
+            Response.Charset = "";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+
+            grid.RenderControl(htw);
+
+            Response.Output.Write(sw.ToString());
+            Response.Flush();
+            Response.End();
+            return View(); //add your view here
+        }
+
+        #endregion Comment summary by model question Report
     }
 }
