@@ -457,7 +457,6 @@ window.app.QuestionCreate = (function ($) {
             });
 
             $(document).on('click', '#warning-box .btn-Ok', function (e) {
-                debugger;
                 e.preventDefault();
                 $('#warning-box').removeClass('open');
                 var obj = $(this).data('param');
@@ -649,8 +648,8 @@ window.app.QuestionCreate = (function ($) {
                 warningBox(message, param, 'DELETE-QUESTION-FILE');
             });
 
-        $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
-        $(document).on('hidden.bs.modal', '#set-QuestionFile', fnOnFileModalClose);
+            $(document).on('change', '.btn-changefile', fnChangeQuestionFile);
+            $(document).on('hidden.bs.modal', '#set-QuestionFile', fnOnFileModalClose);
 
 
 
@@ -884,7 +883,7 @@ window.app.QuestionCreate = (function ($) {
             if (questionIds.length && truckFamilyName) {
                 $.ajax({
                     /*url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',*/
-                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',                    
+                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamily',
                     type: 'POST',
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
@@ -1467,7 +1466,7 @@ window.app.QuestionCreate = (function ($) {
 
         //e.preventDefault();
         //var fileId = $(this).attr("data-fileid");       
-        
+
 
         // var param = { questionFileId: fileId }; //
         $('#loadingDiv').show();
@@ -1477,21 +1476,20 @@ window.app.QuestionCreate = (function ($) {
             type: "POST",
             data: param,
             async: false,
+            cache: false,
             success: function (data, textStatus, jqXHR) {
 
-                debugger;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                errorBox(errorThrown);
+            },
+            complete: function () {
+                /* $('#loadingDiv').hide();*/
                 $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: $('#questionId').val() }, function (response) {
-                    debugger;
                     frmDialogQuestionFile.find('div.modal-body').html(response);
                     //frmDialogQuestionFile.modal({ backdrop: 'static' });
                     //frmDialogQuestionFile.find('.modal-title').html(question);
                 });
-
-                $('#loadingDiv').hide();
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-
-                $('#loadingDiv').hide();
             }
         });
 
@@ -1499,7 +1497,7 @@ window.app.QuestionCreate = (function ($) {
 
     fnChangeQuestionFile = function (e) {
 
-        e.preventDefault();
+        // e.preventDefault();
         var fileSelectionName = $(this).attr("data-fileselectionname");
         var questionId = $('#questionId').val();
 
@@ -1509,50 +1507,50 @@ window.app.QuestionCreate = (function ($) {
         form_data.append('questionId', questionId);
         form_data.append('fileSectionName', fileSelectionName);
 
-        $('#loadingDiv').show();
 
         $.ajax({
             url: "/TruckFamilyQuestionManagement/UpdateQuestionFile",
             type: "POST",
             data: form_data,
+            cache: false,
+            async: true,
             contentType: false,
             processData: false,
-            async: false,
+            beforeSend: function (jqXHR) {
+                //debugger;
+               // $('#loadingDiv').show();
+            },
             success: function (data, textStatus, jqXHR) {
-               
-                console.log(data);
-                $('#loadingDiv').hide();
-
+                // $('#loadingDiv').hide();
                 if (data.success) {
-                    $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
-                        frmDialogQuestionFile.find('div.modal-body').html(response);
-                        //frmDialogQuestionFile.modal({ backdrop: 'static' });
-                        //frmDialogQuestionFile.find('.modal-title').html(question);
-                    });
                     successBox(data.message);
                 }
                 else {
                     errorBox(data.message);
                 }
-               
-                
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                               
                 errorBox(errorThrown);
-                return false;
+            },
+            complete: function () {
                 $('#loadingDiv').hide();
+                $.get('/TruckFamilyQuestionManagement/GetQuestionFileView', { questionId: questionId }, function (response) {
+                    frmDialogQuestionFile.find('div.modal-body').html(response);
+                    //frmDialogQuestionFile.modal({ backdrop: 'static' });
+                    //frmDialogQuestionFile.find('.modal-title').html(question);
+                });
             }
         });
 
+
     };
-    
+
 
     fnOnFileModalClose = function () {
-       $("#set-QuestionFile div.modal-body").html('');        
+        $("#set-QuestionFile div.modal-body").html('');
     }
 
-  
+
 
     return {
         onDocumentReady: onDocumentReady

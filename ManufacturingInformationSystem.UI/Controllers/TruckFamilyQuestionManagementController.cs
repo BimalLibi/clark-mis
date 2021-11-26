@@ -870,15 +870,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             var maxFileSize = ConfigurationManager.AppSettings["MaxQuestionPDFUploadSize"];
             Int64 maximumFileSize = Convert.ToInt64(maxFileSize);
+            var isvalid = maximumFileSize >= fileSize;
 
-            return fileSize >= maximumFileSize ? false : true;
+            return isvalid;
         }
         public bool IsVideoFileSizeValid(int fileSize)
         {
             var maxFileSize = ConfigurationManager.AppSettings["MaxQuestionVideoUploadSize"];
             Int64 maximumFileSize = Convert.ToInt64(maxFileSize);
+            var isvalid = maximumFileSize >= fileSize;
 
-            return fileSize >= maximumFileSize ? false : true;
+            return isvalid;
         }
 
         [HttpGet]
