@@ -3088,7 +3088,7 @@
                     $('#search-question-textbox').off('change').on('change', function (e) {
                         e.preventDefault();
 
-                        var searchkeyword = $('#search-question-textbox').val().toLowerCase();
+                        var searchkeyword = $('#search-question-textbox').val().trim().toLowerCase();
 
                         if (searchkeyword.length > 2) {
 
