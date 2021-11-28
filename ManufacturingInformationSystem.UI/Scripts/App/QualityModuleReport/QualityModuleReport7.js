@@ -1,5 +1,7 @@
 ﻿/// <reference path="../../jquery-2.1.1.min.js" />
 
+/*const { debug } = require("console");*/
+
 
 if (!window.app) {
     window.app = {};
@@ -8,10 +10,12 @@ if (!window.app) {
 window.app.QualityModuleReport1 = (function ($) {
     var view = $('#table-list');
     var table;//= view.DataTable();      
+    var tableDataArr = [];
 
     var onDocumentReady = function () {
         initEvent();
         initUI();
+        
     },
         initEvent = function () {
             $('#qualitymodel').select2({
@@ -27,22 +31,24 @@ window.app.QualityModuleReport1 = (function ($) {
             });
 
             fnSetQuestionDropdown = function () {
-
+                debugger;
                 // $("#questions").html("<option  value='' selected>Select Question</option>");
                 $("#questions").select2('destroy');
                 $("#questions").select2({
                     placeholder: "Select Question",
                 });
 
-                var qualitymodule = $("#qualitymodel").val();
-                var modelFamily = $("#truckmodelfamily").val();
+                var qualitymoduleJson = $("#qualitymodel").val();
+                var modelFamilyJson = $("#truckmodelfamily").val();
+                var serverityJson = $('#severity').select2("val") //.join(',');
+                debugger;
                 if (!qualitymodule || !modelFamily) {
                     return;
                 }
 
                 $.ajax({
                     type: 'GET',
-                    url: '/QualityModuleReport/GetQuestionsByQualityModuleAndModelFamily?qualityModule=' + qualitymodule + "&modelFamily=" + modelFamily,
+                    url: '/QualityModuleReport/GetQuestionsByReport7Filter?families=' + modelFamilyJson + '&serverities=' + serverityJson + '&qualitymodules=' + qualitymoduleJson,
                     contentType: "application/json; charset=utf-8",
                     dataType: "json"
                 }).done(function (response) {
@@ -163,6 +169,8 @@ window.app.QualityModuleReport1 = (function ($) {
             $("#table-list tbody").html("");
 
             var questions = $("#questions").val();
+            refreshGrid_Client();
+           
 
             //if (!questions || questions == null || questions == undefined || questions == "") {
             //    swal(
@@ -173,22 +181,144 @@ window.app.QualityModuleReport1 = (function ($) {
             //    return;
             //}
 
-            $.ajax({
-                type: 'GET',
-                url: '/QualityModuleReport/InitQualityModelReport7',
-                contentType: "application/json; charset=utf-8",
-                dataType: "json"
-            }).done(function (response) {
-                $("#report-header-table").html(response.config.HTMLTable);
+            //$.ajax({
+            //    type: 'GET',
+            //    url: '/QualityModuleReport/InitQualityModelReport7',
+            //    contentType: "application/json; charset=utf-8",
+            //    dataType: "json"
+            //})
+            //    .done(function (response) {
+            //        $("#report-header-table").html(response.config.HTMLTable);
 
-                refreshGrid(response.config.DataTableColumns);
-            }).fail(function (err) {
-                var message = "Error occurred. Query cannot be processed.";
-                errorBox(message);
-                // notification(message, error);
-                return false;
-            });
+            //        refreshGrid(response.config.DataTableColumns);
+            //    })
+            //    .fail(function (err) {
+            //        var message = "Error occurred. Query cannot be processed.";
+            //        errorBox(message);
+            //        // notification(message, error);
+            //        return false;
+            //    });
         },
+        refreshGrid_Client = function () {
+
+            var table = view.DataTable({
+                data: tableDataArr,
+                "orderSequence": ["desc"],
+                "searching": false,                
+
+                "bAutoWidth": false,
+
+                "aoColumnDefs": [
+                    {
+                        "mData": 'Sequence',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [0]
+                    },
+                    {
+                        "mData": 'Question',
+                        "bSearchable": true,
+                        "bSortable": false,
+                        "aTargets": [1]
+                    },
+                    {
+                        "mData": 'IsActive',
+                        "bSearchable": false,
+                        "bSortable": false,
+                        "aTargets": [2],
+                        "mRender": function (data, type, full) {
+                            var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
+                            return isActiveCell;
+                        }
+                    },
+                    {
+                        "mData": 'Id',
+                        "aTargets": [3],
+                        "bSortable": false,
+                        "bSearchable": false,
+                        "mRender": function (data, type, full) {
+                            var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
+                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp; Edit</button> ';
+
+                            actionButton += '<button class="btn btn-success no-border btnGetQuestionFileView" data-Id="' + data
+                                + '" title="Files"><i class="fa fa-upload"></i></button> ';
+
+                            if (!full.HasBeenReferenced) {
+                                actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
+                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp; Delete</button> ';
+                            }
+
+
+
+
+                            return actionButton;
+                        }
+                    }
+
+
+                ],
+
+                "fnDrawCallback": function (oSettings) {
+                    $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+                },
+                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                    $('.page-content').css('height', $('.page-container').height());
+                },
+                "oLanguage": {
+                    "sLengthMenu": "_MENU_ ",
+                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
+                },
+                //"createdRow": function (row, data, index) {
+                //    var pageInfo = table.page.info();
+                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
+                //}
+
+
+            });
+
+            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
+            table.on('search.dt', function () {
+
+                var regex = /\<(.*?)/;
+                var searchValue = table.search();
+                if (regex.test(searchValue)) {
+                    $('.dataTables_filter input[type="search"]').val("");
+                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
+                    table.search("");
+                }
+
+            });
+            // tableStyles();
+
+            $("#table-list_filter,#table-list_length").hide();
+            $('#search-table-textbox').on('keyup', function (e) {
+
+                let value = $(this).val() || '';
+
+                if (value.length == 0 || value.length > 2) {
+                    var table = view.DataTable();
+                    table.search(value).draw();
+                }
+                else {
+                    return;
+                }
+
+            });
+
+            $('#btn-reset-search').on('click', function (e) {
+
+                var textValue = $('#search-table-textbox').val();
+                if (textValue.length > 0) {
+                    $('#search-table-textbox').val('').trigger('keyup');
+                }
+
+            });
+
+
+        },
+
+
         tableStyles = function () {
             $('.dataTables_filter input').addClass("input-small");
             //$('.dataTables_filter input').parent().parent().parent().addClass("text-right");
@@ -234,9 +364,9 @@ window.app.QualityModuleReport1 = (function ($) {
                     "data": function (aoData) {
                         aoData.fromDate = $('#fromDate').val();
                         aoData.toDate = $('#toDate').val();
-                        aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
-                        aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
-                        // aoData.qualityModuleIds = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val() : "";
+                        //aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
+                        //aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                        //// aoData.qualityModuleIds = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val() : "";
                         aoData.questions = $("#questions").val();
                     },
                     "dataSrc": function (response) {

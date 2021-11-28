@@ -1060,7 +1060,7 @@ namespace Repository.Pattern.Ef6.Repositories
 
         #region Report7
 
-        public DataSet GetQualityModuleReport7QueryData(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, string questionId, bool exporting = false)
+        public DataSet GetQualityModuleReport7QueryData(DateTime? fromDate, DateTime? toDate, string questionIds, bool exporting = false)
         {
             DataSet ds = new DataSet();
 
@@ -1081,20 +1081,20 @@ namespace Repository.Pattern.Ef6.Repositories
                     ParameterName = "toDate",
                     Value = !toDate.HasValue ? null : toDate
                 });
+                //parameters.Add(new SqlParameter()
+                //{
+                //    ParameterName = "modelFamily",
+                //    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
+                //});
+                //parameters.Add(new SqlParameter()
+                //{
+                //    ParameterName = "severity",
+                //    Value = string.IsNullOrEmpty(severity) ? null : severity
+                //});
                 parameters.Add(new SqlParameter()
                 {
-                    ParameterName = "modelFamily",
-                    Value = string.IsNullOrEmpty(modelFamily) ? null : modelFamily
-                });
-                parameters.Add(new SqlParameter()
-                {
-                    ParameterName = "severity",
-                    Value = string.IsNullOrEmpty(severity) ? null : severity
-                });
-                parameters.Add(new SqlParameter()
-                {
-                    ParameterName = "questionId",
-                    Value = string.IsNullOrEmpty(questionId) ? null : questionId
+                    ParameterName = "questionIds",
+                    Value = string.IsNullOrEmpty(questionIds) ? null : questionIds
                 });
 
                 if (exporting)

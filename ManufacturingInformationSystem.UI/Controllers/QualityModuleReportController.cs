@@ -613,23 +613,39 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region Comment summary by model question Report
 
-        [HttpGet]
-        //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult InitQualityModelReport7()
+        public JsonResult GetQuestionsByReport7Filter(string qualityModule, string modelFamily)
         {
-            var result = _qualityModuleReportService.GetInitQualityModuleReport7();
-            return Json(new
+            try
             {
-                config = result
-            }, JsonRequestBehavior.AllowGet);
+                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamily(qualityModule, modelFamily);
+                return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+
         }
+
+
+        //[HttpGet]
+        ////[CustomAuthorize(Module = "QualityModuleReport")]
+        //public JsonResult InitQualityModelReport7()
+        //{
+        //    var result = _qualityModuleReportService.GetInitQualityModuleReport7();
+        //    return Json(new
+        //    {
+        //        config = result
+        //    }, JsonRequestBehavior.AllowGet);
+        //}
 
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public JsonResult GetQualityModelReport7(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity, string questions)
         {
             var draw = Convert.ToInt32(Request["draw"]);
-            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, truckmodelfamily, severity, questions, false);
+            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questions, false);
 
             return Json(new
             {
@@ -643,9 +659,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpGet]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public ActionResult ExportQualityModelReport7(DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity, string questions)
+        public ActionResult ExportQualityModelReport7(DateTime? fromDate, DateTime? toDate, string questionIds)
         {
-            var data = _qualityModuleReportService.GetQualityModuleReport7ExportExcelData(fromDate, toDate, truckmodelfamily, severity, questions, true);
+            var data = _qualityModuleReportService.GetQualityModuleReport7ExportExcelData(fromDate, toDate, questionIds, true);
 
             var grid = new GridView();
             grid.DataSource = data;

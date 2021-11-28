@@ -39,8 +39,8 @@ namespace Service.Pattern.Service
 
         List<TruckFamilyQualityModuleQuestion> GetTruckFamilyQualityModuleQuestions(List<Guid> QuestionIds);
 
-        QAModuleReportDTO GetInitQualityModuleReport7();
-        QAModuleReportDTO GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, string questionId, bool exporting = false);
-        DataTable GetQualityModuleReport7ExportExcelData(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, string questionId, bool exporting = false);
+        //QAModuleReportDTO GetInitQualityModuleReport7();
+        QAModuleReportDTO GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate, string questionId, bool exporting = false);
+        DataTable GetQualityModuleReport7ExportExcelData(DateTime? fromDate, DateTime? toDate, string questionIds, bool exporting = false);
     }
 }
