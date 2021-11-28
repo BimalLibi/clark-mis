@@ -1340,7 +1340,7 @@ namespace Service.Pattern.Service
                              join questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
                              on question.TruckFamilyQualityModuleQuestionSetId equals questionSet.Id
                              where qualityModuleIdList.Contains(questionSet.QualityModuleId) && modelFamilyList.Contains(questionSet.TruckFamily)
-                                   && question.QuestionTypeId == new Guid("697EAE3C-EFDE-4B9E-8CEA-391F177A1E9B")
+                                    && question.QuestionTypeId == new Guid("697EAE3C-EFDE-4B9E-8CEA-391F177A1E9B")
                              select
                              new
                              {
@@ -1358,5 +1358,43 @@ namespace Service.Pattern.Service
             return result;
         }
 
+        public List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamilyAndSeverities(string qualityModule, string modelFamily, string severities)
+        {
+            if(string.IsNullOrWhiteSpace(modelFamily))
+            {
+                return new List<TruckFamilyQualityModuleQuestion>();
+            }
+
+            if(string.IsNullOrWhiteSpace(qualityModule))
+            {
+                return new List<TruckFamilyQualityModuleQuestion>();
+            }
+
+            var qualityModuleIdList = qualityModule.Split(',').Select(x => new Guid(x));
+            var modelFamilyList = modelFamily.Split(',').ToList();
+            var severityList = !string.IsNullOrWhiteSpace(severities) ? severities.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
+            var hasSeverityList = !string.IsNullOrWhiteSpace(severities);
+
+            var questions = (from question in _truckFamilyQuestionManagementRepository.GetAllQueryable()
+                             join questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
+                             on question.TruckFamilyQualityModuleQuestionSetId equals questionSet.Id
+                             where qualityModuleIdList.Contains(questionSet.QualityModuleId) && modelFamilyList.Contains(questionSet.TruckFamily)
+                                && (!hasSeverityList || severityList.Contains(question.SeverityId))
+                             select
+                             new
+                             {
+                                 Id = question.Id,
+                                 Question = question.Question
+                             }).ToList();
+
+            var result = questions.Select(x => new TruckFamilyQualityModuleQuestion
+            {
+                Id = x.Id,
+                Question = x.Question
+            }).OrderBy(x => x.Question).ToList();
+
+
+            return result;
+        }
     }
 }

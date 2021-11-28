@@ -31,6 +31,7 @@ namespace Service.Pattern.Service
         List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds, string truckFamilyName);
 
         List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamily(string qualityModule, string modelFamily);
+        List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamilyAndSeverities(string qualityModule, string modelFamily, string severities);
         List<ProjectSheet> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds);
     }
 }

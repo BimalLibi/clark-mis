@@ -448,31 +448,34 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.DataBind();
 
             var gridHeaderRow = grid.HeaderRow;
-            columnLength = gridHeaderRow.Cells.Count;
-
-            // replace column header having primary key by question title
-            for (int index = 4; index < columnLength; index++)
+            if (gridHeaderRow != null)
             {
-                gridHeaderRow.Cells[index].Text = questions.Where(c => c.Id == Guid.Parse(gridHeaderRow.Cells[index].Text.Replace("_", "-"))).First().Question;
-            }
+                columnLength = gridHeaderRow.Cells.Count;
 
-            // for footer             
-            for (int i = 0; i < sortedColumnList.Count; i++)
-            {
-                var item = sortedColumnList[i];
-                grid.FooterRow.Cells[i].Text = item.FooterValueString;
-
-                if (string.IsNullOrEmpty(item.FooterValueString) == false)
+                // replace column header having primary key by question title
+                for (int index = 4; index < columnLength; index++)
                 {
-                    grid.FooterRow.Cells[i].Font.Bold = true;
-                    grid.FooterRow.BackColor = System.Drawing.Color.Beige;
-                    //grid.FooterRow.Cells[1].HorizontalAlign = HorizontalAlign.Left;
+                    gridHeaderRow.Cells[index].Text = questions.Where(c => c.Id == Guid.Parse(gridHeaderRow.Cells[index].Text.Replace("_", "-"))).First().Question;
                 }
 
-            }
+                // for footer             
+                for (int i = 0; i < sortedColumnList.Count; i++)
+                {
+                    var item = sortedColumnList[i];
+                    grid.FooterRow.Cells[i].Text = item.FooterValueString;
 
-            // Tip: this make footer visible in excel file
-            grid.FooterRow.Visible = true;
+                    if (string.IsNullOrEmpty(item.FooterValueString) == false)
+                    {
+                        grid.FooterRow.Cells[i].Font.Bold = true;
+                        grid.FooterRow.BackColor = System.Drawing.Color.Beige;
+                        //grid.FooterRow.Cells[1].HorizontalAlign = HorizontalAlign.Left;
+                    }
+
+                }
+
+                // Tip: this make footer visible in excel file
+                grid.FooterRow.Visible = true;
+            }
 
             Response.ClearContent();
             Response.Buffer = true;
@@ -613,11 +616,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region Comment summary by model question Report
 
-        public JsonResult GetQuestionsByReport7Filter(string qualityModule, string modelFamily)
+        public JsonResult GetQuestionsByReport7Filter(string qualityModule, string modelFamily, string severities)
         {
             try
             {
-                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamily(qualityModule, modelFamily);
+                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamilyAndSeverities(qualityModule, modelFamily, severities);
                 return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

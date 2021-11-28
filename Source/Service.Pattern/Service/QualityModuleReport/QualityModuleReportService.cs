@@ -529,51 +529,19 @@ namespace Service.Pattern.Service
                 var projectNumbers = qualityModuleReport2and3DTOs[0].ColumnStringValues;
                 if (projectNumbers.Any())
                 {
-                    for (int i = 0; i < projectNumbers.Count; i++)
-                    {
-
-                        var colseDateAndQAPersons = GetProjectColseDateAndQAPerson(projectNumbers[i], fromDate, toDate);
-
-                        var offlineCloseDateAndQAPerson = colseDateAndQAPersons.FirstOrDefault(x => x.QualityModuleName.Equals("Quality Module1"));
-
-                        if (offlineCloseDateAndQAPerson != null)
-                        {
-                            var offlineCloseDate = offlineCloseDateAndQAPerson.ProjectCloseDate?.ToString("mm/dd/yyyy") ?? "";
-                            qualityModuleReport2and3DTOs[2].ColumnStringValues[i] = offlineCloseDate;
-
-                            var offlineQAPerson = offlineCloseDateAndQAPerson?.QAPersonName ?? "";
-                            qualityModuleReport2and3DTOs[3].ColumnStringValues[i] = offlineQAPerson;
-                        }
-
-                        var finalCloseDateAndQAPerson = colseDateAndQAPersons.FirstOrDefault(x => x.QualityModuleName.Equals("Quality Module2"));
-
-                        if (finalCloseDateAndQAPerson != null)
-                        {
-                            var finalCloseDate = finalCloseDateAndQAPerson.ProjectCloseDate?.ToString("mm/dd/yyyy") ?? "";
-                            qualityModuleReport2and3DTOs[4].ColumnStringValues[i] = finalCloseDate;
-
-                            var finalQAPerson = offlineCloseDateAndQAPerson?.QAPersonName ?? "";
-                            qualityModuleReport2and3DTOs[5].ColumnStringValues[i] = finalQAPerson;
-                        }
-
-
-                    }
-
                     for (int i = 0; i < reportDataTable.Rows.Count; i++)
                     {
                         var row = reportDataTable.Rows[i];
-                        row["OfflineClosedDate"] = qualityModuleReport2and3DTOs[2].ColumnStringValues[i];
+                        row[2] = qualityModuleReport2and3DTOs[2].ColumnStringValues[i];
                         row[3] = qualityModuleReport2and3DTOs[3].ColumnStringValues[i];
-                        row[4] = qualityModuleReport2and3DTOs[4].ColumnStringValues[i];
-                        row[5] = qualityModuleReport2and3DTOs[5].ColumnStringValues[i];
-
                     }
                 }               
                
                
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                throw ex;
             }
 
 
@@ -622,10 +590,8 @@ namespace Service.Pattern.Service
             var nonDyanmicColumnNameForDisplay_Dictionary = new Dictionary<string, string>();
             nonDyanmicColumnNameForDisplay_Dictionary.Add("Project", "Project");
             nonDyanmicColumnNameForDisplay_Dictionary.Add("SerialNumber", "Serial Number");
-            nonDyanmicColumnNameForDisplay_Dictionary.Add("OfflineClosedDate", "Offline Closed Date");
-            nonDyanmicColumnNameForDisplay_Dictionary.Add("OfflineQAPerson", "Offline QA Person");
-            nonDyanmicColumnNameForDisplay_Dictionary.Add("FinalClosedDate", "Final Closed Date");
-            nonDyanmicColumnNameForDisplay_Dictionary.Add("FinalQAPerson", "Final QA Person");
+            nonDyanmicColumnNameForDisplay_Dictionary.Add("ClosedDate", "Closed Date");
+            nonDyanmicColumnNameForDisplay_Dictionary.Add("QAPerson", "QA Person");
 
             //define Total Column List in dictionary list
 
@@ -635,7 +601,7 @@ namespace Service.Pattern.Service
             foreach (var column_SP in totalColumnsList_SP)
             {
                 // this is non-dynamic columns
-                if (column_SP.Ordinal < 6)
+                if (column_SP.Ordinal < 4)
                 {
                     qualityModuleReport2and3DTOs.Add(new QualityModuleReport2and3DTO
                     {
@@ -675,7 +641,7 @@ namespace Service.Pattern.Service
                         var stringValue = Convert.ToString(objectData);
                         var foundColumn = qualityModuleReport2and3DTOs.First(x => x.ColumnNameInID.Equals(dtColumn.ColumnName));
 
-                        if (dtColumn.Ordinal < 6)
+                        if (dtColumn.Ordinal < 4)
                         {
                             foundColumn.ColumnStringValues.Add(stringValue);
                         }

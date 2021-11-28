@@ -31,24 +31,18 @@ window.app.QualityModuleReport1 = (function ($) {
             });
 
             fnSetQuestionDropdown = function () {
-                debugger;
-                // $("#questions").html("<option  value='' selected>Select Question</option>");
-                $("#questions").select2('destroy');
-                $("#questions").select2({
-                    placeholder: "Select Question",
-                });
+                $("#questions").html("<option  value='' selected>Select Question</option>");
 
-                var qualitymoduleJson = $("#qualitymodel").val();
-                var modelFamilyJson = $("#truckmodelfamily").val();
-                var serverityJson = $('#severity').select2("val") //.join(',');
-                debugger;
-                if (!qualitymodule || !modelFamily) {
-                    return;
-                }
+                var qualityModule = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val() : "";
+                var modelFamily = $("#truckmodelfamily").val();
+                var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
+                //if (qualityModule === '' || qualityModule === null || !qualityModule || modelFamily === '' || modelFamily === null || !modelFamily) {
+                //    return;
+                //}
 
                 $.ajax({
                     type: 'GET',
-                    url: '/QualityModuleReport/GetQuestionsByReport7Filter?families=' + modelFamilyJson + '&serverities=' + serverityJson + '&qualitymodules=' + qualitymoduleJson,
+                    url: '/QualityModuleReport/GetQuestionsByReport7Filter?qualityModule=' + qualityModule + '&severities=' + severity + '&modelFamily=' + modelFamily,
                     contentType: "application/json; charset=utf-8",
                     dataType: "json"
                 }).done(function (response) {
