@@ -452,6 +452,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 columnLength = gridHeaderRow.Cells.Count;
 
+                gridHeaderRow.Cells[1].Text = "Serial Number";
+                gridHeaderRow.Cells[2].Text = "Closed Date";
+                gridHeaderRow.Cells[3].Text = "QA Person";
+
                 // replace column header having primary key by question title
                 for (int index = 4; index < columnLength; index++)
                 {
@@ -616,46 +620,49 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         #region Comment summary by model question Report
 
-        public JsonResult GetQuestionsByReport7Filter(string qualityModule, string modelFamily, string severities)
-        {
-            try
-            {
-                var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamilyAndSeverities(qualityModule, modelFamily, severities);
-                return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-
-                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
-            }
-
-        }
-
-
-        //[HttpGet]
-        ////[CustomAuthorize(Module = "QualityModuleReport")]
-        //public JsonResult InitQualityModelReport7()
+        //public JsonResult GetQuestionsByReport7Filter(string qualityModule, string modelFamily)
         //{
-        //    var result = _qualityModuleReportService.GetInitQualityModuleReport7();
-        //    return Json(new
+        //    try
         //    {
-        //        config = result
-        //    }, JsonRequestBehavior.AllowGet);
+        //        var question = this._truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamily(qualityModule, modelFamily);
+        //        return Json(new { success = true, message = "success", data = question.ToList() }, JsonRequestBehavior.AllowGet);
+        //    }
+        //    catch (Exception ex)
+        //    {
+
+        //        return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+        //    }
+
         //}
+
+
+        [HttpGet]
+        //[CustomAuthorize(Module = "QualityModuleReport")]
+        public JsonResult GetQuestionsByReport7Filter(string families, string severities, string qualitymodules)
+        {
+            var result = _truckFamilyQuestionManagementService.GetQuestionsByQualityModuleAndModelFamilyAndSeverities(qualitymodules, families, severities);
+            return Json(new
+            {
+                success = true,
+                questions = result
+
+            }, JsonRequestBehavior.AllowGet);
+        }
 
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult GetQualityModelReport7(jQueryDataTableParamModel param, DateTime? fromDate, DateTime? toDate, string truckmodelfamily, string severity, string questions)
+        public JsonResult GetQualityModelReport7(DateTime? fromDate, DateTime? toDate, string questionIds)
         {
-            var draw = Convert.ToInt32(Request["draw"]);
-            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questions, false);
+            //var draw = Convert.ToInt32(Request["draw"]);
+            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false);
 
             return Json(new
             {
-                sEcho = 0,
-                iTotalRecords = data.TotalDataCount,
-                iTotalDisplayRecords = data.TotalDisplayRecord,
-                aaData = data.TableData.ToString(), //;.Replace(' ', ' '), //!= null ? data.TableData.ToList() : new List<string>(),
+                //sEcho = 0,
+                //iTotalRecords = data.TotalDataCount,
+                //iTotalDisplayRecords = data.TotalDisplayRecord,
+                success = true,
+                aaData = data
             }, JsonRequestBehavior.AllowGet);
         }
 
@@ -664,14 +671,44 @@ namespace ManufacturingInformationSystem.UI.Controllers
         //[CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult ExportQualityModelReport7(DateTime? fromDate, DateTime? toDate, string questionIds)
         {
-            var data = _qualityModuleReportService.GetQualityModuleReport7ExportExcelData(fromDate, toDate, questionIds, true);
+            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false);
+           
+            var dataSource2 = data.Select(x => new QualityModuleReport7ExportDTO
+            {
+                Project = x.Project,
+                Comment = x.Comment,
+                ProjectCloseDate = x.ProjectCloseDate,
+                QAPerson = x.QAPerson,
+                SerialNumber = x.SerialNumber,
+                TruckFamily = x.TruckFamily,
+            }).ToList();
+
+            var columnNameForDisplay_Dictionary = new Dictionary<string, string>();
+            columnNameForDisplay_Dictionary.Add("Project", "Project");
+            columnNameForDisplay_Dictionary.Add("SerialNumber", "Serial Number");
+            columnNameForDisplay_Dictionary.Add("ProjectCloseDate", "Closed Date");
+            columnNameForDisplay_Dictionary.Add("TruckFamily", "Truck Family");
+            columnNameForDisplay_Dictionary.Add("QAPerson", "QA Person");
+            columnNameForDisplay_Dictionary.Add("Comment", "Comment");
+
 
             var grid = new GridView();
-            grid.DataSource = data;
+            grid.DataSource = dataSource2;
             grid.DataBind();
+
+            var gridHeaderRow = grid.HeaderRow;
+           var columnLength = gridHeaderRow.Cells.Count;
+
+            // replace column header having primary key by question title
+            for (int index = 0; index < columnLength; index++)
+            {
+                var header = columnNameForDisplay_Dictionary[gridHeaderRow.Cells[index].Text];
+                gridHeaderRow.Cells[index].Text = header;
+            }
+
             Response.ClearContent();
             Response.Buffer = true;
-            Response.AddHeader("content-disposition", "attachment; filename=Inspection_summary_report_" + DateTime.Now.Ticks + ".xls");
+            Response.AddHeader("content-disposition", "attachment; filename=Comment_summary_by_model_question_" + DateTime.Now.Ticks + ".xls");
             Response.ContentType = "application/ms-excel";
             Response.Charset = "";
             StringWriter sw = new StringWriter();

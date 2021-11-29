@@ -528,16 +528,16 @@ namespace Service.Pattern.Service
 
                 var projectNumbers = qualityModuleReport2and3DTOs[0].ColumnStringValues;
                 if (projectNumbers.Any())
-                {
+                {                  
                     for (int i = 0; i < reportDataTable.Rows.Count; i++)
                     {
                         var row = reportDataTable.Rows[i];
                         row[2] = qualityModuleReport2and3DTOs[2].ColumnStringValues[i];
                         row[3] = qualityModuleReport2and3DTOs[3].ColumnStringValues[i];
                     }
-                }               
-               
-               
+                }
+
+
             }
             catch (Exception ex)
             {
@@ -795,97 +795,104 @@ namespace Service.Pattern.Service
 
         #region  report7
 
-        //public QAModuleReportDTO GetInitQualityModuleReport7()
+        public List<QuestionDTO> GetQuestionsByReport7Filter(string families, string severities, string qualitymodules)
+        {
+            
+            var familyList = families.Split(',').ToList();
+            var serveritiesList = severities.Split(',').ToList();
+            var qaModelList = qualitymodules.Split(',').ToList();
+
+            var questions = _truckFamilyQuestionManagementRepository.TableAsNoTracking
+                  .Where(x => string.IsNullOrEmpty(severities) || serveritiesList.Contains(x.QAQuestionSeverity.Name.ToString()))
+                  .Where(x => (string.IsNullOrEmpty(families) || familyList.Contains(x.TruckFamilyQualityModuleQuestionSet.TruckFamily)))
+                  .Where(x => (string.IsNullOrEmpty(qualitymodules)
+                  || qaModelList.Contains(x.TruckFamilyQualityModuleQuestionSet.QualityModuleId.ToString())))
+                  .Select(x => new QuestionDTO
+                  {
+                      Question = x.Question,
+                      Id = x.Id,
+                  })
+                  .ToList();
+
+            return questions;
+        }
+
+        public List<QualityModuleReport7DTO> GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate,
+           string questionIds, bool exporting = false)
+        {
+            var result = new List<QualityModuleReport7DTO>();
+
+            //// var questionList = questionIds.Split(',').ToList();           
+            //var questionList = _truckFamilyQuestionManagementRepository.TableAsNoTracking
+            //    // .Where(x=> string.IsNullOrEmpty(questionIds || questionList.Contains(x.Id.ToString())
+            //    .Where(x => x.Id.ToString().Equals(questionIds)
+            //    && (x.CreatedDate >= fromDate && x.CreatedDate <= toDate)
+            //    )
+            //    .ToList();
+
+            var qualityModuleReport7DTOs = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                //.Where(x=> string.IsNullOrEmpty(questionIds || questionList.Contains(x.Id.ToString())
+                .Where(x => x.TruckFamilyQualityModuleQuestion.Id.ToString().Equals(questionIds))
+                .Where(x => x.CreatedDate >= fromDate && x.CreatedDate <= toDate)
+                .ToList()
+                .Select(x => new QualityModuleReport7DTO
+                {
+                    Comment = x.Comment,
+                    QAPerson = "", //x.QualityInspector.UserName,
+                    ProjectCloseDate = "", //GetDatetimeString(x.ProjectSheetQualityModule.ProjectSheet.ProjectCloseDate),
+                    SerialNumber = x.ProjectSheetQualityModule.ProjectSheet.SerialNumber,
+                    Project = x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
+                    TruckFamily = x.ProjectSheetQualityModule.ProjectSheet.TruckModel.TruckFamilyName,                    
+                })
+                .Distinct()
+                .ToList();
+
+            return qualityModuleReport7DTOs;
+        }
+
+        private static string GetDatetimeString(DateTime? dateTime)
+        {
+            return dateTime.HasValue ? dateTime.Value.ToString("mm/dd/yyyy") : "";
+        }
+
+
+
+        //public QAModuleReportDTO GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate,
+        //    string questionIds, bool exporting = false)
         //{
-        //    //int categoryCount = _qAQuestionCategoryRepository.TableAsNoTracking.Count(x => x.IsActive);
-        //    //var categoryRange = (new int[] { 7, categoryCount + 7 }).ToList();
-
         //    var result = new QAModuleReportDTO();
-        //    var reportColumns = new List<DataTableColumn>();
+        //    var reportDataTable = new System.Data.DataTable("reportTable");
 
-        //    var columnNamesArr = new List<string> { "S.N.", "Project", "Serial Number", "Closed Date", "Truck Family", "QA Person"
-        //        //, "Comments from Question"
-        //    };
+        //    //perpare my result here
+        //    var dataSet = _storedProcedureRepository.GetQualityModuleReport7QueryData(fromDate, toDate, questionIds, exporting);
 
-        //    for (int i = 0; i < columnNamesArr.Count; i++)
+        //    reportDataTable = dataSet.Tables[0];
+
+        //    var reportDynamicList = new List<dynamic>();
+        //    for (int i = 0; i < reportDataTable.Rows.Count; i++)
         //    {
-        //        if (i == 0)
+        //        var row = reportDataTable.Rows[i];
+
+        //        dynamic dyn = new ExpandoObject();
+        //        reportDynamicList.Add(dyn);
+
+        //        foreach (DataColumn column in reportDataTable.Columns)
         //        {
-        //            reportColumns.Add(new DataTableColumn
+        //            if (column.Ordinal <= 4)
         //            {
-        //                mData = null,
-        //                aTargets = new int[] { 0 },
-        //                bSearchable = false,
-        //                bSortable = false,
-        //                title = "S.N."
-        //            });
-        //        }
-        //        else
-        //        {
-        //            reportColumns.Add(new DataTableColumn
-        //            {
-        //                mData = columnNamesArr[i].ChangeToCamelCase().RemoveAllSpecialCharacters(),
-        //                aTargets = new int[] { i },
-        //                title = columnNamesArr[i]
-        //            });
+        //                var dic = (IDictionary<string, object>)dyn;
+        //                dic[column.ColumnName] = row[column];
+        //            }
+
         //        }
         //    }
 
-        //    var htmlTable = new StringBuilder();
-        //    var borderClass = "";
-        //    foreach (var column in reportColumns)
-        //    {
-        //        // borderClass = (categoryRange.Contains(column.aTargets[0])) ? "apply-border" : string.Empty;
-        //        htmlTable.Append($"<th>{column.title}</th>");
-        //    }
-        //    result.DataTableColumns = reportColumns.Select(x => new DataTableColumn
-        //    {
-        //        aTargets = x.aTargets,
-        //        bSearchable = x.bSearchable,
-        //        bSortable = x.bSortable,
-        //        mData = x.mData,
-        //        title = x.title,
-        //        //sClass = (categoryRange.Contains(x.aTargets[0])) ? "apply-border" : string.Empty
-        //    });
-        //    result.HTMLTable = htmlTable.ToString();
+
+        //    var json = JsonConvert.SerializeObject(reportDynamicList, Formatting.Indented);
+        //    result.TableData = json.Replace("\r\n", "");
         //    return result;
         //}
 
-        public QAModuleReportDTO GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate,
-            string questionIds, bool exporting = false)
-        {
-            var result = new QAModuleReportDTO();
-            var reportDataTable = new System.Data.DataTable("reportTable");
-
-            //perpare my result here
-            var dataSet = _storedProcedureRepository.GetQualityModuleReport7QueryData(fromDate, toDate, questionIds, exporting);
-
-            reportDataTable = dataSet.Tables[0];
-
-            var reportDynamicList = new List<dynamic>();
-            for (int i = 0; i < reportDataTable.Rows.Count; i++)
-            {
-                var row = reportDataTable.Rows[i];
-
-                dynamic dyn = new ExpandoObject();
-                reportDynamicList.Add(dyn);
-
-                foreach (DataColumn column in reportDataTable.Columns)
-                {
-                    if (column.Ordinal <= 4)
-                    {
-                        var dic = (IDictionary<string, object>)dyn;
-                        dic[column.ColumnName] = row[column];
-                    }
-
-                }
-            }
-
-
-            var json = JsonConvert.SerializeObject(reportDynamicList, Formatting.Indented);
-            result.TableData = json.Replace("\r\n", "");
-            return result;
-        }
 
         public DataTable GetQualityModuleReport7ExportExcelData(DateTime? fromDate, DateTime? toDate, string questionIds, bool exporting = false)
         {

@@ -126,6 +126,8 @@
     <Compile Include="DTOModel\QualityIssueRemaningDTO.cs" />
     <Compile Include="DTOModel\QualityModuleReport2and3ClosedateQAModelDTO.cs" />
     <Compile Include="DTOModel\QualityModuleReport2and3DTO.cs" />
+    <Compile Include="DTOModel\QualityModuleReport7DTO.cs" />
+    <Compile Include="DTOModel\QualityModuleReport7ExportDTO.cs" />
     <Compile Include="DTOModel\QualityModuleWorkflowIssueRemaningPrintDTO.cs" />
     <Compile Include="DTOModel\QuestionFilesViewDTO.cs" />
     <Compile Include="DTOModel\QuestionFilesViewInfoDTO.cs" />

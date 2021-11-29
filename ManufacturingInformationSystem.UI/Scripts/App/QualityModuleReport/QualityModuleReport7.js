@@ -15,9 +15,71 @@ window.app.QualityModuleReport1 = (function ($) {
     var onDocumentReady = function () {
         initEvent();
         initUI();
-        
+
     },
         initEvent = function () {
+            
+            $('#example')
+                .addClass('nowrap')
+                .dataTable({
+                    responsive: false,
+                    searching: false,
+                    paging: false,
+                    data: tableDataArr,
+                    //ajax: {
+                    //    url: "/QualityModuleReport/GetQualityModelReport7",
+                    //    type: "POST",
+                    //    dataSrc: function (response) {
+
+                    //        console.log('GetQualityModelReport7 =>', response);
+
+                    //        dataSrcList = JSON.parse(response.aaData);
+                           
+
+                    //        return dataSrcList;
+                    //    },
+                    //    "data": function (aoData) {
+                    //        if ($("#questions").val() == '') {
+                    //            return;
+                    //        }
+                    //        aoData.fromDate = $('#fromDate').val();
+                    //        aoData.toDate = $('#toDate').val();
+                    //        aoData.questionIds = $("#questions").val() != '' ? $("#questions").val().join(',') : "";
+                           
+                    //    },
+                    //    /*"aoColumnDefs": dataTableColumn*/
+                    //},
+                    language: {
+                        emptyTable: "No data available in table"
+                    },
+                    columnDefs: [
+                        {
+                            targets: [0], orderable: false, data:'SN' 
+                        },
+                        { targets: [1], orderable: false, data: 'Project'},
+                        { targets: [2], orderable: false, data: 'SerialNumber'},
+                        { targets: [3], orderable: false, data: 'ProjectCloseDate' },
+                        { targets: [4], orderable: false, data: 'TruckFamily'},
+                        { targets: [5], orderable: false, data: 'QAPerson'},
+                        { targets: [6], orderable: false, data: 'Comment'},
+                    ],
+
+                    fnDrawCallback: function (oSettings) {
+                        $(oSettings.aoColumns[0].nTh).attr("class", "");
+
+                    },
+                    fnInfoCallback: function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+                        debugger;
+                        $('.page-content').css('height', $('.page-container').height());
+                    },
+                    fnRowCallback: function (nRow, aData, iDisplayIndex) {
+                        $("td:first", nRow).html(iDisplayIndex + 1);
+                        return nRow;
+                    },
+
+                });
+
+
             $('#qualitymodel').select2({
                 placeholder: "Select Quality Module",
                 width: "100%",
@@ -30,27 +92,33 @@ window.app.QualityModuleReport1 = (function ($) {
                 fnSetQuestionDropdown();
             });
 
-            fnSetQuestionDropdown = function () {
-                $("#questions").html("<option  value='' selected>Select Question</option>");
 
-                var qualityModule = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val() : "";
-                var modelFamily = $("#truckmodelfamily").val();
-                var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
-                //if (qualityModule === '' || qualityModule === null || !qualityModule || modelFamily === '' || modelFamily === null || !modelFamily) {
-                //    return;
-                //}
+
+            fnSetQuestionDropdown = function () {
+
+                // $("#questions").html("<option  value='' selected>Select Question</option>");
+                $("#questions").select2('destroy');
+                $("#questions").select2({
+                    placeholder: "Select Question",
+                });
+
+
+                var qualitymoduleJson = $("#qualitymodel").val();
+                var modelFamilyJson = $("#truckmodelfamily").val();
+                var serverityData = $('#severity').val();
+                var serverityJson = serverityData == null ? "" : serverityData.join(',');
 
                 $.ajax({
                     type: 'GET',
-                    url: '/QualityModuleReport/GetQuestionsByReport7Filter?qualityModule=' + qualityModule + '&severities=' + severity + '&modelFamily=' + modelFamily,
+                    url: '/QualityModuleReport/GetQuestionsByReport7Filter?families=' + modelFamilyJson + '&severities=' + serverityJson + '&qualitymodules=' + qualitymoduleJson,
                     contentType: "application/json; charset=utf-8",
                     dataType: "json"
                 }).done(function (response) {
                     //set question options 
+
                     if (response && response.success) {
-                        var questions = response.data;
                         var options = "<option value='' selected>Select Question</option>";
-                        $.each(questions, function (index, value) {
+                        $.each(response.questions, function (index, value) {
                             options += "<option value='" + value.Id + "' >" + value.Question + "</option>";
                         });
 
@@ -110,18 +178,13 @@ window.app.QualityModuleReport1 = (function ($) {
                 e.preventDefault();
 
                 var question = $('#questions').val();
-                if (question == '') {
-                    //swal(
-                    //    '',
-                    //    'Please select at least one severity.',
-                    //    'warning'
-                    //);
+                if (!question) {
                     notification("Please select at least one Question.", 'warning');
                     return;
                 }
 
-                table.ajax.reload();
-
+                //table.ajax.reload();
+                CallDataAccordingToQuestion();
                 /*fn_RenderTFootTable(dataSrcList);*/
             });
 
@@ -164,7 +227,7 @@ window.app.QualityModuleReport1 = (function ($) {
 
             var questions = $("#questions").val();
             refreshGrid_Client();
-           
+
 
             //if (!questions || questions == null || questions == undefined || questions == "") {
             //    swal(
@@ -194,124 +257,57 @@ window.app.QualityModuleReport1 = (function ($) {
             //    });
         },
         refreshGrid_Client = function () {
+            
+            //var data = [{ SN: "1", Project: "a", SerialNumber: "b", ProjectClosedDate: "c", TruckFamily: "d", QAPerson: "e", Comment:"f"}]
+            //tableDataArr = data;
 
-            var table = view.DataTable({
-                data: tableDataArr,
-                "orderSequence": ["desc"],
-                "searching": false,                
-
-                "bAutoWidth": false,
-
-                "aoColumnDefs": [
-                    {
-                        "mData": 'Sequence',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [0]
-                    },
-                    {
-                        "mData": 'Question',
-                        "bSearchable": true,
-                        "bSortable": false,
-                        "aTargets": [1]
-                    },
-                    {
-                        "mData": 'IsActive',
-                        "bSearchable": false,
-                        "bSortable": false,
-                        "aTargets": [2],
-                        "mRender": function (data, type, full) {
-                            var isActiveCell = data ? '<i class="fa fa-check"></i>' : '<i class="fa fa-close"></i>';
-                            return isActiveCell;
-                        }
-                    },
-                    {
-                        "mData": 'Id',
-                        "aTargets": [3],
-                        "bSortable": false,
-                        "bSearchable": false,
-                        "mRender": function (data, type, full) {
-                            var actionButton = '<button class="btn btn-primary no-border btnEdit" data-Id="' + data
-                                + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp; Edit</button> ';
-
-                            actionButton += '<button class="btn btn-success no-border btnGetQuestionFileView" data-Id="' + data
-                                + '" title="Files"><i class="fa fa-upload"></i></button> ';
-
-                            if (!full.HasBeenReferenced) {
-                                actionButton += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                    + '" title="Delete"><i class="fa fa-times"></i>&nbsp; Delete</button> ';
-                            }
-
-
-
-
-                            return actionButton;
-                        }
-                    }
-
-
-                ],
-
-                "fnDrawCallback": function (oSettings) {
-                    $(oSettings.aoColumns[0].nTh).attr("class", "");
-
-                },
-                "fnInfoCallback": function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                    $('.page-content').css('height', $('.page-container').height());
-                },
-                "oLanguage": {
-                    "sLengthMenu": "_MENU_ ",
-                    "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
-                },
-                //"createdRow": function (row, data, index) {
-                //    var pageInfo = table.page.info();
-                //    $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
-                //}
-
-
-            });
-
-            $('.dataTables_filter input[type="search"]').attr('placeholder', 'Search').html("<i class='fa fa-search'></i>");
-            table.on('search.dt', function () {
-
-                var regex = /\<(.*?)/;
-                var searchValue = table.search();
-                if (regex.test(searchValue)) {
-                    $('.dataTables_filter input[type="search"]').val("");
-                    notification("Search parameter invalid, cannot search data enclosed by < >", 'error');
-                    table.search("");
-                }
-
-            });
-            // tableStyles();
-
-            $("#table-list_filter,#table-list_length").hide();
-            $('#search-table-textbox').on('keyup', function (e) {
-
-                let value = $(this).val() || '';
-
-                if (value.length == 0 || value.length > 2) {
-                    var table = view.DataTable();
-                    table.search(value).draw();
-                }
-                else {
-                    return;
-                }
-
-            });
-
-            $('#btn-reset-search').on('click', function (e) {
-
-                var textValue = $('#search-table-textbox').val();
-                if (textValue.length > 0) {
-                    $('#search-table-textbox').val('').trigger('keyup');
-                }
-
-            });
-
+            //var table = $("#example").DataTable();
+            //table.clear().rows.add(tableDataArr).draw()
 
         },
+        CallDataAccordingToQuestion = function () {
 
+            var param = {
+                fromDate: $('#fromDate').val(),
+                toDate: $('#toDate').val(),
+                questionIds: $("#questions").val(),
+            };
+
+            $.ajax({
+                url: "/QualityModuleReport/GetQualityModelReport7",
+                type: "POST",
+                async: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: JSON.stringify(param),
+                beforeSend: function (jqXHR) {
+                    //debugger;
+                    // $('#loadingDiv').show();
+                },
+                success: function (data, textStatus, jqXHR) {                    
+                    console.log(data);
+
+                    if (data.success) {
+                        
+                        tableDataArr = data.aaData;
+
+                        var table = $("#example").DataTable();
+                        table.clear().rows.add(tableDataArr).draw()
+
+                    }
+                    else {
+                        errorBox(data.message);
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    errorBox(errorThrown);
+                },
+                complete: function () {
+
+                }
+            });
+
+        },
 
         tableStyles = function () {
             $('.dataTables_filter input').addClass("input-small");
@@ -408,18 +404,20 @@ window.app.QualityModuleReport1 = (function ($) {
 
         },
         fnAndOnReportExport = function () {
-            var fromDate = $('#fromDate').val();
-            var toDate = $('#toDate').val();
-            var truckModelFamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
-            var severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : ""
-
+           
+            var param = {
+                fromDate: $('#fromDate').val(),
+                toDate: $('#toDate').val(),
+                questionIds: $("#questions").val(),
+            };
+           
             var question = $('#questions').val();
             if (question == '') {
                 notification("Please select at least one Question.", 'warning');
                 return;
             }
 
-            window.location.href = "/QualityModuleReport/ExportQualityModelReport7?fromDate=" + fromDate + "&toDate=" + toDate + "&truckmodelfamily=" + truckModelFamily + "&severity=" + severity + '&questions=' + question;
+            window.location.href = "/QualityModuleReport/ExportQualityModelReport7?fromDate=" + param.fromDate + "&toDate=" + param.toDate + "&questionIds=" + param.questionIds;
         },
         //notification = function (message, type) {
         //    var notify = noty({

@@ -38,33 +38,34 @@
     .btn .fa {
         margin-left: -5px;
     }
-        table.dataTable thead tr th {
-            width: 90px !important;
+
+    table.dataTable thead tr th {
+        width: 90px !important;
+    }
+
+        table.dataTable thead tr th:nth-child(1) {
+            width: 10px !important;
         }
 
-            table.dataTable thead tr th:nth-child(1) {
-                width: 10px !important;
-            }
+        table.dataTable thead tr th:nth-child(3) {
+            width: 100px !important;
+        }
 
-            table.dataTable thead tr th:nth-child(3) {
-                width: 100px !important;
-            }
+        table.dataTable thead tr th:nth-child(4) {
+            width: 100px !important;
+        }
 
-            table.dataTable thead tr th:nth-child(4) {
-                width: 100px !important;
-            }
+        table.dataTable thead tr th:nth-child(8) {
+            width: 70px !important;
+        }
 
-            table.dataTable thead tr th:nth-child(8) {
-                width: 70px !important;
-            }
+        table.dataTable thead tr th:nth-child(10) {
+            width: 70px !important;
+        }
 
-            table.dataTable thead tr th:nth-child(10) {
-                width: 70px !important;
-            }
-
-            table.dataTable thead tr th:nth-child(11) {
-                width: 70px !important;
-            }
+        table.dataTable thead tr th:nth-child(11) {
+            width: 70px !important;
+        }
 
     #table-list tbody tr td {
         background-color: lightgray !important;
@@ -81,6 +82,10 @@
     table.table tfoot tr {
         border-top: 3px solid #6E6E6E;
         border-bottom: 3px solid #6E6E6E;
+    }
+
+    #example tbody tr td {
+        background-color: lightgray !important;
     }
 
 </style>
@@ -107,7 +112,7 @@
                                 <input type="text" class="date form-control" id="toDate" name="toDate" value="@endDate" />
                             </div>
                             <div class="form-group col-md-3 col-sm-6">
-                                <label>Family</label>
+                                <label>Family *</label>
                                 @Html.DropDownList("truckmodelfamily", TruckFamiliesSelectList, "--Select--", htmlAttributes: new { @class = "", @name = "truckmodelfamily", @id = "truckmodelfamily" })
                             </div>
                             <div class="form-group col-md-3 col-sm-6">
@@ -119,7 +124,7 @@
                                 @Html.DropDownList("qualitymodel", QualityModelSelectList, "--Select--", htmlAttributes: new { @class = "form-control", @name = "qualitymodel", @id = "qualitymodel" })
                             </div>
                             <div class="form-group col-md-3 col-sm-6">
-                                <label>Questions</label>
+                                <label>Questions *</label>
                                 <select class="form-control select2" name="questions" id="questions">
                                     <option value='' selected>Select Question</option>
                                 </select>
@@ -137,23 +142,41 @@
                                     <i class="fa fa-refresh"></i> Reset
                                 </button>
                             </div>
-                            @*<div class="form-group col-md-1 col-sm-2">
-                                <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                                <button type="submit" id="btnExport" class="btn btn-info add-btn">
-                                    <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export
-                                </button>
-                            </div>*@
+                            <div class="form-group col-md-1 col-sm-2">
+                                    <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                                    <button type="submit" id="btnExport" class="btn btn-info add-btn">
+                                        <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export
+                                    </button>
+                                </div>
                         </div>
                     </div>
                     <div class="panel-body" style="padding: 30px 30px 30px;">
                         <div class="row clearfix" style="display: block; height: auto; overflow-x: auto;" id="QAModelReport">
                             <div class="table-responsive">
-                                <table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                                @*<table id="table-list" class="table table-striped datatable_simples" role="grid" aria-describedby="datatable_info">
+                                        <thead>
+                                            <tr id="report-header-table"></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>*@
+
+                                <table id="example" class="table table-striped datatable_simples" style="width:100%">
                                     <thead>
-                                        <tr id="report-header-table"></tr>
+                                        <tr>
+                                            <th>S.N.</th>
+                                            <th>Project</th>
+                                            <th>Serial Number</th>
+                                            <th>Closed Date</th>
+                                            <th>Truck Family</th>
+                                            <th>QA Person</th>
+                                            <th>Comment</th>
+                                        </tr>
                                     </thead>
-                                    <tbody></tbody>
+                                    <tbody>
+
+                                    </tbody>                                    
                                 </table>
+
                             </div>
                         </div>
                     </div>

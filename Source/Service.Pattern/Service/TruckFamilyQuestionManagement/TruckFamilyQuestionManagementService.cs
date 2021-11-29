@@ -1365,20 +1365,19 @@ namespace Service.Pattern.Service
                 return new List<TruckFamilyQualityModuleQuestion>();
             }
 
-            if(string.IsNullOrWhiteSpace(qualityModule))
-            {
-                return new List<TruckFamilyQualityModuleQuestion>();
-            }
-
-            var qualityModuleIdList = qualityModule.Split(',').Select(x => new Guid(x));
-            var modelFamilyList = modelFamily.Split(',').ToList();
-            var severityList = !string.IsNullOrWhiteSpace(severities) ? severities.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
             var hasSeverityList = !string.IsNullOrWhiteSpace(severities);
+            var hasQualityModules = !string.IsNullOrWhiteSpace(qualityModule);
+
+            var qualityModuleIdList = hasQualityModules ? qualityModule.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
+            var modelFamilyList = modelFamily.Split(',').ToList();
+            var severityList = hasSeverityList ? severities.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
+            
 
             var questions = (from question in _truckFamilyQuestionManagementRepository.GetAllQueryable()
                              join questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
                              on question.TruckFamilyQualityModuleQuestionSetId equals questionSet.Id
-                             where qualityModuleIdList.Contains(questionSet.QualityModuleId) && modelFamilyList.Contains(questionSet.TruckFamily)
+                             where 
+                                (!hasQualityModules || qualityModuleIdList.Contains(questionSet.QualityModuleId)) && modelFamilyList.Contains(questionSet.TruckFamily)
                                 && (!hasSeverityList || severityList.Contains(question.SeverityId))
                              select
                              new
