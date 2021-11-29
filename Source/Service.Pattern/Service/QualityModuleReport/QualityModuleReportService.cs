@@ -23,19 +23,22 @@ namespace Service.Pattern.Service
         private readonly IQAQuestionCategoryRepository _qAQuestionCategoryRepository;
         private readonly ITruckFamilyQuestionManagementRepository _truckFamilyQuestionManagementRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
+
         public QualityModuleReportService(
              IUnitOfWorkAsync unitOfWork,
              IStoredProcedureRepository storedProcedureRepository,
              IQAQuestionCategoryRepository qAQuestionCategoryRepository,
              ITruckFamilyQuestionManagementRepository truckFamilyQuestionManagementRepository,
-             IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
-            )
+             IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
+             IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository)
         {
             _unitOfWork = unitOfWork;
             _storedProcedureRepository = storedProcedureRepository;
             _qAQuestionCategoryRepository = qAQuestionCategoryRepository;
             _truckFamilyQuestionManagementRepository = truckFamilyQuestionManagementRepository;
             _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
+            _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
         }
 
         #endregion
@@ -551,23 +554,6 @@ namespace Service.Pattern.Service
             return result;
         }
 
-        private List<QualityModuleReport2and3ClosedateQAModelDTO> GetProjectColseDateAndQAPerson(string projectNumber, DateTime? fromdate, DateTime? todate)
-        {
-            var projectColseDateAndQAPersons = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                .Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber)
-                && x.ProjectSheetQualityModule.FinalApprovalDoneBy != null
-                && (x.ProjectSheetQualityModule.FinalApprovalDoneDateTime >= fromdate && x.ProjectSheetQualityModule.FinalApprovalDoneDateTime <= todate)
-                )
-                .Select(x => new QualityModuleReport2and3ClosedateQAModelDTO
-                {
-                    QAPersonName = x.QualityInspector.UserName,
-                    ProjectCloseDate = x.ProjectSheetQualityModule.ProjectSheet.ProjectCloseDate,
-                    QualityModuleName = x.ProjectSheetQualityModule.QualityModule.Name,
-                }).Distinct().ToList();
-
-            return projectColseDateAndQAPersons;
-        }
-
         public Tuple<DataTable, List<QualityModuleReport2and3DTO>> GetQualityModuleReport2And3DataTableAndSortedList(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
         {
             var data = _storedProcedureRepository.GetQualityModuleReport2And3Detail(fromDate, toDate, modelFamily, categories, adjRootCause, severity, qualitymodel, exporting);
@@ -820,34 +806,7 @@ namespace Service.Pattern.Service
         public List<QualityModuleReport7DTO> GetQualityModuleReport7Data(DateTime? fromDate, DateTime? toDate,
            string questionIds, bool exporting = false)
         {
-            var result = new List<QualityModuleReport7DTO>();
-
-            //// var questionList = questionIds.Split(',').ToList();           
-            //var questionList = _truckFamilyQuestionManagementRepository.TableAsNoTracking
-            //    // .Where(x=> string.IsNullOrEmpty(questionIds || questionList.Contains(x.Id.ToString())
-            //    .Where(x => x.Id.ToString().Equals(questionIds)
-            //    && (x.CreatedDate >= fromDate && x.CreatedDate <= toDate)
-            //    )
-            //    .ToList();
-
-            var qualityModuleReport7DTOs = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                //.Where(x=> string.IsNullOrEmpty(questionIds || questionList.Contains(x.Id.ToString())
-                .Where(x => x.TruckFamilyQualityModuleQuestion.Id.ToString().Equals(questionIds))
-                .Where(x => x.CreatedDate >= fromDate && x.CreatedDate <= toDate)
-                .ToList()
-                .Select(x => new QualityModuleReport7DTO
-                {
-                    Comment = x.Comment,
-                    QAPerson = "", //x.QualityInspector.UserName,
-                    ProjectCloseDate = "", //GetDatetimeString(x.ProjectSheetQualityModule.ProjectSheet.ProjectCloseDate),
-                    SerialNumber = x.ProjectSheetQualityModule.ProjectSheet.SerialNumber,
-                    Project = x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber,
-                    TruckFamily = x.ProjectSheetQualityModule.ProjectSheet.TruckModel.TruckFamilyName,                    
-                })
-                .Distinct()
-                .ToList();
-
-            return qualityModuleReport7DTOs;
+            return this._storedProcedureRepository.GetQualityModuleReport7QueryData(fromDate, toDate, questionIds, false);
         }
 
         private static string GetDatetimeString(DateTime? dateTime)
@@ -896,8 +855,8 @@ namespace Service.Pattern.Service
 
         public DataTable GetQualityModuleReport7ExportExcelData(DateTime? fromDate, DateTime? toDate, string questionIds, bool exporting = false)
         {
-            var data = _storedProcedureRepository.GetQualityModuleReport7QueryData(fromDate, toDate, questionIds, true);
-            return data.Tables[0];
+            return null;
+            //var data = _storedProcedureRepository.GetQualityModuleReport7QueryData(fromDate, toDate, questionIds, true);
         }
 
         //private List<DataTableColumn> GetReport7ColumnName()

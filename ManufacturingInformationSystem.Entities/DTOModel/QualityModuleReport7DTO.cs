@@ -14,6 +14,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string TruckFamily { get; set; }
         public string QAPerson { get; set; }
         public string Comment { get; set; }
-        public string ProjectCloseDate { get; set; }       
+        public string ProjectCloseDate { get; set; }
+        public Guid ProjectSheetId { get; set; }
     }
 }

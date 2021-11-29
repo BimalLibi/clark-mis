@@ -19,36 +19,26 @@ window.app.QualityModuleReport1 = (function ($) {
     },
         initEvent = function () {
             
-            $('#example')
-                .addClass('nowrap')
-                .dataTable({
+            table = $('#example')
+                .DataTable({         
                     responsive: false,
                     searching: false,
                     paging: false,
                     data: tableDataArr,
-                    //ajax: {
-                    //    url: "/QualityModuleReport/GetQualityModelReport7",
-                    //    type: "POST",
-                    //    dataSrc: function (response) {
-
-                    //        console.log('GetQualityModelReport7 =>', response);
-
-                    //        dataSrcList = JSON.parse(response.aaData);
-                           
-
-                    //        return dataSrcList;
-                    //    },
-                    //    "data": function (aoData) {
-                    //        if ($("#questions").val() == '') {
-                    //            return;
-                    //        }
-                    //        aoData.fromDate = $('#fromDate').val();
-                    //        aoData.toDate = $('#toDate').val();
-                    //        aoData.questionIds = $("#questions").val() != '' ? $("#questions").val().join(',') : "";
-                           
-                    //    },
-                    //    /*"aoColumnDefs": dataTableColumn*/
-                    //},
+                    ajax: {
+                        url: "/QualityModuleReport/GetQualityModelReport7",
+                        type: "POST",
+                        dataSrc: function (response) {
+                            var dataSrcList = response.aaData;
+                            return dataSrcList;
+                        },
+                        "data": function (aoData) {
+                            aoData.fromDate = $('#fromDate').val();
+                            aoData.toDate = $('#toDate').val();
+                            aoData.questionIds = $("#questions").val();
+                        },
+                        /*"aoColumnDefs": dataTableColumn*/
+                    },
                     language: {
                         emptyTable: "No data available in table"
                     },
@@ -69,7 +59,6 @@ window.app.QualityModuleReport1 = (function ($) {
 
                     },
                     fnInfoCallback: function (oSettings, iStart, iEnd, iMax, iTotal, sPre) {
-                        debugger;
                         $('.page-content').css('height', $('.page-container').height());
                     },
                     fnRowCallback: function (nRow, aData, iDisplayIndex) {
@@ -107,6 +96,14 @@ window.app.QualityModuleReport1 = (function ($) {
                 var modelFamilyJson = $("#truckmodelfamily").val();
                 var serverityData = $('#severity').val();
                 var serverityJson = serverityData == null ? "" : serverityData.join(',');
+
+                if (!qualitymoduleJson) {
+                    qualitymoduleJson = "";
+                }
+
+                if (modelFamilyJson == null) {
+                    modelFamilyJson = "";
+                }
 
                 $.ajax({
                     type: 'GET',
@@ -179,12 +176,12 @@ window.app.QualityModuleReport1 = (function ($) {
 
                 var question = $('#questions').val();
                 if (!question) {
-                    notification("Please select at least one Question.", 'warning');
+                    notification("Please select Family and QA Question Set to populate Questions and then select a question.", 'warning');
                     return;
                 }
 
-                //table.ajax.reload();
-                CallDataAccordingToQuestion();
+                table.ajax.reload();
+                //CallDataAccordingToQuestion();
                 /*fn_RenderTFootTable(dataSrcList);*/
             });
 
@@ -197,6 +194,7 @@ window.app.QualityModuleReport1 = (function ($) {
                 e.preventDefault();
                 fnClearAllFilter();
                 table.ajax.reload();
+                //CallDataAccordingToQuestion();
 
                 var foot = $('#table-list').find('tfoot');
                 if (foot.length) {
@@ -281,7 +279,6 @@ window.app.QualityModuleReport1 = (function ($) {
                 dataType: "json",
                 data: JSON.stringify(param),
                 beforeSend: function (jqXHR) {
-                    //debugger;
                     // $('#loadingDiv').show();
                 },
                 success: function (data, textStatus, jqXHR) {                    
@@ -291,7 +288,6 @@ window.app.QualityModuleReport1 = (function ($) {
                         
                         tableDataArr = data.aaData;
 
-                        var table = $("#example").DataTable();
                         table.clear().rows.add(tableDataArr).draw()
 
                     }
@@ -353,11 +349,8 @@ window.app.QualityModuleReport1 = (function ($) {
                     "type": "POST",
                     "data": function (aoData) {
                         aoData.fromDate = $('#fromDate').val();
-                        aoData.toDate = $('#toDate').val();
-                        //aoData.truckmodelfamily = ($("#truckmodelfamily").val() != null || $("#truckmodelfamily").val() != undefined) ? $("#truckmodelfamily").val() : "";
-                        //aoData.severity = ($("#severity").val() != null || $("#severity").val() != undefined) ? $("#severity").val().join(',') : "";
-                        //// aoData.qualityModuleIds = ($("#qualitymodel").val() != null || $("#qualitymodel").val() != undefined) ? $("#qualitymodel").val() : "";
-                        aoData.questions = $("#questions").val();
+                        aoData.toDate = $('#toDate').val();                        
+                        aoData.questionIds = $("#questions").val();
                     },
                     "dataSrc": function (response) {
                         let resultList = JSON.parse(response.aaData);
@@ -413,7 +406,7 @@ window.app.QualityModuleReport1 = (function ($) {
            
             var question = $('#questions').val();
             if (question == '') {
-                notification("Please select at least one Question.", 'warning');
+                notification("Please select Family and QA Question Set to populate Questions and then select a question.", 'warning');
                 return;
             }
 
