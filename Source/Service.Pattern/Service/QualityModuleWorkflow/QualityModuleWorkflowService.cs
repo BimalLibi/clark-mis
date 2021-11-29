@@ -807,8 +807,8 @@ namespace Service.Pattern.Service
             this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
-
-           
+            PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
