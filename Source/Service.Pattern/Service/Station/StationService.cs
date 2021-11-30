@@ -873,7 +873,7 @@ namespace Service.Pattern.Service
                 result.Add(new ValidationDTO
                 {
                     //Message = "Scan Unsuccessful! This Project has not been scanned in QA Station.",
-                    Message = "The Project has not been scanned in QA Offline Station.",
+                    Message = "The Project has not been scanned in QA Station.",
                     Output = false
                 });
 
