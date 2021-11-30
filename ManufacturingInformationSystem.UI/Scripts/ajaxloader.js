@@ -10,7 +10,7 @@
     $(document).ajaxStart(function () {
         $('#loadingDiv').css("width", $('body').width());
         $('#loadingDiv').css("height", $('body').height());
-        $('html, body').css({ 'overflow': 'hidden', 'height': '100%' });
+        //$('html, body').css({ 'overflow': 'hidden', 'height': '100%' });
         $('#loadingDiv').show();
     })
     $(document).ajaxStop(function () {
