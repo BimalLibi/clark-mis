@@ -697,13 +697,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
             grid.DataBind();
 
             var gridHeaderRow = grid.HeaderRow;
-           var columnLength = gridHeaderRow.Cells.Count;
-
-            // replace column header having primary key by question title
-            for (int index = 0; index < columnLength; index++)
+            if (gridHeaderRow != null)
             {
-                var header = columnNameForDisplay_Dictionary[gridHeaderRow.Cells[index].Text];
-                gridHeaderRow.Cells[index].Text = header;
+                var columnLength = gridHeaderRow.Cells.Count;
+
+                // replace column header having primary key by question title
+                for (int index = 0; index < columnLength; index++)
+                {
+                    var header = columnNameForDisplay_Dictionary[gridHeaderRow.Cells[index].Text];
+                    gridHeaderRow.Cells[index].Text = header;
+                }
             }
 
             Response.ClearContent();
