@@ -17,5 +17,6 @@ namespace Service.Pattern.Service.TruckFamilyQuestionManagementFile
         ValidationDTO SaveQAQuestionFile(TruckFamilyQuestionFileDTO truckFamilyQuestionFileDTO);
         ValidationDTO DeleteQuestionFile(Guid questionFileId);
         bool DeleteFileByPath(string fileURL);
+        bool DeleteFileByRecord(TruckFamilyQualityModuleQuestionFile truckFamilyQualityModuleQuestionFile);
     }
 }
