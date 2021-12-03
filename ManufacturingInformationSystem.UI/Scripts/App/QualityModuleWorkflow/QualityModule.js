@@ -2506,15 +2506,19 @@
                 isverified: function () {
                     return this.question.IsVerified;
                 },
+                isuserQAUndoVerified: function () {                    
+                    if (vm.user) {
+                        let result = (vm.user.modules.includes('QAUndoVerification') || vm.user.modules.includes('QAAdmin'));
+                        return result;
+                    } else {
+                        return false;
+                    }
+                },
 
-                isUserValidToMakeNotVerify: function () {
-
-                    var result = (!this.isuserloggedin
+                isUserValidToMakeNotVerify: function () {                    
+                    var result = (!vm.isuserloggedin
                         || !this.isuserQAUndoVerified                        
-                    );
-
-                    console.log(result);
-
+                    );                    
                     return result;
                 },
             },
@@ -2761,14 +2765,7 @@
                     } else {
                         return false;
                     }
-                },
-                isuserQAUndoVerified: function () {
-                    if (this.user) {
-                        return this.user.modules.includes('QAUndoVerification') || this.user.modules.includes('QAAdmin') ;
-                    } else {
-                        return false;
-                    }
-                },
+                },               
                 isstartinspectionbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector;
                 },
