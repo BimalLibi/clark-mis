@@ -427,7 +427,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-        [UserIdAuthorize(Module = "QAManager")]
+        [UserIdAuthorize(Module = "")]
         [HttpPost]
         public JsonResult MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {

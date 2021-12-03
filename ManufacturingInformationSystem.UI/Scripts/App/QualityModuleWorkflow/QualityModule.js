@@ -2509,13 +2509,13 @@
 
                 isUserValidToMakeNotVerify: function () {
 
-
                     var result = (!this.isuserloggedin
-                        || !this.isuservalidqualityinspector
-                        //|| !this.isrepaired
-                        //|| this.isverified
+                        || !this.isuserQAUndoVerified                        
                     );
-                    return false;
+
+                    console.log(result);
+
+                    return result;
                 },
             },
             methods: {
@@ -2758,6 +2758,13 @@
                         } else if (this.qualitymoduleinfo.qualitymodulename === 'QA Final') {
                             return this.user.modules.includes('QualityInspection2');
                         }
+                    } else {
+                        return false;
+                    }
+                },
+                isuserQAUndoVerified: function () {
+                    if (this.user) {
+                        return this.user.modules.includes('QAUndoVerification') || this.user.modules.includes('QAAdmin') ;
                     } else {
                         return false;
                     }
