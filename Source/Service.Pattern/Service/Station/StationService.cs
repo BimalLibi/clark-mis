@@ -149,7 +149,7 @@ namespace Service.Pattern.Service
                         var errorMessage = "<b style='font-weight:600;'>Scan Unsuccessful!</b><ul class=\"errorListStyle\">";
 
                         var errorDTOList = closedRule1_QACompletionScan.Item2
-                            .Union(closedRule2_InspectionApproveScan.Item2)                           
+                            .Union(closedRule2_InspectionApproveScan.Item2)
                             .ToList();
 
                         foreach (var item in errorDTOList)
@@ -826,23 +826,27 @@ namespace Service.Pattern.Service
                     Message = "ProjectSheet not found. So scan cannot be completed.",
                     Output = false
                 });
-                return Tuple.Create(false, result);
+                //return Tuple.Create(false, result);
             }
-
-            if (projectSheet.CurrentStationId.HasValue == false)
+            else if (projectSheet.CurrentStationId.HasValue == false)
             {
                 result.Add(new ValidationDTO
                 {
-                    Message = "Scan Unsuccessful! This Project has not been scanned in Set Station.",
+                    Message = "This Project has not been scanned in any station. Please scan in Set Station.",
                     Output = false
                 });
+                result.Add(new ValidationDTO
+                {
+                    Message = "This Project has not been scanned in Completion Station.",
+                    Output = false
+                });
+                //return Tuple.Create(false, result);
             }
-
-            if (projectSheet.CurrentStation.ProcessingStage.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
+            else if (projectSheet.CurrentStation.ProcessingStage.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
             {
                 result.Add(new ValidationDTO
                 {
-                    Message = "Scan Unsuccessful! This Project has not been scanned in Completion Station.",
+                    Message = "This Project has not been scanned in Completion Station.",
                     Output = false
                 });
             }
