@@ -712,14 +712,13 @@ namespace Service.Pattern.Service
 
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
 
-            var anyQualityInspectionFound = this._projectSheetQualityModuleRepository.TableAsNoTracking
-                .Any(x => x.ProjectSheetId.Equals(projectSheet.Id));
-
-            if (anyQualityInspectionFound == false)
+            var anyOfflineQualityInspectionFound = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Any(x => x.ProjectSheetId.Equals(projectSheet.Id) && x.QualityModule.Name.Equals("Quality Module1"));
+            if (anyOfflineQualityInspectionFound == false)
             {
                 return new ValidationDTO
                 {
-                    Message = "Scan Unsuccessful! QA Offline Inspection has to be started before the Project can be scanned in QA Offline Station.",
+                    Message = "Scan Unsuccessful! QA Offline Inspection has to be started before the Project can be scanned in QA Station.",
                     Output = false
                 };
             }
@@ -752,7 +751,10 @@ namespace Service.Pattern.Service
                 .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
                 .ToList();
 
-            if (projectSheetQualityModules.Any(x=>x.QualityModule.Name.Equals("Quality Module1")) == false)
+            var projectSheetQualityModules_offline = projectSheetQualityModules.Where(x => x.QualityModule.Name.Equals("Quality Module1")).SingleOrDefault();
+
+
+            if (projectSheetQualityModules_offline == null)
             {
                 result.Add(new ValidationDTO
                 {
@@ -762,7 +764,22 @@ namespace Service.Pattern.Service
                 });
 
             }
-            if (projectSheetQualityModules.Any(x => x.QualityModule.Name.Equals("Quality Module2"))==false)
+
+            if (projectSheetQualityModules_offline == null || projectSheetQualityModules_offline.FinalApprovalDoneDateTime == null)
+            {
+                result.Add(new ValidationDTO
+                {
+                    // Message = "QA Offline and/or QA Final has not started for this Project.",
+                    Message = "QA Offline Inspection has not been completed.",
+                    Output = false
+                });
+
+            }
+
+
+            var projectSheetQualityModules_final = projectSheetQualityModules.Where(x => x.QualityModule.Name.Equals("Quality Module2")).SingleOrDefault();
+
+            if (projectSheetQualityModules_final == null)
             {
                 result.Add(new ValidationDTO
                 {
@@ -773,9 +790,7 @@ namespace Service.Pattern.Service
 
             }
 
-            if (projectSheetQualityModules.Any(x => ( 
-            x.QualityModule.Name.Equals("Quality Module2")==false || x.QualityModule.Name.Equals("Quality Module2"))
-            &&  x.FinalApprovalDoneDateTime == null))
+            if (projectSheetQualityModules_final == null || projectSheetQualityModules_final.FinalApprovalDoneDateTime == null)
             {
                 result.Add(new ValidationDTO
                 {
@@ -823,7 +838,7 @@ namespace Service.Pattern.Service
                 });
             }
 
-            if (projectSheet.CurrentStation.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
+            if (projectSheet.CurrentStation.ProcessingStage.Name.ToLower().Equals(ProcessingStageConstants.COMPLETION_STATION.ToLower()) == false)
             {
                 result.Add(new ValidationDTO
                 {
@@ -865,7 +880,7 @@ namespace Service.Pattern.Service
                 return Tuple.Create(false, result);
             }
 
-            var projectSheetStationScanLog_QAStation = this._projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId.Equals(projectSheet.Id) && x.Station.Name.ToLower().Equals(ProcessingStageConstants.QA_STATION.ToLower())).FirstOrDefault();
+            var projectSheetStationScanLog_QAStation = this._projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId.Equals(projectSheet.Id) && x.Station.ProcessingStage.Name.ToLower().Equals(ProcessingStageConstants.QA_STATION.ToLower())).FirstOrDefault();
 
 
             if (projectSheetStationScanLog_QAStation == null)
@@ -897,11 +912,12 @@ namespace Service.Pattern.Service
 
             var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
 
-            var anyQualityInspectionNotApproved = this._projectSheetQualityModuleRepository.TableAsNoTracking
-                .Where(x => x.ProjectSheetId.Equals(projectSheet.Id))
-                .Any(x => !x.FinalApprovalDoneBy.HasValue);
+            var projectSheetQualityModules = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                .Where(x => x.ProjectSheetId.Equals(projectSheet.Id)).ToList();
 
-            if (anyQualityInspectionNotApproved)
+            var anyQualityInspectionNotApproved = projectSheetQualityModules.Any(x => x.FinalApprovalDoneBy.HasValue == false);
+
+            if (projectSheetQualityModules.Count == 0 || anyQualityInspectionNotApproved)
             {
                 result.Add(new ValidationDTO
                 {
@@ -909,7 +925,6 @@ namespace Service.Pattern.Service
                     Output = false
                 });
             }
-
 
             if (result.Count == 0)
             {
