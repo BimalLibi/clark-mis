@@ -793,6 +793,7 @@ namespace Service.Pattern.Service
 
             projectSheetQualityModuleDetail.IsVerified = false;
             projectSheetQualityModuleDetail.VerifiedDateTime = null;
+            projectSheetQualityModuleDetail.InputValue = null;
             // projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
             //projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
             
