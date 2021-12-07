@@ -33,6 +33,7 @@
             table.borderless_table {
                 border-collapse: separate;
                 border-spacing: 20px;
+                margin-top: -10px;
             }
 
         table {
@@ -49,8 +50,8 @@
             font-size: 40px;
             text-align: center;
             font-weight: bold;
-            margin-bottom: 10px;
-            margin-top: 20px;
+            margin-bottom: 0px;
+            margin-top: 10px;
         }
 
         p#subTitle {
@@ -83,13 +84,12 @@
 
     @if (Model.QualityModuleTypeName.Equals("QA Final"))
     {
-        <p id="mainTitle">Quality Final</p>
+        <p id="mainTitle">QA Final</p>
     }
     else
     {
-        <p id="mainTitle">Quality Offline</p>
+        <p id="mainTitle">QA Offline</p>
     }
-    <p id="subTitle"><span><u><b>@Model.QualityModuleTypeName</b></u></span></p>
     <table class="borderless_table">
         <tbody>
             <tr style="text-align: center;">
