@@ -75,7 +75,7 @@ window.app.QuestionCreate = (function ($) {
             "dom": 'Plfrtip',
 
             "bAutoWidth": false,
-
+            "paging": false,
             "aoColumnDefs": [
                 {
                     "mData": 'Sequence',
