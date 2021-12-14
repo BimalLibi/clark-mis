@@ -475,6 +475,7 @@
                         </quality-module-question-type>
 
                         <textarea class="form-control" placeholder="Comment"
+                                readonly
                                 id="quality-module-comment"
                                   :disabled="areinputsandbuttondisabled"
                                   :isrequired="iscommentrequired"
@@ -639,11 +640,15 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
                             $(event.target).css("font-size", "");
+                            //event.target.readOnly = true;
                         },
                     });
 
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
+                    //setTimeout(function () {
+                    //    event.target.readOnly = false;
+                    //}, 1000)
 
                 },
                 onInputChange: function (inputValue) {
@@ -963,11 +968,11 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.inputvalue = e.target.value;
                             this$.$emit('onInputChange', this$.inputvalue);
-
+                            //event.target.readOnly = true;
                         }
                     });
                     $(event.target).getkeyboard().reveal();
-
+                    //event.target.readOnly = false;
                 }
             }
         });
@@ -1183,9 +1188,11 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.inputvalue = e.target.value;
                             this$.$emit('onInputChange', this$.inputvalue);
+                            //event.target.readOnly = true;
                         }
                     });
                     $(event.target).getkeyboard().reveal();
+                    //event.target.readOnly = false;
 
                     ////$(event.target).keyboard({
                     ////    layout: 'num',
@@ -1267,7 +1274,7 @@
                     <div class="flex-grid">
                         <div class="content-left">
                             <textarea class="form-control" placeholder="Comment" 
-                                
+                                readonly
                                 :disabled="iscommentdisabled" 
                                 id="issue-comment"
                                 :value="comment"
@@ -1508,11 +1515,15 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
                             $(event.target).css("font-size", "");
+                            //event.target.readOnly = true;
                         }
                     });
 
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
+                    //setTimeout(function () {
+                    //    event.target.readOnly = false;
+                    //}, 1000)
 
                 },
                 onInputChange: function (enteredvalue) {
@@ -1801,7 +1812,7 @@
                             <div>
                                 <p>New Value</p>
                                 <span class="new-value">
-                                    <input type="text"
+                                    <input type="text" readonly
                                         class="form-control test-class"
                                         id="issue-enteredvalue"
                                         :disabled="ininputdisabled" 
@@ -1898,9 +1909,11 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.inputvalue = e.target.value;
                             this$.$emit('onInputChange', this$.inputvalue);
+                            //event.target.readOnly = true;
                         }
                     });
                     $(event.target).getkeyboard().reveal();
+                    //event.target.readOnly = false;
 
                     //$(event.target).keyboard({
                     //    layout: 'num',
@@ -2000,7 +2013,7 @@
                             <div class="issue-modal-body">
                                
                              <textarea class="form-control" placeholder="Comment"
-                                
+                                readonly
                                 id="issue-comment"
                                 :value="comment"
                                 v-on:focus="onFocus">
@@ -2031,11 +2044,15 @@
                         beforeClose: function (e, keyboard, el) {
                             this$.comment = e.target.value;
                             $(event.target).css("font-size", "");
+                            //event.target.readOnly = true;
                         }
                     });
 
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
+                    //setTimeout(function () {
+                    //    event.target.readOnly = false;
+                    //}, 1000)
 
                 },
                 savecomment: function () {
@@ -2611,7 +2628,6 @@
 
     var keyboardScreeLayout_Comment = function (targetedElement) {
 
-
         $('div.ui-keyboard-preview-wrapper').wrap("<div id='new-keybord-commentLayout' class='row' style='display:flex;'></div>");
         $('div.ui-keyboard-preview-wrapper').addClass("col-md-8").css("width", "90%");
         //$('div.ui-keyboard-preview-wrapper input[type="text"]').css("background-color", "black");
@@ -2644,8 +2660,7 @@
         $('#new-keybord-commentLayout').append(switchHtml);
 
         $("#checkbox-switch-keyboard").on("change", function () {
-
-
+            
             if (!this.checked) {
                 //screen keyboard
 
@@ -3083,11 +3098,15 @@
                         beforeClose: function (e, keyboard, el) {
                             $('#search-question-textbox').val(e.target.value);
                             $(event.target).css("font-size", "");
+                            //event.target.readOnly = true;
                         },
                     });
 
                     $(event.target).getkeyboard().reveal();
                     keyboardScreeLayout_Comment(event.target);
+                    //setTimeout(function () {
+                    //    event.target.readOnly = false;
+                    //}, 1000)
 
                     $('#search-question-textbox').off('change').on('change', function (e) {
                         e.preventDefault();

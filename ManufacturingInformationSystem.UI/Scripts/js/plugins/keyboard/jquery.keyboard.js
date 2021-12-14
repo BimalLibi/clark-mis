@@ -189,7 +189,7 @@ http://www.opensource.org/licenses/mit-license.php
 
 		// set lockInput if the element is readonly; or make the element readonly if lockInput is set
 		if (o.lockInput || base.el.readOnly) {
-			o.lockInput = true;
+			//o.lockInput = true;
 			base.$el
 				.addClass(kbcss.locked)
 				.attr({

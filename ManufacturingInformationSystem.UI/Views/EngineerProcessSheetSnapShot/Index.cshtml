@@ -929,7 +929,7 @@ else
     </script>
 
 
-    <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
+    <script src='~/Scripts/js/plugins/keyboard/jquery.keyboard.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
     @*<script src='~/Scripts/App/QualityModuleWorkflow/QualityModule.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>*@
