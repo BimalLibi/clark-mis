@@ -64,7 +64,7 @@ namespace ManufacturingInformationSystem.UI
                 };
 
                 client.UseDefaultCredentials = false;
-                client.EnableSsl = true;
+                client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
                 client.Credentials = credential;
                 client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
 
