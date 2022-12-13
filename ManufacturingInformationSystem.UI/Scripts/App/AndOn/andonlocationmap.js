@@ -1,5 +1,7 @@
 ﻿/// <reference path="../../jquery-2.1.1.min.js" />
 
+//const { Console } = require("console");
+
 
 if (!window.app) {
     window.app = {};
@@ -430,6 +432,8 @@ window.app.andonlocationmap = (function ($) {
                             mounted: function () {
 
                                 this.StartTime()
+
+                                console.log(location.weld.Station, "Location Weild")
                             },
                             //data: {
                             //    //time:this.getTime(),
@@ -522,6 +526,13 @@ window.app.andonlocationmap = (function ($) {
                             tupaint: locationData.filter(function (el) { return el.LocationName == 'T/UPaint'; })[0],
                             mod: locationData.filter(function (el) { return el.LocationName == 'mod'; })[0],
                             material: locationData.filter(function (el) { return el.LocationName == 'material'; })[0],
+                            mainPaintLine: locationData.filter(function (el) { return el.LocationName == 'main paint line' })[0],
+                            ctwtPaint: locationData.filter(function (el) { return el.LocationName == 'ctwt paint' })[0],
+                            supplierQuality: locationData.filter(function (el) { return el.LocationName == 'supplier quality' })[0],
+                            receiving: locationData.filter(function (el) { return el.LocationName == 'receiving' })[0],
+                            dock: locationData.filter(function (el) { return el.LocationName == 'dock' })[0],
+                            truckInspection: locationData.filter(function (el) { return el.LocationName == 'truck inspection' })[0]
+
                         }
                     }
                 })
@@ -530,6 +541,8 @@ window.app.andonlocationmap = (function ($) {
         fnShowLocationMapToPopup = function (e) {
             overlay = document.querySelector('#andOnLocationMap');
             toggleOverlay();
+            debugger;
+            console.log("andOnLocationMap------->", overlay);
             $('html, body').css('overflow', 'hidden');
         },
         fnGetLocaionMap = function () {
@@ -638,7 +651,7 @@ window.app.andonlocationmap = (function ($) {
             var selectedIssueName = "";
             var selectedCat = "";
             var selectedCatName = "";
-           
+
             var model = {
                 AndOnStationId: $("#SelectedStation").val()
             };
@@ -654,7 +667,7 @@ window.app.andonlocationmap = (function ($) {
                     $('#andOnPopUp').css("display", "none");
                     $("#andOnLocationMap").removeClass("modal-blur");
                     var textMessage = "Issue responded successfully";
-                  
+
                     swal({
                         text: textMessage,
                         showCancelButton: false,
