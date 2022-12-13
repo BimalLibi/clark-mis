@@ -319,7 +319,7 @@ window.app.andonlocationmap = (function ($) {
             $(".category-list").each(function (i, v) {
                 if ($(v).attr("data-id") == selectedCategory) {
                     if ($(v).hasClass("selected")) {
-                        $(v).removeClass("selected");
+                        $(v).removeClass("selected");                        
                     }
                     else {
                         $(v).addClass("selected");
@@ -567,7 +567,7 @@ window.app.andonlocationmap = (function ($) {
             var selectedStationId = $(this).attr("data-id");
             var selectedStationName = $(this).attr("data-name");
             $.get('/AndOn/GetCategoryAndColor/' + selectedStationId, function (response) {
-                $('#andOnPopUp').html('');
+                $('#andOnPopUp').html('');               
                 $('#andOnPopUp').html(response);
                 $("#andOnPopUp #SelectedStation").val(selectedStationId);
                 $("#andOnPopUp #SelectedStationName").html(selectedStationName);

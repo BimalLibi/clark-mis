@@ -31,16 +31,47 @@
                 <div>
                     @if (item.Color.ToLower() == "green")
                     {
-                        <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel" @isgreendisabled>
+                        <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" data-colortext=@(((string[])ViewData["colorText"])[0].ToString()) class="issue-level @classSelectedIssueLevel" @isgreendisabled>
+                        <label for="@item.Id">
+                            <span class="bg-@item.Color.ToLower()">
+                                @(((string[])ViewData["colorText"])[0].ToString())
+                            </span>
+                        </label>
                     }
                     else
                     {
-                        <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" class="issue-level @classSelectedIssueLevel">
+                        if (item.Color.ToLower() == "blue")
+                        {
+                            <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" data-colortext=@(((string[])ViewData["colorText"])[1].ToString()) class="issue-level @classSelectedIssueLevel">
+                            <label for="@item.Id">
+                                <span class="bg-@item.Color.ToLower()">
+                                    @(((string[])ViewData["colorText"])[1].ToString())
+                                </span>
+                            </label>
+                        }
+                        if (item.Color.ToLower() == "yellow")
+                        {
+                            <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" data-colortext=@(((string[])ViewData["colorText"])[2].ToString()) class="issue-level @classSelectedIssueLevel">
+                            <label for="@item.Id">
+                                <span class="bg-@item.Color.ToLower()">
+                                    @(((string[])ViewData["colorText"])[2].ToString())
+                                </span>
+                            </label>
+                        }
+                        if (item.Color.ToLower() == "red")
+                        {
+                            <input type="radio" id="@item.Id" name="color" data-name="@item.Color.ToLower()" data-colortext=@(((string[])ViewData["colorText"])[3].ToString()) class="issue-level @classSelectedIssueLevel">
+                            <label for="@item.Id">
+                                <span class="bg-@item.Color.ToLower()">
+                                    @(((string[])ViewData["colorText"])[3].ToString())
+                                </span>
+                            </label>
+                        }
                     }
-                    <label for="@item.Id">
-                        <span class="bg-@item.Color.ToLower()">
-                        </span>
-                    </label>
+                    @*<label for="@item.Id">
+                            <span class="bg-@item.Color.ToLower()">
+                            </span>
+                        </label>*@
                 </div>
             }
         </div>
@@ -53,25 +84,25 @@
     </form>
 </div>
 
-    <div class="message-box animated fadeIn" id="confirm-box" style="display:none;">
-        <div class="mb-container">
-            <div class="mb-middle">
-                <div class="mb-title"><span class="fa fa-warning"></span> Information</div>
-                <div class="mb-content">
+<div class="message-box animated fadeIn" id="confirm-box" style="display:none;">
+    <div class="mb-container">
+        <div class="mb-middle">
+            <div class="mb-title"><span class="fa fa-warning"></span> Information</div>
+            <div class="mb-content">
                 <p>Are you sure?</p>
-                </div>
-                <div class="mb-footer clearfix">
-                    <button class="btn btn-confirm" id="btn-ok">Ok</button>
-                    <button class="btn btn-cancel mb-control-close" id="btn-close">Close</button>
-                </div>
+            </div>
+            <div class="mb-footer clearfix">
+                <button class="btn btn-confirm" id="btn-ok">Ok</button>
+                <button class="btn btn-cancel mb-control-close" id="btn-close">Close</button>
             </div>
         </div>
     </div>
+</div>
 
 @*@section scripts{
-    <link href="~/Scripts/keyboard/jqbtk.css" rel="stylesheet" />
-    <link href="/Content/bootstrap.css" rel="stylesheet" />
-    <script src="~/Scripts/keyboard/jqbtk.js"></script>
-    <script src="~/Scripts/js/plugins/bootstrap/bootstrap.min.js"></script>
-   
-}*@
+        <link href="~/Scripts/keyboard/jqbtk.css" rel="stylesheet" />
+        <link href="/Content/bootstrap.css" rel="stylesheet" />
+        <script src="~/Scripts/keyboard/jqbtk.js"></script>
+        <script src="~/Scripts/js/plugins/bootstrap/bootstrap.min.js"></script>
+
+    }*@

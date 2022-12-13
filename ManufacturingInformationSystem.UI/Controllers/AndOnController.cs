@@ -42,7 +42,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult GetLocationMap(jQueryDataTableParamModel param)
         {
             var station = this._andOnService.GetAllAndOnStation().ToList();
-            
+
             return Json(new
             {
                 param.sEcho,
@@ -69,7 +69,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var latestStatus = _andOnService.GetLatestStationStatus(id);
             ViewBag.color = _commonService.GetAllAndOnColor().ToList();
             ViewBag.category = _commonService.GetAllAndOnCategories().ToList();
-           
+            string[] text = { "All Ok", "New Lead", "Station Stopped", "Line Stopped" };
+            ViewData["colorText"] = text;
             return View("AndOnIssueLevelChangeView", latestStatus);
             //return View("AndOnIssueLevelChangeView");
         }
@@ -108,7 +109,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult StartEndShift(bool isStartShift)
         {
             var result = _commonService.StartEndShift(isStartShift);
-            
+
             //notificationService.EndShiftTimeInteractiveUI(isStartShift);
             if (result.Output)
             {
@@ -131,14 +132,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     }
                 }
             }
-            notificationService.EndShift(result.srEndShiftTime,isStartShift);
+            notificationService.EndShift(result.srEndShiftTime, isStartShift);
             return Json(new { result }, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult StartEndShiftSchedular(bool isStartShift)
         {
             var result = new ValidationDTO();
-            if(isStartShift)
+            if (isStartShift)
             {
                 result = _commonService.StartShiftSchedular();
             }
