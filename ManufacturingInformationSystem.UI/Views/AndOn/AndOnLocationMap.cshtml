@@ -43,8 +43,10 @@
                     </div>*@
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Material</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Material</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.material.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.material.FullCycleCount!=0">
@@ -63,8 +65,10 @@
                 </div>
                 <div class="single-volume fix-height">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Main Paint Line</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Main Paint Line</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="item in location.mainPaintLine.Station" v-bind:stationitem="item" v-bind:endshifttime="location.mainPaintLine.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.mainPaintLine.FullCycleCount!=0">
@@ -84,8 +88,10 @@
                 <div class="empty-align"></div>
                 <div class="single-volume fix-height">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>HV Weld</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>HV Weld</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.weld.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime">
 
@@ -110,8 +116,10 @@
 
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Receiving</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Receiving</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.receiving.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.receiving.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.receiving.FullCycleCount!=0">
@@ -134,8 +142,10 @@
             <div class="location-row clearfix">
                 <div class="single-volume left-align">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Class 3</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Class 3</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.cl3.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.cl3.FullCycleCount!=0">
@@ -154,8 +164,10 @@
                 </div>
                 <div class="col-6">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Low Volume</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Low Volume</span>
+                            </div>
                         </div>
                         <div class="location-row clearfix">
                             <div class="low-volume">
@@ -182,8 +194,10 @@
                 @*<div class="empty-align"></div>*@
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Mod</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Mod</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.mod.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.mod.EndShiftTime"></station-item>
 
@@ -204,8 +218,10 @@
 
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Supplier Quality</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Supplier Quality</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.supplierQuality.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.supplierQuality.EndShiftTime"></station-item>
 
@@ -229,8 +245,10 @@
             <div class="location-row clearfix">
                 <div class="col-8">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>High Volume</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>High Volume</span>
+                            </div>
                         </div>
                         <div class="location-row clearfix" id="timer">
                             <station-item v-cloak v-for="stationitem in location.hv.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
@@ -251,8 +269,10 @@
                 </div>
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>T/U Paint</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>T/U Paint</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.tupaint.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
 
@@ -273,8 +293,10 @@
 
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Truck Inspection</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Truck Inspection</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.truckInspection.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.truckInspection.EndShiftTime"></station-item>
 
@@ -321,8 +343,10 @@
             <div class="location-row clearfix">
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>CTWT Paint</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>CTWT Paint</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.ctwtPaint.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.ctwtPaint.FullCycleCount!=0">
@@ -342,8 +366,10 @@
 
                 <div class="single-volume">
                     <div class="grid-wrap">
-                        <div class="grid-title">
-                            <span>Dock</span>
+                        <div class="grid-title-wrap">
+                            <div class="grid-title">
+                                <span>Dock</span>
+                            </div>
                         </div>
                         <station-item v-cloak v-for="stationitem in location.dock.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
                         <div class="ribbon-wrap" v-if="location.dock.FullCycleCount!=0">
