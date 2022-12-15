@@ -3794,7 +3794,7 @@ td.td-pdf-link {
     }
 
         .form-radios input[type="radio"] + label span {
-            display: inline-block;
+            display: inline-flex;
             width: 80px;
             height: 80px;
             margin: -1px 4px 0 0;
@@ -3806,11 +3806,14 @@ td.td-pdf-link {
             background-repeat: no-repeat;
             background-position: center;
             text-align: center;
-            line-height: 44px;
+            line-height: 1.2;
             overflow: hidden;
             -webkit-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0, 0, 0, 0.75);
             -moz-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0, 0, 0, 0.75);
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -1px 4px 7px 0px rgba(0, 0, 0, 0.21);
+            color: #fff;
+            align-items: center;
+            justify-content: center;
         }
 
             .form-radios input[type="radio"] + label span img {
