@@ -10,6 +10,8 @@ using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
+using Twilio;
+using Twilio.Rest.Api.V2010.Account;
 
 namespace Service.Pattern.Service
 {
@@ -360,25 +362,29 @@ namespace Service.Pattern.Service
                     }
                     else
                     {
-                        smsTo = phoneNumber + cellProvider;
-                        sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                        sms.To.Add(smsTo);
-                        //sms.Subject = subject;
-                        sms.Body = body;
-                        sms.IsBodyHtml = true;
-                        client.Port = smtpPort;
-                        client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                        var credential = new NetworkCredential
+                        if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["SmsTestReceipient"]))
                         {
-                            UserName = ConfigurationManager.AppSettings["MailUsername"],
-                            Password = ConfigurationManager.AppSettings["MailPassword"]
-                        };
-                        client.UseDefaultCredentials = false;
-                        client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
-                        client.Credentials = credential;
-                        client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
+                            smsTo = ConfigurationManager.AppSettings["SmsTestReceipient"];
+                            sms.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
+                            sms.To.Add(smsTo);
+                            //sms.Subject = subject;
+                            sms.Body = body;
+                            sms.IsBodyHtml = true;
+                            client.Port = smtpPort;
+                            client.DeliveryMethod = SmtpDeliveryMethod.Network;
+                            var credential = new NetworkCredential
+                            {
+                                UserName = ConfigurationManager.AppSettings["MailUsername"],
+                                Password = ConfigurationManager.AppSettings["MailPassword"]
+                            };
+                            client.UseDefaultCredentials = false;
+                            client.EnableSsl = bool.Parse(ConfigurationManager.AppSettings["EnableSsl"]);
+                            client.Credentials = credential;
+                            client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
 
-                        client.Send(sms);
+                            client.Send(sms);
+                        }
+
                     }
                 }
                 catch (Exception ex)
@@ -391,7 +397,39 @@ namespace Service.Pattern.Service
                 message = "Email is not defined.";
             }
         }
+        public void SendSMSFromTwilio(string body, string phoneNumber)
+        {
+            try
+            {
+                var accountSid = ConfigurationManager.AppSettings["AccountSID"];
+                var authToken = ConfigurationManager.AppSettings["AuthToken"];
+                var twilioTypePhoneNumber = ConfigurationManager.AppSettings["TwilioTypePhoneNumber"];
+                TwilioClient.Init(accountSid, authToken);
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 
+                if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
+                {
+                    var message = MessageResource.Create(
+                        to: phoneNumber
+                        , from: twilioTypePhoneNumber
+                        , body: body);
+                }
+                else
+                {
+                    if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["SmsTestReceipient"]))
+                    {
+                        var message = MessageResource.Create(
+                       to: ConfigurationManager.AppSettings["SmsTestReceipient"]
+                       , from: twilioTypePhoneNumber
+                       , body: body);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
 
         public void SendEmail(string to, string subject, string message)
         {
@@ -420,7 +458,7 @@ namespace Service.Pattern.Service
                 client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                 client.Send(mail);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
 
             }

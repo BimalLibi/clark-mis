@@ -632,13 +632,13 @@ namespace Service.Pattern
                             userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                         }
 
-                        Parallel.ForEach(userList, item =>
-                        {
-                            this._sendEmailService.SendEmail(
-                                to: item.Email,
-                                subject: subject,
-                                message: body);
-                        });
+                        //Parallel.ForEach(userList, item =>
+                        //{
+                        //    this._sendEmailService.SendEmail(
+                        //        to: item.Email,
+                        //        subject: subject,
+                        //        message: body);
+                        //});
                         var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
                         var users = (from q in userListForSms.AsQueryable()
                                      join c in cellproviders on q.CellphoneProvider equals c.Id
@@ -649,15 +649,28 @@ namespace Service.Pattern
                                          cellprovider = c.SMSDomain
                                      }).ToList();
 
+                        var smsMode = ConfigurationManager.AppSettings["smsmode"];
 
-                        Parallel.ForEach(users, item =>
+                        if(smsMode != "twilio")
                         {
-                            this._sendEmailService.SendSMS(
-                                phoneNumber: item.phoneNumber,
-                                cellProvider: item.cellprovider,
-                                subject: subject,
-                                body: body);
-                        });
+                            Parallel.ForEach(users, item =>
+                            {
+                                this._sendEmailService.SendSMS(
+                                    phoneNumber: item.phoneNumber,
+                                    cellProvider: item.cellprovider,
+                                    subject: subject,
+                                    body: body);
+                            });
+                        }
+                        else
+                        {
+                            Parallel.ForEach(users, item =>
+                            {
+                                this._sendEmailService.SendSMSFromTwilio(
+                                    phoneNumber: item.phoneNumber,
+                                    body: body);
+                            });
+                        } 
                     }
                 }
             }

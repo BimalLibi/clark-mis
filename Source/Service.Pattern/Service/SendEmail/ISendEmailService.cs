@@ -15,6 +15,8 @@ namespace Service.Pattern.Service
         void SendEmailWhenIssueEncoutered(string subject, string body, List<UserNotificationMatrixDTO> userList);
         void SendSMS(string subject, string body, string phoneNumber, string cellProvider);
 
+        void SendSMSFromTwilio(string body, string phoneNumber);
+
         void SendEmail(string to, string subject, string message);
     }
 }
