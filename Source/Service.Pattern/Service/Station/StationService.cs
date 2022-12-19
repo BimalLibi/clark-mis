@@ -241,7 +241,27 @@ namespace Service.Pattern.Service
             }
             return result;
         }
+        public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId, out string processingStage)
+        {
+            //bool exist = false;
+            var result = new ValidationDTO();
+            result.Output = false;
+            var query = _stationRepository.GetAllQueryable().Where(q => q.Id == stationId && q.IsActive).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectSheetId && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();
 
+            // Check 
+            if (query != null)
+            {
+                result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                processingStage = query.ProcessingStage.Name;
+            }
+            else
+            {
+                processingStage = "";
+            }
+
+            return result;
+        }
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();

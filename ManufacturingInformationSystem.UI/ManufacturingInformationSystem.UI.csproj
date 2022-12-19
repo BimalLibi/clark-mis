@@ -246,6 +246,7 @@
     <Compile Include="Controllers\SequenceMigrationController.cs" />
     <Compile Include="Controllers\ProcessSheetSubScheduleController.cs" />
     <Compile Include="Controllers\TaktTimeController.cs" />
+    <Compile Include="Controllers\TriggerScanController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionManagementController.cs" />
     <Compile Include="Controllers\StationController.cs" />
     <Compile Include="Controllers\TruckFamilyQuestionSetManagementController.cs" />
@@ -2495,6 +2496,7 @@
     <Folder Include="Scripts\AppUser\" />
     <Folder Include="Scripts\App\SignalR\" />
     <Folder Include="Views\ExcelMigration\Master\" />
+    <Folder Include="Views\TriggerScan\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />
