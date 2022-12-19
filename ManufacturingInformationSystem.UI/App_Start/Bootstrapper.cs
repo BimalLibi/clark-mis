@@ -19,6 +19,8 @@ using Repository.Pattern.Ef6.Repositories;
 using Repository.Infrastructure.Infrastructure;
 using Repository.Infrastructure;
 using ManufacturingInformationSystem.UI.Helper;
+using ManufacturingInformationSystem.UI.HubCollection;
+using Service.Pattern.Service.MessageNotification;
 
 namespace ManufacturingInformationSystem.UI.App_Start
 {
@@ -44,7 +46,8 @@ namespace ManufacturingInformationSystem.UI.App_Start
                .AsImplementedInterfaces().InstancePerLifetimeScope();
             builder.RegisterFilterProvider();
             builder.RegisterType<AuthenticationHelper>().As<IAuthenticationHelper>().InstancePerLifetimeScope();
-            
+            builder.RegisterType<MessageNotification>().As<IMessageNotification>().InstancePerLifetimeScope();
+
             //var asm = typeof(RoleManagementService).Assembly;
             //var handlerType = typeof(IDomainHandler<>);
 

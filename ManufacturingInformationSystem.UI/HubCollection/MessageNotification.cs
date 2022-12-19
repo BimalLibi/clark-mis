@@ -7,16 +7,27 @@ using Microsoft.AspNet.SignalR;
 using ManufacturingInformationSystem.Entities.Model;
 using System.Linq;
 using ManufacturingInformationSystem.Entities.DTOModel;
+using Service.Pattern.Service.MessageNotification;
 
 namespace ManufacturingInformationSystem.UI.HubCollection
 {
-    public class MessageNotification
+    public class MessageNotification : IMessageNotification
     {
         private readonly static Lazy<MessageNotification> _instance = new Lazy<MessageNotification>(
            () => new MessageNotification(GlobalHost.ConnectionManager.GetHubContext<MessageNotificationHub>().Clients));
+
+        
+
         private MessageNotification(IHubConnectionContext<dynamic> clients)
         {
             Clients = clients;
+           
+        }
+        public MessageNotification()
+        {
+            Clients = GlobalHost.ConnectionManager
+                              .GetHubContext<MessageNotificationHub>()
+                              .Clients;
         }
 
         public static MessageNotification Instance
@@ -64,40 +75,40 @@ namespace ManufacturingInformationSystem.UI.HubCollection
 
         public void BroadcastStationChangeEvent(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
-            var _setGoals = setGoals.Select(x=> new 
-                             {
-                                 name = x.name,
-                                 classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
-                                 model = x.model,
-                                 sequenceNumber = x.sequenceNumber,
-                                 plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
-                                 currentStation = x.currentStation,
-                                 projectNumber = x.projectNumber,
-                                 isDisplayed = x.isDisplayed,
-                                 x.isECO,
-                                 actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
-                                 actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
-                                isProjectCritical = x.isProjectCritical || false,
-                                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
-                stations =x.stations
-                             }).ToList();
-            var _offlineGoals=offlineGoals.Select(x=> new 
-                             {
-                                 name = x.name,
-                                 classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
-                                 model = x.model,
-                                 sequenceNumber = x.sequenceNumber,
-                                 plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
-                                 currentStation = x.currentStation,
-                                 projectNumber = x.projectNumber,
-                                 isDisplayed = x.isDisplayed,
-                                 x.isECO,
-                                 actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
-                                 actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
-                                isProjectCritical = x.isProjectCritical || false,
-                                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
-                stations =x.stations
-                             }).ToList();
+            var _setGoals = setGoals.Select(x => new
+            {
+                name = x.name,
+                classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                model = x.model,
+                sequenceNumber = x.sequenceNumber,
+                plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                currentStation = x.currentStation,
+                projectNumber = x.projectNumber,
+                isDisplayed = x.isDisplayed,
+                x.isECO,
+                actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                isProjectCritical = x.isProjectCritical || false,
+                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
+                stations = x.stations
+            }).ToList();
+            var _offlineGoals = offlineGoals.Select(x => new
+            {
+                name = x.name,
+                classLine = x.classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
+                model = x.model,
+                sequenceNumber = x.sequenceNumber,
+                plannedDate = x.plannedDate.Value.ToString("MM/dd/yyyy") ?? null,
+                currentStation = x.currentStation,
+                projectNumber = x.projectNumber,
+                isDisplayed = x.isDisplayed,
+                x.isECO,
+                actualSetDate = x.actualSetDate != null ? x.actualSetDate.Value.ToString("MM/dd/yyyy") : null,
+                actualOfflineDate = x.actualOfflineDate != null ? x.actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
+                isProjectCritical = x.isProjectCritical || false,
+                isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
+                stations = x.stations
+            }).ToList();
 
             Clients.All.broadcastStationChangeEvent(_setGoals, _offlineGoals, mthOfflineGoals);
         }
@@ -106,7 +117,7 @@ namespace ManufacturingInformationSystem.UI.HubCollection
         {
             Clients.All.broadcastProjectUnScheduled(stationName, projectNumber, mthOfflineGoals);
         }
-        
+
         public void BroadcastProjectScheduled(List<ProjectGoals> setGoals, List<ProjectGoals> offlineGoals, List<MonthlyProjectGoals> mthOfflineGoals)
         {
             var _setGoals = setGoals.Select(x => new

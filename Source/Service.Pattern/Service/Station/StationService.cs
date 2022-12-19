@@ -17,6 +17,7 @@ using System.Data.Entity;
 using Newtonsoft.Json;
 using ManufacturingInformationSystem.Entities.Constants;
 using Service.Pattern.Utilities;
+using Service.Pattern.Service.MessageNotification;
 
 namespace Service.Pattern.Service
 {
@@ -38,6 +39,9 @@ namespace Service.Pattern.Service
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
         private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
+        private readonly IMessageNotification _iMessageNotification;
+        private readonly IProjectSheetService _projectSheetService;
+        private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -54,7 +58,10 @@ namespace Service.Pattern.Service
             IProcessSheetSubScheduleService processSheetSubSchedulesService,
             IProcessSheetCTWTScheduleService processSheetCTWTSchedulesService,
             IProcessSheetMaterialsService processSheetMaterialsService
-        )
+,
+            IMessageNotification iMessageNotification,
+            IProjectSheetService projectSheetService,
+            IProcessSheetCTWTScheduleService processSheetCTWTScheduleService)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -70,6 +77,9 @@ namespace Service.Pattern.Service
             _processSheetSubSchedulesService = processSheetSubSchedulesService;
             _processSheetCTWTSchedulesService = processSheetCTWTSchedulesService;
             _processSheetMaterialsService = processSheetMaterialsService;
+            _iMessageNotification = iMessageNotification;
+            _projectSheetService = projectSheetService;
+            _processSheetCTWTScheduleService = processSheetCTWTScheduleService;
         }
 
         #endregion
@@ -226,7 +236,7 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
-            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();
+            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();            
 
 
             // Check 
@@ -241,21 +251,70 @@ namespace Service.Pattern.Service
             }
             return result;
         }
-        public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId, out string processingStage)
+        public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId)
         {
             //bool exist = false;
+            var projectSheet = _projectSheetService.GetById(projectSheetId);
             var result = new ValidationDTO();
             result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.Id == stationId && q.IsActive).FirstOrDefault();
             var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectSheetId && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();
 
             // Check 
+            string processingStage = "";
             if (query != null)
             {
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
                 processingStage = query.ProcessingStage.Name;
+                if (!result.Output)
+                {
+                    result.Message = "Query cannot be processed at the moment.";
+                    return result;
+                    //return Json(new { success = false, message = "Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
+                }
 
+                var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+                var plannedSetGoals = goals.plannedSetGoals;
+                var plannedOfflineGoals = goals.plannedOfflineGoals;
+                //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+                var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+                _iMessageNotification.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
 
+                if (processingStage == "Set Station")
+                {
+                    // Broadcast remove from subschedule
+                    string[] pNum = projectSheet.ProjectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        _iMessageNotification.BroadcastRemoveSubScheduleEvent(pNum[1].Trim());
+                    }
+
+                    // Broadcast CTWT SET Stage change event
+                    var ctwtScheduleList = _processSheetCTWTScheduleService.GetCTWTSchedules();
+                    _iMessageNotification.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+
+                    // Broadcast Materials SET Stage change event
+                    var materialsList = _processSheetMaterialsService.GetMaterials();
+                    _iMessageNotification.BroadcastMaterialsChangeEvent(materialsList);
+                }
+                else if (processingStage == "Offline Station")
+                {
+                    // Broadcast remove from CTWT Schedule
+                    string[] pNum = projectSheet.ProjectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        _iMessageNotification.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
+                    }
+                }
+                else if (processingStage == "Closed Station")
+                {
+                    // Broadcast remove from Materials Status
+                    string[] pNum = projectSheet.ProjectNumber.Split('-');
+                    if (pNum.Length == 2)
+                    {
+                        _iMessageNotification.BroadcastRemoveMaterialsEvent(pNum[1].Trim());
+                    }
+                }
             }
             else
             {
