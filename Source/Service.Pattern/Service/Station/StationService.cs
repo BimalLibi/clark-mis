@@ -254,6 +254,8 @@ namespace Service.Pattern.Service
             {
                 result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
                 processingStage = query.ProcessingStage.Name;
+
+
             }
             else
             {

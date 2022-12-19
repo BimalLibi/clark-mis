@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Data;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.HubCollection;
+using Microsoft.AspNet.Identity;
 using Newtonsoft.Json;
 using Repository.Pattern.Infrastructure.Core;
 using Service.Pattern.Service;
@@ -25,6 +26,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
         private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
         private MessageNotification notificationService;
+        
 
         public TriggerScanController(IAuthenticationHelper authenticationHelper,
             IUserManagementService userManagementService,
@@ -53,54 +55,56 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
-        public JsonResult TriggerScan(Guid stationId, Guid projectSheetId, string passCode)
+        public JsonResult TriggerScan(Guid stationId, Guid projectSheetId)
         {
-            var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
+            //var user = _userManagementService.GetAllUser().Where(q => q.Passcode == passCode).FirstOrDefault();
             var projectSheet = _projectSheetService.GetById(projectSheetId);
 
-            var validationResult = this._stationService.CanProjectBeScanned(projectSheet.BarcodeNumber.Trim(), projectSheet.ProjectNumber.Trim());
-            if (!validationResult.Output)
-            {
-                return Json(new
-                {
-                    success = validationResult.Output,
-                    message = validationResult.Message
-                }, JsonRequestBehavior.AllowGet);
-            }
+            //var validationResult = this._stationService.CanProjectBeScanned(projectSheet.BarcodeNumber.Trim(), projectSheet.ProjectNumber.Trim());
+            //if (!validationResult.Output)
+            //{
+            //    return Json(new
+            //    {
+            //        success = validationResult.Output,
+            //        message = validationResult.Message
+            //    }, JsonRequestBehavior.AllowGet);
+            //}
 
-            var userCanScan = false;
+            //var userCanScan = false;
 
-            if (user != null && user.Id != Guid.Empty)
-            {
-                using (ApplicationDBContext ctx = new ApplicationDBContext())
-                {
-                    var query = ((from applicationRoleModule in ctx.ApplicationRoleModule.AsNoTracking()
-                                  join applicationUserRole in ctx.ApplicationUserRole.AsNoTracking()
-                                  on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
-                                  where applicationUserRole.UserId == user.Id
-                                  select applicationRoleModule.ApplicationModule.Name).ToList()).Union(
-                                ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
+            //if (user != null && user.Id != Guid.Empty)
+            //{
+            //    using (ApplicationDBContext ctx = new ApplicationDBContext())
+            //    {
+            //        var query = ((from applicationRoleModule in ctx.ApplicationRoleModule.AsNoTracking()
+            //                      join applicationUserRole in ctx.ApplicationUserRole.AsNoTracking()
+            //                      on applicationRoleModule.ApplicationRoleId equals applicationUserRole.RoleId
+            //                      where applicationUserRole.UserId == user.Id
+            //                      select applicationRoleModule.ApplicationModule.Name).ToList()).Union(
+            //                    ctx.ApplicationUserModule.Where(x => x.ApplicationUserId == user.Id).Select(y => y.ApplicationModule.Name).ToList()).Distinct().ToList();
 
-                    userCanScan = query.Where(x => x == "ScanUI").Any();
-                }
-            }
+            //        userCanScan = query.Where(x => x == "ScanUI").Any();
+            //    }
+            //}
 
-            if (!userCanScan)
-            {
-                return Json(new { success = false, message = "You are not authorized to scan at stations." }, JsonRequestBehavior.AllowGet);
-            }
+            //if (!userCanScan)
+            //{
+            //    return Json(new { success = false, message = "You are not authorized to scan at stations." }, JsonRequestBehavior.AllowGet);
+            //}
 
-            passCode = passCode.Trim();
-            var intPassCode = Int32.Parse(passCode);
-            var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
-            if (isBlackListed.Count > 0)
-            {
-                return Json(new { success = false }, JsonRequestBehavior.AllowGet);
-            }
-            if (user != null && user.Id != Guid.Empty)
-            {
+            //passCode = passCode.Trim();
+            //var intPassCode = Int32.Parse(passCode);
+            //var isBlackListed = _blacklistPasscodeService.GetAllData().Where(q => q.Passcode == intPassCode).ToList();
+            //if (isBlackListed.Count > 0)
+            //{
+            //    return Json(new { success = false }, JsonRequestBehavior.AllowGet);
+            //}
+            //if (user != null && user.Id != Guid.Empty)
+            //{
+                var userId = Guid.Parse(User.Identity.GetUserId()); 
+            
                 string processingStage = "";
-                var result = _stationService.TriggerScan(stationId, projectSheetId, user.Id, out processingStage);
+                var result = _stationService.TriggerScan(stationId, projectSheetId, userId, out processingStage);
                 if (!result.Output)
                 {
                     return Json(new { success = false, message = "Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
@@ -148,11 +152,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         notificationService.BroadcastRemoveMaterialsEvent(pNum[1].Trim());
                     }
                 }
-            }
-            else
-            {
-                return Json(new { success = false, message = "Wrong Passcode" }, JsonRequestBehavior.AllowGet);
-            }
+            //}
+            //else
+            //{
+            //    return Json(new { success = false, message = "Wrong Passcode" }, JsonRequestBehavior.AllowGet);
+            //}
 
             return Json(new { success = true }, JsonRequestBehavior.AllowGet);
 
