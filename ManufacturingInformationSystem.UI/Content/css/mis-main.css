@@ -2993,7 +2993,7 @@ td.td-pdf-link {
 
 .location-wrapper .container {
     padding: 0;
-    height: 100%;
+    /* height: 100%; */
 }
 
 .location-wrapper .back-button {
@@ -3004,7 +3004,7 @@ td.td-pdf-link {
 
 .location-content {
     padding: 10px 20px;
-    height: 100%;
+    /* height: 100%; */
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -3016,6 +3016,8 @@ td.td-pdf-link {
     flex-direction: row;
     justify-content: space-around;
     font-family: arial;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
     .location-row p {
@@ -3050,6 +3052,8 @@ td.td-pdf-link {
 
 .volume-btn-wrap {
     text-align: center;
+    width: 100%;
+    padding-bottom: 70px;
 }
 
 .btn-volume {
@@ -3203,11 +3207,12 @@ td.td-pdf-link {
 }
 
 .ribbon-wrap {
-    width: calc(100% + 60px);
+    width: 100%;
     height: 15px;
     display: block;
-    position: relative;
+    position: absolute;
     margin: 0 0 12px;
+    left: 0;
 }
 
 .ribbon {
@@ -3291,11 +3296,23 @@ td.td-pdf-link {
     border-bottom: 4px solid transparent;
 }
 
+.first.location-row > div:nth-child(2), .first.location-row > div:nth-child(5), .location-row.second > div:nth-child(1), .location-row.second > div:nth-child(3), .location-row.second > div:nth-child(4), .location-row.third > div:nth-child(2), .location-row.third > div:nth-child(3), .location-row.fourth > div:nth-child(1), .location-row.fourth > div:nth-child(2) {
+    width: 223px;
+}
+
+.first.location-row > div:nth-child(4) {
+    width: 340px;
+}
+
+.first.location-row > div:nth-child(3) {
+    width: calc(100% - 916px);
+}
+
 .grid-wrap {
     height: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
+    /* flex-direction: column; */
+    justify-content: center;
     align-items: center;
     border: 6px solid rgba(255, 255, 255, 0.7);
     background-color: rgba(0, 0, 0, 0.7);
@@ -3303,8 +3320,14 @@ td.td-pdf-link {
     min-height: 190px;
     color: #fff;
     text-align: center;
-    padding: 0 30px;
+    padding: 0 15px;
     position: relative;
+    flex-wrap: wrap;
+}
+
+.grid-title-wrap {
+    width: 100%;
+    margin-bottom: auto;
 }
 
 .grid-title,
@@ -3399,14 +3422,14 @@ td.td-pdf-link {
     }
 }
 
-    .grid-circle strong {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        font-weight: 700;
-        font-size: 18px;
-    }
+.grid-circle strong {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 18px;
+}
 
 /*.grid-circle span {
     color: #fff;
@@ -3533,11 +3556,6 @@ td.td-pdf-link {
     background: radial-gradient( ellipse at center, rgba(110, 147, 175, 1) 0%, rgba(0, 93, 127, 1) 100% );
 }
 
-@media (min-width: 1330px) {
-    .volume-btn-wrap {
-        width: 300px;
-    }
-}
 
 @media (min-width: 1330px) and (max-width: 1460px) {
     .left-align {
@@ -4063,6 +4081,7 @@ button.swal2-cancel {
     min-width: 4em !important;
     font-size: 1em !important;
 }
+
 #issue-comment_keyboard .ui-keyboard-button, #quality-module-comment_keyboard .ui-keyboard-button {
     min-width: 5em !important;
     margin: .3em !important;
@@ -4683,13 +4702,14 @@ button.issue-img-add {
         display: flex;
         align-items: center;
     }
-.flex-badge > div p {
-    width: 81px;
-}
 
-.flex-badge span {
-    margin-left: 5px;
-}
+        .flex-badge > div p {
+            width: 81px;
+        }
+
+    .flex-badge span {
+        margin-left: 5px;
+    }
 
 .question-title-wrap .badge.old-value {
     opacity: 0.4;
@@ -4749,27 +4769,27 @@ button.issue-img-add {
             left: -4px;
         }
 
-.user-detail-right select {
-    border: none;
-    width: 78px;
-}
+    .user-detail-right select {
+        border: none;
+        width: 78px;
+    }
 
 .content-right {
     width: 220px;
     font-size: 14px;
 }
 
-.content-right p {
-    margin-bottom: 10px;
-}
+    .content-right p {
+        margin-bottom: 10px;
+    }
 
-.content-right > div {
-    margin-bottom: 10px;
-}
+    .content-right > div {
+        margin-bottom: 10px;
+    }
 
-.content-right > div.flex-label-wrap:nth-child(2n+2) {
-    margin-bottom: 16px;
-}
+        .content-right > div.flex-label-wrap:nth-child(2n+2) {
+            margin-bottom: 16px;
+        }
 
 .flex-label-wrap {
     display: flex;
@@ -4894,7 +4914,8 @@ input:checked + .slider {
     transition: all .3s ease;
     font-family: Helvetica, Arial, sans-serif;
 }
-.issue-modal-body button{
+
+.issue-modal-body button {
     background-image: url(../img/project-sheet-detail-images/Variant-option.png);
 }
 
@@ -4965,22 +4986,25 @@ element.style {
     /*font-size: 24px;*/
 }
 /*issue image slideshow start*/
-.camera-mode{
+.camera-mode {
     height: 100%;
     width: 100%;
     max-width: 100%;
     text-align: center;
     margin: 0;
 }
-.camera-mode video {
-    object-fit: fill !important;
-}
+
+    .camera-mode video {
+        object-fit: fill !important;
+    }
+
 .camera-radio-wrap {
     margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
 .radio-wrap {
     display: block;
     position: relative;
@@ -4994,17 +5018,18 @@ element.style {
     user-select: none;
     font-weight: 500;
 }
+
 label.radio-wrap:not(:last-child) {
     margin-right: 20px;
 }
-    /* Hide the browser's default radio button */
-    .radio-wrap input {
-        position: absolute;
-        opacity: 0;
-        cursor: pointer;
-        left: 0;
-        top: 0;
-    }
+/* Hide the browser's default radio button */
+.radio-wrap input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    left: 0;
+    top: 0;
+}
 
 /* Create a custom radio button */
 .checkmark {
@@ -5049,6 +5074,7 @@ label.radio-wrap:not(:last-child) {
     background: white;
     transform: translate(-50%, -50%);
 }
+
 .issue-img-modal {
     padding: 7em 6em 6em 6em;
     margin: 0;
@@ -5102,7 +5128,7 @@ label.radio-wrap:not(:last-child) {
 div#enteredvalue_keyboard input,
 #issue-enteredvalue_keyboard input,
 #quality-module-comment_keyboard textarea,
-#issue-comment_keyboard textarea{
+#issue-comment_keyboard textarea {
     font-size: 20px;
 }
 
