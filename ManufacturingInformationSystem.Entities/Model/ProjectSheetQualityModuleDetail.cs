@@ -43,6 +43,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public DateTime? InspectedDateTime { get; set; }
         [ForeignKey("QualityRepairPerson")]
         public Guid? QualityRepairPersonId { get; set; }
+       
+        public Guid? MovedToCheckInAtFinalById { get; set; }
         public virtual ApplicationUser QualityRepairPerson { get; set; }
         public DateTime? RepairPersonAssignedDateTime { get; set; }
 
@@ -51,6 +53,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public decimal? FailedValue { get; set; }
 
         public bool? HadIssue { get; set; }
+        public bool? MovedToCheckInAtFinal { get; set; }
+        public DateTime? MovedToCheckInAtFinalDateTime { get; set; }
+        [Required]
+        public bool AllowCheckInAtFinal { get; set; } = false;
         public bool? IsSkipped { get; set; }
         public bool? IsFixed { get; set; }
         public DateTime? FixedDateTime { get; set; }

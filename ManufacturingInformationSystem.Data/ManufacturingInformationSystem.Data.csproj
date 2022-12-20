@@ -350,6 +350,14 @@
     <Compile Include="Migrations\202110282007492_QAQuestionFileReDesign.Designer.cs">
       <DependentUpon>202110282007492_QAQuestionFileReDesign.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202212200735362_AllowCheckInAtFinalColumnAddedToTruckFamilyQualityModuleQuestion.cs" />
+    <Compile Include="Migrations\202212200735362_AllowCheckInAtFinalColumnAddedToTruckFamilyQualityModuleQuestion.Designer.cs">
+      <DependentUpon>202212200735362_AllowCheckInAtFinalColumnAddedToTruckFamilyQualityModuleQuestion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs" />
+    <Compile Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.Designer.cs">
+      <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -592,6 +600,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202110282007492_QAQuestionFileReDesign.resx">
       <DependentUpon>202110282007492_QAQuestionFileReDesign.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212200735362_AllowCheckInAtFinalColumnAddedToTruckFamilyQualityModuleQuestion.resx">
+      <DependentUpon>202212200735362_AllowCheckInAtFinalColumnAddedToTruckFamilyQualityModuleQuestion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.resx">
+      <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

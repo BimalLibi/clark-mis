@@ -32,6 +32,9 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int SequenceNumber { get; set; }
         [Required]
         public bool IsActive { get; set; }
+        [Required]
+        public bool AllowCheckInAtFinal { get; set; } = false;
+
         [ForeignKey("QAQuestionCategory")]
         public Guid CategoryId { get; set; }
         public virtual QAQuestionCategory QAQuestionCategory { get; set; }

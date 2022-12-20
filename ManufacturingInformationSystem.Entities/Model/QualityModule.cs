@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ManufacturingInformationSystem.Entities.Model
 {
-    [Table("QualityModule ")]
+    [Table("QualityModule")]
     public class QualityModule : IObjectState
     {
         [Required]
