@@ -33,6 +33,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
 
         public Guid QuestionTypeId { get; set; }
         public bool QuestionIsActive { get; set; }
+
+        public bool AllowCheckInAtFinal { get; set; }
         public Guid CategoryId { get; set; }
         public Guid SeverityId { get; set; }
         public Guid? PicklistTypeId { get; set; }

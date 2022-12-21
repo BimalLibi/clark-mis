@@ -3,6 +3,7 @@
     Layout = null;
     ViewBag.Title = Model.Id == Guid.Empty ? "Question Management" : "Question Management";
     var isActiveQuestion = "";
+    var allowCheckInAtFinal = "";
     var isRangePerModel = "";
 
     if (Model.QuestionIsActive == true)
@@ -21,6 +22,7 @@
     var _questionType = (IEnumerable<SelectListItem>)ViewBag.questionType;
     var _picklistType = (IEnumerable<SelectListItem>)ViewBag.picklistType;
     var _truckModels = (IEnumerable<SelectListItem>)ViewBag.truckModels;
+    var _moduleName = ViewBag.ModuleName;
 
     var _questionId = ViewBag.QuestionId;
     var _questionSetId = ViewBag.QuestionSetId;
@@ -118,6 +120,18 @@
                 <input type="checkbox" id="active" class="form-check IsActive" style="margin-left:-12px" @isActiveQuestion />
                 @Html.HiddenFor(model => model.QuestionIsActive)
             </div>
+            @{if (_moduleName == "QA Offline")
+                {
+                    <div class="col-xs-12 col-sm-6">
+                        <b>Validation Type :</b>
+                        <label for="CheckAtFinal">Check At Final</label>
+                        <input type="checkbox" id="active" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal />
+                        @Html.HiddenFor(model => model.AllowCheckInAtFinal)
+                    </div>
+                }
+
+            }
+
         </div>
 
 

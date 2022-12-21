@@ -253,6 +253,7 @@
         var url = '/QualityModuleWorkflow/GetProjectSheetQualityModuleQuestions?projectNumber=' + projectNumber + '&qualityModuleId=' + qualityModuleId;
         getRequest(url)
             .then(function (res) {
+                console.log("VM.Question", res)
                 if (res.success) {
                     fnUpdateVueProps(res);
                 }
@@ -272,6 +273,7 @@
             .then(function (res) {
                 if (res.success) {
                     // fnUpdateVueProps(res);
+                    console.log("Response", res);
 
                     vm.searchQuestionArr = res.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
                         return item;
@@ -1359,6 +1361,17 @@
                                         v-on:change="verify">
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
+                            </div>
+
+                        <div class="flex-label-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" 
+                                        :disabled="allowcheckInAtFinal" 
+                                        :value="allowcheckInAtFinal"
+                                        :checked="allowcheckInAtFinal"
+                                        v-on:change="verify">
+                                    <span class="slider round red"></span>
+                                </label> <small>{{ allowcheckInAtFinal ? 'checked' : 'Check At Final' }}</small>
                             </div>
                         </div>
                     </div>
@@ -2890,9 +2903,20 @@
                         return item.QualityInspectorId !== null && item.HadIssue && item.IsVerified;
                     });
                 },
+
+                checkatfinal: function () {
+                    return this.questions.filter(function (item) {
+                        return item.QualityInspectorId !== null && item.AllowCheckInAtFinal;
+                    });
+                },
+
                 resolvedquestionscount: function () {
                     return this.resolvedquestions.length;
                 },
+                checkatfinalcount: function () {
+                    return this.checkatfinal.length;
+                },
+
                 areallanswersvalid: function () {
                     var correctAnswersCount = 0;
                     var result = this.questions.map(function (item) {
