@@ -411,23 +411,28 @@ namespace Service.Pattern.Service
 
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                 {
+                    Log.Info($"Sending SMS From Twilio to {phoneNumber} and the message is {body}");
                     var message = MessageResource.Create(
                         to: phoneNumber
                         , from: twilioTypePhoneNumber
                         , body: body);
+                    Log.Info($"Sent SMS From Twilio to {phoneNumber} and the message is {body}");
                 }
                 else
                 {
                     if (!string.IsNullOrEmpty(SmsTestReceipient))
                     {
+                        Log.Info($"Sending SMS From Twilio to test number {SmsTestReceipient} and the message is {body}");
                         var message = MessageResource.Create(
                        to: ConfigurationManager.AppSettings["SmsTestReceipient"]
                        , from: twilioTypePhoneNumber
                        , body: body);
-
-                       
+                        Log.Info($"Sent SMS From Twilio to test number {SmsTestReceipient} and the message is {body}");
                     }
-                    Log.Info($"SMS is sent From Twilio to {SmsTestReceipient} and the message is {body}");
+                    else
+                    {
+                        Log.Info($"Simulating SMS From Twilio to {phoneNumber} and the message is {body}");
+                    }                    
                 }
             }
             catch (Exception ex)
