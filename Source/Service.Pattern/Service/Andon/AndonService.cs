@@ -90,7 +90,7 @@ namespace Service.Pattern.Service
                                IssueCategory = (b == null) ? string.Empty : ((b.AndOnIssueLevelId == color.Id) ? string.Empty : b.AndOnCategory.Category),
                                AndOnLocationId = q.AndOnLocationId,
                                IssueStartTime = b == null ? DateTime.Now : b.IssueStartTime,
-                               ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv" || q.AndOnLocation.Name == "weld") ? true : false,
+                               ShowStationName = (q.AndOnLocation.Name == "hv" || q.AndOnLocation.Name == "lv" || q.AndOnLocation.Name == "weld"|| q.AndOnLocation.Name == "main paint line") ? true : false,
                                ShouldFlashForPendingResponse = (h==null)?false: h.ShouldFlash
                            }).ToList();
             var maxStationDate = _andOnEventRepository.TableAsNoTracking.GroupBy(L => new { StationId = L.AndOnStationId }).Select(g => new

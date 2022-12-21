@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Repositories;
+using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -406,23 +407,32 @@ namespace Service.Pattern.Service
                 var twilioTypePhoneNumber = ConfigurationManager.AppSettings["TwilioTypePhoneNumber"];
                 TwilioClient.Init(accountSid, authToken);
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                var SmsTestReceipient = ConfigurationManager.AppSettings["SmsTestReceipient"];
 
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                 {
+                    Log.Info($"Sending SMS From Twilio to {phoneNumber} and the message is {body}");
                     var message = MessageResource.Create(
                         to: phoneNumber
                         , from: twilioTypePhoneNumber
                         , body: body);
+                    Log.Info($"Sent SMS From Twilio to {phoneNumber} and the message is {body}");
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["SmsTestReceipient"]))
+                    if (!string.IsNullOrEmpty(SmsTestReceipient))
                     {
+                        Log.Info($"Sending SMS From Twilio to test number {SmsTestReceipient} and the message is {body}");
                         var message = MessageResource.Create(
                        to: ConfigurationManager.AppSettings["SmsTestReceipient"]
                        , from: twilioTypePhoneNumber
                        , body: body);
+                        Log.Info($"Sent SMS From Twilio to test number {SmsTestReceipient} and the message is {body}");
                     }
+                    else
+                    {
+                        Log.Info($"Simulating SMS From Twilio to {phoneNumber} and the message is {body}");
+                    }                    
                 }
             }
             catch (Exception ex)
