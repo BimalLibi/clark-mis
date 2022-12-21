@@ -739,6 +739,7 @@ namespace Service.Pattern.Service
                     model.CategoryId = entity.CategoryId == Guid.Empty ? model.CategoryId : entity.CategoryId;
                     model.SeverityId = entity.SeverityId == Guid.Empty ? model.SeverityId : entity.SeverityId; ;
                     model.InspectionProcess = entity.InspectionProcess;
+                    model.AllowCheckInAtFinal = entity.AllowCheckInAtFinal;
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();

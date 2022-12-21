@@ -1105,7 +1105,8 @@ window.app.QuestionCreate = (function ($) {
             }
             var isActive = $('#active').prop('checked');
             $('#QuestionIsActive').val(isActive);
-
+            var allowcheckinatfinal = $('#CheckAtFinal').prop('checked');
+            $('#AllowCheckInAtFinal').val(allowcheckinatfinal);
             var questionType = $("#QuestionType").val();
 
             if (questionType === INPUT_VALUE_WITH_RANGE) {
@@ -1518,7 +1519,7 @@ window.app.QuestionCreate = (function ($) {
             processData: false,
             beforeSend: function (jqXHR) {
                 //debugger;
-               // $('#loadingDiv').show();
+                // $('#loadingDiv').show();
             },
             success: function (data, textStatus, jqXHR) {
                 // $('#loadingDiv').hide();
