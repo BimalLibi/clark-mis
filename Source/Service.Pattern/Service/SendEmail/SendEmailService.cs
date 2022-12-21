@@ -1,6 +1,7 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using Repository.Pattern.Repositories;
+using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -406,6 +407,7 @@ namespace Service.Pattern.Service
                 var twilioTypePhoneNumber = ConfigurationManager.AppSettings["TwilioTypePhoneNumber"];
                 TwilioClient.Init(accountSid, authToken);
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                var SmsTestReceipient = ConfigurationManager.AppSettings["SmsTestReceipient"];
 
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                 {
@@ -416,13 +418,16 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["SmsTestReceipient"]))
+                    if (!string.IsNullOrEmpty(SmsTestReceipient))
                     {
                         var message = MessageResource.Create(
                        to: ConfigurationManager.AppSettings["SmsTestReceipient"]
                        , from: twilioTypePhoneNumber
                        , body: body);
+
+                       
                     }
+                    Log.Info($"SMS is sent From Twilio to {SmsTestReceipient} and the message is {body}");
                 }
             }
             catch (Exception ex)
