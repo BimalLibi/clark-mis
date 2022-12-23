@@ -339,6 +339,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return View("subFormEdit", new QuestionDTO()
             {
+                AllowCheckInAtFinal = query.AllowCheckInAtFinal,
                 CategoryId = query.CategoryId,
                 Question = query.Question,
                 SeverityId = query.SeverityId,
