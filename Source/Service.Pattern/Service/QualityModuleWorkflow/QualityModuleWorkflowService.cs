@@ -103,6 +103,10 @@ namespace Service.Pattern.Service
                                     FailedValue = c.FailedValue,
                                     FixedDateTime = c.FixedDateTime,
                                     HadIssue = c.HadIssue,
+                                    AllowCheckInAtFinal = c.AllowCheckInAtFinal,
+                                    MovedToCheckInAtFinal = c.MovedToCheckInAtFinal,
+                                    MovedToCheckInAtFinalById = c.MovedToCheckInAtFinalById,
+                                    MovedToCheckInAtFinalDateTime = c.MovedToCheckInAtFinalDateTime,
                                     Id = c.Id,
                                     InputValue = c.InputValue,
                                     InspectedDateTime = c.InspectedDateTime,
@@ -235,7 +239,9 @@ namespace Service.Pattern.Service
                     QualityModuleId = projectSheetQualityModule.QualityModuleId,
                     QualityModuleName = projectSheetQualityModule.QualityModule.Caption,
                     FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null ? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
-                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
+                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime,
+
+
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
 
@@ -268,8 +274,6 @@ namespace Service.Pattern.Service
                         Question = x.TruckFamilyQualityModuleQuestion.Question,
 
                     }).ToList();
-
-
 
                 return projectSheetQualityModuleDetails;
             }
@@ -787,16 +791,16 @@ namespace Service.Pattern.Service
 
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {
-            
+
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-            
+
 
             projectSheetQualityModuleDetail.IsVerified = false;
             projectSheetQualityModuleDetail.VerifiedDateTime = null;
             projectSheetQualityModuleDetail.InputValue = null;
             // projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
             //projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
-            
+
             //projectSheetQualityModuleDetail.IsFixed = false;
             //projectSheetQualityModuleDetail.FixedDateTime = null;
 
@@ -895,13 +899,18 @@ namespace Service.Pattern.Service
         public ProjectSheetQualityModuleQuestionDTO RecordAnswer(RecordAnswerDTO recordAnswerDTO)
         {
             var qualityCheckResults = this._qualityCheckResultRepository.TableAsNoTracking.ToList();
-
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).First();
+            var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(x => x.Id == projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionId).First();
             projectSheetQualityModuleDetail.Comment = recordAnswerDTO.Comment;
             projectSheetQualityModuleDetail.QualityInspectorId = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.InspectedDateTime = DateTime.Now;
             projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+
+            if (truckFamilyQualityModuleQuestion.AllowCheckInAtFinal == true)
+            {
+                projectSheetQualityModuleDetail.AllowCheckInAtFinal = true;
+            }
 
             // mark question as not skipped if the question was skipped
             if (projectSheetQualityModuleDetail.IsSkipped.HasValue && projectSheetQualityModuleDetail.IsSkipped.Value)

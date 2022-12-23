@@ -16,6 +16,10 @@
         isRangePerModel = "checked";
     }
 
+    if (Model.AllowCheckInAtFinal == true)
+    {
+        allowCheckInAtFinal = "checked";
+    }
 
     var _questionCategory = (IEnumerable<SelectListItem>)ViewBag.QuestionCategory;
     var _questionSeverity = (IEnumerable<SelectListItem>)ViewBag.QuestionSeverity;

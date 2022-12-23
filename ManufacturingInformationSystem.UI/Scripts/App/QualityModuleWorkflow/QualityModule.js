@@ -272,8 +272,7 @@
         getRequest(url)
             .then(function (res) {
                 if (res.success) {
-                    // fnUpdateVueProps(res);
-                    console.log("Response", res);
+                    // fnUpdateVueProps(res);                 
 
                     vm.searchQuestionArr = res.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
                         return item;
@@ -1362,18 +1361,13 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
+                                <button :class="['btn-cancel']"
+                                    :disabled="iscommentdisabled"
+                                    v-on:click="updateissuecomment">
+                                    Check At Final
+                                </button>
 
-                        <div class="flex-label-wrap">
-                                <label class="switch">
-                                    <input type="checkbox" 
-                                        :disabled="allowcheckInAtFinal" 
-                                        :value="allowcheckInAtFinal"
-                                        :checked="allowcheckInAtFinal"
-                                        v-on:change="verify">
-                                    <span class="slider round red"></span>
-                                </label> <small>{{ allowcheckInAtFinal ? 'checked' : 'Check At Final' }}</small>
-                            </div>
-                        </div>
+                       
                     </div>
 
                     <adjustment-root-cause-modal
@@ -1811,6 +1805,16 @@
                     this.enteredvalue = newValue.EnteredValue;
                     this.comment = newValue.Comment;
                 }
+            }
+        });
+
+        Vue.component('app-checkat', {
+            props: ['question'],
+            template: '<div>hello</div>',
+
+
+            mounted() {
+                console.log(this.question, "check atquestion");
             }
         });
 
@@ -2536,7 +2540,7 @@
                 isverified: function () {
                     return this.question.IsVerified;
                 },
-                isuserQAUndoVerified: function () {                    
+                isuserQAUndoVerified: function () {
                     if (vm.user) {
                         let result = (vm.user.modules.includes('QAUndoVerification') || vm.user.modules.includes('QAAdmin'));
                         return result;
@@ -2545,10 +2549,10 @@
                     }
                 },
 
-                isUserValidToMakeNotVerify: function () {                    
+                isUserValidToMakeNotVerify: function () {
                     var result = (!vm.isuserloggedin
-                        || !this.isuserQAUndoVerified                        
-                    );                    
+                        || !this.isuserQAUndoVerified
+                    );
                     return result;
                 },
             },
@@ -2566,12 +2570,12 @@
                     }
                 },
                 makeNotVerify: function (event) {
-                  
+
                     if (event.target.checked == false) {
 
                         // make unverified
                         postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid }))
-                            .then(function (res) {                                
+                            .then(function (res) {
                                 if (res.success) {
                                     //showSuccessToast(res.message, 'success');
                                     swal({
@@ -2582,7 +2586,7 @@
                                     });
                                     fnUpdateVueProps(res);
                                 } else {
-                                   
+
                                     event.target.checked = true;
                                     swalAlert(res.message);
                                     fnUpdateVueProps(res);
@@ -2597,7 +2601,7 @@
                                 else {
                                     message = 'Error Marking the Issue as Not Verified';
                                 }
-                                
+
                                 swalAlert(message);
                                 event.target.checked = true;
                             });
@@ -2673,7 +2677,7 @@
         $('#new-keybord-commentLayout').append(switchHtml);
 
         $("#checkbox-switch-keyboard").on("change", function () {
-            
+
             if (!this.checked) {
                 //screen keyboard
 
@@ -2776,6 +2780,7 @@
                 questions: [],
                 currentquestionindex: 1,
                 isIssuesSection: true,
+                isCheckAtFinalSection: false,
                 isSkippedSection: false,
                 isResolvedSection: false,
                 isSearchSection: false,
@@ -2793,7 +2798,7 @@
                     } else {
                         return false;
                     }
-                },               
+                },
                 isstartinspectionbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector;
                 },
@@ -2815,7 +2820,8 @@
                 },
                 unresolvedissuescount: function () {
                     //vm.CurrentQuestionIssueRemainingIdArr = [];
-                    var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified);
+                    var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified && !x.AllowCheckInAtFinal);
+                    console.log("IssueQuestionsCount", IssueQuestions);
                     //if (IssueQuestions.length) {
                     //    var CurrentQuestionIssueRemainingIds = IssueQuestions.map(x => x.Id);                        
                     //    vm.CurrentQuestionIssueRemainingIdArr = CurrentQuestionIssueRemainingIds;
@@ -2887,7 +2893,7 @@
                 },
                 failedquestions: function () {
                     return this.questions.filter(function (item) {
-                        return item.HadIssue && !item.IsVerified;
+                        return item.HadIssue && !item.IsVerified && !item.AllowCheckInAtFinal;
                     });
                 },
                 unansweredquestions: function () {
@@ -2899,21 +2905,25 @@
                     return this.unansweredquestions.length;
                 },
                 resolvedquestions: function () {
+                    debugger;
                     return this.questions.filter(function (item) {
                         return item.QualityInspectorId !== null && item.HadIssue && item.IsVerified;
                     });
                 },
 
                 checkatfinal: function () {
+                    debugger;
                     return this.questions.filter(function (item) {
-                        return item.QualityInspectorId !== null && item.AllowCheckInAtFinal;
+                        return item.QualityInspectorId !== null && item.AllowCheckInAtFinal && item.HadIssue;
                     });
                 },
 
                 resolvedquestionscount: function () {
+                    debugger;
                     return this.resolvedquestions.length;
                 },
                 checkatfinalcount: function () {
+                    debugger;
                     return this.checkatfinal.length;
                 },
 
@@ -2994,22 +3004,33 @@
                         this.isSkippedSection = false;
                         this.isResolvedSection = false;
                         this.isSearchSection = false;
+                        this.isCheckAtFinalSection = false;
                     } else if (sectionType === 'skipped') {
                         this.isIssuesSection = false;
                         this.isSkippedSection = true;
                         this.isResolvedSection = false;
                         this.isSearchSection = false;
+                        this.isCheckAtFinalSection = false;
                     } else if (sectionType === 'resolved') {
                         this.isIssuesSection = false;
                         this.isSkippedSection = false;
                         this.isResolvedSection = true;
                         this.isSearchSection = false;
+                        this.isCheckAtFinalSection = false;
+                    }
+                    else if (sectionType === 'AllowCheckInAtFinal') {
+                        this.isIssuesSection = false;
+                        this.isSkippedSection = false;
+                        this.isResolvedSection = false;
+                        this.isSearchSection = false;
+                        this.isCheckAtFinalSection = true;
                     }
                     else {
                         this.isIssuesSection = false;
                         this.isSkippedSection = false;
                         this.isResolvedSection = false;
                         this.isSearchSection = true;
+                        this.isCheckAtFinalSection = false;
                     }
                 },
                 save: function (entity) {

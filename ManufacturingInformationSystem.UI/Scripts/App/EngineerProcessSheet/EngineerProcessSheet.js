@@ -131,7 +131,7 @@ window.app.engineerProjectSheet = (function ($) {
             fnGetSearchData();
         });
 
-        $(window).on("app.engineerProjectSheet.validatePasscode", function (e, args) { 
+        $(window).on("app.engineerProjectSheet.validatePasscode", function (e, args) {
             e.preventDefault();
             //passcode = args.passcode;
             fnValidatePassCode(args.passcode, args.sender);
@@ -144,7 +144,7 @@ window.app.engineerProjectSheet = (function ($) {
                 //fnValidatePassCode();
             }
         });
-        
+
         $(document).on('click', '#validate-passcode-mobile-view', function (e) {
             e.preventDefault();
             //passcode = $passcodeOnly.val();
@@ -157,7 +157,7 @@ window.app.engineerProjectSheet = (function ($) {
                 fnValidatePassCode($passcodeOnly.val(), $passcodeOnly);
             }
         });
-               
+
         $(document).keypress(function (e) {
             if (e.which == 13) {
                 //if ($("#fromDate").val() != "" || $("#toDate").val() != "" || $("#txtSearch").val() != "")
@@ -226,7 +226,9 @@ window.app.engineerProjectSheet = (function ($) {
         e.preventDefault();
         var detailOption = $(this).attr("data-tab");
         var projectSheetId = $('#detail-planned-goals').find('#projectSheetId').val();
+        console.log("projectSheetId==>", projectSheetId);
         var qualityModuleId1 = $('#quality-module-1-id').val();
+        console.log("qualityModuleId1==>", qualityModuleId1);
         var qualityModuleId2 = $('#quality-module-2-id').val();
 
         var url = "";
@@ -452,7 +454,7 @@ window.app.engineerProjectSheet = (function ($) {
                 } else {
                     tableHeight = tableHeight - 120;
                 }
-                
+
             }
             var _height = $(window).width() <= 768 ? 360 - 70 : tableHeight - 70;//to fixed scroll going down issue
             $('div .table-detail .tbl-content').slimScroll({
@@ -579,14 +581,14 @@ window.app.engineerProjectSheet = (function ($) {
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
-        } 
+        }
         else if ($(this).attr('data-url') == "qa-login-page") {
             $("#passcode").val("");
             $('#passcode-overlay').removeClass("open");
             $('#detail-planned-goals').removeClass("close");
             $('#detail-planned-goals').addClass("open");
             overlay = document.querySelector('#detail-planned-goals');
-        }    
+        }
         else if ($(this).attr('data-url') == "loggedin-page") {
             //$("#passcode").val("");
             //$('#passcode-overlay').removeClass("open");
@@ -595,7 +597,7 @@ window.app.engineerProjectSheet = (function ($) {
             //overlay = document.querySelector('#detail-planned-goals');
             fnLogOut();
             toggleOverlay();
-        }  
+        }
 
         $('html, body').removeClass('noScroll');
 
@@ -753,7 +755,7 @@ window.app.engineerProjectSheet = (function ($) {
     };
 
 
-    function toggleOverlay() { 
+    function toggleOverlay() {
         if (classie.has(overlay, 'open')) {
             classie.remove(overlay, 'open');
             classie.add(overlay, 'close');
@@ -795,7 +797,7 @@ window.app.engineerProjectSheet = (function ($) {
         overlay = document.querySelector('#passcode-overlay');
         toggleOverlay();
 
-        if ($('#detail-planned-goals #back').attr('data-url') == "search-page"){
+        if ($('#detail-planned-goals #back').attr('data-url') == "search-page") {
             isSearchResult = true;
             $('#passcode-overlay').find('#back').attr('data-url', "search-planned-goals");
         } else {
@@ -807,7 +809,7 @@ window.app.engineerProjectSheet = (function ($) {
 
     };
 
-   ///---For QA Login------
+    ///---For QA Login------
     var fnLogin = function (e) {
         e.preventDefault();
         var currentStateId = '#' + 'login-passcode-page';
@@ -844,7 +846,7 @@ window.app.engineerProjectSheet = (function ($) {
                     $sender.val("");
                     //$passcode.val("");
                     var mode = $sender.parents('#passcode-overlay').find('#back').attr('data-url');
-                    if (mode == 'qa-login-page') {            
+                    if (mode == 'qa-login-page') {
                         $(window).trigger('app.engineerProjectSheet.loggedIn', response); //way to pass parameter in trigger
                     } else {
                         fnGetReasonsForComment();
@@ -1078,7 +1080,7 @@ window.app.engineerProjectSheet = (function ($) {
         //    }
         //}
 
-       
+
     };
     var onLoggedIn = function (e, args) {
         $("#passcode").val("");
@@ -1113,7 +1115,7 @@ window.app.engineerProjectSheet = (function ($) {
         $('#loggedInUser').hide();
         $(window).trigger('app.engineerProjectSheet.onLogOut');
     };
-    
+
 
     return {
         onDocumentReady: onDocumentReady,
