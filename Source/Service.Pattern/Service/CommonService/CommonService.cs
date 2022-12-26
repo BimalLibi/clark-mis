@@ -650,8 +650,9 @@ namespace Service.Pattern
                                      }).ToList();
 
                         var smsMode = ConfigurationManager.AppSettings["smsmode"];
-
-                        if(smsMode != "twilio")
+                        var isProductionMode = Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]);
+                        var smsTestReceipient = ConfigurationManager.AppSettings["SmsTestReceipient"];
+                        if (smsMode != "twilio")
                         {
                             Parallel.ForEach(users, item =>
                             {
@@ -664,13 +665,20 @@ namespace Service.Pattern
                         }
                         else
                         {
+                            if (isProductionMode != 1 && !string.IsNullOrEmpty(smsTestReceipient) && users.Any())
+                            {
+                                this._sendEmailService.SendSMSFromTwilio(
+                                    phoneNumber: users.First().phoneNumber,
+                                    body: body, 
+                                    sendRealSMSInNonProductionMode: true);
+                            }
                             Parallel.ForEach(users, item =>
                             {
                                 this._sendEmailService.SendSMSFromTwilio(
                                     phoneNumber: item.phoneNumber,
                                     body: body);
                             });
-                        } 
+                        }
                     }
                 }
             }
