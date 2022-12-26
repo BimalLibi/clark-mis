@@ -1402,8 +1402,16 @@ bottom: auto;
     background-image: url("../img/project-sheet-detail-images/location-bg.jpg");
     background-size: cover;
     overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
+@media (min-width: 1500px) {
+    .location-wrapper {
+        overflow: hidden;
+    }
+}
 /*for the background*/
 
 #detail-planned-goals .main-wrapper .container {
@@ -2994,6 +3002,7 @@ td.td-pdf-link {
 .location-wrapper .container {
     padding: 0;
     /* height: 100%; */
+    width: 100%;
 }
 
 .location-wrapper .back-button {
@@ -3017,7 +3026,8 @@ td.td-pdf-link {
     justify-content: space-around;
     font-family: arial;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    align-items: flex-start;
 }
 
     .location-row p {
@@ -3052,7 +3062,6 @@ td.td-pdf-link {
 
 .volume-btn-wrap {
     text-align: center;
-    width: 100%;
     padding-bottom: 70px;
 }
 
@@ -3296,15 +3305,15 @@ td.td-pdf-link {
     border-bottom: 4px solid transparent;
 }
 
-.first.location-row > div:nth-child(2), .first.location-row > div:nth-child(5), .location-row.second > div:nth-child(1), .location-row.second > div:nth-child(3), .location-row.second > div:nth-child(4), .location-row.third > div:nth-child(2), .location-row.third > div:nth-child(3), .location-row.fourth > div:nth-child(1), .location-row.fourth > div:nth-child(2) {
+.first.location-row > div:nth-child(1), .first.location-row > div:nth-child(4), .location-row.second > div:nth-child(1), .location-row.second > div:nth-child(3), .location-row.second > div:nth-child(4), .location-row.third > div:nth-child(2), .location-row.third > div:nth-child(3), .location-row.fourth > div:nth-child(2), .location-row.fourth > div:nth-child(3) {
     width: 223px;
 }
 
-.first.location-row > div:nth-child(4) {
+.first.location-row > div:nth-child(3) {
     width: 340px;
 }
 
-.first.location-row > div:nth-child(3) {
+.first.location-row > div:nth-child(2) {
     width: calc(100% - 916px);
 }
 
@@ -3317,7 +3326,7 @@ td.td-pdf-link {
     border: 6px solid rgba(255, 255, 255, 0.7);
     background-color: rgba(0, 0, 0, 0.7);
     border-radius: 10px;
-    min-height: 190px;
+    min-height: 170px;
     color: #fff;
     text-align: center;
     padding: 0 15px;
