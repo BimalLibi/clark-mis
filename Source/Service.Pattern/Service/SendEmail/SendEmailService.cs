@@ -398,7 +398,7 @@ namespace Service.Pattern.Service
                 message = "Email is not defined.";
             }
         }
-        public void SendSMSFromTwilio(string body, string phoneNumber)
+        public void SendSMSFromTwilio(string body, string phoneNumber, bool sendRealSMSInNonProductionMode = false)
         {
             try
             {
@@ -420,7 +420,7 @@ namespace Service.Pattern.Service
                 }
                 else
                 {
-                    if (!string.IsNullOrEmpty(SmsTestReceipient))
+                    if (sendRealSMSInNonProductionMode && !string.IsNullOrEmpty(SmsTestReceipient))
                     {
                         Log.Info($"Sending SMS From Twilio to test number {SmsTestReceipient} and the message is {body}");
                         var message = MessageResource.Create(
