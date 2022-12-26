@@ -400,6 +400,7 @@ namespace Service.Pattern.Service
         }
         public void SendSMSFromTwilio(string body, string phoneNumber, bool sendRealSMSInNonProductionMode = false)
         {
+            var SmsTestReceipient = ConfigurationManager.AppSettings["SmsTestReceipient"];
             try
             {
                 var accountSid = ConfigurationManager.AppSettings["AccountSID"];
@@ -407,7 +408,7 @@ namespace Service.Pattern.Service
                 var twilioTypePhoneNumber = ConfigurationManager.AppSettings["TwilioTypePhoneNumber"];
                 TwilioClient.Init(accountSid, authToken);
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                var SmsTestReceipient = ConfigurationManager.AppSettings["SmsTestReceipient"];
+                
 
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                 {
@@ -437,7 +438,7 @@ namespace Service.Pattern.Service
             }
             catch (Exception ex)
             {
-                throw ex;
+                Log.Error($" Failed To Send Sms From Twilio to test number {SmsTestReceipient} and the message is {body} \n  Exception :: {ex.Message}");
             }
         }
 
