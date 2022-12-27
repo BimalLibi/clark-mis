@@ -540,9 +540,7 @@ window.app.andonlocationmap = (function ($) {
         },
         fnShowLocationMapToPopup = function (e) {
             overlay = document.querySelector('#andOnLocationMap');
-            toggleOverlay();
-            debugger;
-            console.log("andOnLocationMap------->", overlay);
+            toggleOverlay();          
             $('html, body').css('overflow', 'hidden');
         },
         fnGetLocaionMap = function () {
