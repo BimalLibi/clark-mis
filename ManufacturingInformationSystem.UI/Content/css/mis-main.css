@@ -3027,7 +3027,6 @@ td.td-pdf-link {
     font-family: arial;
     flex-wrap: wrap;
     margin-bottom: 15px;
-    align-items: flex-start;
 }
 
     .location-row p {
@@ -3055,10 +3054,10 @@ td.td-pdf-link {
     min-width: 290px;
 }
 
-.left-align {
+/* .left-align {
     position: relative;
     right: -40px;
-}
+} */
 
 .volume-btn-wrap {
     text-align: center;
@@ -3222,6 +3221,8 @@ td.td-pdf-link {
     position: absolute;
     margin: 0 0 12px;
     left: 0;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 .ribbon {
@@ -3306,7 +3307,7 @@ td.td-pdf-link {
 }
 
 .first.location-row > div:nth-child(1), .first.location-row > div:nth-child(4), .location-row.second > div:nth-child(1), .location-row.second > div:nth-child(3), .location-row.second > div:nth-child(4), .location-row.third > div:nth-child(2), .location-row.third > div:nth-child(3), .location-row.fourth > div:nth-child(2), .location-row.fourth > div:nth-child(3) {
-    width: 223px;
+    width: 253px;
 }
 
 .first.location-row > div:nth-child(3) {
@@ -3314,7 +3315,7 @@ td.td-pdf-link {
 }
 
 .first.location-row > div:nth-child(2) {
-    width: calc(100% - 916px);
+    width: calc(100% - 986px);
 }
 
 .grid-wrap {
@@ -3804,7 +3805,7 @@ td.td-pdf-link {
         position: relative;
     }
 
-        .form-radios input[type="radio"]:disabled + label span:before {
+    /* .form-radios input[type="radio"]:disabled + label span:before {
             content: "";
             position: absolute;
             left: 0;
@@ -3812,7 +3813,7 @@ td.td-pdf-link {
             height: 100%;
             width: 100%;
             background-color: rgba(222, 222, 222, 0.39);
-        }
+        } */
 
     .form-radios input[type="radio"] + label {
         color: #333;
@@ -3838,7 +3839,7 @@ td.td-pdf-link {
             -webkit-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0, 0, 0, 0.75);
             -moz-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -16px 46px 80px -24px rgba(0, 0, 0, 0.75);
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.33), inset -1px 4px 7px 0px rgba(0, 0, 0, 0.21);
-            color: #fff;
+            color: #000;
             align-items: center;
             justify-content: center;
         }

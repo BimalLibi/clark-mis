@@ -13,27 +13,6 @@
         <div class="location-content">
             <!-- location row start -->
             <div class="location-row first clearfix">
-
-                @*<div class="single-volume fix-height">
-                        <div class="grid-wrap">
-                            <div class="grid-title">
-                                <span>Paint</span>
-                            </div>
-                            <station-item v-cloak v-for="item in location.paint.Station" v-bind:stationitem="item" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
-                            <div class="ribbon-wrap" v-if="location.paint.FullCycleCount!=0">
-                                <div class="ribbon ribbon-left">
-                                    <span v-cloak>{{location.paint.FullCycleCount}}</span>
-                                </div>
-                                <div class="ribbon ribbon-right">
-                                    <span v-cloak>{{location.paint.Duration}}</span>
-                                </div>
-                            </div>
-                            <div class="grid-title-bottom" v-if="location.paint.FullCycleCountForLastIssueLevelRed!=0">
-                                <span v-cloak>{{location.paint.FullCycleCountForLastIssueLevelRed}}</span>
-                                <span v-cloak>{{location.paint.DurationForLastIssueLevelRed}}</span>
-                            </div>
-                        </div>
-                    </div>*@
                 <div class="single-volume">
                     <div class="grid-wrap">
                         <div class="grid-title-wrap">
@@ -307,29 +286,6 @@
                         </div>
                     </div>
                 </div>
-                @*<div class="single-volume">
-                        <div class="grid-wrap">
-                            <div class="grid-title">
-                                <span>QA</span>
-                            </div>
-                            <station-item v-cloak v-for="stationitem in location.qa.Station" v-bind:stationitem="stationitem" v-bind:endshifttime="location.paint.EndShiftTime"></station-item>
-
-                            <div class="ribbon-wrap" v-if="location.qa.FullCycleCount!=0">
-                                <div class="ribbon ribbon-left">
-                                    <span v-cloak>{{location.qa.FullCycleCount}}</span>
-                                </div>
-                                <div class="ribbon ribbon-right">
-                                    <span v-cloak>{{location.qa.Duration}}</span>
-                                </div>
-                            </div>
-                            <div class="grid-title-bottom" v-if="location.qa.FullCycleCountForLastIssueLevelRed!=0">
-                                <span v-cloak>{{location.qa.FullCycleCountForLastIssueLevelRed}}</span>
-                                <span v-cloak>{{location.qa.DurationForLastIssueLevelRed}}</span>
-                            </div>
-                        </div>
-                    </div>*@
-
-
                 <!-- location row end -->
             </div>
 
