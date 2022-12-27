@@ -554,7 +554,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
 
                 // Mark question as not verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(projectSheetQualityModuleDetailId);
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
                 return Json(new
                 {
                     success = true,

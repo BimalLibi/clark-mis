@@ -25,7 +25,7 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsVerified(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
-        ProjectSheetQualityModuleQuestionDTO MarkAsCheckAtFinalQuestion(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds)
+        ProjectSheetQualityModuleQuestionDTO MarkAsCheckAtFinalQuestion(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId);
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId);
         List<QAPicklist> GetActivePickList();
