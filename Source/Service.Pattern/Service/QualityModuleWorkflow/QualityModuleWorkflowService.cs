@@ -680,7 +680,7 @@ namespace Service.Pattern.Service
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-            // Question can be marked as verified if the question is marked as fixed
+            
             if (!projectSheetQualityModuleDetail.AllowCheckInAtFinal)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
