@@ -431,9 +431,7 @@ window.app.andonlocationmap = (function ($) {
                             },
                             mounted: function () {
 
-                                this.StartTime()
-
-                                console.log(location.weld.Station, "Location Weild")
+                                this.StartTime();                              
                             },
                             //data: {
                             //    //time:this.getTime(),
