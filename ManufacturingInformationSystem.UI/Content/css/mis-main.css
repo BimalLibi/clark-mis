@@ -1407,7 +1407,7 @@ bottom: auto;
     justify-content: center;
 }
 
-@media (min-width: 1500px) {
+@media (min-width: 1599px) {
     .location-wrapper {
         overflow: hidden;
     }
