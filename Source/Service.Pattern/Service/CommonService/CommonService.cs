@@ -632,13 +632,13 @@ namespace Service.Pattern
                             userList = userList.Concat(this.GetUserNotificationMatrix(model.IssueLevelId, model.Category, lineId)).ToList();
                         }
 
-                        //Parallel.ForEach(userList, item =>
-                        //{
-                        //    this._sendEmailService.SendEmail(
-                        //        to: item.Email,
-                        //        subject: subject,
-                        //        message: body);
-                        //});
+                        Parallel.ForEach(userList, item =>
+                        {
+                            this._sendEmailService.SendEmail(
+                                to: item.Email,
+                                subject: subject,
+                                message: body);
+                        });
                         var cellproviders = _cellProviderRepository.TableAsNoTracking.ToList();
                         var users = (from q in userListForSms.AsQueryable()
                                      join c in cellproviders on q.CellphoneProvider equals c.Id
@@ -668,14 +668,14 @@ namespace Service.Pattern
                             if (isProductionMode != 1 && !string.IsNullOrEmpty(smsTestReceipient) && users.Any())
                             {
                                 this._sendEmailService.SendSMSFromTwilio(
-                                    phoneNumber: users.First().phoneNumber,
+                                    phoneNumber: "+1" + users.First().phoneNumber,
                                     body: body, 
                                     sendRealSMSInNonProductionMode: true);
                             }
                             Parallel.ForEach(users, item =>
                             {
                                 this._sendEmailService.SendSMSFromTwilio(
-                                    phoneNumber: item.phoneNumber,
+                                    phoneNumber: "+1" + item.phoneNumber,
                                     body: body);
                             });
                         }
