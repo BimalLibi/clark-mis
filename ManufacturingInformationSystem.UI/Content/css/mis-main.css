@@ -3219,35 +3219,34 @@ td.td-pdf-link {
     height: 15px;
     display: block;
     position: absolute;
-    margin: 0 0 12px;
     left: 0;
     top: 50%;
     transform: translateY(-50%);
+}
+
+.first.location-row > div:nth-child(2) .ribbon-wrap, .third.location-row > div:nth-child(1) .ribbon-wrap {
+    bottom: 8px;
+    top: auto;
+    transform: translateY(0px);
 }
 
 .ribbon {
     position: absolute;
     z-index: 1;
     /* overflow: hidden; */
-    font-size: 14px;
-    padding: 5px 7px;
+    font-size: 12px;
+    padding: 5px 5px;
     font-weight: 700;
     bottom: 0;
     background: #e0e0e0;
-    /* For browsers that do not support gradients */
     background: -webkit-linear-gradient(#e2e2e2, #afafaf);
-    /* For Safari 5.1 to 6.0 */
     background: -o-linear-gradient(#e2e2e2, #afafaf);
-    /* For Opera 11.1 to 12.0 */
     background: -moz-linear-gradient(#e2e2e2, #afafaf);
-    /* For Firefox 3.6 to 15 */
     background: linear-gradient(#e2e2e2, #afafaf);
-    /* Standard syntax */
     color: #000000;
     max-width: 90px;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
-
     /* .single-volume.fix-height .ribbon {
    bottom: 22px;
 } */
@@ -3330,7 +3329,7 @@ td.td-pdf-link {
     min-height: 170px;
     color: #fff;
     text-align: center;
-    padding: 0 15px;
+    padding: 0 15px 38px 15px;
     position: relative;
     flex-wrap: wrap;
 }
@@ -3390,7 +3389,7 @@ td.td-pdf-link {
     border-radius: 50%;
     border: 6px solid #fff;
     display: block;
-    margin: 10px 20px;
+    margin: 5px 20px;
     position: relative;
     display: flex;
     align-items: center;
