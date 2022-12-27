@@ -520,7 +520,6 @@ window.app.andonlocationmap = (function ($) {
                             hv: locationData.filter(function (el) { return el.LocationName == 'hv'; })[0],
                             lv: locationData.filter(function (el) { return el.LocationName == 'lv'; })[0],
                             cl3: locationData.filter(function (el) { return el.LocationName == 'cl3'; })[0],
-                            paint: locationData.filter(function (el) { return el.LocationName == 'paint'; })[0],
                             weld: locationData.filter(function (el) { return el.LocationName == 'weld'; })[0],
                             qa: locationData.filter(function (el) { return el.LocationName == 'qa'; })[0],
                             tupaint: locationData.filter(function (el) { return el.LocationName == 'T/UPaint'; })[0],
