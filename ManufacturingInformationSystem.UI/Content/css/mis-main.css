@@ -3373,6 +3373,10 @@ td.td-pdf-link {
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 1px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
     .grid-title-bottom span {
