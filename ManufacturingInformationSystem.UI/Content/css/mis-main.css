@@ -1394,14 +1394,12 @@ bottom: auto;
 }
 
 .location-wrapper {
-    height: 100%;
     width: 100%;
     position: relative;
     padding: 0;
     margin: 0 auto;
     background-image: url("../img/project-sheet-detail-images/location-bg.jpg");
     background-size: cover;
-    overflow-y: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1409,7 +1407,7 @@ bottom: auto;
 
 @media (min-width: 1599px) {
     .location-wrapper {
-        overflow: hidden;
+        height: 100%;
     }
 }
 /*for the background*/
@@ -3317,6 +3315,10 @@ td.td-pdf-link {
     width: calc(100% - 986px);
 }
 
+.location-row.third > div:nth-child(1) {
+    width: calc(100% - 758px);
+}
+
 .grid-wrap {
     height: 100%;
     display: flex;
@@ -3376,6 +3378,7 @@ td.td-pdf-link {
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
+    min-width: 120px;
 }
 
     .grid-title-bottom span {
@@ -3432,6 +3435,37 @@ td.td-pdf-link {
 
     100% {
         opacity: 1;
+    }
+}
+
+@media (max-width: 1599px) {
+    #andOnLocationMap {
+        overflow-y: scroll;
+    }
+
+    .location-wrapper {
+        min-height: 100%;
+    }
+
+    .first.location-row > div:nth-child(2) {
+        width: calc(100% - 956px);
+    }
+
+    .first.location-row > div:nth-child(3) {
+        width: 330px;
+    }
+
+    .grid-circle {
+        width: 80px;
+        height: 80px;
+        margin: 5px 20px;
+        line-height: 1.4;
+        font-size: 13px;
+        border: 5px solid #fff;
+    }
+
+    .location-row p {
+        letter-spacing: 2px;
     }
 }
 
@@ -3586,7 +3620,7 @@ td.td-pdf-link {
     }
 
     .grid-wrap {
-        padding: 0px 30px;
+        /* padding: 0px 30px; */
         border-width: 3px;
         min-height: 170px;
     }
