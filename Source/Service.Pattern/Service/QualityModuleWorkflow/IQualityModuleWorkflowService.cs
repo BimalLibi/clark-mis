@@ -23,7 +23,9 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotFixed(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotFixed(Guid projectSheetQualityModuleDetailId, string comment);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsVerified(Guid projectSheetQualityModuleDetailId);
+        ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
+        ProjectSheetQualityModuleQuestionDTO MarkAsCheckAtFinalQuestion(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId);
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId);
         List<QAPicklist> GetActivePickList();
@@ -44,6 +46,8 @@ namespace Service.Pattern.Service
         QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(Guid projectSheetId);
         QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber,Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotCheckAtFinal(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotVerified(Guid projectSheetQualityModuleDetailId);
+        ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotCheckAtFinal(Guid projectSheetQualityModuleDetailId);
     }
 }

@@ -1361,12 +1361,16 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
-                                <button :class="['btn-cancel']"
-                                    :disabled="iscommentdisabled"
-                                    v-on:click="updateissuecomment">
-                                    Check At Final
-                                </button>
-
+                                <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
+                                <label  class="switch"  >
+                                    <input type="checkbox"                                         
+                                        :value="true"
+                                        :checked="question.MovedToCheckInAtFinal"
+                                        v-on:change="checkFinal">
+                                    <span class="slider round red"></span>
+                                </label> <small>Check At Final</small>
+                            </div>
+                           
                        
                     </div>
 
@@ -1490,6 +1494,12 @@
                         || this.isverified
                     );
                     return result;
+                },
+
+                isallowcheckedindisabled: function () {
+                    return this.isuservalidqualityinspector
+                        ? false
+                        : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
                 },
                 ininputdisabled: function () {
                     return !this.isuservalidqualityinspector;
@@ -1710,6 +1720,46 @@
 
 
                 },
+
+                checkFinal: function (event) {
+                   // console.log(event.target.checked);
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment,
+                        EnteredValue: this.enteredvalue,
+                        QualityCheckResultId: this.qualitycheckresultid,
+                        PicklistIds: this.picklistids
+                    };
+
+                    var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsMoved';
+                    if (event.target.checked) {
+                        this.validateAnswer();
+                       
+                            postRequest(url, JSON.stringify(entity))
+                                .then(function (res) {
+                                    if (res.success) {
+                                        //showSuccessToast(res.message, 'success');
+                                        swal({
+                                            type: 'success',
+                                            text: "Issue has been moved to Check at Final Tab",
+                                            timer: 3000,
+                                            showConfirmButton: false
+                                        });
+                                        fnUpdateVueProps(res);
+                                    } else {
+                                        this.isverified = false;
+                                        swalAlert(res.message);
+                                        fnUpdateVueProps(res);
+                                    }
+                                })
+                                .fail(function (err) {
+                                    var message = 'Error Marking the question as check at final';
+                                    this.isverified = false;
+                                    swalAlert(message);
+                                });
+                        
+                    }                                       
+                },
                 startimageupload: function (event) {
                     //this.showImage = !this.showImage;
                     //if (this.showImage) {
@@ -1809,8 +1859,605 @@
         });
 
         Vue.component('app-checkat', {
-            props: ['question'],
-            template: '<div>hello</div>',
+            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
+            template: `
+<!--
+<transition name="issueitem">
+-->
+                <div>                   
+                    <div class="question-title-wrap">
+                        <h4 class="question-title">{{ question.Question }}</h4>
+
+                        <span v-if="isuserqaadmin" v-on:click="onresetclick">
+                            <button :class="['issue-reset-btn']">Reset</button>
+                        </span>
+
+                    </div>
+                    <div class="flex-grid">
+                        <div class="content-left">
+                            <textarea class="form-control" placeholder="Comment" 
+                                readonly
+                                :disabled="iscommentdisabled" 
+                                id="issue-comment"
+                                :value="comment"
+                                v-on:focus="onFocus">
+                            </textarea>
+
+                            <input type="file" ref="file" style="display: none" v-on:change="onfilechange">
+
+                            <div :class="['add-comment-action-wrapper']">
+                                <button :class="['btn-cancel']"
+                                    :disabled="iscommentdisabled"
+                                    v-on:click="updateissuecomment">
+                                    Save Comment
+                                </button>
+
+                                <button :class="['btn-camera']"
+                                    :disabled='!isuservalidqualityinspector'
+                                    v-on:click="startimageupload">
+                                       <i :class="['fa', 'fa-camera']"></i>
+                                </button>
+                            </div>
+
+                            <issue-images 
+                                :question="question">
+                            </issue-images>
+
+                            <issue-type v-if="question.QuestionType !== 'Pass / Fail'" 
+                                :ininputdisabled='ininputdisabled' 
+                                :question="question"
+                                v-on:onInputChange="onInputChange">
+                            </issue-type>
+
+                            <div class="flex-grid">
+                                <div class="user-detail-left">
+                                    <label>QA Inspector</label>
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span> 
+                                    {{ question.QualityInspectorName }}
+                                </div>
+                                <div class="user-detail-right">
+                                    <label>Repair Person</label> 
+                                    <span> <img src="/Content/img/dashboard-icons/ico-user.svg" alt="icon" /> </span>
+                                    {{ question.QualityRepairPersonName }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-right">
+                            <div class="status flex-grid">
+                                <span class="label label-red">{{ question.QualityCheckResultName }}</span>
+                                <span class="label label-blue">{{ getInspectionDate(question.InspectedDateTime) }}</span>
+                            </div>
+
+                            <h2 :class="['repair-inspector-label']">Repair Status</h2>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox"  
+                                        :disabled="ischeckindisabled"
+                                        :value="ischeckedinrepair"
+                                        :checked="ischeckedinrepair"
+                                        v-on:change="checkinrepair">
+                                    <span class="slider round"></span>
+                                </label> <small>{{ ischeckedinrepair ? 'Checked in Repair' : 'Not Checked In' }}</small>
+                            </div>
+                            <div class="flex-label-wrap">
+                                <label class="switch" >
+                                    <input type="checkbox" 
+                                        :disabled="isreparicheckboxdisabled"
+                                        :value="isrepaired"
+                                        :checked="isrepaired"
+                                        v-on:change="repair">
+                                    <span class="slider round"></span>
+                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+                            </div>
+
+                            <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
+                            <div class="flex-label-wrap">
+                                <label class="switch">
+                                    <input type="checkbox" 
+                                        :disabled="isverfiedcheckboxdisabled" 
+                                        :value="isverified"
+                                        :checked="isverified"
+                                        v-on:change="verify">
+                                    <span class="slider round red"></span>
+                                </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
+                            </div>
+                                <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
+                                <label  class="switch"  >
+                                    <input type="checkbox"                                         
+                                        :value="true"
+                                        :checked="question.MovedToCheckInAtFinal"
+                                        v-on:change="checkFinal">
+                                    <span class="slider round red"></span>
+                                </label> <small>Check At Final</small>
+                            </div>
+                           
+                       
+                    </div>
+
+                    <adjustment-root-cause-modal
+                        :show="showadjustmentrootcausemodal"
+                        :isuserloggedin="isuserloggedin"
+                        :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        :comment="comment"
+                        :adjustmentrootcauses="adjustmentrootcauses"
+                        v-on:close="onmodalclose">
+                    </adjustment-root-cause-modal>
+
+                    <mark-issue-as-not-fixed-modal
+                        :show="showissuenotfixedmodal"
+                        :isuserloggedin="isuserloggedin"
+                        :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        v-on:close="onmodalclose">
+                    </mark-issue-as-not-fixed-modal>
+
+                    <upload-options-modal
+                        :show="showuploadoptions"
+                        :isuserloggedin="isuserloggedin"
+                        :projectsheetqualitymoduledetailid="projectsheetqualitymoduledetailid"
+                        v-on:change="onfilechange"
+                        v-on:close="onmodalclose">
+                    </upload-options-modal>
+                </div>
+<!--
+</transition>
+-->
+            `,
+
+            data: function () {
+                return {
+                    projectsheetqualitymoduledetailid: this.question.Id,
+                    qualitycheckresultid: this.question.QualityCheckResultId,
+                    enteredvalue: this.question.EnteredValue,
+                    comment: this.question.Comment,
+                    showadjustmentrootcausemodal: false,
+                    showissuenotfixedmodal: false,
+                    showuploadoptions: false,
+                    loadcameramodal: false,
+                    showImage: false,
+                    iscommentrequired: false,
+                    ispicklistrequired: false,
+                    showPrintIssue: false,
+                    IsRenderedPrintIssueBtn: false
+                };
+            },
+            computed: {
+                picklistids: function () {
+                    return this.question.ProjectSheetQualityModuleQuestionPickListDTOs.map(function (item) {
+                        return item.PickListId;
+                    }) || [];
+                },
+                hasinputquestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Input Value with Range' || this.question.QuestionType === 'Pass / Fail with Input Box';
+                    } else {
+                        return false;
+                    }
+                },
+                ispickmultiplequestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Pass / Fail - Pick Multiple';
+                    } else {
+                        return false;
+                    }
+                },
+                ispassfailquestion: function () {
+                    if (this.question) {
+                        return this.question.QuestionType === 'Pass / Fail';
+                    } else {
+                        return false;
+                    }
+
+                },
+                isqarepairuser: function () {
+                    if (this.user) {
+                        return this.user.modules.includes('QARepair');
+                    } else {
+                        return false;
+                    }
+                },
+                isuservalidqualityinspector: function () {
+                    if (this.user) {
+                        if (this.qualitymodulename === 'QA Offline') {
+                            return this.user.modules.includes('QualityInspection1');
+                        } else if (this.qualitymodulename === 'QA Final') {
+                            return this.user.modules.includes('QualityInspection2');
+                        }
+                    } else {
+                        return false;
+                    }
+                },
+                ischeckedinrepair: function () {
+                    return this.question.QualityRepairPersonId !== null;
+                },
+                isrepaired: function () {
+                    return this.question.IsFixed;
+                },
+                isverified: function () {
+                    return this.question.IsVerified;
+                },
+                ischeckindisabled: function () {
+                    return this.isuservalidqualityinspector
+                        ? this.ischeckedinrepair || false
+                        : !this.isuserloggedin || !this.isqarepairuser || this.ischeckedinrepair;
+                    //return (!this.isuserloggedin || !this.isqarepairuser || this.ischeckedinrepair) && !this.isuservalidqualityinspector;
+                },
+                isreparicheckboxdisabled: function () {
+                    return this.isuservalidqualityinspector
+                        ? false
+                        : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
+                    //return (!this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified) && !this.isuservalidqualityinspector;
+                },
+                isverfiedcheckboxdisabled: function () {
+
+                    var result = (!this.isuserloggedin
+                        || !this.isuservalidqualityinspector
+                        || !this.isrepaired
+                        || this.isverified
+                    );
+                    return result;
+                },
+
+                isallowcheckedindisabled: function () {
+                    return this.isuservalidqualityinspector
+                        ? false
+                        : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
+                },
+                ininputdisabled: function () {
+                    return !this.isuservalidqualityinspector;
+                },
+                iscommentdisabled: function () {
+                    return !this.isuservalidqualityinspector && !this.isqarepairuser && !this.isuserqaadmin;
+                },
+                isPrintIssuesValid: function () {
+
+                    var isValid = vm.unresolvedissuescount > 0;
+                    return isValid;
+                }
+            },
+            methods: {
+                getInspectionDate: function (str) {
+                    if (str) {
+                        var len = str.length;
+                        var dateStr = str.substring(6, len - 2);
+                        var date = new Date(+dateStr);
+
+                        var year = date.getFullYear();
+                        var month = date.getMonth() + 1;
+                        var day = date.getDate();
+                        return month + '/' + day + '/' + year;
+                    }
+                },
+                onFocus: function (event) {
+                    var this$ = this;
+                    $(event.target).keyboard({
+                        beforeClose: function (e, keyboard, el) {
+                            this$.comment = e.target.value;
+                            $(event.target).css("font-size", "");
+                            //event.target.readOnly = true;
+                        }
+                    });
+
+                    $(event.target).getkeyboard().reveal();
+                    keyboardScreeLayout_Comment(event.target);
+                    //setTimeout(function () {
+                    //    event.target.readOnly = false;
+                    //}, 1000)
+
+                },
+                onInputChange: function (enteredvalue) {
+                    this.enteredvalue = enteredvalue;
+                },
+                updateissuecomment: function () {
+                    if (!this.comment) {
+                        swalAlert('Comment field is empty.');
+                        return;
+                    }
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/UpdateIssueComment';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Marking Issue as Not Fixed';
+                            swalAlert(message);
+                        });
+                },
+                onresetclick: function (event) {
+                    this.$emit('onresetclick', this.projectsheetqualitymoduledetailid);
+                },
+                checkinrepair: function () {
+                    this.ischeckedinrepair = !this.ischeckedinrepair;
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment
+                    };
+                    var url = '/QualityModuleWorkflow/MarkQuestionAsInRepair';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showSuccessToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'Error Fixing Issue';
+                            swalAlert(message);
+                        });
+                },
+                repair: function (event) {
+                    if (event.target.checked) {
+                        this.isrepaired = true;
+                        this.showadjustmentrootcausemodal = true;
+                    } else {
+                        this.showissuenotfixedmodal = true;
+                        //this.markquestionasnotfixed();
+                    }
+                },
+                //markquestionasnotfixed: function () {
+                //    var entity = {
+                //        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                //        Comment: this.comment
+                //    };
+                //    var url = '/QualityModuleWorkflow/MarkQuestionAsNotFixed';
+                //    postRequest(url, JSON.stringify(entity))
+                //        .then(function (res) {
+                //            if (res.success) {
+                //                showToast(res.message, 'success');
+                //                fnUpdateVueProps(res);
+                //            } else {
+                //                swalAlert(res.message);
+                //            }
+                //        })
+                //        .fail(function (err) {
+                //            var message = 'Error Marking Issue as Not Fixed';
+                //            swalAlert(message);
+                //        });
+                //},
+                onmodalclose: function (isprimaryaction) {
+                    if (!isprimaryaction) {
+                        this.isrepaired = false;
+                    }
+                    this.showadjustmentrootcausemodal = false;
+                    this.showissuenotfixedmodal = false;
+                    this.showuploadoptions = false;
+                    this.loadcameramodal = false;
+                },
+                validateAnswer: function () {
+                    this.iscommentrequired = false;
+                    this.ispicklistrequired = false;
+                    switch (this.question.QuestionType) {
+                        case 'Input Value with Range':
+                            //if (this.enteredvalue > this.question.LowerLimit && this.enteredvalue < this.question.UpperLimit) {
+                            //    this.iscommentrequired = false;
+                            //    isvalid = true;
+                            //} else {
+                            //    this.iscommentrequired = true;
+                            //}
+                            break;
+                        case 'Pass / Fail':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                            }
+                            break;
+                        case 'Pass / Fail with Input Box':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                isvalid = true;
+                            } else {
+                                this.iscommentrequired = true;
+                            }
+                            break;
+                        case 'Pass / Fail - Pick Multiple':
+                            if (this.qualitycheckresultid === this.passedqualitycheckresultid) {
+                                this.iscommentrequired = false;
+                                this.ispicklistrequired = false;
+                                isvalid = true;
+                            } else {
+                                //this.iscommentrequired = true;
+                                this.ispicklistrequired = true;
+                            }
+                            break;
+
+                    }
+                },
+                verify: function (event) {
+
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment,
+                        EnteredValue: this.enteredvalue,
+                        QualityCheckResultId: this.qualitycheckresultid,
+                        PicklistIds: this.picklistids
+                    };
+                    var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
+                    if (event.target.checked) {
+                        this.validateAnswer();
+                        if (this.iscommentrequired && !entity.Comment) {
+                            this.isverified = false;
+                            swalAlert('Comment is required');
+                        } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
+                            this.isverified = false;
+                            swalAlert('Select at least one Picklist');
+                        } else {
+                            postRequest(url, JSON.stringify(entity))
+                                .then(function (res) {
+                                    if (res.success) {
+                                        //showSuccessToast(res.message, 'success');
+                                        swal({
+                                            type: 'success',
+                                            text: res.message,
+                                            timer: 3000,
+                                            showConfirmButton: false
+                                        });
+                                        fnUpdateVueProps(res);
+                                    } else {
+                                        this.isverified = false;
+                                        swalAlert(res.message);
+                                        fnUpdateVueProps(res);
+                                    }
+                                })
+                                .fail(function (err) {
+                                    var message = 'Error Marking the Issue as Verified';
+                                    this.isverified = false;
+                                    swalAlert(message);
+                                });
+                        }
+
+                    }
+
+
+                },
+
+                checkFinal: function (event) {
+                    // console.log(event.target.checked);
+                    var entity = {
+                        ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        Comment: this.comment,
+                        EnteredValue: this.enteredvalue,
+                        QualityCheckResultId: this.qualitycheckresultid,
+                        PicklistIds: this.picklistids
+                    };
+
+                    var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsMoved';
+                    if (event.target.checked) {
+                        this.validateAnswer();
+
+                        postRequest(url, JSON.stringify(entity))
+                            .then(function (res) {
+                                if (res.success) {
+                                    //showSuccessToast(res.message, 'success');
+                                    swal({
+                                        type: 'success',
+                                        text: "Issue has been moved to Check at Final Tab",
+                                        timer: 3000,
+                                        showConfirmButton: false
+                                    });
+                                    fnUpdateVueProps(res);
+                                } else {
+                                    this.isverified = false;
+                                    swalAlert(res.message);
+                                    fnUpdateVueProps(res);
+                                }
+                            })
+                            .fail(function (err) {
+                                var message = 'Error Marking the question as check at final';
+                                this.isverified = false;
+                                swalAlert(message);
+                            });
+
+                    }
+                },
+                startimageupload: function (event) {
+                    //this.showImage = !this.showImage;
+                    //if (this.showImage) {
+                    if (location.protocol === 'https:') {
+                        // show an option to open camera or upload image
+                        this.showuploadoptions = true;
+                    }
+
+                    if (location.protocol === 'http:') {
+                        // allow user to upload image
+                        this.$refs.file.click();
+
+                        //// Test Camera
+                        //this.showuploadoptions = true;
+                    }
+                    //}
+                },
+                onfilechange: function (event) {
+                    this.showuploadoptions = false;
+                    var file = event.target.files[0];
+                    if (file) {
+                        var filename = file.name;
+                        var fileExtension = filename.substr(filename.lastIndexOf('.') + 1).toLowerCase();
+                        if (!validImageExtensions.includes(fileExtension)) {
+                            swalAlert("Image File is not valid");
+                            return;
+                        }
+                        var formData = new FormData();
+                        formData.append('file', file);
+                        formData.append('id', this.projectsheetqualitymoduledetailid);
+
+                        $.ajaxSetup({
+                            beforeSend: function (xhr) {
+                                xhr.setRequestHeader('userid', vm.user.userId);
+                                xhr.setRequestHeader('username', vm.user.username);
+                            }
+                        });
+
+                        var url = '/QualityModuleWorkflow/UploadIssueImage';
+                        $.ajax({
+                            url: url,
+                            type: 'Post',
+                            contentType: false,
+                            processData: false,
+                            data: formData
+                        }).done(function (response) {
+                            if (response.success) {
+                                showToast(response.message, 'success');
+                                fnUpdateVueProps(response);
+                            } else {
+                                swalAlert(response.message);
+                            }
+                        }).fail(function (err) {
+                            var message = 'Error Uploading Image';
+                            swalAlert(message);
+                        }).always(function () {
+                            console.log('Always method called');
+                        });
+                    }
+                },
+
+                OnPrintIssuePDF: function () {
+                    var projectNumber = fnGetProjectNumber();
+                    var qualityModuleId = fnGetQualityModuleId();
+
+                    $.get('/QualityModuleWorkflow/GetIssueRemainingPDF', { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
+                        .done(function (response) {
+                            //window.open('@Url.Content(val.FileUrl)', '_blank', 'scrollbars=1,height=600,width:800')
+                            //window.open("data:application/pdf;base64, " + response, '_blank', 'scrollbars=1,height=600,width:800');
+
+                            var base64 = response
+                            const blob = base64ToBlob(base64, 'application/pdf');
+                            const url = URL.createObjectURL(blob);
+
+                            window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+
+                            //pdfWindow.document.write("<iframe width='100%' height='100%' src='" + url + "'></iframe>");
+
+
+                        })
+                        .fail(function (error) {
+                            alert('err');
+                            console.log(error);
+                        });
+
+                },
+
+            },
+            watch: {
+                question: function (newValue, oldValue) {
+                    this.projectsheetqualitymoduledetailid = newValue.Id;
+                    this.qualitycheckresultid = newValue.QualityCheckResultId;
+                    this.enteredvalue = newValue.EnteredValue;
+                    this.comment = newValue.Comment;
+                }
+            },
 
 
             mounted() {
@@ -2612,6 +3259,47 @@
                 },
 
             },
+
+            makeCheckAtFinalNotMoved: function (event) {
+
+                if (event.target.checked == false) {
+
+                    // make unverified
+                    postRequest("/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsNotMoved", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid }))
+                        .then(function (res) {
+                            if (res.success) {
+                                //showSuccessToast(res.message, 'success');
+                                swal({
+                                    type: 'success',
+                                    text: res.message,
+                                    timer: 3000,
+                                    showConfirmButton: false
+                                });
+                                fnUpdateVueProps(res);
+                            } else {
+
+                                event.target.checked = true;
+                                swalAlert(res.message);
+                                fnUpdateVueProps(res);
+                            }
+                        })
+                        .fail(function (err, x, y) {
+
+                            var message = '';
+                            if (err.status == 530) {
+                                message = 'Error Marking the question as Not Check At Final, User Not LoggedIn.';
+                            }
+                            else {
+                                message = 'Error Marking the Issue as Not Check At Final';
+                            }
+
+                            swalAlert(message);
+                            event.target.checked = true;
+                        });
+                }
+
+            },
+        
             watch: {
                 question: function (newValue, oldValue) {
                     this.projectsheetqualitymoduledetailid = newValue.Id;
@@ -2819,8 +3507,9 @@
                     return this.questions.filter(x => x.HadIssue).length || 0;
                 },
                 unresolvedissuescount: function () {
-                    //vm.CurrentQuestionIssueRemainingIdArr = [];
-                    var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified && !x.AllowCheckInAtFinal);
+                    //vm.CurrentQuestionIssueRemainingIdArr = [];                    
+                   // var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified);
+                    var IssueQuestions = this.questions.filter(x => x.HadIssue && !x.IsVerified && !x.MovedToCheckInAtFinal);
                     console.log("IssueQuestionsCount", IssueQuestions);
                     //if (IssueQuestions.length) {
                     //    var CurrentQuestionIssueRemainingIds = IssueQuestions.map(x => x.Id);                        
@@ -2893,7 +3582,8 @@
                 },
                 failedquestions: function () {
                     return this.questions.filter(function (item) {
-                        return item.HadIssue && !item.IsVerified && !item.AllowCheckInAtFinal;
+                        return item.HadIssue && !item.IsVerified && !item.MovedToCheckInAtFinal;
+                        // return item.HadIssue && !item.IsVerified && !item.AllowCheckInAtFinal;
                     });
                 },
                 unansweredquestions: function () {
@@ -2905,25 +3595,25 @@
                     return this.unansweredquestions.length;
                 },
                 resolvedquestions: function () {
-                    debugger;
+                    
                     return this.questions.filter(function (item) {
                         return item.QualityInspectorId !== null && item.HadIssue && item.IsVerified;
                     });
                 },
 
                 checkatfinal: function () {
-                    debugger;
+                   
                     return this.questions.filter(function (item) {
-                        return item.QualityInspectorId !== null && item.AllowCheckInAtFinal && item.HadIssue;
+                        return item.QualityInspectorId !== null && item.MovedToCheckInAtFinal && item.HadIssue;
                     });
                 },
 
                 resolvedquestionscount: function () {
-                    debugger;
+                   
                     return this.resolvedquestions.length;
                 },
                 checkatfinalcount: function () {
-                    debugger;
+                   
                     return this.checkatfinal.length;
                 },
 
