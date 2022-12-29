@@ -319,7 +319,7 @@ window.app.andonlocationmap = (function ($) {
             $(".category-list").each(function (i, v) {
                 if ($(v).attr("data-id") == selectedCategory) {
                     if ($(v).hasClass("selected")) {
-                        $(v).removeClass("selected");                        
+                        $(v).removeClass("selected");
                     }
                     else {
                         $(v).addClass("selected");
@@ -431,8 +431,7 @@ window.app.andonlocationmap = (function ($) {
                             },
                             mounted: function () {
 
-                                this.StartTime()
-
+                                this.StartTime();
                             },
                             //data: {
                             //    //time:this.getTime(),
@@ -519,7 +518,6 @@ window.app.andonlocationmap = (function ($) {
                             hv: locationData.filter(function (el) { return el.LocationName == 'hv'; })[0],
                             lv: locationData.filter(function (el) { return el.LocationName == 'lv'; })[0],
                             cl3: locationData.filter(function (el) { return el.LocationName == 'cl3'; })[0],
-                            paint: locationData.filter(function (el) { return el.LocationName == 'paint'; })[0],
                             weld: locationData.filter(function (el) { return el.LocationName == 'weld'; })[0],
                             qa: locationData.filter(function (el) { return el.LocationName == 'qa'; })[0],
                             tupaint: locationData.filter(function (el) { return el.LocationName == 'T/UPaint'; })[0],
@@ -539,8 +537,7 @@ window.app.andonlocationmap = (function ($) {
         },
         fnShowLocationMapToPopup = function (e) {
             overlay = document.querySelector('#andOnLocationMap');
-            toggleOverlay();          
-           
+            toggleOverlay();
             $('html, body').css('overflow', 'hidden');
         },
         fnGetLocaionMap = function () {
@@ -565,7 +562,7 @@ window.app.andonlocationmap = (function ($) {
             var selectedStationId = $(this).attr("data-id");
             var selectedStationName = $(this).attr("data-name");
             $.get('/AndOn/GetCategoryAndColor/' + selectedStationId, function (response) {
-                $('#andOnPopUp').html('');               
+                $('#andOnPopUp').html('');
                 $('#andOnPopUp').html(response);
                 $("#andOnPopUp #SelectedStation").val(selectedStationId);
                 $("#andOnPopUp #SelectedStationName").html(selectedStationName);

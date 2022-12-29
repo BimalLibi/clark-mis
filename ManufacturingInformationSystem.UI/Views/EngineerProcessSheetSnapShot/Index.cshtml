@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
     @*<link href="~/Content/main.css" rel="stylesheet" />*@
-    <link href="~/Content/css/mis-main.css" rel="stylesheet" />
+    <link href='~/Content/css/mis-main.css?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]' rel="stylesheet" />
     @*<link href="~/Content/css/scan.css" rel="stylesheet" />*@
     <link href="~/Content/css/keyboard.css" rel="stylesheet" />
     <link href="~/Content/sweetalert.css" rel="stylesheet" />
@@ -86,31 +86,31 @@
 
 @if (isScanRedirectionAvailable)
 {
-    <div class="header-btn-wrapper" >
-        <div class="search-btn-wrapper flat-border">
-            <a id="searchbtn" class="main-btn-details  main-btn">
-                <span class="main-btn-img"></span>
-                <span>Search</span>
-            </a>
-        </div>
-        <a href="/Scan" class="scan-btn">Scan Project</a>
-        <a href="/ProductionStatusBoard/Index?line=hvline&showBack=1" class="scan-btn">Line Control</a>
-        <a href="/ProcessSheetSubSchedule" class="sub-btn">SUB</a>
-        <a href="/ProcessSheetCTWTSchedule" class="sub-btn">CTWT</a>
-        <a href="/ProcessSheetMaterials" class="sub-btn">MATERIALS</a>
-        <a href="#" class="andon-btn"> <i class="icon-bulb"></i> Andon</a>
+<div class="header-btn-wrapper">
+    <div class="search-btn-wrapper flat-border">
+        <a id="searchbtn" class="main-btn-details  main-btn">
+            <span class="main-btn-img"></span>
+            <span>Search</span>
+        </a>
     </div>
+    <a href="/Scan" class="scan-btn">Scan Project</a>
+    <a href="/ProductionStatusBoard/Index?line=hvline&showBack=1" class="scan-btn">Line Control</a>
+    <a href="/ProcessSheetSubSchedule" class="sub-btn">SUB</a>
+    <a href="/ProcessSheetCTWTSchedule" class="sub-btn">CTWT</a>
+    <a href="/ProcessSheetMaterials" class="sub-btn">MATERIALS</a>
+    <a href="#" class="andon-btn"> <i class="icon-bulb"></i> Andon</a>
+</div>
 }
 else
 {
-    <div class="header-btn-wrapper">
-        <div class="search-btn-wrapper">
-            <a id="searchbtn" class="main-btn-details  main-btn">
-                <span class="main-btn-img"></span>
-                <span>Search</span>
-            </a>
-        </div>
+<div class="header-btn-wrapper">
+    <div class="search-btn-wrapper">
+        <a id="searchbtn" class="main-btn-details  main-btn">
+            <span class="main-btn-img"></span>
+            <span>Search</span>
+        </a>
     </div>
+</div>
 }
 
 

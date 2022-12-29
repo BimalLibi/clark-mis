@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="~/Content/css/font-awesome.min.css">
     <link href="~/Content/css/main.css" rel="stylesheet" />
     @*<link href="~/Content/main.css" rel="stylesheet" />*@
-    <link href="~/Content/css/mis-main.css" rel="stylesheet"/>
+    <link href='~/Content/css/mis-main.css?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]' rel="stylesheet" />
     @*<link href="~/Content/css/scan.css" rel="stylesheet" />*@
     @*<link href="~/Content/css/keyboard.css" rel="stylesheet" />*@
     @*<link href="~/Content/sweetalert.css" rel="stylesheet" />*@
@@ -35,12 +35,12 @@
             margin-top: 0px;
             /*border: 1px solid rgba(255,255,255,0.3);*/
         }
-     
+
         .table2 {
             overflow: auto;
         }
 
-      
+
         .list-container {
             height: 275px;
             overflow: auto;
@@ -325,7 +325,7 @@
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.extension-autocomplete.js"></script>
-   <script src="~/Scripts/App/AndOnInteractiveUI/andoninteractiveUI.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
+    <script src="~/Scripts/App/AndOnInteractiveUI/andoninteractiveUI.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]"></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineeringProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
     <script src='~/Scripts/App/EngineerProcessSheet/EngineerProcessSheet.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 
