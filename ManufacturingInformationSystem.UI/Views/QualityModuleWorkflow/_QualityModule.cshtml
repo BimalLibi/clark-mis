@@ -276,11 +276,11 @@
                         </div>
 
                         @*<issues v-if="isIssuesSection"
-                                    :isuserloggedin="isuserloggedin"
-                                    :user="user"
-                                    :questions="questions"
-                                    >
-                            </issues>*@
+                :isuserloggedin="isuserloggedin"
+                :user="user"
+                :questions="questions"
+                >
+        </issues>*@
 
                         @* Skipped Questions Section *@
                         <div v-else-if="isSkippedSection">
@@ -324,7 +324,13 @@
                         <div v-else-if="isCheckAtFinalSection">
                             <div v-if="checkatfinal.length">
                                 <div class="grid-well" v-for="item in checkatfinal" v-cloak>
-                                    <app-checkat :question="item"></app-checkat>
+                                    <app-checkat :isuserloggedin="isuserloggedin"
+                                                 :isuserqaadmin="isuserqaadmin"
+                                                 :user="user"
+                                                 :question="item"
+                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                 :adjustmentrootcauses="adjustmentrootcauses"
+                                                 v-on:onresetclick="resetquestion"></app-checkat>
                                 </div>
                             </div>
 

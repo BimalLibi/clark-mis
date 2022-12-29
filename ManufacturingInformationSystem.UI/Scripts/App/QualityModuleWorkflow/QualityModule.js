@@ -305,6 +305,8 @@
                 modules: res.modules
             };
             vm.user = Object.assign({}, vm.user, userInfo);
+            console.log("onLogin", onLogin);
+            console.log("UserInfo", userInfo);
         }
     };
 
@@ -1963,7 +1965,7 @@
                             <div class="flex-label-wrap">
                                 <label class="switch">
                                     <input type="checkbox" 
-                                        :disabled="isverfiedcheckboxdisabled" 
+                                        :disabled="!isverfiedcheckboxdisabled" 
                                         :value="isverified"
                                         :checked="isverified"
                                         v-on:change="verify">
@@ -1975,7 +1977,7 @@
                                     <input type="checkbox"                                         
                                         :value="true"
                                         :checked="question.MovedToCheckInAtFinal"
-                                        v-on:change="checkFinal">
+                                        v-on:change="movetoissueremaining">
                                     <span class="slider round red"></span>
                                 </label> <small>Check At Final</small>
                             </div>
@@ -2331,7 +2333,7 @@
 
                 },
 
-                checkFinal: function (event) {
+                movetoissueremaining: function (event) {
                     // console.log(event.target.checked);
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
@@ -2341,8 +2343,8 @@
                         PicklistIds: this.picklistids
                     };
 
-                    var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsMoved';
-                    if (event.target.checked) {
+                    var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsNotMoved';
+                    if (!event.target.checked) {
                         this.validateAnswer();
 
                         postRequest(url, JSON.stringify(entity))
@@ -3092,7 +3094,15 @@
                 answer: function (event) {
                     this.$emit('onskippedquestionselect', this.question);
                 }
-            }
+            },
+            mounted() {
+                console.log(this.question, "skip question");
+                console.log("isuservalidqualityinspector", !this.isuservalidqualityinspector);
+                console.log("isuserloggedin", !this.isuserloggedin);
+                console.log("isrepaired", !this.isrepaired);
+                console.log("isverified", this.isverified);
+                console.log("user", this.user);
+            },
         });
 
         // Resolved Questions Components
@@ -3320,6 +3330,15 @@
                     this.enteredvalue = newValue.EnteredValue;
                     this.comment = newValue.Comment;
                 }
+            },
+
+             mounted() {
+                console.log(this.question, "Resolve question");
+                console.log("isuservalidqualityinspector", !this.isuservalidqualityinspector);
+                console.log("isuserloggedin", !this.isuserloggedin);
+                console.log("isrepaired", !this.isrepaired);
+                console.log("isverified", this.isverified);
+                console.log("user", this.user);
             }
         });
 
@@ -3339,8 +3358,10 @@
                     this.$emit('onskippedquestionselect', this.question);
                 }
             },
+           
 
         });
+
 
     };
 
