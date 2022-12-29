@@ -1855,6 +1855,14 @@
                     this.enteredvalue = newValue.EnteredValue;
                     this.comment = newValue.Comment;
                 }
+            },
+            mounted() {
+                console.log(this.question, "issue at question");
+                console.log("isuservalidqualityinspector", !this.isuservalidqualityinspector);
+                console.log("isuserloggedin", !this.isuserloggedin);
+                console.log("isrepaired", !this.isrepaired);
+                console.log("isverified", this.isverified);
+                console.log("user", this.user);
             }
         });
 
@@ -2462,6 +2470,11 @@
 
             mounted() {
                 console.log(this.question, "check atquestion");
+                console.log("isuservalidqualityinspector", !this.isuservalidqualityinspector);
+                console.log("isuserloggedin", !this.isuserloggedin);
+                console.log("isrepaired", !this.isrepaired);
+                console.log("isverified", this.isverified);
+                console.log("user", this.user);
             }
         });
 
@@ -3604,7 +3617,7 @@
                 checkatfinal: function () {
                    
                     return this.questions.filter(function (item) {
-                        return item.QualityInspectorId !== null && item.MovedToCheckInAtFinal && item.HadIssue;
+                        return item.QualityInspectorId !== null && item.MovedToCheckInAtFinal && item.HadIssue && !item.IsVerified;
                     });
                 },
 
@@ -3615,6 +3628,11 @@
                 checkatfinalcount: function () {
                    
                     return this.checkatfinal.length;
+                },
+                getcurrenttab: function () {
+
+                    console.log("Currenttab", fnGetQualityModuleId());
+                    return fnGetQualityModuleId();
                 },
 
                 areallanswersvalid: function () {
@@ -3878,6 +3896,7 @@
             },
             created: function () {
                 var user = app.engineerProjectSheet.getLoggedInUser();
+                console.log("CreatedUser", user);
                 if (Object.keys(user).length) {
                     this.isuserloggedin = true;
                     this.user = Object.assign({}, this.user, user);

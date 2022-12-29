@@ -241,7 +241,7 @@
                         <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Remaining<span class="count"> {{ unresolvedissuescount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions<span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions<span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a>
-                        <a href="javascript:;" :class="{ 'active': isCheckAtFinalSection }" v-on:click="toggleIssueSection('AllowCheckInAtFinal')">Check At Final<span class="count check-at-final-count"> {{ checkatfinalcount }}</span></a>
+                        <a href="javascript:;" v-if="qualitymoduleinfo.qualitymodulename!=='QA Final'":class="{ 'active': isCheckAtFinalSection }" v-on:click="toggleIssueSection('AllowCheckInAtFinal')">Check At Final<span class="count check-at-final-count"> {{ checkatfinalcount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isSearchSection }" v-on:click="toggleIssueSection('search')">Search<span style="visibility:hidden;" class="count skipped-question-count">{{ searchquestioncount }}</span></a>
 
                     </nav>
