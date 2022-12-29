@@ -408,7 +408,7 @@ namespace Service.Pattern.Service
                 var twilioTypePhoneNumber = ConfigurationManager.AppSettings["TwilioTypePhoneNumber"];
                 TwilioClient.Init(accountSid, authToken);
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                
+
 
                 if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
                 {
@@ -433,7 +433,7 @@ namespace Service.Pattern.Service
                     else
                     {
                         Log.Info($"Simulating SMS From Twilio to {phoneNumber} and the message is {body}");
-                    }                    
+                    }
                 }
             }
             catch (Exception ex)
@@ -451,7 +451,19 @@ namespace Service.Pattern.Service
 
                 int smtpPort = Convert.ToInt32(ConfigurationManager.AppSettings["SMTPPort"]);
                 mail.From = new MailAddress(ConfigurationManager.AppSettings["DefaultEmail"]);
-                mail.To.Add(to);
+                var mailToList = ConfigurationManager.AppSettings["EmailRecipient"].ToString().Split(',');
+
+                if (Int32.Parse(ConfigurationManager.AppSettings["IsProductionEnvironment"]) == 1)
+                {
+                    mail.To.Add(to);
+                }
+                else
+                {
+                    foreach (var mailRecepient in mailToList)
+                    {
+                        mail.To.Add(mailRecepient);
+                    }
+                }
                 mail.Subject = subject;
                 mail.Body = message;
                 mail.IsBodyHtml = true;
@@ -468,6 +480,7 @@ namespace Service.Pattern.Service
                 client.Credentials = credential;
                 client.Host = ConfigurationManager.AppSettings["DefaultGateway"];
                 client.Send(mail);
+
             }
             catch (Exception ex)
             {
