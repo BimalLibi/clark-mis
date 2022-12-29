@@ -358,6 +358,14 @@
     <Compile Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.Designer.cs">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs" />
+    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.Designer.cs">
+      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs" />
+    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.Designer.cs">
+      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -606,6 +614,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.resx">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.resx">
+      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.resx">
+      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
