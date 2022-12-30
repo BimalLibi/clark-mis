@@ -87,9 +87,10 @@
             width: 100%;
         }
 
-        .modal-override .passcode-wrapper{
+        .modal-override .passcode-wrapper {
             margin-top: 50px;
         }
+
         .modal-override .content-box label {
             font-size: 20px;
         }
@@ -106,8 +107,8 @@
             font-size: 25px;
         }
 
-        .modal-override hr{
-            width:100%;
+        .modal-override hr {
+            width: 100%;
         }
 
     #search-question-textbox {
@@ -115,6 +116,7 @@
         resize: none;
         /*line-height: 35px;*/
     }
+
     textarea#search-question-textbox::placeholder {
         line-height: 35px;
     }
@@ -146,16 +148,17 @@
     .modal-override .content-box .row > .row label {
         font-size: 16px;
     }
+
     video#questionVideo {
         /*  width: 100%;
         height: auto;*/
         max-height: 400px;
     }
+
     a#questionFileNameLink {
         color: white;
         font-size: small;
     }
-
 </style>
 <div class="table-detail">
     <div id="quality-module-app">
@@ -238,6 +241,7 @@
                         <a href="javascript:;" :class="{ 'active': isIssuesSection }" v-on:click="toggleIssueSection('issue')">Issues Remaining<span class="count"> {{ unresolvedissuescount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isSkippedSection }" v-on:click="toggleIssueSection('skipped')">Skipped Questions<span class="count skipped-question-count">{{ unansweredquestionscount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isResolvedSection }" v-on:click="toggleIssueSection('resolved')">Resolved Questions<span class="count resolved-question-count"> {{ resolvedquestionscount }}</span></a>
+                        <a href="javascript:;" v-if="qualitymoduleinfo.qualitymodulename!=='QA Final'" :class="{ 'active': isCheckAtFinalSection }" v-on:click="toggleIssueSection('AllowCheckInAtFinal')">Check At Final<span class="count check-at-final-count"> {{ checkatfinalcount }}</span></a>
                         <a href="javascript:;" :class="{ 'active': isSearchSection }" v-on:click="toggleIssueSection('search')">Search<span style="visibility:hidden;" class="count skipped-question-count">{{ searchquestioncount }}</span></a>
 
                     </nav>
@@ -272,11 +276,11 @@
                         </div>
 
                         @*<issues v-if="isIssuesSection"
-                :isuserloggedin="isuserloggedin"
-                :user="user"
-                :questions="questions"
-                >
-        </issues>*@
+                                    :isuserloggedin="isuserloggedin"
+                                    :user="user"
+                                    :questions="questions"
+                                    >
+                            </issues>*@
 
                         @* Skipped Questions Section *@
                         <div v-else-if="isSkippedSection">
@@ -343,11 +347,11 @@
 
                             <div class="row" style="display:flex;">
                                 <textarea type="text" id="search-question-textbox"
-                                        readonly
-                                       placeholder="Search Question"
-                                       class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
-                                       role="textbox" tabindex="-1" aria-haspopup="true"
-                                       v-on:focus="onFocusSearchQuestionKeyword"></textarea>
+                                          readonly
+                                          placeholder="Search Question"
+                                          class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
+                                          role="textbox" tabindex="-1" aria-haspopup="true"
+                                          v-on:focus="onFocusSearchQuestionKeyword"></textarea>
                                 <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
                             </div>
 
@@ -404,7 +408,7 @@
 
                     </div>
                 </div>
-               
+
             </div>
 
         </div>
