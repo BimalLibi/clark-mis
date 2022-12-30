@@ -35,5 +35,6 @@ namespace ManufacturingInformationSystem.Entities.Model
             get;
             set;
         }
+
     }
 }
