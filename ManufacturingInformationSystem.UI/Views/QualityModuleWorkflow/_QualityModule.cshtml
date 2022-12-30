@@ -272,11 +272,11 @@
                         </div>
 
                         @*<issues v-if="isIssuesSection"
-                                    :isuserloggedin="isuserloggedin"
-                                    :user="user"
-                                    :questions="questions"
-                                    >
-                            </issues>*@
+                :isuserloggedin="isuserloggedin"
+                :user="user"
+                :questions="questions"
+                >
+        </issues>*@
 
                         @* Skipped Questions Section *@
                         <div v-else-if="isSkippedSection">
@@ -312,6 +312,27 @@
                             <div v-else class="grid-well" v-cloak>
                                 <div class="question-title-wrap">
                                     <h4 class="question-title">No Resolved Questions</h4>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div v-else-if="isCheckAtFinalSection">
+                            <div v-if="checkatfinal.length">
+                                <div class="grid-well" v-for="item in checkatfinal" v-cloak>
+                                    <app-checkat :isuserloggedin="isuserloggedin"
+                                                 :isuserqaadmin="isuserqaadmin"
+                                                 :user="user"
+                                                 :question="item"
+                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                 :adjustmentrootcauses="adjustmentrootcauses"
+                                                 v-on:onresetclick="resetquestion"></app-checkat>
+                                </div>
+                            </div>
+
+                            <div v-else class="grid-well" v-cloak>
+                                <div class="question-title-wrap">
+                                    <h4 class="question-title">No Check At Final Questions</h4>
                                 </div>
                             </div>
                         </div>
