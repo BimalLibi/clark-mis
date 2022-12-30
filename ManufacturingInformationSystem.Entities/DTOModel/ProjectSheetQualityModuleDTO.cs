@@ -44,12 +44,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public decimal? FailedValue { get; set; }
 
         public bool? HadIssue { get; set; }
-        public bool? AllowCheckInAtFinal { get; set; }
-        public DateTime? MovedToCheckInAtFinalDateTime { get; set; }
-        public bool? MovedToCheckInAtFinal { get; set; }
-        public Guid? MovedToCheckInAtFinalById { get; set; }
-
-
         public bool? IsSkipped { get; set; }
         public bool? IsFixed { get; set; }
         public DateTime? FixedDateTime { get; set; }

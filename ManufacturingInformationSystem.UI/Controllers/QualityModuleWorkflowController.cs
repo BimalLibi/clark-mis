@@ -429,68 +429,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [UserIdAuthorize(Module = "")]
         [HttpPost]
-        public JsonResult MarkCheckAtFinalQuestionAsMoved(MarkQuestionAsVerifiedRequest markQuestionAsVerifiedRequest)
-        {
-            try
-            {                
-                var validationResult = this._qualityModuleWorkflowService.CanQuestionBeMovedToCheckAtFinal(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId);
-                if (!validationResult.IsValid)
-                {
-                    return Json(new
-                    {
-                        success = false,
-                        message = validationResult.ValidationMessage,
-                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
-                    }, JsonRequestBehavior.AllowGet);
-                }
-
-                validationResult = this._qualityModuleWorkflowService.ValidateVerification(new RecordAnswerDTO
-                {
-                    Comment = markQuestionAsVerifiedRequest.Comment,
-                    EnteredValue = markQuestionAsVerifiedRequest.EnteredValue,
-                    ProjectSheetQualityModuleDetailId = markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
-                    QualityCheckResultId = markQuestionAsVerifiedRequest.QualityCheckResultId,
-                    PicklistIds = markQuestionAsVerifiedRequest.PicklistIds
-                });
-
-                if (!validationResult.IsValid)
-                {
-                    return Json(new
-                    {
-                        success = false,
-                        message = validationResult.ValidationMessage,
-                        data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
-                    }, JsonRequestBehavior.AllowGet);
-                }
-                
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkAsCheckAtFinalQuestion(
-                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
-                    markQuestionAsVerifiedRequest.Comment,
-                    markQuestionAsVerifiedRequest.EnteredValue,
-                    markQuestionAsVerifiedRequest.PicklistIds
-                    );
-                return Json(new
-                {
-                    success = true,
-                    message = "Question marked as \"MovedToCheckInAtFinal\".",
-                    data = projectSheetQualityModuleDetailDTO
-                }, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.ToString(), ex);
-                return Json(new
-                {
-                    success = false,
-                    //message = "The process cannot be continued because of error."
-                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
-                    message = ex.Message
-                }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        [UserIdAuthorize(Module = "")]
-        [HttpPost]
         public JsonResult MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {
             try
@@ -516,49 +454,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 {
                     success = true,
                     message = "Question marked as \"Not Verified\".",
-                    data = projectSheetQualityModuleDetailDTO
-                }, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.ToString(), ex);
-                return Json(new
-                {
-                    success = false,
-                    //message = "The process cannot be continued because of error."
-                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
-                    message = ex.Message
-                }, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        [UserIdAuthorize(Module = "")]
-        [HttpPost]
-        public JsonResult MarkCheckAtFinalQuestionAsNotMoved(Guid projectSheetQualityModuleDetailId)
-        {
-            try
-            {
-                //Condition for validation
-                // Check if question can be marked as verified
-                ProcessSheetQualityModuleValidationDTO validationResult = this._qualityModuleWorkflowService.CanQuestionBeMarkedAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
-
-                if (validationResult.IsValid == false)
-                {
-                    return Json(new
-                    {
-                        success = false,
-                        message = validationResult.ValidationMessage,
-                        data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
-                    }, JsonRequestBehavior.AllowGet);
-                }
-
-
-                // Mark question as not verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
-                return Json(new
-                {
-                    success = true,
-                    message = "Question marked as \"Not MovedToCheckInAtFinal\".",
                     data = projectSheetQualityModuleDetailDTO
                 }, JsonRequestBehavior.AllowGet);
             }
@@ -1140,6 +1035,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             return base64EncodedPDF;
         }
+
 
         [HttpGet]
         public JsonResult GetQuestionFilesPDF(Guid questionId)
