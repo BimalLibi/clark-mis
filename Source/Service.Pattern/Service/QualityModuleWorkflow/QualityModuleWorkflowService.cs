@@ -665,6 +665,7 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
                 projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
+
             }
 
             this._unitOfWork.Commit();
