@@ -1965,7 +1965,7 @@
                             <div class="flex-label-wrap">
                                 <label class="switch">
                                     <input type="checkbox" 
-                                        :disabled="!isverfiedcheckboxdisabled" 
+                                        :disabled="isverfiedcheckboxdisabled" 
                                         :value="isverified"
                                         :checked="isverified"
                                         v-on:change="verify">
