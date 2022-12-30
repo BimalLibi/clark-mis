@@ -96,6 +96,8 @@
     <Compile Include="Repositories\ProcessSheetSubScheduleProcessingStageStatusRepository.cs" />
     <Compile Include="Repositories\ProcessSheetCTWTSchedulesRepository.cs" />
     <Compile Include="Repositories\ProcessSheetSubSchedulesRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetQualityModuleDetailRepairCountRepository.cs" />
+    <Compile Include="Repositories\ProjectSheetQualityModuleDetailRepairHistoryRepository.cs" />
     <Compile Include="Repositories\QAIssueImagesRepository.cs" />
     <Compile Include="Repositories\QualityCheckResultRepository.cs" />
     <Compile Include="Repositories\PickListTypeRepository.cs" />
