@@ -431,7 +431,7 @@ window.app.andonlocationmap = (function ($) {
                             },
                             mounted: function () {
 
-                                this.StartTime();
+                                this.StartTime();                              
                             },
                             //data: {
                             //    //time:this.getTime(),
@@ -537,7 +537,7 @@ window.app.andonlocationmap = (function ($) {
         },
         fnShowLocationMapToPopup = function (e) {
             overlay = document.querySelector('#andOnLocationMap');
-            toggleOverlay();
+            toggleOverlay();          
             $('html, body').css('overflow', 'hidden');
         },
         fnGetLocaionMap = function () {

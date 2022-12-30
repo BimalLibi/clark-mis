@@ -669,7 +669,7 @@ namespace Service.Pattern
                             {
                                 this._sendEmailService.SendSMSFromTwilio(
                                     phoneNumber: "+1" + users.First().phoneNumber,
-                                    body: body,
+                                    body: body, 
                                     sendRealSMSInNonProductionMode: true);
                             }
                             Parallel.ForEach(users, item =>
