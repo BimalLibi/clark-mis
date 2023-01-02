@@ -43,6 +43,8 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<QuestionRangeDTO> QuestionRanges { get; set; }
         public bool HasBeenReferenced { get; set; }
 
+        public bool AllowCheckInAtFinal { get; set; }
+
         public string InspectionProcess { get; set; }
     }
 
