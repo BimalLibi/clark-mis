@@ -3855,7 +3855,7 @@ td.td-pdf-link {
     .form-radios input[type="radio"] + label {
         color: #333;
         font-family: Arial, sans-serif;
-        font-size: 14px;
+        font-size: 13px;
     }
 
         .form-radios input[type="radio"] + label span {
