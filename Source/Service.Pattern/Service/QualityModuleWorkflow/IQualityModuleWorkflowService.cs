@@ -14,6 +14,10 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleDTO StartQualityProcess(string projectNumber, Guid qualityModuleId);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeStarted(string projectNumber, Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO GetQuestion(Guid projectSheetQualityModuleDetailId);
+        ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO MarkAsCheckAtFinalQuestion(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
+        ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotCheckAtFinal(Guid projectSheetQualityModuleDetailId);
+        ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotCheckAtFinal(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO SkipQuestion(Guid projectSheetQualityModuleDetailId, string comment);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeSkipped(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId, string comment);
