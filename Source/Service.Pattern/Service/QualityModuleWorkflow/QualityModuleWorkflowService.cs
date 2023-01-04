@@ -1583,6 +1583,7 @@ namespace Service.Pattern.Service
         {
             var questionsLists = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
                 .Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.HadIssue.HasValue && (x.IsVerified == null || x.IsVerified == false)).ToList();
+                     
 
             if (questionsLists.Count == 0)
             {
@@ -1601,6 +1602,7 @@ namespace Service.Pattern.Service
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
                     Comment = x?.Comment,
+                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,                  
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
                     .Select(y => y.ImageUrl).ToList(),
