@@ -2478,6 +2478,7 @@
     <Content Include="Views\QualityModuleWorkflow\GetIssueRemainingPDFForPrint.cshtml" />
     <Content Include="Views\TruckFamilyQuestionManagement\GetQuestionFileView.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport7.cshtml" />
+    <Content Include="Views\QualityModuleWorkflow\GetCheckIssueRemainingPDFForPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />

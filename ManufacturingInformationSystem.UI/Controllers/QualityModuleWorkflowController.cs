@@ -1103,6 +1103,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View(result);
         }
 
+        public ActionResult GetCheckIssueRemainingPDFForPrint(string projectNumber, Guid qualityModuleId)
+        {
+            var result = _qualityModuleWorkflowService.GetCheckIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
+            return View(result);
+        }
+
         [HttpGet]
         // [UserIdAuthorize(Module = "")]
         public string GetIssueRemainingPDF(string projectNumber, Guid qualityModuleId)
@@ -1120,6 +1126,42 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
 
             var pdfResult = new Rotativa.ActionAsPdf("GetIssueRemainingPDFForPrint", new { projectNumber, qualityModuleId })
+            {
+                CustomSwitches =
+                    "--footer-left \" Page: [page] of [toPage]" +
+                    " | Issues Remaining: " + result.NumberOfIssueRemaing.ToString() +
+                    " | Printed Date: " + result.PrintedDate.ToShortDateString() +
+                    " | Skipped Questions: " + result.NumberOfSkippedQuestion.ToString() +
+                    " | Project Number: " + result.ProjectNumber +
+                    " | " + result.QualityModuleTypeName + "\" " +
+
+                  " --footer-line --footer-font-size \"8\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
+
+
+            };
+
+            byte[] applicationPDFData = pdfResult.BuildPdf(ControllerContext);
+            string base64EncodedPDF = System.Convert.ToBase64String(applicationPDFData);
+
+
+            return base64EncodedPDF;
+        }
+
+        public string GetCheckIssueRemainingPDF(string projectNumber, Guid qualityModuleId)
+        {
+            // c.QualityModuleId == qualityModuleId            
+            if (string.IsNullOrEmpty(projectNumber) || qualityModuleId == null || Guid.Empty.Equals(qualityModuleId))
+            {
+                return null;
+            }
+
+            var result = _qualityModuleWorkflowService.GetCheckIssueRemainingPDFForPrintModalWithProjectNumber(projectNumber, qualityModuleId);
+            if (result == null)
+            {
+                return null;
+            }
+
+            var pdfResult = new Rotativa.ActionAsPdf("GetCheckIssueRemainingPDFForPrint", new { projectNumber, qualityModuleId })
             {
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
