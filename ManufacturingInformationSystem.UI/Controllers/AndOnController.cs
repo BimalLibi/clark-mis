@@ -69,7 +69,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var latestStatus = _andOnService.GetLatestStationStatus(id);
             ViewBag.color = _commonService.GetAllAndOnColor().ToList();
             ViewBag.category = _commonService.GetAllAndOnCategories().ToList();
-            string[] text = { "All Ok", "New Lead", "Station Stopped", "Line Stopped" };
+            string[] text = { "All Okay", "Need Team Lead", "Station Stopped", "Line Stopped" };
             ViewData["colorText"] = text;
             return View("AndOnIssueLevelChangeView", latestStatus);
             //return View("AndOnIssueLevelChangeView");
