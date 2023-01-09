@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Repository.Pattern.Repositories
 {
-    public interface IProjectSheetQualityModuleDetailRepairCountRepository :   IRepositoryAsync<ProjectSheetQualityModuleDetailRepairCount>
+    public interface IProjectSheetQualityModuleDetailRepairCountRepository : IRepositoryAsync<ProjectSheetQualityModuleDetailRepairCount>
     {
     }
 }

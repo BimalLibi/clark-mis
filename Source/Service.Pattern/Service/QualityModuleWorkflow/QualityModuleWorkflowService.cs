@@ -246,7 +246,9 @@ namespace Service.Pattern.Service
                     QualityModuleId = projectSheetQualityModule.QualityModuleId,
                     QualityModuleName = projectSheetQualityModule.QualityModule.Caption,
                     FinalApprovalDoneBy = projectSheetQualityModule.FinalApprovalDoneByUser != null ? projectSheetQualityModule.FinalApprovalDoneByUser.UserName : "",
-                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime
+                    FinalApprovalDoneDateTime = projectSheetQualityModule.FinalApprovalDoneDateTime,
+
+
                 };
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
 
@@ -279,8 +281,6 @@ namespace Service.Pattern.Service
                         Question = x.TruckFamilyQualityModuleQuestion.Question,
 
                     }).ToList();
-
-
 
                 return projectSheetQualityModuleDetails;
             }
@@ -492,25 +492,6 @@ namespace Service.Pattern.Service
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
-        }
-
-        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId)
-        {
-            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-
-            if (!projectSheetQualityModuleDetail.AllowCheckInAtFinal)
-            {
-                return new ProcessSheetQualityModuleValidationDTO()
-                {
-                    IsValid = false,
-                    ValidationMessage = "Question cannot be moved to check at final because its not marked as check at final."
-                };
-            }
-
-            return new ProcessSheetQualityModuleValidationDTO()
-            {
-                IsValid = true
-            };
         }
 
         public ProjectSheetQualityModuleQuestionDTO MarkAsCheckAtFinalQuestion(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds)
@@ -849,6 +830,25 @@ namespace Service.Pattern.Service
             };
         }
 
+        public ProcessSheetQualityModuleValidationDTO CanQuestionBeMovedToCheckAtFinal(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
+
+            if (!projectSheetQualityModuleDetail.AllowCheckInAtFinal)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be moved to check at final because its not marked as check at final."
+                };
+            }
+
+            return new ProcessSheetQualityModuleValidationDTO()
+            {
+                IsValid = true
+            };
+        }
+
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds)
         {
             var qualityCheckResults = this._qualityCheckResultRepository.TableAsNoTracking.ToList();
@@ -963,16 +963,16 @@ namespace Service.Pattern.Service
 
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId)
         {
-            
+
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleDetailId).First();
-            
+
 
             projectSheetQualityModuleDetail.IsVerified = false;
             projectSheetQualityModuleDetail.VerifiedDateTime = null;
             projectSheetQualityModuleDetail.InputValue = null;
             // projectSheetQualityModuleDetail.VerifiedById = this._authenticationHelper.LoggedInUserID;
             //projectSheetQualityModuleDetail.QualityCheckResultId = qualityCheckResults.Where(c => c.Name == QualityCheckResultConstants.PASSED).First().Id;
-            
+
             //projectSheetQualityModuleDetail.IsFixed = false;
             //projectSheetQualityModuleDetail.FixedDateTime = null;
 
@@ -1071,7 +1071,6 @@ namespace Service.Pattern.Service
         public ProjectSheetQualityModuleQuestionDTO RecordAnswer(RecordAnswerDTO recordAnswerDTO)
         {
             var qualityCheckResults = this._qualityCheckResultRepository.TableAsNoTracking.ToList();
-
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable().Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).First();
             var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.TableAsNoTracking.Where(x => x.Id == projectSheetQualityModuleDetail.TruckFamilyQualityModuleQuestionId).First();
             projectSheetQualityModuleDetail.Comment = recordAnswerDTO.Comment;
@@ -1583,7 +1582,7 @@ namespace Service.Pattern.Service
         {
             var questionsLists = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
                 .Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.HadIssue.HasValue && (x.IsVerified == null || x.IsVerified == false)).ToList();
-                     
+
 
             if (questionsLists.Count == 0)
             {
@@ -1602,7 +1601,7 @@ namespace Service.Pattern.Service
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
                     Comment = x?.Comment,
-                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,                  
+                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
                     .Select(y => y.ImageUrl).ToList(),

@@ -501,6 +501,7 @@ namespace Service.Pattern.Service
                     tfQuestion.CategoryId = entity.CategoryId;
                     tfQuestion.AllowCheckInAtFinal = entity.AllowCheckInAtFinal;
                     tfQuestion.SeverityId = entity.SeverityId;
+                    tfQuestion.AllowCheckInAtFinal = entity.AllowCheckInAtFinal;
                     if (entity.PicklistTypeId != new Guid("00000000-0000-0000-0000-000000000000"))
                     {
                         tfQuestion.PicklistTypeId = entity.PicklistTypeId;

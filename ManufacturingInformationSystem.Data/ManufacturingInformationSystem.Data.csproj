@@ -358,13 +358,13 @@
     <Compile Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.Designer.cs">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202212300740323_ProjectSheetQualityModuleDetailRepairCount_tableAdded.cs" />
-    <Compile Include="Migrations\202212300740323_ProjectSheetQualityModuleDetailRepairCount_tableAdded.Designer.cs">
-      <DependentUpon>202212300740323_ProjectSheetQualityModuleDetailRepairCount_tableAdded.cs</DependentUpon>
+    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs" />
+    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.Designer.cs">
+      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202212300741486_ProjectSheetQualityModuleDetailRepairHistory_tableAdded.cs" />
-    <Compile Include="Migrations\202212300741486_ProjectSheetQualityModuleDetailRepairHistory_tableAdded.Designer.cs">
-      <DependentUpon>202212300741486_ProjectSheetQualityModuleDetailRepairHistory_tableAdded.cs</DependentUpon>
+    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs" />
+    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.Designer.cs">
+      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -615,11 +615,11 @@
     <EmbeddedResource Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.resx">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202212300740323_ProjectSheetQualityModuleDetailRepairCount_tableAdded.resx">
-      <DependentUpon>202212300740323_ProjectSheetQualityModuleDetailRepairCount_tableAdded.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.resx">
+      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202212300741486_ProjectSheetQualityModuleDetailRepairHistory_tableAdded.resx">
-      <DependentUpon>202212300741486_ProjectSheetQualityModuleDetailRepairHistory_tableAdded.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.resx">
+      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

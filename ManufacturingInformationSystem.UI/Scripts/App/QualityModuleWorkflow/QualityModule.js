@@ -2370,7 +2370,6 @@
                                 swalAlert(message);
                             });
 
-                    }
                 },
                 startimageupload: function (event) {
                     //this.showImage = !this.showImage;
