@@ -1723,56 +1723,7 @@
 
                     }
                 },
-
-                triggerScan: function (event) {
-                    if (this.issuescount.length > 0) {
-
-                        var entity = {
-                            stationId: '',
-                            projectSheetId: '',
-                            userId: ''
-                        };
-                        var url = '/TriggerScanController/TriggerScan';
-
-                        if (event.target.checked) {
-                            if (event.target.checked) {
-                                this.validateAnswer();
-                                if (this.iscommentrequired && !entity.Comment) {
-                                    this.isverified = false;
-                                    swalAlert('Comment is required');
-                                } else if (this.ispicklistrequired && !entity.PicklistIds.length) {
-                                    this.isverified = false;
-                                    swalAlert('Select at least one Picklist');
-                                } else {
-                                    postRequest(url, JSON.stringify(entity))
-                                        .then(function (res) {
-                                            if (res.success) {
-                                                //showSuccessToast(res.message, 'success');
-                                                swal({
-                                                    type: 'success',
-                                                    text: res.message,
-                                                    timer: 3000,
-                                                    showConfirmButton: false
-                                                });
-                                                fnUpdateVueProps(res);
-                                            } else {
-                                                this.isverified = false;
-                                                swalAlert(res.message);
-                                                fnUpdateVueProps(res);
-                                            }
-                                        })
-                                        .fail(function (err) {
-                                            var message = 'Error Marking the Issue as Verified';
-                                            this.isverified = false;
-                                            swalAlert(message);
-                                        });
-                                }
-
-                            }
-
-                        }
-                    }
-                },
+               
                 verify: function (event) {
 
                     var entity = {
