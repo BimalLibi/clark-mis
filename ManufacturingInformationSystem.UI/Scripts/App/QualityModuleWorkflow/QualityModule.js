@@ -1411,9 +1411,10 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
-                                <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
+                            <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
-                                    <input type="checkbox"                                         
+                                    <input type="checkbox"   
+                                        :disabled="ischeckinatfinaldisabled"
                                         :value="true"
                                         :checked="question.MovedToCheckInAtFinal"
                                         v-on:change="checkFinal">
@@ -1561,6 +1562,17 @@
 
                     var isValid = vm.unresolvedissuescount > 0;
                     return isValid;
+                },
+                ischeckinatfinaldisabled: function () {
+                    var allowCheckInAtFinalModule = false;
+                    if (this.user) {
+                        allowCheckInAtFinalModule = this.user.modules.includes('AllowCheckInAtFinal');
+                    }
+
+                    var result = (!this.isuserloggedin
+                        || !allowCheckInAtFinalModule
+                    );
+                    return result;
                 }
             },
             methods: {
@@ -2027,6 +2039,7 @@
                                 <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
                                     <input type="checkbox"  
+                                        :disabled="ischeckinatfinaldisabled"
                                         :isvaliduserloggedin="isvaliduserloggedin"
                                         :value="true"
                                         :checked="question.MovedToCheckInAtFinal"
@@ -2176,6 +2189,17 @@
 
                     var isValid = vm.unresolvedissuescount > 0;
                     return isValid;
+                },
+                ischeckinatfinaldisabled: function () {
+                    var allowCheckInAtFinalModule = false;
+                    if (this.user) {
+                        allowCheckInAtFinalModule = this.user.modules.includes('AllowCheckInAtFinal');
+                    }
+
+                    var result = (!this.isuserloggedin
+                        || !allowCheckInAtFinalModule
+                    );
+                    return result;
                 }
             },
             methods: {
