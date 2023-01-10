@@ -1227,6 +1227,7 @@
     <Content Include="Content\img\project-sheet-detail-images\location-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list.png" />
+    <Content Include="Content\img\project-sheet-detail-images\quality-started.png" />
     <Content Include="Content\img\project-sheet-detail-images\quality1-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\quality2-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\search-icon.png" />
