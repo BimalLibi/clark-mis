@@ -1223,7 +1223,8 @@
             computed: {
 
                 isPrintIssuesValidTest: function () {
-                    var isValid = vm.unresolvedissuescount > 0;
+                    console.log('isPrintIssuesValidTest', vm.checkatfinalcount, vm.unresolvedissuescount)
+                    var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
                     return isValid;
                 }
             },
@@ -1271,7 +1272,8 @@
             computed: {
 
                 isPrintCheckIssuesValidTest: function () {
-                    var isValid = vm.checkatfinalcount > 0;
+                    console.log('isPrintCheckIssuesValidTest', vm.checkatfinalcount, vm.unresolvedissuescount)
+                    var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
                     return isValid;
                 }
             }, 
