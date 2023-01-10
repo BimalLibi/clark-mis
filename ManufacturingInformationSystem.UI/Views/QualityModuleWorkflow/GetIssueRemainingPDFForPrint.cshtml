@@ -132,7 +132,7 @@
                     </tr>
                     
                 }
-                @foreach (var item in Model.QualityIssueRemaningList.Where(x => x.MovedToCheckInAtFinal))
+                @foreach (var item in Model.QualityIssueRemaningList.Where(x => !x.MovedToCheckInAtFinal))
                 {
 
                     <tr>
@@ -182,7 +182,7 @@
                         </td>
                     </tr>
                 }
-                @if (Model.QualityIssueRemaningList.Any(x => !x.MovedToCheckInAtFinal))
+                @if (Model.QualityIssueRemaningList.Any(x => x.MovedToCheckInAtFinal))
                 {
                     <tr>
                         <td colspan="2">
