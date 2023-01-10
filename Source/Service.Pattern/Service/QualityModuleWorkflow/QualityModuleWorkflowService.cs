@@ -649,6 +649,8 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
             if (projectSheetQualityModuleDetailRepairCount == null)
             {
+                projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
+                projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
                 projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
                 projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
                 projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
