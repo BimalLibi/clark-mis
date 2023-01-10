@@ -900,7 +900,7 @@ namespace Service.Pattern.Service
                 }
                 ok.Output = true;
                 ok.SequenceNumber = truckFamilyQuestionManagement.SequenceNumber;
-                ok.Message = "Question status changed for validation type successfully.";
+                ok.Message = "Question check at final changed successfully.";
                 return ok;
             }
             catch (DbUpdateException ex)
@@ -1236,7 +1236,8 @@ namespace Service.Pattern.Service
                         ProjectSheetQualityModuleId = projectSheetQualityModuleId,
                         SequenceNumber = truckFamilyQualityModuleQuestion.SequenceNumber,
                         TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
-                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null
+                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null,
+                        AllowCheckInAtFinal = truckFamilyQualityModuleQuestion.AllowCheckInAtFinal
                     };
                     this._projectSheetQualityModuleDetailRepository.Insert(model);
                 }
@@ -1275,69 +1276,23 @@ namespace Service.Pattern.Service
                         x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)
                     ).FirstOrDefault();
 
-                if (projectSheetQualityModuleDetail == null && truckFamilyQualityModuleQuestion.AllowCheckInAtFinal)
+                if (projectSheetQualityModuleDetail != null && (projectSheetQualityModuleDetail.AllowCheckInAtFinal != truckFamilyQualityModuleQuestion.AllowCheckInAtFinal))
                 {
-                    // Status Changed From Inactive to Active 
-                    // Need to add a Record in ProjectSheetQualityModuleDetail
-                    bool requiresRange = false;
-                    Guid truckFamilyQualityModuleQuestionRangeId = Guid.Empty;
+                    projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                    projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+                    projectSheetQualityModuleDetail.AllowCheckInAtFinal = truckFamilyQualityModuleQuestion.AllowCheckInAtFinal;
 
-                    var truckModelId = this._projectSheetRepository.TableAsNoTracking.Where(x => x.Id.Equals(projectSheetId)).FirstOrDefault().TruckModelId;
-
-                    var ranges = this._truckFamilyQualityModuleQuestionRangeRepository
-                        .TableAsNoTracking
-                        .Where(x => x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) && x.IsActive).ToList();
-
-                    // Checks if RangeId is required
-                    if (truckFamilyQualityModuleQuestion.QuestionType.Name.Contains("Range"))
+                    if (!truckFamilyQualityModuleQuestion.AllowCheckInAtFinal)
                     {
-                        requiresRange = true;
-                        if (truckFamilyQualityModuleQuestion.IsRangePerModel.Value)
+                        if(projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value) 
                         {
-                            truckFamilyQualityModuleQuestionRangeId = ranges.Where(x =>
-                                x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) &&
-                                x.TruckModelId.Equals(truckModelId)).First().Id;
-                        }
-                        else
-                        {
-                            truckFamilyQualityModuleQuestionRangeId = ranges.First().Id;
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinal = null;
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinalById = null;
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinalDateTime = null;
                         }
                     }
 
-                    var projectSheetQualityModuleId = this._projectSheetQualityModuleRepository.TableAsNoTracking
-                        .Where(x =>
-                            x.ProjectSheetId.Equals(projectSheetId) &&
-                            x.QualityModuleId.Equals(truckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionSet.QualityModuleId)
-                        ).FirstOrDefault().Id;
-
-                    ProjectSheetQualityModuleDetail model = new ProjectSheetQualityModuleDetail()
-                    {
-                        CreatedBy = this._authenticationHelper.LoggedInUserID,
-                        CreatedDate = DateTime.Now,
-                        Id = Guid.NewGuid(),
-                        ProjectSheetQualityModuleId = projectSheetQualityModuleId,
-                        SequenceNumber = truckFamilyQualityModuleQuestion.SequenceNumber,
-                        TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
-                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null
-                    };
-                    this._projectSheetQualityModuleDetailRepository.Insert(model);
-                }
-                else if (projectSheetQualityModuleDetail != null && !truckFamilyQualityModuleQuestion.AllowCheckInAtFinal)
-                {
-                    // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
-                    if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
-                    {
-                        this.DeleteProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
-                    }
-
-                    if (this.AnyQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))
-                    {
-                        this.DeleteQAIssueImagesByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id);
-                    }
-
-                    // Status Changed From Inactive to Active 
-                    // Remove the ProjectSheetQualityModuleDetail Record 
-                    this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
+                    this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
                 }
             }
         }

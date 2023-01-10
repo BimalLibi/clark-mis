@@ -14,7 +14,7 @@
     {
         isRangePerModel = "checked";
     }
-    if ( Model.AllowCheckInAtFinal == true )
+    if (Model.AllowCheckInAtFinal == true)
     {
         allowCheckInAtFinal = "checked";
     }
@@ -128,17 +128,21 @@
 
             @{if (_moduleName == "QA Offline")
                 {
-                    <div class="col-xs-12 col-sm-6">                        
-                        <label for="CheckAtFinal">Check At Final</label>
-                        <input type="checkbox" id="CheckAtFinal" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal disabled />
-                        @Html.HiddenFor(model => model.AllowCheckInAtFinal)
-                    </div>
-                }
-                    <div class="col-xs-6">
-                        <button class="btn btn-success btnChangeValidationQuestionStatus mgtop20">Change Check At Final</button>
-                    </div>
-               
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="row">
+                                <div class="col-xs-6">
+                                    <label for="CheckAtFinal">Check At Final</label>
+                                    <input type="checkbox" id="CheckAtFinal" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal disabled />
+                                    @Html.HiddenFor(model => model.AllowCheckInAtFinal)
+                                </div>
 
+                                <div class="col-xs-6">
+                                    <button class="btn btn-success btnChangeValidationQuestionStatus mgtop20">Change Check At Final</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
 
             </div>
 

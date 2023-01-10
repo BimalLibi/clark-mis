@@ -1612,59 +1612,8 @@ namespace Service.Pattern.Service
                     Questions = x.TruckFamilyQualityModuleQuestion.Question,
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
-                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,
+                    MovedToCheckInAtFinal = x.MovedToCheckInAtFinal.HasValue ? x.MovedToCheckInAtFinal.Value : false,
                     Comment = x?.Comment,                    
-                    IssueImages = _qaIssueImagesRepository.GetAllQueryable()
-                    .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
-                    .Select(y => y.ImageUrl).ToList(),
-
-                    QuestionTypeName = x.TruckFamilyQualityModuleQuestion.QuestionType.Name,
-
-                    //QAIssueImages = x.QAIssueImages.ToList()
-                    QuestionAnswer = GetQuestionTypeAnswerDTO(x)
-
-                }).ToList();
-
-            var result = new QualityModuleWorkflowIssueRemaningPrintDTO
-            {
-                ProjectNumber = projectSheetQualityModule.ProjectSheet.ProjectNumber,
-                SerialNumber = projectSheetQualityModule.ProjectSheet.SerialNumber,
-                PrintedDate = DateTime.Now,
-                NumberOfIssueRemaing = projectSheetQualityModuleDetails.Count,
-                NumberOfSkippedQuestion = skippedQuestions,
-                QualityIssueRemaningList = projectSheetQualityModuleDetails,
-                QualityModuleTypeName = projectSheetQualityModule.QualityModule.Caption,
-            };
-
-            return result;
-
-        }
-
-
-        public QualityModuleWorkflowIssueRemaningPrintDTO GetCheckIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber, Guid qualityModuleId)
-        {
-            var questionsLists = _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                .Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.HadIssue.HasValue && (x.IsVerified == null || x.IsVerified == false)).ToList();
-
-
-            if (questionsLists.Count == 0)
-            {
-                return null;
-            }
-
-            var projectSheetQualityModule = questionsLists.First().ProjectSheetQualityModule;
-
-            var skippedQuestions = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModule.ProjectSheet.ProjectNumber.Equals(projectNumber) && x.ProjectSheetQualityModuleId.Equals(qualityModuleId) && x.QualityInspectorId.Equals(null))?.Count() ?? 0;
-
-            var projectSheetQualityModuleDetails = questionsLists.ToList()
-                .Select(x => new QualityIssueRemaningDTO
-                {
-                    QualityModuleDetailId = x.Id,
-                    Questions = x.TruckFamilyQualityModuleQuestion.Question,
-                    RepairedBy = x.QualityRepairPerson?.FirstName,
-                    QAInspector = x.QualityInspector?.FirstName,
-                    Comment = x?.Comment,
-                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
                     .Select(y => y.ImageUrl).ToList(),

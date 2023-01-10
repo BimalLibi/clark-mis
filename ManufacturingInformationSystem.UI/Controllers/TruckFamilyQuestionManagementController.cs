@@ -332,6 +332,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.Mode = "EditMode";
             ViewBag.QuestionId = questionId;
             ViewBag.QuestionSetId = questionSetId;
+            ViewBag.ModuleName = familyModule[0].ModuleName;
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
@@ -666,7 +667,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     ProjectSheetIds = new List<Guid>();
                 }
                 var continueWithAnotherOperation = ProjectSheetIds.Any();
-                var changeStatusResult = this._truckFamilyQuestionManagementService.ChangeQuestionStatus(Id, continueWithAnotherOperation);
+                var changeStatusResult = this._truckFamilyQuestionManagementService.ChangeQuestionValidationTypeStatus(Id, continueWithAnotherOperation);
                 ValidationDTO result = new ValidationDTO();
                 result.Output = true;
                 result.Message = "";
