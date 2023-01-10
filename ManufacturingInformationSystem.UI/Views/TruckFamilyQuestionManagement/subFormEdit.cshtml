@@ -14,7 +14,7 @@
     {
         isRangePerModel = "checked";
     }
-    if (Model.AllowCheckInAtFinal == true)
+    if ( Model.AllowCheckInAtFinal == true )
     {
         allowCheckInAtFinal = "checked";
     }
@@ -126,89 +126,90 @@
                 </div>
             </div>
 
-
-            @{if (Model.AllowCheckInAtFinal)
+            @{if (_moduleName == "QA Offline")
                 {
-                    <div class="col-xs-12 col-sm-6">
-                        <b>Validation Type :</b>
+                    <div class="col-xs-12 col-sm-6">                        
                         <label for="CheckAtFinal">Check At Final</label>
-                        <input type="checkbox" id="CheckAtFinal" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal />
+                        <input type="checkbox" id="CheckAtFinal" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal disabled />
                         @Html.HiddenFor(model => model.AllowCheckInAtFinal)
                     </div>
                 }
+                    <div class="col-xs-6">
+                        <button class="btn btn-success btnChangeValidationQuestionStatus mgtop20">Change Check At Final</button>
+                    </div>
+               
 
-            }
 
-        </div>
+            </div>
 
-        <div class="row" id="pickListRow">
-            <div class="col-xs-12 col-sm-6">
-                <div class="form-group">
-                    <div class="col-md-12 abc">
-                        <label>PickList Type<span class="text-danger">*</span></label>
-                        <div class="btn-group bootstrap-select form-control">
-                            @if (Model.HasBeenReferenced)
-                            {
-                                @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType", disabled = "disabled" })
-                            }
-                            else
-                            {
-                                @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType" })
-                            }
-                            @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+            <div class="row" id="pickListRow">
+                <div class="col-xs-12 col-sm-6">
+                    <div class="form-group">
+                        <div class="col-md-12 abc">
+                            <label>PickList Type<span class="text-danger">*</span></label>
+                            <div class="btn-group bootstrap-select form-control">
+                                @if (Model.HasBeenReferenced)
+                                {
+                                    @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType", disabled = "disabled" })
+                                }
+                                else
+                                {
+                                    @Html.DropDownListFor(q => q.PicklistTypeId, _picklistType, "--Select Main Station--", new { @class = "dropdown-toggle", @id = "PicklistType" })
+                                }
+                                @Html.ValidationMessageFor(q => q.Id, "", htmlAttributes: new { @class = "text-danger" })
+                            </div>
                         </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <button class="btn btn-primary btn-submit">Save</button>
+            <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
+                Cancel
+            </button>
+        </div>
+    </form>
+    <form id="ManageRangeForm" data-parsley-validate="" novalidate="" class="form-horizontal">
+        @if (Model.IsRangePerModel.HasValue)
+        {
+            @*<input type="hidden" name="Id" value="@_questionId" />*@
+            <div class="well">
+                <div class="row" id="rangePerModelRow">
+                    <div id="RangeCheckEdit" class="row">
+                        <label for="active">Is Range Per Model</label>
+                        <input type="checkbox" id="isRangePerModelactive" name="isRangePerModelactive" class="form-check IsActive" style="margin-left:-12px" @isRangePerModel disabled />
+                        @Html.HiddenFor(model => model.IsRangePerModel)
+                    </div>
+
+                    <div id="questionRange" class="range-per-model-hide">
+                        @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
+                        {
+                            Html.RenderPartial("perModelRangeEdit", Model);
+                        }
+                        else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
+                        {
+                            Html.RenderPartial("allModelRangeEdit", Model);
+                        }
                     </div>
                 </div>
             </div>
 
-        </div>
-
-
-        <button class="btn btn-primary btn-submit">Save</button>
-        <button type="button" class="btn btn-default btnCancelEdit btn-uniform">
-            Cancel
-        </button>
-    </div>
-</form>
-<form id="ManageRangeForm" data-parsley-validate="" novalidate="" class="form-horizontal">
-    @if (Model.IsRangePerModel.HasValue)
-    {
-        @*<input type="hidden" name="Id" value="@_questionId" />*@
-        <div class="well">
-            <div class="row" id="rangePerModelRow">
-                <div id="RangeCheckEdit" class="row">
-                    <label for="active">Is Range Per Model</label>
-                    <input type="checkbox" id="isRangePerModelactive" name="isRangePerModelactive" class="form-check IsActive" style="margin-left:-12px" @isRangePerModel disabled />
-                    @Html.HiddenFor(model => model.IsRangePerModel)
-                </div>
-
-                <div id="questionRange" class="range-per-model-hide">
-                    @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
-                    {
-                        Html.RenderPartial("perModelRangeEdit", Model);
-                    }
-                    else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
-                    {
-                        Html.RenderPartial("allModelRangeEdit", Model);
-                    }
+            <div class="well">
+                <div class="row" id="rangePerModelRow">
+                    <div id="questionRange" class="range-per-model-hide">
+                        @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
+                        {
+                            Html.RenderPartial("perModelRangeTable", Model);
+                        }
+                        else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
+                        {
+                            Html.RenderPartial("allModelRangeTable", Model);
+                        }
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="well">
-            <div class="row" id="rangePerModelRow">
-                <div id="questionRange" class="range-per-model-hide">
-                    @if (Model.IsRangePerModel.HasValue && Model.IsRangePerModel.Value)
-                    {
-                        Html.RenderPartial("perModelRangeTable", Model);
-                    }
-                    else if (Model.IsRangePerModel.HasValue && !Model.IsRangePerModel.Value)
-                    {
-                        Html.RenderPartial("allModelRangeTable", Model);
-                    }
-                </div>
-            </div>
-        </div>
-    }
-</form>
+        }
+    </form>
 

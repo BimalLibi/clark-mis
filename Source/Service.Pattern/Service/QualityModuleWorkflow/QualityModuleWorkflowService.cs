@@ -710,6 +710,15 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
 
+            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal == true)
+            {
+                return new ProcessSheetQualityModuleValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Question cannot be moved to check at final because it is already moved as check at final."
+                };
+            }
+
             if (!projectSheetQualityModuleDetail.AllowCheckInAtFinal)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
@@ -924,6 +933,8 @@ namespace Service.Pattern.Service
                     ValidationMessage = "Question cannot be marked as check at final because its not mark as check at final yet."
                 };
             }
+
+           
             // Question cannot be marked as verified if the question is already marked as not verified
             if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value == false)
             {
@@ -1601,6 +1612,7 @@ namespace Service.Pattern.Service
                     Questions = x.TruckFamilyQualityModuleQuestion.Question,
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
+                    AllowCheckInAtFinal = x.AllowCheckInAtFinal,
                     Comment = x?.Comment,                    
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))

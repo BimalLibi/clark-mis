@@ -490,7 +490,9 @@ window.app.QuestionCreate = (function ($) {
                 renderAddMode();
             });
 
-            $(document).off('click', '.btnChangeQuestionStatus');
+        $(document).off('click', '.btnChangeQuestionStatus');
+
+        $(document).off('click', '.btnChangeValidationQuestionStatus');
 
             $(document).on('click', '.btnChangeQuestionStatus', function (e) {
                 e.preventDefault();
@@ -544,6 +546,59 @@ window.app.QuestionCreate = (function ($) {
                     });
             });
 
+        $(document).on('click', '.btnChangeValidationQuestionStatus', function (e) {
+            e.preventDefault();
+            var promise$;
+            var id = $("#editQuestionId").val();
+            var questionIds = [];
+            questionIds.push({
+                QuestionId: id
+            });
+
+            var isStatusChecked = $('.form-check').attr('checked') ? true : false;
+
+            var truckFamilyName = $('.truck-family-name').text();
+            promise$ = fnGetProjectsInProductionforValidationType(questionIds, truckFamilyName);
+
+            //if (isStatusChecked) {
+            //    promise$ = fnGetProjectsInProduction(questionIds, null);
+            //} else {
+            //    var truckFamilyName = $('.truck-family-name').text();
+            //    promise$ = fnGetProjectsInProduction([], truckFamilyName);
+            //}
+
+            $.when(promise$)
+                .done(function (response) {
+                    message = response.message;
+                    if (response) {
+                        if (response.success) {
+                            if (response.data.length === 0) {
+                                var param = {
+                                    Id: id,
+                                    ProjectSheetIds: []
+                                };
+                                var message = '<p>Are you sure you want to change validation type status of this question?</p>';
+                                warningBox(message, param, 'CHANGE-QUESTION-VALIDATION-STATUS');
+                            } else {
+                                fnShowProjectsInProduction(response.data, "CHANGE-QUESTION-VALIDATION-STATUS");
+                            }
+                        } else {
+                            if (message.toLowerCase().indexOf("error") != -1) {
+                                errorBox(message);
+                            } else {
+                                $('#loadingDiv').hide();
+                                warningBox(message);
+                            }
+                        }
+                    }
+                }).fail(function (err) {
+                    var message = "Error occurred. Query cannot be processed.";
+                    errorBox(message);
+                    return false;
+                });
+        });
+
+
             $(document).off('click', '.btnSubmitProjectInProductionModal');
 
             $(document).on('click', '.btnSubmitProjectInProductionModal', function (e) {
@@ -562,6 +617,13 @@ window.app.QuestionCreate = (function ($) {
                 switch (operation) {
                     case "CHANGE-QUESTION-STATUS":
                         fnChangeQuestionStatus({
+                            Id: id,
+                            ProjectSheetIds: projectSheetIds
+                        });
+                        break;
+
+                    case "CHANGE-QUESTION-VALIDATION-STATUS":
+                        fnChangeQuestionValidationStatus({
                             Id: id,
                             ProjectSheetIds: projectSheetIds
                         });
@@ -686,6 +748,33 @@ window.app.QuestionCreate = (function ($) {
             $.ajax({
                 type: 'POST',
                 url: '/TruckFamilyQuestionManagement/ChangeStatus',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: JSON.stringify(param)
+            }).done(function (response) {
+                message = response.message;
+
+                if (response.success) {
+                    projectInProductionModal.modal('hide');
+                    successBox(message);
+                    //refreshGrid();
+                    //autoCompleteFn();
+                } else {
+                    errorBox(message);
+                }
+            }).fail(function (err) {
+                var message = "Error occurred. Query cannot be processed.";
+                //notification(message, error);
+                errorBox(message);
+                return false;
+            });
+
+        },
+
+        fnChangeQuestionValidationStatus = function (param) {
+            $.ajax({
+                type: 'POST',
+                url: '/TruckFamilyQuestionManagement/ChangeValidationTypeStatus',
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 data: JSON.stringify(param)
@@ -918,6 +1007,50 @@ window.app.QuestionCreate = (function ($) {
 
             return defer.promise();
         },
+
+        fnGetProjectsInProductionforValidationType = function (questionIds, truckFamilyName) {
+            var defer = $.Deferred();
+
+            if (questionIds.length && truckFamilyName) {
+                $.ajax({
+                    /*url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',*/
+                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductionsByTruckFamilyValidationType',
+                    type: 'POST',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({
+                        questionIds: questionIds.map(function (item) {
+                            return item.QuestionId;
+                        }),
+                        truckFamilyName: truckFamilyName
+                    })
+                }).done(function (response) {
+                    defer.resolve(response);
+                }).fail(function (err) {
+                    defer.reject(err);
+                });
+            } else if (questionIds.length) {
+                $.ajax({
+                    url: '/TruckFamilyQuestionManagement/GetProjectsInProductions',
+                    type: 'POST',
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: JSON.stringify({
+                        QuestionIds: questionIds.map(function (item) {
+                            return item.QuestionId;
+                        })
+                    })
+                }).done(function (response) {
+                    defer.resolve(response);
+                }).fail(function (err) {
+                    defer.reject(err);
+                });
+            }
+
+            return defer.promise();
+        },
+
+      
 
         fnShowProjectsInProduction = function (data, operation, questionId) {
             var projectListItem = "<label>Select Projects below currently in assembly line to apply the changes.</label>";
