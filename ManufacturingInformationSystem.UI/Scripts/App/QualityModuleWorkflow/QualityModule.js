@@ -2406,7 +2406,7 @@
                                     //showSuccessToast(res.message, 'success');
                                     swal({
                                         type: 'success',
-                                        text: "Issue has been moved to Check at Final Tab",
+                                        text: "Issue has been removed from Check at Final Tab",
                                         timer: 3000,
                                         showConfirmButton: false
                                     });
