@@ -646,29 +646,30 @@ namespace Service.Pattern.Service
             //projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
-            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
-            if (projectSheetQualityModuleDetailRepairCount == null)
-            {
-                projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
-                projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
-                projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-                projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
-                projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairCountRepository.Insert(projectSheetQualityModuleDetailRepairCount);
-            }
-            else
-            {
-                var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
-                projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-                projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
-                projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
+            //var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
+            //if (projectSheetQualityModuleDetailRepairCount == null)
+            //{
+            //    projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
+            //    projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
+            //    projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
+            //    projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
+            //    projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
+            //    projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
+            //    projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            //    _projectSheetQualityModuleDetailRepairCountRepository.Insert(projectSheetQualityModuleDetailRepairCount);
+            //}
+            //else
+            //{
+            //    var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
+            //    projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
+            //    projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
+            //    projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
+            //    projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
+            //    projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
+            //    projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            //    _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
 
-            }
+            //}
 
             this._unitOfWork.Commit();
 
