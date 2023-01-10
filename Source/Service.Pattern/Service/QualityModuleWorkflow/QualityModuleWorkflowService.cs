@@ -710,7 +710,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
 
-            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal == true)
+            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue &&  projectSheetQualityModuleDetail.MovedToCheckInAtFinal == true)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -724,7 +724,7 @@ namespace Service.Pattern.Service
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Question cannot be moved to check at final because its not marked as check at final."
+                    ValidationMessage = "Question cannot be moved to check at final because its not allowed to be marked as check at final."
                 };
             }
 
@@ -925,23 +925,12 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
 
 
-            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue == false)
+            if (!projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue || projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value == false)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Question cannot be marked as check at final because its not mark as check at final yet."
-                };
-            }
-
-           
-            // Question cannot be marked as verified if the question is already marked as not verified
-            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value == false)
-            {
-                return new ProcessSheetQualityModuleValidationDTO()
-                {
-                    IsValid = false,
-                    ValidationMessage = "Question cannot be marked as not check at final because its already marked as not check at final."
+                    ValidationMessage = "Question cannot be marked as removed from check at final because its not mark as check at final yet."
                 };
             }
 

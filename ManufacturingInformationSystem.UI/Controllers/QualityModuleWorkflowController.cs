@@ -472,7 +472,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = true,
-                    message = "Question marked as \"MovedToCheckInAtFinal\".",
+                    message = "Question marked as \"Moved To Check At Final\".",
                     data = projectSheetQualityModuleDetailDTO
                 }, JsonRequestBehavior.AllowGet);
             }
@@ -558,7 +558,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = true,
-                    message = "Question marked as \"Not MovedToCheckInAtFinal\".",
+                    message = "Question marked as \"Removed From Check At Final\".",
                     data = projectSheetQualityModuleDetailDTO
                 }, JsonRequestBehavior.AllowGet);
             }
