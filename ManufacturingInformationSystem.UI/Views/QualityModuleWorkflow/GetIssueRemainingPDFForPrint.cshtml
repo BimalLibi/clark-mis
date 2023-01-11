@@ -123,11 +123,74 @@
                         <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.SerialNumber</span>
                     </td>
                 </tr>
-                @if (Model.QualityIssueRemaningList.Any(x => !x.AllowCheckInAtFinal))
+                @if (Model.QualityIssueRemaningList.Any(x => !x.MovedToCheckInAtFinal))
                 {
-                    <p id="issueRemaining">Issue Remaining</p>
+                    <tr>
+                        <td colspan="2">
+                            <p id="issueRemaining">Issues Remaining</p>
+                        </td>
+                    </tr>
+                    
                 }
-                @foreach (var item in Model.QualityIssueRemaningList.Where(x => !x.AllowCheckInAtFinal))
+                @foreach (var item in Model.QualityIssueRemaningList.Where(x => !x.MovedToCheckInAtFinal))
+                {
+
+                    <tr>
+                        <td style="border: 2px solid black">
+                            <p style="padding: 8px;">
+                                <b> @item.Questions </b><br />
+                                @if (item.QuestionTypeName.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
+                                {
+                                    <i style="font-size: 15px;">
+                                        Old Value: @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, (@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit)
+                                    </i> <br />
+                                }
+                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL))
+                                {
+
+                                }
+                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
+                                {
+                                    <i style="font-size: 15px;">Old Value: @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_OldValue</i><br />
+                                }
+                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
+                                {
+                                    <i style="font-size: 15px;">Picklist: @item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i> <br />
+                                }
+
+
+                                @item.Comment <br />
+                                <b>Picture in MIS:</b> @item.HasIssueImage
+                            </p>
+                        </td>
+                        <td>
+                            <table class="inner-table">
+                                <tbody>
+                                    <tr>
+                                        <td style="border:2px solid black"><u><b>QA Inspector</b></u></td>
+                                        <td style="border:2px solid black">
+                                            <u><b>Repaired By:</b></u>Be sure to complete
+                                            matching section in MIS
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:2px solid black">@item.QAInspector</td>
+                                        <td style="border:2px solid black"> </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                }
+                @if (Model.QualityIssueRemaningList.Any(x => x.MovedToCheckInAtFinal))
+                {
+                    <tr>
+                        <td colspan="2">
+                            <p id="issueRemaining">Check At Final</p>
+                        </td>
+                    </tr>
+                }
+                @foreach (var item in Model.QualityIssueRemaningList.Where(x => x.MovedToCheckInAtFinal))
                 {
 
                     <tr>
@@ -180,100 +243,6 @@
             </tbody>
         </table>
     }
-
-
-    @if (Model.QualityIssueRemaningList.Count > 0 && Model.QualityIssueRemaningList.Any(x => x.AllowCheckInAtFinal))
-    {
-        <table class="borderless_table" id="checkInfinalPdf">
-            <tbody>
-                <tr style="text-align: center;">
-                    <td colspan="2"><b><u>(Sheet to remain with truck and in truck folder)</u></b></td>
-                </tr>
-                <tr>
-                    <td>
-                        <span><u><b>Project Number:</b></u></span>
-                        <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.ProjectNumber</span>
-                    </td>
-                    <td>
-                        <span><u><b>Serial Number:</b></u></span>
-                        <span style="border:2px solid black;padding: 8px;margin-left: 25px;">@Model.SerialNumber</span>
-                    </td>
-                </tr>
-                @if (Model.QualityIssueRemaningList.Any(x => x.AllowCheckInAtFinal))
-                {
-                    <p id="checkAtFinal">Check At Final</p>
-                }
-
-                @foreach (var item in Model.QualityIssueRemaningList.Where(x => x.AllowCheckInAtFinal == true))
-                {
-                    <tr>
-                        <td style="border: 2px solid black">
-                            <p style="padding: 8px;">
-                                <b> @item.Questions </b><br />
-                                @if (item.QuestionTypeName.Equals(QuestionTypeConstants.INPUT_VALUE_WITH_RANGE))
-                                {
-                                    <i style="font-size: 15px;">
-                                        Old Value: @item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_FailedValue, (@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_LowerLimit-@item.QuestionAnswer.INPUT_VALUE_WITH_RANGE_UpperLimit)
-                                    </i> <br />
-                                }
-                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL))
-                                {
-
-                                }
-                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_INPUT_BOX))
-                                {
-                                    <i style="font-size: 15px;">Old Value: @item.QuestionAnswer.PASSFAIL_WITH_INPUT_BOX_OldValue</i><br />
-                                }
-                                else if (item.QuestionTypeName.Equals(QuestionTypeConstants.PASSFAIL_WITH_PICKLIST))
-                                {
-                                    <i style="font-size: 15px;">Picklist: @item.QuestionAnswer.PASSFAIL_WITH_PICKLIST_Answer</i> <br />
-                                }
-
-
-                                @item.Comment <br />
-                                <b>Picture in MIS:</b> @item.HasIssueImage
-                            </p>
-                        </td>
-                        <td>
-                            <table class="inner-table">
-                                <tbody>
-                                    <tr>
-                                        <td style="border:2px solid black"><u><b>QA Inspector</b></u></td>
-                                        <td style="border:2px solid black">
-                                            <u><b>Repaired By:</b></u>Be sure to complete
-                                            matching section in MIS
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td style="border:2px solid black">@item.QAInspector</td>
-                                        <td style="border:2px solid black"> </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                }
-
-            </tbody>
-        </table>
-
-
-
-    }
-    @*<table class="borderless_table">
-            <tbody>
-                <tr>
-                    <td>
-                        <p>page__ of __</p>
-                        <p># of issues remaining</p>
-                    </td>
-                    <td style="text-align: right;">
-                        <p>Printed Date:</p>
-                        <p># Skipped Questions</p>
-                    </td>
-                </tr>
-            </tbody>
-        </table>*@
 </body>
 </html>
 

@@ -332,6 +332,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ViewBag.Mode = "EditMode";
             ViewBag.QuestionId = questionId;
             ViewBag.QuestionSetId = questionSetId;
+            ViewBag.ModuleName = familyModule[0].ModuleName;
             ViewBag.QuestionCategory = new SelectList(_qaQuestionCategoryService.GetAllQAQuestionCategory().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.QuestionSeverity = new SelectList(_qaQuestionSeverityService.GetAllQAQuestionSeverity().OrderBy(x => x.Name), "Id", "Name");
             ViewBag.questionType = new SelectList(_questionTypeService.GetAllQAQuestionType().OrderBy(x => x.Name), "Id", "Name");
@@ -656,6 +657,40 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+        public JsonResult ChangeValidationTypeStatus(Guid Id, List<Guid> ProjectSheetIds)
+        {
+            // Id => TruckFamilyQualityModuleQuestionId
+            try
+            {
+                if (ProjectSheetIds == null)
+                {
+                    ProjectSheetIds = new List<Guid>();
+                }
+                var continueWithAnotherOperation = ProjectSheetIds.Any();
+                var changeStatusResult = this._truckFamilyQuestionManagementService.ChangeQuestionValidationTypeStatus(Id, continueWithAnotherOperation);
+                ValidationDTO result = new ValidationDTO();
+                result.Output = true;
+                result.Message = "";
+                if (continueWithAnotherOperation)
+                {
+                    result = this._truckFamilyQuestionManagementService.ApplyCurrentQuestionSetToProjects(
+                        (new Guid[] { Id }).ToList(),
+                        ProjectSheetIds,
+                        "CHANGE_VALIDATION_STATUS",
+                        new List<TruckModelQuestionRangeDTO>(), null, 0);
+                }
+                return Json(new
+                {
+                    success = result.Output && changeStatusResult.Output,
+                    message = (changeStatusResult.Output ? changeStatusResult.Message : "") + "\n" + result.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetProjectsInProductions(List<Guid> QuestionIds)
@@ -678,6 +713,25 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpPost]
         [CustomAuthorize(Module = "QAQuestionManagement")]
         public JsonResult GetProjectsInProductionsByTruckFamily(List<Guid> questionIds, string truckFamilyName)
+        {
+            try
+            {
+                var projectSheets = this._truckFamilyQuestionManagementService.GetProjectSheetsInProductionByTruckFamily(questionIds, truckFamilyName);
+                return Json(new
+                {
+                    success = true,
+                    data = projectSheets
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpPost]
+        [CustomAuthorize(Module = "QAQuestionManagement")]
+        public JsonResult GetProjectsInProductionsByTruckFamilyValidationType(List<Guid> questionIds, string truckFamilyName)
         {
             try
             {

@@ -74,6 +74,17 @@
         cursor: pointer;
     }
 
+    button.btnPrintCheckIssue {
+        padding: 8px 20px;
+        border: none;
+        background-color: #95b75d;
+        /*background-color: #3171c4;*/
+        border-color: #95b75d;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
     .modal-override {
         background: unset;
         padding: 0 !important;
@@ -323,9 +334,14 @@
 
                         <div v-else-if="isCheckAtFinalSection">
                             <div v-if="checkatfinal.length">
+                                <print-checkatfinal-display :isuserloggedin="isuserloggedin"
+                                                      :isuserqaadmin="isuserqaadmin"
+                                                      :user="user">
+                                </print-checkatfinal-display>
                                 <div class="grid-well" v-for="item in checkatfinal" v-cloak>
                                     <app-checkat :isuserloggedin="isuserloggedin"
                                                  :isuserqaadmin="isuserqaadmin"
+                                                 :isvaliduserloggedin="isvaliduserloggedin"
                                                  :user="user"
                                                  :question="item"
                                                  :qualitymodulename="qualitymoduleinfo.qualitymodulename"
@@ -336,7 +352,7 @@
 
                             <div v-else class="grid-well" v-cloak>
                                 <div class="question-title-wrap">
-                                    <h4 class="question-title">No Check At Final Questions</h4>
+                                    <h4 class="question-title">No `Check At Final` Questions</h4>
                                 </div>
                             </div>
                         </div>

@@ -1227,6 +1227,7 @@
     <Content Include="Content\img\project-sheet-detail-images\location-bg.jpg" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\pick-list.png" />
+    <Content Include="Content\img\project-sheet-detail-images\quality-started.png" />
     <Content Include="Content\img\project-sheet-detail-images\quality1-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\quality2-hover.png" />
     <Content Include="Content\img\project-sheet-detail-images\search-icon.png" />
@@ -1526,6 +1527,7 @@
     <Content Include="Scripts\jquery.lazyload.js" />
     <Content Include="Scripts\jquery.lazyload.min.js" />
     <Content Include="Scripts\jquery.mousewheel-3.0.6.pack.js" />
+    <Content Include="Scripts\jquery.paginate.js" />
     <Content Include="Scripts\jquery.signalR-2.2.1.js" />
     <Content Include="Scripts\jquery.signalR-2.2.1.min.js" />
     <Content Include="Scripts\jquery.simplePagination.js" />

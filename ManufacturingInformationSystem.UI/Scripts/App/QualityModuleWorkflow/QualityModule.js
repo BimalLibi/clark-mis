@@ -1223,7 +1223,8 @@
             computed: {
 
                 isPrintIssuesValidTest: function () {
-                    var isValid = vm.unresolvedissuescount > 0;
+                    console.log('isPrintIssuesValidTest', vm.checkatfinalcount, vm.unresolvedissuescount)
+                    var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
                     return isValid;
                 }
             },
@@ -1233,6 +1234,55 @@
                     var qualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
 
                     $.get('/QualityModuleWorkflow/GetIssueRemainingPDF',
+                        { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
+                        .done(function (base64response) {
+
+                            if (base64response == null || base64response.length == 0) {
+                                var message = 'Request Not Valid';
+                                swalAlert(message);
+
+                            }
+                            else {
+                                const blob = base64ToBlob(base64response, 'application/pdf');
+                                const url = URL.createObjectURL(blob);
+                                window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+                            }
+
+                        })
+                        .fail(function (error) {
+                            var message = 'Error on Requesting Issues Print';
+                            swalAlert(message);
+
+                        });
+
+                },
+            }
+        });
+
+
+        Vue.component('print-checkatfinal-display', {
+            props: ['isuserloggedin', 'isuserqaadmin', 'user'],
+            template: `
+               <div v-if="isPrintCheckIssuesValidTest" class="question-title-wrap">
+                        <span>
+                            <button v-on:click="OnPrintCheckIssuePDF" type="button" class="btnPrintCheckIssue pull-left " >Print Issues </button>
+                        </span>
+                    </div>
+            `,
+            computed: {
+
+                isPrintCheckIssuesValidTest: function () {
+                    console.log('isPrintCheckIssuesValidTest', vm.checkatfinalcount, vm.unresolvedissuescount)
+                    var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
+                    return isValid;
+                }
+            }, 
+            methods: {
+                OnPrintCheckIssuePDF: function () {
+                    var projectNumber = fnGetProjectNumber();
+                    var qualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+
+                    $.get('/QualityModuleWorkflow/GetCheckIssueRemainingPDF',
                         { projectNumber: projectNumber, qualityModuleId: qualityModuleId })
                         .done(function (base64response) {
 
@@ -1363,9 +1413,10 @@
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
                             </div>
-                                <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
+                            <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
-                                    <input type="checkbox"                                         
+                                    <input type="checkbox"   
+                                        :disabled="ischeckinatfinaldisabled"
                                         :value="true"
                                         :checked="question.MovedToCheckInAtFinal"
                                         v-on:change="checkFinal">
@@ -1513,6 +1564,17 @@
 
                     var isValid = vm.unresolvedissuescount > 0;
                     return isValid;
+                },
+                ischeckinatfinaldisabled: function () {
+                    var allowCheckInAtFinalModule = false;
+                    if (this.user) {
+                        allowCheckInAtFinalModule = this.user.modules.includes('AllowCheckInAtFinal');
+                    }
+
+                    var result = (!this.isuserloggedin
+                        || !allowCheckInAtFinalModule
+                    );
+                    return result;
                 }
             },
             methods: {
@@ -1675,6 +1737,7 @@
 
                     }
                 },
+               
                 verify: function (event) {
 
                     var entity = {
@@ -1869,7 +1932,7 @@
         });
 
         Vue.component('app-checkat', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
+            props: ['isuserloggedin', 'isuserqaadmin', 'isvaliduserloggedin', 'qualitymodulename', 'question', 'user', 'adjustmentrootcauses'],
             template: `
 <!--
 <transition name="issueitem">
@@ -1943,7 +2006,8 @@
                             <div class="flex-label-wrap">
                                 <label class="switch" >
                                     <input type="checkbox"  
-                                        :disabled="ischeckindisabled"
+                                        :disabled="ischeckindisabled"  
+                                        :isvaliduserloggedin="isvaliduserloggedin"
                                         :value="ischeckedinrepair"
                                         :checked="ischeckedinrepair"
                                         v-on:change="checkinrepair">
@@ -1954,6 +2018,7 @@
                                 <label class="switch" >
                                     <input type="checkbox" 
                                         :disabled="isreparicheckboxdisabled"
+                                        :isvaliduserloggedin="isvaliduserloggedin"
                                         :value="isrepaired"
                                         :checked="isrepaired"
                                         v-on:change="repair">
@@ -1966,6 +2031,7 @@
                                 <label class="switch">
                                     <input type="checkbox" 
                                         :disabled="isverfiedcheckboxdisabled" 
+                                        :isvaliduserloggedin="isvaliduserloggedin"
                                         :value="isverified"
                                         :checked="isverified"
                                         v-on:change="verify">
@@ -1974,7 +2040,9 @@
                             </div>
                                 <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
-                                    <input type="checkbox"                                         
+                                    <input type="checkbox"  
+                                        :disabled="ischeckinatfinaldisabled"
+                                        :isvaliduserloggedin="isvaliduserloggedin"
                                         :value="true"
                                         :checked="question.MovedToCheckInAtFinal"
                                         v-on:change="movetoissueremaining">
@@ -2123,6 +2191,17 @@
 
                     var isValid = vm.unresolvedissuescount > 0;
                     return isValid;
+                },
+                ischeckinatfinaldisabled: function () {
+                    var allowCheckInAtFinalModule = false;
+                    if (this.user) {
+                        allowCheckInAtFinalModule = this.user.modules.includes('AllowCheckInAtFinal');
+                    }
+
+                    var result = (!this.isuserloggedin
+                        || !allowCheckInAtFinalModule
+                    );
+                    return result;
                 }
             },
             methods: {
@@ -2353,7 +2432,7 @@
                                     //showSuccessToast(res.message, 'success');
                                     swal({
                                         type: 'success',
-                                        text: "Issue has been moved to Check at Final Tab",
+                                        text: "Issue has been removed from Check at Final Tab",
                                         timer: 3000,
                                         showConfirmButton: false
                                     });
@@ -2370,6 +2449,7 @@
                                 swalAlert(message);
                             });
 
+                    }
                 },
                 startimageupload: function (event) {
                     //this.showImage = !this.showImage;
@@ -2476,6 +2556,7 @@
                 console.log("isrepaired", !this.isrepaired);
                 console.log("isverified", this.isverified);
                 console.log("user", this.user);
+                console.log("isvaliduserloggedin", this.isvaliduserloggedin);
             }
         });
 
@@ -3530,6 +3611,17 @@
                         return false;
                     }
                 },
+                isvaliduserloggedin: function () {
+                    if (this.user) {
+                        console.log("QualityInspection1", this.user.modules.includes('QualityInspection1'))
+                        console.log("QARepair", this.user.modules.includes('QARepair'))
+                        return this.user.modules.includes('QualityInspection1') || this.user.modules.includes('QARepair')
+                    }
+                    else {
+                        return false;
+                    }
+                },
+
                 questionscount: function () {
                     return this.questions.length || 0;
                 },

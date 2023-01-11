@@ -18,7 +18,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         //public List<QAIssueImages> QAIssueImages { get; set; }
         public string HasIssueImage { get { return this.IssueImages.Any() ? "Yes" : "No"; } }
 
-        public bool AllowCheckInAtFinal { get; set; }
+        public bool MovedToCheckInAtFinal { get; set; }
         public string QuestionTypeName { get; set; }
         public QualityIssueRemaningQuestionTypeAnswerDTO QuestionAnswer { get; set; }
     }

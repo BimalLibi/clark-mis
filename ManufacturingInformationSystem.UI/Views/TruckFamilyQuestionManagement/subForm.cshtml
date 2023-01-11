@@ -126,8 +126,7 @@
             </div>
             @{if (_moduleName == "QA Offline")
                 {
-                    <div class="col-xs-12 col-sm-6">
-                        <b>Validation Type :</b>
+                    <div class="col-xs-12 col-sm-6">                        
                         <label for="CheckAtFinal">Check At Final</label>
                         <input type="checkbox" id="CheckAtFinal" class="form-check CheckAtFinal" style="margin-left:-12px" @allowCheckInAtFinal />
                         @Html.HiddenFor(model => model.AllowCheckInAtFinal)

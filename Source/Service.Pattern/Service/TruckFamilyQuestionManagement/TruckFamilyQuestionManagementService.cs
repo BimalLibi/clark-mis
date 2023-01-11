@@ -739,8 +739,7 @@ namespace Service.Pattern.Service
                     model.PicklistTypeId = (entity.PicklistTypeId == Guid.Empty || entity.PicklistTypeId == null) ? model.PicklistTypeId : entity.PicklistTypeId;
                     model.CategoryId = entity.CategoryId == Guid.Empty ? model.CategoryId : entity.CategoryId;
                     model.SeverityId = entity.SeverityId == Guid.Empty ? model.SeverityId : entity.SeverityId; ;
-                    model.InspectionProcess = entity.InspectionProcess;
-                    model.AllowCheckInAtFinal = entity.AllowCheckInAtFinal;
+                    model.InspectionProcess = entity.InspectionProcess;                   
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();
@@ -884,6 +883,44 @@ namespace Service.Pattern.Service
 
         }
 
+        public ValidationDTO ChangeQuestionValidationTypeStatus(Guid truckFamilyQualityModuleQuestionId, bool continueWithAnotherOperation = false)
+        {
+            var ok = new ValidationDTO();
+            try
+            {
+                var truckFamilyQuestionManagement = this._truckFamilyQuestionManagementRepository.GetAllQueryable().Where(c => c.Id == truckFamilyQualityModuleQuestionId).First();
+                //truckFamilyQuestionManagement.IsActive = !truckFamilyQuestionManagement.IsActive;
+                truckFamilyQuestionManagement.AllowCheckInAtFinal = !truckFamilyQuestionManagement.AllowCheckInAtFinal;
+                truckFamilyQuestionManagement.ModifiedDate = DateTime.Now;
+                truckFamilyQuestionManagement.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+
+                this._truckFamilyQuestionManagementRepository.Update(truckFamilyQuestionManagement);
+                if (!continueWithAnotherOperation)
+                {
+                    this._unitOfWork.Commit();
+                }
+                ok.Output = true;
+                ok.SequenceNumber = truckFamilyQuestionManagement.SequenceNumber;
+                ok.Message = "Question check at final changed successfully.";
+                return ok;
+            }
+            catch (DbUpdateException ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = "Cannot modify this question because of error.";
+                return ok;
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message, ex);
+                ok.Output = false;
+                ok.Message = ex.Message;
+                return ok;
+            }
+
+        }
+
         public ValidationDTO ApplyCurrentQuestionSetToProjects(
             List<Guid> truckFamilyQualityModuleQuestionIds,
             List<Guid> projectIds,
@@ -900,6 +937,10 @@ namespace Service.Pattern.Service
                 // Delete or Reorder the Items in ProjectSheetQualityModuleDetail
                 switch (operation)
                 {
+                    case "CHANGE_VALIDATION_STATUS":
+                        this.UpdateQuestionvalidationTypeStatus(truckFamilyQualityModuleQuestionIds, projectIds);
+                        break;
+
                     case "CHANGE_STATUS":
                         this.UpdateQuestionStatus(truckFamilyQualityModuleQuestionIds, projectIds);
 
@@ -1196,7 +1237,8 @@ namespace Service.Pattern.Service
                         ProjectSheetQualityModuleId = projectSheetQualityModuleId,
                         SequenceNumber = truckFamilyQualityModuleQuestion.SequenceNumber,
                         TruckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionId,
-                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null
+                        TruckFamilyQualityModuleQuestionRangeId = requiresRange ? truckFamilyQualityModuleQuestionRangeId : (Guid?)null,
+                        AllowCheckInAtFinal = truckFamilyQualityModuleQuestion.AllowCheckInAtFinal
                     };
                     this._projectSheetQualityModuleDetailRepository.Insert(model);
                 }
@@ -1216,6 +1258,42 @@ namespace Service.Pattern.Service
                     // Status Changed From Inactive to Active 
                     // Remove the ProjectSheetQualityModuleDetail Record 
                     this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
+                }
+            }
+        }
+
+        private void UpdateQuestionvalidationTypeStatus(List<Guid> truckFamilyQualityModuleQuestionIds, List<Guid> projectIds)
+        {
+            // In case of CHANGE_STATUS, only one object is passed so the list contains only one item
+            // Status of one TruckFamilyQualityModuleQuesion is updated at a time
+            var truckFamilyQualityModuleQuestionId = truckFamilyQualityModuleQuestionIds[0];
+            var truckFamilyQualityModuleQuestion = this._truckFamilyQuestionManagementRepository.Find(truckFamilyQualityModuleQuestionId);
+
+            foreach (var projectSheetId in projectIds)
+            {
+                var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.GetAllQueryable()
+                    .Where(x =>
+                        x.TruckFamilyQualityModuleQuestionId.Equals(truckFamilyQualityModuleQuestionId) &&
+                        x.ProjectSheetQualityModule.ProjectSheetId.Equals(projectSheetId)
+                    ).FirstOrDefault();
+
+                if (projectSheetQualityModuleDetail != null && (projectSheetQualityModuleDetail.AllowCheckInAtFinal != truckFamilyQualityModuleQuestion.AllowCheckInAtFinal))
+                {
+                    projectSheetQualityModuleDetail.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                    projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
+                    projectSheetQualityModuleDetail.AllowCheckInAtFinal = truckFamilyQualityModuleQuestion.AllowCheckInAtFinal;
+
+                    if (!truckFamilyQualityModuleQuestion.AllowCheckInAtFinal)
+                    {
+                        if(projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value) 
+                        {
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinal = null;
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinalById = null;
+                            projectSheetQualityModuleDetail.MovedToCheckInAtFinalDateTime = null;
+                        }
+                    }
+
+                    this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
                 }
             }
         }
@@ -1277,7 +1355,7 @@ namespace Service.Pattern.Service
             return projectSheets;
         }
 
-       
+
 
         public List<ProjectsInProductionDTO> GetProjectSheetsInProductionByTruckFamily(List<Guid> truckFamilyQualityModuleQuestionIds, string truckFamilyName)
         {
@@ -1299,7 +1377,7 @@ namespace Service.Pattern.Service
             //    }).Distinct().OrderBy(q => q.ProjectNumber).ToList();
 
             var result = this._projectSheetQualityModuleRepository.GetAllQueryable()
-               .Where(x => x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName) 
+               .Where(x => x.ProjectSheet.TruckModel.TruckFamilyName.Equals(truckFamilyName)
                    && x.QualityModuleId.Equals(truckFamilyQuestionSet.QualityModuleId))
                .GroupBy(x => x.ProjectSheetId).ToList()
                .Where(x => x.All(y => y.FinalApprovalDoneDateTime == null)).SelectMany(x => x.ToList())
@@ -1309,7 +1387,7 @@ namespace Service.Pattern.Service
                    ProjectNumber = x.ProjectSheet.ProjectNumber,
                }).OrderBy(q => q.ProjectNumber).ToList();
 
-            
+
             return result;
         }
 
@@ -1363,7 +1441,7 @@ namespace Service.Pattern.Service
 
         public List<TruckFamilyQualityModuleQuestion> GetQuestionsByQualityModuleAndModelFamilyAndSeverities(string qualityModule, string modelFamily, string severities)
         {
-            if(string.IsNullOrWhiteSpace(modelFamily))
+            if (string.IsNullOrWhiteSpace(modelFamily))
             {
                 return new List<TruckFamilyQualityModuleQuestion>();
             }
@@ -1374,12 +1452,12 @@ namespace Service.Pattern.Service
             var qualityModuleIdList = hasQualityModules ? qualityModule.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
             var modelFamilyList = modelFamily.Split(',').ToList();
             var severityList = hasSeverityList ? severities.Split(',').ToList().Select(c => Guid.Parse(c)) : new List<Guid>();
-            
+
 
             var questions = (from question in _truckFamilyQuestionManagementRepository.GetAllQueryable()
                              join questionSet in _truckFamilyQuestionSetManagementRepository.GetAllQueryable()
                              on question.TruckFamilyQualityModuleQuestionSetId equals questionSet.Id
-                             where 
+                             where
                                 (!hasQualityModules || qualityModuleIdList.Contains(questionSet.QualityModuleId)) && modelFamilyList.Contains(questionSet.TruckFamily)
                                 && (!hasSeverityList || severityList.Contains(question.SeverityId))
                              select
