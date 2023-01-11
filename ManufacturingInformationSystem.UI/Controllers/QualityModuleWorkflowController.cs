@@ -27,6 +27,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IQualityModuleService _qualityModuleService;
         private readonly IProjectSheetService _projectSheetService;
         private readonly ITruckFamilyQuestionManagementFileRepository _truckFamilyQuestionManagementFileRepository;
+        private readonly IStationService _stationService;
 
 
         public QualityModuleWorkflowController(
@@ -34,7 +35,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IQualityModuleService qualityModuleService,
                 IProjectSheetService projectSheetService,
                 IAuthenticationHelper authenticationHelper,
-                IFileService fileService, ITruckFamilyQuestionManagementFileRepository truckFamilyQuestionManagementFileRepository)
+                IFileService fileService, ITruckFamilyQuestionManagementFileRepository truckFamilyQuestionManagementFileRepository, IStationService stationService)
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
             this._qualityModuleService = qualityModuleService;
@@ -42,6 +43,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._authenticationHelper = authenticationHelper;
             this._fileService = fileService;
             _truckFamilyQuestionManagementFileRepository = truckFamilyQuestionManagementFileRepository;
+            _stationService = stationService;
         }
         #endregion
 
@@ -582,6 +584,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 // Check if quality process can be approved
+
+                var station = _stationService.TriggerScan(approveProjectSheetQualityProcessRequest.StationId, approveProjectSheetQualityProcessRequest.ProjectSheetId, approveProjectSheetQualityProcessRequest.UserId);
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
                 if (!validationResult.IsValid)
                 {

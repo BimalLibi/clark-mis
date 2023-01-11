@@ -199,7 +199,7 @@ namespace Service.Pattern.Service
                 foreach (var item in entity)
                 {
                     var _project = new ProjectSheet();
-                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower()).OrderByDescending(t=>t.CreatedDate);
+                    var _truckModelId = _truckModelRepo.GetAllQueryable().Where(x => x.Name.ToLower().Trim() == item.TruckModel.Trim().ToLower()).OrderByDescending(t => t.CreatedDate);
                     if (_truckModelId.Any())
                     {
                         _project.ProjectNumber = item.ProjectNumber;
@@ -274,7 +274,7 @@ namespace Service.Pattern.Service
             try
             {
                 List<string> _notDeletedProject = new List<string>();
-                foreach(var item in entity)
+                foreach (var item in entity)
                 {
                     var deleteMISImportProjectEvent = new DeleteMISImportProjectEvent()
                     {
@@ -367,7 +367,7 @@ namespace Service.Pattern.Service
                     result.Message = String.Format("Truck Model-{0} is not available. in MIS", projectSheetFromBAANDB.Truck_Model);
                     return result;
                 }
-                
+
                 projectSheetFromMISDB.PromiseDate = projectSheetFromBAANDB.PromiseDate;
                 projectSheetFromMISDB.EstimatedCost = Math.Round(Decimal.Parse(projectSheetFromBAANDB.CostPrice.ToString()), 2);
                 projectSheetFromMISDB.SOLDFS = projectSheetFromBAANDB.SOLD_FS;
@@ -416,7 +416,7 @@ namespace Service.Pattern.Service
                         item.SRNumber = projectSheetFromBAANDB.SerialNumber;
                     }
                 }
-                
+
                 item.ModifiedDate = DateTime.Now;
                 item.ModifiedBy = _authenticationHelper.LoggedInUserID;
                 _misImportRepo.Update(item);
@@ -450,7 +450,7 @@ namespace Service.Pattern.Service
 
                     var isPlannedDateEditable = (isDisplayed || isScanned) ? false : true;
                     //if (!_projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == model.Id).Any())
-                    if(isPlannedDateEditable)
+                    if (isPlannedDateEditable)
                     {
                         if (entity.PlannedSetDate.HasValue)
                         {
@@ -460,7 +460,7 @@ namespace Service.Pattern.Service
                         {
                             model.PlannedSetDate = null;
                         }
-                        
+
                     }
                     if (entity.PlannedOfflineDate.HasValue)
                     {
@@ -694,43 +694,44 @@ namespace Service.Pattern.Service
         public ValidationDTO Delete(Guid id)
         {
             var ok = new ValidationDTO();
-           
+
             try
             {
                 var _projectNumber = _projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == id).ProjectNumber;
                 if (!hasProjectScannedAlready(id))
                 {
-                        var projectSheetSchedule = _projectSheetScheduleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == id).ToList();
-                        if (projectSheetSchedule.Any())
+                    var projectSheetSchedule = _projectSheetScheduleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == id).ToList();
+                    if (projectSheetSchedule.Any())
+                    {
+                        foreach (var item in projectSheetSchedule)
                         {
-                            foreach(var item in projectSheetSchedule){
-                                _projectSheetScheduleRepository.Delete(item.Id);
-                            }
+                            _projectSheetScheduleRepository.Delete(item.Id);
                         }
-                        _projectSheetRepository.Delete(id);
-                        //this._storeProcedureRepository.DeleteMISImportProjectNumber(_projectNumber); 
-                        var deleteMISImportProjectEvent = new DeleteMISImportProjectEvent()
-                        {
-                            ProjectNumber = _projectNumber
-                        };
-                        _unitOfWork.AddEvent(deleteMISImportProjectEvent);
-                        var __ = _unitOfWork.Commit();
-                        if (__)
-                        {
-                            ok.Output = __;
-                            ok.Message = string.Format("Project : {0} deleted successfully.", _projectNumber);
-                        }
-                        else
-                        {
-                            ok.Output = __;
-                            ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station.", _projectNumber);
-                        }
-                    
+                    }
+                    _projectSheetRepository.Delete(id);
+                    //this._storeProcedureRepository.DeleteMISImportProjectNumber(_projectNumber); 
+                    var deleteMISImportProjectEvent = new DeleteMISImportProjectEvent()
+                    {
+                        ProjectNumber = _projectNumber
+                    };
+                    _unitOfWork.AddEvent(deleteMISImportProjectEvent);
+                    var __ = _unitOfWork.Commit();
+                    if (__)
+                    {
+                        ok.Output = __;
+                        ok.Message = string.Format("Project : {0} deleted successfully.", _projectNumber);
+                    }
+                    else
+                    {
+                        ok.Output = __;
+                        ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station.", _projectNumber);
+                    }
+
                 }
                 else
                 {
-                    ok.Message =string.Format("Project {0} cannot be deleted.Project already scanned at different station.",_projectNumber);
-                    ok.Output = false;                
+                    ok.Message = string.Format("Project {0} cannot be deleted.Project already scanned at different station.", _projectNumber);
+                    ok.Output = false;
                 }
                 ok.Data = _projectNumber;
                 return ok;
@@ -745,7 +746,7 @@ namespace Service.Pattern.Service
 
         private bool hasProjectScannedAlready(Guid projectSheetId)
         {
-            var scanned=false;
+            var scanned = false;
             var _projectSheetScanLog = _projectSheetStationScanLogRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == projectSheetId);
             if (_projectSheetScanLog.Any())
             {
@@ -762,7 +763,7 @@ namespace Service.Pattern.Service
 
         private string SetBarcodeNumber(string projectNumber, string truckModelCategoryName)
         {
-            switch(truckModelCategoryName)
+            switch (truckModelCategoryName)
             {
                 case "hvline":
                     return "HV-" + projectNumber;
@@ -920,7 +921,7 @@ namespace Service.Pattern.Service
 
                 var _allStage = _processStageRepo.TableAsNoTracking;
                 // var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
-                
+
                 var c = (from x in _allStage.Where(x => x.Name != "Closed Station")
                          select new StationDTO()
                          {
@@ -963,6 +964,12 @@ namespace Service.Pattern.Service
                     }).ToList();
 
 
+                //var projectSetOfflineGoals = new ProjectSetOfflineGoals();
+                //foreach (var item in query)
+                //{
+                //    var projectSheetQualityModuleDetail = 
+                //    projectSetOfflineGoals.projectSheetId
+                //}
 
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
@@ -1016,7 +1023,7 @@ namespace Service.Pattern.Service
             }
         }
 
-        
+
 
         public bool IsInProblematicState(Guid projectId, Guid currentStage)
         {
@@ -1047,8 +1054,8 @@ namespace Service.Pattern.Service
             try
             {
                 var _allStage = _processStageRepo.TableAsNoTracking;
-               // var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
-              //  var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
+                // var offlineStationId = _allStage.FirstOrDefault(x => x.Name == "Offline Station").Id;
+                //  var offlineStageSeqNo = _allStage.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
                 //var _lastStage = _allStage.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
                 var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Name != "Closed Station")
 
@@ -1078,7 +1085,7 @@ namespace Service.Pattern.Service
                         isProjectPastPromiseDate = x.FirstOrDefault().promiseDate != null ? IsProjectPastPromiseDate(x.FirstOrDefault().promiseDate.Value, x.FirstOrDefault().projectSheetId) : false,
                         actualSetDate = x.FirstOrDefault().actualSetDate != null ? x.FirstOrDefault().actualSetDate.Value.ToString("MM/dd/yyyy") : null,
                         actualOfflineDate = x.FirstOrDefault().actualOfflineDate != null ? x.FirstOrDefault().actualOfflineDate.Value.ToString("MM/dd/yyyy") : null,
-                        stations = (x.Where(y=>y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
+                        stations = (x.Where(y => y.orderNumber != 0).OrderBy(zz => zz.orderNumber).Select(st => new StationDTO()
                         {
                             name = st.processStageName,
                             status = st.status,
@@ -1246,7 +1253,7 @@ namespace Service.Pattern.Service
             var offlineStageSeqNo = _processStageRepo.TableAsNoTracking.FirstOrDefault(x => x.Name == "Offline Station").SequenceNumber;
 
             var query = (from ps in _projectSheetRepository.TableAsNoTracking
-                         //join pSchedule in _projectSheetScheduleRepository.TableAsNoTracking on ps.Id equals pSchedule.ProjectSheetId
+                             //join pSchedule in _projectSheetScheduleRepository.TableAsNoTracking on ps.Id equals pSchedule.ProjectSheetId
                          where ps.PlannedOfflineDate != null
                          && DbFunctions.TruncateTime(ps.PlannedOfflineDate) >= DbFunctions.TruncateTime(firstDateOfThisMonth)
                          && DbFunctions.TruncateTime(ps.PlannedOfflineDate) <= DbFunctions.TruncateTime(lastDateOfThisMonth)
@@ -1427,7 +1434,7 @@ namespace Service.Pattern.Service
                     else
                     {
                         _list = (from a in excelFile.Worksheet<ProjectSheetDTO>(sheetName)
-                                 //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
+                                     //where a.PlannedSetDate >= firstDateOfThisMonth && a.PlannedSetDate <= lastDateOfThisMonth
                                  select a).ToList().Where(x => !existingProjects.Contains(x.ProjectNumber));
                     }
 
@@ -1770,7 +1777,7 @@ namespace Service.Pattern.Service
             var projectList = _storeProcedureRepository.ImportProjectFromBAAN(_importedProjects);
             var result = new ValidationDTO();
             try
-            {               
+            {
                 var loggedInUser = _authenticationHelper.LoggedInUserID;
                 foreach (var item in projectList)
                 {
@@ -1799,7 +1806,7 @@ namespace Service.Pattern.Service
                         result.Output = _unitOfWork.Commit();
                         if (!result.Output)
                         {
-                            _notImportedProject.Add(item.ProjectNumber+"<br>");
+                            _notImportedProject.Add(item.ProjectNumber + "<br>");
                         }
                     }
                     else
@@ -1808,7 +1815,7 @@ namespace Service.Pattern.Service
                     }
                 }
 
-                
+
                 if (_notImportedProject.Count > 0)
                 {
                     result.Output = false;
@@ -1844,7 +1851,7 @@ namespace Service.Pattern.Service
                 return result;
             }
 
-           // return Projects;
+            // return Projects;
         }
 
         #endregion
@@ -1865,7 +1872,7 @@ namespace Service.Pattern.Service
                     if (logs.Where(x => x.Station.ProcessingStage.Name == "Completion Station").Any())
                     {
                         update = true;
-                        entityToUpdate.ProductionCompleteDate = logs.OrderByDescending(x=>x.ScannedDate).FirstOrDefault(x => x.Station.ProcessingStage.Name == "Completion Station").ScannedDate;
+                        entityToUpdate.ProductionCompleteDate = logs.OrderByDescending(x => x.ScannedDate).FirstOrDefault(x => x.Station.ProcessingStage.Name == "Completion Station").ScannedDate;
                     }
                     if (logs.Where(x => x.Station.ProcessingStage.Name == "Closed Station").Any())
                     {
