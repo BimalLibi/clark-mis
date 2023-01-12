@@ -18,6 +18,7 @@ using LinqToExcel;
 using System.Data.Entity.Validation;
 using Newtonsoft.Json;
 using Service.Pattern.Events;
+using Repository.Pattern.Ef6.Repositories;
 
 namespace Service.Pattern.Service
 {
@@ -946,6 +947,8 @@ namespace Service.Pattern.Service
                 var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
                     .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
                     {
+                        zeroDefectTruck = false,
+                        repairCount = 0,
                         projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
@@ -975,6 +978,26 @@ namespace Service.Pattern.Service
                                       select a)
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
                     }).ToList();
+
+
+                var projectSheetIds = query.Select(cx => cx.projectSheetId).ToList();
+
+                var projectSheetIdWithDefects = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                           join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                             on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                           where
+                                           projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                           &&
+                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue == true)
+                                           &&
+                                           projectSheetQualityModuleItem.FinalApprovalDoneDateTime != null
+                                           select
+                                           projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+                foreach(var item in query.Where(cx => !projectSheetIdWithDefects.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.zeroDefectTruck = true;
+                }
 
 
                 var projectSetOfflineGoals = new ProjectSetOfflineGoals();
