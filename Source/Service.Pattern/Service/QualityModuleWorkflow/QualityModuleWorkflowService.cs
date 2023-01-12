@@ -1441,6 +1441,12 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.ModifiedDate = DateTime.Now;
             projectSheetQualityModuleDetail.Comment = null;
 
+            projectSheetQualityModuleDetail.MovedToCheckInAtFinal = null;
+            projectSheetQualityModuleDetail.MovedToCheckInAtFinalById = null;
+            projectSheetQualityModuleDetail.MovedToCheckInAtFinalDateTime = null;
+
+
+
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
 
             // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
