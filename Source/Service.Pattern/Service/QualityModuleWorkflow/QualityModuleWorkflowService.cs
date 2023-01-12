@@ -37,6 +37,10 @@ namespace Service.Pattern.Service
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
         private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
         private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
+        private readonly IStationService _stationService;
+        private readonly IProjectSheetService _projectSheetService;
+        private readonly ITruckModelService _truckModelService;
+        private readonly ITruckModelCategoryService _truckMCService;
 
         public QualityModuleWorkflowService(
                         IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
@@ -62,7 +66,11 @@ namespace Service.Pattern.Service
 
                         IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository,
                         IProjectSheetQualityModuleDetailRepairHistoryRepository projectSheetQualityModuleDetailRepairHistoryRepository
-                        )
+,
+                        IStationService stationService,
+                        IProjectSheetService projectSheetService,
+                        ITruckModelService truckModelService,
+                        ITruckModelCategoryService truckMCService)
         {
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -86,6 +94,10 @@ namespace Service.Pattern.Service
             this._applicationModuleRepository = applicationModuleRepository;
             _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
             _projectSheetQualityModuleDetailRepairHistoryRepository = projectSheetQualityModuleDetailRepairHistoryRepository;
+            _stationService = stationService;
+            _projectSheetService = projectSheetService;
+            _truckModelService = truckModelService;
+            _truckMCService = truckMCService;
         }
         #endregion
 
@@ -646,30 +658,46 @@ namespace Service.Pattern.Service
             //projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
-            //var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
-            //if (projectSheetQualityModuleDetailRepairCount == null)
-            //{
-            //    projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
-            //    projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
-            //    projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-            //    projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
-            //    projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
-            //    projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
-            //    projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-            //    _projectSheetQualityModuleDetailRepairCountRepository.Insert(projectSheetQualityModuleDetailRepairCount);
-            //}
-            //else
-            //{
-            //    var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
-            //    projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
-            //    projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-            //    projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
-            //    projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
-            //    projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
-            //    projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-            //    _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
+            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
+            if (projectSheetQualityModuleDetailRepairCount == null)
+            {
+                projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
+                projectSheetQualityModuleDetailRepairCount.RepairCount = 1;
+                projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
+                projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
+                projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
+                projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                _projectSheetQualityModuleDetailRepairCountRepository.Insert(projectSheetQualityModuleDetailRepairCount);
 
-            //}
+                var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
+                projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
+                projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
+                projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
+                projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
+            }
+            else
+            {
+                projectSheetQualityModuleDetailRepairCount.RepairCount = projectSheetQualityModuleDetailRepairCount.RepairCount + 1;
+                projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                _projectSheetQualityModuleDetailRepairCountRepository.Update(projectSheetQualityModuleDetailRepairCount);
+
+
+                var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
+                projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
+                projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
+                projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
+                projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
+                projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
+
+            }
 
             this._unitOfWork.Commit();
 
@@ -713,7 +741,7 @@ namespace Service.Pattern.Service
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
 
-            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue &&  projectSheetQualityModuleDetail.MovedToCheckInAtFinal == true)
+            if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetail.MovedToCheckInAtFinal == true)
             {
                 return new ProcessSheetQualityModuleValidationDTO()
                 {
@@ -1037,10 +1065,56 @@ namespace Service.Pattern.Service
             this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
             this._unitOfWork.Commit();
 
+            var projectSheetId = projectSheetQualityModule.ProjectSheetId;
+            var currentStationId = GetStationId(projectSheetId);
+
+            var stationService = _stationService.GetById(currentStationId);
+            var processingStage = stationService.ProcessingStage.Name;
+
+            var recheckStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.RECHECK_STATION).FirstOrDefault();
+            var adjustmentStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.ADJUSTMENT_STATION).FirstOrDefault();
+            if (processingStage == ProcessingStageConstants.ADJUSTMENT_STATION)
+            {
+                _stationService.TriggerScan(adjustmentStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
+            }
+            if (processingStage == ProcessingStageConstants.QA_STATION)
+            {
+                _stationService.TriggerScan(adjustmentStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
+                _stationService.TriggerScan(recheckStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
+            }
             return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
         }
 
+        private Guid GetStationId(Guid ProjectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);            
+            var currentstationId = projectSheet.CurrentStationId; 
+            var barCode = projectSheet.BarcodeNumber; //HV-208858
 
+            //var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            //var truckModelCategory = _truckMCService.GetAllCategory();
+            //var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+
+            var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
+
+            var stationList = _stationService.GetAllStation().Where(x=>x.Id == currentstationId);
+
+            var station= new Station();
+            if (assemblyCode == "HV")
+            {
+                station = stationList.Where(x => x.Name == "HV-RecheckStation").FirstOrDefault();
+            }
+            else if (assemblyCode == "LV")
+            {
+                station = stationList.Where(x => x.Name == "LV-RecheckStation").FirstOrDefault();
+            }
+            else
+            {
+                station = stationList.Where(x => x.Name == "CL3-RecheckStation").FirstOrDefault();
+            }
+
+            return station.Id;
+        }
         public List<QAPicklist> GetActivePickList()
         {
             return this._qAPicklistRepository.TableAsNoTracking.Where(c => c.IsActive)
@@ -1611,7 +1685,7 @@ namespace Service.Pattern.Service
                     RepairedBy = x.QualityRepairPerson?.FirstName,
                     QAInspector = x.QualityInspector?.FirstName,
                     MovedToCheckInAtFinal = x.MovedToCheckInAtFinal.HasValue ? x.MovedToCheckInAtFinal.Value : false,
-                    Comment = x?.Comment,                    
+                    Comment = x?.Comment,
                     IssueImages = _qaIssueImagesRepository.GetAllQueryable()
                     .Where(y => y.ProjectSheetQualityModuleDetailId.Equals(x.Id))
                     .Select(y => y.ImageUrl).ToList(),

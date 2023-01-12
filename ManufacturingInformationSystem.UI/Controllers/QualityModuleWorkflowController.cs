@@ -585,7 +585,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 // Check if quality process can be approved
 
-                var station = _stationService.TriggerScan(approveProjectSheetQualityProcessRequest.StationId, approveProjectSheetQualityProcessRequest.ProjectSheetId, approveProjectSheetQualityProcessRequest.UserId);
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
                 if (!validationResult.IsValid)
                 {

@@ -42,6 +42,10 @@ namespace Service.Pattern.Service
         private readonly IMISImportRepository _misImportRepo;
         private readonly IApplicationConfigRepository _applicationConfigRepository;
         private readonly ICommonService _commonService;
+        private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
+        private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
+        private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -61,7 +65,11 @@ namespace Service.Pattern.Service
             IMISImportRepository _misImportRepo,
             IApplicationConfigRepository applicationConfigRepository,
             ICommonService commonService
-            )
+,
+            IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
+            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
+            IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository,
+            IProjectSheetQualityModuleDetailRepairHistoryRepository projectSheetQualityModuleDetailRepairHistoryRepository)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -81,6 +89,10 @@ namespace Service.Pattern.Service
             this._applicationConfigRepository = applicationConfigRepository;
 
             this._commonService = commonService;
+            _projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
+            _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
+            _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
+            _projectSheetQualityModuleDetailRepairHistoryRepository = projectSheetQualityModuleDetailRepairHistoryRepository;
         }
 
         #endregion
@@ -934,6 +946,7 @@ namespace Service.Pattern.Service
                 var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
                     .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
                     {
+                        projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                         model = x.FirstOrDefault().model,
@@ -964,12 +977,14 @@ namespace Service.Pattern.Service
                     }).ToList();
 
 
-                //var projectSetOfflineGoals = new ProjectSetOfflineGoals();
-                //foreach (var item in query)
-                //{
-                //    var projectSheetQualityModuleDetail = 
-                //    projectSetOfflineGoals.projectSheetId
-                //}
+                var projectSetOfflineGoals = new ProjectSetOfflineGoals();
+                foreach (var item in query)
+                {   
+                    var projectSheetQualityModule = _projectSheetQualityModuleRepository.Queryable().Where(x => x.ProjectSheetId == item.projectSheetId).FirstOrDefault();
+                    var projectSheetQualityModuleDetail = _projectSheetQualityModuleDetailRepository.Queryable().Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModule.Id).FirstOrDefault();
+                    item.zeroDefectTruck = (bool)!projectSheetQualityModuleDetail.HadIssue && projectSheetQualityModule.FinalApprovalDoneDateTime != null;
+                    item.repairCount = GetRepairCount(projectSheetQualityModuleDetail.Id);
+                }
 
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
@@ -1023,8 +1038,12 @@ namespace Service.Pattern.Service
             }
         }
 
-
-
+        private int GetRepairCount(Guid projectSheetQualityModuleDetailId)
+        {
+            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.Queryable().FirstOrDefault(x => x.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId);
+            return projectSheetQualityModuleDetailRepairCount.RepairCount;
+        }
+        
         public bool IsInProblematicState(Guid projectId, Guid currentStage)
         {
             var ok = false;

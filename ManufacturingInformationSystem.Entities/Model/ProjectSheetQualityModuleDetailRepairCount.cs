@@ -18,6 +18,8 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
 
         public virtual ProjectSheetQualityModuleDetail ProjectSheetQualityModuleDetail { get; set; }
+
+        public int RepairCount { get; set; }
         [ForeignKey("CreatedByUser")]
         
         public Guid? CreatedBy { get; set; }
