@@ -101,6 +101,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Configuration.cs" />
     <Compile Include="Constants\AndonIssueResponseTypeConstant.cs" />
     <Compile Include="Constants\ProcessingStageConstants.cs" />
     <Compile Include="Constants\QualityCheckResultConstants.cs" />

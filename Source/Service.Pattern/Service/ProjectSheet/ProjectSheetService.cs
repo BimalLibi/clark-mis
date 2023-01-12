@@ -980,13 +980,13 @@ namespace Service.Pattern.Service
                     }).ToList();
 
 
-                var projectSheetIds = query.Select(cx => cx.projectSheetId).ToList();
+                var projectSheetIds = query.Select(cx => cx.projectSheetId).ToList();              
 
                 var projectSheetIdWithDefects = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
                                            join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                                             on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
-                                           where
-                                           projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                           on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId                                            
+                                           where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                           projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId )
                                            &&
                                            (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue == true)
                                            &&
@@ -994,9 +994,25 @@ namespace Service.Pattern.Service
                                            select
                                            projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
-                foreach(var item in query.Where(cx => !projectSheetIdWithDefects.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                var repairCount = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                   join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                   on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                   join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
+                                   on projectSheetQualityModuleDetailItem.Id equals repairCounts.ProjectSheetQualityModuleDetailId
+                                   where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                   projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                   select new
+                                   {
+                                       projectSheetQualityModuleDetailId = repairCounts.ProjectSheetQualityModuleDetailId,
+                                       repairCount = repairCounts.RepairCount,
+                                   }).ToList();
+                
+                var count = repairCount.Sum(cx=>cx.repairCount);
+
+                foreach (var item in query.Where(cx => !projectSheetIdWithDefects.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;
+                    item.repairCount = count;
                 }
 
 
