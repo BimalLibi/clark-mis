@@ -339,14 +339,10 @@
                                                       :user="user">
                                 </print-checkatfinal-display>
                                 <div class="grid-well" v-for="item in checkatfinal" v-cloak>
-                                    <app-checkat :isuserloggedin="isuserloggedin"
-                                                 :isuserqaadmin="isuserqaadmin"
-                                                 :isvaliduserloggedin="isvaliduserloggedin"
-                                                 :user="user"
-                                                 :question="item"
-                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                 :adjustmentrootcauses="adjustmentrootcauses"
-                                                 v-on:onresetclick="resetquestion"></app-checkat>
+                                    <print-issues-display :isuserloggedin="isuserloggedin"
+                                                          :isuserqaadmin="isuserqaadmin"
+                                                          :user="user">
+                                    </print-issues-display>
                                 </div>
                             </div>
 
