@@ -597,7 +597,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
 
                 // Approve project sheet quality process 
-                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);
                 return Json(new
                 {
                     success = true,

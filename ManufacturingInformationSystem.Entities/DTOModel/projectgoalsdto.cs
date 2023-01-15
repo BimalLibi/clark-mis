@@ -57,19 +57,16 @@ namespace ManufacturingInformationSystem.Entities.Model
         public bool isDisplayed { get; set; }
         public bool? isECO { get; set; }
         public string ecoComment { get; set; }
-
         public DateTime? promiseDate { get; set; }
         public bool isProjectCritical { get; set; }
         public bool isProjectPastPromiseDate { get; set; }
-
         public string processStageName { get; set; }
         public string status { get; set; }
         public string color { get; set; }
         public int orderNumber { get; set; }
-
         public bool zeroDefectTruck { get; set; }
         public int repairCount { get; set; } 
-
+        public DateTime? InspectedDateTime { get; set; }
         public List<StationDTO> stations { get; set; }
     }
 

@@ -734,9 +734,47 @@
                         this.$emit('onsave', entity);
                     }
                 },
-                approve: function (event) {
+                 getRecheckStationId(projectSheetId) {
+                    var stationUrl = '/TriggerScan/GetRecheckStationId?ProjectSheetId=' + projectSheetId;
                     var entity = {
-                        ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
+                        projectSheetId: projectSheetId,
+                    };
+                    return new Promise((resolve, reject) => {
+                         getRequest(stationUrl)
+                            .then(function (res) {
+
+                                console.log("stationId", res);
+                                resolve(res);
+                                //if (res.success) {
+
+                                //} else {
+                                //    this.isverified = false;
+                                //    swalAlert(res.message);
+                                //    fnUpdateVueProps(res);
+                                //}
+                            })
+                            .fail(function (err) {
+                                var message = 'stationId not Found';
+                                reject(message);
+                                this.isverified = false;
+                                swalAlert(message);
+                            });
+                    });
+                     
+                },
+
+                async approve(event) {
+
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                    var recheckStationId = await this.getRecheckStationId(projectSheetId);
+                    console.log("Recheck station on approve", recheckStationId);
+
+                    var entity = {
+                        ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId,
+                        StationId: recheckStationId,
+                        projectSheetId: projectSheetId,
+                        userId: vm.user.userId
+
                     };
                     this.$emit('onapprove', entity);
                 },

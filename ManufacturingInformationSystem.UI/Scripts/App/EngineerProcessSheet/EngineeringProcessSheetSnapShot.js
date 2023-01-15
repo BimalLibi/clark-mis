@@ -298,14 +298,14 @@
     }, 1000);
 
     Vue.component('project-stations', {
-        props: ['projectstations'],
+        props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span></span>'
+            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-else-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>'
     });
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>',
+        template: '<div><input type="hidden" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectitem="projectitem"></project-stations></div>',
         computed: {
             lateproject: function () {
                 return {

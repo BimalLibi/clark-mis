@@ -1054,7 +1054,7 @@ namespace Service.Pattern.Service
             };
         }
 
-        public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId)
+        public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId,Guid userId)
         {
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
             projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID; // need to modify after changing data type
@@ -1066,54 +1066,88 @@ namespace Service.Pattern.Service
             this._unitOfWork.Commit();
 
             var projectSheetId = projectSheetQualityModule.ProjectSheetId;
-            var currentStationId = GetStationId(projectSheetId);
-
-            var stationService = _stationService.GetById(currentStationId);
+            var projectSheet = _projectSheetService.GetById(projectSheetId);
+           
+           
+            var currentStationId = projectSheet.CurrentStationId;
+            var stationService = _stationService.GetById((Guid)currentStationId);
             var processingStage = stationService.ProcessingStage.Name;
-
-            var recheckStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.RECHECK_STATION).FirstOrDefault();
+            var recheckStationId = GetRecheckStationId(projectSheetId);
+            //var recheckStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.RECHECK_STATION).FirstOrDefault();
             var adjustmentStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.ADJUSTMENT_STATION).FirstOrDefault();
             if (processingStage == ProcessingStageConstants.ADJUSTMENT_STATION)
-            {
-                _stationService.TriggerScan(adjustmentStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
+            {               
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
             if (processingStage == ProcessingStageConstants.QA_STATION)
             {
-                _stationService.TriggerScan(adjustmentStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
-                _stationService.TriggerScan(recheckStation.Id, projectSheetId, this._authenticationHelper.LoggedInUserID);
+                var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
             return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
         }
 
-        private Guid GetStationId(Guid ProjectSheetId)
+        private Guid GetRecheckStationId(Guid ProjectSheetId)
         {
-            var projectSheet = _projectSheetService.GetById(ProjectSheetId);            
-            var currentstationId = projectSheet.CurrentStationId; 
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);
             var barCode = projectSheet.BarcodeNumber; //HV-208858
 
-            //var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
-            //var truckModelCategory = _truckMCService.GetAllCategory();
-            //var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+            var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            var truckModelCategory = _truckMCService.GetAllCategory();
+            var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
 
             var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
 
-            var stationList = _stationService.GetAllStation().Where(x=>x.Id == currentstationId);
+            var station = _stationService.GetAllStation();
 
-            var station= new Station();
+            var recheckStation = new Station();
             if (assemblyCode == "HV")
             {
-                station = stationList.Where(x => x.Name == "HV-RecheckStation").FirstOrDefault();
+                recheckStation = station.Where(x => x.Name == "HV-RecheckStation").FirstOrDefault();
             }
             else if (assemblyCode == "LV")
             {
-                station = stationList.Where(x => x.Name == "LV-RecheckStation").FirstOrDefault();
+                recheckStation = station.Where(x => x.Name == "LV-RecheckStation").FirstOrDefault();
             }
             else
             {
-                station = stationList.Where(x => x.Name == "CL3-RecheckStation").FirstOrDefault();
+                recheckStation = station.Where(x => x.Name == "CL3-RecheckStation").FirstOrDefault();
             }
 
-            return station.Id;
+            return recheckStation.Id;
+
+        }
+
+        private Guid GetAdjustmentStationId(Guid ProjectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);
+            var barCode = projectSheet.BarcodeNumber; //HV-208858
+
+            var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            var truckModelCategory = _truckMCService.GetAllCategory();
+            var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+
+            var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
+
+            var station = _stationService.GetAllStation();
+
+            var adjustmentStation = new Station();
+            if (assemblyCode == "HV")
+            {
+                adjustmentStation = station.Where(x => x.Name == "HV-AdjStation").FirstOrDefault();
+            }
+            else if (assemblyCode == "LV")
+            {
+                adjustmentStation = station.Where(x => x.Name == "LV-AdjStation").FirstOrDefault();
+            }
+            else
+            {
+                adjustmentStation = station.Where(x => x.Name == "CL3-AdjStation").FirstOrDefault();
+            }
+
+            return adjustmentStation.Id;
+
         }
         public List<QAPicklist> GetActivePickList()
         {
