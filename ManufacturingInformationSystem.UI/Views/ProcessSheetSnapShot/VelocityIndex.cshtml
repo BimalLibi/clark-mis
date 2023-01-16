@@ -49,19 +49,22 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-    -->
+                        -->
                         <span>OFF</span>
                         <!--
-    -->
+                        -->
                         <span>INSP</span>
                         <!--
-    -->
+                        -->
                         <span>ADJ</span>
                         <!--
-    -->
+                        -->
+                        <span> RE-C</span>
+                        <!--
+                        -->
                         <span>PI</span>
                         <!--
-    -->
+                        -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -81,19 +84,22 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-    -->
+                        -->
                         <span>OFF</span>
                         <!--
-    -->
+                        -->
                         <span>INSP</span>
                         <!--
-    -->
+                        -->
                         <span>ADJ</span>
                         <!--
-    -->
+                        -->
+                        <span> RE-C</span>
+                        <!--
+                        -->
                         <span>PI</span>
                         <!--
-    -->
+                        -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -112,19 +118,22 @@
                     <span class="status-head">
                         <span>SET</span>
                         <!--
-    -->
+                        -->
                         <span>OFF</span>
                         <!--
-    -->
+                        -->
                         <span>INSP</span>
                         <!--
-    -->
+                        -->
                         <span>ADJ</span>
                         <!--
-    -->
+                        -->
+                        <span> RE-C</span>
+                        <!--
+                        -->
                         <span>PI</span>
                         <!--
-    -->
+                        -->
                         <span>COMP</span>
                     </span>
                 </div>
@@ -375,7 +384,7 @@
     <script src="~/Scripts/velocity.min.js"></script>
     <script src="~/Scripts/velocity.ui.js"></script>
     <script src="~/Scripts/App/Common/array.js"></script>
-<script>
+    <script>
     var _intervalTime = 3 * 60 * 1000//'@System.Configuration.ConfigurationManager.AppSettings["epsIntervalTime"]';
     $.getJSON("http://jsonip.com/?callback=?", function (data) {
 
@@ -383,7 +392,7 @@
         machineName = resp.ip;
     });
     console.log(_intervalTime)
-</script>
+    </script>
 
     <script src='~/Scripts/App/ProcessSheetSnapShot/ProcessSheetSnapShot.js?ver=@System.Configuration.ConfigurationManager.AppSettings["JsCssVersion"]'></script>
 
