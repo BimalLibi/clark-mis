@@ -718,8 +718,8 @@ header h1 {
     background: linear-gradient( to bottom, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#4c4c4c', endColorstr='#131313', GradientType=0);
     color: rgb(195, 214, 0);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .seq-head {
@@ -735,7 +735,7 @@ header h1 {
     .status-head span {
         width: calc(100% / 6);
         display: inline-block;
-        margin: 0 2% 0 0;
+        margin: 0 1% 0 0;
         text-align: center;
     }
 
@@ -757,13 +757,13 @@ header h1 {
 
 @media (min-width: 1600px) {
     .status-head {
-        width: 45%;
+        width: 50%;
     }
 }
 
 @media (min-width: 1800px) {
     .status-head {
-        width: 45%;
+        width: 50%;
     }
 }
 
@@ -2473,13 +2473,13 @@ figure.division1 {
 
 @media (min-width: 1600px) {
     .status-group {
-        width: 45% !important;
+        width: 50% !important;
     }
 }
 
 @media (min-width: 1800px) {
     .status-group {
-        width: 45% !important;
+        width: 50% !important;
     }
 }
 
