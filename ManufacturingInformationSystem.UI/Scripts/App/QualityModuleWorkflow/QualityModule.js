@@ -1438,6 +1438,9 @@
                                         v-on:change="repair">
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+
+                            <small>{{ !isrepaired ? 'Recheck Failed' : '' }}</small>
+                                  
                             </div>
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
@@ -1450,6 +1453,7 @@
                                         v-on:change="verify">
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
+                                 <small>{{ isverified ? 'Recheck Failed' : '' }}</small>
                             </div>
                             <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
@@ -3287,9 +3291,11 @@
                                         :value="isrepaired"
                                         :checked="isrepaired">
                                     <span class="slider round"></span>
-                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
-                            </div>
 
+                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
+                                         
+                            </div>
+                            <small>{{ isverified ? 'Recheck passed' : '' }}</small>
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch">

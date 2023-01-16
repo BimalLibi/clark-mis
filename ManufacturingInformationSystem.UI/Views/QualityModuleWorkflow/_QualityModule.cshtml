@@ -334,15 +334,19 @@
 
                         <div v-else-if="isCheckAtFinalSection">
                             <div v-if="checkatfinal.length">
-                                <print-checkatfinal-display :isuserloggedin="isuserloggedin"
+                                <print-issues-display :isuserloggedin="isuserloggedin"
                                                       :isuserqaadmin="isuserqaadmin"
                                                       :user="user">
-                                </print-checkatfinal-display>
+                                </print-issues-display>
                                 <div class="grid-well" v-for="item in checkatfinal" v-cloak>
-                                    <print-issues-display :isuserloggedin="isuserloggedin"
-                                                          :isuserqaadmin="isuserqaadmin"
-                                                          :user="user">
-                                    </print-issues-display>
+                                    <app-checkat :isuserloggedin="isuserloggedin"
+                                                 :isuserqaadmin="isuserqaadmin"
+                                                 :isvaliduserloggedin="isvaliduserloggedin"
+                                                 :user="user"
+                                                 :question="item"
+                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                 :adjustmentrootcauses="adjustmentrootcauses"
+                                                 v-on:onresetclick="resetquestion"></app-checkat>
                                 </div>
                             </div>
 
