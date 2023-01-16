@@ -905,7 +905,20 @@ header h1 {
     width: 30% !important;
     float: right;
 }
-
+    .status-group>span {
+        position: relative;
+    }
+        .status-group span span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            margin: auto;
+            right: 0;
+            bottom: 0;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
     /* .status-group span {
     width: 20%;
     margin: 0 5% 0 0;
@@ -2470,7 +2483,7 @@ figure.division1 {
     }
 }
 
-.status-group span {
+.status-group>span {
     width: 20%;
     height: 23px;
     /* margin: 0 5% 0 0; */
@@ -2567,7 +2580,7 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-    .status-group span {
+    .status-group>span {
         /* width: 15%;
         margin: 0 8% 0 2%;
         padding: 6% 0; */
@@ -2582,33 +2595,33 @@ figure.division1 {
 }
 
 @media (min-width: 1023px) {
-    .status-group span {
+    .status-group>span {
         padding: 2.8% 0;
     }
 }
 
 @media (min-width: 1200px) {
-    .status-group span {
+    .status-group>span {
         padding: 4.5% 0;
         margin: 0 2% 0 1%;
     }
 }
 
 @media (min-width: 1366px) {
-    .status-group span {
+    .status-group>span {
         padding: 4.7% 0;
     }
 }
 
 @media (min-width: 1600px) {
-    .status-group span {
+    .status-group>span {
         margin: -2.5% 2% 0 1%;
         padding: 5.5% 0;
     }
 }
 
 @media (min-width: 1800px) {
-    .status-group span {
+    .status-group>span {
         margin: -2% 2% 0 1%;
         padding: 4.7% 0;
     }
