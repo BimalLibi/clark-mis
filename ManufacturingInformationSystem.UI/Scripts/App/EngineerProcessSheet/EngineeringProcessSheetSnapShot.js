@@ -593,16 +593,22 @@
                             orderNumber: 4
                         },
                         {
-                            name: 'Paint Inspection Station',
+                            name: 'Recheck Station',
                             status: 'NoAction',
                             color: '',
                             orderNumber: 5
                         },
                         {
-                            name: 'Completion Station',
+                            name: 'Paint Inspection Station',
                             status: 'NoAction',
                             color: '',
                             orderNumber: 6
+                        },
+                        {
+                            name: 'Completion Station',
+                            status: 'NoAction',
+                            color: '',
+                            orderNumber: 7
                         }
                     ]
                 })
