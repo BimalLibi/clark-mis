@@ -1228,18 +1228,5 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
-
-        public JsonResult GetRepairCount(Guid projectSheetQualityModuleDetailId)
-        {
-            var repairCount = this._qualityModuleWorkflowService.GetRepairCount(projectSheetQualityModuleDetailId);
-
-            return Json(new
-            {
-                success = true,
-                message = "",
-                data = repairCount
-            }, JsonRequestBehavior.AllowGet);
-           
-        }
     }
 }

@@ -1251,35 +1251,6 @@ namespace Service.Pattern.Service
             return qaStation.Id;
 
         }
-        public int GetRepairCount(Guid projectSheetQualityModuleDetailId)
-        {
-            var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
-                                    join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                                    on psqm.Id equals psqmd.ProjectSheetQualityModuleId
-                                    join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
-                                    on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
-                                    from rcd in repairCountsDetails.DefaultIfEmpty()
-                                    where psqm.QualityModule.Name.Equals("Quality Module1") && rcd.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId
-                                    //group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
-                                    //into grp
-                                    select new
-                                    {
-                                        //projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
-                                        //projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
-                                        //projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
-                                        //repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
-                                        repairCount = rcd.RepairCount
-
-                                    }).FirstOrDefault();
-
-            //var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
-            //{
-            //    ProjectSheetId = x.FirstOrDefault().projectSheetId,
-            //    RepairCountSum = x.Sum(y => y.repairCount),
-
-            //}).ToList();
-            return repairCountQuery.repairCount;
-        }
         public List<QAPicklist> GetActivePickList()
         {
             return this._qAPicklistRepository.TableAsNoTracking.Where(c => c.IsActive)

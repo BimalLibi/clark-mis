@@ -1698,22 +1698,7 @@
                 },
                 onresetclick: function (event) {
                     this.$emit('onresetclick', this.projectsheetqualitymoduledetailid);
-                },
-                repairCounter: function () {
-                    var entity = {
-                        projectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
-                        
-                    };
-
-                    var url = '/QualityModuleWorkflow/GetRepairCount';
-                    postRequest(url, JSON.stringify(entity))
-                        .then(function (res) {
-                            if (res.success) {
-                               this.repairCount = res;
-                            }
-                        });                   
-                },
-               
+                },              
 
                 checkinrepair: function () {
                     this.ischeckedinrepair = !this.ischeckedinrepair;

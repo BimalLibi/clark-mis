@@ -53,7 +53,6 @@ namespace Service.Pattern.Service
         bool CanTriggerScanCondition2(Guid projectSheetQualityModuleId);
         void ScanTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
-        int GetRepairCount(Guid projectSheetId);
 
     }
 }

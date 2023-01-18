@@ -1096,12 +1096,6 @@ namespace Service.Pattern.Service
             }
         }
 
-        private int GetRepairCount(Guid projectSheetQualityModuleDetailId)
-        {
-            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.Queryable().FirstOrDefault(x => x.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId);
-            return projectSheetQualityModuleDetailRepairCount.RepairCount;
-        }
-
         public bool IsInProblematicState(Guid projectId, Guid currentStage)
         {
             var ok = false;
