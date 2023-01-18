@@ -1455,11 +1455,11 @@
                                         :checked="isrepaired"
                                         v-on:change="repair">
                                     <span class="slider round"></span>
-                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
-
-                           
+                                </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>   
                                   
                             </div>
+                                    <div v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
+                                  
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
@@ -1580,10 +1580,15 @@
                 },
                 ischeckedinrepair: function () {
                     return this.question.QualityRepairPersonId !== null;
-                },
+                },                
+
                 isrepaired: function () {
                     return this.question.IsFixed;
                 },
+                RepairCount: function () {
+                    return this.question.RepairCount;
+                },
+
                 isverified: function () {
                     return this.question.IsVerified;
                 },
@@ -3351,7 +3356,8 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                                          
                             </div>
-                            <small>{{ isverified ? 'Recheck passed' : '' }}</small>
+                                 <div v-if="isverified">Recheck Passed</div>
+                           
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
                                 <label class="switch">
