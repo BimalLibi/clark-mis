@@ -63,6 +63,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public List<ProjectSheetQualityModuleQuestionIssueImagesDTO> ProjectSheetQualityModuleQuestionIssueImagesDTOs { get; set; }
         public string InspectionProcess { get; set; }
         public List<QuestionFilesViewDTO> QuestionFiles { get; set; }
+        public int RepairCount { get; set; }
     }
 
     public class ProjectSheetQualityModuleQuestionPickListDTO
