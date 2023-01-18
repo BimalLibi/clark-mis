@@ -44,6 +44,8 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProjectSheetQualityModuleDetailPickListRepository _projectSheetQualityModuleDetailPickListRepository;
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
+        private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
+        private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
 
 
         public TruckFamilyQuestionManagementService(
@@ -67,7 +69,9 @@ namespace Service.Pattern.Service
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
             IProjectSheetQualityModuleDetailPickListRepository projectSheetQualityModuleDetailPickListRepository,
             IQAIssueImagesRepository qaIssueImagesRepository
-            )
+,
+            IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository,
+            IProjectSheetQualityModuleDetailRepairHistoryRepository projectSheetQualityModuleDetailRepairHistoryRepository)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -90,6 +94,8 @@ namespace Service.Pattern.Service
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._qaIssueImagesRepository = qaIssueImagesRepository;
+            _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
+            _projectSheetQualityModuleDetailRepairHistoryRepository = projectSheetQualityModuleDetailRepairHistoryRepository;
         }
 
         #endregion
@@ -1258,6 +1264,21 @@ namespace Service.Pattern.Service
                     // Status Changed From Inactive to Active 
                     // Remove the ProjectSheetQualityModuleDetail Record 
                     this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
+
+                    var projectSheetQualityModuleRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetail.Id);
+                    if(projectSheetQualityModuleRepairCount != null)
+                    {
+                        _projectSheetQualityModuleDetailRepairCountRepository.Delete(projectSheetQualityModuleRepairCount);
+                    }
+                    var projectSheetQualityModuleDetailHistory = _projectSheetQualityModuleDetailRepairHistoryRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetail.Id).ToList();
+
+                    if (projectSheetQualityModuleDetailHistory != null)
+                    {
+                        foreach (var item in projectSheetQualityModuleDetailHistory)
+                        {
+                            _projectSheetQualityModuleDetailRepairHistoryRepository.Delete(item);
+                        }
+                    }
                 }
             }
         }
