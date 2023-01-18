@@ -207,7 +207,9 @@
                         <div class="current-question-scroll">
                             <div v-if="qualitymoduleinfo.hasqualitymodulestarted" v-cloak>
                                 <div v-for="(item, i) in questions" :key="item.Id">
+
                                     <quality-module-question :question="item"
+                                                             :hasanyissue ="hasanyissue"
                                                              :index="i"
                                                              :maxindex="questionscount"
                                                              :isuserloggedin="isuserloggedin"
@@ -224,7 +226,8 @@
                                                              v-on:onsave="save"
                                                              v-on:onapprove="approve"
                                                              v-on:onresetclick="resetquestion"
-                                                             v-on:onunapprove="onunapprove">
+                                                             v-on:onunapprove="onunapprove"
+                                                            >
 
                                     </quality-module-question>
                                 </div>

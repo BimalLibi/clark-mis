@@ -12,5 +12,11 @@ namespace ManufacturingInformationSystem.UI.Models
         public Guid QualityCheckResultId { get; set; }
         public string Comment { get; set; }
         public List<Guid> PicklistIds { get; set; }
+
+        public Guid ProjectSheetQualityModuleId { get; set; }
+        public Guid ProjectSheetId { get; set; }
+        public Guid StationId { get; set; }
+        public Guid UserId { get; set; }
+
     }
 }

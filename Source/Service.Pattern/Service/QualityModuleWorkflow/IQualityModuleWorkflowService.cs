@@ -49,5 +49,11 @@ namespace Service.Pattern.Service
         QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber,Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotVerified(Guid projectSheetQualityModuleDetailId);
+        bool CanTriggerScanCondition1(Guid projectSheetQualityModuleId);
+        bool CanTriggerScanCondition2(Guid projectSheetQualityModuleId);
+        void ScanTrigger(Guid projectSheetId, Guid userId);
+        void UndoScanTrigger(Guid projectSheetId, Guid userId);
+        int GetRepairCount(Guid projectSheetId);
+
     }
 }

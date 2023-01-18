@@ -217,6 +217,51 @@ namespace Service.Pattern.Service
             return items.Any(x => x.HadIssue.HasValue && x.HadIssue.Value && x.QualityRepairPersonId == null);
         }
 
+
+        public bool CanTriggerScanCondition1(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleDetail = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId).ToList();
+            bool canTrigger = false;
+
+            int totalQuestion = projectSheetQualityModuleDetail.Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (bool)!x.IsVerified.HasValue && (bool)!x.MovedToCheckInAtFinal.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (bool)!x.IsVerified.HasValue && (bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+
+            if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal > 0)
+            {
+                canTrigger = true;
+            }
+            else
+            {
+                canTrigger = false;
+            }
+
+            return canTrigger;
+        }
+
+        public bool CanTriggerScanCondition2(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleDetail = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId).ToList();
+            bool canTrigger = false;
+
+            int totalQuestion = projectSheetQualityModuleDetail.Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (bool)!x.IsVerified.HasValue && (bool)!x.MovedToCheckInAtFinal.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (bool)!x.IsVerified.HasValue && (bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+
+            if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal == 0)
+            {
+                canTrigger = true;
+            }
+            else
+            {
+                canTrigger = false;
+            }
+
+            return canTrigger;
+        }
+
         private IQueryable<string> GetUserModules()
         {
             var userId = this._authenticationHelper.LoggedInUserID;
@@ -1054,7 +1099,7 @@ namespace Service.Pattern.Service
             };
         }
 
-        public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId,Guid userId)
+        public ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId)
         {
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
             projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID; // need to modify after changing data type
@@ -1065,18 +1110,31 @@ namespace Service.Pattern.Service
             this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
             this._unitOfWork.Commit();
 
-            var projectSheetId = projectSheetQualityModule.ProjectSheetId;
+
+            return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
+        }
+
+
+        public void ScanTrigger(Guid projectSheetId, Guid userId)
+        {
             var projectSheet = _projectSheetService.GetById(projectSheetId);
-           
-           
             var currentStationId = projectSheet.CurrentStationId;
             var stationService = _stationService.GetById((Guid)currentStationId);
             var processingStage = stationService.ProcessingStage.Name;
             var recheckStationId = GetRecheckStationId(projectSheetId);
-            //var recheckStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.RECHECK_STATION).FirstOrDefault();
+
             var adjustmentStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.ADJUSTMENT_STATION).FirstOrDefault();
+
+            if (processingStage == ProcessingStageConstants.OFFLINE_STATION)
+            {
+                var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+                var qaStationId = GetQaStationId(projectSheetId);
+                _stationService.TriggerScan(qaStationId, projectSheetId, userId);
+                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
             if (processingStage == ProcessingStageConstants.ADJUSTMENT_STATION)
-            {               
+            {
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
             if (processingStage == ProcessingStageConstants.QA_STATION)
@@ -1085,7 +1143,20 @@ namespace Service.Pattern.Service
                 _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
-            return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
+
+        }
+
+        public void UndoScanTrigger(Guid projectSheetId, Guid userId)
+        {
+
+            var recheckStationId = GetRecheckStationId(projectSheetId);
+
+            var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+            var qaStationId = GetQaStationId(projectSheetId);
+            _stationService.TriggerScan(qaStationId, projectSheetId, userId);
+            _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+            _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+
         }
 
         private Guid GetRecheckStationId(Guid ProjectSheetId)
@@ -1148,6 +1219,66 @@ namespace Service.Pattern.Service
 
             return adjustmentStation.Id;
 
+        }
+
+        private Guid GetQaStationId(Guid ProjectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);
+            var barCode = projectSheet.BarcodeNumber; //HV-208858
+
+            var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            var truckModelCategory = _truckMCService.GetAllCategory();
+            var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+
+            var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
+
+            var station = _stationService.GetAllStation();
+
+            var qaStation = new Station();
+            if (assemblyCode == "HV")
+            {
+                qaStation = station.Where(x => x.Name == "HV-QAStation").FirstOrDefault();
+            }
+            else if (assemblyCode == "LV")
+            {
+                qaStation = station.Where(x => x.Name == "LV-QAStation").FirstOrDefault();
+            }
+            else
+            {
+                qaStation = station.Where(x => x.Name == "CL3-QAStation").FirstOrDefault();
+            }
+
+            return qaStation.Id;
+
+        }
+        public int GetRepairCount(Guid projectSheetQualityModuleDetailId)
+        {
+            var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                    join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                    on psqm.Id equals psqmd.ProjectSheetQualityModuleId
+                                    join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
+                                    on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
+                                    from rcd in repairCountsDetails.DefaultIfEmpty()
+                                    where psqm.QualityModule.Name.Equals("Quality Module1") && rcd.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId
+                                    //group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
+                                    //into grp
+                                    select new
+                                    {
+                                        //projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                        //projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                        //projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
+                                        //repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
+                                        repairCount = rcd.RepairCount
+
+                                    }).FirstOrDefault();
+
+            //var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
+            //{
+            //    ProjectSheetId = x.FirstOrDefault().projectSheetId,
+            //    RepairCountSum = x.Sum(y => y.repairCount),
+
+            //}).ToList();
+            return repairCountQuery.repairCount;
         }
         public List<QAPicklist> GetActivePickList()
         {
@@ -1553,9 +1684,25 @@ namespace Service.Pattern.Service
             projectSheetQualityModuleDetail.MovedToCheckInAtFinalById = null;
             projectSheetQualityModuleDetail.MovedToCheckInAtFinalDateTime = null;
 
-
-
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+
+            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().FirstOrDefault(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId);
+
+            if(projectSheetQualityModuleDetailRepairCount != null)
+            {
+                this._projectSheetQualityModuleDetailRepairCountRepository.Delete(projectSheetQualityModuleDetailRepairCount);
+            }
+
+            var projectSheetQualityModuleDetailHistory = _projectSheetQualityModuleDetailRepairHistoryRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).ToList();
+
+            if (projectSheetQualityModuleDetailHistory != null)
+            {
+                foreach(var item in projectSheetQualityModuleDetailHistory)
+                {
+                    _projectSheetQualityModuleDetailRepairHistoryRepository.Delete(item);
+                }
+            }
+
 
             // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
             if (this.AnyProjectSheetQualityModuleDetailPickListByProjectSheetQualityModuleDetailId(projectSheetQualityModuleDetail.Id))

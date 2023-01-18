@@ -426,7 +426,7 @@
             props: [
                 'isuserloggedin', 'isuserqaadmin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
-                'qualitycheckresultoptions', 'picklistoptions'
+                'qualitycheckresultoptions', 'picklistoptions', 'hasanyissue'
             ],
             template: `
                 <div class="grid-body quality-module-question-section">
@@ -542,6 +542,12 @@
                 </div>
             `,
             data: function () {
+               // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
+                var projectSheetId = vm.projectinfo.projectsheetid;
+                console.log("projectSheetId====>", projectSheetId);
+                var userId = vm.user.userId;
+                console.log("userId====>", userId);
                 return {
                     projectsheetqualitymoduledetailid: this.question.Id,
                     qualitycheckresultid: this.question.QualityCheckResultId,
@@ -550,6 +556,10 @@
                     picklistids: this.getselectedpicklists(),
                     iscommentrequired: false,
                     ispicklistrequired: false,
+                    UserId: userId,
+                    ProjectSheetId: projectSheetId,
+                    projectSheetQualityModuleId: ProjectSheetQualityModuleId,
+                    //stationId: recheckStationId,
                 };
             },
             watch: {
@@ -708,12 +718,16 @@
                     }
                 },
                 submit: function (event) {
+                    var ProjectSheetId = vm.projectinfo.projectsheetid;
+                    var userId = vm.user.userId;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
                         PicklistIds: this.picklistids,
                         EnteredValue: this.enteredvalue,
-                        Comment: this.comment
+                        Comment: this.comment,
+                        ProjectSheetId: ProjectSheetId,
+                        UserId: userId
                     };
 
 
@@ -734,39 +748,39 @@
                         this.$emit('onsave', entity);
                     }
                 },
-                 getRecheckStationId(projectSheetId) {
-                    var stationUrl = '/TriggerScan/GetRecheckStationId?ProjectSheetId=' + projectSheetId;
-                    var entity = {
-                        projectSheetId: projectSheetId,
-                    };
-                    return new Promise((resolve, reject) => {
-                         getRequest(stationUrl)
-                            .then(function (res) {
+                //getRecheckStationId(projectSheetId) {
+                //    var stationUrl = '/TriggerScan/GetRecheckStationId?ProjectSheetId=' + projectSheetId;
+                //    var entity = {
+                //        projectSheetId: projectSheetId,
+                //    };
+                //    return new Promise((resolve, reject) => {
+                //        getRequest(stationUrl)
+                //            .then(function (res) {
 
-                                console.log("stationId", res);
-                                resolve(res);
-                                //if (res.success) {
+                //                console.log("stationId", res);
+                //                resolve(res);
+                //                //if (res.success) {
 
-                                //} else {
-                                //    this.isverified = false;
-                                //    swalAlert(res.message);
-                                //    fnUpdateVueProps(res);
-                                //}
-                            })
-                            .fail(function (err) {
-                                var message = 'stationId not Found';
-                                reject(message);
-                                this.isverified = false;
-                                swalAlert(message);
-                            });
-                    });
-                     
-                },
+                //                //} else {
+                //                //    this.isverified = false;
+                //                //    swalAlert(res.message);
+                //                //    fnUpdateVueProps(res);
+                //                //}
+                //            })
+                //            .fail(function (err) {
+                //                var message = 'stationId not Found';
+                //                reject(message);
+                //                this.isverified = false;
+                //                swalAlert(message);
+                //            });
+                //    });
+
+                //},
 
                 async approve(event) {
 
                     var projectSheetId = vm.projectinfo.projectsheetid;
-                    var recheckStationId = await this.getRecheckStationId(projectSheetId);
+                    var recheckStationId = this.getRecheckStationId(projectSheetId);
                     console.log("Recheck station on approve", recheckStationId);
 
                     var entity = {
@@ -776,7 +790,11 @@
                         userId: vm.user.userId
 
                     };
-                    this.$emit('onapprove', entity);
+                    console.log("Hasanyissue", this.hasanyissue)
+                    if (!this.hasanyissue) {
+                        this.$emit('onapprove', entity);
+                    }
+
                 },
                 unapprove: function (event) {
                     //var entity = {
@@ -1314,7 +1332,7 @@
                     var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
                     return isValid;
                 }
-            }, 
+            },
             methods: {
                 OnPrintCheckIssuePDF: function () {
                     var projectNumber = fnGetProjectNumber();
@@ -1439,7 +1457,7 @@
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
 
-                            <small>{{ !isrepaired ? 'Recheck Failed' : '' }}</small>
+                           
                                   
                             </div>
 
@@ -1581,6 +1599,8 @@
                         : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
                     //return (!this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified) && !this.isuservalidqualityinspector;
                 },
+
+
                 isverfiedcheckboxdisabled: function () {
 
                     var result = (!this.isuserloggedin
@@ -1679,6 +1699,22 @@
                 onresetclick: function (event) {
                     this.$emit('onresetclick', this.projectsheetqualitymoduledetailid);
                 },
+                repairCounter: function () {
+                    var entity = {
+                        projectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
+                        
+                    };
+
+                    var url = '/QualityModuleWorkflow/GetRepairCount';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                               this.repairCount = res;
+                            }
+                        });                   
+                },
+               
+
                 checkinrepair: function () {
                     this.ischeckedinrepair = !this.ischeckedinrepair;
                     var entity = {
@@ -1779,16 +1815,27 @@
 
                     }
                 },
-               
+
                 verify: function (event) {
+
+                   // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                    var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                    var userId = vm.user.userId;
+
 
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
                         EnteredValue: this.enteredvalue,
                         QualityCheckResultId: this.qualitycheckresultid,
-                        PicklistIds: this.picklistids
+                        PicklistIds: this.picklistids,
+                        UserId: userId,
+                        ProjectSheetId: projectSheetId,
+                        ProjectSheetQualityModuleId: ProjectSheetQualityModuleId,
+                        //StationId: recheckStationId,
                     };
+                    console.log("Verify====>", entity);
                     var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
                     if (event.target.checked) {
                         this.validateAnswer();
@@ -1830,12 +1877,22 @@
 
                 checkFinal: function (event) {
                     // console.log(event.target.checked);
+
+                    //var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                    var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                    var userId = vm.user.userId;
+
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
                         EnteredValue: this.enteredvalue,
                         QualityCheckResultId: this.qualitycheckresultid,
-                        PicklistIds: this.picklistids
+                        PicklistIds: this.picklistids,
+                        userId: userId,
+                        projectSheetId: projectSheetId,
+                        projectSheetQualityModuleId: ProjectSheetQualityModuleId,
+                       // stationId: recheckStationId,
                     };
 
                     var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsMoved';
@@ -2407,13 +2464,16 @@
                     }
                 },
                 verify: function (event) {
-
+                    var ProjectSheetId = vm.projectinfo.projectsheetid;
+                    var UserId = vm.user.userId;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
                         EnteredValue: this.enteredvalue,
                         QualityCheckResultId: this.qualitycheckresultid,
-                        PicklistIds: this.picklistids
+                        PicklistIds: this.picklistids,
+                        ProjectSheetId: ProjectSheetId,
+                        UserId: UserId
                     };
                     var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
                     if (event.target.checked) {
@@ -2455,13 +2515,24 @@
                 },
 
                 movetoissueremaining: function (event) {
+
+                   // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                    var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                    var userId = vm.user.userId;
+
+
                     // console.log(event.target.checked);
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         Comment: this.comment,
                         EnteredValue: this.enteredvalue,
                         QualityCheckResultId: this.qualitycheckresultid,
-                        PicklistIds: this.picklistids
+                        PicklistIds: this.picklistids,
+                        userId: userId,
+                        projectSheetId: projectSheetId,
+                        projectSheetQualityModuleId: ProjectSheetQualityModuleId,
+                        //stationId: recheckStationId,
                     };
 
                     var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsNotMoved';
@@ -3364,11 +3435,12 @@
                     }
                 },
                 makeNotVerify: function (event) {
-
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                    var userId = vm.user.userId;
                     if (event.target.checked == false) {
 
                         // make unverified
-                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid }))
+                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid, projectSheetId: projectSheetId, userId: userId }))
                             .then(function (res) {
                                 if (res.success) {
                                     //showSuccessToast(res.message, 'success');
@@ -3601,6 +3673,7 @@
             el: '#quality-module-app',
             data: {
                 isuserloggedin: false,
+                hasanyissues: false,
                 user: {
                     name: '',
                     username: '',
@@ -3743,6 +3816,8 @@
                         return false;
                     }
                 },
+
+
                 success: function () {
                     return (this.isanswered && !this.hadissue) || (this.isanswered && this.hadissue && this.isverified);
                 },
@@ -3775,6 +3850,10 @@
                     return this.questions.filter(function (item) {
                         return item.QualityInspectorId !== null && item.MovedToCheckInAtFinal && item.HadIssue && !item.IsVerified;
                     });
+                },
+
+                hasanyissue: function () {
+                    return this.checkatfinalcount > 0 || this.unansweredquestionscount > 0 || this.unresolvedissuescount > 0;
                 },
 
                 resolvedquestionscount: function () {
@@ -3822,6 +3901,10 @@
 
             },
             methods: {
+                sethasanyissues(event) {
+                    this.hasanyissues = event
+                },
+
                 startqualityinspection: function (event) {
                     var qualityModuleId = fnGetQualityModuleId();
                     var projectNumber = fnGetProjectNumber();
@@ -3898,6 +3981,7 @@
                     }
                 },
                 save: function (entity) {
+                    console.log("SaveRecord====>", entity);
                     // Used to change the current question index on answering question successfully
                     var this$ = this;
                     var url = '/QualityModuleWorkflow/RecordAnswer';
@@ -3921,6 +4005,7 @@
                         });
                 },
                 approve: function (entity) {
+
                     var url = '/QualityModuleWorkflow/ApproveProjectSheetQualityProcess';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
@@ -3939,8 +4024,13 @@
                         });
                 },
                 resetquestion: function (projectsheetqualitymoduledetailid) {
+                    var ProjectSheetId = vm.projectinfo.projectsheetid;
+                    var UserId = vm.user.userId;
                     var entity = {
-                        ProjectSheetQualityModuleDetailId: projectsheetqualitymoduledetailid
+                        ProjectSheetQualityModuleDetailId: projectsheetqualitymoduledetailid,
+                        ProjectSheetId: ProjectSheetId,
+                        UserId: UserId
+
                     };
                     var url = '/QualityModuleWorkflow/ResetQuestion';
                     postRequest(url, JSON.stringify(entity))
@@ -3958,8 +4048,11 @@
                         });
                 },
                 onunapprove: function () {
+                    var userId = vm.user.userId
                     var entity = {
-                        ProjectSheetQualityModuleId: this.qualitymoduleinfo.projectsheetqualitymoduleid
+                        ProjectSheetQualityModuleId: this.qualitymoduleinfo.projectsheetqualitymoduleid,
+                        ProjectSheetId: projectSheetId,
+                        UserId: userId
                     };
                     var url = '/QualityModuleWorkflow/MarkQualityModuleAsUnApproved';
                     postRequest(url, JSON.stringify(entity))

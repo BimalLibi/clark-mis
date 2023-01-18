@@ -989,9 +989,9 @@ namespace Service.Pattern.Service
                                                  where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
                                                  projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
                                                  &&
-                                                 (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue == true)
+                                                 (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true)
                                                  &&
-                                                 projectSheetQualityModuleItem.FinalApprovalDoneDateTime != null
+                                                projectSheetQualityModuleItem != null &&  projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
                                                  select
                                                  projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
@@ -1031,7 +1031,7 @@ namespace Service.Pattern.Service
 
                 }).ToList();               
 
-                foreach (var item in query.Where(cx => !projectSheetIdWithDefects.Any(projectSheetId => cx.projectSheetId == projectSheetId) && inspectedDateTime != null))
+                foreach (var item in query.Where(cx => projectSheetIdWithDefects.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;                    
                 }

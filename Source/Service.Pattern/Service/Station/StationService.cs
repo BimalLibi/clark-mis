@@ -323,6 +323,21 @@ namespace Service.Pattern.Service
 
             return result;
         }
+
+        public ValidationDTO UndoTriggerScan(Guid stationId, Guid projectSheetId, Guid userId)
+        {
+            var result = TriggerScan(stationId, projectSheetId, userId);
+            return result;
+        }
+
+        public string GetCurrentStation(Guid projectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(projectSheetId);
+            var currentStationId = projectSheet.CurrentStationId;
+            var stationService = GetById((Guid)currentStationId);
+            var processingStage = stationService.ProcessingStage.Name;
+            return processingStage;
+        }
         public ValidationDTO UpdateProjectSheet(Guid projectId, string processingStage, Guid userId, Guid stationId)
         {
             var result = new ValidationDTO();

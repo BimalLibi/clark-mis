@@ -8,5 +8,7 @@ namespace ManufacturingInformationSystem.UI.Models
     public class ResetQuestionRequestDTO
     {
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public Guid ProjectSheetId { get; set; }
+        public Guid UserId { get; set; }
     }
 }
