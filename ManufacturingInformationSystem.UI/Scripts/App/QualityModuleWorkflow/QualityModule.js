@@ -780,14 +780,14 @@
                 async approve(event) {
 
                     var projectSheetId = vm.projectinfo.projectsheetid;
-                    var recheckStationId = this.getRecheckStationId(projectSheetId);
-                    console.log("Recheck station on approve", recheckStationId);
+                    //var recheckStationId = this.getRecheckStationId(projectSheetId);
+                   // console.log("Recheck station on approve", recheckStationId);
 
                     var entity = {
                         ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId,
-                        StationId: recheckStationId,
-                        projectSheetId: projectSheetId,
-                        userId: vm.user.userId
+                        //StationId: recheckStationId,
+                        ProjectSheetId: projectSheetId,
+                        UserId: vm.user.userId
 
                     };
                     console.log("Hasanyissue", this.hasanyissue)
@@ -2114,6 +2114,7 @@
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                             </div>
+                            <div v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
@@ -2239,6 +2240,9 @@
                 },
                 isrepaired: function () {
                     return this.question.IsFixed;
+                },
+                RepairCount: function () {
+                    return this.question.RepairCount;
                 },
                 isverified: function () {
                     return this.question.IsVerified;
@@ -2455,6 +2459,7 @@
                 },
                 verify: function (event) {
                     var ProjectSheetId = vm.projectinfo.projectsheetid;
+                    var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                     var UserId = vm.user.userId;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
@@ -2463,7 +2468,8 @@
                         QualityCheckResultId: this.qualitycheckresultid,
                         PicklistIds: this.picklistids,
                         ProjectSheetId: ProjectSheetId,
-                        UserId: UserId
+                        UserId: UserId,
+                        ProjectSheetQualityModuleId: ProjectSheetQualityModuleId
                     };
                     var url = '/QualityModuleWorkFlow/MarkQuestionAsVerified';
                     if (event.target.checked) {
@@ -3356,7 +3362,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                                          
                             </div>
-                                 <div v-if="isverified">Recheck Passed</div>
+                                 <div v-if="RepairCount > 0 && isverified">Recheck Passed</div>
                            
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
@@ -3393,6 +3399,9 @@
                 isrepaired: function () {
                     return this.question.IsFixed;
                 },
+                RepairCount: function () {
+                    return this.question.RepairCount;
+                },
                 isverified: function () {
                     return this.question.IsVerified;
                 },
@@ -3427,11 +3436,12 @@
                 },
                 makeNotVerify: function (event) {
                     var projectSheetId = vm.projectinfo.projectsheetid;
+                    var projectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                     var userId = vm.user.userId;
                     if (event.target.checked == false) {
 
                         // make unverified
-                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid, projectSheetId: projectSheetId, userId: userId }))
+                        postRequest("/QualityModuleWorkFlow/MarkQuestionAsNotVerified", JSON.stringify({ ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid, projectSheetId: projectSheetId, userId: userId, projectSheetQualityModuleId: projectSheetQualityModuleId }))
                             .then(function (res) {
                                 if (res.success) {
                                     //showSuccessToast(res.message, 'success');
@@ -4040,9 +4050,10 @@
                 },
                 onunapprove: function () {
                     var userId = vm.user.userId
+                    var ProjectSheetId = vm.projectinfo.projectsheetid;
                     var entity = {
                         ProjectSheetQualityModuleId: this.qualitymoduleinfo.projectsheetqualitymoduleid,
-                        ProjectSheetId: projectSheetId,
+                        ProjectSheetId: ProjectSheetId,
                         UserId: userId
                     };
                     var url = '/QualityModuleWorkflow/MarkQualityModuleAsUnApproved';
