@@ -244,7 +244,7 @@ namespace Service.Pattern.Service
             int totalQuestion = projectSheetQualityModuleDetail.Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.MovedToCheckInAtFinal == null || !x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value)).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
-            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => (bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => ((bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal > 0)
             {
                 canTrigger = true;
@@ -265,7 +265,7 @@ namespace Service.Pattern.Service
             int totalQuestion = projectSheetQualityModuleDetail.Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.MovedToCheckInAtFinal == null || !x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value)).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
-            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => (bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => ((bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal == 0)
             {
                 canTrigger = true;
