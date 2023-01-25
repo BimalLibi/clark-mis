@@ -720,6 +720,7 @@
                 submit: function (event) {
                     var ProjectSheetId = vm.projectinfo.projectsheetid;
                     var userId = vm.user.userId;
+                    var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                     var entity = {
                         ProjectSheetQualityModuleDetailId: this.projectsheetqualitymoduledetailid,
                         QualityCheckResultId: this.qualitycheckresultid,
@@ -727,7 +728,8 @@
                         EnteredValue: this.enteredvalue,
                         Comment: this.comment,
                         ProjectSheetId: ProjectSheetId,
-                        UserId: userId
+                        UserId: userId,
+                        ProjectSheetQualityModuleId: ProjectSheetQualityModuleId
                     };
 
 
@@ -3451,6 +3453,7 @@
                                         timer: 3000,
                                         showConfirmButton: false
                                     });
+                                    event.target.checked = true;
                                     fnUpdateVueProps(res);
                                 } else {
 
