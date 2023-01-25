@@ -36,12 +36,14 @@ namespace Service.Pattern.Service
         private readonly IProcessingStageRepository _processStageRepo;
         private readonly IProjectSheetScheduleRepository _projectSheetScheduleRepo;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
         private readonly IProcessSheetSubScheduleService _processSheetSubSchedulesService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTSchedulesService;
         private readonly IProcessSheetMaterialsService _processSheetMaterialsService;
         private readonly IMessageNotification _iMessageNotification;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
+        private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -61,7 +63,9 @@ namespace Service.Pattern.Service
 ,
             IMessageNotification iMessageNotification,
             IProjectSheetService projectSheetService,
-            IProcessSheetCTWTScheduleService processSheetCTWTScheduleService)
+            IProcessSheetCTWTScheduleService processSheetCTWTScheduleService,
+            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
+            IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -80,6 +84,8 @@ namespace Service.Pattern.Service
             _iMessageNotification = iMessageNotification;
             _projectSheetService = projectSheetService;
             _processSheetCTWTScheduleService = processSheetCTWTScheduleService;
+            _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
+            _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
         }
 
         #endregion
@@ -250,6 +256,44 @@ namespace Service.Pattern.Service
                 processingStage = "";
             }
             return result;
+        }
+
+        public class RepairCountDto
+        {
+            public Guid ProjectSheetId { get; set; }
+            public int RepairCountSum { get; set; }
+        }
+        public List<RepairCountDto> RepairCountSum(Guid ProjectSheetId)
+        {
+            var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                    join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                    on psqm.Id equals psqmd.ProjectSheetQualityModuleId
+                                    join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
+                                    on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
+                                    from rcd in repairCountsDetails.DefaultIfEmpty()
+                                    where psqm.QualityModule.Name.Equals("Quality Module1") && psqm.ProjectSheetId.Equals(ProjectSheetId)
+                                    //projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
+
+                                    group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
+                                  into grp
+                                    select new
+                                    {
+                                        projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                        projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                        projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
+                                        repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
+
+                                    }).Distinct().ToList();
+
+            var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new RepairCountDto
+            {
+                ProjectSheetId = x.FirstOrDefault().projectSheetId,
+                RepairCountSum = x.Sum(y => y.repairCount),
+
+            }).ToList();
+
+            return repairCount;
+           
         }
         public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId)
         {
@@ -532,7 +576,7 @@ namespace Service.Pattern.Service
                 var _plannedSetGoals = new List<ProjectGoals>();
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
-
+                var repairCountSum = RepairCountSum(projectId);
                 if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
@@ -559,6 +603,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
                         //pss.ProjectSheetId,
                         stations = _obj
                     };
@@ -575,6 +620,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
                         //pss.ProjectSheetId,
                         stations = _obj
                     };
