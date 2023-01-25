@@ -263,7 +263,7 @@ namespace Service.Pattern.Service
             public Guid ProjectSheetId { get; set; }
             public int RepairCountSum { get; set; }
         }
-        public List<RepairCountDto> RepairCountSum(Guid ProjectSheetId)
+        private List<RepairCountDto> RepairCountSum(Guid ProjectSheetId)
         {
             var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
                                     join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
@@ -294,6 +294,44 @@ namespace Service.Pattern.Service
 
             return repairCount;
            
+        }
+
+        private bool ZeroDefectProject(Guid projectSheetId)
+        {
+            var projectSheetIdWithDefects = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                             join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                             on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                             where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") && projectSheetQualityModuleItem.ProjectSheetId.Equals(projectSheetId)
+                                             //projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                             &&
+                                             (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true)
+                                             &&
+                                             projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                             select
+                                             projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+            var projectSheetWithQaOfflineCompleted = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                                      join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                                      on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                                      where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") && projectSheetQualityModuleItem.ProjectSheetId.Equals(projectSheetId)
+                                                      //projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+
+                                                       &&
+                                                   projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+
+                                                      select
+                                                projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+            var zeroDefectProject = projectSheetWithQaOfflineCompleted.Except(projectSheetIdWithDefects);
+
+            if (zeroDefectProject.Any())
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
         public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId)
         {
@@ -577,6 +615,7 @@ namespace Service.Pattern.Service
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
                 var repairCountSum = RepairCountSum(projectId);
+                var isZeroDefectTruck = ZeroDefectProject(projectId);
                 if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
@@ -604,6 +643,7 @@ namespace Service.Pattern.Service
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
+                        zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
                     };
@@ -621,6 +661,7 @@ namespace Service.Pattern.Service
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
+                        zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
                     };
