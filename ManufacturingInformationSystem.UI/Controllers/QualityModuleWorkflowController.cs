@@ -405,7 +405,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }
+                }              
+
+                // Mark question as verified
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(
+                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
+                    markQuestionAsVerifiedRequest.Comment,
+                    markQuestionAsVerifiedRequest.EnteredValue,
+                    markQuestionAsVerifiedRequest.PicklistIds
+                    );
 
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == markQuestionAsVerifiedRequest.ProjectSheetQualityModuleId);
 
@@ -420,16 +428,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         _qualityModuleWorkflowService.ScanTrigger(markQuestionAsVerifiedRequest.ProjectSheetId, markQuestionAsVerifiedRequest.UserId);
                     }
                 }
-
-                // Mark question as verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(
-                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
-                    markQuestionAsVerifiedRequest.Comment,
-                    markQuestionAsVerifiedRequest.EnteredValue,
-                    markQuestionAsVerifiedRequest.PicklistIds
-                    );
-
-
 
                 return Json(new
                 {
@@ -485,7 +483,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }
+                }             
+
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkAsCheckAtFinalQuestion(
+                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
+                    markQuestionAsVerifiedRequest.Comment,
+                    markQuestionAsVerifiedRequest.EnteredValue,
+                    markQuestionAsVerifiedRequest.PicklistIds
+                    );
+
 
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == markQuestionAsVerifiedRequest.ProjectSheetQualityModuleId);
 
@@ -501,14 +507,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         _qualityModuleWorkflowService.ScanTrigger(markQuestionAsVerifiedRequest.ProjectSheetId, markQuestionAsVerifiedRequest.UserId);
                     }
                 }
-
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkAsCheckAtFinalQuestion(
-                    markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
-                    markQuestionAsVerifiedRequest.Comment,
-                    markQuestionAsVerifiedRequest.EnteredValue,
-                    markQuestionAsVerifiedRequest.PicklistIds
-                    );
-
 
                 return Json(new
                 {
@@ -548,7 +546,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }
+                }               
+
+                // Mark question as not verified
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(projectSheetQualityModuleDetailId);
 
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == projectSheetQualityModuleId);
 
@@ -563,10 +564,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         _qualityModuleWorkflowService.UndoScanTrigger(projectSheetId, userId);
                     }
                 }
-
-                // Mark question as not verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(projectSheetQualityModuleDetailId);
-
 
                 return Json(new
                 {
@@ -606,7 +603,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }
+                }               
+
+                // Mark question as not verified
+                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
+
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == projectSheetQualityModuleId);
                 var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
@@ -618,9 +619,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         _qualityModuleWorkflowService.UndoScanTrigger(projectSheetId, userId);
                     }
                 }
-
-                // Mark question as not verified
-                var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
 
                 return Json(new
                 {
@@ -659,9 +657,12 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
-                }
+                }              
 
-                var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x=>x.Id == approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                // Approve project sheet quality process 
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);
+
+                var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                 var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
@@ -674,11 +675,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         _qualityModuleWorkflowService.ScanTrigger(approveProjectSheetQualityProcessRequest.ProjectSheetId, approveProjectSheetQualityProcessRequest.UserId);
                     }
                 }
-
-                // Approve project sheet quality process 
-                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);
-
-
 
                 return Json(new
                 {
@@ -1199,7 +1195,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if (qualityModule.Name == "Quality Module1")
                 {
                     var canTrigger = this._qualityModuleWorkflowService.CanTriggerScanCondition2(model.ProjectSheetQualityModuleId);
-                    if (canTrigger == false)
+                    if (canTrigger == true)
                     {
                         _qualityModuleWorkflowService.UndoScanTrigger(model.ProjectSheetId, model.UserId);
                     }
