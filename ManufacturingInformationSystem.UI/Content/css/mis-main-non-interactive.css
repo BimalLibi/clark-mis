@@ -256,7 +256,7 @@ header h1 {
     display: block;
     padding: 1vh 1.5vh 1vh 2.4vh;
     color: rgb(11, 11, 11);
-    font-size: 3.6vh;
+    font-size: 3.2vh;
     font-weight: 700;
 }
 
@@ -349,7 +349,7 @@ header h1 {
 .status-group span {
     width: calc(100% / 6);
     margin: 0 3% 0 0;
-    padding: 7% 0;
+    padding: 5% 0;
     border: 3px solid rgb(178, 178, 178);
     border-radius: 0.5vh;
     box-shadow: 0 0.5vh 0.5vh 0 rgba(0, 0, 0, 0.3) inset, 0 0.5vh 0.4vh 0 rgba(255, 255, 255, 0.3);
