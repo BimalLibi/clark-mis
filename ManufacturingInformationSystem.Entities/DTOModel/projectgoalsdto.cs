@@ -33,6 +33,7 @@ namespace ManufacturingInformationSystem.Entities.Model
 	    public string color{get;set;}
         public int orderNumber { get; set; }
         public int repairCount { get; set; }
+        public bool zeroDefectTruck { get; set; }
 
         public IEnumerable<StationDTO> stations { get; set; }
 
