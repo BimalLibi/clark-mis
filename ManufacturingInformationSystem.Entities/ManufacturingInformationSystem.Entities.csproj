@@ -101,7 +101,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-   
     <Compile Include="Constants\AndonIssueResponseTypeConstant.cs" />
     <Compile Include="Constants\ProcessingStageConstants.cs" />
     <Compile Include="Constants\QualityCheckResultConstants.cs" />
@@ -116,6 +115,7 @@
     <Compile Include="DTOModel\ApplicationRoleDTO.cs" />
     <Compile Include="DTOModel\EmailTemplate.cs" />
     <Compile Include="DTOModel\MISImportDTO.cs" />
+    <Compile Include="DTOModel\OfflineCompletedDto.cs" />
     <Compile Include="DTOModel\ProcessSheetQualityModuleValidationDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetCTWTSchedulesDTO.cs" />
     <Compile Include="DTOModel\ProcessSheetCTWTSchedulePickListDTO.cs" />
