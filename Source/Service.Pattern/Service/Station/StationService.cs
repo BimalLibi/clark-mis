@@ -615,6 +615,17 @@ namespace Service.Pattern.Service
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
                 var repairCountSum = RepairCountSum(projectId);
+               
+                int sum = 0;
+                if(repairCountSum.Count == 0)
+                {
+                    sum = 0;
+                }
+                else
+                {
+                     sum = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum;
+                }
+               
                 var isZeroDefectTruck = ZeroDefectProject(projectId);
                 if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
                 {
@@ -642,7 +653,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
+                        repairCount = sum,
                         zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
@@ -660,7 +671,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum,
+                        repairCount = sum,
                         zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
