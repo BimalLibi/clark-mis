@@ -560,14 +560,18 @@
     }, 1000);
 
     Vue.component('project-stations', {
-        props: ['projectstations'],
+        props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectstations" v-bind:class="station.color"></span></span>'
+            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-else-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>', 
+      
     });
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectstations="projectitem.stations"></project-stations></div>',
+        template: '<div v-bind:t="projectitem.needsAnimation"><input type="hidden" v-bind:value="projectitem.needsAnimation" /><span class="eco" v-if="projectitem.isECO">E</span><span class="sequence-number">{{projectitem.sequenceNumber}}</span><span :class="lateproject">{{ projectitem.model }}-{{ projectitem.projectNumber}}</span><project-stations v-bind:projectitem="projectitem"></project-stations></div>',
+        mounted() {
+            console.log("ProjectsItem===>", this.projectitem)
+        },
         computed: {
             lateproject: function () {
                 return {
@@ -784,7 +788,9 @@
                         color: '',
                         orderNumber: 7
                     }
-                ]
+                ],
+                repairCount: '',
+                zeroDefectTruck:''
             });
 
             setGoalsApp.plannedGoals.lvlineDataSource.push({
@@ -842,7 +848,10 @@
                         color: '',
                         orderNumber: 7
                     }
-                ]
+                ],
+                repairCount: '',
+                zeroDefectTruck: ''
+
             });
 
             setGoalsApp.plannedGoals.class3lineDataSource.push({
@@ -901,7 +910,9 @@
                         color: '',
                         orderNumber: 7
                     }
-                ]
+                ],
+                repairCount: '',
+                zeroDefectTruck: ''
             });
         }
     }
@@ -1332,9 +1343,11 @@
                             setGoalsApp.plannedGoals[linePropertyName][i].isProjectCritical = val.items[j].isProjectCritical;
                             setGoalsApp.plannedGoals[linePropertyName][i].isProjectPastPromiseDate = val.items[j].isProjectPastPromiseDate;
                             setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                            setGoalsApp.plannedGoals[linePropertyName][i].zeroDefectTruck = val.items[j].zeroDefectTruck;
+                            setGoalsApp.plannedGoals[linePropertyName][i].repairCount = val.items[j].repairCount;
                             setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
 
-                            for (var cnt = 0; cnt < 6; cnt++) {
+                            for (var cnt = 0; cnt < 7; cnt++) {
                                 setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
                             }
 
