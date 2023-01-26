@@ -1145,6 +1145,8 @@ namespace Service.Pattern.Service
                 var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
                     .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
                     {
+                        zeroDefectTruck = false,
+                        repairCount = 0,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                         model = x.FirstOrDefault().model,
@@ -1173,6 +1175,73 @@ namespace Service.Pattern.Service
                                       select a)
                                  )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
                     }).ToList();
+                var projectSheetIds = query.Select(cx => cx.projectSheetId).ToList();
+
+                var projectSheetIdWithDefects = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                                 join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                                 on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                                 where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                                 projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                                 &&
+                                                 (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true)
+                                                 &&
+                                                 projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                                 select
+                                                 projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+                var projectSheetWithQaOfflineCompleted = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                                          join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                                          on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                                          where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                                          projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+
+                                                           &&
+                                                       projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+
+                                                          select
+                                                    projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+                var zeroDefectProject = projectSheetWithQaOfflineCompleted.Except(projectSheetIdWithDefects);
+
+                var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                        join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                        on psqm.Id equals psqmd.ProjectSheetQualityModuleId
+                                        join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
+                                        on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
+                                        from rcd in repairCountsDetails.DefaultIfEmpty()
+                                        where psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                        projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
+                                        group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
+                                   into grp
+                                        select new
+                                        {
+                                            projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                            projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                            projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
+                                            repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
+
+                                        }).Distinct().ToList();
+
+                var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
+                {
+                    ProjectSheetId = x.FirstOrDefault().projectSheetId,
+                    RepairCountSum = x.Sum(y => y.repairCount),
+
+                }).ToList();
+
+                foreach (var item in query.Where(cx => zeroDefectProject.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.zeroDefectTruck = true;
+                }
+
+                foreach (var item in query)
+                {
+                    foreach (var rc in repairCount.Where(x => x.ProjectSheetId == item.projectSheetId))
+                    {
+                        item.repairCount = rc.RepairCountSum;
+                    }
+                }
+
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
