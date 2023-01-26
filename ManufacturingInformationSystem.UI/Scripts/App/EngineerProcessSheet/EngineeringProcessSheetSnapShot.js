@@ -300,7 +300,7 @@
     Vue.component('project-stations', {
         props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-else-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>'
+            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>'
     });
 
     Vue.component('project-item', {
@@ -871,7 +871,7 @@
                     setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
                     setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
 
-                    for (var cnt = 0; cnt < 6; cnt++) {
+                    for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
                     }
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
@@ -969,16 +969,22 @@
                         orderNumber: 4
                     },
                     {
-                        name: 'Paint Inspection Station',
+                        name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 5
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 6
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 7
                     }
                 ]
             });
@@ -1016,18 +1022,24 @@
                         status: 'NoAction',
                         color: '',
                         orderNumber: 4
-                    },
+                    },                 
                     {
-                        name: 'Paint Inspection Station',
+                        name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 5
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 6
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 7
                     }
                 ]
             });
@@ -1067,16 +1079,22 @@
                         orderNumber: 4
                     },
                     {
-                        name: 'Paint Inspection Station',
+                        name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 5
                     },
                     {
-                        name: 'Completion Station',
+                        name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
                         orderNumber: 6
+                    },
+                    {
+                        name: 'Completion Station',
+                        status: 'NoAction',
+                        color: '',
+                        orderNumber: 7
                     }
                 ]
             });
