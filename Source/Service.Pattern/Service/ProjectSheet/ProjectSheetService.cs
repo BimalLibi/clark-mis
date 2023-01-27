@@ -947,7 +947,7 @@ namespace Service.Pattern.Service
                 var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
                     .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
                     {
-                       
+
                         zeroDefectTruck = false,
                         repairCount = 0,
                         projectSheetId = x.FirstOrDefault().projectSheetId,
@@ -999,8 +999,8 @@ namespace Service.Pattern.Service
                                                           join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
                                                           on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
                                                           where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
-                                                          projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)                                                       
-                                                          
+                                                          projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+
                                                            &&
                                                        projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
 
@@ -1008,6 +1008,14 @@ namespace Service.Pattern.Service
                                                     projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
                 var zeroDefectProject = projectSheetWithQaOfflineCompleted.Except(projectSheetIdWithDefects);
+
+                var qualityOfflineApproved = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                              join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                                on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                              where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                              projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                              && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                              select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
                 var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
                                         join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
@@ -1048,6 +1056,10 @@ namespace Service.Pattern.Service
                     }
                 }
 
+                foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.isQualityOfflineApproved = true;
+                }
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
@@ -1147,6 +1159,8 @@ namespace Service.Pattern.Service
                     {
                         zeroDefectTruck = false,
                         repairCount = 0,
+                        isQualityOfflineApproved = false,
+                        projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
                         model = x.FirstOrDefault().model,
@@ -1203,6 +1217,15 @@ namespace Service.Pattern.Service
 
                 var zeroDefectProject = projectSheetWithQaOfflineCompleted.Except(projectSheetIdWithDefects);
 
+
+                var qualityOfflineApproved = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                              join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                                on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                              where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                              projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                              && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                              select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
                 var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
                                         join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
                                         on psqm.Id equals psqmd.ProjectSheetQualityModuleId
@@ -1240,6 +1263,11 @@ namespace Service.Pattern.Service
                     {
                         item.repairCount = rc.RepairCountSum;
                     }
+                }
+
+                foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.isQualityOfflineApproved = true;
                 }
 
                 #region old query

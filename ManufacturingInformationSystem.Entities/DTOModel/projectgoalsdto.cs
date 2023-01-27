@@ -69,7 +69,7 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int orderNumber { get; set; }
         public bool zeroDefectTruck { get; set; }
         public int repairCount { get; set; } 
-       
+        public bool isQualityOfflineApproved { get; set; }
         public List<StationDTO> stations { get; set; }
     }
 
