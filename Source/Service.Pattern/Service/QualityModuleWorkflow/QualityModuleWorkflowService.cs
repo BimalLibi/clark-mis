@@ -70,7 +70,8 @@ namespace Service.Pattern.Service
                         IStationService stationService,
                         IProjectSheetService projectSheetService,
                         ITruckModelService truckModelService,
-                        ITruckModelCategoryService truckMCService)
+                        ITruckModelCategoryService truckMCService
+            )
         {
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -768,11 +769,22 @@ namespace Service.Pattern.Service
             this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.QualityModuleId == projectSheetQualityModuleDetail.ProjectSheetQualityModuleId);
+            var projectSheet = this._projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == projectSheetQualityModule.ProjectSheetId);
+
+            var station = this._stationService.GetById((Guid)projectSheet.CurrentStationId);
+            var processingStage = station.ProcessingStage.Name;
+
+
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
+            var broadCastingData =  this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+            this._stationService.BroadCastDailyProductionStatus(processingStage, broadCastingData, projectSheet);
             return projectSheetQualityModuleDetails.First();
         }
+
+
         public ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsVerified(Guid projectSheetQualityModuleDetailId)
         {
             var projectSheetQualityModuleDetail = this._projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleDetailId).First();
@@ -1689,22 +1701,22 @@ namespace Service.Pattern.Service
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
 
-            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().FirstOrDefault(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId);
+            //var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().FirstOrDefault(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId);
 
-            if (projectSheetQualityModuleDetailRepairCount != null)
-            {
-                this._projectSheetQualityModuleDetailRepairCountRepository.Delete(projectSheetQualityModuleDetailRepairCount);
-            }
+            //if (projectSheetQualityModuleDetailRepairCount != null)
+            //{
+            //    this._projectSheetQualityModuleDetailRepairCountRepository.Delete(projectSheetQualityModuleDetailRepairCount);
+            //}
 
-            var projectSheetQualityModuleDetailHistory = _projectSheetQualityModuleDetailRepairHistoryRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).ToList();
+            //var projectSheetQualityModuleDetailHistory = _projectSheetQualityModuleDetailRepairHistoryRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).ToList();
 
-            if (projectSheetQualityModuleDetailHistory != null)
-            {
-                foreach (var item in projectSheetQualityModuleDetailHistory)
-                {
-                    _projectSheetQualityModuleDetailRepairHistoryRepository.Delete(item);
-                }
-            }
+            //if (projectSheetQualityModuleDetailHistory != null)
+            //{
+            //    foreach (var item in projectSheetQualityModuleDetailHistory)
+            //    {
+            //        _projectSheetQualityModuleDetailRepairHistoryRepository.Delete(item);
+            //    }
+            //}
 
 
             // CHECK AND IF PRESENT DELETE THE RECORDS IN CHILD TABLES 
