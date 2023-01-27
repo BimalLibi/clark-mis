@@ -242,20 +242,26 @@ namespace Service.Pattern.Service
             var result = new ValidationDTO();
             result.Output = false;
             var query = _stationRepository.GetAllQueryable().Where(q => q.BarCode == barCode && q.IsActive).FirstOrDefault();
-            var model = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();            
+            var projectSheet = _projectSheetRepository.GetAllQueryable().Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).OrderByDescending(b => b.CreatedDate).FirstOrDefault();
 
 
             // Check 
             if (query != null)
             {
-                result = this.UpdateProjectSheet(model.Id, query.ProcessingStage.Name, userId, query.Id);
+                result = this.UpdateProjectSheet(projectSheet.Id, query.ProcessingStage.Name, userId, query.Id);
                 processingStage = query.ProcessingStage.Name;
+
+                var broadCastData = this.PreparedDataForBroadCastingDailyProductionStatus(projectSheet.Id);
+                result.Data = broadCastData.Data;
+
+                this.BroadCastDailyProductionStatus(processingStage, result, projectSheet);
             }
             else
             {
                 processingStage = "";
             }
             return result;
+
         }
 
         public class RepairCountDto
@@ -293,7 +299,7 @@ namespace Service.Pattern.Service
             }).ToList();
 
             return repairCount;
-           
+
         }
 
         private bool ZeroDefectProject(Guid projectSheetId)
@@ -355,48 +361,11 @@ namespace Service.Pattern.Service
                     //return Json(new { success = false, message = "Query cannot be processed at the moment." }, JsonRequestBehavior.AllowGet);
                 }
 
-                var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
-                var plannedSetGoals = goals.plannedSetGoals;
-                var plannedOfflineGoals = goals.plannedOfflineGoals;
-                //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
-                var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
-                _iMessageNotification.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+                //call braoadcast here
+                var broadCastData = this.PreparedDataForBroadCastingDailyProductionStatus(projectSheetId);
+                result.Data = broadCastData.Data;
 
-                if (processingStage == "Set Station")
-                {
-                    // Broadcast remove from subschedule
-                    string[] pNum = projectSheet.ProjectNumber.Split('-');
-                    if (pNum.Length == 2)
-                    {
-                        _iMessageNotification.BroadcastRemoveSubScheduleEvent(pNum[1].Trim());
-                    }
-
-                    // Broadcast CTWT SET Stage change event
-                    var ctwtScheduleList = _processSheetCTWTScheduleService.GetCTWTSchedules();
-                    _iMessageNotification.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
-
-                    // Broadcast Materials SET Stage change event
-                    var materialsList = _processSheetMaterialsService.GetMaterials();
-                    _iMessageNotification.BroadcastMaterialsChangeEvent(materialsList);
-                }
-                else if (processingStage == "Offline Station")
-                {
-                    // Broadcast remove from CTWT Schedule
-                    string[] pNum = projectSheet.ProjectNumber.Split('-');
-                    if (pNum.Length == 2)
-                    {
-                        _iMessageNotification.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
-                    }
-                }
-                else if (processingStage == "Closed Station")
-                {
-                    // Broadcast remove from Materials Status
-                    string[] pNum = projectSheet.ProjectNumber.Split('-');
-                    if (pNum.Length == 2)
-                    {
-                        _iMessageNotification.BroadcastRemoveMaterialsEvent(pNum[1].Trim());
-                    }
-                }
+                this.BroadCastDailyProductionStatus(processingStage, result, projectSheet);
             }
             else
             {
@@ -594,112 +563,10 @@ namespace Service.Pattern.Service
                 #endregion
 
                 result.Output = _unitOfWork.Commit();
-                if (!result.Output)
-                {
-                    result.Message = "The process cannot be continued because of error.";
-                    return result;
-                }
 
-                //signalR
-
-                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Id != lastStage.Id)
-                         select new StationDTO()
-                         {
-                             name = x.Name,
-                             status = "NoAction",
-                             color = "",
-                             orderNumber = x.SequenceNumber
-                         });
-
-                var _plannedSetGoals = new List<ProjectGoals>();
-                var _plannedOfflineGoals = new List<ProjectGoals>();
-                //var _plannedGoals = new List<ProjectGoals>();
-                var repairCountSum = RepairCountSum(projectId);
-               
-                int sum = 0;
-                if(repairCountSum.Count == 0)
-                {
-                    sum = 0;
-                }
-                else
-                {
-                     sum = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectId).RepairCountSum;
-                }
-               
-                var isZeroDefectTruck = ZeroDefectProject(projectId);
-                if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId, isLastStage))
-                {
-                    var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
-                    {
-                        name = st.ProcessingStage.Name,
-                        status = st.ScanStatus.Name,
-                        color = st.ScanStatus.ColorCode,
-                        orderNumber = st.ProcessingStage.SequenceNumber
-                    }).Concat(
-                                       (from a in c
-                                        where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
-                                         .Contains(a.name)
-                                        select a)
-                                   ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
-                    var _goalsSet = new ProjectGoals()
-                    {
-                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
-                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate ?? null,
-                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
-                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
-                        isDisplayed = true,
-                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
-                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = sum,
-                        zeroDefectTruck = isZeroDefectTruck,
-                        //pss.ProjectSheetId,
-                        stations = _obj
-                    };
-
-                    var _goalsOffline = new ProjectGoals()
-                    {
-                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
-                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
-                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
-                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedOfflineDate ?? null,
-                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
-                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
-                        isDisplayed = true,
-                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
-                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = sum,
-                        zeroDefectTruck = isZeroDefectTruck,
-                        //pss.ProjectSheetId,
-                        stations = _obj
-                    };
-
-
-                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
-                    //{
-                    _plannedSetGoals.Add(_goalsSet);
-                    //}
-                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
-                    //{
-                    _plannedOfflineGoals.Add(_goalsOffline);
-                    //_plannedGoals.Add(_goals);
-
-                    //}
-                }
-                ProjectGoalsDTO _dto = new ProjectGoalsDTO()
-                {
-                    plannedSetGoals = _plannedSetGoals,
-                    plannedOfflineGoals = _plannedOfflineGoals,
-                    //plannedGoals=_plannedGoals
-                };
-
-                result.Message = "Station Successfully Updated";
-                result.Data = JsonConvert.SerializeObject(_dto);
-
+                //result.Message = "The process cannot be continued because of error.";
                 return result;
+
             }
             catch (DbUpdateException ex)
             {
@@ -1132,6 +999,179 @@ namespace Service.Pattern.Service
 
             // return invalid response
             return Tuple.Create(false, result);
+        }
+
+        
+
+        public ValidationDTO PreparedDataForBroadCastingDailyProductionStatus(Guid projectSheetId)
+        {
+            //signalR
+            var result = new ValidationDTO();
+            try
+            {
+                var lastStage = _processStageRepo.TableAsNoTracking.OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
+                var model = _projectSheetRepository.GetAllQueryable().Where(q => q.Id == projectSheetId).FirstOrDefault();
+                var station = this._stationRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == model.CurrentStationId && x.IsActive);
+                var processingStage = station.ProcessingStage.Name;
+
+                var isLastStage = false;//use for broadcast
+                                        //var _previousAndCurrentStages = _processStageRepo.TableAsNoTracking.Where(x => x.SequenceNumber <= _currentStageSequenceNumber).OrderByDescending(x => x.SequenceNumber).ToList();//Order by descendding so that first item is current station
+                if (processingStage == lastStage.Name)//when scan station is at completion station the there are no issues in previous stations so all station status is resolved/Green
+                {
+                    isLastStage = true;
+                }
+                var c = (from x in _processStageRepo.TableAsNoTracking.Where(x => x.Id != lastStage.Id)
+                         select new StationDTO()
+                         {
+                             name = x.Name,
+                             status = "NoAction",
+                             color = "",
+                             orderNumber = x.SequenceNumber
+                         });
+
+                var _plannedSetGoals = new List<ProjectGoals>();
+                var _plannedOfflineGoals = new List<ProjectGoals>();
+                //var _plannedGoals = new List<ProjectGoals>();
+                var repairCountSum = RepairCountSum(projectSheetId);
+
+                int sum = 0;
+                if (repairCountSum.Count == 0)
+                {
+                    sum = 0;
+                }
+                else
+                {
+                    sum = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectSheetId).RepairCountSum;
+                }
+
+                var isZeroDefectTruck = ZeroDefectProject(projectSheetId);
+                var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
+                if (this.IsThisProjectScheduled(projectSheetId, isLastStage))
+                {
+                    var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
+                    {
+                        name = st.ProcessingStage.Name,
+                        status = st.ScanStatus.Name,
+                        color = st.ScanStatus.ColorCode,
+                        orderNumber = st.ProcessingStage.SequenceNumber
+                    }).Concat(
+                                       (from a in c
+                                        where !(_projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => st.ProcessingStage.Name))
+                                         .Contains(a.name)
+                                        select a)
+                                   ).Where(y => y.name != "Closed Station").OrderBy(x => x.orderNumber);
+                    var _goalsSet = new ProjectGoals()
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedSetDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        repairCount = sum,
+                        zeroDefectTruck = isZeroDefectTruck,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
+
+                    var _goalsOffline = new ProjectGoals()
+                    {
+                        name = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        classLine = objProjectSheetStationScanLog.ProjectSheet.TruckModel.TruckModelCategory.Name.ToLower(),
+                        model = objProjectSheetStationScanLog.ProjectSheet.TruckModel.Caption,
+                        sequenceNumber = objProjectSheetStationScanLog.ProjectSheet.SequenceNumber,
+                        plannedDate = (DateTime?)objProjectSheetStationScanLog.ProjectSheet.PlannedOfflineDate ?? null,
+                        currentStation = objProjectSheetStationScanLog.Station.ProcessingStage.Name,
+                        projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
+                        isDisplayed = true,
+                        actualSetDate = (DateTime?)model.ActualSetDate ?? null,
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
+                        repairCount = sum,
+                        zeroDefectTruck = isZeroDefectTruck,
+                        //pss.ProjectSheetId,
+                        stations = _obj
+                    };
+
+
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedSetGoals.Add(_goalsSet);
+                    //}
+                    //if (this.IsThisProjectScheduled(objProjectSheetStationScanLog.ProjectSheetId))
+                    //{
+                    _plannedOfflineGoals.Add(_goalsOffline);
+                    //_plannedGoals.Add(_goals);
+
+                    //}
+                }
+                ProjectGoalsDTO _dto = new ProjectGoalsDTO()
+                {
+                    plannedSetGoals = _plannedSetGoals,
+                    plannedOfflineGoals = _plannedOfflineGoals,
+                    //plannedGoals=_plannedGoals
+                };
+
+                result.Message = "Station Successfully Updated";
+                result.Data = JsonConvert.SerializeObject(_dto);
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                result.Output = false;
+                result.Message = ex.Message;
+                return result;
+            }
+        }
+
+        public void BroadCastDailyProductionStatus(string processingStage, ValidationDTO result, ProjectSheet projectSheet)
+        {
+            var goals = JsonConvert.DeserializeObject<ProjectGoalsDTO>(result.Data);
+            var plannedSetGoals = goals.plannedSetGoals;
+            var plannedOfflineGoals = goals.plannedOfflineGoals;
+            //var monthlySetGoals = _projectSheetService.GetMonthlySetGoals();
+            var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
+            _iMessageNotification.BroadcastStationChangeEvent(plannedSetGoals, plannedOfflineGoals, monthlyOfflineGoals);
+
+            if (processingStage == "Set Station")
+            {
+                // Broadcast remove from subschedule
+                string[] pNum = projectSheet.ProjectNumber.Split('-');
+                if (pNum.Length == 2)
+                {
+                    _iMessageNotification.BroadcastRemoveSubScheduleEvent(pNum[1].Trim());
+                }
+
+                // Broadcast CTWT SET Stage change event
+                var ctwtScheduleList = _processSheetCTWTScheduleService.GetCTWTSchedules();
+                _iMessageNotification.BroadcastCTWTSchedulePicklistChangeEvent(ctwtScheduleList);
+
+                // Broadcast Materials SET Stage change event
+                var materialsList = _processSheetMaterialsService.GetMaterials();
+                _iMessageNotification.BroadcastMaterialsChangeEvent(materialsList);
+            }
+            else if (processingStage == "Offline Station")
+            {
+                // Broadcast remove from CTWT Schedule
+                string[] pNum = projectSheet.ProjectNumber.Split('-');
+                if (pNum.Length == 2)
+                {
+                    _iMessageNotification.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
+                }
+            }
+            else if (processingStage == "Closed Station")
+            {
+                // Broadcast remove from Materials Status
+                string[] pNum = projectSheet.ProjectNumber.Split('-');
+                if (pNum.Length == 2)
+                {
+                    _iMessageNotification.BroadcastRemoveMaterialsEvent(pNum[1].Trim());
+                }
+            }
         }
 
         #endregion

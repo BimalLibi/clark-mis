@@ -23,6 +23,8 @@ namespace Service.Pattern.Service
         bool checkIfScanAtSameStation(string projectBarcode, string stationBarcode);
         ValidationDTO CanProjectBeScanned(string barcode, string barcodeNumber);
         ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId);
+        ValidationDTO PreparedDataForBroadCastingDailyProductionStatus(Guid projectSheetId);
+        void BroadCastDailyProductionStatus(string processingStage, ValidationDTO result, ProjectSheet projectSheet);
         
     }
 }
