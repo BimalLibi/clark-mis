@@ -1128,6 +1128,7 @@
     <Content Include="Content\css\mis-main-non-interactive.css" />
     <Content Include="Content\css\mis-main-ctwtschedule.css" />
     <Content Include="Content\css\mis-main-materials.css" />
+    <Content Include="Content\css\mis-main-qualitybuvisibility.css" />
     <Content Include="Content\css\mis-main-subschedule.css" />
     <Content Include="Content\css\mis-main.css" />
     <Content Include="Content\css\production-status-board.css" />
