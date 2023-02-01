@@ -845,6 +845,7 @@
         setGoalsLineWise.push({
             lineName: "class3line",
             items: setGoalsLocal.filter(function (el) { return el["classLine"] === "class3line" }).filter(function (e, i) {
+
                 return i >= startIndex && i <= endIndex;
             })
         });
@@ -852,10 +853,124 @@
 
         $(setGoalsLineWise).each(function (index, val) {
             if (val.items.length > 0) {
+
                 //$("#set-goal ." + val.lineName + " ul").empty();
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
                 var pageEvenOrOdd = (pageIndex + 1) % 2;
+                function resolveIsPending(stationName, stations, projectNo) {
+                    console.log("stationName", stationName);
+                    console.log("station", stations);
+                    switch (stationName) {
+
+                        case 'Set Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasNoAction = true;
+                                el.stations.forEach(station => {
+                                    if (station["status"] !== "NoAction") {
+                                        hasNoAction = false;
+                                    }
+                                })
+                                if (hasNoAction) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasNoAction===>", setGoalsLocal);
+                            break;
+                        case 'Offline Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasSetStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "Set Station" && station["status"] === "InProcess") {
+                                        hasSetStation = true;
+                                    }
+                                })
+                                if (hasSetStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasSetStation===>", setGoalsLocal);
+
+                            break;
+                        case 'QA Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasOfflineStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "Offline Station" && station["status"] === "InProcess") {
+                                        hasOfflineStation = true;
+                                    }
+                                })
+                                if (hasOfflineStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasOfflineStation===>", setGoalsLocal);
+
+                            break;
+                        case 'Adjustment Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasQaStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "QA Station" && station["status"] === "InProcess") {
+                                        hasQaStation = true;
+                                    }
+                                })
+                                if (hasQaStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasQaStation===>", setGoalsLocal);
+                            break;
+                        case 'ReCheck Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasAdjustmentStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "Adjustment Station" && station["status"] === "InProcess") {
+                                        hasAdjustmentStation = true;
+                                    }
+                                })
+                                if (hasAdjustmentStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasAdjustmentStation===>", setGoalsLocal);
+
+                            break;
+                        case 'Paint Inspection Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasReCheckStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
+                                        hasReCheckStation = true;
+                                    }
+                                })
+                                if (hasReCheckStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasReCheckStation===>", setGoalsLocal);
+                            break;
+                        case 'Completion Station':
+                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                                let hasBuStation = false;
+                                el.stations.forEach(station => {
+                                    if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
+                                        hasBuStation = true;
+                                    }
+                                })
+                                if (hasBuStation) {
+                                    return el;
+                                }
+                            });
+                            console.log("setGoalsLocalhasBuStation===>", setGoalsLocal);
+
+                            break;
+                        default:
+                            console.log("defaut block")
+                    }
+
+                    return false;
+                }
                 for (var j = 0; j < iLength; j++) {
                     var i = 0;
                     if (pageEvenOrOdd != 0) {
@@ -869,11 +984,16 @@
                     setGoalsApp.plannedGoals[linePropertyName][i].model = val.items[j].model;
                     setGoalsApp.plannedGoals[linePropertyName][i].sequenceNumber = val.items[j].sequenceNumber;
                     setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
+                    setGoalsApp.plannedGoals[linePropertyName][i].currentStation = val.items[j].currentStation;
                     setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
 
                     for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
+                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations, val.items[j].projectNumber);
+
                     }
+
+
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[0].color = val.items[j].stations[0].color;
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[1].color = val.items[j].stations[1].color;
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[2].color = val.items[j].stations[2].color;
@@ -886,7 +1006,11 @@
             //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
             //})
         });
+
+
     }
+
+
     function renderOfflineGoalsElement() {
         var startIndex = pageSize * (pageIndexOffline - 1);
         var endIndex = startIndex + pageSize - 1;
@@ -930,6 +1054,7 @@
         });
     }
     function initializeLineDataSource(setGoalsApp, pageSize) {
+
         setGoalsApp.plannedGoals.hvlineDataSource = [];
         setGoalsApp.plannedGoals.lvlineDataSource = [];
         setGoalsApp.plannedGoals.class3lineDataSource = [];
@@ -1022,7 +1147,7 @@
                         status: 'NoAction',
                         color: '',
                         orderNumber: 4
-                    },                 
+                    },
                     {
                         name: 'ReCheck Station',
                         status: 'NoAction',
