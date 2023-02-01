@@ -878,7 +878,7 @@
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
                 var pageEvenOrOdd = (pageIndex + 1) % 2;
-                function resolveIsPending(stationName, stations, projectNo) {
+                function resolveIsPending(stationName, stations) {
                     console.log("stationName", stationName);
                     console.log("station", stations);
                     switch (stationName) {
@@ -1009,7 +1009,7 @@
 
                     for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations, val.items[j].projectNumber);
+                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
 
                     }
 
