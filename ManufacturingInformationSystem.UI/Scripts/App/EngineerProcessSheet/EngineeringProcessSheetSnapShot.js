@@ -388,6 +388,7 @@
         var app = new Vue({
             el: el,
             data: {
+                selectedStation: null,
                 plannedGoals: {
                     hvlineDataSource: [],
                     lvlineDataSource: [],
@@ -448,6 +449,17 @@
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "hvline";
                     });
+                    var self = this
+                    // TODO apply this.selectedStation
+                    arr = arr.filter(function (el) {
+                        if (self.selectedStation) {
+                            if (self.selectedStation == "set") {
+                                return el.stations[0].isPending;
+                            }
+                        } else {
+                            return true;
+                        }
+                    });
 
                     arr = AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                     return arr;
@@ -495,6 +507,14 @@
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
                     _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
+                    return;
+                },
+                handleStationFilter: function (event, stationIdentifier) {
+                    if (this.selectedStation == stationIdentifier) {
+                        this.selectedStation = null;
+                    } else {
+                        this.selectedStation = stationIdentifier;
+                    }
                     return;
                 }
             },
