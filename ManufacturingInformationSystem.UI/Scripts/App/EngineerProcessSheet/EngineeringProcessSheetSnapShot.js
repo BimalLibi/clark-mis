@@ -240,6 +240,7 @@
         ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp, colorBlinkLoc) {
             if (setGoalsResp[0].success) {
                 setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
+                setGoals[1] = "test";
             }
             if (offlineGoalsResp[0].success) {
                 offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
@@ -384,7 +385,9 @@
 
     function createVueInstance(el, goalsSource, station, blinkColor) {
         //console.log("gs" + goalsSource);
-        //console.log(goalsSource);
+        console.log("Goalsourcelog",goalsSource);
+       
+
         var app = new Vue({
             el: el,
             data: {
@@ -456,6 +459,24 @@
                             if (self.selectedStation == "set") {
                                 return el.stations[0].isPending;
                             }
+                            else if (self.selectedStation == "offline") {
+                                return el.stations[1].isPending;
+                            }
+                            else if (self.selectedStation == "insp") {
+                                return el.stations[2].isPending;
+                            }
+                            else if (self.selectedStation == "adj") {
+                                return el.stations[3].isPending;
+                            }
+                            else if (self.selectedStation == "rec") {
+                                return el.stations[4].isPending;
+                            }
+                            else if (self.selectedStation == "bu") {
+                                return el.stations[5].isPending;
+                            }
+                            else if (self.selectedStation == "comp") {
+                                return el.stations[6].isPending;
+                            }
                         } else {
                             return true;
                         }
@@ -481,11 +502,71 @@
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "lvline";
                     });
+                    var self = this
+                    // TODO apply this.selectedStation
+                    arr = arr.filter(function (el) {
+                        if (self.selectedStation) {
+                            if (self.selectedStation == "set") {
+                                return el.stations[0].isPending;
+                            }
+                            else if (self.selectedStation == "offline") {
+                                return el.stations[1].isPending;
+                            }
+                            else if (self.selectedStation == "insp") {
+                                return el.stations[2].isPending;
+                            }
+                            else if (self.selectedStation == "adj") {
+                                return el.stations[3].isPending;
+                            }
+                            else if (self.selectedStation == "rec") {
+                                return el.stations[4].isPending;
+                            }
+                            else if (self.selectedStation == "bu") {
+                                return el.stations[5].isPending;
+                            }
+                            else if (self.selectedStation == "comp") {
+                                return el.stations[6].isPending;
+                            }
+                        } else {
+                            return true;
+                        }
+                    });
+
                     return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                 },
                 class3lineGoals: function () {
                     var arr = this.goals.filter(function (el) {
                         return el["classLine"] == "class3line";
+                    });
+
+                    var self = this
+                    // TODO apply this.selectedStation
+                    arr = arr.filter(function (el) {
+                        if (self.selectedStation) {
+                            if (self.selectedStation == "set") {
+                                return el.stations[0].isPending;
+                            }
+                            else if (self.selectedStation == "offline") {
+                                return el.stations[1].isPending;
+                            }
+                            else if (self.selectedStation == "insp") {
+                                return el.stations[2].isPending;
+                            }
+                            else if (self.selectedStation == "adj") {
+                                return el.stations[3].isPending;
+                            }
+                            else if (self.selectedStation == "rec") {
+                                return el.stations[4].isPending;
+                            }
+                            else if (self.selectedStation == "bu") {
+                                return el.stations[5].isPending;
+                            }
+                            else if (self.selectedStation == "comp") {
+                                return el.stations[6].isPending;
+                            }
+                        } else {
+                            return true;
+                        }
                     });
                     return AddDummyDataToArr(arr.sortBy('sequenceNumber', 0, parseInt));//.sortBy('plannedDate', 1));
                 },
@@ -509,7 +590,7 @@
                     _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
                     return;
                 },
-                handleStationFilter: function (event, stationIdentifier) {
+                handleStationFilter: function (stationIdentifier, event) {
                     if (this.selectedStation == stationIdentifier) {
                         this.selectedStation = null;
                     } else {
@@ -547,6 +628,9 @@
                 class3lineAchievedPercent: function (newValue, oldValue) {
                     animateGoalPercent(newValue, oldValue, this, "animatedclass3lineAchievedPercent", 500);
                 }
+            },
+            mounted() {
+                console.log(this.goals, "Goals")
             }
         });
 
@@ -592,43 +676,50 @@
                             name: 'Set Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 1
+                            orderNumber: 1,
+                            isPending: 'true'
                         },
                         {
                             name: 'Offline Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 2
+                            orderNumber: 2,
+                            isPending: ''
                         },
                         {
                             name: 'QA Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 3
+                            orderNumber: 3,
+                            isPending: ''
                         },
                         {
                             name: 'Adjustment Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 4
+                            orderNumber: 4,
+                            isPending: ''
                         },
                         {
                             name: 'Recheck Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 5
+                            orderNumber: 5,
+                            isPending: ''
                         },
                         {
                             name: 'Paint Inspection Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 6
+                            orderNumber: 6,
+                            isPending: ''
                         },
                         {
                             name: 'Completion Station',
                             status: 'NoAction',
                             color: '',
-                            orderNumber: 7
+                            orderNumber: 7,
+                            isPending: ''
                         }
                     ]
                 })
@@ -870,6 +961,7 @@
             })
         });
 
+       
 
         $(setGoalsLineWise).each(function (index, val) {
             if (val.items.length > 0) {
@@ -878,13 +970,13 @@
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
                 var pageEvenOrOdd = (pageIndex + 1) % 2;
+               // var setGoal = setGoals.sortBy('sequenceNumber', 0, parseInt);
                 function resolveIsPending(stationName, stations) {
-                    console.log("stationName", stationName);
-                    console.log("station", stations);
-                    switch (stationName) {
+                    console.log(stationName, "stationName");
+                    switch (stationName) {                     
 
                         case 'Set Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasNoAction = true;
                                 el.stations.forEach(station => {
                                     if (station["status"] !== "NoAction") {
@@ -892,13 +984,17 @@
                                     }
                                 })
                                 if (hasNoAction) {
-                                    return el;
+                                    return "true";
+                                } else {
+                                    return "false";
                                 }
                             });
-                            console.log("setGoalsLocalhasNoAction===>", setGoalsLocal);
-                            break;
+                            console.log("setGoalshasNoAction===>", setGoals);
+                            //return setGoals.length > 0 ? true : false;
+                        // break;
                         case 'Offline Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+
+                            setGoals = setGoals.filter(function (el) {
                                 let hasSetStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "Set Station" && station["status"] === "InProcess") {
@@ -906,14 +1002,16 @@
                                     }
                                 })
                                 if (hasSetStation) {
-                                    return el;
-                                }
+                                    return "true";
+                                } else {
+                                    return "false";
+                                } 
                             });
-                            console.log("setGoalsLocalhasSetStation===>", setGoalsLocal);
-
-                            break;
+                            console.log("setGoalshasSetStation===>", setGoals);
+                           // return setGoals.length > 0 ? true : false;
+                        //break;
                         case 'QA Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasOfflineStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "Offline Station" && station["status"] === "InProcess") {
@@ -921,14 +1019,17 @@
                                     }
                                 })
                                 if (hasOfflineStation) {
-                                    return el;
-                                }
+                                    return "true";
+                                } else {
+                                    return "false";
+                                } 
+                                
                             });
-                            console.log("setGoalsLocalhasOfflineStation===>", setGoalsLocal);
-
-                            break;
+                            console.log("setGoalshasOfflineStation===>", setGoals);
+                           // return setGoals.length > 0 ? true : false;
+                        //break;
                         case 'Adjustment Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasQaStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "QA Station" && station["status"] === "InProcess") {
@@ -936,13 +1037,16 @@
                                     }
                                 })
                                 if (hasQaStation) {
-                                    return el;
-                                }
+                                    return "true";
+                                } else {
+                                    return "false";
+                                } 
                             });
-                            console.log("setGoalsLocalhasQaStation===>", setGoalsLocal);
-                            break;
+                            console.log("setGoalshasQaStation===>", setGoals);
+                            //return setGoals.length > 0 ? true : false;
+                        //break;
                         case 'ReCheck Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasAdjustmentStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "Adjustment Station" && station["status"] === "InProcess") {
@@ -950,14 +1054,17 @@
                                     }
                                 })
                                 if (hasAdjustmentStation) {
-                                    return el;
+                                    return "true";
+                                } else {
+                                    return "false";
+                                
                                 }
                             });
-                            console.log("setGoalsLocalhasAdjustmentStation===>", setGoalsLocal);
-
-                            break;
+                            console.log("setGoalshasAdjustmentStation===>", setGoals);
+                           // return setGoals.length > 0 ? true : false;
+                        //break;
                         case 'Paint Inspection Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasReCheckStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
@@ -965,13 +1072,16 @@
                                     }
                                 })
                                 if (hasReCheckStation) {
-                                    return el;
-                                }
+                                    return "true";
+                                } else {
+                                    return "false";
+                                } 
                             });
-                            console.log("setGoalsLocalhasReCheckStation===>", setGoalsLocal);
-                            break;
+                           // return setGoals.length > 0 ? true : false;
+                            console.log("setGoalshasReCheckStation===>", setGoals);
+                        //break;
                         case 'Completion Station':
-                            setGoalsLocal = setGoalsLocal.filter(function (el) {
+                            setGoals = setGoals.filter(function (el) {
                                 let hasBuStation = false;
                                 el.stations.forEach(station => {
                                     if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
@@ -979,17 +1089,19 @@
                                     }
                                 })
                                 if (hasBuStation) {
-                                    return el;
-                                }
+                                    return "true";
+                                } else {
+                                    return "false";
+                                } 
                             });
-                            console.log("setGoalsLocalhasBuStation===>", setGoalsLocal);
-
-                            break;
+                            console.log("setGoalshasBuStation===>", setGoals);
+                            //return setGoals.length > 0 ? true : false;
+                        // break;
                         default:
-                            console.log("defaut block")
+                            console.log("default block")
                     }
 
-                    return false;
+                    //return false;
                 }
                 for (var j = 0; j < iLength; j++) {
                     var i = 0;
@@ -1009,7 +1121,9 @@
 
                     for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
+                        var resolvePending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations)
+                        console.log(resolvePending, "resolvePending");
+                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolvePending; //resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
 
                     }
 
@@ -1021,6 +1135,7 @@
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[4].color = val.items[j].stations[4].color;
                     //setGoalsApp.plannedGoals[linePropertyName][i].stations[5].color = val.items[j].stations[5].color;
                 }
+                console.log(setGoalsApp, "setGoalsApp");
             }
             //$(val.items).each(function (ii, vv) {
             //    $("#set-goal ." + val.lineName + " ul").append("<li style='display:none;'>" + vv.projectNumber + "</li>");
@@ -1029,7 +1144,6 @@
 
 
     }
-
 
     function renderOfflineGoalsElement() {
         var startIndex = pageSize * (pageIndexOffline - 1);
@@ -1073,6 +1187,7 @@
             })
         });
     }
+
     function initializeLineDataSource(setGoalsApp, pageSize) {
 
         setGoalsApp.plannedGoals.hvlineDataSource = [];
@@ -1093,43 +1208,50 @@
                         name: 'Set Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 1
+                        orderNumber: 1,
+                        isPending: ''
                     },
                     {
                         name: 'Offline Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 2
+                        orderNumber: 2,
+                        isPending: ''
                     },
                     {
                         name: 'QA Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 3
+                        orderNumber: 3,
+                        isPending: ''
                     },
                     {
                         name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 4
+                        orderNumber: 4,
+                        isPending: ''
                     },
                     {
                         name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 5
+                        orderNumber: 5,
+                        isPending: ''
                     },
                     {
                         name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 6
+                        orderNumber: 6,
+                        isPending: ''
                     },
                     {
                         name: 'Completion Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 7
+                        orderNumber: 7,
+                        isPending: ''
                     }
                 ]
             });
@@ -1148,43 +1270,50 @@
                         name: 'Set Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 1
+                        orderNumber: 1,
+                        isPending: ''
                     },
                     {
                         name: 'Offline Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 2
+                        orderNumber: 2,
+                        isPending: ''
                     },
                     {
                         name: 'QA Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 3
+                        orderNumber: 3,
+                        isPending: ''
                     },
                     {
                         name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 4
+                        orderNumber: 4,
+                        isPending: ''
                     },
                     {
                         name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 5
+                        orderNumber: 5,
+                        isPending: ''
                     },
                     {
                         name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 6
+                        orderNumber: 6,
+                        isPending: ''
                     },
                     {
                         name: 'Completion Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 7
+                        orderNumber: 7,
+                        isPending: ''
                     }
                 ]
             });
@@ -1203,43 +1332,50 @@
                         name: 'Set Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 1
+                        orderNumber: 1,
+                        isPending: ''
                     },
                     {
                         name: 'Offline Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 2
+                        orderNumber: 2,
+                        isPending: ''
                     },
                     {
                         name: 'QA Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 3
+                        orderNumber: 3,
+                        isPending: ''
                     },
                     {
                         name: 'Adjustment Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 4
+                        orderNumber: 4,
+                        isPending: ''
                     },
                     {
                         name: 'ReCheck Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 5
+                        orderNumber: 5,
+                        isPending: ''
                     },
                     {
                         name: 'Paint Inspection Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 6
+                        orderNumber: 6,
+                        isPending: ''
                     },
                     {
                         name: 'Completion Station',
                         status: 'NoAction',
                         color: '',
-                        orderNumber: 7
+                        orderNumber: 7,
+                        isPending: ''
                     }
                 ]
             });
@@ -1250,6 +1386,7 @@
     $(function () {
         loadAllGoals().then(function () {
             setGoalsApp = createVueInstance("#planned-set-goals", setGoals.sortBy('sequenceNumber', 0, parseInt), "Set Station", colorBlink);
+            console.log("SetGooals", setGoals.sortBy('sequenceNumber', 0, parseInt));
             offlineGoalsApp = createVueInstance("#planned-offline-goals", offlineGoals.sortBy('sequenceNumber', 0, parseInt), "Offline Station", colorBlink);
 
 
