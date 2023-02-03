@@ -240,7 +240,6 @@
         ).then(function (setGoalsResp, offlineGoalsResp, processStageResp, configsResp, colorBlinkLoc) {
             if (setGoalsResp[0].success) {
                 setGoals.mergeUniqueByProperty(setGoalsResp[0].data, 'projectNumber');
-                setGoals[1] = "test";
             }
             if (offlineGoalsResp[0].success) {
                 offlineGoals.mergeUniqueByProperty(offlineGoalsResp[0].data, 'projectNumber');
@@ -297,6 +296,32 @@
             todayDay = dateValueObject.dateValue;
         }*/
     }, 1000);
+
+    function resolveIsPending(stationName, stations) {
+        var isPending = false;
+        switch (stationName) {
+            case 'Set Station':
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["status"] !== "NoAction") {
+                        isPending = false;
+                        break;
+                    }
+                }
+                break;
+            case 'Offline Station':
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "Set Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                break;
+        }
+
+        return isPending;
+    }
 
     Vue.component('project-stations', {
         props: ['projectitem'],
@@ -385,6 +410,12 @@
 
     function createVueInstance(el, goalsSource, station, blinkColor) {
         //console.log("gs" + goalsSource);
+        goalsSource.forEach(function (item) {
+            for (var cnt = 0; cnt < 7; cnt++) {
+                item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations);
+            }
+        });
+        
         console.log("Goalsourcelog",goalsSource);
        
 
@@ -970,139 +1001,7 @@
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
                 var pageEvenOrOdd = (pageIndex + 1) % 2;
-               // var setGoal = setGoals.sortBy('sequenceNumber', 0, parseInt);
-                function resolveIsPending(stationName, stations) {
-                    console.log(stationName, "stationName");
-                    switch (stationName) {                     
-
-                        case 'Set Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasNoAction = true;
-                                el.stations.forEach(station => {
-                                    if (station["status"] !== "NoAction") {
-                                        hasNoAction = false;
-                                    }
-                                })
-                                if (hasNoAction) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                }
-                            });
-                            console.log("setGoalshasNoAction===>", setGoals);
-                            //return setGoals.length > 0 ? true : false;
-                        // break;
-                        case 'Offline Station':
-
-                            setGoals = setGoals.filter(function (el) {
-                                let hasSetStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "Set Station" && station["status"] === "InProcess") {
-                                        hasSetStation = true;
-                                    }
-                                })
-                                if (hasSetStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                } 
-                            });
-                            console.log("setGoalshasSetStation===>", setGoals);
-                           // return setGoals.length > 0 ? true : false;
-                        //break;
-                        case 'QA Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasOfflineStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "Offline Station" && station["status"] === "InProcess") {
-                                        hasOfflineStation = true;
-                                    }
-                                })
-                                if (hasOfflineStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                } 
-                                
-                            });
-                            console.log("setGoalshasOfflineStation===>", setGoals);
-                           // return setGoals.length > 0 ? true : false;
-                        //break;
-                        case 'Adjustment Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasQaStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "QA Station" && station["status"] === "InProcess") {
-                                        hasQaStation = true;
-                                    }
-                                })
-                                if (hasQaStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                } 
-                            });
-                            console.log("setGoalshasQaStation===>", setGoals);
-                            //return setGoals.length > 0 ? true : false;
-                        //break;
-                        case 'ReCheck Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasAdjustmentStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "Adjustment Station" && station["status"] === "InProcess") {
-                                        hasAdjustmentStation = true;
-                                    }
-                                })
-                                if (hasAdjustmentStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                
-                                }
-                            });
-                            console.log("setGoalshasAdjustmentStation===>", setGoals);
-                           // return setGoals.length > 0 ? true : false;
-                        //break;
-                        case 'Paint Inspection Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasReCheckStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
-                                        hasReCheckStation = true;
-                                    }
-                                })
-                                if (hasReCheckStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                } 
-                            });
-                           // return setGoals.length > 0 ? true : false;
-                            console.log("setGoalshasReCheckStation===>", setGoals);
-                        //break;
-                        case 'Completion Station':
-                            setGoals = setGoals.filter(function (el) {
-                                let hasBuStation = false;
-                                el.stations.forEach(station => {
-                                    if (station["name"] === "ReCheck Station" && station["status"] === "InProcess") {
-                                        hasBuStation = true;
-                                    }
-                                })
-                                if (hasBuStation) {
-                                    return "true";
-                                } else {
-                                    return "false";
-                                } 
-                            });
-                            console.log("setGoalshasBuStation===>", setGoals);
-                            //return setGoals.length > 0 ? true : false;
-                        // break;
-                        default:
-                            console.log("default block")
-                    }
-
-                    //return false;
-                }
+               // var setGoal = setGoals.sortBy('sequenceNumber', 0, parseInt);                
                 for (var j = 0; j < iLength; j++) {
                     var i = 0;
                     if (pageEvenOrOdd != 0) {
@@ -1121,10 +1020,7 @@
 
                     for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
-                        var resolvePending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations)
-                        console.log(resolvePending, "resolvePending");
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolvePending; //resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
-
+                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
                     }
 
 
