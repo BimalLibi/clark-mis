@@ -298,29 +298,99 @@
     }, 1000);
 
     function resolveIsPending(stationName, stations) {
-        var isPending = false;
+
         switch (stationName) {
             case 'Set Station':
+                var isPending = true;
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["status"] !== "NoAction") {
                         isPending = false;
-                        break;
+
                     }
+                    //console.log("isPendingSetStation", stations[index]["isPending"]);                   
                 }
+                return isPending;
                 break;
             case 'Offline Station':
+                var isPending = false;
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "Set Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-                        break;
+
                     }
+                    //console.log("isPendingOfflineStation", stations[index]["isPending"]);
                 }
+                return isPending;
                 break;
+
+            case 'QA Station':
+                var isPending = false;
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "Offline Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+
+
+                    }
+                    console.log("isPendingOfflineStation", stations[index]["isPending"]);
+                }
+                return isPending;
+                break;
+
+            case 'Adjustment Station':
+                var isPending = false;
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "QA Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+
+                    }
+
+                    //  console.log("isPendingAdjustmentStation", stations[index]["isPending"]);
+                }
+                return isPending;
+                break;
+
+            case 'ReCheck Station':
+                var isPending = false;
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "Adjustment Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+
+                    }
+                    /* console.log("isPendingReCheckStation", stations[index]["isPending"]);*/
+                }
+                return isPending;
+                break;
+
+            case 'Paint Inspection Station':
+                var isPending = false;
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "ReCheck Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+
+                    }
+                    console.log("isPendingPaintStation", stations[index]["isPending"]);
+                }
+                return isPending;
+                break;
+
+            case 'Completion Station':
+                var isPending = false;
+                for (var index = 0; index < stations.length; index++) {
+                    if (stations[index]["name"] === "Paint Inspection Station" && stations[index]["status"] === "InProcess") {
+                        isPending = true;
+
+
+                    }
+                    //console.log("isPendingCompletionStation", isPending);
+                }
+                return isPending;
+                break;
+
             default:
                 break;
         }
 
-        return isPending;
+        //return isPending;
     }
 
     Vue.component('project-stations', {
@@ -415,9 +485,9 @@
                 item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations);
             }
         });
-        
-        console.log("Goalsourcelog",goalsSource);
-       
+
+        console.log("Goalsourcelog", goalsSource);
+
 
         var app = new Vue({
             el: el,
@@ -484,10 +554,76 @@
                         return el["classLine"] == "hvline";
                     });
                     var self = this
+                    var station = self.selectedStation;
+                    if (station == "set") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Set Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+
+                    else if (station == "offline") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Offline Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+
+                    else if (station == "insp") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Inspection Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+
+                    else if (station == "adj") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Adjustment Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+                    else if (station == "rec") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Re-Check Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+                    else if (station == "bu") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Button Up Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+
+                    else if (station == "comp") {
+                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        if (originalText == "Daily Production Status") {
+                            document.getElementById("pageTitle").innerHTML = "Pending Completion Trucks"
+                        } else {
+                            document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                        }
+                    }
+                    else {
+                        document.getElementById("pageTitle").innerHTML = "Daily Production Status"
+                    }
                     // TODO apply this.selectedStation
                     arr = arr.filter(function (el) {
+                        console.log("elementhvline===>", el);
                         if (self.selectedStation) {
-                            if (self.selectedStation == "set") {
+                            if (self.selectedStation == "set") {                                
+                               
                                 return el.stations[0].isPending;
                             }
                             else if (self.selectedStation == "offline") {
@@ -536,6 +672,7 @@
                     var self = this
                     // TODO apply this.selectedStation
                     arr = arr.filter(function (el) {
+                        console.log("elementlvline===>", el);
                         if (self.selectedStation) {
                             if (self.selectedStation == "set") {
                                 return el.stations[0].isPending;
@@ -573,8 +710,10 @@
                     var self = this
                     // TODO apply this.selectedStation
                     arr = arr.filter(function (el) {
+                        console.log("elementclass3line===>", el);
                         if (self.selectedStation) {
                             if (self.selectedStation == "set") {
+
                                 return el.stations[0].isPending;
                             }
                             else if (self.selectedStation == "offline") {
@@ -992,7 +1131,7 @@
             })
         });
 
-       
+
 
         $(setGoalsLineWise).each(function (index, val) {
             if (val.items.length > 0) {
@@ -1001,7 +1140,7 @@
                 var linePropertyName = val.lineName + "DataSource";
                 var iLength = val.items.length;
                 var pageEvenOrOdd = (pageIndex + 1) % 2;
-               // var setGoal = setGoals.sortBy('sequenceNumber', 0, parseInt);                
+                // var setGoal = setGoals.sortBy('sequenceNumber', 0, parseInt);                
                 for (var j = 0; j < iLength; j++) {
                     var i = 0;
                     if (pageEvenOrOdd != 0) {
@@ -1020,7 +1159,7 @@
 
                     for (var cnt = 0; cnt < 7; cnt++) {
                         setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].color = val.items[j].stations[cnt].color;
-                        setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
+                        // setGoalsApp.plannedGoals[linePropertyName][i].stations[cnt].isPending = resolveIsPending(val.items[j].stations[cnt].name, val.items[j].stations);
                     }
 
 

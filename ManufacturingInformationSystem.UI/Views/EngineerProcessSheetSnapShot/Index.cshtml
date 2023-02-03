@@ -119,7 +119,7 @@ else
 <div id="planned-set-goals">
     <header class="clearfix">
         <img class="logo" src="~/Content/img/logo-large.png" />
-        <h1 class="head-title">Daily Production Status</h1>
+        <h1 class="head-title" id="pageTitle">Daily Production Status</h1>
     </header>
 
     <div class="planned-offline-btn-wrapper">
@@ -422,25 +422,25 @@ else
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
-                        <span>SET</span>
+                        <span v-on:click="handleStationFilter('set',$event)">SET</span>
                         <!--
                         -->
-                        <span>OFF</span>
+                        <span v-on:click="handleStationFilter('offline',$event)">OFF</span>
                         <!--
                         -->
-                        <span>INSP</span>
+                        <span v-on:click="handleStationFilter('insp',$event)">INSP</span>
                         <!--
                         -->
-                        <span>ADJ</span>
+                        <span v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                         <!--
                         -->
-                        <span>RE-C</span>
+                        <span v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                         <!--
                         -->
-                        <span>B/U</span>
+                        <span v-on:click="handleStationFilter('bu',$event)">B/U</span>
                         <!--
                         -->
-                        <span>COMP</span>
+                        <span v-on:click="handleStationFilter('comp',$event)">COMP</span>
                     </span>
                 </div>
                 <div class="list-container">
@@ -505,25 +505,25 @@ else
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
-                        <span>SET</span>
+                        <span v-on:click="handleStationFilter('set',$event)">SET</span>
                         <!--
                         -->
-                        <span>OFF</span>
+                        <span v-on:click="handleStationFilter('offline',$event)">OFF</span>
                         <!--
                         -->
-                        <span>INSP</span>
+                        <span v-on:click="handleStationFilter('insp',$event)">INSP</span>
                         <!--
                         -->
-                        <span>ADJ</span>
+                        <span v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                         <!--
                         -->
-                        <span>RE-C</span>
+                        <span v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                         <!--
                         -->
-                        <span>B/U</span>
+                        <span v-on:click="handleStationFilter('bu',$event)">B/U</span>
                         <!--
                         -->
-                        <span>COMP</span>
+                        <span v-on:click="handleStationFilter('comp',$event)">COMP</span>
                     </span>
                 </div>
                 <div class="list-container">
@@ -589,25 +589,25 @@ else
                 <div class="list-header">
                     <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
                     <span class="status-head">
-                        <span>SET</span>
+                        <span v-on:click="handleStationFilter('set',$event)">SET</span>
                         <!--
                         -->
-                        <span>OFF</span>
+                        <span v-on:click="handleStationFilter('offline',$event)">OFF</span>
                         <!--
                         -->
-                        <span>INSP</span>
+                        <span v-on:click="handleStationFilter('insp',$event)">INSP</span>
                         <!--
                         -->
-                        <span>ADJ</span>
+                        <span v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                         <!--
                         -->
-                        <span>RE-C</span>
+                        <span v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                         <!--
                         -->
-                        <span>B/U</span>
+                        <span v-on:click="handleStationFilter('bu',$event)">B/U</span>
                         <!--
                         -->
-                        <span>COMP</span>
+                        <span v-on:click="handleStationFilter('comp',$event)">COMP</span>
                     </span>
                 </div>
                 <div class="list-container">
