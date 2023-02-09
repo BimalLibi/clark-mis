@@ -38,6 +38,8 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
         private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
         private readonly IStationService _stationService;
+        private readonly IScanStatusRepository _scanStationrepository;
+        private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepository;
         private readonly IProjectSheetService _projectSheetService;
         private readonly ITruckModelService _truckModelService;
         private readonly ITruckModelCategoryService _truckMCService;
@@ -71,7 +73,9 @@ namespace Service.Pattern.Service
                         IProjectSheetService projectSheetService,
                         ITruckModelService truckModelService,
                         ITruckModelCategoryService truckMCService
-            )
+,
+                        IScanStatusRepository scanStationrepository,
+                        IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository)
         {
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -99,6 +103,8 @@ namespace Service.Pattern.Service
             _projectSheetService = projectSheetService;
             _truckModelService = truckModelService;
             _truckMCService = truckMCService;
+            _scanStationrepository = scanStationrepository;
+            _projectSheetStationScanSnapShotRepository = projectSheetStationScanSnapShotRepository;
         }
         #endregion
 
@@ -268,6 +274,28 @@ namespace Service.Pattern.Service
             int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.MovedToCheckInAtFinal == null || !x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value)).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => ((bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal == 0)
+            {
+                canTrigger = true;
+            }
+            else
+            {
+                canTrigger = false;
+            }
+
+            return canTrigger;
+        }
+
+        public bool CanTriggerScanCondition2ForFinalApproval(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleDetail = _projectSheetQualityModuleDetailRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId).ToList();
+            bool canTrigger = false;
+
+            int totalQuestion = projectSheetQualityModuleDetail.Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.MovedToCheckInAtFinal == null || !x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value)).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => ((bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int resolvedQuestion = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value &&  (x.IsVerified != null || x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal == 0 && resolvedQuestion == 0)
             {
                 canTrigger = true;
             }
@@ -1193,12 +1221,37 @@ namespace Service.Pattern.Service
             var recheckStationId = GetRecheckStationId(projectSheetId);
             var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
 
-            if (processingStage == ProcessingStageConstants.RECHECK_STATION)
+            var colorStatus = GetColorStatus((Guid)currentStationId);
+
+            if (processingStage == ProcessingStageConstants.RECHECK_STATION && colorStatus == "status-orange")
             {
                 var qaStationId = GetQaStationId(projectSheetId);                
-                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
                
-            }  
+            }
+            if (processingStage == ProcessingStageConstants.PAINT_STATION && colorStatus == "status-orange")
+            {
+                var paintStationId = GetPaintStationId(projectSheetId);
+                _stationService.TriggerScan(paintStationId, projectSheetId, userId);
+
+            }
+        }
+
+        private string GetColorStatus(Guid currentStationId)
+        {
+            var data = (from station in _stationService.GetAllStation()
+                        join processingstage in _processingStageRepository.GetAllQueryable()
+                        on station.ProcessingStageId equals processingstage.Id
+                        join projectSheetStationScanSnapShot in _projectSheetStationScanSnapShotRepository.GetAllQueryable()
+                        on processingstage.Id equals projectSheetStationScanSnapShot.ProcessingStageId
+                        
+                        where station.Id == currentStationId
+                        select new
+                        {
+                            colorstatus = projectSheetStationScanSnapShot.ScanStatus.ColorCode
+
+                        }).FirstOrDefault();
+            return data.colorstatus;
         }
 
         private Guid GetRecheckStationId(Guid ProjectSheetId)
@@ -1229,6 +1282,37 @@ namespace Service.Pattern.Service
             }
 
             return recheckStation.Id;
+
+        }
+
+        private Guid GetPaintStationId(Guid ProjectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);
+            var barCode = projectSheet.BarcodeNumber; //HV-208858
+
+            var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            var truckModelCategory = _truckMCService.GetAllCategory();
+            var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+
+            var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
+
+            var station = _stationService.GetAllStation();
+
+            var paintStation = new Station();
+            if (assemblyCode == "HV")
+            {
+                paintStation = station.Where(x => x.Name == "HV-PaintStation").FirstOrDefault();
+            }
+            else if (assemblyCode == "LV")
+            {
+                paintStation = station.Where(x => x.Name == "LV-PaintStation").FirstOrDefault();
+            }
+            else
+            {
+                paintStation = station.Where(x => x.Name == "CL3-PaintStation").FirstOrDefault();
+            }
+
+            return paintStation.Id;
 
         }
 
@@ -1763,8 +1847,6 @@ namespace Service.Pattern.Service
                     ValidationMessage = "The User is not authorized to mark question as unapproved."
                 };
             }
-
-
 
             return new ProcessSheetQualityModuleValidationDTO()
             {

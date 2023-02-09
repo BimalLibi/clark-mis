@@ -51,6 +51,7 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotVerified(Guid projectSheetQualityModuleDetailId);
         bool CanTriggerScanCondition1(Guid projectSheetQualityModuleId);
         bool CanTriggerScanCondition2(Guid projectSheetQualityModuleId);
+        bool CanTriggerScanCondition2ForFinalApproval(Guid projectSheetQualityModuleId);
         void ScanTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
 
