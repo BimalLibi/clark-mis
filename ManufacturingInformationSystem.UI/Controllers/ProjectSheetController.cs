@@ -550,11 +550,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var InspectionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "QA Station");
 
 
-                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToString() : null;
-                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
-                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
-                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
-                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
+                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToShortDateString() : null;
+                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
+                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
+                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
+                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
             }
 
             return Json(new
