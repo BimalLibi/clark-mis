@@ -668,7 +668,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                 if (qualityModule.Name == "Quality Module1")
                 {
-                    var canTrigger = this._qualityModuleWorkflowService.CanTriggerScanCondition2(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                    var canTrigger = this._qualityModuleWorkflowService.CanTriggerScanCondition2ForFinalApproval(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                     if (canTrigger)
                     {
@@ -1190,16 +1190,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.MarkQualityModuleAsUnApproved(model.ProjectSheetQualityModuleId);
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == model.ProjectSheetQualityModuleId);
 
-                var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
+                //var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
-                if (qualityModule.Name == "Quality Module1")
-                {
-                    var canTrigger = this._qualityModuleWorkflowService.CanTriggerScanCondition2(model.ProjectSheetQualityModuleId);
-                    if (canTrigger == true)
-                    {
-                        _qualityModuleWorkflowService.UndoScanTrigger(model.ProjectSheetId, model.UserId);
-                    }
-                }
+                //if (qualityModule.Name == "Quality Module1")
+                //{
+                //    var canTrigger = this._qualityModuleWorkflowService.CanTriggerScanCondition2(model.ProjectSheetQualityModuleId);
+                //    if (canTrigger == true)
+                //    {
+                //        _qualityModuleWorkflowService.UndoScanTrigger(model.ProjectSheetId, model.UserId);
+                //    }
+                //}
 
                 return Json(new
                 {
