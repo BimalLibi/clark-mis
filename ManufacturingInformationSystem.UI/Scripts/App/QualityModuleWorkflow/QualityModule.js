@@ -2116,7 +2116,8 @@
                                     <span class="slider round"></span>
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                             </div>
-                            <div v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
+
+                            <div style = "font-weight:bold; color:red;" v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
