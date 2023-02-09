@@ -73,4 +73,43 @@ namespace ManufacturingInformationSystem.Entities.Model
         public int SequenceNumber { get; set; }
         public bool Proposed { get; set; }
     }
+
+
+    public class ProjectDto
+    {
+        public Guid Id { get; set; }
+        public int SequenceNumber { get; set; }
+        public string ProjectNumber { get; set; }
+        public string SerialNumber { get; set; }
+        public string InspectionLastScanDate { get; set; }
+        public string AdjustmentLastScanDate { get; set; }
+        public string RecheckLastScanDate { get; set; }
+        public string BULastScanDate { get; set; }
+        public string CompletionLastScanDate { get; set; }
+        public string PlannedSetDate { get; set; }
+        public string ActualSetDate { get; set; }
+        public string PlannedOfflineDate { get; set; }
+        public string ActualOfflineDate { get; set; }
+        public string ProductionCompleteDate { get; set; }
+        public string ProjectCloseDate { get; set; }
+        public string PromiseDate { get; set; }
+        public string TruckModel { get; set; }
+        public string SOLDFS { get; set; }
+        public decimal EstimatedCost { get; set; }
+        public string ProductionOrdersStatus { get; set; }
+        public Guid? ProductionOrdersStatusId { get; set; }
+        public string JobCard { get; set; }
+        public Guid? JobCardId { get; set; }
+        public string BarcodeNumber { get; set; }
+        public string Notes { get; set; }
+        public string MFGNotes { get; set; }
+        public string ProcessingStageName { get; set; }
+        public string CurrentStation { get; set; }
+        public string CurrentStationDate { get; set; }
+        public bool IsProblematic { get; set; }
+        public bool IsDisplayed { get; set; }
+        public bool IsECO { get; set; }
+        public string ECOComment { get; set; }
+
+    }
 }

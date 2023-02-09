@@ -556,46 +556,70 @@ window.app.projectSheet = (function ($) {
                         "bSearchable": false
                     },
                     {
+                        "mData": 'InspectionLastScanDate',
+                        "aTargets": [10],
+                        "bSortable": false,
+                        "bSearchable": false
+                    },
+                    {
+                        "mData": 'AdjustmentLastScanDate',
+                        "aTargets": [11],
+                        "bSortable": false,
+                        "bSearchable": false
+                    },
+                    {
+                        "mData": 'RecheckLastScanDate',
+                        "aTargets": [12],
+                        "bSortable": false,
+                        "bSearchable": false
+                    },
+                    {
+                        "mData": 'BULastScanDate',
+                        "aTargets": [13],
+                        "bSortable": false,
+                        "bSearchable": false
+                    },
+                    {
                         "mData": 'ActualOfflineDate',
-                        "bSearchable": false,
-                        "bSortable": true,
-                        "aTargets": [10]
-                    },
-                    {
-                        "mData": 'ProductionCompleteDate',
-                        "bSearchable": false,
-                        "bSortable": true,
-                        "aTargets": [11]
-                    },
-                    {
-                        "mData": 'ProjectCloseDate',
-                        "bSearchable": false,
-                        "bSortable": true,
-                        "aTargets": [12]
-                    },
-                    {
-                        "mData": 'PromiseDate',
-                        "bSearchable": false,
-                        "bSortable": true,
-                        "aTargets": [13]
-                    },
-                    {
-                        "mData": 'TruckModel',
                         "bSearchable": false,
                         "bSortable": true,
                         "aTargets": [14]
                     },
                     {
-                        "mData": 'SOLDFS',
+                        "mData": 'ProductionCompleteDate',
                         "bSearchable": false,
                         "bSortable": true,
                         "aTargets": [15]
                     },
                     {
+                        "mData": 'ProjectCloseDate',
+                        "bSearchable": false,
+                        "bSortable": true,
+                        "aTargets": [16]
+                    },
+                    {
+                        "mData": 'PromiseDate',
+                        "bSearchable": false,
+                        "bSortable": true,
+                        "aTargets": [17]
+                    },
+                    {
+                        "mData": 'TruckModel',
+                        "bSearchable": false,
+                        "bSortable": true,
+                        "aTargets": [18]
+                    },
+                    {
+                        "mData": 'SOLDFS',
+                        "bSearchable": false,
+                        "bSortable": true,
+                        "aTargets": [19]
+                    },
+                    {
                         "mData": 'EstimatedCost',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [16],
+                        "aTargets": [20],
                         "mRender": function (data, type, full) {
                             var dd = "";
                             if (data != null || data != undefined) {
@@ -615,33 +639,33 @@ window.app.projectSheet = (function ($) {
                         "mData": 'ProductionOrdersStatus',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [17],
+                        "aTargets": [21],
                         "name": 'ProductionOrdersStatus'
                     },
                     {
                         "mData": 'JobCard',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [18],
+                        "aTargets": [22],
                         "name": 'JobCard'
                     },
                     {
                         "mData": 'BarcodeNumber',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [19]
+                        "aTargets": [23]
                     },
                     {
                         "mData": 'CurrentStation',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [20]
+                        "aTargets": [24]
                     },
                     {
                         "mData": 'CurrentStationDate',
                         "bSearchable": false,
                         "bSortable": true,
-                        "aTargets": [21]
+                        "aTargets": [25]
                     },
                     //{
                     //    "mData": 'Notes',

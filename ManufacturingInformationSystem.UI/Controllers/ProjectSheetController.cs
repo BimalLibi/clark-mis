@@ -86,6 +86,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
+      
+
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
         public JsonResult GetAllProjectSheets(jQueryDataTableParamModel param, string dateType = null, DateTime? from = null, DateTime? to = null, string currentStationIds = null, string projectNo = null, string truckModelIds = null, string truckCatIds = null, string keyword = null)
@@ -99,7 +101,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var projectSheet = this._projectSheetService.GetAllProjectSheet();//.Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
-
+            var projectSheetIds = projectSheet.Select(x => x.Id).ToList();
             #region Search ProjectSheet
             if (!string.IsNullOrEmpty(currentStationIds))
             {
@@ -474,12 +476,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var displayedProjectSheetList = filteredProjectSheetList.Skip(param.iDisplayStart).Take(param.iDisplayLength == 0 ? 10 : param.iDisplayLength).ToList();
 
-            var result = displayedProjectSheetList.Select(c => new
+
+            var result = displayedProjectSheetList.Select(c => new ProjectDto
             {
-                c.Id,
-                c.SequenceNumber,
-                c.ProjectNumber,
-                c.SerialNumber,
+                Id = c.Id,
+                SequenceNumber = c.SequenceNumber,
+                ProjectNumber = c.ProjectNumber,
+                SerialNumber = c.SerialNumber,
+                InspectionLastScanDate = null,
+                AdjustmentLastScanDate = null,
+                RecheckLastScanDate = null,
+                BULastScanDate = null,
+                CompletionLastScanDate = null,
                 PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
                 ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
                 PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
@@ -488,15 +496,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
                 PromiseDate = c.PromiseDate != null ? c.PromiseDate.Value.ToApplicationDateString() : string.Empty,
                 TruckModel = c.TruckModel.Caption,
-                c.SOLDFS,
-                c.EstimatedCost,
+                SOLDFS = c.SOLDFS,
+                EstimatedCost = c.EstimatedCost,
                 ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
                 ProductionOrdersStatusId = c.ProductionOrdersStatusId,
                 JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
                 JobCardId = c.JobCardId,
                 //c.Notes,
                 //c.MFGNotes,
-                c.BarcodeNumber,
+                BarcodeNumber = c.BarcodeNumber,
                 Notes = c.Notes ?? string.Empty,
                 MFGNotes = c.MFGNotes ?? string.Empty,
                 ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
@@ -508,7 +516,46 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
                 ECOComment = c.ECOComment ?? string.Empty
                 //ECOComment = string.Empty
-            });
+            }).ToList();
+
+
+            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog();
+
+            var stationScanned = (from project in _projectSheetService.GetAllProjectSheet()
+                                  join projectSheetStationScanLog in projectSheetStationScanLogList
+                                  on project.Id equals projectSheetStationScanLog.ProjectSheetId
+                                  join station in _stationService.GetAllStation()
+                                  on projectSheetStationScanLog.StationId equals station.Id
+                                  join processingStage in _processStageService.GetAllProcessingStage()
+                                  on station.ProcessingStageId equals processingStage.Id
+                                  where projectSheetIds.Any(x => projectSheetStationScanLog.ProjectSheetId == projectSheetStationScanLog.ProjectSheetId)
+                                  group new { project, projectSheetStationScanLog, processingStage } by new { project.Id, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
+                                  into grp
+                                  select new
+                                  {
+                                      ProjectSheetId = grp.FirstOrDefault().project.Id,
+                                      StationId = grp.FirstOrDefault().projectSheetStationScanLog.StationId,
+                                      StationName = grp.FirstOrDefault().processingStage.Name,
+                                      LastScanDate = grp.FirstOrDefault().projectSheetStationScanLog.ScannedDate
+
+                                  }).OrderByDescending(x=>x.LastScanDate);
+
+
+            foreach (var item in result)
+            {
+                var recheckLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "ReCheck Station");
+                var adjustmentLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Adjustment Station");
+                var BULastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Paint Inspection Station");
+                var CompletionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Completion Station");
+                var InspectionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "QA Station");
+
+
+                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToString() : null;
+                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
+                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
+                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
+                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
+            }
 
             return Json(new
             {
@@ -684,7 +731,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             var monthlyOfflineGoals = _projectSheetService.GetMonthlyOfflineGoals();
             //if (_sequenceMigrationService.CheckSequenceMigrationExist())
             //{
-            if(!IsSequenceNumberEditable(_project))
+            if (!IsSequenceNumberEditable(_project))
             {
                 return Json(new { success = false, message = "Sequence Number is not editable for this project." }, JsonRequestBehavior.AllowGet);
             }
@@ -718,7 +765,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             //var _lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var truckCategory = _projectSheetService.GetAllProjectSheet().Where(q => q.Id == id).Select(x => x.TruckModel.TruckModelCategory.Caption).FirstOrDefault();
-            
+
             //var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.CurrentStation.ProcessingStageId != _lastStage.Id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
             var data = _projectSheetService.GetAllProjectSheet().Where(q => q.SequenceNumber == sequence && q.Id != id && q.TruckModel.TruckModelCategory.Caption == truckCategory).ToList();
             if (data.Count == 0)
@@ -791,7 +838,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private bool IsSequenceNumberEditable(ProjectSheet entity)
         {
             //q.CurrentStation.ProcessingStageId
-            var processingStage = entity.CurrentStationId != null ? entity.CurrentStation.ProcessingStageId !=null ? entity.CurrentStation.ProcessingStage.Name :string.Empty : string.Empty;
+            var processingStage = entity.CurrentStationId != null ? entity.CurrentStation.ProcessingStageId != null ? entity.CurrentStation.ProcessingStage.Name : string.Empty : string.Empty;
             if (entity.PlannedSetDate.HasValue && entity.PlannedOfflineDate.HasValue && !processingStage.Equals("Completion Station"))
                 return true;
             return false;
@@ -948,7 +995,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //    Name = p.Name,
             //    Caption = p.Caption
             //}).ToList();
-            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);            
+            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
@@ -984,7 +1031,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //    Name = j.Name,
             //    Caption = j.Caption
             //}).ToList();
-            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);              
+            return Json(new { success = true, data = result }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
