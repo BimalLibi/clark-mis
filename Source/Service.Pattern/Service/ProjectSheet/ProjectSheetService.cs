@@ -1056,10 +1056,10 @@ namespace Service.Pattern.Service
                     }
                 }
 
-                foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
-                {
-                    item.isQualityOfflineApproved = true;
-                }
+                //foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                //{
+                //    item.isQualityOfflineApproved = true;
+                //}
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
@@ -1159,7 +1159,7 @@ namespace Service.Pattern.Service
                     {
                         zeroDefectTruck = false,
                         repairCount = 0,
-                        isQualityOfflineApproved = false,
+                        //isQualityOfflineApproved = false,
                         projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
