@@ -37,6 +37,7 @@ namespace Service.Pattern.Service
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
         private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
         private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
+        private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
         private readonly IStationService _stationService;
         private readonly IScanStatusRepository _scanStationrepository;
         private readonly IProjectSheetStationScanSnapShotRepository _projectSheetStationScanSnapShotRepository;
@@ -75,7 +76,8 @@ namespace Service.Pattern.Service
                         ITruckModelCategoryService truckMCService
 ,
                         IScanStatusRepository scanStationrepository,
-                        IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository)
+                        IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository,
+                        IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository)
         {
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -105,6 +107,7 @@ namespace Service.Pattern.Service
             _truckMCService = truckMCService;
             _scanStationrepository = scanStationrepository;
             _projectSheetStationScanSnapShotRepository = projectSheetStationScanSnapShotRepository;
+            _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
         }
         #endregion
 
@@ -294,7 +297,7 @@ namespace Service.Pattern.Service
             int skippedQuestion = projectSheetQualityModuleDetail.Where(x => !x.QualityInspectorId.HasValue).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int issueRemaining = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.MovedToCheckInAtFinal == null || !x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value)).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             int recheckAtFinal = projectSheetQualityModuleDetail.Where(x => ((bool)x.MovedToCheckInAtFinal.HasValue && x.MovedToCheckInAtFinal.Value) && (x.IsVerified == null || !x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
-            int resolvedQuestion = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value &&  (x.IsVerified != null || x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
+            int resolvedQuestion = projectSheetQualityModuleDetail.Where(x => (bool)x.HadIssue.HasValue && x.HadIssue.Value && (x.IsVerified != null || x.IsVerified.Value) && x.QualityInspectorId.ToString() != null).Select(x => x.TruckFamilyQualityModuleQuestionId).Count();
             if (skippedQuestion == 0 && issueRemaining == 0 && recheckAtFinal == 0 && resolvedQuestion == 0)
             {
                 canTrigger = true;
@@ -807,7 +810,7 @@ namespace Service.Pattern.Service
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            var broadCastingData =  this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+            var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
             this._stationService.BroadCastDailyProductionStatus(processingStage, broadCastingData, projectSheet);
             return projectSheetQualityModuleDetails.First();
         }
@@ -1221,13 +1224,13 @@ namespace Service.Pattern.Service
             var recheckStationId = GetRecheckStationId(projectSheetId);
             var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
 
-            var colorStatus = GetColorStatus((Guid)currentStationId);
+            var colorStatus = GetColorStatus((Guid)currentStationId, projectSheetId, stationService.ProcessingStageId);
 
             if (processingStage == ProcessingStageConstants.RECHECK_STATION && colorStatus == "status-orange")
             {
-                var qaStationId = GetQaStationId(projectSheetId);                
+                var qaStationId = GetQaStationId(projectSheetId);
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
-               
+
             }
             if (processingStage == ProcessingStageConstants.PAINT_STATION && colorStatus == "status-orange")
             {
@@ -1237,21 +1240,18 @@ namespace Service.Pattern.Service
             }
         }
 
-        private string GetColorStatus(Guid currentStationId)
+        private string GetColorStatus(Guid currentStationId, Guid projectSheetId,Guid ProcessingStageId)
         {
-            var data = (from station in _stationService.GetAllStation()
-                        join processingstage in _processingStageRepository.GetAllQueryable()
-                        on station.ProcessingStageId equals processingstage.Id
-                        join projectSheetStationScanSnapShot in _projectSheetStationScanSnapShotRepository.GetAllQueryable()
-                        on processingstage.Id equals projectSheetStationScanSnapShot.ProcessingStageId
-                        
-                        where station.Id == currentStationId
+            var data = (from projectSheetStationScanLog in _projectSheetStationScanLogRepository.GetAllQueryable()
+                        join projectSheetStationScanSnapShot in _projectSheetStationScanSnapShotRepository.GetAllQueryable() on projectSheetStationScanLog.Id equals projectSheetStationScanSnapShot.ProjectSheetStationScanLogId
+                        where projectSheetStationScanLog.ProjectSheetId == projectSheetId && projectSheetStationScanLog.StationId == currentStationId && projectSheetStationScanSnapShot.ProcessingStageId == ProcessingStageId
                         select new
-                        {
-                            colorstatus = projectSheetStationScanSnapShot.ScanStatus.ColorCode
+                        {                            
+                            colorstatus = projectSheetStationScanSnapShot.ScanStatus.ColorCode,                          
 
-                        }).FirstOrDefault();
-            return data.colorstatus;
+                        });
+
+            return data.FirstOrDefault().colorstatus;
         }
 
         private Guid GetRecheckStationId(Guid ProjectSheetId)
