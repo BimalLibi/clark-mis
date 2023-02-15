@@ -86,7 +86,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View();
         }
 
-      
+
 
         [HttpPost]
         [CustomAuthorize(Module = "ProjectSheetManagement")]
@@ -519,26 +519,27 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }).ToList();
 
 
-            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog();
+            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().ToList();
+           
 
-            var stationScanned = (from project in _projectSheetService.GetAllProjectSheet()
-                                  join projectSheetStationScanLog in projectSheetStationScanLogList
-                                  on project.Id equals projectSheetStationScanLog.ProjectSheetId
+            var stationScanned = (from projectSheetStationScanLog in projectSheetStationScanLogList                                 
                                   join station in _stationService.GetAllStation()
-                                  on projectSheetStationScanLog.StationId equals station.Id
+                                  on projectSheetStationScanLog.StationId equals station.Id into stationLeft
+                                  from station in stationLeft.DefaultIfEmpty()
                                   join processingStage in _processStageService.GetAllProcessingStage()
-                                  on station.ProcessingStageId equals processingStage.Id
-                                  where projectSheetIds.Any(x => projectSheetStationScanLog.ProjectSheetId == projectSheetStationScanLog.ProjectSheetId)
-                                  group new { project, projectSheetStationScanLog, processingStage } by new { project.Id, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
+                                  on station.ProcessingStageId equals processingStage.Id into processingStageLeft
+                                  from processingStage in processingStageLeft.DefaultIfEmpty()
+                                  where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
+                                  group new { projectSheetStationScanLog, processingStage } by new { projectSheetStationScanLog.ProjectSheetId, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
                                   into grp
                                   select new
                                   {
-                                      ProjectSheetId = grp.FirstOrDefault().project.Id,
+                                      ProjectSheetId = grp.FirstOrDefault().projectSheetStationScanLog.ProjectSheetId,
                                       StationId = grp.FirstOrDefault().projectSheetStationScanLog.StationId,
                                       StationName = grp.FirstOrDefault().processingStage.Name,
                                       LastScanDate = grp.FirstOrDefault().projectSheetStationScanLog.ScannedDate
 
-                                  }).OrderByDescending(x=>x.LastScanDate);
+                                  }).OrderByDescending(x=>x.LastScanDate).ToList();
 
 
             foreach (var item in result)
