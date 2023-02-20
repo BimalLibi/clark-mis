@@ -556,6 +556,7 @@
                     var self = this
                     var station = self.selectedStation;
                     if (station == "set") {
+                        //this.classList.add("active");
                         var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
                         if (originalText == "Daily Production Status" ) {
                             document.getElementById("pageTitle").innerHTML = "Pending Set Trucks"
