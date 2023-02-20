@@ -10,7 +10,7 @@ using System.Web.Mvc;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
-    [Authorize]
+    
     public class QualityBuVisibilityController : Controller
     {
         private readonly IAuthenticationHelper _authenticationHelper;
