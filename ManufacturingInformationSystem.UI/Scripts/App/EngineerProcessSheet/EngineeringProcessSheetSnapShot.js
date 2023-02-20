@@ -556,8 +556,8 @@
                     var self = this
                     var station = self.selectedStation;
                     if (station == "set") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
-                        if (originalText == "Daily Production Status") {
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
+                        if (originalText == "Daily Production Status" ) {
                             document.getElementById("pageTitle").innerHTML = "Pending Set Trucks"
                         } else {
                             document.getElementById("pageTitle").innerHTML = "Daily Production Status"
@@ -565,7 +565,8 @@
                     }
 
                     else if (station == "offline") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
+                         
+                        var originalText = document.getElementById("pageTitle").innerHTML  = "Daily Production Status";
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Offline Trucks"
                         } else {
@@ -574,8 +575,8 @@
                     }
 
                     else if (station == "insp") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
-                        if (originalText == "Daily Production Status") {
+                        var originalText = document.getElementById("pageTitle").innerHTML =  "Daily Production Status";;
+                        if (originalText = "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Inspection Trucks"
                         } else {
                             document.getElementById("pageTitle").innerHTML = "Daily Production Status"
@@ -583,7 +584,7 @@
                     }
 
                     else if (station == "adj") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";;
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Adjustment Trucks"
                         } else {
@@ -591,7 +592,7 @@
                         }
                     }
                     else if (station == "rec") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";;
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Re-Check Trucks"
                         } else {
@@ -599,7 +600,7 @@
                         }
                     }
                     else if (station == "bu") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";;
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Button Up Trucks"
                         } else {
@@ -608,7 +609,7 @@
                     }
 
                     else if (station == "comp") {
-                        var originalText = document.getElementById("pageTitle").innerHTML;
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Completion Trucks"
                         } else {
