@@ -800,8 +800,8 @@ namespace Service.Pattern.Service
             this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
-            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.QualityModuleId == projectSheetQualityModuleDetail.ProjectSheetQualityModuleId);
-            var projectSheet = this._projectSheetRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == projectSheetQualityModule.ProjectSheetId);
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().FirstOrDefault(x => x.Id == projectSheetQualityModuleDetail.ProjectSheetQualityModuleId);
+            var projectSheet = this._projectSheetRepository.GetAllQueryable().FirstOrDefault(x => x.Id == projectSheetQualityModule.ProjectSheetId);
 
             var station = this._stationService.GetById((Guid)projectSheet.CurrentStationId);
             var processingStage = station.ProcessingStage.Name;
