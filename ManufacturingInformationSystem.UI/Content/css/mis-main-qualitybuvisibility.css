@@ -690,8 +690,8 @@ header h1 {
     background: linear-gradient( to bottom, rgb(76, 76, 76) 0%, rgb(19, 19, 19) 100% );
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#4c4c4c', endColorstr='#131313', GradientType=0);
     color: rgb(195, 214, 0);
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .seq-head {
@@ -704,7 +704,7 @@ header h1 {
     float: right;
     float: right;
     justify-content: flex-end;
-    padding-right: 13px;
+    padding-right: 7px;
 }
 
     .status-head span {
@@ -753,14 +753,14 @@ header h1 {
 }
 
 /*===================== Start Planned Offline Goals & Planned Set Goals Default =====================*/
-.hero-section {
+/*.hero-section {
     max-width: 1170px;
     margin: 0 auto;
 }
 
     .hero-section.big {
         max-width: 1600px;
-    }
+    }*/
 
 .listing-wrapper {
     width: 100%;
