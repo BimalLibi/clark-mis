@@ -1247,9 +1247,10 @@ namespace Service.Pattern.Service
                         where projectSheetStationScanLog.ProjectSheetId == projectSheetId && projectSheetStationScanLog.StationId == currentStationId && projectSheetStationScanSnapShot.ProcessingStageId == ProcessingStageId
                         select new
                         {                            
-                            colorstatus = projectSheetStationScanSnapShot.ScanStatus.ColorCode,                          
+                            colorstatus = projectSheetStationScanSnapShot.ScanStatus.ColorCode,
+                           ScanDate = projectSheetStationScanLog.ScannedDate ,
 
-                        });
+                        }).OrderByDescending(x=>x.ScanDate);
 
             return data.FirstOrDefault().colorstatus;
         }
