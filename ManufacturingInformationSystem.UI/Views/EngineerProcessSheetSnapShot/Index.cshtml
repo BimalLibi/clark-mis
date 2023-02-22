@@ -95,7 +95,7 @@
             </a>
         </div>
         <a href="/Scan" class="scan-btn">Scan Project</a>
-        <a href="/ProductionStatusBoard/Index?line=hvline&showBack=1" class="scan-btn">Line Control</a>
+        <a href="/ProductionStatusBoard/Index?line=hvline&showBack=1" class="scan-btn" >Line Control</a>
         <a href="/ProcessSheetSubSchedule" class="sub-btn">SUB</a>
         <a href="/ProcessSheetCTWTSchedule" class="sub-btn">CTWT</a>
         <a href="/ProcessSheetMaterials" class="sub-btn">MATERIALS</a>
@@ -143,28 +143,28 @@ else
                 </div>
             </div>
             @*<h2 class="list-title blinkYellow">High Volume Line</h2>*@
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+            <div class="list-header list-header-block">
+                <span class="seq-head" style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">SEQ#</span><span class="project-head"  style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('set',$event)">SET</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('set',$event)">SET</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('offline',$event)">OFF</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('offline',$event)">OFF</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('insp',$event)">INSP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('insp',$event)">INSP</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('bu',$event)">B/U</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('bu',$event)">B/U</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('comp',$event)">COMP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('comp',$event)">COMP</span>
                 </span>
             </div>
             <div class="list-container">
@@ -228,28 +228,28 @@ else
                 </div>
             </div>
             @*<h2 class="list-title blinkGreen">Low Volume Line</h2>*@
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+            <div class="list-header list-header-block">
+                <span class="seq-head" style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">SEQ#</span><span class="project-head"  style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('set',$event)">SET</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;"  v-on:click="handleStationFilter('set',$event)">SET</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('offline',$event)">OFF</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('offline',$event)">OFF</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('insp',$event)">INSP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('insp',$event)">INSP</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('bu',$event)">B/U</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('bu',$event)">B/U</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('comp',$event)">COMP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('comp',$event)">COMP</span>
                 </span>
             </div>
             <div class="list-container">
@@ -315,28 +315,28 @@ else
 
             </div>
             @*<h2 class="list-title blinkYellow">Class 3 Line</h2>*@
-            <div class="list-header">
-                <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
+            <div class="list-header list-header-block">
+                <span class="seq-head" style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">SEQ#</span><span class="project-head" style="padding-top: 10px; display: inline-block; padding-bottom: 10px;">PROJECT NUMBER</span>
                 <span class="status-head">
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('set',$event)">SET</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('set',$event)">SET</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('offline',$event)">OFF</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('offline',$event)">OFF</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('insp',$event)">INSP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('insp',$event)">INSP</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('adj',$event)">ADJ</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('rec',$event)">RE-C</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('bu',$event)">B/U</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('bu',$event)">B/U</span>
                     <!--
                     -->
-                    <span style="cursor:pointer" v-on:click="handleStationFilter('comp',$event)">COMP</span>
+                    <span style="cursor: pointer; padding-top: 10px; display: inline-block; padding-bottom: 10px;" v-on:click="handleStationFilter('comp',$event)">COMP</span>
                 </span>
             </div>
             <div class="list-container">
