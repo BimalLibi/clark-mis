@@ -1045,7 +1045,7 @@ namespace Service.Pattern.Service
                 }
 
                 var isZeroDefectTruck = ZeroDefectProject(projectSheetId);
-                var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
+                var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.OrderByDescending(x=>x.ScannedDate).FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
                 if (this.IsThisProjectScheduled(projectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
