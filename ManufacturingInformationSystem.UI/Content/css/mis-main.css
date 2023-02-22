@@ -379,6 +379,35 @@ header h1 {
     box-shadow: 0 0 0 6px rgb(249, 249, 249);
 }
 
+@media all and (max-width:1440px) {
+    .scan-btn, .sub-btn {
+        width: 155px
+    }
+}
+
+@media all and (max-width:1369px) {
+    .scan-btn, .sub-btn {
+        padding: 15px 20px 10px 20px;
+        font-size: 15px;
+    }
+
+    .flat-border .main-btn {
+        width: 155px;
+        font-size: 15px;
+        padding: 15px 35px 15px 20px;
+    }
+
+    .andon-btn {
+        padding: 15px 20px 10px 20px !important;
+        width: 155px !important;
+        font-size: 15px !important;
+    }
+}
+
+.header-btn-wrapper .scan-btn{
+    padding:15px 0;
+}
+
 .andon-btn {
     display: inline-block;
     width: 166px;
@@ -721,12 +750,14 @@ header h1 {
     font-size: 12px;
     font-weight: 500;
 }
+
 .list-header-block {
     padding: 0px 15px 0px 24px;
 }
-.list-header-block .status-head span.active {
-    color: #da0808;
-}
+
+    .list-header-block .status-head span.active {
+        color: #da0808;
+    }
 
 .seq-head {
     margin: 0 20px 0 0;
@@ -911,20 +942,22 @@ header h1 {
     width: 30% !important;
     float: right;
 }
-    .status-group>span {
+
+    .status-group > span {
         position: relative;
     }
-        .status-group span span {
-            position: absolute;
-            left: 0;
-            top: 0;
-            margin: auto;
-            right: 0;
-            bottom: 0;
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-        }
+
+    .status-group span span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: auto;
+        right: 0;
+        bottom: 0;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
     /* .status-group span {
     width: 20%;
     margin: 0 5% 0 0;
@@ -2489,7 +2522,7 @@ figure.division1 {
     }
 }
 
-.status-group>span {
+.status-group > span {
     width: 20%;
     height: 23px;
     /* margin: 0 5% 0 0; */
@@ -2586,7 +2619,7 @@ figure.division1 {
 }
 
 @media (min-width: 768px) {
-    .status-group>span {
+    .status-group > span {
         /* width: 15%;
         margin: 0 8% 0 2%;
         padding: 6% 0; */
@@ -2601,33 +2634,33 @@ figure.division1 {
 }
 
 @media (min-width: 1023px) {
-    .status-group>span {
+    .status-group > span {
         padding: 2.8% 0;
     }
 }
 
 @media (min-width: 1200px) {
-    .status-group>span {
+    .status-group > span {
         padding: 4.5% 0;
         margin: 0 2% 0 1%;
     }
 }
 
 @media (min-width: 1366px) {
-    .status-group>span {
+    .status-group > span {
         padding: 4.7% 0;
     }
 }
 
 @media (min-width: 1600px) {
-    .status-group>span {
+    .status-group > span {
         margin: -2.5% 2% 0 1%;
         padding: 5.5% 0;
     }
 }
 
 @media (min-width: 1800px) {
-    .status-group>span {
+    .status-group > span {
         margin: -2% 2% 0 1%;
         padding: 4.7% 0;
     }

@@ -4696,9 +4696,15 @@ div#enteredvalue_keyboard input,
 }
 
     .sub-card > div span.status-group, .list-sub-header .status-head {
-        width: auto !important;
+        width: 45% !important;
         margin-left: auto;
     }
+
+@media all and (max-width:1369px) {
+    .status-group > span {
+        max-height: 23px;
+    }
+}
 
         .list-sub-header .status-head span {
             width: 35px;
