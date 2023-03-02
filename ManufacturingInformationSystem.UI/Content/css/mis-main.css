@@ -759,6 +759,10 @@ header h1 {
         color: #da0808;
     }
 
+    .list-header-block .status-head span.sort-selected {
+        background-color: #2B83AD;
+    }
+
 .seq-head {
     margin: 0 20px 0 0;
 }

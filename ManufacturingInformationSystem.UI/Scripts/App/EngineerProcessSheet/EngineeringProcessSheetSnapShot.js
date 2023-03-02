@@ -555,6 +555,9 @@
                     });
                     var self = this
                     var station = self.selectedStation;
+
+                    //$('#pageTitle').fadeOut();
+
                     if (station == "set") {
                         //this.classList.add("active");
                         var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
@@ -620,6 +623,9 @@
                     else {
                         document.getElementById("pageTitle").innerHTML = "Daily Production Status"
                     }
+
+                    //$('#pageTitle').fadeIn();
+
                     // TODO apply this.selectedStation
                     arr = arr.filter(function (el) {
                         console.log("elementhvline===>", el);
@@ -763,11 +769,13 @@
                     return;
                 },
                 handleStationFilter: function (stationIdentifier, event) {
+                    $('#pageTitle').hide();
                     if (this.selectedStation == stationIdentifier) {
                         this.selectedStation = null;
                     } else {
                         this.selectedStation = stationIdentifier;
                     }
+                    $('#pageTitle').fadeIn(1000);
                     return;
                 }
             },
