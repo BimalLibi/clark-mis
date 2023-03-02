@@ -1206,12 +1206,12 @@ namespace Service.Pattern.Service
             {
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
-            //if (processingStage == ProcessingStageConstants.QA_STATION)
-            //{
-            //    var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
-            //    _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
-            //    _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
-            //}
+            if (processingStage == ProcessingStageConstants.QA_STATION)
+            {
+                var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
 
         }
 
