@@ -101,7 +101,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             //var lastStage = _processStageService.GetAllProcessingStage().OrderByDescending(x => x.SequenceNumber).FirstOrDefault();
             var projectSheet = this._projectSheetService.GetAllProjectSheet();//.Where(x => x.CurrentStation.ProcessingStageId != lastStage.Id);
             IQueryable<ProjectSheet> filteredProjectSheetList = projectSheet;
-            var projectSheetIds = projectSheet.Select(x => x.Id).ToList();
+            //var projectSheetIds = projectSheet.Select(x => x.Id).ToList();
             #region Search ProjectSheet
             if (!string.IsNullOrEmpty(currentStationIds))
             {
@@ -518,8 +518,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 //ECOComment = string.Empty
             }).ToList();
 
-
-            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().ToList();
+            var filteredProjectSheetIds = result.Select(c => c.Id).ToList();
+            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog()
+                .Where(c => filteredProjectSheetIds.Any(x => x == c.ProjectSheetId)).ToList();
            
 
             var stationScanned = (from projectSheetStationScanLog in projectSheetStationScanLogList                                 
@@ -529,7 +530,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                   join processingStage in _processStageService.GetAllProcessingStage()
                                   on station.ProcessingStageId equals processingStage.Id into processingStageLeft
                                   from processingStage in processingStageLeft.DefaultIfEmpty()
-                                  where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
+                                  //where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
                                   group new { projectSheetStationScanLog, processingStage } by new { projectSheetStationScanLog.ProjectSheetId, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
                                   into grp
                                   select new
@@ -551,11 +552,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var InspectionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "QA Station");
 
 
-                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToShortDateString() : null;
-                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
-                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
-                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
-                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToShortDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
+                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToApplicationDateString() : null;
+                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
+                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
+                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
+                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
             }
 
             return Json(new
@@ -1727,8 +1728,89 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
 
+            var result = filteredProjectSheetList.ToList().Select(c => new ProjectDto
+            {
+                Id = c.Id,
+                SequenceNumber = c.SequenceNumber,
+                ProjectNumber = c.ProjectNumber,
+                SerialNumber = c.SerialNumber,
+                InspectionLastScanDate = null,
+                AdjustmentLastScanDate = null,
+                RecheckLastScanDate = null,
+                BULastScanDate = null,
+                CompletionLastScanDate = null,
+                PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
+                ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
+                PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                ActualOfflineDate = c.ActualOfflineDate.HasValue ? c.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty,
+                ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
+                ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
+                PromiseDate = c.PromiseDate != null ? c.PromiseDate.Value.ToApplicationDateString() : string.Empty,
+                TruckModel = c.TruckModel.Caption,
+                SOLDFS = c.SOLDFS,
+                EstimatedCost = c.EstimatedCost,
+                ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
+                ProductionOrdersStatusId = c.ProductionOrdersStatusId,
+                JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
+                JobCardId = c.JobCardId,
+                //c.Notes,
+                //c.MFGNotes,
+                BarcodeNumber = c.BarcodeNumber,
+                Notes = c.Notes ?? string.Empty,
+                MFGNotes = c.MFGNotes ?? string.Empty,
+                ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
+                CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
+                IsProblematic = c.CurrentStationId.HasValue ? _projectSheetService.IsInProblematicState(c.Id, c.CurrentStation.ProcessingStageId) : false,
+                IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
+                // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
+                IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
+                ECOComment = c.ECOComment ?? string.Empty
+                //ECOComment = string.Empty
+            }).ToList();
+
+            var filteredProjectSheetIds = result.Select(c => c.Id).ToList();
+            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog()
+                .Where(c => filteredProjectSheetIds.Any(x => x == c.ProjectSheetId)).ToList();
+            
+            var stationScanned = (from projectSheetStationScanLog in projectSheetStationScanLogList
+                                  join station in _stationService.GetAllStation()
+                                  on projectSheetStationScanLog.StationId equals station.Id into stationLeft
+                                  from station in stationLeft.DefaultIfEmpty()
+                                  join processingStage in _processStageService.GetAllProcessingStage()
+                                  on station.ProcessingStageId equals processingStage.Id into processingStageLeft
+                                  from processingStage in processingStageLeft.DefaultIfEmpty()
+                                  //where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
+                                  group new { projectSheetStationScanLog, processingStage } by new { projectSheetStationScanLog.ProjectSheetId, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
+                                  into grp
+                                  select new
+                                  {
+                                      ProjectSheetId = grp.FirstOrDefault().projectSheetStationScanLog.ProjectSheetId,
+                                      StationId = grp.FirstOrDefault().projectSheetStationScanLog.StationId,
+                                      StationName = grp.FirstOrDefault().processingStage.Name,
+                                      LastScanDate = grp.FirstOrDefault().projectSheetStationScanLog.ScannedDate
+
+                                  }).OrderByDescending(x => x.LastScanDate).ToList();
+
+
+            foreach (var item in result)
+            {
+                var recheckLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "ReCheck Station");
+                var adjustmentLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Adjustment Station");
+                var BULastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Paint Inspection Station");
+                var CompletionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "Completion Station");
+                var InspectionLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "QA Station");
+
+
+                item.RecheckLastScanDate = recheckLastScanDate != null ? recheckLastScanDate.LastScanDate.ToApplicationDateString() : null;
+                item.AdjustmentLastScanDate = adjustmentLastScanDate != null ? adjustmentLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Adjustment Station").FirstOrDefault().LastScanDate;
+                item.BULastScanDate = BULastScanDate != null ? BULastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Paint Inspection Station").FirstOrDefault().LastScanDate;
+                item.CompletionLastScanDate = CompletionLastScanDate != null ? CompletionLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "Completion Station").FirstOrDefault().LastScanDate;
+                item.InspectionLastScanDate = InspectionLastScanDate != null ? InspectionLastScanDate.LastScanDate.ToApplicationDateString() : null; //stationScanned.OrderByDescending(x => x.LastScanDate).Where(x => x.ProjectSheetId == item.Id && x.StationName == "QA Station").FirstOrDefault().LastScanDate;
+            }
+
             var folderName = ConfigurationManager.AppSettings["ProcessReport"];
-            var actualFileName = CreateExcel(filteredProjectSheetList, folderName);
+            var actualFileName = CreateExcel(result, folderName);
             return Json(new { success = string.IsNullOrEmpty(actualFileName) ? false : true, actualFileName = actualFileName }, JsonRequestBehavior.AllowGet);
 
         }
@@ -1741,7 +1823,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return File(fileSource, "application/vnd.ms-excel", "ProcessReport" + ".xlsx");
         }
 
-        public string CreateExcel(IQueryable<ProjectSheet> entity, string folderName)
+        public string CreateExcel(IEnumerable<ProjectDto> entity, string folderName)
         {
             try
             {
@@ -1817,24 +1899,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         c.SequenceNumber,
                         c.ProjectNumber,
                         c.SerialNumber,
-                        PlannedSetDate = c.PlannedSetDate.HasValue ? c.PlannedSetDate.Value.ToApplicationDateString() : string.Empty,
-                        ActualSetDate = c.ActualSetDate.HasValue ? c.ActualSetDate.Value.ToApplicationDateString() : string.Empty,
-                        PlannedOfflineDate = c.PlannedOfflineDate.HasValue ? c.PlannedOfflineDate.Value.ToApplicationDateString() : string.Empty,
-                        ActualOfflineDate = c.ActualOfflineDate.HasValue ? c.ActualOfflineDate.Value.ToApplicationDateString() : string.Empty,
-                        ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
-                        ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
-                        PromiseDate = c.PromiseDate != null ? c.PromiseDate.Value.ToApplicationDateString() : string.Empty,
-                        TruckModel = c.TruckModel.Caption,
+                        PlannedSetDate = c.PlannedSetDate,
+                        ActualSetDate = c.ActualSetDate,
+                        PlannedOfflineDate = c.PlannedOfflineDate,
+                        ActualOfflineDate = c.ActualOfflineDate,
+                        ProductionCompleteDate = c.ProductionCompleteDate,
+                        ProjectCloseDate = c.ProjectCloseDate,
+                        PromiseDate = c.PromiseDate,
+                        TruckModel = c.TruckModel,
                         c.SOLDFS,
                         c.EstimatedCost,
-                        ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
-                        JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
+                        ProductionOrdersStatus = c.ProductionOrdersStatus,
+                        JobCard = c.JobCard,
                         c.Notes,
                         c.MFGNotes,
                         c.BarcodeNumber,
-                        ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
-                        CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
-                        CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty
+                        ProcessingStageName = c.ProcessingStageName,
+                        CurrentStation = c.CurrentStation,
+                        CurrentStationDate = c.CurrentStationDate,
+                        c.AdjustmentLastScanDate,
+                        c.BULastScanDate,
+                        c.CompletionLastScanDate,
+                        c.InspectionLastScanDate,
+                        c.RecheckLastScanDate                       
                     }).ToList();
                     // Inserting
                     uint rowIndex = 2;
@@ -1858,6 +1945,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                  ConstructCell(x.PlannedSetDate, CellValues.Date),
                  ConstructCell(x.ActualSetDate, CellValues.Date),
                  ConstructCell(x.PlannedOfflineDate, CellValues.Date),
+                 ConstructCell(x.InspectionLastScanDate, CellValues.Date),
+                 ConstructCell(x.AdjustmentLastScanDate, CellValues.Date),
+                 ConstructCell(x.RecheckLastScanDate, CellValues.Date),
+                 ConstructCell(x.BULastScanDate, CellValues.Date),
                  ConstructCell(x.ActualOfflineDate, CellValues.Date),
                  ConstructCell(x.ProductionCompleteDate, CellValues.Date),
                  ConstructCell(x.ProjectCloseDate, CellValues.Date),
@@ -2143,6 +2234,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
             ConstructCell("PLANNED SET DATE", CellValues.String),
             ConstructCell("ACTUAL SET DATE", CellValues.String),
             ConstructCell("PLANNED OFFLINE DATE", CellValues.String),
+            ConstructCell("INSPECTION LAST SCAN DATE", CellValues.String),
+            ConstructCell("ADJUSTMENT LAST SCAN DATE", CellValues.String),
+            ConstructCell("RECHECK LAST SCAN DATE", CellValues.String),
+            ConstructCell("BU LAST SCAN DATE", CellValues.String),
             ConstructCell("ACTUAL OFFLINE DATE", CellValues.String),
             ConstructCell("PRODUCTION N COMPLETE DATE", CellValues.String),
             ConstructCell("PROJECT CLOSE DATE", CellValues.String),
