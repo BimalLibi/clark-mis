@@ -5302,3 +5302,73 @@ issue-item-transition-leave-to {
     opacity: 0;
 }*/
 /*Issue Transition Animation Ends*/
+
+
+@media (max-width: 1024px) {
+    .andon-btn,
+    .flat-border .main-btn,
+    .scan-btn, .sub-btn {
+        width: auto;
+        font-size: 14px !important;
+    }
+
+    .icon-bulb {
+        left: 28px;
+    }
+
+    .flat-border .main-btn-img {
+        right: 10px;
+        left: unset;
+    }
+
+    #planned-set-goals .station-stage, #planned-offline-goals .station-stage {
+        text-align: center;
+        font-size: 13px;
+    }
+}
+
+/* This styling used when body has "surface" class added  */
+.surface .icon-bulb {
+    left: 28px;
+}
+
+.surface .flat-border .main-btn-img {
+    right: 10px;
+    left: unset;
+}
+
+.surface .planned-buttons {
+    padding: 14px 15px 0 44px;
+}
+
+.surface .hero-section .listing-wrapper {
+    width: 100%;
+}
+
+    .surface .hero-section .listing-wrapper .list-header-block span {
+        font-size: 24px;
+    }
+
+.surface .list-header-block {
+    padding: 0;
+}
+
+.surface .status-group > span {
+    padding: 1.75%;
+    margin: 0 4%;
+}
+
+.surface .listing-wrapper ul li {
+    min-height: 50px;
+    display: flex;
+    padding: 18px 15px 18px 24px;
+}
+
+    .surface .listing-wrapper ul li .sequence-number,
+    .surface .listing-wrapper ul li .sequence-number + span {
+        padding: 8px 0;
+    }
+
+        .surface .listing-wrapper ul li .sequence-number + span {
+            margin-left: 15px;
+        }

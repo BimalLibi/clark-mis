@@ -47,6 +47,14 @@ window.app.engineerProjectSheet = (function ($) {
         $('#btnLogOut').hide();
         $('#loggedInLbl').hide();
         $('#loggedInUser').hide();
+        var viewMode = getParameterByName("viewmode");
+        if (viewMode) {
+            sessionStorage.setItem('viewmode', viewMode)
+        }
+
+        if (sessionStorage.getItem('viewmode')) {
+            $('body').addClass(sessionStorage.getItem('viewmode'))
+        }
     };
     var initEvent = function () {
         $(".pagination-Popup").hide();
