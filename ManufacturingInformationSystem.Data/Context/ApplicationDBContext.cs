@@ -117,8 +117,9 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<TruckFamilyQualityModuleQuestionRange> TruckFamilyQualityModuleQuestionRange { get; set; }
         public virtual DbSet<QualityCheckResult> QualityCheckResult { get; set; }
         public virtual DbSet<ProjectSheetQualityModule> ProjectSheetQualityModule { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleReturnToAdjust>  ProjectSheetQualityModuleReturnToAdjust { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleReturnToAdjustCount> ProjectSheetQualityModuleReturnToAdjustCount { get; set; }        
         public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetail { get; set; }   
-
         public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickList { get; set; }
         public virtual DbSet<QAIssueImages> QAIssueImages { get; set; }
         public virtual DbSet<AndonIssueResponseType> AndonIssueResponseType { get; set; }

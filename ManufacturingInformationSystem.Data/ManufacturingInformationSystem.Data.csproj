@@ -370,6 +370,10 @@
     <Compile Include="Migrations\202303271006186_removetables.Designer.cs">
       <DependentUpon>202303271006186_removetables.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.cs" />
+    <Compile Include="Migrations\202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.Designer.cs">
+      <DependentUpon>202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -627,6 +631,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202303271006186_removetables.resx">
       <DependentUpon>202303271006186_removetables.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.resx">
+      <DependentUpon>202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
