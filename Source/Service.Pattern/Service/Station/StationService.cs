@@ -269,38 +269,38 @@ namespace Service.Pattern.Service
             public Guid ProjectSheetId { get; set; }
             public int RepairCountSum { get; set; }
         }
-        private List<RepairCountDto> RepairCountSum(Guid ProjectSheetId)
-        {
-            var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
-                                    join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                                    on psqm.Id equals psqmd.ProjectSheetQualityModuleId
-                                    join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
-                                    on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
-                                    from rcd in repairCountsDetails.DefaultIfEmpty()
-                                    where psqm.QualityModule.Name.Equals("Quality Module1") && psqm.ProjectSheetId.Equals(ProjectSheetId)
-                                    //projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
+        //private List<RepairCountDto> RepairCountSum(Guid ProjectSheetId)
+        //{
+        //    var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+        //                            join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+        //                            on psqm.Id equals psqmd.ProjectSheetQualityModuleId
+        //                            join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
+        //                            on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
+        //                            from rcd in repairCountsDetails.DefaultIfEmpty()
+        //                            where psqm.QualityModule.Name.Equals("Quality Module1") && psqm.ProjectSheetId.Equals(ProjectSheetId)
+        //                            //projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
 
-                                    group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
-                                  into grp
-                                    select new
-                                    {
-                                        projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
-                                        projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
-                                        projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
-                                        repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
+        //                            group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
+        //                          into grp
+        //                            select new
+        //                            {
+        //                                projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+        //                                projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+        //                                projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
+        //                                repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
 
-                                    }).Distinct().ToList();
+        //                            }).Distinct().ToList();
 
-            var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new RepairCountDto
-            {
-                ProjectSheetId = x.FirstOrDefault().projectSheetId,
-                RepairCountSum = x.Sum(y => y.repairCount),
+        //    var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new RepairCountDto
+        //    {
+        //        ProjectSheetId = x.FirstOrDefault().projectSheetId,
+        //        RepairCountSum = x.Sum(y => y.repairCount),
 
-            }).ToList();
+        //    }).ToList();
 
-            return repairCount;
+        //    return repairCount;
 
-        }
+        //}
 
         private bool ZeroDefectProject(Guid projectSheetId)
         {
@@ -1032,17 +1032,17 @@ namespace Service.Pattern.Service
                 var _plannedSetGoals = new List<ProjectGoals>();
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
-                var repairCountSum = RepairCountSum(projectSheetId);
+                //var repairCountSum = RepairCountSum(projectSheetId);
 
-                int sum = 0;
-                if (repairCountSum.Count == 0)
-                {
-                    sum = 0;
-                }
-                else
-                {
-                    sum = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectSheetId).RepairCountSum;
-                }
+                //int sum = 0;
+                //if (repairCountSum.Count == 0)
+                //{
+                //    sum = 0;
+                //}
+                //else
+                //{
+                //    sum = repairCountSum.FirstOrDefault(x => x.ProjectSheetId == projectSheetId).RepairCountSum;
+                //}
 
                 var isZeroDefectTruck = ZeroDefectProject(projectSheetId);
                 var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.OrderByDescending(x=>x.ScannedDate).FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
@@ -1072,7 +1072,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = sum,
+                       // repairCount = sum,
                         zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
@@ -1090,7 +1090,7 @@ namespace Service.Pattern.Service
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
-                        repairCount = sum,
+                       // repairCount = sum,
                         zeroDefectTruck = isZeroDefectTruck,
                         //pss.ProjectSheetId,
                         stations = _obj
