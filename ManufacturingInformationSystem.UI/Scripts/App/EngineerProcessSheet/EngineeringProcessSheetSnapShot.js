@@ -396,7 +396,7 @@
     Vue.component('project-stations', {
         props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span></span></span></span>'
+            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>'
     });
 
     Vue.component('project-item', {
@@ -561,7 +561,7 @@
                     if (station == "set") {
                         //this.classList.add("active");
                         var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
-                        if (originalText == "Daily Production Status") {
+                        if (originalText == "Daily Production Status" ) {
                             document.getElementById("pageTitle").innerHTML = "Pending Set Trucks"
                         } else {
                             document.getElementById("pageTitle").innerHTML = "Daily Production Status"
@@ -569,8 +569,8 @@
                     }
 
                     else if (station == "offline") {
-
-                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
+                         
+                        var originalText = document.getElementById("pageTitle").innerHTML  = "Daily Production Status";
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Offline Trucks"
                         } else {
@@ -579,7 +579,7 @@
                     }
 
                     else if (station == "insp") {
-                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";;
+                        var originalText = document.getElementById("pageTitle").innerHTML =  "Daily Production Status";;
                         if (originalText = "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Inspection Trucks"
                         } else {
@@ -630,8 +630,8 @@
                     arr = arr.filter(function (el) {
                         console.log("elementhvline===>", el);
                         if (self.selectedStation) {
-                            if (self.selectedStation == "set") {
-
+                            if (self.selectedStation == "set") {                                
+                               
                                 return el.stations[0].isPending;
                             }
                             else if (self.selectedStation == "offline") {
