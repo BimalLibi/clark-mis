@@ -117,9 +117,7 @@ namespace ManufacturingInformationSystem.Data
         public virtual DbSet<TruckFamilyQualityModuleQuestionRange> TruckFamilyQualityModuleQuestionRange { get; set; }
         public virtual DbSet<QualityCheckResult> QualityCheckResult { get; set; }
         public virtual DbSet<ProjectSheetQualityModule> ProjectSheetQualityModule { get; set; }
-        public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetail { get; set; }
-        public virtual DbSet<ProjectSheetQualityModuleDetailRepairCount> ProjectSheetQualityModuleDetailRepairCount { get; set; }
-        public virtual DbSet<ProjectSheetQualityModuleDetailRepairHistory> ProjectSheetQualityModuleDetailRepairHistory { get; set; }
+        public virtual DbSet<ProjectSheetQualityModuleDetail> ProjectSheetQualityModuleDetail { get; set; }   
 
         public virtual DbSet<ProjectSheetQualityModuleDetailPickList> ProjectSheetQualityModuleDetailPickList { get; set; }
         public virtual DbSet<QAIssueImages> QAIssueImages { get; set; }

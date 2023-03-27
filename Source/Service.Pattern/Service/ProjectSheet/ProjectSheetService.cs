@@ -45,8 +45,7 @@ namespace Service.Pattern.Service
         private readonly ICommonService _commonService;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
-        private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
-        private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
+       
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -68,9 +67,8 @@ namespace Service.Pattern.Service
             ICommonService commonService
 ,
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
-            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository,
-            IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository,
-            IProjectSheetQualityModuleDetailRepairHistoryRepository projectSheetQualityModuleDetailRepairHistoryRepository)
+            IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
+           )
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -92,8 +90,7 @@ namespace Service.Pattern.Service
             this._commonService = commonService;
             _projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
             _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
-            _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
-            _projectSheetQualityModuleDetailRepairHistoryRepository = projectSheetQualityModuleDetailRepairHistoryRepository;
+          
         }
 
         #endregion
@@ -1017,44 +1014,14 @@ namespace Service.Pattern.Service
                                               && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
                                               select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
-                var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
-                                        join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                                        on psqm.Id equals psqmd.ProjectSheetQualityModuleId
-                                        join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
-                                        on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
-                                        from rcd in repairCountsDetails.DefaultIfEmpty()
-                                        where psqm.QualityModule.Name.Equals("Quality Module1") &&
-                                        projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
-                                        group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
-                                   into grp
-                                        select new
-                                        {
-                                            projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
-                                            projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
-                                            projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
-                                            repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
-
-                                        }).Distinct().ToList();
-
-                var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
-                {
-                    ProjectSheetId = x.FirstOrDefault().projectSheetId,
-                    RepairCountSum = x.Sum(y => y.repairCount),
-
-                }).ToList();
+              
 
                 foreach (var item in query.Where(cx => zeroDefectProject.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;
                 }
 
-                foreach (var item in query)
-                {
-                    foreach (var rc in repairCount.Where(x => x.ProjectSheetId == item.projectSheetId))
-                    {
-                        item.repairCount = rc.RepairCountSum;
-                    }
-                }
+              
 
                 //foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 //{
@@ -1226,44 +1193,13 @@ namespace Service.Pattern.Service
                 //                              && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
                 //                              select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
-                var repairCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
-                                        join psqmd in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
-                                        on psqm.Id equals psqmd.ProjectSheetQualityModuleId
-                                        join repairCounts in _projectSheetQualityModuleDetailRepairCountRepository.TableAsNoTracking
-                                        on psqmd.Id equals repairCounts.ProjectSheetQualityModuleDetailId into repairCountsDetails
-                                        from rcd in repairCountsDetails.DefaultIfEmpty()
-                                        where psqm.QualityModule.Name.Equals("Quality Module1") &&
-                                        projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
-                                        group new { psqm, psqmd, rcd } by new { psqm.ProjectSheetId, psqmd.ProjectSheetQualityModuleId, rcd.ProjectSheetQualityModuleDetailId, rcd.RepairCount }
-                                   into grp
-                                        select new
-                                        {
-                                            projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
-                                            projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
-                                            projectSheetQualityModuleDetailId = grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId == null ? Guid.Empty : grp.FirstOrDefault().rcd.ProjectSheetQualityModuleDetailId,
-                                            repairCount = grp.FirstOrDefault().rcd.RepairCount == null ? 0 : grp.FirstOrDefault().rcd.RepairCount
-
-                                        }).Distinct().ToList();
-
-                var repairCount = repairCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
-                {
-                    ProjectSheetId = x.FirstOrDefault().projectSheetId,
-                    RepairCountSum = x.Sum(y => y.repairCount),
-
-                }).ToList();
+              
 
                 foreach (var item in query.Where(cx => zeroDefectProject.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;
                 }
-
-                foreach (var item in query)
-                {
-                    foreach (var rc in repairCount.Where(x => x.ProjectSheetId == item.projectSheetId))
-                    {
-                        item.repairCount = rc.RepairCountSum;
-                    }
-                }
+                             
 
                 //foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 //{

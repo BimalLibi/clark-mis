@@ -35,8 +35,7 @@ namespace Service.Pattern.Service
         private readonly IQualityCheckResultRepository _qualityCheckResultRepository;
         private readonly IProcessingStageRepository _processingStageRepository;
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
-        private readonly IProjectSheetQualityModuleDetailRepairCountRepository _projectSheetQualityModuleDetailRepairCountRepository;
-        private readonly IProjectSheetQualityModuleDetailRepairHistoryRepository _projectSheetQualityModuleDetailRepairHistoryRepository;
+        
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
         private readonly IStationService _stationService;
         private readonly IScanStatusRepository _scanStationrepository;
@@ -65,16 +64,12 @@ namespace Service.Pattern.Service
                         IApplicationUserRoleRepository applicationUserRoleRepository,
                         IApplicationRoleModuleRepository applicationRoleModuleRepository,
                         IApplicationModuleRepository applicationModuleRepository,
-                        IUnitOfWorkAsync unitOfWork,
+                        IUnitOfWorkAsync unitOfWork,                     
 
-                        IProjectSheetQualityModuleDetailRepairCountRepository projectSheetQualityModuleDetailRepairCountRepository,
-                        IProjectSheetQualityModuleDetailRepairHistoryRepository projectSheetQualityModuleDetailRepairHistoryRepository
-,
                         IStationService stationService,
                         IProjectSheetService projectSheetService,
                         ITruckModelService truckModelService,
-                        ITruckModelCategoryService truckMCService
-,
+                        ITruckModelCategoryService truckMCService,
                         IScanStatusRepository scanStationrepository,
                         IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository,
                         IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository)
@@ -99,8 +94,7 @@ namespace Service.Pattern.Service
             this._applicationUserRoleRepository = applicationUserRoleRepository;
             this._applicationRoleModuleRepository = applicationRoleModuleRepository;
             this._applicationModuleRepository = applicationModuleRepository;
-            _projectSheetQualityModuleDetailRepairCountRepository = projectSheetQualityModuleDetailRepairCountRepository;
-            _projectSheetQualityModuleDetailRepairHistoryRepository = projectSheetQualityModuleDetailRepairHistoryRepository;
+          
             _stationService = stationService;
             _projectSheetService = projectSheetService;
             _truckModelService = truckModelService;
@@ -216,19 +210,7 @@ namespace Service.Pattern.Service
                     }).ToList();
             }
         }
-
-        private void PopulateRepairCountForQuestions(Guid projectSheetQualityModuleId, List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails)
-        {
-            var projectSheetQualityModuleDetailRepairCountItems = this._projectSheetQualityModuleDetailRepairCountRepository
-                .TableAsNoTracking
-                .Where(x => x.ProjectSheetQualityModuleDetail.ProjectSheetQualityModule.Id.Equals(projectSheetQualityModuleId));
-
-            foreach (var item in projectSheetQualityModuleDetails)
-            {
-                var projectSheetQualityModuleDetailRepairCountItem = projectSheetQualityModuleDetailRepairCountItems.FirstOrDefault(c => c.ProjectSheetQualityModuleDetailId == item.Id);
-                item.RepairCount = projectSheetQualityModuleDetailRepairCountItem == null ? 0 : projectSheetQualityModuleDetailRepairCountItem.RepairCount;
-            }
-        }
+              
 
         private bool HasQualityInspectionAnyIssue(List<ProjectSheetQualityModuleQuestionDTO> items)
         {
@@ -360,7 +342,6 @@ namespace Service.Pattern.Service
                 PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
 
                 this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
-                this.PopulateRepairCountForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
                 projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
 
                 return projectSheetQualityModuleDTO;
@@ -407,7 +388,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -598,7 +578,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsInRepair(Guid projectSheetQualityModuleDetailId, string comment)
@@ -616,7 +595,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -676,7 +654,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -755,49 +732,7 @@ namespace Service.Pattern.Service
             //projectSheetQualityModuleDetail.QualityRepairPersonId = null;
             //projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
-            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
-            var projectSheetQualityModuleDetailRepairCount = _projectSheetQualityModuleDetailRepairCountRepository.GetAllQueryable().Where(c => c.ProjectSheetQualityModuleDetailId == projectSheetQualityModuleDetailId).FirstOrDefault();
-            if (projectSheetQualityModuleDetailRepairCount == null)
-            {
-                projectSheetQualityModuleDetailRepairCount = new ProjectSheetQualityModuleDetailRepairCount();
-                projectSheetQualityModuleDetailRepairCount.RepairCount = 1;
-                projectSheetQualityModuleDetailRepairCount.Id = Guid.NewGuid();
-                projectSheetQualityModuleDetailRepairCount.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-                projectSheetQualityModuleDetailRepairCount.CreatedBy = null;
-                projectSheetQualityModuleDetailRepairCount.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairCountRepository.Insert(projectSheetQualityModuleDetailRepairCount);
-
-                var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
-                projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
-                projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-                projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
-                projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
-            }
-            else
-            {
-                projectSheetQualityModuleDetailRepairCount.RepairCount = projectSheetQualityModuleDetailRepairCount.RepairCount + 1;
-                projectSheetQualityModuleDetailRepairCount.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairCountRepository.Update(projectSheetQualityModuleDetailRepairCount);
-
-
-                var projectSheetQualityModuleDetailRepairHistory = new ProjectSheetQualityModuleDetailRepairHistory();
-                projectSheetQualityModuleDetailRepairHistory.Id = Guid.NewGuid();
-                projectSheetQualityModuleDetailRepairHistory.ProjectSheetQualityModuleDetailId = projectSheetQualityModuleDetailId;
-                projectSheetQualityModuleDetailRepairHistory.CreatedBy = null;
-                projectSheetQualityModuleDetailRepairHistory.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedDate = DateTime.Now;
-                projectSheetQualityModuleDetailRepairHistory.ModifiedBy = this._authenticationHelper.LoggedInUserID;
-                _projectSheetQualityModuleDetailRepairHistoryRepository.Insert(projectSheetQualityModuleDetailRepairHistory);
-
-            }
-
-            this._unitOfWork.Commit();
+            this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);            
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().FirstOrDefault(x => x.Id == projectSheetQualityModuleDetail.ProjectSheetQualityModuleId);
@@ -806,10 +741,8 @@ namespace Service.Pattern.Service
             var station = this._stationService.GetById((Guid)projectSheet.CurrentStationId);
             var processingStage = station.ProcessingStage.Name;
 
-
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
             this._stationService.BroadCastDailyProductionStatus(processingStage, broadCastingData, projectSheet);
             return projectSheetQualityModuleDetails.First();
@@ -944,7 +877,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1019,7 +951,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1108,7 +1039,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1131,7 +1061,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1501,7 +1430,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == recordAnswerDTO.ProjectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1689,7 +1617,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1820,7 +1747,6 @@ namespace Service.Pattern.Service
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             PopulatePicklistOptionsForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
-            this.PopulateRepairCountForQuestions(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId, projectSheetQualityModuleDetails);
             return projectSheetQualityModuleDetails.First();
         }
 
@@ -1895,7 +1821,6 @@ namespace Service.Pattern.Service
                 List<ProjectSheetQualityModuleQuestionDTO> projectSheetQualityModuleDetails = GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModule.Id).ToList();
                 PopulatePicklistOptionsForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
                 this.PopulateIssueImagesUrlForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
-                this.PopulateRepairCountForQuestions(projectSheetQualityModule.Id, projectSheetQualityModuleDetails);
                 projectSheetQualityModuleDTO.ProjectSheetQualityModuleDetailDTOs = projectSheetQualityModuleDetails;
 
                 return projectSheetQualityModuleDTO;

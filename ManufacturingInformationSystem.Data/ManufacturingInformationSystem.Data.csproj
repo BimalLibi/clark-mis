@@ -358,17 +358,17 @@
     <Compile Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.Designer.cs">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs" />
-    <Compile Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.Designer.cs">
-      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
+    <Compile Include="Migrations\202303270938240_addRepairCountTables.cs" />
+    <Compile Include="Migrations\202303270938240_addRepairCountTables.Designer.cs">
+      <DependentUpon>202303270938240_addRepairCountTables.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs" />
-    <Compile Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.Designer.cs">
-      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
+    <Compile Include="Migrations\202303270950459_addRepairCountHistoryTables.cs" />
+    <Compile Include="Migrations\202303270950459_addRepairCountHistoryTables.Designer.cs">
+      <DependentUpon>202303270950459_addRepairCountHistoryTables.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202301120540104_repairCount_columnAdded.cs" />
-    <Compile Include="Migrations\202301120540104_repairCount_columnAdded.Designer.cs">
-      <DependentUpon>202301120540104_repairCount_columnAdded.cs</DependentUpon>
+    <Compile Include="Migrations\202303271006186_removetables.cs" />
+    <Compile Include="Migrations\202303271006186_removetables.Designer.cs">
+      <DependentUpon>202303271006186_removetables.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -619,14 +619,14 @@
     <EmbeddedResource Include="Migrations\202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.resx">
       <DependentUpon>202212200742363_ColumnAddedToProjectSheetQualityModuleDetail.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.resx">
-      <DependentUpon>202212281157578_ProjectSheetQualityModuleDetailRepairCount_TableAdded.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202303270938240_addRepairCountTables.resx">
+      <DependentUpon>202303270938240_addRepairCountTables.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.resx">
-      <DependentUpon>202212281159149_ProjectSheetQualityModuleDetailRepairHistory_TableAdded.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202303270950459_addRepairCountHistoryTables.resx">
+      <DependentUpon>202303270950459_addRepairCountHistoryTables.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202301120540104_repairCount_columnAdded.resx">
-      <DependentUpon>202301120540104_repairCount_columnAdded.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202303271006186_removetables.resx">
+      <DependentUpon>202303271006186_removetables.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
