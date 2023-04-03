@@ -20,4 +20,18 @@ namespace ManufacturingInformationSystem.UI.Models
         public Guid StationId { get; set; }
         public Guid UserId { get; set; }
     }
+
+
+
+    public class ReturnToAdjust
+    {
+        public Guid ProjectSheetQualityModuleId { get; set; }
+        public Guid UserId { get; set; }
+    }
+
+    public class ReturnToAdjustDTO
+    {
+        public Guid ProjectSheetId { get; set; }
+        public int ReturnToAdjustCount { get; set; }
+    }
 }

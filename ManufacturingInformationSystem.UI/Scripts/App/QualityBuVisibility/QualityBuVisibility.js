@@ -3,7 +3,7 @@
 (function () {
     var touchScrollStep = 1;
     var PAGE_TRANSITION_DURATION = 2000;
-    var qualitybuvisible = []; 
+    var qualitybuvisible = [];
     var pageSize = 6;
     var pageIndex = 1;
     var totalPages = 1;
@@ -121,7 +121,7 @@
         return $.when(
             GetOfflineCompletedStations()
         ).then(function (setOfflineCompletedStationsResp) {
-            console.log(setOfflineCompletedStationsResp,"OfflineCompletedStations")
+            console.log(setOfflineCompletedStationsResp, "OfflineCompletedStations")
             if (setOfflineCompletedStationsResp.success) {
                 qualitybuvisible.mergeUniqueByProperty(setOfflineCompletedStationsResp.data, 'ProjectNumber');
             }
@@ -161,7 +161,7 @@
         props: ['projectstages'],
         template:
             '<span class="status-group"><span v-for="stage in stations" v-bind:class="[stage.color, getClassName(stage)]" v-bind:data-stageid="stage.Id" v-bind:data-stagename="stage.Name"></span></span>',
-           
+
         computed: {
             stations: function () {
                 return this.projectstages;//.sortBy('OrderNumber', 1, parseInt);
@@ -172,7 +172,7 @@
         //},
         methods: {
             getClassName: function (stage) {
-               
+
                 return stage.Name;
             }
         }
@@ -183,16 +183,16 @@
         template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="setStages(projectitem)"></project-stages></div>',
         methods: {
             setStages: function (projectItem) {
-               // console.log("projectItem==>", projectItem)
+                // console.log("projectItem==>", projectItem)
                 var stations = projectItem.Stations;
                 return stations;
-               
+
             },
 
             mounted() {
                 console.log("projectItem====>", projectItem);
             }
-            
+
         }
     });
 
@@ -230,25 +230,53 @@
             computed: {
                 firstfunctionalInspection: function () {
                     var arr = this.goals.filter(function (el) {
-                        
-                        return el["CurrentStation"] == "Offline Station";
+
+                        for (var index = 0; index < el.Stations.length; index++) {
+                            if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] !== "Problem") && (el.Stations[index]["name"] !== "QA Station" && el.Stations[index]["status"] !== "Problem")
+                                && (el.processStageName !== "Adjustment Station" && el.Stations[index]["status"] !== "Problem") && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")) {
+                                return el["CurrentStation"] === "Offline Station"
+                            }
+
+                        }
                     });
+
 
                     arr = AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
                     return arr;
-               
+
                 },
                 recheckInspection: function () {
                     var arr = this.goals.filter(function (el) {
-                      //  console.log("el====>", el);
-                        return el["CurrentStation"] == "Adjustment Station";
+                        
+                        for (var index = 0; index < el.Stations.length; index++) {
+                            if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
+                              //  && ((el.Stations[index]["name"] !== "Adjustment Station" && el.Stations[index]["status"] !== "InProcess") && (el.returnToAdjustCount && el.Stations[index]["name"] !== "ReCheck Station"))
+                                    && (el.Stations[index]["name"] === "Adjustment Station" && !el.showX && el.Stations[index]["status"] === "InProcess")
+                                    && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")
+                                    && (el.processStageName !== "ReCheck Station" && el.Stations[index]["status"] !== "Problem")
+                                    && (el.processStageName !== "Set Station" && el.Stations[index]["status"] !== "Problem")
+                                    && (el.processStageName !== "Offline Station" && el.Stations[index]["status"] !== "Problem")) { 
+                                return el["CurrentStation"] === "Adjustment Station"
+                            }
+                        }
                     });
+                  
+
                     return AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
                 },
                 finalInspection: function () {
                     var arr = this.goals.filter(function (el) {
-                        return el["CurrentStation"] == "ReCheck Station";
+                        /*return el["CurrentStation"] === "Paint Inspection Station";*/
+
+                        for (var index = 0; index < el.Stations.length; index++) {
+                            if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] !== "Problem")) {
+                               return el["CurrentStation"] === "Paint Inspection Station";
+                            }
+                        }
+
                     });
+
+                  
                     return AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
                 }
             },
@@ -272,7 +300,7 @@
                     ProjectNumber: "",
                     Model: '',
                     SequenceNumber: '',
-                    LastScannedDate:'',
+                    LastScannedDate: '',
                     Index: Math.floor(i / 2),
                     NeedsAnimation: 0,
                     Stages: [
@@ -339,10 +367,10 @@
         totalPages = setGoalsLocal.length;
 
         if (setGoalsLocal.filter(function (el) { return el }).length > totalPages) {
-            totalPages = setGoalsLocal.filter(function (el) { return el}).length;
+            totalPages = setGoalsLocal.filter(function (el) { return el }).length;
         }
 
-       
+
 
         if (totalPages % pageSize == 0) {
             totalPages = totalPages / pageSize;
@@ -350,7 +378,7 @@
             totalPages = parseInt(totalPages / pageSize) + 1;
         }
 
-       
+
 
 
         $(setQualityBuVisibility).each(function (index, val) {
@@ -390,7 +418,7 @@
     function initializeInspectionDataSource(qualitybuvisibilityApp, pageSize) {
         qualitybuvisibilityApp.qualitybuvisibilityInfo.firstfunctionalInspectionDataSource = [];
         qualitybuvisibilityApp.qualitybuvisibilityInfo.recheckInspectionDataSource = [];
-       // qualitybuvisibilityApp.qualitybuvisibilityInfo.finalInspectionDataSource = [];
+        // qualitybuvisibilityApp.qualitybuvisibilityInfo.finalInspectionDataSource = [];
         for (var i = 0; i < pageSize * 2; i++) {
             qualitybuvisibilityApp.qualitybuvisibilityInfo.firstfunctionalInspectionDataSource.push({
                 ProjectSheetId: "",
@@ -561,10 +589,10 @@
             });
         }
     }
-    
+
 
     $(function () {
-        
+
         loadAllDatas().then(function () {
             qualitybuvisibilityApp = createVueInstance("#qualitybuvisibility-list", qualitybuvisible.sortBy('LastScannedDate', 0, parseInt));
 

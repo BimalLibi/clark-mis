@@ -29,7 +29,7 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsVerified(Guid projectSheetQualityModuleDetailId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId);
-        ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId,Guid userId);
+        ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId);
         List<QAPicklist> GetActivePickList();
         List<AdjustmentRootCause> GetActiveAdjustmentRootCauses();
         ProcessSheetQualityModuleValidationDTO CanAnswerBeRecorded(Guid projectSheetQualityModuleDetailId);
@@ -46,7 +46,7 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleDTO MarkQualityModuleAsUnApproved(Guid projectSheetQualityModuleId);
         List<ProjectSheetQualityModuleQuestionDTO> GetProjectSheetQualityModuleQuestionsForSearch(string projectNumber, Guid qualityModuleId);
         QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModal(Guid projectSheetId);
-        QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber,Guid qualityModuleId);
+        QualityModuleWorkflowIssueRemaningPrintDTO GetIssueRemainingPDFForPrintModalWithProjectNumber(string projectNumber, Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId);
         ProcessSheetQualityModuleValidationDTO CanQuestionBeMarkedAsNotVerified(Guid projectSheetQualityModuleDetailId);
         bool CanTriggerScanCondition1(Guid projectSheetQualityModuleId);
@@ -54,6 +54,10 @@ namespace Service.Pattern.Service
         bool CanTriggerScanCondition2ForFinalApproval(Guid projectSheetQualityModuleId);
         void ScanTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
+        ProcessSheetQualityModuleReturnToAdjustValidationDTO CanReturnToAdjust(Guid projectSheetQualityModuleId);
+        void InsertReturnToAdjust(Guid projectSheetQualityModuleId);
+        void UpdateSendBackToRecheck(Guid projectSheetQualityModuleId);
+        ProcessSheetQualityModuleReturnToAdjustValidationDTO CanSendBackToRecheck(Guid projectSheetQualityModuleId);
 
     }
 }

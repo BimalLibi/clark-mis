@@ -43,7 +43,9 @@ namespace Service.Pattern.Service
         private readonly IMessageNotification _iMessageNotification;
         private readonly IProjectSheetService _projectSheetService;
         private readonly IProcessSheetCTWTScheduleService _processSheetCTWTScheduleService;
-       
+        private readonly IProjectSheetQualityModuleReturnToAdjustCountRepository _projectSheetQualityModuleReturnToAdjustCount;
+        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjust;
+
 
         public StationService(
             IUnitOfWorkAsync unitOfWork,
@@ -65,7 +67,9 @@ namespace Service.Pattern.Service
             IProjectSheetService projectSheetService,
             IProcessSheetCTWTScheduleService processSheetCTWTScheduleService,
             IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
-           )
+,
+            IProjectSheetQualityModuleReturnToAdjustCountRepository projectSheetQualityModuleReturnToAdjustCount,
+            IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjust)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -85,7 +89,8 @@ namespace Service.Pattern.Service
             _projectSheetService = projectSheetService;
             _processSheetCTWTScheduleService = processSheetCTWTScheduleService;
             _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
-           
+            _projectSheetQualityModuleReturnToAdjustCount = projectSheetQualityModuleReturnToAdjustCount;
+            _projectSheetQualityModuleReturnToAdjust = projectSheetQualityModuleReturnToAdjust;
         }
 
         #endregion
@@ -262,8 +267,8 @@ namespace Service.Pattern.Service
             }
             return result;
 
-        }     
-    
+        }
+
 
         private bool ZeroDefectProject(Guid projectSheetId)
         {
@@ -302,6 +307,65 @@ namespace Service.Pattern.Service
                 return false;
             }
         }
+
+        private bool ShowX(Guid ProjectSheetId)
+        {
+            var showXQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                              join radj in _projectSheetQualityModuleReturnToAdjust.TableAsNoTracking
+                              on psqm.Id equals radj.ProjectSheetQualityModuleId
+                              where psqm.ProjectSheetId.Equals(ProjectSheetId) &&
+                              psqm.QualityModule.Name.Equals("Quality Module1") &&
+                              radj.IsReturnedToAdjust == true && radj.IsSentBackToRecheck == false
+                              select psqm.ProjectSheetId).Distinct().ToList();
+
+
+
+            if (showXQuery.Any())
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        public class ReturnToAdjustDTO
+        {
+            public Guid ProjectSheetId { get; set; }
+            public int ReturnToAdjustCount { get; set; }
+        }
+
+        private List<ReturnToAdjustDTO> ReturnToAdjustCountSum(Guid projectSheetId)
+        {
+
+            var returnToAdjustCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+
+                                            join rc in _projectSheetQualityModuleReturnToAdjustCount.TableAsNoTracking
+                                            on psqm.Id equals rc.ProjectSheetQualityModuleId into repairCountsDetails
+                                            from rcd in repairCountsDetails.DefaultIfEmpty()
+                                            where psqm.QualityModule.Name.Equals("Quality Module1") && psqm.ProjectSheetId.Equals(projectSheetId)
+
+                                            group new { psqm, rcd } by new { psqm.ProjectSheetId, rcd.ProjectSheetQualityModuleId, rcd.Count }
+                                          into grp
+                                            select new
+                                            {
+                                                projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                                projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                                returnToAdjustcount = grp.FirstOrDefault().rcd.Count ==null ? 0 : grp.FirstOrDefault().rcd.Count
+                                            }).Distinct().ToList();
+
+            var returnadjustCount = returnToAdjustCountQuery.GroupBy(x => x.projectSheetId).Select(x => new ReturnToAdjustDTO
+            {
+                ProjectSheetId = x.FirstOrDefault().projectSheetId,
+                ReturnToAdjustCount = x.Sum(y => y.returnToAdjustcount),
+
+            }).ToList();
+
+
+            return returnadjustCount;
+
+        }
+
         public ValidationDTO TriggerScan(Guid stationId, Guid projectSheetId, Guid userId)
         {
             //bool exist = false;
@@ -964,7 +1028,7 @@ namespace Service.Pattern.Service
             return Tuple.Create(false, result);
         }
 
-        
+
 
         public ValidationDTO PreparedDataForBroadCastingDailyProductionStatus(Guid projectSheetId)
         {
@@ -995,10 +1059,23 @@ namespace Service.Pattern.Service
                 var _plannedSetGoals = new List<ProjectGoals>();
                 var _plannedOfflineGoals = new List<ProjectGoals>();
                 //var _plannedGoals = new List<ProjectGoals>();
-               
+
+                var returnToAdjustCountSum = ReturnToAdjustCountSum(projectSheetId);
+
+                int sum = 0;
+                if (returnToAdjustCountSum.Count == 0)
+                {
+                    sum = 0;
+                }
+                else
+                {
+                    sum = returnToAdjustCountSum.FirstOrDefault(x => x.ProjectSheetId == projectSheetId).ReturnToAdjustCount;
+                }
 
                 var isZeroDefectTruck = ZeroDefectProject(projectSheetId);
-                var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.OrderByDescending(x=>x.ScannedDate).FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
+
+                var showX = ShowX(projectSheetId);
+                var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.OrderByDescending(x => x.ScannedDate).FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
                 if (this.IsThisProjectScheduled(projectSheetId, isLastStage))
                 {
                     var _obj = _projectSheetStationScanSnapShotRepo.TableAsNoTracking.Where(x => x.ProjectSheetStationScanLogId == objProjectSheetStationScanLog.Id).Select(st => new StationDTO()
@@ -1024,9 +1101,11 @@ namespace Service.Pattern.Service
                         projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
-                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,                       
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         zeroDefectTruck = isZeroDefectTruck,
+                        showX = showX,
                         //pss.ProjectSheetId,
+                        returnToAdjustCount = sum,
                         stations = _obj
                     };
 
@@ -1041,8 +1120,10 @@ namespace Service.Pattern.Service
                         projectNumber = objProjectSheetStationScanLog.ProjectSheet.ProjectNumber,
                         isDisplayed = true,
                         actualSetDate = (DateTime?)model.ActualSetDate ?? null,
-                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,                        
+                        actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         zeroDefectTruck = isZeroDefectTruck,
+                        showX = showX,
+                        returnToAdjustCount = sum,
                         //pss.ProjectSheetId,
                         stations = _obj
                     };

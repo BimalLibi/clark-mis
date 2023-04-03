@@ -297,7 +297,7 @@
         }*/
     }, 1000);
 
-    function resolveIsPending(stationName, stations) {
+    function resolveIsPending(stationName, stations, showX) {
 
         switch (stationName) {
             case 'Set Station':
@@ -339,7 +339,14 @@
             case 'Adjustment Station':
                 var isPending = false;
                 for (var index = 0; index < stations.length; index++) {
-                    if (stations[index]["name"] === "QA Station" && stations[index]["status"] === "InProcess") {
+                    if ((stations[index]["name"] === "QA Station" && (stations[index]["status"] === "InProcess" || stations[index]["status"] === "Problem")) ||
+                        (stations[index]["name"] === "Adjustment Station" && (showX && stations[index]["status"] === "InProcess") || stations[index]["status"] === "Problem") ||
+                        (stations[index]["name"] === "Offline Station" && stations[index]["status"] === "Problem") ||
+                        (stations[index]["name"] === "ReCheck Station" && stations[index]["status"] === "Problem") ||
+                        (stations[index]["name"] === "ReCheck StationPaint Inspection Station" && stations[index]["status"] === "Problem") ||
+                        (stations[index]["name"] === "Completion Station" && stations[index]["status"] === "Problem")
+                        || (stations[index]["name"] !== "Paint Inspection Station" && stations[index]["status"] !== "Problem")
+                    ) {
                         isPending = true;
 
                     }
@@ -396,7 +403,23 @@
     Vue.component('project-stations', {
         props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>'
+            `<span class="status-group">
+                <span v-for="station in projectitem.stations" v-bind:class="station.color">
+                    <span v-if="station.name===\'Offline Station\'">
+                        <i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i>
+                    </span>
+                    <span v-else-if="station.name===\'Adjustment Station\'">
+                        <i v-if="projectitem.showX" class = "fa fa-times"> </i>
+                    </span>
+                    <span v-else-if="station.name===\'ReCheck Station\'" >
+                        <span v-if= "projectitem.returnToAdjustCount">{{projectitem.returnToAdjustCount}}</span>
+                    </span>
+                   
+                     <span v-else-if="station.name === 'Completion Station' && projectitem.hasCheckAtFinal">
+                         <i class = "fa fa-times"> </i>
+                    </span>
+                </span>
+        </span>`,
     });
 
     Vue.component('project-item', {
@@ -482,7 +505,7 @@
         //console.log("gs" + goalsSource);
         goalsSource.forEach(function (item) {
             for (var cnt = 0; cnt < 7; cnt++) {
-                item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations);
+                item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations, item.showX);
             }
         });
 
@@ -561,7 +584,7 @@
                     if (station == "set") {
                         //this.classList.add("active");
                         var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
-                        if (originalText == "Daily Production Status" ) {
+                        if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Set Trucks"
                         } else {
                             document.getElementById("pageTitle").innerHTML = "Daily Production Status"
@@ -569,8 +592,8 @@
                     }
 
                     else if (station == "offline") {
-                         
-                        var originalText = document.getElementById("pageTitle").innerHTML  = "Daily Production Status";
+
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";
                         if (originalText == "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Offline Trucks"
                         } else {
@@ -579,7 +602,7 @@
                     }
 
                     else if (station == "insp") {
-                        var originalText = document.getElementById("pageTitle").innerHTML =  "Daily Production Status";;
+                        var originalText = document.getElementById("pageTitle").innerHTML = "Daily Production Status";;
                         if (originalText = "Daily Production Status") {
                             document.getElementById("pageTitle").innerHTML = "Pending Inspection Trucks"
                         } else {
@@ -628,19 +651,20 @@
 
                     // TODO apply this.selectedStation
                     arr = arr.filter(function (el) {
-                        console.log("elementhvline===>", el);
+
                         if (self.selectedStation) {
-                            if (self.selectedStation == "set") {                                
-                               
+                            if (self.selectedStation == "set") {
+
                                 return el.stations[0].isPending;
                             }
                             else if (self.selectedStation == "offline") {
                                 return el.stations[1].isPending;
                             }
                             else if (self.selectedStation == "insp") {
-                                return el.stations[2].isPending;
+                                return el.stations[2].isPending && el.showX;;
                             }
                             else if (self.selectedStation == "adj") {
+
                                 return el.stations[3].isPending;
                             }
                             else if (self.selectedStation == "rec") {
@@ -692,7 +716,7 @@
                                 return el.stations[2].isPending;
                             }
                             else if (self.selectedStation == "adj") {
-                                return el.stations[3].isPending;
+                                return el.stations[3].isPending
                             }
                             else if (self.selectedStation == "rec") {
                                 return el.stations[4].isPending;
@@ -731,7 +755,8 @@
                                 return el.stations[2].isPending;
                             }
                             else if (self.selectedStation == "adj") {
-                                return el.stations[3].isPending;
+
+                                return el.stations[3].isPending
                             }
                             else if (self.selectedStation == "rec") {
                                 return el.stations[4].isPending;

@@ -33,8 +33,10 @@ namespace ManufacturingInformationSystem.Entities.Model
 	    public string color{get;set;}
         public int orderNumber { get; set; }
         public int repairCount { get; set; }
+        public int returnToAdjustCount { get; set; }
         public bool zeroDefectTruck { get; set; }
-
+        public bool hasCheckAtFinal { get; set; }
+        public bool showX { get; set; }
         public IEnumerable<StationDTO> stations { get; set; }
 
         public DateTime? promiseDate { get; set; }
@@ -68,7 +70,10 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string color { get; set; }
         public int orderNumber { get; set; }
         public bool zeroDefectTruck { get; set; }
+        public bool hasCheckAtFinal { get; set; }
+        public bool showX { get; set; }
         public int repairCount { get; set; } 
+        public int returnToAdjustCount { get; set; } 
         //public bool isQualityOfflineApproved { get; set; }
         public List<StationDTO> stations { get; set; }
     }

@@ -542,7 +542,7 @@
                 </div>
             `,
             data: function () {
-               // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                // var recheckStationId =  this.getRecheckStationId(projectSheetId);
                 var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                 var projectSheetId = vm.projectinfo.projectsheetid;
                 console.log("projectSheetId====>", projectSheetId);
@@ -783,7 +783,7 @@
 
                     var projectSheetId = vm.projectinfo.projectsheetid;
                     //var recheckStationId = this.getRecheckStationId(projectSheetId);
-                   // console.log("Recheck station on approve", recheckStationId);
+                    // console.log("Recheck station on approve", recheckStationId);
 
                     var entity = {
                         ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId,
@@ -1317,6 +1317,125 @@
             }
         });
 
+        Vue.component('return-adjust-button-display', {
+            props: ['isuserloggedin', 'isuserqaadmin', 'user', 'isreturnToAdjustenable'],
+            template:
+
+                `<div>
+                        <span>
+                            <button v-if="isreturnToAdjustenable" 
+                            v-on:click="returnToAdjust" 
+                            type="button"  class="btn btn-blue  
+                           :disabled="isreturnToAdjustenable">{{isReturnToAdjust?'Return to Adjust':
+                           'Send Back to Recheck'}}
+                        </button>
+                        </span>
+                    </div>
+            `,
+            data() {
+                return {
+
+                    isReturnToAdjust: isreturnToAdjustenable
+                }
+            },
+            computed: {
+
+
+                isReturnToAdjustValid: function () {
+                    if (this.user) {
+                        if (this.qualitymodulename === 'QA Offline') {
+                            return this.user.modules.includes('QAReturnToAdjust');
+                        }
+                        else if (this.qualitymodulename === 'QA Final') {
+                            return this.user.modules.includes('QAReturnToAdjust');
+                        }
+                    } else {
+                        return false;
+                    }
+                },
+
+                isreturnToAdjustenable: function () {
+                    var isEnable = vm.unresolvedissuescount > 0;
+                    return isEnable;
+                },
+
+
+                //isReturnToAdjustValid: function () {
+                //    var allowReturnToAdjustModule = false;
+                //    if (this.user) {
+                //        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
+                //    }
+
+                //    var result = (!this.isuserloggedin  || !allowReturnToAdjustModule );
+                //    return result;
+                //}
+            },
+            methods: {
+                returnToAdjust: function () {
+                    debugger;
+                    localStorage.getItem("QAReturnToAdjust", QAReturnToAdjust);
+                    if (this.isReturnToAdjust) {
+                        var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+
+                        postRequest("/QualityModuleWorkFlow/ReturnToAdjust", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
+                            .then(function (res) {
+                                debugger;
+                                if (res.success) {
+                                    this.isReturnToAdjust = false;
+                                    showToast(res.message, 'success');
+                                    /* fnUpdateVueProps(res);*/
+
+                                } else {
+                                    swal({
+                                        type: 'error',
+                                        text: res.message,
+                                        /* showConfirmButton: false*/
+                                    });
+                                    // swalAlert(res.message);
+                                }
+                            })
+                            .fail(function (err) {
+                                var message = 'Error While Returning to Adjust';
+                                swalAlert(message);
+                            });
+                    } else {
+                        var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+
+                        postRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
+                            .then(function (res) {
+                                if (res.success) {
+                                    this.isReturnToAdjust = false;
+                                    showToast(res.message, 'success');
+                                    /* fnUpdateVueProps(res);*/
+
+                                } else {
+                                    swal({
+                                        type: 'error',
+                                        text: res.message,
+                                        /* showConfirmButton: false*/
+                                    });
+                                    // swalAlert(res.message);
+                                }
+                            })
+                            .fail(function (err) {
+                                var message = 'Error While Returning to Adjust';
+                                swalAlert(message);
+                            });
+                    }
+
+
+                },
+            },
+
+            mounted() {
+                console.log("isuserloggedin", isuserloggedin);
+                console.log("allowReturnToAdjustModule", allowReturnToAdjustModule);
+                console.log("allowReturnToAdjustModule", allowReturnToAdjustModule);
+                console.log("isReturnToAdjust", isReturnToAdjust);
+                console.log("isReturnToAdjustValid", isReturnToAdjustValid);
+            }
+        });
+
 
         Vue.component('print-checkatfinal-display', {
             props: ['isuserloggedin', 'isuserqaadmin', 'user'],
@@ -1460,7 +1579,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>   
                                   
                             </div>
-                                    <div style = "font-weight:bold; color:red;" v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
+                                  
                                   
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
@@ -1473,7 +1592,7 @@
                                         v-on:change="verify">
                                     <span class="slider round red"></span>
                                 </label> <small>{{ isverified ? 'Verified' : 'Verification Pending' }}</small>
-                                 <small>{{ isverified ? 'Recheck Failed' : '' }}</small>
+                                
                             </div>
                             <div class="flex-label-wrap" v-if="question.AllowCheckInAtFinal">
                                 <label  class="switch"  >
@@ -1582,7 +1701,7 @@
                 },
                 ischeckedinrepair: function () {
                     return this.question.QualityRepairPersonId !== null;
-                },                
+                },
 
                 isrepaired: function () {
                     return this.question.IsFixed;
@@ -1623,6 +1742,9 @@
                         ? false
                         : !this.isuserloggedin || !this.isqarepairuser || !this.ischeckedinrepair || this.isverified;
                 },
+
+
+
                 ininputdisabled: function () {
                     return !this.isuservalidqualityinspector;
                 },
@@ -1705,7 +1827,7 @@
                 },
                 onresetclick: function (event) {
                     this.$emit('onresetclick', this.projectsheetqualitymoduledetailid);
-                },              
+                },
 
                 checkinrepair: function () {
                     this.ischeckedinrepair = !this.ischeckedinrepair;
@@ -1810,7 +1932,7 @@
 
                 verify: function (event) {
 
-                   // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                    // var recheckStationId =  this.getRecheckStationId(projectSheetId);
                     var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                     var projectSheetId = vm.projectinfo.projectsheetid;
                     var userId = vm.user.userId;
@@ -1884,7 +2006,7 @@
                         userId: userId,
                         projectSheetId: projectSheetId,
                         projectSheetQualityModuleId: ProjectSheetQualityModuleId,
-                       // stationId: recheckStationId,
+                        // stationId: recheckStationId,
                     };
 
                     var url = '/QualityModuleWorkFlow/MarkCheckAtFinalQuestionAsMoved';
@@ -2117,7 +2239,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                             </div>
 
-                            <div style = "font-weight:bold; color:red;" v-if="RepairCount > 0 && !isverified">Recheck Failed</div>
+                           
 
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
@@ -2515,7 +2637,7 @@
 
                 movetoissueremaining: function (event) {
 
-                   // var recheckStationId =  this.getRecheckStationId(projectSheetId);
+                    // var recheckStationId =  this.getRecheckStationId(projectSheetId);
                     var ProjectSheetQualityModuleId = this.question.ProjectSheetQualityModuleId;
                     var projectSheetId = vm.projectinfo.projectsheetid;
                     var userId = vm.user.userId;
@@ -3365,7 +3487,7 @@
                                 </label> <small>{{ isrepaired ? 'Repaired' : 'Not Repaired' }}</small>
                                          
                             </div>
-                                 <div style = "font-weight:bold; color:green;" v-if="RepairCount > 0 && isverified">Recheck Passed</div>
+                               
                            
                             <h2 :class="['repair-inspector-label']">QA Inspector Verify</h2>
                             <div class="flex-label-wrap">
@@ -4161,6 +4283,7 @@
             },
             mounted: function () {
                 fnSlimScroll();
+                /*console.log(isstartinspectionbuttondisabled, "isstartinspectionbuttondisabled")*/
                 //this.$refs.issuesection.slimScroll({
                 //    size: '14px',
                 //    width: '100%',

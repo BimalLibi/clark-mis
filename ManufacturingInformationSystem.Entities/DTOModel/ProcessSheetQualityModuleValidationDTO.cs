@@ -11,4 +11,11 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public bool IsValid { get; set; }
         public string ValidationMessage { get; set; }
     }
+
+
+    public class ProcessSheetQualityModuleReturnToAdjustValidationDTO
+    {
+        public bool IsValid { get; set; }
+        public string ValidationMessage { get; set; }
+    }
 }

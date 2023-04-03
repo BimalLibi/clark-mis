@@ -562,7 +562,17 @@
     Vue.component('project-stations', {
         props: ['projectitem'],
         template:
-            '<span class="status-group"><span v-for="station in projectitem.stations" v-bind:class="station.color"><span v-if="station.name===\'Offline Station\'"><i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i></span><span v-else-if="station.name===\'ReCheck Station\'" ><span v-if="projectitem.repairCount">{{projectitem.repairCount}}</span></span></span></span>', 
+            `<span class="status-group">
+                <span v-for="station in projectitem.stations" v-bind:class="station.color">
+                    <span v-if="station.name===\'Offline Station\'">
+                        <i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i>
+                     </span>
+                          <span v-else-if="station.name===\'ReCheck Station\'" >
+                              <span v-if="projectitem.returnToAdjustCount">{{projectitem.returnToAdjustCount}}
+                         </span>
+                     </span>
+                 </span>
+            </span>`, 
       
     });
 
@@ -676,10 +686,6 @@
                     _obj.achievedGoals.hvline.runrate = CalculateRunRate(CalculateTotalGoals("hvline", station));
                     _obj.achievedGoals.lvline.runrate = CalculateRunRate(CalculateTotalGoals("lvline", station));
                     _obj.achievedGoals.class3line.runrate = CalculateRunRate(CalculateTotalGoals("class3line", station));
-
-                    
-
-
                     return;
                 }
             },
@@ -1716,8 +1722,6 @@
                 }
             }
             initSetGoalAnimation();
-
-
         });
     })
 }());

@@ -45,7 +45,10 @@ namespace Service.Pattern.Service
         private readonly ICommonService _commonService;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
-       
+        private readonly IProjectSheetQualityModuleReturnToAdjustCountRepository _projectSheetQualityModuleReturnToAdjustCountRepo;
+        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjustRepo;
+
+
 
         public ProjectSheetService(
             IUnitOfWorkAsync unitOfWork,
@@ -68,7 +71,9 @@ namespace Service.Pattern.Service
 ,
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
             IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository
-           )
+,
+            IProjectSheetQualityModuleReturnToAdjustCountRepository projectSheetQualityModuleReturnToAdjustCountRepo,
+            IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjustRepo)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -90,7 +95,8 @@ namespace Service.Pattern.Service
             this._commonService = commonService;
             _projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
             _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
-          
+            _projectSheetQualityModuleReturnToAdjustCountRepo = projectSheetQualityModuleReturnToAdjustCountRepo;
+            _projectSheetQualityModuleReturnToAdjustRepo = projectSheetQualityModuleReturnToAdjustRepo;
         }
 
         #endregion
@@ -946,7 +952,7 @@ namespace Service.Pattern.Service
                     {
 
                         zeroDefectTruck = false,
-                        repairCount = 0,
+                        returnToAdjustCount = 0,
                         projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
                         classLine = x.FirstOrDefault().classLine, //pss.ProjectSheet.TruckModel.TruckModelCategory.Caption.ToLower(),
@@ -1014,19 +1020,81 @@ namespace Service.Pattern.Service
                                               && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
                                               select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
-              
+
 
                 foreach (var item in query.Where(cx => zeroDefectProject.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;
                 }
 
-              
+                var returnToAdjustCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
 
-                //foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
-                //{
-                //    item.isQualityOfflineApproved = true;
-                //}
+                                                join rc in _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking
+                                                on psqm.Id equals rc.ProjectSheetQualityModuleId into repairCountsDetails
+                                                from rcd in repairCountsDetails.DefaultIfEmpty()
+                                                where psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                                projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
+                                                group new { psqm, rcd } by new { psqm.ProjectSheetId, rcd.ProjectSheetQualityModuleId, rcd.Count }
+                                                into grp
+                                                select new
+                                                {
+                                                    projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                                    projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                                    returnToAdjustcount = grp.FirstOrDefault().rcd.Count == null ? 0 : grp.FirstOrDefault().rcd.Count  //x.Sum(y => y.repairCount)
+                                                }).Distinct().ToList();
+
+                var returnadjustCount = returnToAdjustCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
+                {
+                    ProjectSheetId = x.FirstOrDefault().projectSheetId,
+                    returnToAdjustCount = x.Sum(y => y.returnToAdjustcount),
+
+                }).ToList();
+
+
+
+                foreach (var item in query)
+                {
+                    foreach (var rc in returnadjustCount.Where(x => x.ProjectSheetId == item.projectSheetId))
+                    {
+                        item.returnToAdjustCount = rc.returnToAdjustCount;
+                    }
+                }
+
+
+
+                var showXQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                              join radj in _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking
+                                              on psqm.Id equals radj.ProjectSheetQualityModuleId
+                                              where
+                                              psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                              projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId) &&
+                                              radj.IsReturnedToAdjust == true && radj.IsSentBackToRecheck == false
+                                              select psqm.ProjectSheetId).Distinct().ToList();
+
+
+                foreach (var item in query.Where(cx => showXQuery.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.showX = true;
+                }
+
+                var hasCheckAtFinalData = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                           join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                           on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                           where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                           projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                           &&
+                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
+                                           projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
+                                           //&&
+                                           //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                           select
+                                           projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+                foreach(var item in query.Where(cx=> hasCheckAtFinalData.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.hasCheckAtFinal = true;
+                }
+
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking
                              join x in
@@ -1125,7 +1193,9 @@ namespace Service.Pattern.Service
                     .GroupBy(x => x.projectSheetId).Select(x => new ProjectSetOfflineGoals()
                     {
                         zeroDefectTruck = false,
-                        repairCount = 0,
+                        hasCheckAtFinal = false,
+                        showX = false,
+                        returnToAdjustCount = 0,
                         //isQualityOfflineApproved = false,
                         projectSheetId = x.FirstOrDefault().projectSheetId,
                         name = x.FirstOrDefault().name,
@@ -1193,18 +1263,81 @@ namespace Service.Pattern.Service
                 //                              && projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
                 //                              select projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
 
-              
+
 
                 foreach (var item in query.Where(cx => zeroDefectProject.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
                 {
                     item.zeroDefectTruck = true;
                 }
-                             
 
-                //foreach (var item in query.Where(cx => qualityOfflineApproved.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
-                //{
-                //    item.isQualityOfflineApproved = true;
-                //}
+
+                var returnToAdjustCountQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+
+                                                join rc in _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking
+                                                on psqm.Id equals rc.ProjectSheetQualityModuleId into repairCountsDetails
+                                                from rcd in repairCountsDetails.DefaultIfEmpty()
+                                                where psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                                projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId)
+                                                group new { psqm, rcd } by new { psqm.ProjectSheetId, rcd.ProjectSheetQualityModuleId, rcd.Count }
+                                              into grp
+                                                select new
+                                                {
+                                                    projectSheetId = grp.FirstOrDefault().psqm.ProjectSheetId,
+                                                    projectSheetQualityModuleId = grp.FirstOrDefault().psqm.Id,
+                                                    returnToAdjustcount = grp.FirstOrDefault().rcd.Count == null ? 0 : grp.FirstOrDefault().rcd.Count  //x.Sum(y => y.repairCount)
+                                                }).Distinct().ToList();
+
+                var returnadjustCount = returnToAdjustCountQuery.GroupBy(x => x.projectSheetId).Select(x => new
+                {
+                    ProjectSheetId = x.FirstOrDefault().projectSheetId,
+                    returnToAdjustCount = x.Sum(y => y.returnToAdjustcount),
+
+                }).ToList();
+
+
+
+                foreach (var item in query)
+                {
+                    foreach (var rc in returnadjustCount.Where(x => x.ProjectSheetId == item.projectSheetId))
+                    {
+                        item.returnToAdjustCount = rc.returnToAdjustCount;
+                    }
+                }
+
+
+                var showXQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                              join radj in _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking
+                                              on psqm.Id equals radj.ProjectSheetQualityModuleId
+                                              where
+                                              psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                              projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId) &&
+                                              radj.IsReturnedToAdjust == true && radj.IsSentBackToRecheck == false
+                                              select psqm.ProjectSheetId).Distinct().ToList();
+
+
+                foreach (var item in query.Where(cx => showXQuery.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.showX = true;
+                }
+
+                var hasCheckAtFinalData = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                           join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                           on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                           where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                           projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
+                                           &&
+                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
+                                           projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
+                                           //&&
+                                           //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                           select
+                                           projectSheetQualityModuleItem.ProjectSheetId).Distinct().ToList();
+
+                foreach (var item in query.Where(cx => hasCheckAtFinalData.Any(projectSheetId => cx.projectSheetId == projectSheetId)))
+                {
+                    item.hasCheckAtFinal = true;
+                }
+
 
                 #region old query
                 /*var query = (from pss in _projectSheetScheduleRepository.TableAsNoTracking

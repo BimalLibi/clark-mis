@@ -405,7 +405,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }              
+                }
 
                 // Mark question as verified
                 var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsVerified(
@@ -483,7 +483,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }             
+                }
 
                 var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkAsCheckAtFinalQuestion(
                     markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId,
@@ -530,6 +530,95 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [UserIdAuthorize(Module = "")]
         [HttpPost]
+        public JsonResult ReturnToAdjust(Guid projectSheetQualityModuleId)
+        {
+            try
+            {
+                var validationResult = this._qualityModuleWorkflowService.CanReturnToAdjust(projectSheetQualityModuleId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+
+                    this._qualityModuleWorkflowService.InsertReturnToAdjust(projectSheetQualityModuleId);
+                    
+
+                    return Json(new
+                    {
+                        success = true,
+                        message = validationResult.ValidationMessage,
+                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                             
+           
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        public JsonResult SendBackToRecheck(Guid projectSheetQualityModuleId)
+        {
+            try
+            {
+                var validationResult = this._qualityModuleWorkflowService.CanSendBackToRecheck(projectSheetQualityModuleId);
+                if (!validationResult.IsValid)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validationResult.ValidationMessage,
+                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                else
+                {
+
+                    this._qualityModuleWorkflowService.UpdateSendBackToRecheck(projectSheetQualityModuleId);
+
+                    return Json(new
+                    {
+                        success = true,
+                        message = validationResult.ValidationMessage,
+                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
         public JsonResult MarkQuestionAsNotVerified(Guid projectSheetQualityModuleDetailId, Guid projectSheetId, Guid userId, Guid projectSheetQualityModuleId)
         {
             try
@@ -546,7 +635,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }               
+                }
 
                 // Mark question as not verified
                 var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotVerified(projectSheetQualityModuleDetailId);
@@ -603,7 +692,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(projectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
-                }               
+                }
 
                 // Mark question as not verified
                 var projectSheetQualityModuleDetailDTO = this._qualityModuleWorkflowService.MarkQuestionAsNotCheckAtFinal(projectSheetQualityModuleDetailId);
@@ -657,7 +746,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         message = validationResult.ValidationMessage,
                         data = this._qualityModuleWorkflowService.GetQuestion(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
-                }              
+                }
 
                 // Approve project sheet quality process 
                 var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);

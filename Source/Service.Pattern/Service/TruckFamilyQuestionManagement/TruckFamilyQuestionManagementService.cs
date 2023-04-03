@@ -44,7 +44,9 @@ namespace Service.Pattern.Service
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         private readonly IProjectSheetQualityModuleDetailPickListRepository _projectSheetQualityModuleDetailPickListRepository;
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
-      
+        private readonly IProjectSheetQualityModuleReturnToAdjustCountRepository _projectSheetQualityModuleReturnToAdjustCountRepo;
+        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjustRepo;
+
 
 
         public TruckFamilyQuestionManagementService(
@@ -68,7 +70,9 @@ namespace Service.Pattern.Service
             IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository,
             IProjectSheetQualityModuleDetailPickListRepository projectSheetQualityModuleDetailPickListRepository,
             IQAIssueImagesRepository qaIssueImagesRepository
-           )
+,
+            IProjectSheetQualityModuleReturnToAdjustCountRepository projectSheetQualityModuleReturnToAdjustCountRepo,
+            IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjustRepo)
         {
             this._authenticationHelper = authenticationHelper;
             this._unitOfWork = unitOfWork;
@@ -91,7 +95,8 @@ namespace Service.Pattern.Service
             this._projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._qaIssueImagesRepository = qaIssueImagesRepository;
-        
+            _projectSheetQualityModuleReturnToAdjustCountRepo = projectSheetQualityModuleReturnToAdjustCountRepo;
+            _projectSheetQualityModuleReturnToAdjustRepo = projectSheetQualityModuleReturnToAdjustRepo;
         }
 
         #endregion
@@ -741,7 +746,7 @@ namespace Service.Pattern.Service
                     model.PicklistTypeId = (entity.PicklistTypeId == Guid.Empty || entity.PicklistTypeId == null) ? model.PicklistTypeId : entity.PicklistTypeId;
                     model.CategoryId = entity.CategoryId == Guid.Empty ? model.CategoryId : entity.CategoryId;
                     model.SeverityId = entity.SeverityId == Guid.Empty ? model.SeverityId : entity.SeverityId; ;
-                    model.InspectionProcess = entity.InspectionProcess;                   
+                    model.InspectionProcess = entity.InspectionProcess;
 
                     _truckFamilyQuestionManagementRepository.Update(model);
                     result.Output = _unitOfWork.Commit();
@@ -1260,7 +1265,28 @@ namespace Service.Pattern.Service
                     // Status Changed From Inactive to Active 
                     // Remove the ProjectSheetQualityModuleDetail Record 
                     this._projectSheetQualityModuleDetailRepository.Delete(projectSheetQualityModuleDetail.Id);
-                  
+
+                    var projectSheetQualityModuleId = this._projectSheetQualityModuleRepository.TableAsNoTracking
+                       .Where(x =>
+                           x.ProjectSheetId.Equals(projectSheetId) &&
+                           x.QualityModuleId.Equals(truckFamilyQualityModuleQuestion.TruckFamilyQualityModuleQuestionSet.QualityModuleId)
+                       ).FirstOrDefault().Id;
+
+                    var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+                    if (projectSheetQualityModuleReturnToAdjust != null)
+                    {
+                        _projectSheetQualityModuleReturnToAdjustRepo.Delete(projectSheetQualityModuleReturnToAdjust);
+                    }
+
+                    var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId).ToList();
+                    if (projectSheetQualityModuleReturnToAdjustCount != null)
+                    {
+                        foreach (var item in projectSheetQualityModuleReturnToAdjustCount)
+                        {
+                            _projectSheetQualityModuleReturnToAdjustCountRepo.Delete(projectSheetQualityModuleReturnToAdjustCount);
+
+                        }
+                    }
                 }
             }
         }
@@ -1288,7 +1314,7 @@ namespace Service.Pattern.Service
 
                     if (!truckFamilyQualityModuleQuestion.AllowCheckInAtFinal)
                     {
-                        if(projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value) 
+                        if (projectSheetQualityModuleDetail.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetail.MovedToCheckInAtFinal.Value)
                         {
                             projectSheetQualityModuleDetail.MovedToCheckInAtFinal = null;
                             projectSheetQualityModuleDetail.MovedToCheckInAtFinalById = null;

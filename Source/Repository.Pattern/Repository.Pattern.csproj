@@ -104,6 +104,8 @@
     <Compile Include="Repositories\IProcessSheetSubScheduleProcessingStageStatusRepository.cs" />
     <Compile Include="Repositories\IProcessSheetCTWTSchedulesRepository.cs" />
     <Compile Include="Repositories\IProcessSheetSubSchedulesRepository.cs" />
+    <Compile Include="Repositories\IProjectSheetQualityModuleReturnToAdjustCountRepository.cs" />
+    <Compile Include="Repositories\IProjectSheetQualityModuleReturnToAdjustRepository.cs" />
     <Compile Include="Repositories\IQAIssueImagesRepository.cs" />
     <Compile Include="Repositories\IQualityCheckResultRepository.cs" />
     <Compile Include="Repositories\IPickListTypeRepository.cs" />
