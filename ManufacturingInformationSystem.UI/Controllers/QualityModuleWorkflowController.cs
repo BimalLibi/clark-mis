@@ -547,18 +547,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 else
                 {
 
-                    this._qualityModuleWorkflowService.InsertReturnToAdjust(projectSheetQualityModuleId);
-                    
+                    var sendBackState = this._qualityModuleWorkflowService.InsertReturnToAdjust(projectSheetQualityModuleId);
+
 
                     return Json(new
                     {
                         success = true,
                         message = validationResult.ValidationMessage,
+                        data = sendBackState
                         // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
                     }, JsonRequestBehavior.AllowGet);
                 }
-                             
-           
+
+
             }
             catch (Exception ex)
             {
@@ -573,6 +574,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
+
+        public JsonResult GetSendBackState(Guid projectSheetQualityModuleId)
+        {
+            var sendBackState = this._qualityModuleWorkflowService.GetSendBackState(projectSheetQualityModuleId);
+
+            return Json(new
+            {
+                success = true,
+
+                data = sendBackState
+            }, JsonRequestBehavior.AllowGet);
+        }
 
         public JsonResult SendBackToRecheck(Guid projectSheetQualityModuleId)
         {
@@ -736,8 +749,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 // Check if quality process can be approved
+                var canReturnToAdjust = this._qualityModuleWorkflowService.CanUpdateReturnToAdjust(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+
+                if (!canReturnToAdjust.IsValid)
+                {
+                    this._qualityModuleWorkflowService.UpdateSendBackToRecheckonApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                }
 
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+
                 if (!validationResult.IsValid)
                 {
                     return Json(new
@@ -747,7 +767,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         data = this._qualityModuleWorkflowService.GetQuestion(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
                 }
-
                 // Approve project sheet quality process 
                 var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);
 

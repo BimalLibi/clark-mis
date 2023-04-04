@@ -567,12 +567,19 @@
                     <span v-if="station.name===\'Offline Station\'">
                         <i v-if= "projectitem.zeroDefectTruck" class = "fa fa-check"></i>
                      </span>
+
+                    <span v-else-if="station.name===\'Adjustment Station\'">
+                        <i v-if="projectitem.showX" class = "fa fa-times"> </i>
+                    </span>
                           <span v-else-if="station.name===\'ReCheck Station\'" >
                               <span v-if="projectitem.returnToAdjustCount">{{projectitem.returnToAdjustCount}}
                          </span>
                      </span>
+                     <span v-else-if="station.name === 'Completion Station' && projectitem.hasCheckAtFinal">
+                         <i class = "fa fa-times"> </i>
+                    </span>
                  </span>
-            </span>`, 
+            </span>`,    
       
     });
 
@@ -796,7 +803,10 @@
                     }
                 ],
                 repairCount: '',
-                zeroDefectTruck:''
+                zeroDefectTruck: '',
+                returnToAdjustCount: '',
+                showX: '',
+                hasCheckAtFinal:''
             });
 
             setGoalsApp.plannedGoals.lvlineDataSource.push({
@@ -856,7 +866,10 @@
                     }
                 ],
                 repairCount: '',
-                zeroDefectTruck: ''
+                zeroDefectTruck: '',
+                returnToAdjustCount: '',
+                showX: '',
+                hasCheckAtFinal:''
 
             });
 
@@ -918,7 +931,11 @@
                     }
                 ],
                 repairCount: '',
-                zeroDefectTruck: ''
+                zeroDefectTruck: '',
+                returnToAdjustCount: '',
+                showX: '',
+                hasCheckAtFinal:''
+
             });
         }
     }
@@ -1351,6 +1368,9 @@
                             setGoalsApp.plannedGoals[linePropertyName][i].plannedDate = val.items[j].plannedDate;
                             setGoalsApp.plannedGoals[linePropertyName][i].zeroDefectTruck = val.items[j].zeroDefectTruck;
                             setGoalsApp.plannedGoals[linePropertyName][i].repairCount = val.items[j].repairCount;
+                            setGoalsApp.plannedGoals[linePropertyName][i].showX = val.items[j].showX;
+                            setGoalsApp.plannedGoals[linePropertyName][i].returnToAdjustCount = val.items[j].returnToAdjustCount;
+                            setGoalsApp.plannedGoals[linePropertyName][i].hasCheckAtFinal = val.items[j].hasCheckAtFinal;
                             setGoalsApp.plannedGoals[linePropertyName][i].needsAnimation = 1;
 
                             for (var cnt = 0; cnt < 7; cnt++) {

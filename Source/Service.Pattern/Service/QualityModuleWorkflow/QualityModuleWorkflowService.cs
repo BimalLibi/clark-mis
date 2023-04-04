@@ -825,6 +825,52 @@ namespace Service.Pattern.Service
             var processingStage = stationService.ProcessingStage.Name;
             return processingStage;
         }
+
+        public ProcessSheetQualityModuleReturnToAdjustValidationDTO CanUpdateReturnToAdjust(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleId).First();
+
+            var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
+
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
+
+            //var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
+
+            //if (currentStation != "Adjustment Station")
+            //{
+            //    return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+            //    {
+            //        IsValid = false,
+            //        ValidationMessage = "Question cannot be return to adjust becase current station is not adjustment station"
+            //    };
+            //}
+
+            if (projectSheetQualityModuleReturnToAdjust != null)
+            {
+                if (projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust && !projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck)
+                {
+                    return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+                    {
+                        IsValid = false,
+                        ValidationMessage = "Cannot return to adjust"
+                    };
+                }
+            }
+
+
+            if (qualityModule.Name != "Quality Module1")
+            {
+                return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+                {
+                    IsValid = true,
+                    ValidationMessage = "return to adjust only allow for QA Offline Module"
+                };
+            }
+            return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+            {
+                IsValid = true
+            };
+        }
         public ProcessSheetQualityModuleReturnToAdjustValidationDTO CanReturnToAdjust(Guid projectSheetQualityModuleId)
         {
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.Where(c => c.Id == projectSheetQualityModuleId).First();
@@ -843,6 +889,7 @@ namespace Service.Pattern.Service
                     ValidationMessage = "Question cannot be return to adjust becase current station is not adjustment station"
                 };
             }
+
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
                 if (projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust && !projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck)
@@ -915,7 +962,13 @@ namespace Service.Pattern.Service
             };
         }
 
-        public void InsertReturnToAdjust(Guid projectSheetQualityModuleId)
+        public bool GetSendBackState(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            return projectSheetQualityModuleReturnToAdjust.SendBackState;
+        }
+
+        public bool InsertReturnToAdjust(Guid projectSheetQualityModuleId)
         {
             var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
             var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
@@ -927,6 +980,8 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ProjectSheetQualityModuleId = projectSheetQualityModuleId;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentById = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentDateTime = DateTime.Now;
+                projectSheetQualityModuleReturnToAdjust.SendBackState = true;
+
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = null;
@@ -955,6 +1010,7 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ProjectSheetQualityModuleId = projectSheetQualityModuleId;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentById = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentDateTime = DateTime.Now;
+                projectSheetQualityModuleReturnToAdjust.SendBackState = true;
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = null;
@@ -977,7 +1033,7 @@ namespace Service.Pattern.Service
             }
 
             this._unitOfWork.Commit();
-
+            return projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck;
         }
 
 
@@ -988,6 +1044,7 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = true;
+                projectSheetQualityModuleReturnToAdjust.SendBackState = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = this._authenticationHelper.LoggedInUserID; ;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = DateTime.Now;
                 projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
@@ -999,9 +1056,27 @@ namespace Service.Pattern.Service
                 this._unitOfWork.Commit();
             }
 
+        }
 
 
+        public void UpdateSendBackToRecheckonApprove(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            if (projectSheetQualityModuleReturnToAdjust != null)
+            {
+                projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
+                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null; ;
+                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime =null;
+                projectSheetQualityModuleReturnToAdjust.SendBackState =false;
+                projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
+                projectSheetQualityModuleReturnToAdjust.CreatedBy = this._authenticationHelper.LoggedInUserID;
+                projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+                projectSheetQualityModuleReturnToAdjust.ModifiedDate = DateTime.Now;
 
+                _projectSheetQualityModuleReturnToAdjustRepo.Update(projectSheetQualityModuleReturnToAdjust);
+                this._unitOfWork.Commit();
+            }
         }
 
         public ProjectSheetQualityModuleQuestionDTO MarkQuestionAsVerified(Guid projectSheetQualityModuleDetailId, string comment, decimal? enteredValue, List<Guid> picklistIds)

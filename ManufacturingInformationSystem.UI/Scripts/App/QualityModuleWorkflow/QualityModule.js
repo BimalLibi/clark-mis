@@ -1318,24 +1318,21 @@
         });
 
         Vue.component('return-adjust-button-display', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'user', 'isreturnToAdjustenable'],
+            props: ['isuserloggedin', 'isuserqaadmin', 'user','qualitymodulename'],
             template:
 
                 `<div>
                         <span>
                             <button v-if="isreturnToAdjustenable" 
                             v-on:click="returnToAdjust" 
-                            type="button"  class="btn btn-blue  
-                           :disabled="isreturnToAdjustenable">{{isReturnToAdjust?'Return to Adjust':
-                           'Send Back to Recheck'}}
+                            type="button"  class="btn btn-blue">{{isreturnToAdjustenable?'Return to Adjust':'Send Back to Recheck'}}
                         </button>
                         </span>
                     </div>
             `,
             data() {
                 return {
-
-                    isReturnToAdjust: isreturnToAdjustenable
+                    isSendBackState : false
                 }
             },
             computed: {
@@ -1355,33 +1352,58 @@
                 },
 
                 isreturnToAdjustenable: function () {
-                    var isEnable = vm.unresolvedissuescount > 0;
-                    return isEnable;
+                    var allowReturnToAdjustModule = false;
+                    if (this.user) {
+                        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
+                    }
+
+                    var result = (this.isuserloggedin
+                        && allowReturnToAdjustModule
+                    );
+                    return result;
                 },
 
 
-                //isReturnToAdjustValid: function () {
-                //    var allowReturnToAdjustModule = false;
-                //    if (this.user) {
-                //        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
-                //    }
 
-                //    var result = (!this.isuserloggedin  || !allowReturnToAdjustModule );
-                //    return result;
-                //}
+                isReturnToAdjustValid: function () {
+                    var allowReturnToAdjustModule = false;
+                    if (this.user) {
+                        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
+                    }
+
+                    var result = (!this.isuserloggedin  || !allowReturnToAdjustModule );
+                    return result;
+                }
             },
             methods: {
+                getSendBackState: function () {
+                    var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+
+                    getRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
+                        .then(function (res) {
+                           
+                            console.log(res, "response");
+                            this.isSendBackState = res.data
+                        })
+                        .fail(function (err) {
+                            var message = 'Error While Returning to Adjust';
+                            swalAlert(message);
+                        });
+                },
+
                 returnToAdjust: function () {
                     debugger;
-                    localStorage.getItem("QAReturnToAdjust", QAReturnToAdjust);
-                    if (this.isReturnToAdjust) {
+                   /* localStorage.getItem("QAReturnToAdjust", QAReturnToAdjust);*/
+                    if (this.isreturnToAdjustenable) {
                         var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
 
                         postRequest("/QualityModuleWorkFlow/ReturnToAdjust", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
                             .then(function (res) {
                                 debugger;
+                                console.log(res, "response");
                                 if (res.success) {
-                                    this.isReturnToAdjust = false;
+                                   // this.isReturnToAdjust = false;
+                                  
                                     showToast(res.message, 'success');
                                     /* fnUpdateVueProps(res);*/
 
@@ -1390,6 +1412,7 @@
                                         type: 'error',
                                         text: res.message,
                                         /* showConfirmButton: false*/
+
                                     });
                                     // swalAlert(res.message);
                                 }
@@ -1403,8 +1426,9 @@
 
                         postRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
                             .then(function (res) {
+                                console.log(res, "response");
                                 if (res.success) {
-                                    this.isReturnToAdjust = false;
+                                  //  this.isReturnToAdjust = false;
                                     showToast(res.message, 'success');
                                     /* fnUpdateVueProps(res);*/
 
@@ -1428,11 +1452,12 @@
             },
 
             mounted() {
-                console.log("isuserloggedin", isuserloggedin);
-                console.log("allowReturnToAdjustModule", allowReturnToAdjustModule);
-                console.log("allowReturnToAdjustModule", allowReturnToAdjustModule);
-                console.log("isReturnToAdjust", isReturnToAdjust);
-                console.log("isReturnToAdjustValid", isReturnToAdjustValid);
+                console.log("isuserloggedin", this.isuserloggedin);
+                console.log("allowReturnToAdjustModule", this.allowReturnToAdjustModule);
+                console.log("allowReturnToAdjustModule", this.allowReturnToAdjustModule);
+                console.log("isReturnToAdjust", this.isReturnToAdjust);
+                console.log("qualitymodulename", this.qualitymodulename);
+                this.getSendBackState();
             }
         });
 

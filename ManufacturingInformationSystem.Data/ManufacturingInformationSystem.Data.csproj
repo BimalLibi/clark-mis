@@ -374,6 +374,10 @@
     <Compile Include="Migrations\202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.Designer.cs">
       <DependentUpon>202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202304040414356_columnaddedSendBackState.cs" />
+    <Compile Include="Migrations\202304040414356_columnaddedSendBackState.Designer.cs">
+      <DependentUpon>202304040414356_columnaddedSendBackState.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -634,6 +638,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.resx">
       <DependentUpon>202303271044396_ProjectSheetQualityModuleReturnToAdjustAndProjectSheetQualityModuleReturnToAdjustCountTableAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202304040414356_columnaddedSendBackState.resx">
+      <DependentUpon>202304040414356_columnaddedSendBackState.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

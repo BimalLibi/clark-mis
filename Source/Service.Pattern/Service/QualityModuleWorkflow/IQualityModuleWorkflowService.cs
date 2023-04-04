@@ -55,9 +55,12 @@ namespace Service.Pattern.Service
         void ScanTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanReturnToAdjust(Guid projectSheetQualityModuleId);
-        void InsertReturnToAdjust(Guid projectSheetQualityModuleId);
+        void UpdateSendBackToRecheckonApprove(Guid projectSheetQualityModuleId);
+        ProcessSheetQualityModuleReturnToAdjustValidationDTO CanUpdateReturnToAdjust(Guid projectSheetQualityModuleId);
+        bool InsertReturnToAdjust(Guid projectSheetQualityModuleId);
         void UpdateSendBackToRecheck(Guid projectSheetQualityModuleId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanSendBackToRecheck(Guid projectSheetQualityModuleId);
+        bool GetSendBackState(Guid projectSheetQualityModuleId);
 
     }
 }

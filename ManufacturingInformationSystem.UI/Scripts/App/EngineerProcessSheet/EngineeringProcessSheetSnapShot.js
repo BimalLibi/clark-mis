@@ -420,6 +420,11 @@
                     </span>
                 </span>
         </span>`,
+
+
+  
+
+
     });
 
     Vue.component('project-item', {
