@@ -1320,15 +1320,14 @@
         Vue.component('return-adjust-button-display', {
             props: ['isuserloggedin', 'isuserqaadmin', 'user','qualitymodulename'],
             template:
-
                 `<div>
-                        <span>
-                            <button v-if="isreturnToAdjustenable" 
-                            v-on:click="returnToAdjust" 
-                            type="button"  class="btn btn-blue">{{isreturnToAdjustenable?'Return to Adjust':'Send Back to Recheck'}}
-                        </button>
-                        </span>
-                    </div>
+                    <span>
+                        <button v-if="isReturnToAdjustEnable" 
+                        v-on:click="returnToAdjust" 
+                        type="button"  class="btn btn-blue">{{isReturnToAdjustEnable?'Return to Adjust':'Send Back to Recheck'}}
+                    </button>
+                    </span>
+                </div>
             `,
             data() {
                 return {
@@ -1336,8 +1335,6 @@
                 }
             },
             computed: {
-
-
                 isReturnToAdjustValid: function () {
                     if (this.user) {
                         if (this.qualitymodulename === 'QA Offline') {
@@ -1351,7 +1348,7 @@
                     }
                 },
 
-                isreturnToAdjustenable: function () {
+                isReturnToAdjustEnable: function () {
                     var allowReturnToAdjustModule = false;
                     if (this.user) {
                         allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
@@ -1361,40 +1358,13 @@
                         && allowReturnToAdjustModule
                     );
                     return result;
-                },
-
-
-
-                isReturnToAdjustValid: function () {
-                    var allowReturnToAdjustModule = false;
-                    if (this.user) {
-                        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
-                    }
-
-                    var result = (!this.isuserloggedin  || !allowReturnToAdjustModule );
-                    return result;
                 }
             },
             methods: {
-                getSendBackState: function () {
-                    var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
-
-                    getRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
-                        .then(function (res) {
-                           
-                            console.log(res, "response");
-                            this.isSendBackState = res.data
-                        })
-                        .fail(function (err) {
-                            var message = 'Error While Returning to Adjust';
-                            swalAlert(message);
-                        });
-                },
-
                 returnToAdjust: function () {
                     debugger;
                    /* localStorage.getItem("QAReturnToAdjust", QAReturnToAdjust);*/
-                    if (this.isreturnToAdjustenable) {
+                    if (this.isReturnToAdjustEnable) {
                         var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
 
                         postRequest("/QualityModuleWorkFlow/ReturnToAdjust", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
@@ -1457,7 +1427,6 @@
                 console.log("allowReturnToAdjustModule", this.allowReturnToAdjustModule);
                 console.log("isReturnToAdjust", this.isReturnToAdjust);
                 console.log("qualitymodulename", this.qualitymodulename);
-                this.getSendBackState();
             }
         });
 

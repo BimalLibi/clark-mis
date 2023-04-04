@@ -863,7 +863,7 @@ namespace Service.Pattern.Service
                 return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
                 {
                     IsValid = true,
-                    ValidationMessage = "return to adjust only allow for QA Offline Module"
+                    ValidationMessage = "Return to adjust only allow for QA Offline Module"
                 };
             }
             return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
@@ -962,12 +962,6 @@ namespace Service.Pattern.Service
             };
         }
 
-        public bool GetSendBackState(Guid projectSheetQualityModuleId)
-        {
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
-            return projectSheetQualityModuleReturnToAdjust.SendBackState;
-        }
-
         public bool InsertReturnToAdjust(Guid projectSheetQualityModuleId)
         {
             var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
@@ -980,7 +974,6 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ProjectSheetQualityModuleId = projectSheetQualityModuleId;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentById = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentDateTime = DateTime.Now;
-                projectSheetQualityModuleReturnToAdjust.SendBackState = true;
 
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null;
@@ -1010,7 +1003,6 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ProjectSheetQualityModuleId = projectSheetQualityModuleId;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentById = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ReturnedToAdjustSentDateTime = DateTime.Now;
-                projectSheetQualityModuleReturnToAdjust.SendBackState = true;
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = null;
@@ -1044,7 +1036,6 @@ namespace Service.Pattern.Service
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = true;
-                projectSheetQualityModuleReturnToAdjust.SendBackState = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = this._authenticationHelper.LoggedInUserID; ;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = DateTime.Now;
                 projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
@@ -1068,7 +1059,6 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null; ;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime =null;
-                projectSheetQualityModuleReturnToAdjust.SendBackState =false;
                 projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
                 projectSheetQualityModuleReturnToAdjust.CreatedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;

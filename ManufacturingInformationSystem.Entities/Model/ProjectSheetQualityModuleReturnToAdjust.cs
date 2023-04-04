@@ -25,7 +25,6 @@ namespace ManufacturingInformationSystem.Entities.Model
         public Guid? SentBackToRecheckById { get; set; }
         public DateTime? SentBackToRecheckDateTime { get; set; }
 
-        public bool SendBackState { get; set; }
 
         [ForeignKey("CreatedByUser")]
         [Required]

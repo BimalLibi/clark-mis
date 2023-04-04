@@ -60,7 +60,5 @@ namespace Service.Pattern.Service
         bool InsertReturnToAdjust(Guid projectSheetQualityModuleId);
         void UpdateSendBackToRecheck(Guid projectSheetQualityModuleId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanSendBackToRecheck(Guid projectSheetQualityModuleId);
-        bool GetSendBackState(Guid projectSheetQualityModuleId);
-
     }
 }

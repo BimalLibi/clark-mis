@@ -574,19 +574,6 @@ namespace ManufacturingInformationSystem.UI.Controllers
             }
         }
 
-
-        public JsonResult GetSendBackState(Guid projectSheetQualityModuleId)
-        {
-            var sendBackState = this._qualityModuleWorkflowService.GetSendBackState(projectSheetQualityModuleId);
-
-            return Json(new
-            {
-                success = true,
-
-                data = sendBackState
-            }, JsonRequestBehavior.AllowGet);
-        }
-
         public JsonResult SendBackToRecheck(Guid projectSheetQualityModuleId)
         {
             try
