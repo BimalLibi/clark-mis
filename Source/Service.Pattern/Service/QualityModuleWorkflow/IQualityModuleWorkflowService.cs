@@ -11,6 +11,7 @@ namespace Service.Pattern.Service
     public interface IQualityModuleWorkflowService
     {
         ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestions(string projectNumber, Guid qualityModuleId);
+        ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModuleId(Guid projectSheetQualityModuleId);
         ProjectSheetQualityModuleDTO StartQualityProcess(string projectNumber, Guid qualityModuleId);
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeStarted(string projectNumber, Guid qualityModuleId);
         ProjectSheetQualityModuleQuestionDTO GetQuestion(Guid projectSheetQualityModuleDetailId);
@@ -55,10 +56,11 @@ namespace Service.Pattern.Service
         void ScanTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanReturnToAdjust(Guid projectSheetQualityModuleId);
-        void UpdateSendBackToRecheckonApprove(Guid projectSheetQualityModuleId);
+        void SendBackToRecheckOnApprove(Guid projectSheetQualityModuleId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanUpdateReturnToAdjust(Guid projectSheetQualityModuleId);
-        bool InsertReturnToAdjust(Guid projectSheetQualityModuleId);
-        void UpdateSendBackToRecheck(Guid projectSheetQualityModuleId);
+        void ReturnToAdjust(Guid projectSheetQualityModuleId);
+        void SendBackToRecheck(Guid projectSheetQualityModuleId);
+        QualityModuleReturnToAdjustStatusDTO GetReturnToAdjustStatus(string projectNumber, Guid qualityModuleId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanSendBackToRecheck(Guid projectSheetQualityModuleId);
     }
 }

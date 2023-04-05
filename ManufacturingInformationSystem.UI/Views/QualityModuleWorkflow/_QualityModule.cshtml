@@ -74,6 +74,28 @@
         cursor: pointer;
     }
 
+    button.btnReturnToAdjust {
+        padding: 8px 20px;
+        border: none;
+        background-color: #8a5db7;
+        /*background-color: #3171c4;*/
+        border-color: #95b75d;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button.btnSendBackToRecheck {
+        padding: 8px 20px;
+        border: none;
+        background-color: #e53030;
+        /*background-color: #3171c4;*/
+        border-color: #95b75d;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
     button.btnPrintCheckIssue {
         padding: 8px 20px;
         border: none;
@@ -269,12 +291,17 @@
                                                       :user="user">
                                 </print-issues-display>
 
-                                <return-adjust-button-display :isuserloggedin="isuserloggedin"
-                                                              :isuserqaadmin="isuserqaadmin"
-                                                              :user="user"
-                                                             >
+                                <return-adjust-button :isuserloggedin="isuserloggedin"
+                                                              :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                              :user="user">
 
-                                </return-adjust-button-display>
+                                </return-adjust-button>
+
+                                <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
+                                                              :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                              :user="user">
+
+                                </send-back-to-recheck-button>
 
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
                                     <issues :isuserloggedin="isuserloggedin"

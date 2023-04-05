@@ -35,8 +35,8 @@ namespace Service.Pattern.Service
         private readonly IQualityCheckResultRepository _qualityCheckResultRepository;
         private readonly IProcessingStageRepository _processingStageRepository;
         private readonly IQAIssueImagesRepository _qaIssueImagesRepository;
-        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjustRepo;
-        private readonly IProjectSheetQualityModuleReturnToAdjustCountRepository _projectSheetQualityModuleReturnToAdjustCountRepo;
+        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjustRepository;
+        private readonly IProjectSheetQualityModuleReturnToAdjustCountRepository _projectSheetQualityModuleReturnToAdjustCountRepository;
         private readonly IQualityModuleService _qualityModuleService;
 
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
@@ -77,9 +77,9 @@ namespace Service.Pattern.Service
                         IScanStatusRepository scanStationrepository,
                         IProjectSheetStationScanSnapShotRepository projectSheetStationScanSnapShotRepository,
                         IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
-                        IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjustRepo,
+                        IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjustRepository,
                         IQualityModuleService qualityModuleService,
-                        IProjectSheetQualityModuleReturnToAdjustCountRepository projectSheetQualityModuleReturnToAdjustCountRepo)
+                        IProjectSheetQualityModuleReturnToAdjustCountRepository projectSheetQualityModuleReturnToAdjustCountRepository)
         {
             this._projectSheetQualityModuleDetailPickListRepository = projectSheetQualityModuleDetailPickListRepository;
             this._projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -109,9 +109,9 @@ namespace Service.Pattern.Service
             _scanStationrepository = scanStationrepository;
             _projectSheetStationScanSnapShotRepository = projectSheetStationScanSnapShotRepository;
             _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
-            _projectSheetQualityModuleReturnToAdjustRepo = projectSheetQualityModuleReturnToAdjustRepo;
+            _projectSheetQualityModuleReturnToAdjustRepository = projectSheetQualityModuleReturnToAdjustRepository;
             _qualityModuleService = qualityModuleService;
-            _projectSheetQualityModuleReturnToAdjustCountRepo = projectSheetQualityModuleReturnToAdjustCountRepo;
+            _projectSheetQualityModuleReturnToAdjustCountRepository = projectSheetQualityModuleReturnToAdjustCountRepository;
         }
         #endregion
 
@@ -832,7 +832,7 @@ namespace Service.Pattern.Service
 
             var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
 
             //var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
 
@@ -877,7 +877,7 @@ namespace Service.Pattern.Service
 
             var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
 
             var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
 
@@ -925,18 +925,18 @@ namespace Service.Pattern.Service
 
             var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
 
-            var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
+            //var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
 
-            if (currentStation != "AdjStation")
-            {
-                return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
-                {
-                    IsValid = false,
-                    ValidationMessage = "Question cannot be return to adjust becase current station is not adjustment station"
-                };
-            }
+            //if (currentStation != "AdjStation")
+            //{
+            //    return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+            //    {
+            //        IsValid = false,
+            //        ValidationMessage = "Question cannot be return to adjust becase current station is not adjustment station"
+            //    };
+            //}
 
             if (projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust && projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck)
             {
@@ -962,10 +962,10 @@ namespace Service.Pattern.Service
             };
         }
 
-        public bool InsertReturnToAdjust(Guid projectSheetQualityModuleId)
+        public void ReturnToAdjust(Guid projectSheetQualityModuleId)
         {
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
-            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.GetAllQueryable().FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepository.GetAllQueryable().FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
             if (projectSheetQualityModuleReturnToAdjust == null)
             {
                 projectSheetQualityModuleReturnToAdjust = new ProjectSheetQualityModuleReturnToAdjust();
@@ -983,7 +983,7 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustRepo.Insert(projectSheetQualityModuleReturnToAdjust);
+                _projectSheetQualityModuleReturnToAdjustRepository.Insert(projectSheetQualityModuleReturnToAdjust);
 
 
                 projectSheetQualityModuleReturnToAdjustCount = new ProjectSheetQualityModuleReturnToAdjustCount();
@@ -995,7 +995,7 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjustCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjustCount.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustCountRepo.Insert(projectSheetQualityModuleReturnToAdjustCount);
+                _projectSheetQualityModuleReturnToAdjustCountRepository.Insert(projectSheetQualityModuleReturnToAdjustCount);
             }
             else
             {
@@ -1006,33 +1006,28 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null;
                 projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = null;
-                projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleReturnToAdjust.CreatedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustRepo.Update(projectSheetQualityModuleReturnToAdjust);
+                _projectSheetQualityModuleReturnToAdjustRepository.Update(projectSheetQualityModuleReturnToAdjust);
 
 
                 projectSheetQualityModuleReturnToAdjustCount.Count = projectSheetQualityModuleReturnToAdjustCount.Count + 1;
-                projectSheetQualityModuleReturnToAdjustCount.CreatedDate = DateTime.Now;
-                projectSheetQualityModuleReturnToAdjustCount.CreatedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjustCount.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjustCount.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustCountRepo.Update(projectSheetQualityModuleReturnToAdjustCount);
+                _projectSheetQualityModuleReturnToAdjustCountRepository.Update(projectSheetQualityModuleReturnToAdjustCount);
 
             }
 
             this._unitOfWork.Commit();
-            return projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck;
         }
 
 
-        public void UpdateSendBackToRecheck(Guid projectSheetQualityModuleId)
+        public void SendBackToRecheck(Guid projectSheetQualityModuleId)
         {
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
-            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.GetAllQueryable().FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+           // var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = true;
@@ -1043,17 +1038,49 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustRepo.Update(projectSheetQualityModuleReturnToAdjust);
+                _projectSheetQualityModuleReturnToAdjustRepository.Update(projectSheetQualityModuleReturnToAdjust);
                 this._unitOfWork.Commit();
             }
 
         }
 
-
-        public void UpdateSendBackToRecheckonApprove(Guid projectSheetQualityModuleId)
+        public QualityModuleReturnToAdjustStatusDTO GetReturnToAdjustStatus(string projectNumber, Guid qualityModuleId)
         {
-            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
-            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var qualityModuleReturnToAdjustStatusDTO = new QualityModuleReturnToAdjustStatusDTO()
+            {
+                IsReturnedToAdjust = false,
+                IsSentBackToRecheck = false
+            };
+
+            var _projectSheetQualityModuleReturnToAdjust = (from projectSheetQualityModule in this._projectSheetQualityModuleRepository.TableAsNoTracking
+                                                           join projectSheetQualityModuleReturnToAdjust in
+                                                           this._projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking on projectSheetQualityModule.Id equals projectSheetQualityModuleReturnToAdjust.ProjectSheetQualityModuleId
+                                                           where
+                                                           projectSheetQualityModule.QualityModuleId == qualityModuleId
+                                                           &&
+                                                           projectSheetQualityModule.ProjectSheet.ProjectNumber == projectNumber
+                                                           select new
+                                                           {
+                                                               projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust,
+                                                               projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck
+
+                                                           }).FirstOrDefault();
+
+
+            if (_projectSheetQualityModuleReturnToAdjust != null)
+            {
+                qualityModuleReturnToAdjustStatusDTO.IsReturnedToAdjust = _projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust;
+                qualityModuleReturnToAdjustStatusDTO.IsSentBackToRecheck = _projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck;
+            }
+
+            return qualityModuleReturnToAdjustStatusDTO;
+        }
+
+
+        public void SendBackToRecheckOnApprove(Guid projectSheetQualityModuleId)
+        {
+            var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
+            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
                 projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
@@ -1064,7 +1091,7 @@ namespace Service.Pattern.Service
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedDate = DateTime.Now;
 
-                _projectSheetQualityModuleReturnToAdjustRepo.Update(projectSheetQualityModuleReturnToAdjust);
+                _projectSheetQualityModuleReturnToAdjustRepository.Update(projectSheetQualityModuleReturnToAdjust);
                 this._unitOfWork.Commit();
             }
         }
@@ -2286,6 +2313,11 @@ namespace Service.Pattern.Service
         private bool AnyQAIssueImagesByProjectSheetQualityModuleDetailId(Guid projectSheetQualityModuleDetailId)
         {
             return this._qaIssueImagesRepository.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleDetailId.Equals(projectSheetQualityModuleDetailId)).Any();
+        }
+
+        public ProjectSheetQualityModuleDTO GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModuleId(Guid projectSheetQualityModuleId)
+        {
+            return this.GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModule(projectSheetQualityModuleId);
         }
 
 

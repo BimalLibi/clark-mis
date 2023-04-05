@@ -5372,3 +5372,27 @@ issue-item-transition-leave-to {
         .surface .listing-wrapper ul li .sequence-number + span {
             margin-left: 15px;
         }
+
+.print-issues-button-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.return-to-adjust-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.send-back-to-recheck-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px;
+}

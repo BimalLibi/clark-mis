@@ -193,6 +193,19 @@
             });
     };
 
+    var fnGetReturnToAdjustStatus = function () {
+        var url = '/QualityModuleWorkflow/GetReturnToAdjustStatus?projectNumber=' + fnGetProjectNumber() + '&qualityModuleId=' + fnGetQualityModuleId();
+        getRequest(url)
+            .then(function (res) {
+                vm.returnToAdjustStatus = res.data;
+            })
+            .fail(function (err) {
+                console.log('Error Retrieving Return To Adjust Status');
+            });
+    };
+
+
+
     var fnUpdateVueProps = function (model) {
 
         if (!model.data.QuestionTypeId) {
@@ -234,6 +247,7 @@
 
         fnGetQualityInspectionStatus();
         fnGetQualityModuleQuestions_SearchSection();
+        fnGetReturnToAdjustStatus();
     };
 
     //var renderSearchQuestions = function (list) {
@@ -371,7 +385,7 @@
         fnGetAdjustmentRootCauseOptions();
 
         fnGetQualityModuleQuestions_SearchSection();
-
+        fnGetReturnToAdjustStatus();
     };
 
 
@@ -1272,7 +1286,7 @@
         Vue.component('print-issues-display', {
             props: ['isuserloggedin', 'isuserqaadmin', 'user'],
             template: `
-               <div v-if="isPrintIssuesValidTest" class="question-title-wrap">
+               <div v-if="isPrintIssuesValidTest" class="print-issues-button-container">
                         <span>
                             <button v-on:click="OnPrintIssuePDF" type="button" class="btnPrintIssue pull-left " >Print Issues </button>
                         </span>
@@ -1281,7 +1295,6 @@
             computed: {
 
                 isPrintIssuesValidTest: function () {
-                    console.log('isPrintIssuesValidTest', vm.checkatfinalcount, vm.unresolvedissuescount)
                     var isValid = vm.checkatfinalcount > 0 || vm.unresolvedissuescount > 0;
                     return isValid;
                 }
@@ -1317,116 +1330,115 @@
             }
         });
 
-        Vue.component('return-adjust-button-display', {
-            props: ['isuserloggedin', 'isuserqaadmin', 'user','qualitymodulename'],
+        Vue.component('return-adjust-button', {
+            props: ['isuserloggedin', 'user','qualitymodulename'],
             template:
-                `<div>
+                `<div class="return-to-adjust-container">
                     <span>
-                        <button v-if="isReturnToAdjustEnable" 
-                        v-on:click="returnToAdjust" 
-                        type="button"  class="btn btn-blue">{{isReturnToAdjustEnable?'Return to Adjust':'Send Back to Recheck'}}
-                    </button>
+                        <button v-if="isReturnToAdjustEnabled" 
+                            v-on:click="returnToAdjust" 
+                            type="button"  class="btnReturnToAdjust">Return to Adjust
+                        </button>
                     </span>
                 </div>
             `,
             data() {
                 return {
-                    isSendBackState : false
                 }
             },
             computed: {
-                isReturnToAdjustValid: function () {
-                    if (this.user) {
-                        if (this.qualitymodulename === 'QA Offline') {
-                            return this.user.modules.includes('QAReturnToAdjust');
-                        }
-                        else if (this.qualitymodulename === 'QA Final') {
-                            return this.user.modules.includes('QAReturnToAdjust');
-                        }
-                    } else {
-                        return false;
-                    }
-                },
-
-                isReturnToAdjustEnable: function () {
+                isReturnToAdjustEnabled: function () {
                     var allowReturnToAdjustModule = false;
                     if (this.user) {
-                        allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
+                        if (this.qualitymodulename === 'QA Offline') {
+                            allowReturnToAdjustModule = this.user.modules.includes('QAReturnToAdjust');
+                        }
                     }
 
+                    var showReturnToAdjustButton = !vm.returnToAdjustStatus.IsReturnedToAdjust || vm.returnToAdjustStatus.IsSentBackToRecheck;
+
                     var result = (this.isuserloggedin
-                        && allowReturnToAdjustModule
+                        && allowReturnToAdjustModule && showReturnToAdjustButton
                     );
                     return result;
                 }
             },
             methods: {
                 returnToAdjust: function () {
-                    debugger;
-                   /* localStorage.getItem("QAReturnToAdjust", QAReturnToAdjust);*/
-                    if (this.isReturnToAdjustEnable) {
-                        var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
-
-                        postRequest("/QualityModuleWorkFlow/ReturnToAdjust", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
-                            .then(function (res) {
-                                debugger;
-                                console.log(res, "response");
-                                if (res.success) {
-                                   // this.isReturnToAdjust = false;
-                                  
-                                    showToast(res.message, 'success');
-                                    /* fnUpdateVueProps(res);*/
-
-                                } else {
-                                    swal({
-                                        type: 'error',
-                                        text: res.message,
-                                        /* showConfirmButton: false*/
-
-                                    });
-                                    // swalAlert(res.message);
-                                }
-                            })
-                            .fail(function (err) {
-                                var message = 'Error While Returning to Adjust';
-                                swalAlert(message);
-                            });
-                    } else {
-                        var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
-
-                        postRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
-                            .then(function (res) {
-                                console.log(res, "response");
-                                if (res.success) {
-                                  //  this.isReturnToAdjust = false;
-                                    showToast(res.message, 'success');
-                                    /* fnUpdateVueProps(res);*/
-
-                                } else {
-                                    swal({
-                                        type: 'error',
-                                        text: res.message,
-                                        /* showConfirmButton: false*/
-                                    });
-                                    // swalAlert(res.message);
-                                }
-                            })
-                            .fail(function (err) {
-                                var message = 'Error While Returning to Adjust';
-                                swalAlert(message);
-                            });
-                    }
-
-
+                    var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+                    postRequest("/QualityModuleWorkFlow/ReturnToAdjust", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'There was an error Returning to Adjust';
+                            swalAlert(message);
+                        });
                 },
             },
 
             mounted() {
-                console.log("isuserloggedin", this.isuserloggedin);
-                console.log("allowReturnToAdjustModule", this.allowReturnToAdjustModule);
-                console.log("allowReturnToAdjustModule", this.allowReturnToAdjustModule);
-                console.log("isReturnToAdjust", this.isReturnToAdjust);
-                console.log("qualitymodulename", this.qualitymodulename);
+            }
+        });
+
+        Vue.component('send-back-to-recheck-button', {
+            props: ['isuserloggedin', 'user', 'qualitymodulename'],
+            template:
+                `<div class="send-back-to-recheck-container">
+                    <span>
+                        <button v-if="isSendBackToRecheckEnabled" 
+                            v-on:click="sendBackToRecheck" 
+                            type="button"  class="btnSendBackToRecheck">Send Back To Recheck
+                        </button>
+                    </span>
+                </div>
+            `,
+            data() {
+                return {
+                }
+            },
+            computed: {
+                isSendBackToRecheckEnabled: function () {
+                    var allowSendBackToRecheckModule = false;
+                    if (this.user) {
+                        if (this.qualitymodulename === 'QA Offline') {
+                            allowSendBackToRecheckModule = this.user.modules.includes('QASendBackToRecheck');
+                        }
+                    }
+
+                    var showSendBackToRecheckButton = vm.returnToAdjustStatus.IsReturnedToAdjust && !vm.returnToAdjustStatus.IsSentBackToRecheck;
+
+                    var result = (this.isuserloggedin
+                        && allowSendBackToRecheckModule && showSendBackToRecheckButton
+                    );
+                    return result;
+                }
+            },
+            methods: {
+                sendBackToRecheck: function () {
+                    var projectSheetQualityModuleId = vm.qualitymoduleinfo.projectsheetqualitymoduleid;
+                    postRequest("/QualityModuleWorkFlow/SendBackToRecheck", JSON.stringify({ projectSheetQualityModuleId: projectSheetQualityModuleId }))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                                fnUpdateVueProps(res);
+                            } else {
+                                swalAlert(res.message);
+                            }
+                        })
+                        .fail(function (err) {
+                            var message = 'There was an error Sending back to Recheck';
+                            swalAlert(message);
+                        });
+                },
+            },
+
+            mounted() {
             }
         });
 
@@ -3826,6 +3838,10 @@
                 isSearchSection: false,
                 searchQuestionArr: [],
                 searchQuestionDisplayArr: [],
+                returnToAdjustStatus: {
+                    IsReturnedToAdjust: false,
+                    IsSentBackToRecheck: false
+                }
             },
             computed: {
                 isuservalidqualityinspector: function () {

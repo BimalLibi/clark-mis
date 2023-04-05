@@ -8,6 +8,7 @@ using Service.Pattern.Service;
 using Service.Pattern.Utilities;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Configuration;
 using System.Drawing;
 using System.IO;
@@ -506,6 +507,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.ScanTrigger(markQuestionAsVerifiedRequest.ProjectSheetId, markQuestionAsVerifiedRequest.UserId);
                     }
+                    else
+                    {
+                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+                    }
                 }
 
                 return Json(new
@@ -540,22 +546,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new
                     {
                         success = false,
-                        message = validationResult.ValidationMessage,
-                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                        message = validationResult.ValidationMessage
                     }, JsonRequestBehavior.AllowGet);
                 }
                 else
                 {
 
-                    var sendBackState = this._qualityModuleWorkflowService.InsertReturnToAdjust(projectSheetQualityModuleId);
+                    this._qualityModuleWorkflowService.ReturnToAdjust(projectSheetQualityModuleId);
 
+                    var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(c => c.Id == projectSheetQualityModuleId);
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
 
                     return Json(new
                     {
                         success = true,
                         message = validationResult.ValidationMessage,
-                        data = sendBackState
-                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                        data = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModuleId(projectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
                 }
 
@@ -567,13 +574,13 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = false,
-                    //message = "The process cannot be continued because of error."
-                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
         }
 
+        [UserIdAuthorize(Module = "")]
+        [HttpPost]
         public JsonResult SendBackToRecheck(Guid projectSheetQualityModuleId)
         {
             try
@@ -584,20 +591,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     return Json(new
                     {
                         success = false,
-                        message = validationResult.ValidationMessage,
-                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                        message = validationResult.ValidationMessage
                     }, JsonRequestBehavior.AllowGet);
                 }
                 else
                 {
 
-                    this._qualityModuleWorkflowService.UpdateSendBackToRecheck(projectSheetQualityModuleId);
+                    this._qualityModuleWorkflowService.SendBackToRecheck(projectSheetQualityModuleId);
+
+                    var projectSheetQualityModule = this._projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(c => c.Id == projectSheetQualityModuleId);
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
 
                     return Json(new
                     {
                         success = true,
                         message = validationResult.ValidationMessage,
-                        // data = this._qualityModuleWorkflowService.GetQuestion(markQuestionAsVerifiedRequest.ProjectSheetQualityModuleDetailId)
+                        data = this._qualityModuleWorkflowService.GetProjectSheetQualityModuleQuestionsByProjectSheetQualityModuleId(projectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
                 }
 
@@ -609,8 +619,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = false,
-                    //message = "The process cannot be continued because of error."
-                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        [HttpGet]
+        public JsonResult GetReturnToAdjustStatus(string projectNumber, Guid qualityModuleId)
+        {
+            try
+            {
+                return Json(new
+                {
+                    success = true,
+                    message = "",
+                    data = this._qualityModuleWorkflowService.GetReturnToAdjustStatus(projectNumber, qualityModuleId)
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
                     message = ex.Message
                 }, JsonRequestBehavior.AllowGet);
             }
@@ -707,6 +738,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.UndoScanTrigger(projectSheetId, userId);
                     }
+                    else
+                    {
+                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+                    }
                 }
 
                 return Json(new
@@ -736,11 +772,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             try
             {
                 // Check if quality process can be approved
-                var canReturnToAdjust = this._qualityModuleWorkflowService.CanUpdateReturnToAdjust(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                var canReturnToAdjust = this._qualityModuleWorkflowService.CanSendBackToRecheck(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                 if (!canReturnToAdjust.IsValid)
                 {
-                    this._qualityModuleWorkflowService.UpdateSendBackToRecheckonApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                    this._qualityModuleWorkflowService.SendBackToRecheckOnApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
                 }
 
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
@@ -768,6 +804,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     if (canTrigger)
                     {
                         _qualityModuleWorkflowService.ScanTrigger(approveProjectSheetQualityProcessRequest.ProjectSheetId, approveProjectSheetQualityProcessRequest.UserId);
+                    }
+                    else
+                    {
+                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
                     }
                 }
 
