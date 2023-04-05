@@ -738,11 +738,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.UndoScanTrigger(projectSheetId, userId);
                     }
-                    else
-                    {
-                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
-                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
-                    }
+
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+                    
                 }
 
                 return Json(new
