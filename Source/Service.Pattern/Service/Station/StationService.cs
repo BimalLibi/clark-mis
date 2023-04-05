@@ -1082,7 +1082,7 @@ namespace Service.Pattern.Service
                                            where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
                                            projectSheetQualityModuleItem.ProjectSheetId == projectSheetId
                                            &&
-                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
+                                           (
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
                                            //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
