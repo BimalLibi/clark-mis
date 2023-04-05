@@ -92,7 +92,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                 isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
                 stations = x.stations,
                 repairCount = x.repairCount,
-                zeroDefectTruck = x.zeroDefectTruck
+                zeroDefectTruck = x.zeroDefectTruck,
+                x.hasCheckAtFinal,
+                x.showX
             }).ToList();
             var _offlineGoals = offlineGoals.Select(x => new
             {
@@ -111,7 +113,9 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                 isProjectPastPromiseDate = x.isProjectPastPromiseDate || false,
                 stations = x.stations,
                 repairCount = x.repairCount,
-                zeroDefectTruck = x.zeroDefectTruck
+                zeroDefectTruck = x.zeroDefectTruck,
+                x.hasCheckAtFinal,
+                x.showX
             }).ToList();
 
             Clients.All.broadcastStationChangeEvent(_setGoals, _offlineGoals, mthOfflineGoals);
