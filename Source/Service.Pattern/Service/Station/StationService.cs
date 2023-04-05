@@ -1075,6 +1075,19 @@ namespace Service.Pattern.Service
                 var isZeroDefectTruck = ZeroDefectProject(projectSheetId);
 
                 var showX = ShowX(projectSheetId);
+
+                var hasCheckAtFinal = (from projectSheetQualityModuleItem in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                           join projectSheetQualityModuleDetailItem in _projectSheetQualityModuleDetailRepository.TableAsNoTracking
+                                           on projectSheetQualityModuleItem.Id equals projectSheetQualityModuleDetailItem.ProjectSheetQualityModuleId
+                                           where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
+                                           projectSheetQualityModuleItem.ProjectSheetId == projectSheetId
+                                           &&
+                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
+                                           projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
+                                           //&&
+                                           //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
+                                           select
+                                           projectSheetQualityModuleItem.ProjectSheetId).Any();
                 var objProjectSheetStationScanLog = this._projectSheetStationScanLogRepository.TableAsNoTracking.OrderByDescending(x => x.ScannedDate).FirstOrDefault(x => x.ProjectSheetId == projectSheetId);
                 if (this.IsThisProjectScheduled(projectSheetId, isLastStage))
                 {
@@ -1104,6 +1117,7 @@ namespace Service.Pattern.Service
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         zeroDefectTruck = isZeroDefectTruck,
                         showX = showX,
+                        hasCheckAtFinal = hasCheckAtFinal,
                         //pss.ProjectSheetId,
                         returnToAdjustCount = sum,
                         stations = _obj
@@ -1123,6 +1137,7 @@ namespace Service.Pattern.Service
                         actualOfflineDate = (DateTime?)model.ActualOfflineDate ?? null,
                         zeroDefectTruck = isZeroDefectTruck,
                         showX = showX,
+                        hasCheckAtFinal = hasCheckAtFinal,
                         returnToAdjustCount = sum,
                         //pss.ProjectSheetId,
                         stations = _obj

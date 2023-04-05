@@ -94,7 +94,8 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                 repairCount = x.repairCount,
                 zeroDefectTruck = x.zeroDefectTruck,
                 x.hasCheckAtFinal,
-                x.showX
+                x.showX,
+                x.returnToAdjustCount
             }).ToList();
             var _offlineGoals = offlineGoals.Select(x => new
             {
@@ -115,7 +116,8 @@ namespace ManufacturingInformationSystem.UI.HubCollection
                 repairCount = x.repairCount,
                 zeroDefectTruck = x.zeroDefectTruck,
                 x.hasCheckAtFinal,
-                x.showX
+                x.showX,
+                x.returnToAdjustCount
             }).ToList();
 
             Clients.All.broadcastStationChangeEvent(_setGoals, _offlineGoals, mthOfflineGoals);
