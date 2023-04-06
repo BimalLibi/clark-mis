@@ -22,6 +22,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string processStageName { get; set; }
         public string Color { get; set; }
         public List<StationDTO> Stations { get; set; }
+        public bool ShowX { get; set; }
     }
 
     public class OfflineProcessingStagesDTO

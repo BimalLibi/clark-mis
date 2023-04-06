@@ -251,11 +251,12 @@
                         for (var index = 0; index < el.Stations.length; index++) {
                             if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
                               //  && ((el.Stations[index]["name"] !== "Adjustment Station" && el.Stations[index]["status"] !== "InProcess") && (el.returnToAdjustCount && el.Stations[index]["name"] !== "ReCheck Station"))
-                                    && (el.Stations[index]["name"] === "Adjustment Station" && !el.showX && el.Stations[index]["status"] === "InProcess")
+                                    && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")
                                     && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")
                                     && (el.processStageName !== "ReCheck Station" && el.Stations[index]["status"] !== "Problem")
                                     && (el.processStageName !== "Set Station" && el.Stations[index]["status"] !== "Problem")
-                                    && (el.processStageName !== "Offline Station" && el.Stations[index]["status"] !== "Problem")) { 
+                                && (el.processStageName !== "Offline Station" && el.Stations[index]["status"] !== "Problem")                                
+                            ) { 
                                 return el["CurrentStation"] === "Adjustment Station"
                             }
                         }
@@ -346,7 +347,8 @@
                             color: '',
                             orderNumber: 7
                         }
-                    ]
+                    ],
+                    ShowX: false
                 })
             }
         }
@@ -394,6 +396,7 @@
                         i = j * 2 + 1;
                     }
 
+                    qualitybuvisibilityApp.qualitybuvisibilityInfo[linePropertyName][i].ShowX = val.items[j].ShowX;
                     qualitybuvisibilityApp.qualitybuvisibilityInfo[linePropertyName][i].ProjectSheetId = val.items[j].ProjectSheetId;
                     qualitybuvisibilityApp.qualitybuvisibilityInfo[linePropertyName][i].Name = val.items[j].Name;
                     qualitybuvisibilityApp.qualitybuvisibilityInfo[linePropertyName][i].ClassLine = val.items[j].ClassLine;
@@ -421,6 +424,7 @@
         // qualitybuvisibilityApp.qualitybuvisibilityInfo.finalInspectionDataSource = [];
         for (var i = 0; i < pageSize * 2; i++) {
             qualitybuvisibilityApp.qualitybuvisibilityInfo.firstfunctionalInspectionDataSource.push({
+                ShowX: false,
                 ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
@@ -477,6 +481,7 @@
             });
 
             qualitybuvisibilityApp.qualitybuvisibilityInfo.recheckInspectionDataSource.push({
+                ShowX: false,
                 ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",
@@ -533,6 +538,7 @@
             });
 
             qualitybuvisibilityApp.qualitybuvisibilityInfo.finalInspectionDataSource.push({
+                ShowX: false,
                 ProjectSheetId: "",
                 Name: "",
                 ClassLine: "",

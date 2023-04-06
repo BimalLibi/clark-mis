@@ -1,5 +1,6 @@
 ﻿using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
+using Repository.Pattern.Ef6.Repositories;
 using Repository.Pattern.Repositories;
 using System;
 using System.Collections.Generic;
@@ -19,17 +20,23 @@ namespace Service.Pattern.Service.QualityBuVisibility
         private readonly IProjectSheetStationScanLogRepository _projectSheetStationScanLogRepository;
         private readonly ITruckModelCategoryRepository _truckModelCategoryRepository;
         private readonly ITruckModelRepository _TruckModelRepository;
+        private readonly IProjectSheetQualityModuleReturnToAdjustRepository _projectSheetQualityModuleReturnToAdjustRepository;
+        private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
         public QualityBuVisibilityService(IProcessingStageRepository processStageRepo,
                                           IStoredProcedureRepository storeProcedureRepository,
                                           IProjectSheetStationScanLogRepository projectSheetStationScanLogRepository,
                                           ITruckModelCategoryRepository truckModelCategoryRepository,
-                                          ITruckModelRepository truckModelRepository)
+                                          ITruckModelRepository truckModelRepository,
+                                          IProjectSheetQualityModuleReturnToAdjustRepository projectSheetQualityModuleReturnToAdjust,
+                                          IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository)
         {
             _processStageRepo = processStageRepo;
             _storeProcedureRepository = storeProcedureRepository;
             _projectSheetStationScanLogRepository = projectSheetStationScanLogRepository;
             _truckModelCategoryRepository = truckModelCategoryRepository;
             _TruckModelRepository = truckModelRepository;
+            _projectSheetQualityModuleReturnToAdjustRepository = projectSheetQualityModuleReturnToAdjust;
+            _projectSheetQualityModuleRepository = projectSheetQualityModuleRepository;
         }
 
         public List<OfflineCompletedDto> GetCompletedOfflineStation()
@@ -52,6 +59,7 @@ namespace Service.Pattern.Service.QualityBuVisibility
                 var query = _storeProcedureRepository.GetProjectSetAndOfflineGoals()
                 .GroupBy(x => x.projectSheetId).Select(x => new OfflineCompletedDto()
                 {
+                    ShowX = false,
                     ProjectSheetId = x.FirstOrDefault().projectSheetId,
                     Name = x.FirstOrDefault().name,
                     ClassLine = x.FirstOrDefault().classLine,
@@ -75,6 +83,22 @@ namespace Service.Pattern.Service.QualityBuVisibility
                                   select a)
                              )).OrderBy(zz => zz.orderNumber).Where(y => y.name != "Closed Station").ToList()
                 }).ToList();
+
+                var projectSheetIds = query.Select(cx => cx.ProjectSheetId).ToList();
+
+                var showXQuery = (from psqm in _projectSheetQualityModuleRepository.TableAsNoTracking
+                                  join radj in _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking
+                                  on psqm.Id equals radj.ProjectSheetQualityModuleId
+                                  where
+                                  psqm.QualityModule.Name.Equals("Quality Module1") &&
+                                  projectSheetIds.Any(projectSheetId => projectSheetId == psqm.ProjectSheetId) &&
+                                  radj.IsReturnedToAdjust == true && radj.IsSentBackToRecheck == false
+                                  select psqm.ProjectSheetId).Distinct().ToList();
+
+                foreach (var item in query.Where(cx => showXQuery.Any(projectSheetId => cx.ProjectSheetId == projectSheetId)))
+                {
+                    item.ShowX = true;
+                }
 
                 return query;
             }

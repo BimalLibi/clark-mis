@@ -1084,6 +1084,7 @@ namespace Service.Pattern.Service
                                            projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
                                            &&
                                            (
+                                           projectSheetQualityModuleDetailItem.VerifiedBy == null &&
                                            projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
@@ -1327,7 +1328,9 @@ namespace Service.Pattern.Service
                                            where projectSheetQualityModuleItem.QualityModule.Name.Equals("Quality Module1") &&
                                            projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
                                            &&
-                                           (projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
+                                           (
+                                           projectSheetQualityModuleDetailItem.VerifiedBy == null &&
+                                           projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
                                            //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
