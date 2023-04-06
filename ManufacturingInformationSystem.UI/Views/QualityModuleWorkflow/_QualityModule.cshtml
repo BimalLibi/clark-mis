@@ -286,13 +286,17 @@
                         <div v-if="isIssuesSection">
                             <return-adjust-button :isuserloggedin="isuserloggedin"
                                                   :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                  :user="user">
+                                                  :user="user"
+                                                  :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                  :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck">
 
                             </return-adjust-button>
 
                             <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
                                                          :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                         :user="user">
+                                                         :user="user"
+                                                         :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                         :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck">
 
                             </send-back-to-recheck-button>
                             <div v-if="failedquestions.length">
@@ -439,7 +443,6 @@
             </div>
         </div>
     </div>
-</div>
 </div>
 
 <script src="~/assets/plugins/toastr/toastr.min.js"></script>

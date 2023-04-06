@@ -197,8 +197,7 @@
         var url = '/QualityModuleWorkflow/GetReturnToAdjustStatus?projectNumber=' + fnGetProjectNumber() + '&qualityModuleId=' + fnGetQualityModuleId();
         getRequest(url)
             .then(function (res) {
-                vm.returnToAdjustStatus.IsSentBackToRecheck = res.data.IsSentBackToRecheck;
-                vm.returnToAdjustStatus.IsReturnedToAdjust = res.data.IsReturnedToAdjust;
+                vm.returnToAdjustStatus = Object.assign({}, vm.returnToAdjustStatus, res.data);
             })
             .fail(function (err) {
                 console.log('Error Retrieving Return To Adjust Status');
@@ -1332,11 +1331,11 @@
         });
 
         Vue.component('return-adjust-button', {
-            props: ['isuserloggedin', 'user','qualitymodulename'],
+            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck'],
             template:
-                `<div class="return-to-adjust-container">
+                `<div class="return-to-adjust-container" v-if="isReturnToAdjustEnabled">
                     <span>
-                        <button v-if="isReturnToAdjustEnabled" 
+                        <button
                             v-on:click="returnToAdjust" 
                             type="button"  class="btnReturnToAdjust">Return to Adjust
                         </button>
@@ -1356,7 +1355,7 @@
                         }
                     }
 
-                    var showReturnToAdjustButton = !vm.returnToAdjustStatus.IsReturnedToAdjust || vm.returnToAdjustStatus.IsSentBackToRecheck;
+                    var showReturnToAdjustButton = !this.isreturnedtoadjust || this.issentbacktorecheck;
 
                     var result = (this.isuserloggedin
                         && allowReturnToAdjustModule && showReturnToAdjustButton
@@ -1388,11 +1387,11 @@
         });
 
         Vue.component('send-back-to-recheck-button', {
-            props: ['isuserloggedin', 'user', 'qualitymodulename'],
+            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck'],
             template:
-                `<div class="send-back-to-recheck-container">
+                `<div class="send-back-to-recheck-container" v-if="isSendBackToRecheckEnabled">
                     <span>
-                        <button v-if="isSendBackToRecheckEnabled" 
+                        <button  
                             v-on:click="sendBackToRecheck" 
                             type="button"  class="btnSendBackToRecheck">Send Back To Recheck
                         </button>
@@ -1412,7 +1411,7 @@
                         }
                     }
 
-                    var showSendBackToRecheckButton = vm.returnToAdjustStatus.IsReturnedToAdjust && !vm.returnToAdjustStatus.IsSentBackToRecheck;
+                    var showSendBackToRecheckButton = this.isreturnedtoadjust && !this.issentbacktorecheck;
 
                     var result = (this.isuserloggedin
                         && allowSendBackToRecheckModule && showSendBackToRecheckButton
