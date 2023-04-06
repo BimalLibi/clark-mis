@@ -507,11 +507,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.ScanTrigger(markQuestionAsVerifiedRequest.ProjectSheetId, markQuestionAsVerifiedRequest.UserId);
                     }
-                    else
-                    {
-                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
-                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
-                    }
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+                    
                 }
 
                 return Json(new
@@ -805,11 +803,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.ScanTrigger(approveProjectSheetQualityProcessRequest.ProjectSheetId, approveProjectSheetQualityProcessRequest.UserId);
                     }
-                    else
-                    {
-                        var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
-                        this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
-                    }
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+                    
                 }
 
                 return Json(new

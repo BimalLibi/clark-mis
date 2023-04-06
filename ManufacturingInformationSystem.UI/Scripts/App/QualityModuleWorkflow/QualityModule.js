@@ -197,7 +197,8 @@
         var url = '/QualityModuleWorkflow/GetReturnToAdjustStatus?projectNumber=' + fnGetProjectNumber() + '&qualityModuleId=' + fnGetQualityModuleId();
         getRequest(url)
             .then(function (res) {
-                vm.returnToAdjustStatus = res.data;
+                vm.returnToAdjustStatus.IsSentBackToRecheck = res.data.IsSentBackToRecheck;
+                vm.returnToAdjustStatus.IsReturnedToAdjust = res.data.IsReturnedToAdjust;
             })
             .fail(function (err) {
                 console.log('Error Retrieving Return To Adjust Status');
