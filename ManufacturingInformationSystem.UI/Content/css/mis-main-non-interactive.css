@@ -218,6 +218,28 @@ header h1 {
     margin: 0;
 }
 
+span.status-group > span {
+    position: relative;
+}
+
+.status-group span span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: auto;
+    right: 0;
+    bottom: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    box-shadow: unset;
+    font-size: 3vh;
+}
+
 .listing-wrapper {
     width: 33.33%;
     padding: 3vh 1vh 0;
