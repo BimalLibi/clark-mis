@@ -232,8 +232,12 @@
                     var arr = this.goals.filter(function (el) {
 
                         for (var index = 0; index < el.Stations.length; index++) {
-                            if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] !== "Problem") && (el.Stations[index]["name"] !== "QA Station" && el.Stations[index]["status"] !== "Problem")
-                                && (el.processStageName !== "Adjustment Station" && el.Stations[index]["status"] !== "Problem") && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")) {
+                            //if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] !== "Problem") && (el.Stations[index]["name"] !== "QA Station" && el.Stations[index]["status"] !== "Problem")
+                            //    && (el.processStageName !== "Adjustment Station" && el.Stations[index]["status"] !== "Problem") && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")) {
+                            //    return el["CurrentStation"] === "Offline Station"
+                            //}
+
+                            if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] === "InProcess")) {
                                 return el["CurrentStation"] === "Offline Station"
                             }
 
@@ -249,14 +253,19 @@
                     var arr = this.goals.filter(function (el) {
                         
                         for (var index = 0; index < el.Stations.length; index++) {
-                            if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
-                              //  && ((el.Stations[index]["name"] !== "Adjustment Station" && el.Stations[index]["status"] !== "InProcess") && (el.returnToAdjustCount && el.Stations[index]["name"] !== "ReCheck Station"))
-                                    && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")
-                                    && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")
-                                    && (el.processStageName !== "ReCheck Station" && el.Stations[index]["status"] !== "Problem")
-                                    && (el.processStageName !== "Set Station" && el.Stations[index]["status"] !== "Problem")
-                                && (el.processStageName !== "Offline Station" && el.Stations[index]["status"] !== "Problem")                                
-                            ) { 
+                            //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
+                            //        && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")
+                            //        && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")
+                            //        && (el.processStageName !== "ReCheck Station" && el.Stations[index]["status"] !== "Problem")
+                            //        && (el.processStageName !== "Set Station" && el.Stations[index]["status"] !== "Problem")
+                            //    && (el.processStageName !== "Offline Station" && el.Stations[index]["status"] !== "Problem")                                
+                            //) { 
+                            //    return el["CurrentStation"] === "Adjustment Station"
+                            //}
+
+                            if (
+                                (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")                                
+                            ) {
                                 return el["CurrentStation"] === "Adjustment Station"
                             }
                         }
@@ -270,8 +279,12 @@
                         /*return el["CurrentStation"] === "Paint Inspection Station";*/
 
                         for (var index = 0; index < el.Stations.length; index++) {
-                            if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] !== "Problem")) {
-                               return el["CurrentStation"] === "Paint Inspection Station";
+                            //if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] !== "Problem")) {
+                            //   return el["CurrentStation"] === "Paint Inspection Station";
+                            //}
+
+                            if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "InProcess")) {
+                                return el["CurrentStation"] === "Paint Inspection Station";
                             }
                         }
 

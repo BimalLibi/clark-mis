@@ -1083,7 +1083,7 @@ namespace Service.Pattern.Service
                                            projectSheetQualityModuleItem.ProjectSheetId == projectSheetId
                                            &&
                                            (
-                                           projectSheetQualityModuleDetailItem.VerifiedBy == null &&
+                                            (projectSheetQualityModuleDetailItem.IsVerified == null || projectSheetQualityModuleDetailItem.IsVerified.Value == false) &&
                                             projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&

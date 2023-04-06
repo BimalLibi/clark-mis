@@ -1084,7 +1084,7 @@ namespace Service.Pattern.Service
                                            projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
                                            &&
                                            (
-                                           projectSheetQualityModuleDetailItem.VerifiedBy == null &&
+                                           (projectSheetQualityModuleDetailItem.IsVerified == null || projectSheetQualityModuleDetailItem.IsVerified.Value == false) &&
                                            projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
@@ -1329,7 +1329,7 @@ namespace Service.Pattern.Service
                                            projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetQualityModuleItem.ProjectSheetId)
                                            &&
                                            (
-                                           projectSheetQualityModuleDetailItem.VerifiedBy == null &&
+                                            (projectSheetQualityModuleDetailItem.IsVerified == null || projectSheetQualityModuleDetailItem.IsVerified.Value == false) &&
                                            projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
