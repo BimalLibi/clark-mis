@@ -769,15 +769,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ApproveProjectSheetQualityProcess(ApproveProjectSheetQualityProcessRequest approveProjectSheetQualityProcessRequest)
         {
             try
-            {
-                // Check if quality process can be approved
-                var canReturnToAdjust = this._qualityModuleWorkflowService.CanSendBackToRecheck(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
-
-                if (canReturnToAdjust.IsValid)
-                {
-                    this._qualityModuleWorkflowService.SendBackToRecheckOnApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
-                }
-
+            {               
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                 if (!validationResult.IsValid)
@@ -789,6 +781,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         data = this._qualityModuleWorkflowService.GetQuestion(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId)
                     }, JsonRequestBehavior.AllowGet);
                 }
+
+                // Check if quality process can be approved
+                var canReturnToAdjust = this._qualityModuleWorkflowService.CanSendBackToRecheck(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+
+                if (canReturnToAdjust.IsValid)
+                {
+                    this._qualityModuleWorkflowService.SendBackToRecheckOnApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
+                }
+
                 // Approve project sheet quality process 
                 var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.ApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId);
 

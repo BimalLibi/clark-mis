@@ -1080,12 +1080,11 @@ namespace Service.Pattern.Service
         public void SendBackToRecheckOnApprove(Guid projectSheetQualityModuleId)
         {
             var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
-            var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepository.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
             if (projectSheetQualityModuleReturnToAdjust != null)
             {
-                projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = false;
-                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = null; ;
-                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime =null;
+                projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck = true;
+                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckById = this._authenticationHelper.LoggedInUserID; ;
+                projectSheetQualityModuleReturnToAdjust.SentBackToRecheckDateTime = DateTime.Now;
                 projectSheetQualityModuleReturnToAdjust.CreatedDate = DateTime.Now;
                 projectSheetQualityModuleReturnToAdjust.CreatedBy = this._authenticationHelper.LoggedInUserID;
                 projectSheetQualityModuleReturnToAdjust.ModifiedBy = this._authenticationHelper.LoggedInUserID;
