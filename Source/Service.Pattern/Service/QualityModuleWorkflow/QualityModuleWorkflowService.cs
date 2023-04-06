@@ -878,15 +878,13 @@ namespace Service.Pattern.Service
             var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
 
             var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepository.TableAsNoTracking.FirstOrDefault(c => c.ProjectSheetQualityModuleId == projectSheetQualityModule.Id);
-
-            var currentStation = GetCurrentStation(projectSheetQualityModule.ProjectSheetId);
-
-            if (currentStation != "Adjustment Station")
+                                   
+            if(projectSheetQualityModule.FinalApprovalDoneBy.HasValue)
             {
                 return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
                 {
                     IsValid = false,
-                    ValidationMessage = "Question cannot be return to adjust becase current station is not adjustment station"
+                    ValidationMessage = "Cannot return to adjust as QA Offline is approved."
                 };
             }
 
@@ -897,7 +895,7 @@ namespace Service.Pattern.Service
                     return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
                     {
                         IsValid = false,
-                        ValidationMessage = "Cannot return to adjust"
+                        ValidationMessage = "Cannot return to adjust as its already returned to adjust."
                     };
                 }
             }
@@ -938,6 +936,15 @@ namespace Service.Pattern.Service
             //    };
             //}
 
+            if(projectSheetQualityModuleReturnToAdjust == null)
+            {
+                return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
+                {
+                    IsValid = false,
+                    ValidationMessage = "Return to adjust has not been requested."
+                };
+            }
+
             if (projectSheetQualityModuleReturnToAdjust.IsReturnedToAdjust && projectSheetQualityModuleReturnToAdjust.IsSentBackToRecheck)
             {
                 return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
@@ -952,8 +959,8 @@ namespace Service.Pattern.Service
 
                 return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()
                 {
-                    IsValid = true,
-                    ValidationMessage = "send back to only allow for QA Offline Module"
+                    IsValid = false,
+                    ValidationMessage = "Send back to recheck is only allow for QA Offline Module"
                 };
             }
             return new ProcessSheetQualityModuleReturnToAdjustValidationDTO()

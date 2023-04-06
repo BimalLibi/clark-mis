@@ -284,24 +284,23 @@
                     <div class="tab-content">
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
+                            <return-adjust-button :isuserloggedin="isuserloggedin"
+                                                  :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                  :user="user">
+
+                            </return-adjust-button>
+
+                            <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
+                                                         :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                         :user="user">
+
+                            </send-back-to-recheck-button>
                             <div v-if="failedquestions.length">
 
                                 <print-issues-display :isuserloggedin="isuserloggedin"
                                                       :isuserqaadmin="isuserqaadmin"
                                                       :user="user">
                                 </print-issues-display>
-
-                                <return-adjust-button :isuserloggedin="isuserloggedin"
-                                                              :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                              :user="user">
-
-                                </return-adjust-button>
-
-                                <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
-                                                              :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                              :user="user">
-
-                                </send-back-to-recheck-button>
 
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
                                     <issues :isuserloggedin="isuserloggedin"
