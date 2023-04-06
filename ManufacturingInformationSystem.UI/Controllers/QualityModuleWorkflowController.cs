@@ -773,7 +773,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 // Check if quality process can be approved
                 var canReturnToAdjust = this._qualityModuleWorkflowService.CanSendBackToRecheck(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
-                if (!canReturnToAdjust.IsValid)
+                if (canReturnToAdjust.IsValid)
                 {
                     this._qualityModuleWorkflowService.SendBackToRecheckOnApprove(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
                 }
