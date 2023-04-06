@@ -305,9 +305,11 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["status"] !== "NoAction") {
                         isPending = false;
-
                     }
-                    //console.log("isPendingSetStation", stations[index]["isPending"]);                   
+                    if (stations[index]["name"] === "Set Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }                  
                 }
                 return isPending;
                 break;
@@ -316,8 +318,12 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "Set Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
+                        break;
                     }
+                    if (stations[index]["name"] === "Offline Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
                     //console.log("isPendingOfflineStation", stations[index]["isPending"]);
                 }
                 return isPending;
@@ -328,10 +334,13 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "Offline Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
-
+                        break;
                     }
-                    console.log("isPendingOfflineStation", stations[index]["isPending"]);
+
+                    if (stations[index]["name"] === "QA Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
                 }
                 return isPending;
                 break;
@@ -339,19 +348,23 @@
             case 'Adjustment Station':
                 var isPending = false;
                 for (var index = 0; index < stations.length; index++) {
-                    if ((stations[index]["name"] === "QA Station" && (stations[index]["status"] === "InProcess" || stations[index]["status"] === "Problem")) ||
-                        (stations[index]["name"] === "Adjustment Station" && (showX && stations[index]["status"] === "InProcess") || stations[index]["status"] === "Problem") ||
-                        (stations[index]["name"] === "Offline Station" && stations[index]["status"] === "Problem") ||
-                        (stations[index]["name"] === "ReCheck Station" && stations[index]["status"] === "Problem") ||
-                        (stations[index]["name"] === "ReCheck StationPaint Inspection Station" && stations[index]["status"] === "Problem") ||
-                        (stations[index]["name"] === "Completion Station" && stations[index]["status"] === "Problem")
-                        || (stations[index]["name"] !== "Paint Inspection Station" && stations[index]["status"] !== "Problem")
-                    ) {
+                    // INSP Orange
+                    if (stations[index]["name"] === "QA Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
+                        break;
                     }
 
-                    //  console.log("isPendingAdjustmentStation", stations[index]["isPending"]);
+                    // showX and ADJ Orange
+                    if (showX && stations[index]["name"] === "Adjustment Station") {
+                        isPending = true;
+                        break;
+                    }
+
+                    if (stations[index]["name"] === "Adjustment Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
+
                 }
                 return isPending;
                 break;
@@ -361,9 +374,12 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "Adjustment Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
+                        break;
                     }
-                    /* console.log("isPendingReCheckStation", stations[index]["isPending"]);*/
+                    if (stations[index]["name"] === "ReCheck Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
                 }
                 return isPending;
                 break;
@@ -373,9 +389,12 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "ReCheck Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
+                        break;
                     }
-                    console.log("isPendingPaintStation", stations[index]["isPending"]);
+                    if (stations[index]["name"] === "Paint Inspection Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
                 }
                 return isPending;
                 break;
@@ -385,10 +404,12 @@
                 for (var index = 0; index < stations.length; index++) {
                     if (stations[index]["name"] === "Paint Inspection Station" && stations[index]["status"] === "InProcess") {
                         isPending = true;
-
-
+                        break;
                     }
-                    //console.log("isPendingCompletionStation", isPending);
+                    if (stations[index]["name"] === "Completion Station" && stations[index]["status"] === "Problem") {
+                        isPending = true;
+                        break;
+                    }   
                 }
                 return isPending;
                 break;
