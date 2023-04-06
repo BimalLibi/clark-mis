@@ -1331,7 +1331,7 @@
         });
 
         Vue.component('return-adjust-button', {
-            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck'],
+            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck', 'isqualityinspectionapproved'],
             template:
                 `<div class="return-to-adjust-container" v-if="isReturnToAdjustEnabled">
                     <span>
@@ -1358,7 +1358,7 @@
                     var showReturnToAdjustButton = !this.isreturnedtoadjust || this.issentbacktorecheck;
 
                     var result = (this.isuserloggedin
-                        && allowReturnToAdjustModule && showReturnToAdjustButton
+                        && allowReturnToAdjustModule && showReturnToAdjustButton && !this.isqualityinspectionapproved
                     );
                     return result;
                 }
@@ -1387,7 +1387,7 @@
         });
 
         Vue.component('send-back-to-recheck-button', {
-            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck'],
+            props: ['isuserloggedin', 'user', 'qualitymodulename', 'isreturnedtoadjust', 'issentbacktorecheck', 'isqualityinspectionapproved'],
             template:
                 `<div class="send-back-to-recheck-container" v-if="isSendBackToRecheckEnabled">
                     <span>
@@ -1414,7 +1414,7 @@
                     var showSendBackToRecheckButton = this.isreturnedtoadjust && !this.issentbacktorecheck;
 
                     var result = (this.isuserloggedin
-                        && allowSendBackToRecheckModule && showSendBackToRecheckButton
+                        && allowSendBackToRecheckModule && showSendBackToRecheckButton && !this.isqualityinspectionapproved
                     );
                     return result;
                 }

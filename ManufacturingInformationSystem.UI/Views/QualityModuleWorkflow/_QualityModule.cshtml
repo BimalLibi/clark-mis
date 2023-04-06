@@ -288,7 +288,8 @@
                                                   :qualitymodulename="qualitymoduleinfo.qualitymodulename"
                                                   :user="user"
                                                   :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                  :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck">
+                                                  :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                  :isqualityinspectionapproved="isqualityinspectionapproved">
 
                             </return-adjust-button>
 
@@ -296,7 +297,8 @@
                                                          :qualitymodulename="qualitymoduleinfo.qualitymodulename"
                                                          :user="user"
                                                          :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                         :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck">
+                                                         :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                         :isqualityinspectionapproved="isqualityinspectionapproved">
 
                             </send-back-to-recheck-button>
                             <div v-if="failedquestions.length">
