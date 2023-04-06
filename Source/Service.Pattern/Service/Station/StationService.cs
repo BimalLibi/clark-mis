@@ -1083,6 +1083,7 @@ namespace Service.Pattern.Service
                                            projectSheetQualityModuleItem.ProjectSheetId == projectSheetId
                                            &&
                                            (
+                                            projectSheetQualityModuleDetailItem.HadIssue.HasValue && projectSheetQualityModuleDetailItem.HadIssue.Value == true &&
                                            projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.HasValue && projectSheetQualityModuleDetailItem.MovedToCheckInAtFinal.Value == true)
                                            //&&
                                            //projectSheetQualityModuleItem.FinalApprovalDoneDateTime.HasValue
