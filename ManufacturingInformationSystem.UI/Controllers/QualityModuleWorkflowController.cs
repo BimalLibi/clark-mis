@@ -428,6 +428,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.ScanTrigger(markQuestionAsVerifiedRequest.ProjectSheetId, markQuestionAsVerifiedRequest.UserId);
                     }
+
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+
                 }
 
                 return Json(new
@@ -681,6 +685,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     {
                         _qualityModuleWorkflowService.UndoScanTrigger(projectSheetId, userId);
                     }
+
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+
                 }
 
                 return Json(new
