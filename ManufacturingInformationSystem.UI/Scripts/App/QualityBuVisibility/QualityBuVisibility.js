@@ -238,9 +238,12 @@
                             //}
 
                             if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] === "InProcess")) {
-                                return el["CurrentStation"] === "Offline Station"
+                                return true;
                             }
 
+                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                                return true;
+                            }
                         }
                     });
 
@@ -264,9 +267,13 @@
                             //}
 
                             if (
-                                (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")                                
+                                (el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "InProcess")                                
                             ) {
-                                return el["CurrentStation"] === "Adjustment Station"
+                                return true;
+                            }
+
+                            if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "Problem")) {
+                                return true;
                             }
                         }
                     });
@@ -284,7 +291,11 @@
                             //}
 
                             if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "InProcess")) {
-                                return el["CurrentStation"] === "Paint Inspection Station";
+                                return true;
+                            }
+
+                            if ((el.Stations[index]["name"] === "Completion Station" && el.Stations[index]["status"] === "Problem")) {
+                                return true;
                             }
                         }
 
