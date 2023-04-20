@@ -26,6 +26,18 @@
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
 
+            setGoals.forEach(function (item) {
+                for (var cnt = 0; cnt < 7; cnt++) {
+                    item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations, item.showX);
+                }
+            });
+
+            offlineGoals.forEach(function (item) {
+                for (var cnt = 0; cnt < 7; cnt++) {
+                    item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations, item.showX);
+                }
+            });
+
             //monthGoals = loadMonthGoals(mthOfflineGoals);
             renderSetGoalsElement();
             renderOfflineGoalsElement();
@@ -53,6 +65,18 @@
         broadcastProjectScheduled: function (plannedSetGoals, plannedOfflineGoals, mthOfflineGoals) {
             setGoals.mergeUniqueByProperty(plannedSetGoals, 'projectNumber');
             offlineGoals.mergeUniqueByProperty(plannedOfflineGoals, 'projectNumber');
+
+            setGoals.forEach(function (item) {
+                for (var cnt = 0; cnt < 7; cnt++) {
+                    item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations, item.showX);
+                }
+            });
+
+            offlineGoals.forEach(function (item) {
+                for (var cnt = 0; cnt < 7; cnt++) {
+                    item.stations[cnt].isPending = resolveIsPending(item.stations[cnt].name, item.stations, item.showX);
+                }
+            });
 
             renderSetGoalsElement();
             renderOfflineGoalsElement();
@@ -687,7 +711,7 @@
                                 return el.stations[1].isPending;
                             }
                             else if (self.selectedStation == "insp") {
-                                return el.stations[2].isPending && el.showX;;
+                                return el.stations[2].isPending;
                             }
                             else if (self.selectedStation == "adj") {
 
