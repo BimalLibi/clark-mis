@@ -284,28 +284,30 @@
                     <div class="tab-content">
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
-                            <print-issues-display v-if="failedquestions.length"
-                                                  :isuserloggedin="isuserloggedin"
-                                                  :isuserqaadmin="isuserqaadmin"
-                                                  :user="user">
-                            </print-issues-display>
-                            <return-adjust-button :isuserloggedin="isuserloggedin"
-                                                  :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                  :user="user"
-                                                  :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                  :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
-                                                  :isqualityinspectionapproved="isqualityinspectionapproved">
+                            <div style="display: flex">
+                                <print-issues-display v-if="failedquestions.length"
+                                                      :isuserloggedin="isuserloggedin"
+                                                      :isuserqaadmin="isuserqaadmin"
+                                                      :user="user">
+                                </print-issues-display>
+                                <return-adjust-button :isuserloggedin="isuserloggedin"
+                                                      :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                      :user="user"
+                                                      :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                      :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                      :isqualityinspectionapproved="isqualityinspectionapproved">
 
-                            </return-adjust-button>
+                                </return-adjust-button>
 
-                            <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
-                                                         :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                         :user="user"
-                                                         :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                         :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
-                                                         :isqualityinspectionapproved="isqualityinspectionapproved">
+                                <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
+                                                             :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                             :user="user"
+                                                             :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                             :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                             :isqualityinspectionapproved="isqualityinspectionapproved">
 
-                            </send-back-to-recheck-button>
+                                </send-back-to-recheck-button>
+                            </div>
                             <div v-if="failedquestions.length">
                                 <div class="grid-well" v-for="item in failedquestions" v-cloak>
                                     <issues :isuserloggedin="isuserloggedin"
