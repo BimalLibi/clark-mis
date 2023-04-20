@@ -743,6 +743,7 @@ namespace Service.Pattern.Service
             //projectSheetQualityModuleDetail.RepairPersonAssignedDateTime = null;
 
             this._projectSheetQualityModuleDetailRepository.Update(projectSheetQualityModuleDetail);
+            this._unitOfWork.Commit();
 
             var projectSheetQualityModuleDetails = this.GetProjectSheetQualityModuleDetailByProjectSheetQualityModuleId(projectSheetQualityModuleDetail.ProjectSheetQualityModuleId).Where(c => c.Id == projectSheetQualityModuleDetailId).ToList();
             var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().FirstOrDefault(x => x.Id == projectSheetQualityModuleDetail.ProjectSheetQualityModuleId);
