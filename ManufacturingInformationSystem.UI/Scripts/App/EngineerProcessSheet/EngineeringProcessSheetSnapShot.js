@@ -379,7 +379,12 @@
                     }
 
                     // showX and ADJ Orange
-                    if (showX && stations[index]["name"] === "Adjustment Station" && stations[index]["status"] === "InProcess") {
+                    //if (showX && stations[index]["name"] === "Adjustment Station" && stations[index]["status"] === "InProcess") {
+                    //    isPending = true;
+                    //    break;
+                    //}
+
+                    if (showX) {
                         isPending = true;
                         break;
                     }
