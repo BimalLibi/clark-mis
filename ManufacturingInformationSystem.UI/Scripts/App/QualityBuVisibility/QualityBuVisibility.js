@@ -158,9 +158,9 @@
     }
 
     Vue.component('project-stages', {
-        props: ['projectstages'],
+        props: ['projectstages', 'projectitem'],
         template:
-            '<span class="status-group"><span v-for="stage in stations" v-bind:class="[stage.color, getClassName(stage)]" v-bind:data-stageid="stage.Id" v-bind:data-stagename="stage.Name"></span></span>',
+            '<span class="status-group"><span v-for="stage in stations" v-bind:class="[stage.color, getClassName(stage)]" v-bind:data-stageid="stage.Id" v-bind:data-stagename="stage.Name"><fake-container v-if="stage.name===\'Adjustment Station\'"><i v-if="projectitem.ShowX" class="fa fa-times"></i></fake-container></span></span>',
 
         computed: {
             stations: function () {
@@ -180,7 +180,7 @@
 
     Vue.component('project-item', {
         props: ['projectitem'],
-        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectstages="setStages(projectitem)"></project-stages></div>',
+        template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectitem="projectitem" v-bind:projectstages="setStages(projectitem)"></project-stages></div>',
         methods: {
             setStages: function (projectItem) {
                 // console.log("projectItem==>", projectItem)
@@ -254,7 +254,7 @@
                 },
                 recheckInspection: function () {
                     var arr = this.goals.filter(function (el) {
-                        
+
                         for (var index = 0; index < el.Stations.length; index++) {
                             //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
                             //        && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")
@@ -267,7 +267,7 @@
                             //}
 
                             if (
-                                (el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "InProcess")                                
+                                (el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "InProcess")
                             ) {
                                 return true;
                             }
@@ -277,7 +277,7 @@
                             }
                         }
                     });
-                  
+
 
                     return AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
                 },
@@ -301,7 +301,7 @@
 
                     });
 
-                  
+
                     return AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
                 }
             },
