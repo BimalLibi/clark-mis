@@ -469,6 +469,8 @@ window.app.QuestionCreate = (function ($) {
                 }
                 else if (operation == "DELETE-QUESTION-FILE") {
                     fnDeleteQuestionFile(params);
+                } else if (operation == "CHANGE-QUESTION-VALIDATION-STATUS") {
+                    fnChangeQuestionValidationStatus(params);
                 }
                 $(this).data('param', "");
                 $(this).data('operation', '');
@@ -1010,7 +1012,6 @@ window.app.QuestionCreate = (function ($) {
 
         fnGetProjectsInProductionforValidationType = function (questionIds, truckFamilyName) {
             var defer = $.Deferred();
-
             if (questionIds.length && truckFamilyName) {
                 $.ajax({
                     /*url: '/TruckFamilyQuestionManagement/GetProjectSheetsInProductionByTruckFamily',*/
