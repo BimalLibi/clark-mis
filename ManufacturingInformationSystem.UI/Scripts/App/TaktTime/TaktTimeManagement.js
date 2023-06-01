@@ -112,7 +112,8 @@ window.app.TaktTimeManagement = (function ($) {
         refreshGrid = function () {
             var table = view.DataTable({
                 "bProcessing": false,
-                "sPagination": true,
+                "bPaginate": false,
+                "sPagination": false,
                 "bAutoWidth": false,
                 "destroy": true,
                 //"responsive": true,
@@ -120,7 +121,6 @@ window.app.TaktTimeManagement = (function ($) {
                 "bServerSide": true,
                 "bFilter": false,
                 "sAjaxSource": "/TaktTime/GetAllTaktTime",
-                "pagingType": "simple_numbers",
                 "aoColumnDefs": [
                     {
                         "mData": null,
@@ -154,9 +154,9 @@ window.app.TaktTimeManagement = (function ($) {
                         "mRender": function (data, type, full) {
                             var button = '';
                             button += '<button class="btn btn-primary no-border editTaktTime" data-Id="' + data
-                                + '" data-lvId="' + full.LVTaktTimeId +'" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
+                                + '" data-lvId="' + full.LVTaktTimeId + '" title="Edit"><i class="fa fa-pencil"></i>&nbsp Edit</button> ';
                             button += '<button class="btn btn-danger no-border btnDelete" data-Id="' + data
-                                + '" data-lvId="' + full.LVTaktTimeId +'" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
+                                + '" data-lvId="' + full.LVTaktTimeId + '" title="Delete"><i class="fa fa-times"></i>&nbsp Delete</button> ';
 
                             //button += '<button class="btn btn-primary no-border btnBarcode" data-Id="' + full.Barcode
                             //            + '" title="Barcode"><i class="fa fa-barcode"></i>&nbsp Barcode</button> ';
@@ -206,7 +206,7 @@ window.app.TaktTimeManagement = (function ($) {
 
             addtaktTimeModal.modal({ backdrop: 'static' });
         },
-        fnShowEditTaktTime = function (operation,hvId,lvId) {
+        fnShowEditTaktTime = function (operation, hvId, lvId) {
             //var html = '<input type="hidden" id="HV-id" value="' + hvId + '">' + '<input type="hidden" id="HV-id" value="' + lvId + '">';
             //$("#edit-takt-time").html('');
             //$("#edit-takt-time").append(html);
@@ -224,7 +224,7 @@ window.app.TaktTimeManagement = (function ($) {
                 $("#EditTaktTime").removeData("unobtrusiveValidation");
                 $.validator.unobtrusive.parse("#EditTaktTime");
                 edittaktTimeModal.modal({ backdrop: 'static' });
-                
+
             }).fail(function (err) {
                 var message = "Error occurred. Query cannot be processed.";
                 //notification(message, error);
@@ -301,12 +301,12 @@ window.app.TaktTimeManagement = (function ($) {
                             warningBox(response.message);
                         }
                     }
-                 }).fail(function (err) {
+                }).fail(function (err) {
                     var message = "Error occurred. Query cannot be processed.";
                     errorBox(message);
                     return false;
                 });
-            
+
         },
         fnSaveEditTaktTime = function (formValue) {
             var defer = $.Deferred();
