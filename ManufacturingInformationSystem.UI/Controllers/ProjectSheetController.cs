@@ -1728,7 +1728,41 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
             }
 
-            var result = filteredProjectSheetList.ToList().Select(c => new ProjectDto
+            var intermediateResult = filteredProjectSheetList.Select(c => new
+            {
+                Id = c.Id,
+                SequenceNumber = c.SequenceNumber,
+                ProjectNumber = c.ProjectNumber,
+                SerialNumber = c.SerialNumber,
+                PlannedSetDate = c.PlannedSetDate,
+                ActualSetDate = c.ActualSetDate,
+                PlannedOfflineDate = c.PlannedOfflineDate,
+                ActualOfflineDate = c.ActualOfflineDate,
+                ProductionCompleteDate = c.ProductionCompleteDate,
+                ProjectCloseDate = c.ProjectCloseDate,
+                PromiseDate = c.PromiseDate,
+                TruckModel = c.TruckModel.Caption,
+                SOLDFS = c.SOLDFS,
+                EstimatedCost = c.EstimatedCost,
+                ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
+                ProductionOrdersStatusId = c.ProductionOrdersStatusId,
+                JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
+                JobCardId = c.JobCardId,
+                //c.Notes,
+                //c.MFGNotes,
+                BarcodeNumber = c.BarcodeNumber,
+                Notes = c.Notes ?? string.Empty,
+                MFGNotes = c.MFGNotes ?? string.Empty,
+                ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
+                CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                CurrentStationDate = c.CurrentStationDate,
+                CurrentStationProcessingStageId = c.CurrentStation != null ? c.CurrentStation.ProcessingStageId : Guid.Empty,
+                IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
+                ECOComment = c.ECOComment ?? string.Empty
+                //ECOComment = string.Empty
+            }).ToList();
+
+            var result = intermediateResult.Select(c => new ProjectDto
             {
                 Id = c.Id,
                 SequenceNumber = c.SequenceNumber,
@@ -1746,30 +1780,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 ProductionCompleteDate = c.ProductionCompleteDate.HasValue ? c.ProductionCompleteDate.Value.ToApplicationDateString() : string.Empty,
                 ProjectCloseDate = c.ProjectCloseDate.HasValue ? c.ProjectCloseDate.Value.ToApplicationDateString() : string.Empty,
                 PromiseDate = c.PromiseDate != null ? c.PromiseDate.Value.ToApplicationDateString() : string.Empty,
-                TruckModel = c.TruckModel.Caption,
+                TruckModel = c.TruckModel,
                 SOLDFS = c.SOLDFS,
                 EstimatedCost = c.EstimatedCost,
-                ProductionOrdersStatus = c.ProductionOrdersStatusId.HasValue ? c.ProductionOrdersStatus.Caption : string.Empty,
+                ProductionOrdersStatus = c.ProductionOrdersStatus,
                 ProductionOrdersStatusId = c.ProductionOrdersStatusId,
-                JobCard = c.JobCardId.HasValue ? c.JobCard.Caption : string.Empty,
+                JobCard = c.JobCard,
                 JobCardId = c.JobCardId,
                 //c.Notes,
                 //c.MFGNotes,
                 BarcodeNumber = c.BarcodeNumber,
                 Notes = c.Notes ?? string.Empty,
                 MFGNotes = c.MFGNotes ?? string.Empty,
-                ProcessingStageName = c.CurrentStation != null ? c.CurrentStation.ProcessingStage.Name : string.Empty,
-                CurrentStation = c.CurrentStationId.HasValue ? c.CurrentStation.Caption : string.Empty,
+                ProcessingStageName = c.ProcessingStageName,
+                CurrentStation = c.CurrentStation,
                 CurrentStationDate = c.CurrentStationDate.HasValue ? c.CurrentStationDate.Value.ToApplicationDateString() : string.Empty,
-                IsProblematic = c.CurrentStationId.HasValue ? _projectSheetService.IsInProblematicState(c.Id, c.CurrentStation.ProcessingStageId) : false,
-                IsDisplayed = _projectSheetScheduleService.GetAllProjectSheetSchedule().Where(x => x.ProjectSheetId == c.Id).Any() ? _projectSheetScheduleService.GetAllProjectSheetSchedule().FirstOrDefault(x => x.ProjectSheetId == c.Id).IsDisplayed : false,
-                // IsScannedAlready = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog().Where(x => x.ProjectSheetId == c.Id).Any() ? true : false
-                IsECO = c.IsECO.HasValue && c.IsECO == true ? true : false,
-                ECOComment = c.ECOComment ?? string.Empty
+               // IsProblematic = c.CurrentStationProcessingStageId != Guid.Empty ? _projectSheetService.IsInProblematicState(c.Id, c.CurrentStationProcessingStageId) : false,
+                IsECO = c.IsECO,
+                ECOComment = c.ECOComment
                 //ECOComment = string.Empty
             }).ToList();
 
             var filteredProjectSheetIds = result.Select(c => c.Id).ToList();
+
             var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog()
                 .Where(c => filteredProjectSheetIds.Any(x => x == c.ProjectSheetId)).ToList();
             
@@ -1793,6 +1826,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                                   }).OrderByDescending(x => x.LastScanDate).ToList();
 
 
+            
             foreach (var item in result)
             {
                 var recheckLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "ReCheck Station");
