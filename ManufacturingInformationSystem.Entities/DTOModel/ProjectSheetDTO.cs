@@ -112,4 +112,12 @@ namespace ManufacturingInformationSystem.Entities.Model
         public string ECOComment { get; set; }
 
     }
+
+    public class StationScanLogDto
+    {
+        public Guid ProjectSheetId { get; set; }
+        public Guid StationId { get; set; }
+        public string StationName { get; set; }
+        public DateTime LastScanDate { get; set; }
+    }
 }

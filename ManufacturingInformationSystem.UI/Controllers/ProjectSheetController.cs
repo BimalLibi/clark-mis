@@ -21,7 +21,6 @@ using DocumentFormat.OpenXml;
 using System.Globalization;
 using ManufacturingInformationSystem.UI.HubCollection;
 using Newtonsoft.Json;
-
 namespace ManufacturingInformationSystem.UI.Controllers
 {
     public class ProjectSheetController : Controller
@@ -1803,30 +1802,47 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var filteredProjectSheetIds = result.Select(c => c.Id).ToList();
 
-            var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog()
-                .Where(c => filteredProjectSheetIds.Any(x => x == c.ProjectSheetId)).ToList();
-            
-            var stationScanned = (from projectSheetStationScanLog in projectSheetStationScanLogList
-                                  join station in _stationService.GetAllStation()
-                                  on projectSheetStationScanLog.StationId equals station.Id into stationLeft
-                                  from station in stationLeft.DefaultIfEmpty()
-                                  join processingStage in _processStageService.GetAllProcessingStage()
-                                  on station.ProcessingStageId equals processingStage.Id into processingStageLeft
-                                  from processingStage in processingStageLeft.DefaultIfEmpty()
-                                  //where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
-                                  group new { projectSheetStationScanLog, processingStage } by new { projectSheetStationScanLog.ProjectSheetId, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
-                                  into grp
-                                  select new
-                                  {
-                                      ProjectSheetId = grp.FirstOrDefault().projectSheetStationScanLog.ProjectSheetId,
-                                      StationId = grp.FirstOrDefault().projectSheetStationScanLog.StationId,
-                                      StationName = grp.FirstOrDefault().processingStage.Name,
-                                      LastScanDate = grp.FirstOrDefault().projectSheetStationScanLog.ScannedDate
 
-                                  }).OrderByDescending(x => x.LastScanDate).ToList();
+            var index = 0;
+            var batchSize = 1000;
+            var totalProjectCount = filteredProjectSheetIds.Count();
+            var stationScanned = new List<StationScanLogDto>();
+            while (index * batchSize < totalProjectCount)
+            {
+                var batchedProjectIds = filteredProjectSheetIds.Skip(batchSize * index).Take(batchSize);
+                index++;
+                var projectSheetStationScanLogList = _projectSheetStationScanLogService.GetAllProjectSheetStationScanLog()
+                    .Where(c => batchedProjectIds.Any(x => x == c.ProjectSheetId)
+                )
+                    .Select(c => new
+                    {
+                        c.StationId,
+                        c.ProjectSheetId,
+                        c.ScannedDate
+                    })
+                    .ToList();
 
+               stationScanned.AddRange((from projectSheetStationScanLog in projectSheetStationScanLogList
+                                      join station in _stationService.GetAllStation()
+                                      on projectSheetStationScanLog.StationId equals station.Id into stationLeft
+                                      from station in stationLeft.DefaultIfEmpty()
+                                      join processingStage in _processStageService.GetAllProcessingStage()
+                                      on station.ProcessingStageId equals processingStage.Id into processingStageLeft
+                                      from processingStage in processingStageLeft.DefaultIfEmpty()
+                                          //where projectSheetIds.Any(projectSheetId => projectSheetId == projectSheetStationScanLog.ProjectSheetId)
+                                      group new { projectSheetStationScanLog, processingStage } by new { projectSheetStationScanLog.ProjectSheetId, projectSheetStationScanLog.StationId, processingStage.Name, projectSheetStationScanLog.ScannedDate }
+                                      into grp
+                                      select new StationScanLogDto
+                                      {
+                                          ProjectSheetId = grp.FirstOrDefault().projectSheetStationScanLog.ProjectSheetId,
+                                          StationId = grp.FirstOrDefault().projectSheetStationScanLog.StationId,
+                                          StationName = grp.FirstOrDefault().processingStage.Name,
+                                          LastScanDate = grp.FirstOrDefault().projectSheetStationScanLog.ScannedDate
 
-            
+                                      }).OrderByDescending(x => x.LastScanDate).ToList());
+
+            }
+
             foreach (var item in result)
             {
                 var recheckLastScanDate = stationScanned.FirstOrDefault(x => item.Id == x.ProjectSheetId && x.StationName == "ReCheck Station");
