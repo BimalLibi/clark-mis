@@ -186,6 +186,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
+                else if (dateType.ToLower() == "actualcompleteddate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ProductionCompleteDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ProductionCompleteDate) <= DbFunctions.TruncateTime(to.Value));
+                    }
+                }
             }
             #endregion Search ProjectSheet
 
@@ -872,6 +883,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 Key = "ActualOfflineDate",
                 Value = "Actual Offline Date"
+            });
+            dateTypeList.Add(new
+            {
+                Key = "ActualCompletedDate",
+                Value = "Actual Completed Date"
             });
             return dateTypeList;
         }
@@ -1723,6 +1739,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     if (to.HasValue)
                     {
                         filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ActualOfflineDate) <= DbFunctions.TruncateTime(to.Value));
+                    }
+                }
+                else if (dateType.ToLower() == "actualcompleteddate")
+                {
+                    if (from.HasValue)
+                    {
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ProductionCompleteDate) >= DbFunctions.TruncateTime(from.Value));
+                    }
+                    if (to.HasValue)
+                    {
+                        filteredProjectSheetList = filteredProjectSheetList.Where(x => DbFunctions.TruncateTime(x.ProductionCompleteDate) <= DbFunctions.TruncateTime(to.Value));
                     }
                 }
             }
