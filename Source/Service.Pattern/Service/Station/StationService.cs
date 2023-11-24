@@ -268,8 +268,11 @@ namespace Service.Pattern.Service
                     return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
                 }
             }
+            else
+            {
+                return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
+            }
            
-            return new ValidationDTO { Output = true, Message = "Scan Successful" };
         }
 
 

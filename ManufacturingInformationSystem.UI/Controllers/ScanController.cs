@@ -135,8 +135,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 return Json(new
                 {
-                    success = validationResult.Output,
-                    message = validationResult.Message
+                    success = paintScanresult.Output,
+                    message = paintScanresult.Message
                 }, JsonRequestBehavior.AllowGet);
             }
            
