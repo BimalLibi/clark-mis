@@ -14,6 +14,7 @@ namespace Service.Pattern.Service
     {
         IQueryable<Station> GetAllStation();
         bool CheckBarCodeExist(string barCode, string barcodeNumber);
+        ValidationDTO CanProjectBeScannedForPaintStation(string barcode, string barcodeNumber);
         ValidationDTO SubmitScan(string barCode, string barcodeNumber, Guid userId, out string processingStage);
         Station GetById(Guid id);
         ValidationDTO Edit(Station entity);

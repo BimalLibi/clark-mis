@@ -130,9 +130,18 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = validationResult.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-
+            var paintScanresult = this._stationService.CanProjectBeScannedForPaintStation(barCode, projectNumber);
+            if (!paintScanresult.Output)
+            {
+                return Json(new
+                {
+                    success = validationResult.Output,
+                    message = validationResult.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+           
             var userCanScan = false;
-
+            
             if (user != null && user.Id != Guid.Empty)
             {
                 using (ApplicationDBContext ctx = new ApplicationDBContext())
