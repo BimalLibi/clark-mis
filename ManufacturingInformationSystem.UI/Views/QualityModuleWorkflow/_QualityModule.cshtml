@@ -280,7 +280,15 @@
                         <a href="javascript:;" :class="{ 'active': isSearchSection }" v-on:click="toggleIssueSection('search')">Search<span style="visibility:hidden;" class="count skipped-question-count">{{ searchquestioncount }}</span></a>
 
                     </nav>
-
+                    <div class="row" style="display:flex;">
+                        <textarea type="text" id="search-question-textbox"
+                                  readonly
+                                  placeholder="Search Question"
+                                  class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
+                                  role="textbox" tabindex="-1" aria-haspopup="true"
+                                  v-on:focus="onFocusSearchQuestionKeyword"></textarea>
+                        <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
+                    </div>
                     <div class="tab-content">
                         @* Issues Section *@
                         <div v-if="isIssuesSection">
@@ -329,11 +337,11 @@
                         </div>
 
                         @*<issues v-if="isIssuesSection"
-                                    :isuserloggedin="isuserloggedin"
-                                    :user="user"
-                                    :questions="questions"
-                                    >
-                            </issues>*@
+                    :isuserloggedin="isuserloggedin"
+                    :user="user"
+                    :questions="questions"
+                    >
+            </issues>*@
 
                         @* Skipped Questions Section *@
                         <div v-else-if="isSkippedSection">
@@ -403,15 +411,15 @@
                         @*Search Questions Section*@
                         <div v-else-if="isSearchSection">
 
-                            <div class="row" style="display:flex;">
-                                <textarea type="text" id="search-question-textbox"
-                                          readonly
-                                          placeholder="Search Question"
-                                          class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
-                                          role="textbox" tabindex="-1" aria-haspopup="true"
-                                          v-on:focus="onFocusSearchQuestionKeyword"></textarea>
-                                <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
-                            </div>
+                            @*<div class="row" style="display:flex;position:sticky;top:0px">
+                    <textarea type="text" id="search-question-textbox"
+                              readonly
+                              placeholder="Search Question"
+                              class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
+                              role="textbox" tabindex="-1" aria-haspopup="true"
+                              v-on:focus="onFocusSearchQuestionKeyword"></textarea>
+                    <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
+                </div>*@
 
 
                             <br />
