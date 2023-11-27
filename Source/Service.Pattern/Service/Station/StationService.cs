@@ -270,7 +270,15 @@ namespace Service.Pattern.Service
             }
             else
             {
-                return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
+                if(captionName =="" && barcode.Split('-')[1] == "SetStation")
+                {
+                    return new ValidationDTO { Output = true, Message = "Scan Successful" };
+                }
+                else
+                {
+                    return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
+                }
+              
             }
            
         }
