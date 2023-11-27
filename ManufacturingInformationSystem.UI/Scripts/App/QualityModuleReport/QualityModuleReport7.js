@@ -79,6 +79,7 @@ window.app.QualityModuleReport7 = (function ($) {
                         aoData.fromDate = $('#fromDate').val();
                         aoData.toDate = $('#toDate').val();
                         aoData.questionIds = $("#questions").val();
+                        aoData.isActive = $("#active").prop('checked');
                     }
                 },
                 language: {

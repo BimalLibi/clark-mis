@@ -103,6 +103,12 @@ window.app.QualityModuleSummaryReport = (function ($) {
             }
 
             table = view.DataTable({
+                fixedHeader: {
+                    header: true,
+                    footer: true
+                },
+
+                scrollY: '50vh',
                 "responsive": false,
                 "deferRender": true,
                 "orderSequence": ["desc"],

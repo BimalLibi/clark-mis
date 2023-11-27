@@ -127,6 +127,12 @@ window.app.QualityModuleReport1 = (function ($) {
 
 
             table = view.DataTable({
+                fixedHeader: {
+                    header: true,
+                    footer: true
+                },
+               
+                scrollY: '50vh',
                 "responsive": false,
                 "deferRender": true,
                 "orderSequence": ["desc"],
@@ -136,7 +142,7 @@ window.app.QualityModuleReport1 = (function ($) {
                 "searching": false,
                 "bDestroy": true,
                 "bServerSide": true,
-                "scrollX": true,
+                "scrollX":true,
                 "paging": false,
                 "ajax": {
                     "url": "/QualityModuleReport/GetQualityModelReport1",
