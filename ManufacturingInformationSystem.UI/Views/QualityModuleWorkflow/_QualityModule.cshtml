@@ -280,7 +280,140 @@
                         <a href="javascript:;" :class="{ 'active': isSearchSection }" v-on:click="toggleIssueSection('search')">Search<span style="visibility:hidden;" class="count skipped-question-count">{{ searchquestioncount }}</span></a>
 
                     </nav>
-                    <div class="row" style="display:flex;">
+                    <div v-if="isSearchSection">
+                        <div class="row" style="display:flex;">
+                            <textarea type="text" id="search-question-textbox"
+                                      readonly
+                                      placeholder="Search Question"
+                                      class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
+                                      role="textbox" tabindex="-1" aria-haspopup="true"
+                                      v-on:focus="onFocusSearchQuestionKeyword"></textarea>
+                            <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
+                        </div>
+                        </div>
+                        <div class="tab-content">
+                            @* Issues Section *@
+                            <div v-if="isIssuesSection">
+                                <div style="display: flex">
+                                    <print-issues-display v-if="failedquestions.length"
+                                                          :isuserloggedin="isuserloggedin"
+                                                          :isuserqaadmin="isuserqaadmin"
+                                                          :user="user">
+                                    </print-issues-display>
+                                    <return-adjust-button :isuserloggedin="isuserloggedin"
+                                                          :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                          :user="user"
+                                                          :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                          :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                          :isqualityinspectionapproved="isqualityinspectionapproved">
+
+                                    </return-adjust-button>
+
+                                    <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
+                                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                                 :user="user"
+                                                                 :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
+                                                                 :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
+                                                                 :isqualityinspectionapproved="isqualityinspectionapproved">
+
+                                    </send-back-to-recheck-button>
+                                </div>
+                                <div v-if="failedquestions.length">
+                                    <div class="grid-well" v-for="item in failedquestions" v-cloak>
+                                        <issues :isuserloggedin="isuserloggedin"
+                                                :isuserqaadmin="isuserqaadmin"
+                                                :user="user"
+                                                :question="item"
+                                                :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                :adjustmentrootcauses="adjustmentrootcauses"
+                                                v-on:onresetclick="resetquestion">
+                                        </issues>
+                                    </div>
+                                </div>
+
+                                <div v-else class="grid-well" v-cloak>
+                                    <div class="question-title-wrap">
+                                        <h4 class="question-title">No Issues Found</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<issues v-if="isIssuesSection"
+                        :isuserloggedin="isuserloggedin"
+                        :user="user"
+                        :questions="questions"
+                        >
+                </issues>*@
+
+                            @* Skipped Questions Section *@
+                            <div v-else-if="isSkippedSection">
+                                <div v-if="unansweredquestions.length">
+                                    <div class="grid-well" v-for="item in unansweredquestions" v-cloak>
+                                        <skipped-questions :isuserloggedin="isuserloggedin"
+                                                           :user="user"
+                                                           :question="item"
+                                                           v-on:onskippedquestionselect="onskippedquestionselect">
+                                        </skipped-questions>
+                                    </div>
+                                </div>
+
+                                <div v-else class="grid-well" v-cloak>
+                                    <div class="question-title-wrap">
+                                        <h4 class="question-title">No Skipped Questions</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            @*<skipped-questions v-else></skipped-questions>*@
+
+                            <div v-else-if="isResolvedSection">
+                                <div v-if="resolvedquestions.length">
+                                    <div class="grid-well" v-for="item in resolvedquestions" v-cloak>
+                                        <resolved-questions :question="item"
+                                                            :qualitymodulename="qualitymoduleinfo.qualitymodulename">
+                                        </resolved-questions>
+                                    </div>
+                                </div>
+
+                                <div v-else class="grid-well" v-cloak>
+                                    <div class="question-title-wrap">
+                                        <h4 class="question-title">No Resolved Questions</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div v-else-if="isCheckAtFinalSection">
+                                <div v-if="checkatfinal.length">
+                                    <print-issues-display :isuserloggedin="isuserloggedin"
+                                                          :isuserqaadmin="isuserqaadmin"
+                                                          :user="user">
+                                    </print-issues-display>
+                                    <div class="grid-well" v-for="item in checkatfinal" v-cloak>
+                                        <app-checkat :isuserloggedin="isuserloggedin"
+                                                     :isuserqaadmin="isuserqaadmin"
+                                                     :isvaliduserloggedin="isvaliduserloggedin"
+                                                     :user="user"
+                                                     :question="item"
+                                                     :qualitymodulename="qualitymoduleinfo.qualitymodulename"
+                                                     :adjustmentrootcauses="adjustmentrootcauses"
+                                                     v-on:onresetclick="resetquestion"></app-checkat>
+                                    </div>
+                                </div>
+
+                                <div v-else class="grid-well" v-cloak>
+                                    <div class="question-title-wrap">
+                                        <h4 class="question-title">No `Check At Final` Questions</h4>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            @*Search Questions Section*@
+                            <div v-else-if="isSearchSection">
+
+                                @*<div class="row" style="display:flex;position:sticky;top:0px">
                         <textarea type="text" id="search-question-textbox"
                                   readonly
                                   placeholder="Search Question"
@@ -288,170 +421,39 @@
                                   role="textbox" tabindex="-1" aria-haspopup="true"
                                   v-on:focus="onFocusSearchQuestionKeyword"></textarea>
                         <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
-                    </div>
-                    <div class="tab-content">
-                        @* Issues Section *@
-                        <div v-if="isIssuesSection">
-                            <div style="display: flex">
-                                <print-issues-display v-if="failedquestions.length"
-                                                      :isuserloggedin="isuserloggedin"
-                                                      :isuserqaadmin="isuserqaadmin"
-                                                      :user="user">
-                                </print-issues-display>
-                                <return-adjust-button :isuserloggedin="isuserloggedin"
-                                                      :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                      :user="user"
-                                                      :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                      :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
-                                                      :isqualityinspectionapproved="isqualityinspectionapproved">
+                    </div>*@
 
-                                </return-adjust-button>
 
-                                <send-back-to-recheck-button :isuserloggedin="isuserloggedin"
-                                                             :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                             :user="user"
-                                                             :isreturnedtoadjust="returnToAdjustStatus.IsReturnedToAdjust"
-                                                             :issentbacktorecheck="returnToAdjustStatus.IsSentBackToRecheck"
-                                                             :isqualityinspectionapproved="isqualityinspectionapproved">
+                                <br />
 
-                                </send-back-to-recheck-button>
-                            </div>
-                            <div v-if="failedquestions.length">
-                                <div class="grid-well" v-for="item in failedquestions" v-cloak>
-                                    <issues :isuserloggedin="isuserloggedin"
-                                            :isuserqaadmin="isuserqaadmin"
-                                            :user="user"
-                                            :question="item"
-                                            :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                            :adjustmentrootcauses="adjustmentrootcauses"
-                                            v-on:onresetclick="resetquestion">
-                                    </issues>
+                                <div v-if="searchquestionlist.length">
+
+                                    <div class="grid-well" v-for="item in searchquestionlist" v-cloak>
+                                        <search-questions :isuserloggedin="isuserloggedin"
+                                                          :user="user"
+                                                          :question="item"
+                                                          v-on:onskippedquestionselect="onskippedquestionselect">
+                                        </search-questions>
+                                    </div>
+
+
                                 </div>
+
+                                <div v-else class="grid-well" v-cloak>
+                                    <div class="question-title-wrap">
+                                        <h4 class="question-title">No Search Questions</h4>
+                                    </div>
+                                </div>
+
                             </div>
 
-                            <div v-else class="grid-well" v-cloak>
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">No Issues Found</h4>
-                                </div>
-                            </div>
+
                         </div>
 
-                        @*<issues v-if="isIssuesSection"
-                    :isuserloggedin="isuserloggedin"
-                    :user="user"
-                    :questions="questions"
-                    >
-            </issues>*@
-
-                        @* Skipped Questions Section *@
-                        <div v-else-if="isSkippedSection">
-                            <div v-if="unansweredquestions.length">
-                                <div class="grid-well" v-for="item in unansweredquestions" v-cloak>
-                                    <skipped-questions :isuserloggedin="isuserloggedin"
-                                                       :user="user"
-                                                       :question="item"
-                                                       v-on:onskippedquestionselect="onskippedquestionselect">
-                                    </skipped-questions>
-                                </div>
-                            </div>
-
-                            <div v-else class="grid-well" v-cloak>
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">No Skipped Questions</h4>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        @*<skipped-questions v-else></skipped-questions>*@
-
-                        <div v-else-if="isResolvedSection">
-                            <div v-if="resolvedquestions.length">
-                                <div class="grid-well" v-for="item in resolvedquestions" v-cloak>
-                                    <resolved-questions :question="item"
-                                                        :qualitymodulename="qualitymoduleinfo.qualitymodulename">
-                                    </resolved-questions>
-                                </div>
-                            </div>
-
-                            <div v-else class="grid-well" v-cloak>
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">No Resolved Questions</h4>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div v-else-if="isCheckAtFinalSection">
-                            <div v-if="checkatfinal.length">
-                                <print-issues-display :isuserloggedin="isuserloggedin"
-                                                      :isuserqaadmin="isuserqaadmin"
-                                                      :user="user">
-                                </print-issues-display>
-                                <div class="grid-well" v-for="item in checkatfinal" v-cloak>
-                                    <app-checkat :isuserloggedin="isuserloggedin"
-                                                 :isuserqaadmin="isuserqaadmin"
-                                                 :isvaliduserloggedin="isvaliduserloggedin"
-                                                 :user="user"
-                                                 :question="item"
-                                                 :qualitymodulename="qualitymoduleinfo.qualitymodulename"
-                                                 :adjustmentrootcauses="adjustmentrootcauses"
-                                                 v-on:onresetclick="resetquestion"></app-checkat>
-                                </div>
-                            </div>
-
-                            <div v-else class="grid-well" v-cloak>
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">No `Check At Final` Questions</h4>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        @*Search Questions Section*@
-                        <div v-else-if="isSearchSection">
-
-                            @*<div class="row" style="display:flex;position:sticky;top:0px">
-                    <textarea type="text" id="search-question-textbox"
-                              readonly
-                              placeholder="Search Question"
-                              class="form-control ui-keyboard-input ui-widget-content ui-corner-all ui-keyboard-autoaccepted searchQuestionTextBox"
-                              role="textbox" tabindex="-1" aria-haspopup="true"
-                              v-on:focus="onFocusSearchQuestionKeyword"></textarea>
-                    <button id="btnResetSearch" class="btnKeyboardCancel pull-right" title="Reset Search"><i class="fa fa-refresh "></i></button>
-                </div>*@
-
-
-                            <br />
-
-                            <div v-if="searchquestionlist.length">
-
-                                <div class="grid-well" v-for="item in searchquestionlist" v-cloak>
-                                    <search-questions :isuserloggedin="isuserloggedin"
-                                                      :user="user"
-                                                      :question="item"
-                                                      v-on:onskippedquestionselect="onskippedquestionselect">
-                                    </search-questions>
-                                </div>
-
-
-                            </div>
-
-                            <div v-else class="grid-well" v-cloak>
-                                <div class="question-title-wrap">
-                                    <h4 class="question-title">No Search Questions</h4>
-                                </div>
-                            </div>
-
-                        </div>
 
 
                     </div>
-
-
-
                 </div>
-            </div>
         </div>
     </div>
 </div>
