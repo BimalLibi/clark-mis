@@ -651,10 +651,21 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
         [HttpPost]
         //[CustomAuthorize(Module = "QualityModuleReport")]
-        public JsonResult GetQualityModelReport7(DateTime? fromDate, DateTime? toDate, string questionIds)
+        public JsonResult GetQualityModelReport7(DateTime? fromDate, DateTime? toDate, string questionIds, bool isActive)
         {
             //var draw = Convert.ToInt32(Request["draw"]);
-            var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false);
+            var hadIssue = "";
+            List<QualityModuleReport7DTO> data = new List<QualityModuleReport7DTO>();
+            if (isActive)
+            {
+                data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false);
+            }
+            else
+            {
+                hadIssue = "1";
+                data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false).Where(x=>x.HadIssue == hadIssue).ToList();
+            }
+            //var data = _qualityModuleReportService.GetQualityModuleReport7Data(fromDate, toDate, questionIds, false);
 
             return Json(new
             {

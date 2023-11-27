@@ -16,5 +16,6 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Comment { get; set; }
         public string ProjectCloseDate { get; set; }
         public Guid ProjectSheetId { get; set; }
+        public string HadIssue { get; set; }
     }
 }
