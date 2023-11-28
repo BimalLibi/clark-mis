@@ -55,6 +55,14 @@
             font-size: 16px;
             font-weight: normal;
         }
+        .p-fixed {
+            position: fixed;
+            top: 20px;
+            width: 42.3vw;
+            right: 0;
+            height:95vh;
+            overflow:auto;
+        }
     </style>
 }
 
@@ -159,7 +167,7 @@
             </div>
         </div>
     </div>
-    <div id="editNewPanel" class="col-md-6 col-sm-12">
+    <div id="editNewPanel" class="col-md-6 col-sm-12" >
         @{Html.RenderPartial("subForm", Model); }
     </div>
 </div>
@@ -185,5 +193,19 @@
 
 @section scripts{
     <script src="~/Scripts/App/TruckFamilyQuestionManagement/Create.js"></script>
+    <script>
+        
+        var distance = jQuery('#editNewPanel').offset().top;
+        jQuery(window).scroll(function () {
+
+            if (jQuery(this).scrollTop() >= distance) {
+                jQuery('#editNewPanel').addClass('p-fixed')
+            }
+            else {
+                jQuery('#editNewPanel').removeClass('p-fixed')
+            }
+        })
+    </script>
+  
 }
 
