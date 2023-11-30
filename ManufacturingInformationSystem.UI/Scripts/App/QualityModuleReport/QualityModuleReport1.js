@@ -90,6 +90,7 @@ window.app.QualityModuleReport1 = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
+                debugger;
                 $("#report-header-table").html(response.config.HTMLTable);
 
                 refreshGrid(response.config.DataTableColumns);
@@ -110,6 +111,7 @@ window.app.QualityModuleReport1 = (function ($) {
             $('.dataTables_info').parent().removeClass('col-md-5').addClass('col-md-6 col-xs-12 col-sm-5');
         },
         refreshGrid = function (dataTableColumn) {
+            
             var dataSrcList = [];
 
             var fromDate = $('#fromDate').val();
@@ -150,6 +152,7 @@ window.app.QualityModuleReport1 = (function ($) {
                     "dataSrc": function (response) {
                         let resultList = JSON.parse(response.aaData);
                         dataSrcList = JSON.parse(response.aaData);
+                        //var dd = dataTableColumn[0].sClass('rep');
                         return resultList;
                     },
                     "data": function (aoData) {
@@ -177,6 +180,13 @@ window.app.QualityModuleReport1 = (function ($) {
                     "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
                 },
                 "createdRow": function (row, data, index) {
+                    
+                    if (data.Assembly == 0 && data.AssemblyError == 0 && data.Bu == 0 && data.EngProdSupOrQamRemovedAsCheckCriteria == 0
+                        && data.BomConfigError == 0 && data.EngineeringError == 0 && data.Fluid == 0 && data.Function == 0 && data.Leaks == 0 && 
+                        data.MaterialsOrAssembly == 0 && data.Paint == 0 && data.PickListError == 0 && data.ProcessSheetError == 0 && data.Quality == 0 && data.SelfInspection == 0 && 
+                        data.Sq == 0 && data.SupplierQualityRejectPart == 0 && data.Torque == 0 && data.TorqueMarks) {
+                        $('td', row).css("color","blue");
+                    }
                     var pageInfo = table.page.info();
                     $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
                 }
