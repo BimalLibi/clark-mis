@@ -205,8 +205,11 @@
                 <div class="listing-wrapper">
                     <div>
                         <div>
-                            <h2 class="list-title">First Functional Inspection</h2>
+                            <h2 class="list-title">First Functional Inspection <first-inspection v-bind:inspection="firstfunctionalInspection"></first-inspection></h2>
+                         
+
                         </div>
+                      
                     </div>
                     <div class="list-header list-sub-header">
                         <span class="seq-head">SEQ#</span><span class="project-head">PROJECT NUMBER</span>
@@ -235,6 +238,7 @@
                     <div class="list-container">
                         <ul class="lists flip-animate">
                             <li v-for="item in firstfunctionalInspection" v-bind:data-id="item.ProjectSheetId" class="card sub-card">
+                               
                                 <project-item v-bind:projectitem="item"></project-item>
                             </li>
                         </ul>
@@ -244,7 +248,7 @@
                 <div class="listing-wrapper">
                     <div>
                         <div>
-                            <h2 class="list-title">Re-Check Inspection</h2>
+                            <h2 class="list-title">Re-Check Inspection <re-check v-bind:inspection="recheckInspection"></re-check></h2>
                         </div>
                     </div>
                     <div class="list-header list-sub-header">
@@ -283,7 +287,7 @@
                 <div class="listing-wrapper">
                     <div>
                         <div>
-                            <h2 class="list-title">Final Inspection</h2>
+                            <h2 class="list-title">Final Inspection <last-inspection v-bind:inspection="finalInspection"></last-inspection></h2>
                         </div>
                     </div>
                     <div class="list-header list-sub-header">
@@ -431,6 +435,7 @@
             machineName = resp.ip;
         });
     </script>
+ 
 
     <script src="~/Scripts/js/plugins/keyboard/jquery.keyboard.js"></script>
     <script src="~/Scripts/js/plugins/keyboard/jquery.mousewheel.js"></script>

@@ -1,5 +1,7 @@
 ﻿"use strict";
 
+//const forEach = require("core-js/fn/array/for-each");
+
 (function () {
     var touchScrollStep = 1;
     var PAGE_TRANSITION_DURATION = 2000;
@@ -121,8 +123,10 @@
         return $.when(
             GetOfflineCompletedStations()
         ).then(function (setOfflineCompletedStationsResp) {
+          
             console.log(setOfflineCompletedStationsResp, "OfflineCompletedStations")
             if (setOfflineCompletedStationsResp.success) {
+        
                 qualitybuvisible.mergeUniqueByProperty(setOfflineCompletedStationsResp.data, 'ProjectNumber');
             }
 
@@ -195,6 +199,55 @@
 
         }
     });
+    Vue.component('first-inspection', {
+        props: ['inspection'],
+        template: '<span class="firstFunctionInspection" style="color:red">({{GetTotalInspection(inspection)}})</span>',
+        methods: {
+            GetTotalInspection: function (inspection) {
+                let count = 0;
+                for (var i = 0; i < inspection.length; i++) {
+                    if (inspection[i].ProjectNumber != "") {
+                        count ++;
+                    }
+                    
+                }
+                return count;
+            }
+        }
+    });
+    Vue.component('re-check', {
+        props: ['inspection'],
+        template: '<span class="recheckInspection" style="color:red">({{GetTotalRecheck(inspection)}})</span>',
+        methods: {
+            GetTotalRecheck: function (inspection) {
+                let count = 0;
+                for (var i = 0; i < inspection.length; i++) {
+                    if (inspection[i].ProjectNumber != "") {
+                        count++;
+                    }
+
+                }
+                return count;
+            }
+        }
+    });
+    Vue.component('last-inspection', {
+        props: ['inspection'],
+        template: '<span class= "finalInspection" style="color:red" > ({{ GetTotalFinalInspection(inspection) }})</span >',
+        methods: {
+            GetTotalFinalInspection: function (inspection) {
+                let count = 0;
+                for (var i = 0; i < inspection.length; i++) {
+                    if (inspection[i].ProjectNumber != "") {
+                        count++;
+                    }
+
+                }
+                return count;
+            }
+        }
+
+    })
 
     setInterval(function () {
         var now = new Date();
@@ -229,6 +282,7 @@
             },
             computed: {
                 firstfunctionalInspection: function () {
+                 
                     var arr = this.goals.filter(function (el) {
 
                         for (var index = 0; index < el.Stations.length; index++) {
@@ -249,13 +303,16 @@
 
 
                     arr = AddDummyDataToArr(arr.sortBy('LastScannedDate', 0, parseInt));
+                    console.log("FirstFunctionalInspection", arr);
                     return arr;
 
                 },
                 recheckInspection: function () {
                     var arr = this.goals.filter(function (el) {
+                     
 
                         for (var index = 0; index < el.Stations.length; index++) {
+                           
                             //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
                             //        && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")
                             //        && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")
@@ -308,8 +365,9 @@
             methods: {
                 organize: organize
             }
+           
         });
-
+        console.log("app", app);
         return app;
     }
 
