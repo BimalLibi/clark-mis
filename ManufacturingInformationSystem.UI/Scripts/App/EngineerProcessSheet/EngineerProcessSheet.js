@@ -67,6 +67,7 @@ window.app.engineerProjectSheet = (function ($) {
         $(document).on('click', '#addComment', fnAddComment);
         $(document).on('click', '#btnLogin', fnLogin);
         $(document).on('click', '#btnLogOut', fnLogOut);
+        $(document).on('click', '.division2 .print', fnPrint);
         $(document).on('click', '#detail-planned-goals .btn-details', fnLoadData);
 
         $(document).on('click', '#add-comment-form #btnSaveComment', fnSaveComment);
@@ -321,7 +322,41 @@ window.app.engineerProjectSheet = (function ($) {
                 $(".interactive-ui-login").removeClass("hidden");
             }
         });
+       
     };
+    var fnPrint = function (e) {
+        e.preventDefault();
+        var projectSheetNumber = $("#projectSheetId").val();
+        return $.get("/QualityModuleWorkflow/GetVariantOptionPdf", { projectSheetId: projectSheetNumber }, function (base64response) {
+
+            if (base64response == null || base64response.length == 0) {
+                var message = 'Request Not Valid';
+                swalAlert(message);
+
+            }
+            else {
+                debugger;
+                const blob = base64ToBlob(base64response, 'application/pdf');
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
+            }
+        }).fail(function (error) {
+            var message = 'Error on Requesting Issues Print';
+            //swalAlert(message);
+
+        });
+            
+        // alert("print selected");
+    };
+    var base64ToBlob = function (base64, type = "application/octet-stream") {
+        const binStr = atob(base64);
+        const len = binStr.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+            arr[i] = binStr.charCodeAt(i);
+        }
+        return new Blob([arr], { type: type });
+    }
 
     var fnChangeStation = function (e) {
         e.preventDefault();
@@ -337,6 +372,7 @@ window.app.engineerProjectSheet = (function ($) {
 
     var fnGetData = function (url, projectSheetId, page, folderPath) {
         return $.get(url, { projectSheetId: projectSheetId, folderPath: folderPath }, function (response) {
+            debugger;
             currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);

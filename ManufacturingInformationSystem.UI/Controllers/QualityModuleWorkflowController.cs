@@ -31,6 +31,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
         private readonly IStationService _stationService;
         private readonly IProjectSheetQualityModuleDetailRepository _projectSheetQualityModuleDetailRepository;
         private readonly IProjectSheetQualityModuleRepository _projectSheetQualityModuleRepository;
+        private readonly IEngineerProjectSheetDetailService _engineerProjectSheetDetailService;
 
 
 
@@ -39,6 +40,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 IQualityModuleService qualityModuleService,
                 IProjectSheetService projectSheetService,
                 IAuthenticationHelper authenticationHelper,
+                IEngineerProjectSheetDetailService engineerProjectSheetDetailService,
                 IFileService fileService, ITruckFamilyQuestionManagementFileRepository truckFamilyQuestionManagementFileRepository, IStationService stationService, IProjectSheetQualityModuleDetailRepository projectSheetQualityModuleDetailRepository, IProjectSheetQualityModuleRepository projectSheetQualityModuleRepository)
         {
             this._qualityModuleWorkflowService = qualityModuleWorkflowService;
@@ -46,6 +48,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._projectSheetService = projectSheetService;
             this._authenticationHelper = authenticationHelper;
             this._fileService = fileService;
+            _engineerProjectSheetDetailService = engineerProjectSheetDetailService;
             _truckFamilyQuestionManagementFileRepository = truckFamilyQuestionManagementFileRepository;
             _stationService = stationService;
             _projectSheetQualityModuleDetailRepository = projectSheetQualityModuleDetailRepository;
@@ -1399,6 +1402,47 @@ namespace ManufacturingInformationSystem.UI.Controllers
             };
 
             byte[] applicationPDFData = pdfResult.BuildPdf(ControllerContext);
+            string base64EncodedPDF = System.Convert.ToBase64String(applicationPDFData);
+
+
+            return base64EncodedPDF;
+        }
+        public ActionResult GetVariantOptionPdfForPrint(string projectSheetId)
+        {
+            var result = _engineerProjectSheetDetailService.GetRelevantVariantOptionByProjectSheet(projectSheetId);
+            VariantOptionPdfDTO model = new VariantOptionPdfDTO();
+            model.DateTime = DateTime.Now.ToString();
+            model.variantOptionDTO = result;
+            model.ProjectNumber = projectSheetId;
+            return View(model);
+        }
+        [HttpGet]
+        public string GetVariantOptionPdf(string projectSheetId)
+        {
+            if (string.IsNullOrEmpty(projectSheetId))
+            {
+                return null;
+            }
+
+            var result = _engineerProjectSheetDetailService.GetRelevantVariantOptionByProjectSheet(projectSheetId);
+            if (result == null)
+            {
+                return null;
+            }
+            //string projectNum = "hh";
+
+            var Result = new Rotativa.ActionAsPdf("GetVariantOptionPdfForPrint", new { projectSheetId })
+            {
+                CustomSwitches =
+                    "--footer-left \" Page: [page] of [toPage]" +
+                    " | Printed Date: " + DateTime.Now.ToString() +
+                    " | Project Number: " + projectSheetId + "\" " +
+                  " --footer-line --footer-font-size \"8\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
+
+
+            };
+
+            byte[] applicationPDFData = Result.BuildPdf(ControllerContext);
             string base64EncodedPDF = System.Convert.ToBase64String(applicationPDFData);
 
 

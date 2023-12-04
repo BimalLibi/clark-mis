@@ -34,4 +34,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public int Quantity { get; set; }
         public string Unit { get; set; }
     }
+    public class VariantOptionPdfDTO
+    {
+        public string ProjectNumber { get; set; }
+        public List<VariantOptionDTO> variantOptionDTO { get; set; }
+        public string DateTime { get; set; }
+    }
 }

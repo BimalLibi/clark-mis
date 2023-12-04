@@ -1,0 +1,169 @@
+﻿@*@model  ManufacturingInformationSystem.Entities.DTOModel.VariantOptionDTO
+
+    @{
+        Layout = null;
+    }
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Variant Option</title>
+        <link rel="shortcut icon" href="~/content/img/favicon.ico">
+        <style>
+            body {
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+                font-family: Arial, Helvetica, sans-serif !important;
+            }
+
+            table,
+            td {
+                border: 2px solid black;
+                padding: 10px 8px;
+            }
+
+                table.borderless_table,
+                .borderless_table th,
+                .borderless_table td {
+                    border: 0;
+                    padding: 0;
+                }
+
+                table.borderless_table {
+                    border-collapse: separate;
+                    border-spacing: 20px;
+                    margin-top: -10px;
+                }
+
+            table {
+                width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+            }
+
+            .inner-table td {
+                padding: 10px 8px;
+            }
+
+            p#mainTitle {
+                font-size: 40px;
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 0px;
+                margin-top: 10px;
+            }
+
+            p#checkAtFinal {
+                font-size: 25px;
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 0px;
+                margin-top: 10px;
+            }
+
+            p#issueRemaining {
+                font-size: 25px;
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 0px;
+                margin-top: 10px;
+            }
+
+            p#subTitle {
+                text-align: center;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+        </style>
+    </head>
+    <body style="width: 75vw;margin: 30px auto;">
+        <table>
+            <tbody style="border: 1px solid black;">
+                <tr style="text-align: center;">
+                    <td colspan="4"><i><b>Variant Option Details.</b></i></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;font-size:5px;">Seq#</td>
+                    <td style="text-align: center;font-size: 5px;">Prod. Feature</td>
+                    <td style="text-align: center;font-size: 5px;">Description</td>
+                    <td style="text-align: center;font-size: 5px;">Option</td>
+                    <td style="text-align: center;font-size: 5px;">Option Description</td>
+                </tr>
+                <tr style="height:50px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+
+    </body>
+    </html>*@
+
+
+@model ManufacturingInformationSystem.Entities.DTOModel.VariantOptionPdfDTO
+@{
+    Layout = "";
+}
+
+@*<input type="button" id="refreshVariantOption" value="Refresh" style="display:none;" />*@
+<div class="wrapper1">
+  
+    <div class="division2">
+        <div>
+            <h2>Project Number :@Model.ProjectNumber</h2>
+            <div class="tbl-header-wrapper">
+                <div class="tbl-header">
+                    <table cellpadding="0" cellspacing="10" border="1" class="table table-bordered table-striped dataTable no-footer gradient option1" role="grid" aria-describedby="datatable_info">
+                        <thead>
+                            <tr>
+                                <th class="variant-option-seq-no">Seq#</th>
+                                <th class="variant-option-product-feature">Prod. Feature</th>
+                                <th class="variant-option-description">Description</th>
+                                <th class="variant-option-option">Option</th>
+                                <th class="variant-option-option-description">Option Description</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <!--  </div> -->
+                <div class="table2 tbl-content">
+                    <table cellpadding="0" cellspacing="10" border="1" id="table-list" class="table table-bordered table-striped dataTable no-footer gradient" role="grid" aria-describedby="datatable_info">
+                        <tbody id="scrollbar">
+                            @if (Model.variantOptionDTO.Count > 0)
+                            {
+                                foreach (var item in Model.variantOptionDTO)
+                                {
+                                    <tr class="articles">
+                                        <td class="variant-option-seq-no ">@item.SequenceNumber</td>
+                                        <td class="variant-option-product-feature">@item.ProductFeature</td>
+                                        <td class="variant-option-description">@item.Description</td>
+                                        <td class="variant-option-option">@item.Option</td>
+                                        <td class="variant-option-option-description">@item.OptionDescription</td>
+                                    </tr>
+                                    <tr class="transparent-part"></tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="no-records">No records found.</td>
+                                </tr>
+                                <tr class="transparent-part"></tr>
+                            }
+                        </tbody>
+                    </table>
+                    @*<input type="hidden" id="ModelCount" value="@Model.Count" />*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

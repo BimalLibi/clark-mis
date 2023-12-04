@@ -2485,6 +2485,7 @@
     <Content Include="Views\TruckFamilyQuestionManagement\GetQuestionFileView.cshtml" />
     <Content Include="Views\QualityModuleReport\QualityModuleReport7.cshtml" />
     <Content Include="Views\QualityBuVisibility\Index.cshtml" />
+    <Content Include="Views\QualityModuleWorkflow\GetVariantOptionPdfForPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
