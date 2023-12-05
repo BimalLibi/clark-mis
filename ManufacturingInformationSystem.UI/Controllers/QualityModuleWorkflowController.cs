@@ -1435,8 +1435,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 CustomSwitches =
                     "--footer-left \" Page: [page] of [toPage]" +
-                    " | Printed Date: " + DateTime.Now.ToString() +
-                    " | Project Number: " + projectSheetId + "\" " +
+                    " | Printed Date: " + DateTime.Now.ToString() + "\" " +
                   " --footer-line --footer-font-size \"8\" --footer-spacing 1 --footer-font-name \"Segoe UI\""
 
 
