@@ -1256,6 +1256,14 @@ namespace Service.Pattern.Service
                     _iMessageNotification.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
                 }
             }
+            else if(processingStage == "Completion Station")
+            {
+                string[] pNum = projectSheet.ProjectNumber.Split('-');
+                if (pNum.Length == 2)
+                {
+                    _iMessageNotification.BroadcastRemoveCTWTScheduleEvent(pNum[1].Trim());
+                }
+            }
             else if (processingStage == "Closed Station")
             {
                 // Broadcast remove from Materials Status

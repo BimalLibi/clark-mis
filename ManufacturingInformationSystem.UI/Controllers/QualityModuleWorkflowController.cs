@@ -778,7 +778,26 @@ namespace ManufacturingInformationSystem.UI.Controllers
         public JsonResult ApproveProjectSheetQualityProcess(ApproveProjectSheetQualityProcessRequest approveProjectSheetQualityProcessRequest)
         {
             try
-            {               
+            {
+                var projectSheetQuality = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == approveProjectSheetQualityProcessRequest.ProjectSheetId).ToList();
+                if(projectSheetQuality.Count > 1)
+                {
+                    var projectSheetQau = projectSheetQuality.FirstOrDefault();
+                    var qualityModuleResult = _qualityModuleService.GetById(projectSheetQau.QualityModuleId);
+                    if (qualityModuleResult.Name == "Quality Module1" && projectSheetQau.FinalApprovalDoneBy == null)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
+                            message = "QA offline is not approved yet so unable to procced for Final Approve",
+                          
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                }
+
+               
+                
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                 if (!validationResult.IsValid)
@@ -838,7 +857,69 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
+        [UserIdAuthorize(Module ="")]
+        [HttpPost]
+        public JsonResult CompleteProjectSheetQualityProcess(ApproveProjectSheetQualityProcessRequest completeProjectSheetQualityProccessRequest)
+        {
+            try
+            {
+                var projectSheet = this._projectSheetService.GetById(completeProjectSheetQualityProccessRequest.ProjectSheetId);
+                var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
+                var currentStation = projectSheet.CurrentStation.Caption;
+                if(currentStation.Split('-')[1] != "PaintStation" || projectSheetQualityModule.FinalApprovalDoneBy == null)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Current Station is not B/U,so Unable to procced for Completion",
+                        data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                    }, JsonRequestBehavior.AllowGet);
+                }
+                //var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
+                //if (!validationResult.IsValid)
+                //{
+                //    return Json(new
+                //    {
+                //        success = false,
+                //        message = validationResult.ValidationMessage,
+                //        data = this._qualityModuleWorkflowService.GetQuestion(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId)
+                //    }, JsonRequestBehavior.AllowGet);
+                //}
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId);
+              
 
+                var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
+                if (qualityModule.Name == "Quality Module2")
+                {
+                    var canTrigger = true;//this._qualityModuleWorkflowService.CanTriggerScanCondition2ForFinalApproval(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
+
+                    if (canTrigger)
+                    {
+                        _qualityModuleWorkflowService.ScanTrigger(completeProjectSheetQualityProccessRequest.ProjectSheetId, completeProjectSheetQualityProccessRequest.UserId);
+                    }
+                    var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
+                    this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
+
+                }
+                return Json(new
+                {
+                    success = true,
+                    message = "Quality process approved successfully.",
+                    data = projectSheetQualityModuleDTO
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.ToString(), ex);
+                return Json(new
+                {
+                    success = false,
+                    //message = "The process cannot be continued because of error."
+                    //message = "Internal server error!!! " + System.Environment.NewLine + ex.Message
+                    message = ex.Message
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
         [UserIdAuthorize(Module = "")]
         [HttpPost]
         public JsonResult RecordAnswer(RecordAnswerRequest recordAnswerRequest)

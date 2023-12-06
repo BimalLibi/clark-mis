@@ -1406,7 +1406,20 @@ namespace Service.Pattern.Service
 
             return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
         }
+        public ProjectSheetQualityModuleDTO FinalApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
+            //projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID; // need to modify after changing data type
+            //projectSheetQualityModule.FinalApprovalDoneDateTime = DateTime.Now;
+            //projectSheetQualityModule.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            //projectSheetQualityModule.ModifiedDate = DateTime.Now;
 
+            //this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
+            //this._unitOfWork.Commit();
+
+
+            return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
+        }
 
         public void ScanTrigger(Guid projectSheetId, Guid userId)
         {
@@ -1435,6 +1448,11 @@ namespace Service.Pattern.Service
                 var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
                 _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
+            if(processingStage == ProcessingStageConstants.PAINT_STATION)
+            {
+                var completeStationId = GetCompleteStationId(projectSheetId);
+                _stationService.TriggerScan(completeStationId, projectSheetId, userId);
             }
 
         }
@@ -1540,7 +1558,35 @@ namespace Service.Pattern.Service
             return paintStation.Id;
 
         }
+        public Guid GetCompleteStationId(Guid ProjectSheetId)
+        {
+            var projectSheet = _projectSheetService.GetById(ProjectSheetId);
+            var barCode = projectSheet.BarcodeNumber; //HV-208858
 
+            var truckModel = _truckModelService.GetById(projectSheet.TruckModelId);
+            var truckModelCategory = _truckMCService.GetAllCategory();
+            var assemblyLine = truckModelCategory.Where(x => x.Id == truckModel.TruckModelCategoryId);
+
+            var assemblyCode = barCode.Substring(0, barCode.IndexOf("-")); //HV
+
+            var station = _stationService.GetAllStation();
+
+            var completeStation = new Station();
+            if (assemblyCode == "HV")
+            {
+                completeStation = station.Where(x => x.Name == "HV-Completion").FirstOrDefault();
+            }
+            else if (assemblyCode == "LV")
+            {
+                completeStation = station.Where(x => x.Name == "LV-Completion").FirstOrDefault();
+            }
+            else
+            {
+                completeStation = station.Where(x => x.Name == "CL3-Completion").FirstOrDefault();
+            }
+
+            return completeStation.Id;
+        }
         public Guid GetAdjustmentStationId(Guid ProjectSheetId)
         {
             var projectSheet = _projectSheetService.GetById(ProjectSheetId);
@@ -1571,6 +1617,7 @@ namespace Service.Pattern.Service
             return adjustmentStation.Id;
 
         }
+      
 
         private Guid GetQaStationId(Guid ProjectSheetId)
         {

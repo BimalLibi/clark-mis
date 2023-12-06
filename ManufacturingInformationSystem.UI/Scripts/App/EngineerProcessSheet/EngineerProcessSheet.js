@@ -335,7 +335,6 @@ window.app.engineerProjectSheet = (function ($) {
 
             }
             else {
-                debugger;
                 const blob = base64ToBlob(base64response, 'application/pdf');
                 const url = URL.createObjectURL(blob);
                 window.open(url, "_blank", 'scrollbars=1,height=600,width:800');
@@ -372,7 +371,6 @@ window.app.engineerProjectSheet = (function ($) {
 
     var fnGetData = function (url, projectSheetId, page, folderPath) {
         return $.get(url, { projectSheetId: projectSheetId, folderPath: folderPath }, function (response) {
-            debugger;
             currentPage = 1;
             $(document).find('div .table-detail').html('');
             $(document).find('div .table-detail').html(response);

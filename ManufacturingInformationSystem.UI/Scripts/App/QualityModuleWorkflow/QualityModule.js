@@ -545,6 +545,11 @@
                                 v-on:click.prevent="unapprove">
                             Undo Approve
                         </button>
+                         <button type="submit" class="btn btn-blue"
+                                v-if="iscompletebuttonvisible"
+                                v-on:click.prevent="complete">
+                            Complete
+                        </button>
 <!--
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
@@ -621,6 +626,16 @@
                 },
                 isapprovebuttonvisible: function () {
                     return this.index >= this.maxindex && !this.isqualityinspectionapproved;
+                },
+                iscompletebuttonvisible: function () {
+                    if (this.qualitymodulename == 'QA Final') {
+                        return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                    }
+                },
+                iscompletebuttondisable: function () {
+                    if (this.qualitymodulename == 'QA Final' && !this.isqualityinspectionapproved) {
+                        return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                    }
                 },
                 areinputsandbuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuservalidqualityinspector || this.isanswered;
@@ -819,6 +834,18 @@
                     //this.$emit('onunapprove', entity);
 
                     this.$emit('onunapprove');
+                },
+                complete: function (event) {
+                    var projectSheetId = vm.projectinfo.projectsheetid;
+                  
+                    var entity = {
+                        ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId,
+                        //StationId: recheckStationId,
+                        ProjectSheetId: projectSheetId,
+                        UserId: vm.user.userId
+
+                    };
+                    this.$emit('oncomplete',entity);
                 },
                 resetquestion: function (event) {
                     this.$emit('onresetclick', this.question.Id);
@@ -4204,6 +4231,29 @@
                         })
                         .fail(function (err) {
                             var message = 'Error Unapproving Question';
+                            swalAlert(message);
+                        });
+                },
+                oncomplete: function (entity) {
+                    //var userId = vm.user.userId;
+                    //var ProjectSheetId = vm.projectInfo.projectSheetId;
+                    //var entity = {
+                    //    ProjectSheetQualityModuleId: this.qualitymoduleinfo.projectsheetqualitymoduleid,
+                    //    ProjectSheetId: ProjectSheetId,
+                    //    UserId: userId
+                    //};
+                    var url = '/QualityModuleWorkflow/CompleteProjectSheetQualityProcess';
+                    postRequest(url, JSON.stringify(entity))
+                        .then(function (res) {
+                            if (res.success) {
+                                showToast(res.message, 'success');
+                               // fnUpdateVueProps(res);
+                            }
+                            else {
+                                swalAlert(res.message);
+                            }
+                        }).fail(function (err) {
+                            var message = 'Error while performing complete';
                             swalAlert(message);
                         });
                 },
