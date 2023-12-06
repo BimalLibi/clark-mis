@@ -90,7 +90,6 @@ window.app.QualityModuleReport1 = (function ($) {
                 contentType: "application/json; charset=utf-8",
                 dataType: "json"
             }).done(function (response) {
-                debugger;
                 $("#report-header-table").html(response.config.HTMLTable);
 
                 refreshGrid(response.config.DataTableColumns);
@@ -184,7 +183,7 @@ window.app.QualityModuleReport1 = (function ($) {
                         && data.BomConfigError == 0 && data.EngineeringError == 0 && data.Fluid == 0 && data.Function == 0 && data.Leaks == 0 && 
                         data.MaterialsOrAssembly == 0 && data.Paint == 0 && data.PickListError == 0 && data.ProcessSheetError == 0 && data.Quality == 0 && data.SelfInspection == 0 && 
                         data.Sq == 0 && data.SupplierQualityRejectPart == 0 && data.Torque == 0 && data.TorqueMarks ==0) {
-                        $('td', row).css("color","blue");
+                        $('td', row).css("background-color","lightgreen");
                     }
                     var pageInfo = table.page.info();
                     $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
