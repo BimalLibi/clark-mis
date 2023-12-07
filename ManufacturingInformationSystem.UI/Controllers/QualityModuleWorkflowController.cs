@@ -779,25 +779,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             try
             {
-                var projectSheetQuality = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.ProjectSheetId == approveProjectSheetQualityProcessRequest.ProjectSheetId).ToList();
-                if(projectSheetQuality.Count > 1)
+                var projectSheetQuality = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.Id == approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId).FirstOrDefault();
+                var qualityModuleResult = _qualityModuleService.GetById(projectSheetQuality.QualityModuleId);
+                if(qualityModuleResult.Name != "Quality Module1")
                 {
-                    var projectSheetQau = projectSheetQuality.FirstOrDefault();
-                    var qualityModuleResult = _qualityModuleService.GetById(projectSheetQau.QualityModuleId);
-                    if (qualityModuleResult.Name == "Quality Module1" && projectSheetQau.FinalApprovalDoneBy == null)
+                    var qualityModuleId = _qualityModuleService.GetByName("Quality Module1").Id;
+                    var QaOffline = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.QualityModuleId == qualityModuleId).FirstOrDefault();
+                    if (QaOffline != null)
                     {
-                        return Json(new
+                        if (QaOffline.FinalApprovalDoneBy == null)
                         {
-                            success = false,
-                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
-                            message = "QA offline is not approved yet so unable to procced for Final Approve",
-                          
-                        }, JsonRequestBehavior.AllowGet);
-                    }
-                }
+                            return Json(new
+                            {
+                                success = false,
+                                data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
+                                message = "QA offline is not approved yet so unable to procced for Final Approve",
 
-               
+                            }, JsonRequestBehavior.AllowGet);
+                        }
+                    }
                 
+                   
+                }
+              
                 var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId);
 
                 if (!validationResult.IsValid)
@@ -868,6 +872,15 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var currentStation = projectSheet.CurrentStation.Caption;
                 if(currentStation.Split('-')[1] != "PaintStation" || projectSheetQualityModule.FinalApprovalDoneBy == null)
                 {
+                    if(currentStation.Split('-')[1] == "Completion")
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Quality process already Completed.",
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
                     return Json(new
                     {
                         success = false,
