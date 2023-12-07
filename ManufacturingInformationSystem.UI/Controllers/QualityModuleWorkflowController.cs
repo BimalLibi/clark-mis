@@ -784,7 +784,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 if(qualityModuleResult.Name != "Quality Module1")
                 {
                     var qualityModuleId = _qualityModuleService.GetByName("Quality Module1").Id;
-                    var QaOffline = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.QualityModuleId == qualityModuleId).FirstOrDefault();
+                    var QaOffline = _projectSheetQualityModuleRepository.TableAsNoTracking.Where(x => x.QualityModuleId == qualityModuleId && x.ProjectSheetId == approveProjectSheetQualityProcessRequest.ProjectSheetId).FirstOrDefault();
                     if (QaOffline != null)
                     {
                         if (QaOffline.FinalApprovalDoneBy == null)
