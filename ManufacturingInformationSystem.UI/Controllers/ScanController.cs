@@ -130,7 +130,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     message = validationResult.Message
                 }, JsonRequestBehavior.AllowGet);
             }
-            var paintScanresult = this._stationService.CanProjectBeScannedForPaintStation(barCode, projectNumber);
+            var paintScanresult = this._stationService.CanProjectBeScannedForPaintStation(barCode.Trim(), projectNumber.Trim());
             if (!paintScanresult.Output)
             {
                 return Json(new

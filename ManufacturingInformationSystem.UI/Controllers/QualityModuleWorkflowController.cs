@@ -1,4 +1,5 @@
-﻿using ManufacturingInformationSystem.Entities.DTOModel;
+﻿using ManufacturingInformationSystem.Entities.Constants;
+using ManufacturingInformationSystem.Entities.DTOModel;
 using ManufacturingInformationSystem.Entities.Model;
 using ManufacturingInformationSystem.UI.CustomAttribute;
 using ManufacturingInformationSystem.UI.Models;
@@ -793,7 +794,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             {
                                 success = false,
                                 data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
-                                message = "QA offline is not approved yet so unable to procced for Final Approve",
+                                message = "QA offline is not approved yet, so unable to proceed for Final Approval",
 
                             }, JsonRequestBehavior.AllowGet);
                         }
@@ -804,7 +805,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         {
                             success = false,
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
-                            message = "QA offline is not approved yet so unable to procced for Final Approve",
+                            message = "QA offline is not approved yet, so unable to proceed for Final Approval",
 
                         }, JsonRequestBehavior.AllowGet);
                     }
@@ -879,22 +880,22 @@ namespace ManufacturingInformationSystem.UI.Controllers
             {
                 var projectSheet = this._projectSheetService.GetById(completeProjectSheetQualityProccessRequest.ProjectSheetId);
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
-                var currentStation = projectSheet.CurrentStation.Caption;
-                if(currentStation.Split('-')[1] != "PaintStation" || projectSheetQualityModule.FinalApprovalDoneBy == null)
+                var currentStation = projectSheet.CurrentStation.ProcessingStage.Name;
+                if(!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) || projectSheetQualityModule.FinalApprovalDoneBy == null)
                 {
-                    if(currentStation.Split('-')[1] == "Completion")
+                    if(currentStation.Equals(ProcessingStageConstants.COMPLETION_STATION))
                     {
                         return Json(new
                         {
                             success = false,
-                            message = "Quality process already Completed.",
+                            message = "Quality process is already Completed",
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
                     return Json(new
                     {
                         success = false,
-                        message = "Current Station is not B/U,so Unable to procced for Completion",
+                        message = "Current station is not B/U, so unable to proceed for completion.",
                         data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                     }, JsonRequestBehavior.AllowGet);
                 }

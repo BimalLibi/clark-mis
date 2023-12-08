@@ -240,26 +240,16 @@ namespace Service.Pattern.Service
         }
         public ValidationDTO CanProjectBeScannedForPaintStation(string barcode, string barcodeNumber)
         {
-
-            var currentProjectSheetStage = "";
-            var captionName = "";
-            var projectSheet = _projectSheetRepository.GetAllQueryable().Where(x => x.BarcodeNumber == barcodeNumber && x.PlannedSetDate.HasValue && x.PlannedOfflineDate.HasValue).OrderBy(b => b.CreatedDate).FirstOrDefault();
-            if (projectSheet == null)
+            var processingStageName = this._stationRepository.TableAsNoTracking
+          .Where(x =>
+              x.BarCode.Equals(barcode) && x.IsActive
+          ).FirstOrDefault().ProcessingStage.Name;
+            // 
+            if (processingStageName.Equals(ProcessingStageConstants.PAINT_STATION))
             {
-                return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
-            }
-            if (projectSheet.CurrentStationId != null)
-            {
-                currentProjectSheetStage = _stationRepository.GetAllQueryable().Where(x => x.Id == projectSheet.CurrentStationId).FirstOrDefault().Caption;
-                captionName = currentProjectSheetStage.Split('-')[1];
-                if ((captionName == "QAStation" && barcode.Split('-')[1]== "AdjStation")||
-                    (captionName == "AdjStation" && barcode.Split('-')[1] == "RecheckStation")||
-                    (captionName == "OfflineStation" && barcode.Split('-')[1] == "QAStation")||
-                    (captionName == "QAStation" && barcode.Split('-')[1] == "PaintStation") || 
-                    (captionName == "RecheckStation" && barcode.Split('-')[1] == "PaintStation") ||
-                    (captionName == "PaintStation" && barcode.Split('-')[1] == "Completion") || 
-                    (captionName == "Completion" && barcode.Split('-')[1] == "Closed") ||
-                    (captionName == "SetStation" && barcode.Split('-')[1] == "OfflineStation"))
+                var projectSheet = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+                var currentStation = this._stationRepository.TableAsNoTracking.Where(x => x.Id == projectSheet.CurrentStationId).FirstOrDefault().ProcessingStage.Name;
+                if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION))
                 {
                     return new ValidationDTO { Output = true, Message = "Scan Successful" };
                 }
@@ -267,20 +257,13 @@ namespace Service.Pattern.Service
                 {
                     return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
                 }
+
             }
             else
             {
-                if(captionName =="" && barcode.Split('-')[1] == "SetStation")
-                {
-                    return new ValidationDTO { Output = true, Message = "Scan Successful" };
-                }
-                else
-                {
-                    return new ValidationDTO { Output = false, Message = "Scan Unsuccessful" };
-                }
-              
+                return new ValidationDTO { Output = true, Message = "Scan Successful" };
             }
-           
+          
         }
 
 
