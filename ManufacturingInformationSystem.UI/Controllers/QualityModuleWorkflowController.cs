@@ -798,6 +798,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             }, JsonRequestBehavior.AllowGet);
                         }
                     }
+                    else
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(approveProjectSheetQualityProcessRequest.ProjectSheetQualityModuleId, approveProjectSheetQualityProcessRequest.UserId),
+                            message = "QA offline is not approved yet so unable to procced for Final Approve",
+
+                        }, JsonRequestBehavior.AllowGet);
+                    }
                 
                    
                 }
