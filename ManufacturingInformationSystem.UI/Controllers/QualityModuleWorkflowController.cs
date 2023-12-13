@@ -888,7 +888,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         return Json(new
                         {
                             success = false,
-                            message = "Quality process is already Completed",
+                            message = "Current Station is not B/U",
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
