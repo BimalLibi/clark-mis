@@ -923,6 +923,24 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
+                    if(currentStation.Equals(ProcessingStageConstants.OFFLINE_STATION) && projectSheet.IsFinalApprove == null)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                    //if(currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && projectSheet.IsFinalApprove != null)
+                    //{
+                    //    return Json(new
+                    //    {
+                    //        success = false,
+                    //        message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
+                    //        data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                    //    }, JsonRequestBehavior.AllowGet);
+                    //}
                    
                 }
                 //var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
