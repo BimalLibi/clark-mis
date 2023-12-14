@@ -292,6 +292,7 @@
                     
 
                         for (var index = 0; index < el.Stations.length; index++) {
+                         
                            
                             //if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] !== "Problem") && (el.Stations[index]["name"] !== "QA Station" && el.Stations[index]["status"] !== "Problem")
                             //    && (el.processStageName !== "Adjustment Station" && el.Stations[index]["status"] !== "Problem") && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")) {
@@ -301,32 +302,45 @@
                             if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] === "InProcess")) {
                                 return true;
                             }
+                            if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
+                            if ((el.Stations[index]["name"] === "Set Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
+                            if ((el.Stations[index]["name"] === "Set Station" && el.Stations[index]["status"] === "InProcess")) {
+                                return false;
+                            }
 
                             //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
                             //    return true;
                             //}
-                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Resolved")) {
-                                return false;
-                            }
-                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
-                                return false;
-                            }
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "NoAction")) {
+                            //    return true;
+                            //}
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "InProcess")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return false;
+                            //}
                             //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
                             //    debugger;
                             //    return false;
                             //}
-                            //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "Problem")) {
-                            //    return false;
-                            //}
-                            //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "Problem")) {
-                            //    return false;
-                            //}
-                            //if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "NoAction")) {
-                            //    return false;
-                            //}
-                            //if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "NoAction")) {
-                            //    return false;
-                            //}
+                            if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
+                          
+                            if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
+                            if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
                             //if ((el.Stations[index]["name"] === "Completion Station" && el.Stations[index]["status"] === "NoAction")) {
                             //    return true;
                             //}
@@ -345,6 +359,7 @@
                      
 
                         for (var index = 0; index < el.Stations.length; index++) {
+                            
                            
                             //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] !== "Problem")
                             //        && (el.Stations[index]["name"] === "Adjustment Station" && !el.ShowX && el.Stations[index]["status"] === "InProcess")

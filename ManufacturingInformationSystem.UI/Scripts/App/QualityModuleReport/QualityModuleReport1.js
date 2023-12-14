@@ -179,12 +179,22 @@ window.app.QualityModuleReport1 = (function ($) {
                     "sInfo": "Showing <b>_START_ to _END_</b> of _TOTAL_ entries"
                 },
                 "createdRow": function (row, data, index) {
-                    if (data.Assembly == 0 && data.AssemblyError == 0 && data.Bu == 0 && data.EngProdSupOrQamRemovedAsCheckCriteria == 0
-                        && data.BomConfigError == 0 && data.EngineeringError == 0 && data.Fluid == 0 && data.Function == 0 && data.Leaks == 0 && 
-                        data.MaterialsOrAssembly == 0 && data.Paint == 0 && data.PickListError == 0 && data.ProcessSheetError == 0 && data.Quality == 0 && data.SelfInspection == 0 && 
-                        data.Sq == 0 && data.SupplierQualityRejectPart == 0 && data.Torque == 0 && data.TorqueMarks ==0) {
-                        $('td', row).css("background-color","lightgreen");
+                   
+                    var sum = 0;
+                    const arr = ["QAPerson", "Project", "SerialNumber", "ClosedDate", "TruckFamily"];
+                    Object.keys(data).forEach((value, i) => {
+                        if (arr.some(x => x == value)) {
+                            return;
+                        }
+                    
+                        sum += data[value];
+                
+                       
+                    });
+                    if (sum == 0) {
+                        $('td', row).css("background-color", "lightgreen");
                     }
+                 
                     var pageInfo = table.page.info();
                     $('td', row).eq(0).html(index + 1 + pageInfo.page * pageInfo.length);
                 }

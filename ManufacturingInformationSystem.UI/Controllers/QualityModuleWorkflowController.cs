@@ -914,7 +914,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 if (!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) && projectSheetQualityModule.FinalApprovalDoneBy != null)
                 {
-                    if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && projectSheet.IsFinalApprove == false)
+                    if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && projectSheet.IsFinalApprove == null)
                     {
                         return Json(new
                         {

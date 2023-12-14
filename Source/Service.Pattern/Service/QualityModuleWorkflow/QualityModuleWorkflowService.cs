@@ -1471,6 +1471,12 @@ namespace Service.Pattern.Service
                 var completeStationId = GetCompleteStationId(projectSheetId);
                 _stationService.TriggerScan(completeStationId, projectSheetId, userId);
             }
+            if(processingStage == ProcessingStageConstants.RECHECK_STATION)
+            {
+                var completeStationId = GetCompleteStationId(projectSheetId);
+                _stationService.TriggerScan(completeStationId, projectSheetId, userId);
+
+            }
 
         }
 

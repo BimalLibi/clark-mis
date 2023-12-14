@@ -263,6 +263,19 @@ namespace Service.Pattern.Service
                 }
 
             }
+            else if (processingStageName.Equals(ProcessingStageConstants.COMPLETION_STATION))
+            {
+                var project = this._projectSheetRepository.TableAsNoTracking.Where(q => q.BarcodeNumber == barcodeNumber && q.PlannedSetDate.HasValue && q.PlannedOfflineDate.HasValue).FirstOrDefault();
+                var currentStation = this._stationRepository.TableAsNoTracking.Where(x => x.Id == project.CurrentStationId).FirstOrDefault().ProcessingStage.Name;
+                if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION))
+                {
+                    return new ValidationDTO { Output = false, Message = "This Project cannot be scanned on Completion station because the B/U station is blank." };
+                }
+                else
+                {
+                    return new ValidationDTO { Output = true, Message = "Scan Successful" };
+                }
+            }
             else
             {
                 return new ValidationDTO { Output = true, Message = "Scan Successful" };
