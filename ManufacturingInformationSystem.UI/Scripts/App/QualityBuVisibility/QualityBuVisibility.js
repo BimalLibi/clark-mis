@@ -1,5 +1,7 @@
 ﻿"use strict";
 
+
+
 //const forEach = require("core-js/fn/array/for-each");
 
 (function () {
@@ -168,6 +170,7 @@
 
         computed: {
             stations: function () {
+                debugger;
                 return this.projectstages;//.sortBy('OrderNumber', 1, parseInt);
             }
         },
@@ -176,7 +179,7 @@
         //},
         methods: {
             getClassName: function (stage) {
-
+                debugger;
                 return stage.Name;
             }
         }
@@ -187,6 +190,7 @@
         template: '<div><span class="sequence-number">{{projectitem.SequenceNumber}}</span><span class="project">{{ projectitem.Model }}-{{ projectitem.ProjectNumber}}</span><project-stages v-bind:projectitem="projectitem" v-bind:projectstages="setStages(projectitem)"></project-stages></div>',
         methods: {
             setStages: function (projectItem) {
+                debugger;
                 // console.log("projectItem==>", projectItem)
                 var stations = projectItem.Stations;
                 return stations;
@@ -282,10 +286,13 @@
             },
             computed: {
                 firstfunctionalInspection: function () {
+                
                  
                     var arr = this.goals.filter(function (el) {
+                    
 
                         for (var index = 0; index < el.Stations.length; index++) {
+                           
                             //if ((el.Stations[index]["name"] === "Offline Station" && el.Stations[index]["status"] !== "Problem") && (el.Stations[index]["name"] !== "QA Station" && el.Stations[index]["status"] !== "Problem")
                             //    && (el.processStageName !== "Adjustment Station" && el.Stations[index]["status"] !== "Problem") && (el.processStageName !== "QA Station" && el.Stations[index]["status"] !== "Problem")) {
                             //    return el["CurrentStation"] === "Offline Station"
@@ -295,9 +302,35 @@
                                 return true;
                             }
 
-                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
-                                return true;
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return true;
+                            //}
+                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Resolved")) {
+                                return false;
                             }
+                            if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
+                            }
+                            //if ((el.Stations[index]["name"] === "QA Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    debugger;
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "Adjustment Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "NoAction")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "NoAction")) {
+                            //    return false;
+                            //}
+                            //if ((el.Stations[index]["name"] === "Completion Station" && el.Stations[index]["status"] === "NoAction")) {
+                            //    return true;
+                            //}
+                           
                         }
                     });
 
@@ -328,10 +361,13 @@
                             ) {
                                 return true;
                             }
-
                             if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "Problem")) {
-                                return true;
+                               
+                                return false;
                             }
+                            //if ((el.Stations[index]["name"] === "ReCheck Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return false;
+                            //}
                         }
                     });
 
@@ -350,10 +386,13 @@
                             if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "InProcess")) {
                                 return true;
                             }
-
-                            if ((el.Stations[index]["name"] === "Completion Station" && el.Stations[index]["status"] === "Problem")) {
-                                return true;
+                            if ((el.Stations[index]["name"] === "Paint Inspection Station" && el.Stations[index]["status"] === "Problem")) {
+                                return false;
                             }
+
+                            //if ((el.Stations[index]["name"] === "Completion Station" && el.Stations[index]["status"] === "Problem")) {
+                            //    return true;
+                            //}
                         }
 
                     });

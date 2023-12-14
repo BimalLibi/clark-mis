@@ -11,16 +11,17 @@
   
     <style>
         .pdf-table table {
-            width: 100%;
+            width: 90%;
             border-collapse: collapse;
-            margin-left: 40px;
+            margin-left: 38px;
         }
 
 
 
         .pdf-table th,
         td {
-            padding: 12px;
+            border: 1px solid #dddddd;
+            padding: 10px;
             text-align: left;
             /* border: 1px solid gray; */
         }
@@ -58,7 +59,7 @@
                         <td colspan="4" style="border: 0;">
                             QA Inspector: <span style="font-weight: 700;"></span>
                         </td>
-                        <td colspan="4" style="border: 0;">Date: <span style="font-weight: 700;">@Model.DateTime</span></td>
+                        <td colspan="8" style="border: 0;float:right;">Date: <span style="font-weight: 700;">@Model.DateTime</span></td>
                     </tr>
                     <tr>
                         <th>
@@ -76,6 +77,9 @@
                         <th>
                             OPTION DESCRIPTION
                         </th>
+                        <th>
+                            Verified
+                        </th>
                     </tr>
                 </thead>
                 <tbody >
@@ -89,6 +93,7 @@
                                 <td>@item.Description</td>
                                 <td>@item.Option</td>
                                 <td>@item.OptionDescription</td>
+                                <td></td>
                             </tr>
                         }
                     }

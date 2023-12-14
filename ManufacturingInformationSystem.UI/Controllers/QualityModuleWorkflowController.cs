@@ -888,14 +888,23 @@ namespace ManufacturingInformationSystem.UI.Controllers
                         return Json(new
                         {
                             success = false,
-                            message = "Current Station is not B/U",
+                            message = "This request cannot be processed because project is already in Completion Station.",
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                    else if (currentStation.Equals(ProcessingStageConstants.CLOSED_STATION))
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "This request cannot be processed because project is already in Closed Station.",
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
                     return Json(new
                     {
                         success = false,
-                        message = "Current station is not B/U, so unable to proceed for completion.",
+                        message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
                         data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                     }, JsonRequestBehavior.AllowGet);
                 }
@@ -928,7 +937,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 return Json(new
                 {
                     success = true,
-                    message = "Quality process approved successfully.",
+                    message = "This project has been successfully scanned on Completion Station.",
                     data = projectSheetQualityModuleDTO
                 }, JsonRequestBehavior.AllowGet);
             }
