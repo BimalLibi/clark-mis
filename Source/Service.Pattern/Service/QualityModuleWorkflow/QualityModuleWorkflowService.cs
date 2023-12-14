@@ -1420,6 +1420,23 @@ namespace Service.Pattern.Service
 
             return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
         }
+        public ProjectSheetQualityModuleDTO FinalApproveQualityProcessComplete(Guid projectSheetQualityModuleId, Guid userId)
+        {
+            var projectSheetQualityModule = this._projectSheetQualityModuleRepository.GetAllQueryable().Where(c => c.Id == projectSheetQualityModuleId).First();
+            var projectSheet = this._projectSheetRepository.GetAllQueryable().Where(x => x.Id == projectSheetQualityModule.ProjectSheetId).FirstOrDefault();
+            projectSheet.IsFinalApprove = true;
+            //projectSheetQualityModule.FinalApprovalDoneBy = this._authenticationHelper.LoggedInUserID; // need to modify after changing data type
+            //projectSheetQualityModule.FinalApprovalDoneDateTime = DateTime.Now;
+            //projectSheetQualityModule.ModifiedBy = this._authenticationHelper.LoggedInUserID;
+            //projectSheetQualityModule.ModifiedDate = DateTime.Now;
+            this._projectSheetRepository.Update(projectSheet);
+            this._unitOfWork.Commit();
+            //this._projectSheetQualityModuleRepository.Update(projectSheetQualityModule);
+            //this._unitOfWork.Commit();
+
+
+            return this.GetProjectSheetQualityModuleQuestions(projectSheetQualityModule.ProjectSheet.ProjectNumber, projectSheetQualityModule.QualityModuleId);
+        }
 
         public void ScanTrigger(Guid projectSheetId, Guid userId)
         {

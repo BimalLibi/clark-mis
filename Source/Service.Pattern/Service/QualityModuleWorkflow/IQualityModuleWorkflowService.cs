@@ -32,6 +32,7 @@ namespace Service.Pattern.Service
         ProcessSheetQualityModuleValidationDTO CanQualityProcessBeApproved(Guid projectSheetQualityModuleId);
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId);
         ProjectSheetQualityModuleDTO FinalApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId);
+        ProjectSheetQualityModuleDTO FinalApproveQualityProcessComplete(Guid projectSheetQualityModuleId, Guid userId);
         List<QAPicklist> GetActivePickList();
         List<AdjustmentRootCause> GetActiveAdjustmentRootCauses();
         ProcessSheetQualityModuleValidationDTO CanAnswerBeRecorded(Guid projectSheetQualityModuleDetailId);

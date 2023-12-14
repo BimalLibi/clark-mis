@@ -384,6 +384,10 @@
     <Compile Include="Migrations\202304041523113_RemoveUnused.designer.cs">
       <DependentUpon>202304041523113_RemoveUnused.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202312140552132_ProjectSheetTable_updated.cs" />
+    <Compile Include="Migrations\202312140552132_ProjectSheetTable_updated.Designer.cs">
+      <DependentUpon>202312140552132_ProjectSheetTable_updated.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -650,6 +654,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202304041523113_RemoveUnused.resx">
       <DependentUpon>202304041523113_RemoveUnused.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312140552132_ProjectSheetTable_updated.resx">
+      <DependentUpon>202312140552132_ProjectSheetTable_updated.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

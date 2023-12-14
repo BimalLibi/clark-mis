@@ -881,7 +881,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var projectSheet = this._projectSheetService.GetById(completeProjectSheetQualityProccessRequest.ProjectSheetId);
                 var projectSheetQualityModule = _projectSheetQualityModuleRepository.TableAsNoTracking.FirstOrDefault(x => x.Id == completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
                 var currentStation = projectSheet.CurrentStation.ProcessingStage.Name;
-                if(!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) || projectSheetQualityModule.FinalApprovalDoneBy == null)
+                if(!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) && projectSheetQualityModule.FinalApprovalDoneBy != null)
                 {
                     if(currentStation.Equals(ProcessingStageConstants.COMPLETION_STATION))
                     {
@@ -901,12 +901,29 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
-                    return Json(new
+                    //else if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION))
+                    //{
+
+                    //}
+                    //return Json(new
+                    //{
+                    //    success = false,
+                    //    message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
+                    //    data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                    //}, JsonRequestBehavior.AllowGet);
+                }
+                if (!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) && projectSheetQualityModule.FinalApprovalDoneBy != null)
+                {
+                    if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && projectSheet.IsFinalApprove == false)
                     {
-                        success = false,
-                        message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
-                        data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
-                    }, JsonRequestBehavior.AllowGet);
+                        return Json(new
+                        {
+                            success = false,
+                            message = "This Project cannot be scanned as Completion. Please check if the project has been scanned on all stations from set to B/U and QA Offline has been approved.",
+                            data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+                   
                 }
                 //var validationResult = this._qualityModuleWorkflowService.CanQualityProcessBeApproved(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId);
                 //if (!validationResult.IsValid)
@@ -918,7 +935,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 //        data = this._qualityModuleWorkflowService.GetQuestion(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId)
                 //    }, JsonRequestBehavior.AllowGet);
                 //}
-                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId);
+                var projectSheetQualityModuleDTO = this._qualityModuleWorkflowService.FinalApproveQualityProcessComplete(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId);
               
 
                 var qualityModule = _qualityModuleService.GetById(projectSheetQualityModule.QualityModuleId);
