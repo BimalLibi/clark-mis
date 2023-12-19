@@ -252,6 +252,8 @@
         fnGetQualityInspectionStatus();
         fnGetQualityModuleQuestions_SearchSection();
         fnGetReturnToAdjustStatus();
+
+        vm.navigatetoapprovecase = false;
     };
 
   
@@ -445,7 +447,7 @@
             props: [
                 'isuserloggedin', 'isuserqaadmin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
-                'qualitycheckresultoptions', 'picklistoptions', 'hasanyissue', 'navigatetoapprovecase'
+                'qualitycheckresultoptions', 'picklistoptions', 'hasanyissue'
             ],
             template: `
                 <div class="grid-body quality-module-question-section">
@@ -456,7 +458,6 @@
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
-                        <span>{{navigatetoapprovecase}}</span>
                         <button type="submit" class="btn btn-blue"
                                 v-if="issubmitbuttonvisible"
                                 :disabled="areinputsandbuttondisabled"
@@ -567,7 +568,7 @@
                         <button class="btn btn-grey"
                                 :disabled="isnextbuttondisabled"
                                 v-on:click="nextQuestion">
-                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
+                            <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />                            
                         </button>
 -->
                     </div>
@@ -597,17 +598,6 @@
             watch: {
                 question: function (newValue, oldValue) {
                     this.comment = newValue.Comment;
-                },
-                navigatetoapprovecase: function (newValue, oldValue) {
-                 
-                    console.log('navigatetoapproveScreen', newValue, this.index, this.maxindex);
-                    if (this.index === this.maxindex - 1 && newValue == true) {
-                       
-                        console.log('navigatetoapproveScreen');
-                        this.$emit('navigatedtoapprovecase');
-                        this.nextQuestion();
-                     
-                    }
                 }
             },
             computed: {
@@ -863,9 +853,6 @@
                     }
 
                 },
-                async navigatedtoapprovecase(event) {
-                    vm.navigatedtoapprovecase = false;
-                },
                 unapprove: function (event) {
                     //var entity = {
                     //    ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
@@ -890,7 +877,7 @@
                     this.$emit('onresetclick', this.question.Id);
                 },
                 nextQuestion: function (event) {
-                 
+                    vm.navigatetoapprovecase = false;
                     this.index = this.index + 1;
                     if (this.index >= this.localmaxindex) {
                         this.index = this.localmaxindex - 1;
@@ -900,6 +887,7 @@
                     }
                 },
                 previousQuestion: function (event) {
+                    vm.navigatetoapprovecase = false;
                     this.index = this.index - 1;
                     if (this.index < this.maxindex) {
                         this.$emit('onchangequestion', this.index + 1);
@@ -962,8 +950,13 @@
 
                 },
 
-            }
-         
+            },
+            beforeUpdate() {
+                console.log('Component updated', this.index, this.maxindex, vm.navigatetoapprovecase)
+                if (this.index === this.maxindex - 1 && vm.navigatetoapprovecase == true) {
+                    this.index = this.maxindex;                    
+                }
+            }         
         });
 
         Vue.component('quality-module-question-type', {
@@ -4215,11 +4208,11 @@
                     var url = '/QualityModuleWorkflow/ApproveProjectSheetQualityProcess';
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
-                            if (res.success) {
-                                vm.navigatetoapprovecase = true;
+                            if (res.success) {                           
                                 this.currentquestionindex = this.questionscount + 2;
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
+                                vm.navigatetoapprovecase = true;
                             } else {
                                 this.currentquestionindex = this.questionscount + 1;
                                 swalAlert(res.message);
@@ -4290,7 +4283,9 @@
                         .then(function (res) {
                             if (res.success) {
                                 showToast(res.message, 'success');
-                               // fnUpdateVueProps(res);
+                                // fnUpdateVueProps(res);
+
+                                vm.navigatetoapprovecase = false;
                             }
                             else {
                                 swalAlert(res.message);
@@ -4370,9 +4365,7 @@
                         $('#search-question-textbox').val('').trigger('change');
                     });
 
-                },
-
-
+                },            
             },
             created: function () {
                 var user = app.engineerProjectSheet.getLoggedInUser();

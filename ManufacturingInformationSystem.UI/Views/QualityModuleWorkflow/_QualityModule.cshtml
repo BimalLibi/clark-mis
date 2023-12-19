@@ -243,15 +243,13 @@
                                                              :isqualityinspectionapproved="isqualityinspectionapproved"
                                                              :qualitycheckresultoptions="qualitycheckresultoptions"
                                                              :picklistoptions="picklistoptions"
-                                                             :navigatetoapprovecase ="navigatetoapprovecase"
                                                              v-if="currentquestionindex === i+1"
                                                              v-on:onchangequestion="changequestion"
                                                              v-on:onsave="save"
                                                              v-on:onapprove="approve"
                                                              v-on:onresetclick="resetquestion"
                                                              v-on:onunapprove="onunapprove"
-                                                             v-on:oncomplete="oncomplete"
-                                                             v:on:navigatedtoapprovecase="navigatedtoapprovecase">
+                                                             v-on:oncomplete="oncomplete">
 
                                     </quality-module-question>
                                 </div>
