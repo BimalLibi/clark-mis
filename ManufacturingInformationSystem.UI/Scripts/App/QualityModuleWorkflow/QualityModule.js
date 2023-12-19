@@ -207,6 +207,7 @@
 
 
     var fnUpdateVueProps = function (model) {
+       
 
         if (!model.data.QuestionTypeId) {
             // When model.data is an array of questions
@@ -218,6 +219,7 @@
             vm.projectinfo = Object.assign({}, vm.projectinfo, projectInfo);
 
             vm.questions = model.data.ProjectSheetQualityModuleDetailDTOs.map(function (item) {
+              
                 return item;
             }).sort(function (a, b) {
                 return a.SequenceNumber - b.SequenceNumber;
@@ -235,6 +237,8 @@
             };
 
             vm.qualitymoduleinfo = Object.assign({}, vm.qualitymoduleinfo, qualityModuleInfo);
+           
+            //vm.questions = vm.questions.length + 1;
         } else {
             //Model is for the Record Answer 
             vm.questions = vm.questions.map(function (item) {
@@ -250,6 +254,7 @@
         fnGetReturnToAdjustStatus();
     };
 
+  
     //var renderSearchQuestions = function (list) {
     //    let htmlList = '';
 
@@ -440,7 +445,7 @@
             props: [
                 'isuserloggedin', 'isuserqaadmin', 'isuservalidqualityinspector', 'question', "index", "maxindex",
                 'projectnumber', 'qualitymodulename', 'areallanswersvalid', 'isqualityinspectionapproved',
-                'qualitycheckresultoptions', 'picklistoptions', 'hasanyissue'
+                'qualitycheckresultoptions', 'picklistoptions', 'hasanyissue', 'navigatetoapprovecase'
             ],
             template: `
                 <div class="grid-body quality-module-question-section">
@@ -451,6 +456,7 @@
                                 v-on:click="previousQuestion">
                             <img src="/Content/img/dashboard-icons/ico-left-arrow.png" />
                         </button>
+                        <span>{{navigatetoapprovecase}}</span>
                         <button type="submit" class="btn btn-blue"
                                 v-if="issubmitbuttonvisible"
                                 :disabled="areinputsandbuttondisabled"
@@ -509,6 +515,9 @@
                                 <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
                             </p>
                             <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
+                               <p v-if="qualitymodulename ==='QA Final'">
+                                <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
+                            </p>
 <!--                            
 <p :class="['final-approval-warning']">NOTE: Questions Cannot be reset after Final Approval</p>
 -->
@@ -520,8 +529,12 @@
                             <p>
                                 <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
                             </p>
+                             <p v-if="qualitymodulename ==='QA Final'">
+                                <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
+                            </p>
                         </div>
                     </div>
+                      
 
                     <div class="form-btn-wrap">
 <!--
@@ -584,6 +597,17 @@
             watch: {
                 question: function (newValue, oldValue) {
                     this.comment = newValue.Comment;
+                },
+                navigatetoapprovecase: function (newValue, oldValue) {
+                 
+                    console.log('navigatetoapproveScreen', newValue, this.index, this.maxindex);
+                    if (this.index === this.maxindex - 1 && newValue == true) {
+                       
+                        console.log('navigatetoapproveScreen');
+                        this.$emit('navigatedtoapprovecase');
+                        this.nextQuestion();
+                     
+                    }
                 }
             },
             computed: {
@@ -625,11 +649,20 @@
                     return this.index < this.maxindex && this.isuserqaadmin && this.isanswered && !this.isqualityinspectionapproved;
                 },
                 isapprovebuttonvisible: function () {
-                    return this.index >= this.maxindex && !this.isqualityinspectionapproved;
+                 
+                    if (this.index == this.maxindex) {
+                        return this.index >= this.maxindex && !this.isqualityinspectionapproved;
+                    }
+                   // return this.index >= this.maxindex && !this.isqualityinspectionapproved;
                 },
                 iscompletebuttonvisible: function () {
                     if (this.qualitymodulename == 'QA Final') {
-                        return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                        if (this.index == this.maxindex) {
+                            return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                        }
+                      
+                       
+                        
                     }
                 },
                 iscompletebuttondisable: function () {
@@ -650,7 +683,10 @@
                     return (this.index === this.maxindex && !this.isqualityinspectionapproved) ? 'Approve' : 'Approved';
                 },
                 isunapprovebuttonvisible: function () {
-                    return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                    if (this.index == this.maxindex) {
+                        return this.index >= this.maxindex && this.isqualityinspectionapproved;
+                    }
+                   // return this.index >= this.maxindex && this.isqualityinspectionapproved;
                 },
                 isunapprovebuttondisabled: function () {
                     return !this.isuserloggedin || !this.isuserqaadmin || !this.isqualityinspectionapproved;
@@ -827,6 +863,9 @@
                     }
 
                 },
+                async navigatedtoapprovecase(event) {
+                    vm.navigatedtoapprovecase = false;
+                },
                 unapprove: function (event) {
                     //var entity = {
                     //    ProjectSheetQualityModuleId: this.question.ProjectSheetQualityModuleId
@@ -851,6 +890,7 @@
                     this.$emit('onresetclick', this.question.Id);
                 },
                 nextQuestion: function (event) {
+                 
                     this.index = this.index + 1;
                     if (this.index >= this.localmaxindex) {
                         this.index = this.localmaxindex - 1;
@@ -923,6 +963,7 @@
                 },
 
             }
+         
         });
 
         Vue.component('quality-module-question-type', {
@@ -3834,6 +3875,7 @@
             data: {
                 isuserloggedin: false,
                 hasanyissues: false,
+                navigatetoapprovecase : false,
                 user: {
                     name: '',
                     username: '',
@@ -4174,6 +4216,7 @@
                     postRequest(url, JSON.stringify(entity))
                         .then(function (res) {
                             if (res.success) {
+                                vm.navigatetoapprovecase = true;
                                 this.currentquestionindex = this.questionscount + 2;
                                 showToast(res.message, 'success');
                                 fnUpdateVueProps(res);
