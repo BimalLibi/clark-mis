@@ -914,7 +914,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 }
                 if (!currentStation.Equals(ProcessingStageConstants.PAINT_STATION) && projectSheetQualityModule.FinalApprovalDoneBy != null)
                 {
-                    if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && projectSheet.IsFinalApprove == null)
+                    bool isAlreadyComplete = _qualityModuleWorkflowService.IsAlreadyInCompleteScan(projectSheet.Id);
+                    if (currentStation.Equals(ProcessingStageConstants.RECHECK_STATION) && isAlreadyComplete == false)
+                        //&& projectSheet.IsFinalApprove == null)
                     {
                         return Json(new
                         {
@@ -923,7 +925,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                             data = this._qualityModuleWorkflowService.FinalApproveQualityProcess(completeProjectSheetQualityProccessRequest.ProjectSheetQualityModuleId, completeProjectSheetQualityProccessRequest.UserId)
                         }, JsonRequestBehavior.AllowGet);
                     }
-                    if(currentStation.Equals(ProcessingStageConstants.OFFLINE_STATION) && projectSheet.IsFinalApprove == null)
+                    if(currentStation.Equals(ProcessingStageConstants.OFFLINE_STATION) && isAlreadyComplete == false)
+                        //&& projectSheet.IsFinalApprove == null)
                     {
                         return Json(new
                         {

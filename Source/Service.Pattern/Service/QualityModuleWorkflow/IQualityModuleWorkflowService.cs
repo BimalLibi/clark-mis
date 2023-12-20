@@ -33,6 +33,7 @@ namespace Service.Pattern.Service
         ProjectSheetQualityModuleDTO ApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId);
         ProjectSheetQualityModuleDTO FinalApproveQualityProcess(Guid projectSheetQualityModuleId, Guid userId);
         ProjectSheetQualityModuleDTO FinalApproveQualityProcessComplete(Guid projectSheetQualityModuleId, Guid userId);
+        bool IsAlreadyInCompleteScan(Guid ProjectSheetId);
         List<QAPicklist> GetActivePickList();
         List<AdjustmentRootCause> GetActiveAdjustmentRootCauses();
         ProcessSheetQualityModuleValidationDTO CanAnswerBeRecorded(Guid projectSheetQualityModuleDetailId);

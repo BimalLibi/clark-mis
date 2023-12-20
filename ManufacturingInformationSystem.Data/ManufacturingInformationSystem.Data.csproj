@@ -388,6 +388,10 @@
     <Compile Include="Migrations\202312140552132_ProjectSheetTable_updated.Designer.cs">
       <DependentUpon>202312140552132_ProjectSheetTable_updated.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202312200609059_IsfinalapproveColunmRemove.cs" />
+    <Compile Include="Migrations\202312200609059_IsfinalapproveColunmRemove.Designer.cs">
+      <DependentUpon>202312200609059_IsfinalapproveColunmRemove.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -657,6 +661,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202312140552132_ProjectSheetTable_updated.resx">
       <DependentUpon>202312140552132_ProjectSheetTable_updated.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312200609059_IsfinalapproveColunmRemove.resx">
+      <DependentUpon>202312200609059_IsfinalapproveColunmRemove.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
