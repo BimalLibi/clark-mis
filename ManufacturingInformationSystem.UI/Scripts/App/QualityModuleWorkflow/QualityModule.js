@@ -516,13 +516,19 @@
                                 <strong>All the questions have been answered and issues have been resolved for Project Number {{ projectnumber }}.</strong>
                             </p>
                             <p>Please click Approve button below to proceed with <span v-if="qualitymodulename === 'Final Quality'">final</span> approval of {{ qualitymodulename }}.</p>
-                               <p v-if="qualitymodulename ==='QA Final'">
+                              <!-- <p v-if="qualitymodulename ==='QA Final'">
                                 <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
-                            </p>
+                            </p> -->
 <!--                            
 <p :class="['final-approval-warning']">NOTE: Questions Cannot be reset after Final Approval</p>
 -->
                         </div>
+                        <div style="margin-top: 30px;background-color: rgb(244, 195, 198);padding: 20px;line-height: 24px;">
+                             <p v-if="qualitymodulename ==='QA Final'" style="font-weight: bold;">
+                                 <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
+                            </p>
+                        </div>
+                        
                     </div>
 
                     <div v-if="areallanswersvalid && isqualityinspectionapproved && index === maxindex">
@@ -530,12 +536,18 @@
                             <p>
                                 <strong>Quality Inspection of {{ qualitymodulename }} for Project Number {{ projectnumber }} has been approved.</strong>
                             </p>
-                             <p v-if="qualitymodulename ==='QA Final'">
+                            <!-- <p v-if="qualitymodulename ==='QA Final'">
+                                <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
+                            </p> -->
+                        </div>
+                    </div>
+                    <div v-if="areallanswersvalid && isqualityinspectionapproved && index === maxindex" >
+                       <div style="margin-top: 30px;background-color: rgb(244, 195, 198);padding: 20px;line-height: 24px;">
+                            <p v-if="qualitymodulename ==='QA Final'" style="font-weight: bold;">
                                 <strong>Approve and Complete must be done within the same day/shift. Do NOT split across shifts.</strong>
                             </p>
                         </div>
                     </div>
-                      
 
                     <div class="form-btn-wrap">
 <!--
