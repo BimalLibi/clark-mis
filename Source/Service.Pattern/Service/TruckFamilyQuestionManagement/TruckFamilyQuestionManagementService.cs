@@ -1275,7 +1275,7 @@ namespace Service.Pattern.Service
                     var projectSheetQualityModuleReturnToAdjust = _projectSheetQualityModuleReturnToAdjustRepo.TableAsNoTracking.FirstOrDefault(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId);
                     if (projectSheetQualityModuleReturnToAdjust != null)
                     {
-                        _projectSheetQualityModuleReturnToAdjustRepo.Delete(projectSheetQualityModuleReturnToAdjust);
+                        _projectSheetQualityModuleReturnToAdjustRepo.Delete(projectSheetQualityModuleReturnToAdjust.Id);
                     }
 
                     var projectSheetQualityModuleReturnToAdjustCount = _projectSheetQualityModuleReturnToAdjustCountRepo.TableAsNoTracking.Where(x => x.ProjectSheetQualityModuleId == projectSheetQualityModuleId).ToList();
@@ -1283,7 +1283,8 @@ namespace Service.Pattern.Service
                     {
                         foreach (var item in projectSheetQualityModuleReturnToAdjustCount)
                         {
-                            _projectSheetQualityModuleReturnToAdjustCountRepo.Delete(projectSheetQualityModuleReturnToAdjustCount);
+                            //_projectSheetQualityModuleReturnToAdjustCountRepo.Delete(projectSheetQualityModuleReturnToAdjustCount);
+                            _projectSheetQualityModuleReturnToAdjustCountRepo.Delete(item.Id);
 
                         }
                     }
