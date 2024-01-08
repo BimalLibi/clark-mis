@@ -257,6 +257,10 @@ namespace Service.Pattern.Service
                 {
                     return new ValidationDTO { Output = true, Message = "Scan Successful" };
                 }
+                else if (currentStation.Equals(ProcessingStageConstants.PAINT_STATION))
+                {
+                    return new ValidationDTO { Output = true, Message = "Scan Successful" };
+                }
                 else
                 {
                     return new ValidationDTO { Output = false, Message = "This Project cannot be scanned on B/U station because the REC station is blank." };
