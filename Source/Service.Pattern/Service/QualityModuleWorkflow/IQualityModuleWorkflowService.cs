@@ -57,6 +57,7 @@ namespace Service.Pattern.Service
         bool CanTriggerScanCondition2(Guid projectSheetQualityModuleId);
         bool CanTriggerScanCondition2ForFinalApproval(Guid projectSheetQualityModuleId);
         void ScanTrigger(Guid projectSheetId, Guid userId);
+        void ScanCompleteTrigger(Guid projectSheetId, Guid userId);
         void UndoScanTrigger(Guid projectSheetId, Guid userId);
         ProcessSheetQualityModuleReturnToAdjustValidationDTO CanReturnToAdjust(Guid projectSheetQualityModuleId);
         void SendBackToRecheckOnApprove(Guid projectSheetQualityModuleId);

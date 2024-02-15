@@ -1488,7 +1488,48 @@ namespace Service.Pattern.Service
                 var completeStationId = GetCompleteStationId(projectSheetId);
                 _stationService.TriggerScan(completeStationId, projectSheetId, userId);
             }
-            if(processingStage == ProcessingStageConstants.RECHECK_STATION)
+            //if(processingStage == ProcessingStageConstants.RECHECK_STATION)
+            //{
+            //    var completeStationId = GetCompleteStationId(projectSheetId);
+            //    _stationService.TriggerScan(completeStationId, projectSheetId, userId);
+
+            //}
+
+        }
+        public void ScanCompleteTrigger(Guid projectSheetId, Guid userId)
+        {
+            var projectSheet = _projectSheetService.GetById(projectSheetId);
+            var currentStationId = projectSheet.CurrentStationId;
+            var stationService = _stationService.GetById((Guid)currentStationId);
+            var processingStage = stationService.ProcessingStage.Name;
+            var recheckStationId = GetRecheckStationId(projectSheetId);
+
+            var adjustmentStation = _processingStageRepository.TableAsNoTracking.Where(x => x.Name == ProcessingStageConstants.ADJUSTMENT_STATION).FirstOrDefault();
+
+            if (processingStage == ProcessingStageConstants.OFFLINE_STATION)
+            {
+                var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+                var qaStationId = GetQaStationId(projectSheetId);
+                _stationService.TriggerScan(qaStationId, projectSheetId, userId);
+                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
+            if (processingStage == ProcessingStageConstants.ADJUSTMENT_STATION)
+            {
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
+            if (processingStage == ProcessingStageConstants.QA_STATION)
+            {
+                var adjustmentStationId = GetAdjustmentStationId(projectSheetId);
+                _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
+                _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
+            }
+            if (processingStage == ProcessingStageConstants.PAINT_STATION)
+            {
+                var completeStationId = GetCompleteStationId(projectSheetId);
+                _stationService.TriggerScan(completeStationId, projectSheetId, userId);
+            }
+            if (processingStage == ProcessingStageConstants.RECHECK_STATION)
             {
                 var completeStationId = GetCompleteStationId(projectSheetId);
                 _stationService.TriggerScan(completeStationId, projectSheetId, userId);

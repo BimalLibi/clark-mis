@@ -966,7 +966,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
                     if (canTrigger)
                     {
-                        _qualityModuleWorkflowService.ScanTrigger(completeProjectSheetQualityProccessRequest.ProjectSheetId, completeProjectSheetQualityProccessRequest.UserId);
+                        _qualityModuleWorkflowService.ScanCompleteTrigger(completeProjectSheetQualityProccessRequest.ProjectSheetId, completeProjectSheetQualityProccessRequest.UserId);
                     }
                     var broadCastingData = this._stationService.PreparedDataForBroadCastingDailyProductionStatus(projectSheetQualityModule.ProjectSheetId);
                     this._stationService.BroadCastDailyProductionStatus("", broadCastingData, projectSheetQualityModule.ProjectSheet);
