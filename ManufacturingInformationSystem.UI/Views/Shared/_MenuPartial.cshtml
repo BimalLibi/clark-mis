@@ -112,6 +112,16 @@
                     </li>
                 }
 
+                <!-------TruckFamilyQuestionSetManagement------>
+                @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QAFailedQuestionsReport"))
+                {
+                    <li class="has_sub" id="QAFailedQuestionsReport">
+                        <a href="/QAFailedQuestionsReport/Index" class="w waves-effect ">
+                            <span class="xn-text"> QA Failed Questions Report </span>
+                        </a>
+                    </li>
+                }
+
                 <!-------QualityModuleFailedReport------>
                 @if (ManufacturingInformationSystem.UI.CustomAttribute.CheckAuthorityUtility.CheckAuthority("QualityModuleReport"))
                 {

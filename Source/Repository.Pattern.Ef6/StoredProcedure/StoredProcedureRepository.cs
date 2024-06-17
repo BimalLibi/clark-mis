@@ -11,6 +11,7 @@ using System.Data.Entity.Core.Objects;
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -659,6 +660,52 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
 
+        public List<QAFailedQuestionsReportDTO>  GetQAFailedQuestionsReportDetails(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
+        {
+            var dbContext = this._context as DbContext;
+            var cmd = dbContext.Database.Connection.CreateCommand();
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.CommandText = "[SP_QAFailedQuestionsReport]";
+
+            var parameters = new List<SqlParameter>();
+
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "@fromDate",
+                SqlDbType = SqlDbType.DateTime,
+                Value = (object)fromDate ?? DBNull.Value
+            });
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "@toDate",
+                SqlDbType = SqlDbType.DateTime,
+                Value = (object)toDate ?? DBNull.Value
+            });
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "@truckCatIds",
+                SqlDbType = SqlDbType.NVarChar,
+                Value = string.IsNullOrEmpty(truckCatIds) ? null : truckCatIds
+            });
+            parameters.Add(new SqlParameter()
+            {
+                ParameterName = "@severity",
+                SqlDbType = SqlDbType.NVarChar,
+                Value = string.IsNullOrEmpty(severity) ? null : severity
+            });
+
+            cmd.Parameters.AddRange(parameters.ToArray());
+
+            dbContext.Database.Connection.Open();
+            using (var reader = cmd.ExecuteReader())
+            {
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<QAFailedQuestionsReportDTO>(reader).ToList();
+                dbContext.Database.Connection.Close();
+                return result;
+            }
+        }
+
+
         public List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity, string qualitymodel)
         {
             var dbContext = this._context as DbContext;
@@ -703,7 +750,7 @@ namespace Repository.Pattern.Ef6.Repositories
         }
 
         public DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false)
-            {
+        {
             DataSet ds = new DataSet();
 
             var connectionString = ConfigurationManager.ConnectionStrings["ApplicationContext"].ConnectionString;
@@ -908,7 +955,7 @@ namespace Repository.Pattern.Ef6.Repositories
                 return result;
             }
         }
-        
+
         public List<GetMaterialsDTO> QueueMaterialsData()
         {
             var dbContext = this._context as DbContext;

@@ -116,6 +116,8 @@
     <Compile Include="Service\ProcessSheetCTWTSchedules\ProcessSheetCTWTScheduleService.cs" />
     <Compile Include="Service\ProductionStatusBoard\IProductionStatusBoardService.cs" />
     <Compile Include="Service\ProductionStatusBoard\ProductionStatusBoardService.cs" />
+    <Compile Include="Service\QAFailedQuestionsReport\IQAFailedQuestionsReportService.cs" />
+    <Compile Include="Service\QAFailedQuestionsReport\QAFailedQuestionsReportService.cs" />
     <Compile Include="Service\QAPicklist\IQAPicklistService.cs" />
     <Compile Include="Service\QAPicklist\QAPicklistService.cs" />
     <Compile Include="Service\QAQuestionCategory\QAQuestionCategoryService.cs" />

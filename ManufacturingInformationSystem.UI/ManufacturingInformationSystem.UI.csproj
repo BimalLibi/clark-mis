@@ -223,6 +223,7 @@
     <Compile Include="Controllers\ProcessSheetCTWTScheduleController.cs" />
     <Compile Include="Controllers\ProcessSheetMaterialsController.cs" />
     <Compile Include="Controllers\ProductionStatusBoardController.cs" />
+    <Compile Include="Controllers\QAFailedQuestionsReportController.cs" />
     <Compile Include="Controllers\QAPickListTypeController.cs" />
     <Compile Include="Controllers\QualityBuVisibilityController.cs" />
     <Compile Include="Controllers\QualityModuleReportController.cs" />
@@ -1329,6 +1330,7 @@
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
+    <Content Include="Scripts\App\QAFailedQuestionsReport\QAFailedQuestionsReport.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\TruckFamilyQuestionSetManagement.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />
@@ -2486,6 +2488,7 @@
     <Content Include="Views\QualityModuleReport\QualityModuleReport7.cshtml" />
     <Content Include="Views\QualityBuVisibility\Index.cshtml" />
     <Content Include="Views\QualityModuleWorkflow\GetVariantOptionPdfForPrint.cshtml" />
+    <Content Include="Views\QAFailedQuestionsReport\QAFailedQuestionsReport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="admin-asset\assets\uploads\Welcome\folder 1\" />
