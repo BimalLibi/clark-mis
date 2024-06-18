@@ -15,7 +15,7 @@ namespace Repository.Pattern.Repositories
     public interface IStoredProcedureRepository
     {
         List<UserManagementDTO> UserManagement_ListOfUsers();
-        List<ProjectImported> GetProjectFromBAAN(List<string> projectNumbers, out int totalCount, int rowStart, int rowEnd, DateTime? fromDate,DateTime? toDate);
+        List<ProjectImported> GetProjectFromBAAN(List<string> projectNumbers, out int totalCount, int rowStart, int rowEnd, DateTime? fromDate, DateTime? toDate);
         ProjectImported GetProjectByProjectNumberFromBAAN(string projectNumber);
         List<VariantOptionDTO> GetVariantOptionByProjectSheet(string projectSheetNumber);
         List<CBOMDTO> GetCBOMByProjectSheet(string projectSheetNumber);
@@ -27,23 +27,23 @@ namespace Repository.Pattern.Repositories
 
         List<ReportColumnsInfo> GetSchemaForQualityFail();
         DataSet GetQualityModuleFailedReport(int skip, int maxResultCount, DateTime? fromDate, DateTime? toDate, string projectNUmber, string serialNumber, string modelFamily, string questionSet, bool skipPagination = false);
-         
+
         List<ReportColumnsInfo> GetSchemaForQualitySummary();
-        DataTable GetQualityModuleSummaryReport( DateTime? fromDate, DateTime? toDate, string modelFamily);
+        DataTable GetQualityModuleSummaryReport(DateTime? fromDate, DateTime? toDate, string modelFamily);
 
         List<ReportColumnsInfo> GetSchemaForQualityReport1();
         DataSet GetQualityModuleReport1Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false);
 
         List<ReportColumnsInfo> GetSchemaForQualityReport5();
         DataSet GetQualityModuleReport5Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string severity, bool exporting = false);
-        List<QAFailedQuestionsReportDTO> GetQAFailedQuestionsReportDetails(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity);
+        Task<List<QAFailedQuestionsReportDto>> GetQAFailedQuestionsReportDetails(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity);
 
         List<ReportColumnsInfo> GetSchemaForQualityReport2And3(string modelFamily, string categories, string severity, string qualitymodel);
         DataSet GetQualityModuleReport2And3Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string categories, string adjRootCause, string severity, string qualitymodel, bool exporting = false);
 
         List<ReportColumnsInfo> GetSchemaForQualityReport4(string questions);
         DataSet GetQualityModuleReport4Detail(DateTime? fromDate, DateTime? toDate, string modelFamily, string qualityModuleIds, string questions, bool exporting = false);
-        
+
         List<GetSubSchedulesDTO> QueueSubScheduleData();
         List<SubSchedulePickListItemDTO> GetWLD_PNT_PickList(string projectSheetNumber);
         List<ProcessSheetSubSchedulesDTO> GetSubSchedules();

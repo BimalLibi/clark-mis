@@ -660,7 +660,7 @@ namespace Repository.Pattern.Ef6.Repositories
             return ds;
         }
 
-        public List<QAFailedQuestionsReportDTO>  GetQAFailedQuestionsReportDetails(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
+        public async Task<List<QAFailedQuestionsReportDto>> GetQAFailedQuestionsReportDetails(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
         {
             var dbContext = this._context as DbContext;
             var cmd = dbContext.Database.Connection.CreateCommand();
@@ -699,7 +699,7 @@ namespace Repository.Pattern.Ef6.Repositories
             dbContext.Database.Connection.Open();
             using (var reader = cmd.ExecuteReader())
             {
-                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<QAFailedQuestionsReportDTO>(reader).ToList();
+                var result = ((IObjectContextAdapter)dbContext).ObjectContext.Translate<QAFailedQuestionsReportDto>(reader).ToList();
                 dbContext.Database.Connection.Close();
                 return result;
             }

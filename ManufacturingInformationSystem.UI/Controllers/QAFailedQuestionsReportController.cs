@@ -37,7 +37,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._qAFailedQuestionsReportService = qAFailedQuestionsReportService;
             this._truckModelCategoryService = truckModelCategoryService;
         }
-        [CustomAuthorize(Module = "QAFailedQuestionsReport")]
+        [CustomAuthorize(Module = "QualityModuleReport")]
         public ActionResult Index()
         {
             ViewBag.TruckModelCategorySelectList = new SelectList(_truckModelCategoryService.GetAllCategory().OrderBy(r => r.DisplayOrderNumber).Select(c => new
@@ -61,9 +61,9 @@ namespace ManufacturingInformationSystem.UI.Controllers
             return View("QAFailedQuestionsReport");
         }
         [HttpGet]
-        public ActionResult ExportQAFailedQuestionsReport(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
+        public async Task<ActionResult> ExportQAFailedQuestionsReport(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
         {
-            var dataSource = _qAFailedQuestionsReportService.GetQAFailedQuestionsReportData(fromDate, toDate, truckCatIds, severity);
+            var result = await _qAFailedQuestionsReportService.GetQAFailedQuestionsReportData(fromDate, toDate, truckCatIds, severity);
 
             var columnNameForDisplay_Dictionary = new Dictionary<string, string>
                 {
@@ -77,6 +77,17 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     { "TruckFamilyName", "Truck Family Name" }
                 };
 
+            var dataSource = result.Select(x => new ExportQAFailedQuestionsReportDto
+            {
+                ScannedDate = x.ScannedDate,
+                ProjectNumber = x.ProjectNumber,
+                SerialNumber = x.SerialNumber,
+                Question = x.Question,
+                Category = x.Category,
+                Severity = x.Severity,
+                Comment = x.Comment,
+                TruckFamilyName = x.TruckFamilyName
+            }).ToList();
             var grid = new GridView();
             grid.DataSource = dataSource;
             grid.DataBind();
@@ -87,10 +98,19 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 var columnLength = gridHeaderRow.Cells.Count;
                 for (int index = 0; index < columnLength; index++)
                 {
-                    var header = columnNameForDisplay_Dictionary[gridHeaderRow.Cells[index].Text];
-                    gridHeaderRow.Cells[index].Text = header;
+                    var cellText = gridHeaderRow.Cells[index].Text;
+                    if (columnNameForDisplay_Dictionary.ContainsKey(cellText))
+                    {
+                        var header = columnNameForDisplay_Dictionary[cellText];
+                        gridHeaderRow.Cells[index].Text = header;
+                    }
+                    else
+                    {
+                        gridHeaderRow.Cells[index].Text = "Unknown Header";
+                    }
                 }
             }
+
 
             Response.ClearContent();
             Response.Buffer = true;
@@ -111,6 +131,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             Response.End();
             return new EmptyResult();
         }
+
 
     }
 }

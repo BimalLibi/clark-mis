@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ManufacturingInformationSystem.Entities.DTOModel
 {
-    public class QAFailedQuestionsReportDTO
+    public class QAFailedQuestionsReportDto
     {
         public DateTime ScannedDate { get; set; }
         public string ProjectNumber { get; set; }
@@ -16,5 +16,22 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Severity { get; set; }
         public string Comment { get; set; }
         public string TruckFamilyName { get; set; }
+        public Guid ProjectSheetQualityModuleDetailId { get; set; }
+    }
+    public class ExportQAFailedQuestionsReportDto
+    {
+        public DateTime ScannedDate { get; set; }
+        public string ProjectNumber { get; set; }
+        public string SerialNumber { get; set; }
+        public string Question { get; set; }
+        public string Category { get; set; }
+        public string Severity { get; set; }
+        public string Comment { get; set; }
+        public string TruckFamilyName { get; set; }
+    }
+    public class ExportPickListDto
+    {
+        public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public string PickList { get; set; }
     }
 }
