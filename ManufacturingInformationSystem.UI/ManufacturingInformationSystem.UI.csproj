@@ -1330,7 +1330,7 @@
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\Create.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionManagement\TruckFamilyQuestionManagement.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\Create.js" />
-    <Content Include="Scripts\App\QAFailedQuestionsReport\QAFailedQuestionsReport.js" />
+    <Content Include="Scripts\App\QAFailedQuestionsReport\QAFailedQuestionReport.js" />
     <Content Include="Scripts\App\TruckFamilyQuestionSetManagement\TruckFamilyQuestionSetManagement.js" />
     <Content Include="Scripts\App\Station\Create.js" />
     <Content Include="Scripts\App\Station\Station.js" />

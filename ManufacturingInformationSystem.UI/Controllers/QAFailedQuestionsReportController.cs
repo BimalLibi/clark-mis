@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using Repository.Pattern.Repositories;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using ManufacturingInformationSystem.Entities.DTOModel;
+using System.Net;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -37,7 +38,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
             this._qAFailedQuestionsReportService = qAFailedQuestionsReportService;
             this._truckModelCategoryService = truckModelCategoryService;
         }
-        [CustomAuthorize(Module = "QualityModuleReport")]
+        [CustomAuthorize(Module = "QAFailedQuestionsReport")]
         public ActionResult Index()
         {
             ViewBag.TruckModelCategorySelectList = new SelectList(_truckModelCategoryService.GetAllCategory().OrderBy(r => r.DisplayOrderNumber).Select(c => new
@@ -63,6 +64,10 @@ namespace ManufacturingInformationSystem.UI.Controllers
         [HttpGet]
         public async Task<ActionResult> ExportQAFailedQuestionsReport(DateTime? fromDate, DateTime? toDate, string truckCatIds, string severity)
         {
+            if (fromDate == null || toDate == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "FromDate and ToDate are required.");
+            }
             var result = await _qAFailedQuestionsReportService.GetQAFailedQuestionsReportData(fromDate, toDate, truckCatIds, severity);
 
             var columnNameForDisplay_Dictionary = new Dictionary<string, string>
