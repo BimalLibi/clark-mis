@@ -79,6 +79,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     { "Category", "Category" },
                     { "Severity", "Severity" },
                     { "Comment", "Comment" },
+                    { "PickList", "PickList" },
                     { "TruckFamilyName", "Truck Family Name" }
                 };
 
@@ -91,6 +92,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Category = x.Category,
                 Severity = x.Severity,
                 Comment = x.Comment,
+                PickList = x.PickList,
                 TruckFamilyName = x.TruckFamilyName
             }).ToList();
             var grid = new GridView();

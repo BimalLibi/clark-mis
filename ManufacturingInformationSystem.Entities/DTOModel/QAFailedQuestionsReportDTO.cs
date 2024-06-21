@@ -15,8 +15,10 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Category { get; set; }
         public string Severity { get; set; }
         public string Comment { get; set; }
+        public string PickList { get; set; }
         public string TruckFamilyName { get; set; }
         public Guid ProjectSheetQualityModuleDetailId { get; set; }
+        public decimal? FailedValue { get; set; }
     }
     public class ExportQAFailedQuestionsReportDto
     {
@@ -27,6 +29,7 @@ namespace ManufacturingInformationSystem.Entities.DTOModel
         public string Category { get; set; }
         public string Severity { get; set; }
         public string Comment { get; set; }
+        public string PickList { get; set; }
         public string TruckFamilyName { get; set; }
     }
     public class ExportPickListDto
