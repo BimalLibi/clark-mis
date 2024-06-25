@@ -72,15 +72,16 @@ namespace ManufacturingInformationSystem.UI.Controllers
 
             var columnNameForDisplay_Dictionary = new Dictionary<string, string>
                 {
-                    { "ScannedDate", "Scanned Date" },
+                    { "ScannedDate", "QA Station Scan Date" },
+                    { "TruckFamilyName", "Model Family" },
                     { "ProjectNumber", "Project Number" },
                     { "SerialNumber", "Serial Number" },
-                    { "Question", "Question" },
-                    { "Category", "Category" },
-                    { "Severity", "Severity" },
+                    { "Question", "Failed Question Text" },
                     { "Comment", "Comment" },
                     { "PickList", "PickList" },
-                    { "TruckFamilyName", "Truck Family Name" }
+                    { "Category", "Category" },
+                    { "Severity", "Severity" },
+                    { "AdjustCategory", "Adjust Category" }
                 };
 
             var dataSource = result.Select(x => new ExportQAFailedQuestionsReportDto
@@ -93,7 +94,8 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Severity = x.Severity,
                 Comment = x.Comment,
                 PickList = x.PickList,
-                TruckFamilyName = x.TruckFamilyName
+                TruckFamilyName = x.TruckFamilyName,
+                AdjustCategory = x.AdjustCategory,
             }).ToList();
             var grid = new GridView();
             grid.DataSource = dataSource;
