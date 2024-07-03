@@ -17,6 +17,7 @@ using Repository.Pattern.Repositories;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using ManufacturingInformationSystem.Entities.DTOModel;
 using System.Net;
+using DocumentFormat.OpenXml.Drawing.Charts;
 
 namespace ManufacturingInformationSystem.UI.Controllers
 {
@@ -66,10 +67,14 @@ namespace ManufacturingInformationSystem.UI.Controllers
         {
             if (fromDate == null || toDate == null)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "FromDate and ToDate are required.");
+                return Json(new { success = false, message = "Please enter all the required(*) fields." }, JsonRequestBehavior.AllowGet);
             }
             var result = await _qAFailedQuestionsReportService.GetQAFailedQuestionsReportData(fromDate, toDate, truckCatIds, severity);
 
+            if (result.Count == 0)
+            {
+                return Json(new { success = false, message = "No data found for the selected criteria." }, JsonRequestBehavior.AllowGet);
+            }
             var columnNameForDisplay_Dictionary = new Dictionary<string, string>
                 {
                     { "ScannedDate", "QA Station Scan Date" },
@@ -78,7 +83,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                     { "SerialNumber", "Serial Number" },
                     { "Question", "Failed Question Text" },
                     { "Comment", "Comment" },
-                    { "PickList", "PickList" },
+                    { "PickList", "Picklist" },
                     { "Category", "Category" },
                     { "Severity", "Severity" },
                     { "AdjustCategory", "Adjust Category" }
@@ -94,8 +99,7 @@ namespace ManufacturingInformationSystem.UI.Controllers
                 Severity = x.Severity,
                 Comment = x.Comment,
                 PickList = x.PickList,
-                TruckFamilyName = x.TruckFamilyName,
-                AdjustCategory = x.AdjustCategory,
+                TruckFamilyName = x.TruckFamilyName
             }).ToList();
             var grid = new GridView();
             grid.DataSource = dataSource;
@@ -138,9 +142,11 @@ namespace ManufacturingInformationSystem.UI.Controllers
             Response.Output.Write(cleanHtml);
             Response.Flush();
             Response.End();
-            return new EmptyResult();
+            return Json(new
+            {
+                success = true,
+                aaData = dataSource
+            }, JsonRequestBehavior.AllowGet);
         }
-
-
     }
 }

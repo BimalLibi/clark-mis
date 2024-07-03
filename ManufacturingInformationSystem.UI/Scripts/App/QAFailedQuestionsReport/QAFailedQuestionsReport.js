@@ -5,19 +5,19 @@ if (!window.app) {
 }
 
 window.app.QAFailedQuestionsReport = (function ($) {
-    var onDocumentReady = function () {
+    let onDocumentReady = function () {
         initEvent();
     };
 
-    var initEvent = function () {
+    let initEvent = function () {
         $('#truckCatIds').select2({
-            placeholder: "Select Category",
+            placeholder: " Select Build Lines ",
             width: "100%",
             minimumResultsForSearch: -1
         });
 
         $('#severity').select2({
-            placeholder: "Select Severity",
+            placeholder: " Select Severity ",
             width: "100%",
             minimumResultsForSearch: -1
         });
@@ -32,28 +32,62 @@ window.app.QAFailedQuestionsReport = (function ($) {
             autoclose: true
         });
 
+
         $("#btnExport").on("click", function (e) {
             e.preventDefault();
             fnAndOnReportExport();
         });
     };
 
-    var fnAndOnReportExport = function () {
-        var fromDate = $('#fromDate').val();
-        var toDate = $('#toDate').val();
-        var truckCatIds = $("#truckCatIds").val() ? $("#truckCatIds").val().join(',') : "";
-        var severity = $("#severity").val() ? $("#severity").val().join(',') : "";
-        window.location.href = "/QAFailedQuestionsReport/ExportQAFailedQuestionsReport?fromDate=" + fromDate + "&toDate=" + toDate + "&truckCatIds=" + truckCatIds + "&severity=" + severity;
+    let fnAndOnReportExport = function () {
+        let fromDate = $('#fromDate').val();
+        let toDate = $('#toDate').val();
 
-        // Clear the fields after initiating the export
-        /*clearFields();*/
+        let truckCatIds = $("#truckCatIds").val() ? $("#truckCatIds").val().join(',') : "";
+        let severity = $("#severity").val() ? $("#severity").val().join(',') : "";
+
+        $.ajax({
+            type: 'GET',
+            url: '/QAFailedQuestionsReport/ExportQAFailedQuestionsReport',
+            data: {
+                fromDate: fromDate,
+                toDate: toDate,
+                truckCatIds: truckCatIds,
+                severity: severity
+            },
+            success: function (response) {
+                if (response.success == false) {
+                    notification(response.message, "warning");
+                }
+                else {
+                    window.location.href = '/QAFailedQuestionsReport/ExportQAFailedQuestionsReport?fromDate=' + fromDate + '&toDate=' + toDate + '&truckCatIds=' + truckCatIds + '&severity=' + severity;
+                }
+            },
+            error: function () {
+                alert("An error occurred while processing your request.");
+            }
+        });
     };
+    notification = function (message, type) {
+        if (type.toLowerCase() == "error") {
+            $('#error-box .mb-content').empty();
+            $('#error-box .mb-content').html(message);
+            $('#error-box').addClass('open');
+        } else if (type.toLowerCase() == "success") {
+            $('#success-box .mb-content').empty();
+            $('#success-box .mb-content').html(message);
+            $('#success-box').addClass('open');
+        } else if (type.toLowerCase() == "warning") {
+            $('#warning-box-2 .mb-content').empty();
+            $('#warning-box-2 .mb-content').html(message);
+            $('#warning-box-2').addClass('open');
+        } else if (type.toLowerCase() == "addsuccess") {
+            $('#addsuccess-box .mb-content').empty();
+            $('#addsuccess-box .mb-content').html(message);
+            $('#addsuccess-box').addClass('open');
 
-    var clearFields = function () {
-        $('#fromDate').val('');
-        $('#toDate').val('');
-        $('#truckCatIds').val(null).trigger('change');
-        $('#severity').val(null).trigger('change');
+            $('#warning-box .btn-Ok').data("param", JSON.stringify(param));
+        }
     };
 
     return {
