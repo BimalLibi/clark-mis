@@ -280,6 +280,27 @@ namespace Service.Pattern.Service
                     return new ValidationDTO { Output = true, Message = "Scan Successful" };
                 }
             }
+            else if (processingStageName.Equals(ProcessingStageConstants.ADJUSTMENT_STATION))
+            {
+                var checkQAStationScanHistoryQuery = (from projectSheetStationScanSnapShotItem in this._projectSheetStationScanSnapShotRepo.TableAsNoTracking
+                                                      join projectSheetStationScanLogItem in this._projectSheetStationScanLogRepository.TableAsNoTracking
+                                                      on projectSheetStationScanSnapShotItem.ProjectSheetStationScanLogId equals projectSheetStationScanLogItem.Id
+                                                      join projectSheetItem in this._projectSheetRepository.TableAsNoTracking
+                                                      on projectSheetStationScanLogItem.ProjectSheetId equals projectSheetItem.Id
+                                                      join processStageItem in this._processStageRepo.TableAsNoTracking
+                                                      on projectSheetStationScanSnapShotItem.ProcessingStageId equals processStageItem.Id
+                                                      where projectSheetItem.BarcodeNumber == barcodeNumber
+                                                      && processStageItem.Name == ProcessingStageConstants.QA_STATION
+                                                      select projectSheetItem.Id);
+                if(!checkQAStationScanHistoryQuery.Any())
+                {
+                    return new ValidationDTO { Output = false, Message = "This Project cannot be scanned on Adjustment station because the Inspection station has not been scanned." };
+                }
+                else
+                {
+                    return new ValidationDTO { Output = true, Message = "Scan Successful" };
+                }
+            }
             else
             {
                 return new ValidationDTO { Output = true, Message = "Scan Successful" };
