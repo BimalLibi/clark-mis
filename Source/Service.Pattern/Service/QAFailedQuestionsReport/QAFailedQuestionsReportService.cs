@@ -46,7 +46,7 @@ namespace Service.Pattern.Service.QAFailedQuestionsReport
                         Question = x.resultItem.Question,
                         Severity = x.resultItem.Severity,
                         ProjectSheetQualityModuleDetailId = x.resultItem.ProjectSheetQualityModuleDetailId,
-                        Comment = x.resultItem.FailedValue != null ? string.Concat(x.resultItem.Comment, x.resultItem.FailedValue) : x.resultItem.Comment, //CombineCommentAndPickList(x.resultItem.Comment, pickList?.PickList),
+                        Comment = x.resultItem.FailedValue != null ? string.Concat(x.resultItem.Comment, " \"Failed Value: " + x.resultItem.FailedValue + "\"").Trim() : x.resultItem.Comment, //CombineCommentAndPickList(x.resultItem.Comment, pickList?.PickList),
                         PickList = pickList?.PickList,
                         TruckFamilyName = x.resultItem.TruckFamilyName,
                         Category = x.resultItem.Category,
