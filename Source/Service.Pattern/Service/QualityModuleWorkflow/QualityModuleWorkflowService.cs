@@ -1483,11 +1483,11 @@ namespace Service.Pattern.Service
                 _stationService.TriggerScan(adjustmentStationId, projectSheetId, userId);
                 _stationService.TriggerScan(recheckStationId, projectSheetId, userId);
             }
-            if(processingStage == ProcessingStageConstants.PAINT_STATION)
-            {
-                var completeStationId = GetCompleteStationId(projectSheetId);
-                _stationService.TriggerScan(completeStationId, projectSheetId, userId);
-            }
+            //if(processingStage == ProcessingStageConstants.PAINT_STATION)
+            //{
+            //    var completeStationId = GetCompleteStationId(projectSheetId);
+            //    _stationService.TriggerScan(completeStationId, projectSheetId, userId);
+            //}
             //if(processingStage == ProcessingStageConstants.RECHECK_STATION)
             //{
             //    var completeStationId = GetCompleteStationId(projectSheetId);
